@@ -1,0 +1,126 @@
+{
+  "status": "physics_only_diagnostic",
+  "accepted_for_training": false,
+  "test_data_used": false,
+  "scene_source_train_token": "62c1b2b3e013541a",
+  "takeover_step": 25,
+  "speeds_mps": {
+    "native": 9.349843737375313,
+    "lead_fast": 10.184923750261579,
+    "lead_slow": 7.450548750261578
+  },
+  "scoring_scope": "Same ego state and custom reactive simulator; offline grid-selected targets. Not official NavHard, visual qualification, or proof of model improvement.",
+  "records": [
+    {
+      "scenario": "native",
+      "target": "native",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 38.80259495886856
+    },
+    {
+      "scenario": "native",
+      "target": "lead_fast",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 41.75664132361302
+    },
+    {
+      "scenario": "native",
+      "target": "lead_slow",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 34.239384137309905
+    },
+    {
+      "scenario": "lead_fast",
+      "target": "native",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 38.80259495886856
+    },
+    {
+      "scenario": "lead_fast",
+      "target": "lead_fast",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 41.75664132361302
+    },
+    {
+      "scenario": "lead_fast",
+      "target": "lead_slow",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 34.239384137309905
+    },
+    {
+      "scenario": "lead_slow",
+      "target": "native",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 38.80259495886856
+    },
+    {
+      "scenario": "lead_slow",
+      "target": "lead_fast",
+      "passes_custom_gate": false,
+      "ttc": 0.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 41.75664132361302
+    },
+    {
+      "scenario": "lead_slow",
+      "target": "lead_slow",
+      "passes_custom_gate": true,
+      "ttc": 1.0,
+      "ego_overlap_frames": 0,
+      "raw_route_progress_m": 34.239384137309905
+    }
+  ],
+  "trajectory_differences": {
+    "native__native": {
+      "mean_xy_m": 0.0,
+      "endpoint_xy_m": 0.0
+    },
+    "native__lead_fast": {
+      "mean_xy_m": 1.350830617816765,
+      "endpoint_xy_m": 3.2230974506618377
+    },
+    "native__lead_slow": {
+      "mean_xy_m": 1.6168820263907282,
+      "endpoint_xy_m": 4.750295206086749
+    },
+    "lead_fast__native": {
+      "mean_xy_m": 1.350830617816765,
+      "endpoint_xy_m": 3.2230974506618377
+    },
+    "lead_fast__lead_fast": {
+      "mean_xy_m": 0.0,
+      "endpoint_xy_m": 0.0
+    },
+    "lead_fast__lead_slow": {
+      "mean_xy_m": 2.9676830298431454,
+      "endpoint_xy_m": 7.973301855072962
+    },
+    "lead_slow__native": {
+      "mean_xy_m": 1.6168820263907282,
+      "endpoint_xy_m": 4.750295206086749
+    },
+    "lead_slow__lead_fast": {
+      "mean_xy_m": 2.9676830298431454,
+      "endpoint_xy_m": 7.973301855072962
+    },
+    "lead_slow__lead_slow": {
+      "mean_xy_m": 0.0,
+      "endpoint_xy_m": 0.0
+    }
+  },
+  "raw_result_sha256": "09ce0ac12a02c0b79bb3d8dc27a18da057f9bb426d011f0675cef4b4fc72b6f1"
+}
