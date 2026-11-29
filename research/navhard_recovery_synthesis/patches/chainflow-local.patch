@@ -1,0 +1,72 @@
+diff --git a/navsim/agents/chainflow_vla/decoders/decoder_traj/dit.py b/navsim/agents/chainflow_vla/decoders/decoder_traj/dit.py
+index 1ce563d..a4fdc0e 100644
+--- a/navsim/agents/chainflow_vla/decoders/decoder_traj/dit.py
++++ b/navsim/agents/chainflow_vla/decoders/decoder_traj/dit.py
+@@ -103,6 +103,9 @@ class DiffusionTrajectoryDecoder(nn.Module):
+         self._num_poses = int(config.num_poses)
+         self._d_model = int(config.tf_d_model)
+         self._d_ffn = int(config.tf_d_ffn)
++        # Preserve the public cached-feature behavior by default. The research
++        # online VLA variant explicitly opens this edge for recovery supervision.
++        self.detach_vlm_context = bool(getattr(config, "detach_vlm_context", True))
+ 
+         self._diffusion_type = str(getattr(config, "diffusion_type", "ddim")).lower()
+         if self._diffusion_type not in {"ddim", "flow_matching"}:
+@@ -267,7 +270,8 @@ class DiffusionTrajectoryDecoder(nn.Module):
+         ego_condition = self.ego_status_encoder(
+             ego_status_feature.to(device=conditioning.device, dtype=conditioning.dtype)
+         )
+-        vlm_tokens = self.vlm_feature_encoder(vlm_hidden_state.detach().float())
++        vlm_context = vlm_hidden_state.detach() if self.detach_vlm_context else vlm_hidden_state
++        vlm_tokens = self.vlm_feature_encoder(vlm_context.float())
+         
+         conditioning = self._expand_by_mode(conditioning + ego_condition, num_modes)
+         cond_tokens = self._expand_by_mode(vlm_tokens, num_modes)
+diff --git a/navsim/agents/internvl_agent.py b/navsim/agents/internvl_agent.py
+index 7f9dba7..cd0c86e 100644
+--- a/navsim/agents/internvl_agent.py
++++ b/navsim/agents/internvl_agent.py
+@@ -7,13 +7,6 @@ from typing import Any, Dict, List, Optional, Union
+ import numpy as np
+ import torch
+ from torch import nn
+-from lmdeploy import (
+-    ChatTemplateConfig,
+-    GenerationConfig,
+-    PytorchEngineConfig,
+-    pipeline,
+-)
+-from lmdeploy.vl import load_image as lmdeploy_load_image
+ from torch.optim import Optimizer
+ from torch.optim.lr_scheduler import LRScheduler
+ 
+@@ -290,7 +283,9 @@ class InternVLHiddenStateFeatureBuilder(AbstractFeatureBuilder):
+         num_patches_list = [pv.shape[0] for pv in pixel_values_squeezed]
+         pixel_values_cat = torch.cat(list(pixel_values_squeezed), dim=0)
+ 
+-        navigation_commands = ["turn left", "go straight", "turn right"]
++        # NAVSIM's fourth one-hot command is UNKNOWN. Keep its meaning rather
++        # than raising IndexError or substituting a different navigation goal.
++        navigation_commands = ["turn left", "go straight", "turn right", "unknown"]
+         command_str = next(
+             (navigation_commands[i] for i, v in enumerate(high_command_one_hot) if v == 1),
+             "unknown",
+@@ -433,6 +428,8 @@ class InternVLAgent(AbstractAgent):
+ 
+         self.pipe = None
+         if not (self.cache_hidden_state and self.cache_mode):
++            from lmdeploy import ChatTemplateConfig, PytorchEngineConfig, pipeline
++
+             self.pipe = pipeline(
+                 self.checkpoint_path,
+                 backend_config=PytorchEngineConfig(session_len=8192, dtype="bfloat16"),
+@@ -474,6 +471,9 @@ class InternVLAgent(AbstractAgent):
+                 "LMDeploy pipeline is disabled in this mode and forward() should not be used. "
+                 "Use this configuration only for offline caching."
+             )
++        from lmdeploy import GenerationConfig
++        from lmdeploy.vl import load_image as lmdeploy_load_image
++
+         ego_statuses = features["ego_statuses"]
+         cameras = features["cameras"]
+ 

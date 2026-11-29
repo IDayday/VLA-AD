@@ -1,0 +1,105 @@
+diff --git a/scene/__init__.py b/scene/__init__.py
+index afcc701..a96e915 100644
+--- a/scene/__init__.py
++++ b/scene/__init__.py
+@@ -7,7 +7,6 @@ from scene.gaussian_model import GaussianModel
+ from scene.obj_model import ObjModel
+ from scene.cameras import cameraList_from_camInfos
+ import torch
+-import open3d as o3d
+ import numpy as np
+ import shutil
+ 
+@@ -92,6 +91,7 @@ class Scene:
+ 
+                 # init from template
+                 l, h, w = vertices[:, 0].max() - vertices[:, 0].min(), vertices[:, 1].max() - vertices[:, 1].min(), vertices[:, 2].max() - vertices[:, 2].min()
++                import open3d as o3d  # Optional point-cloud initialization/export dependency.
+                 pcd = o3d.io.read_point_cloud(f"utils/vehicle_template/benz_{data_type}.ply")
+                 points = np.array(pcd.points) * np.array([l, h, w])
+                 pcd.points = o3d.utility.Vector3dVector(points)
+diff --git a/scene/gaussian_model.py b/scene/gaussian_model.py
+index 29edded..1808a79 100644
+--- a/scene/gaussian_model.py
++++ b/scene/gaussian_model.py
+@@ -9,7 +9,6 @@ from utils.sh_utils import RGB2SH, SH2RGB
+ from simple_knn._C import distCUDA2
+ from utils.graphics_utils import BasicPointCloud
+ from utils.general_utils import strip_symmetric, build_scaling_rotation
+-import open3d as o3d
+ import tinycudann as tcnn
+ from math import sqrt
+ from scene.ground_model import GroundModel
+@@ -390,6 +389,7 @@ class GaussianModel:
+             semantic_rgb[(semantic_idx == idx)[:, 0], :] = rgb
+         semantic_rgb = semantic_rgb.float() / 255.0
+         pcd_xyz = self.get_full_xyz[mask]
++        import open3d as o3d  # Optional point-cloud initialization/export dependency.
+         smt_pcd = o3d.geometry.PointCloud()
+         smt_pcd.points = o3d.utility.Vector3dVector(pcd_xyz.detach().cpu().numpy())
+         smt_pcd.colors = o3d.utility.Vector3dVector(semantic_rgb.detach().cpu().numpy())
+@@ -400,6 +400,7 @@ class GaussianModel:
+         xyz = self.get_xyz.detach().cpu().numpy()
+         if self.ground_model:
+             xyz = np.concatenate([xyz, self.ground_model.get_xyz.detach().cpu().numpy()])
++        import open3d as o3d  # Optional point-cloud initialization/export dependency.
+         pcd = o3d.geometry.PointCloud()
+         pcd.points = o3d.utility.Vector3dVector(xyz)
+         colors = SH2RGB(self._features_dc[:, 0, :].detach().cpu().numpy()).clip(0, 1)
+diff --git a/scene/ground_model.py b/scene/ground_model.py
+index fc0ce19..019117f 100644
+--- a/scene/ground_model.py
++++ b/scene/ground_model.py
+@@ -9,7 +9,6 @@ from utils.sh_utils import RGB2SH, SH2RGB
+ from simple_knn._C import distCUDA2
+ from utils.graphics_utils import BasicPointCloud
+ from utils.general_utils import strip_symmetric, build_scaling_rotation
+-import open3d as o3d
+ import math
+ from utils.graphics_utils import BasicPointCloud
+ from utils.sh_utils import RGB2SH
+@@ -184,6 +183,7 @@ class GroundModel:
+     def save_vis_ply(self, path):
+         mkdir_p(os.path.dirname(path))
+         xyz = self.get_xyz.detach().cpu().numpy()
++        import open3d as o3d  # Optional point-cloud initialization/export dependency.
+         pcd = o3d.geometry.PointCloud()
+         pcd.points = o3d.utility.Vector3dVector(xyz)
+         colors = SH2RGB(self._features_dc[:, 0, :].detach().cpu().numpy()).clip(0, 1)
+diff --git a/scene/obj_model.py b/scene/obj_model.py
+index 90ed725..7521b07 100644
+--- a/scene/obj_model.py
++++ b/scene/obj_model.py
+@@ -9,7 +9,6 @@ from utils.sh_utils import RGB2SH, SH2RGB
+ from simple_knn._C import distCUDA2
+ from utils.graphics_utils import BasicPointCloud
+ from utils.general_utils import strip_symmetric, build_scaling_rotation
+-import open3d as o3d
+ import tinycudann as tcnn
+ from io import BytesIO
+ 
+@@ -326,6 +325,7 @@ class ObjModel:
+             semantic_rgb[(semantic_idx == idx)[:, 0], :] = rgb
+         semantic_rgb = semantic_rgb.float() / 255.0
+         pcd_xyz = self.get_xyz[mask]
++        import open3d as o3d  # Optional point-cloud initialization/export dependency.
+         smt_pcd = o3d.geometry.PointCloud()
+         smt_pcd.points = o3d.utility.Vector3dVector(pcd_xyz.detach().cpu().numpy())
+         smt_pcd.colors = o3d.utility.Vector3dVector(semantic_rgb.detach().cpu().numpy())
+@@ -334,6 +334,7 @@ class ObjModel:
+     def save_vis_ply(self, path):
+         mkdir_p(os.path.dirname(path))
+         xyz = self.get_xyz.detach().cpu().numpy()
++        import open3d as o3d  # Optional point-cloud initialization/export dependency.
+         pcd = o3d.geometry.PointCloud()
+         pcd.points = o3d.utility.Vector3dVector(xyz)
+         colors = SH2RGB(self._features_dc[:, 0, :].detach().cpu().numpy()).clip(0, 1)
+diff --git a/submodules/simple-knn/simple_knn.cu b/submodules/simple-knn/simple_knn.cu
+index e72e4c9..5195b26 100644
+--- a/submodules/simple-knn/simple_knn.cu
++++ b/submodules/simple-knn/simple_knn.cu
+@@ -1,3 +1,4 @@
++#include <cfloat>  // FLT_MAX required explicitly by this CUDA translation unit.
+ /*
+  * Copyright (C) 2023, Inria
+  * GRAPHDECO research group, https://team.inria.fr/graphdeco
