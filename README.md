@@ -1,3 +1,5 @@
+> **研究报告 · 2026-12-05：** [QwenDrive64-P 与 Alpamayo64-P 的 Navtest / Navhard 失败诊断](docs/reports/2026-12-05-p-model-failures/README.md) · [离线 HTML](docs/reports/2026-12-05-p-model-failures/report.html)。包含完整分数、37,696 条候选重评分、生成器/scorer 归因和补充数据建议；本轮未新增训练。
+
 <div align="center">
 <img src="assets/images/logo2.png" width="200">
 <h1>ReCogDrive</h1>

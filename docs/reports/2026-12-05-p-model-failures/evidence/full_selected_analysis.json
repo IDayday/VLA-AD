@@ -1,0 +1,292 @@
+{
+  "Qwen-P": {
+    "navtest_v1/all": {
+      "n": 12146,
+      "official_metrics": {
+        "no_at_fault_collisions": 0.9816812119216203,
+        "drivable_area_compliance": 0.9849333113782315,
+        "ego_progress": 0.8981303855552502,
+        "time_to_collision_within_bound": 0.9421208628355014,
+        "comfort": 0.9995883418409353,
+        "driving_direction_compliance": 0.9454552939239256,
+        "score": 0.921823780080086
+      },
+      "row_mean": 92.1823780080086,
+      "zero": 401,
+      "below50": 441,
+      "below90": 1893,
+      "component_failures": {
+        "time_to_collision_within_bound": 703,
+        "comfort": 5
+      },
+      "gate_zero": 401,
+      "NC_fail": 227,
+      "DAC_fail": 183,
+      "TTC_fail": 703,
+      "EP_below50": 466,
+      "safe_but_EP_below50": 61,
+      "additive_loss_points": {
+        "gate": 3.3344310884241724,
+        "ego_progress": 2.8640021445793558,
+        "time_to_collision_within_bound": 1.612327789670125,
+        "comfort": 0.00686096931774521
+      },
+      "reconstruction_max_abs_error": 2.96637714392034e-16,
+      "aggregate_scope": "full official scene population"
+    },
+    "navtest_v2/all": {
+      "n": 12146,
+      "official_metrics": {
+        "no_at_fault_collisions": 0.9686316482792688,
+        "drivable_area_compliance": 0.9849333113782315,
+        "driving_direction_compliance": 0.9715955870245349,
+        "traffic_light_compliance": 0.9938251276140293,
+        "ego_progress": 0.9334393969073487,
+        "time_to_collision_within_bound": 0.9653383830067512,
+        "lane_keeping": 0.8960151490202536,
+        "history_comfort": 0.9763708216696855,
+        "two_frame_extended_comfort": 0.5946215139442231,
+        "score": 0.8468933842622439
+      },
+      "row_mean": 84.6893384262244,
+      "zero": 840,
+      "below50": 1050,
+      "below90": 5737,
+      "component_failures": {
+        "time_to_collision_within_bound": 421,
+        "lane_keeping": 1263,
+        "history_comfort": 287,
+        "two_frame_extended_comfort": 4070
+      },
+      "gate_zero": 840,
+      "NC_fail": 384,
+      "DAC_fail": 183,
+      "TTC_fail": 421,
+      "EP_below50": 70,
+      "safe_but_EP_below50": 63,
+      "additive_loss_points": {
+        "gate": 7.912069817223777,
+        "ego_progress": 2.0177050448771947,
+        "time_to_collision_within_bound": 0.23523323375126437,
+        "lane_keeping": 1.0988332431605938,
+        "history_comfort": 0.253904871680271,
+        "two_frame_extended_comfort": 3.7929153630824963
+      },
+      "reconstruction_max_abs_error": 2.8449465006019636e-16,
+      "aggregate_scope": "full official scene population"
+    },
+    "navhard/stage_one": {
+      "n": 450,
+      "official_metrics": {
+        "extended_pdm_score_stage_one": 0.7547612974602838,
+        "extended_pdm_score_stage_two": 0.4245100306904861,
+        "extended_pdm_score_combined": 0.3387810877388459
+      },
+      "row_mean": 75.47612974602838,
+      "zero": 53,
+      "below50": 73,
+      "below90": 298,
+      "component_failures": {
+        "time_to_collision_within_bound": 18,
+        "lane_keeping": 47,
+        "history_comfort": 12,
+        "two_frame_extended_comfort": 220
+      },
+      "gate_zero": 53,
+      "NC_fail": 17,
+      "DAC_fail": 29,
+      "TTC_fail": 18,
+      "EP_below50": 17,
+      "safe_but_EP_below50": 17,
+      "additive_loss_points": {
+        "gate": 14.11111111111111,
+        "ego_progress": 3.648870253971623,
+        "time_to_collision_within_bound": 0.3472222222222222,
+        "lane_keeping": 0.9583333333333333,
+        "history_comfort": 0.2916666666666667,
+        "two_frame_extended_comfort": 5.166666666666667
+      },
+      "reconstruction_max_abs_error": 1.8041124150158794e-16,
+      "aggregate_scope": "unweighted scene rows; official NavHard weights reported separately"
+    },
+    "navhard/stage_two": {
+      "n": 5462,
+      "official_metrics": {
+        "extended_pdm_score_stage_one": 0.7547612974602838,
+        "extended_pdm_score_stage_two": 0.4245100306904861,
+        "extended_pdm_score_combined": 0.3387810877388459
+      },
+      "row_mean": 47.3632401626087,
+      "zero": 2130,
+      "below50": 2505,
+      "below90": 4888,
+      "component_failures": {
+        "time_to_collision_within_bound": 911,
+        "lane_keeping": 2770,
+        "history_comfort": 192,
+        "two_frame_extended_comfort": 3194
+      },
+      "gate_zero": 2130,
+      "NC_fail": 731,
+      "DAC_fail": 1080,
+      "TTC_fail": 911,
+      "EP_below50": 202,
+      "safe_but_EP_below50": 157,
+      "additive_loss_points": {
+        "gate": 42.10911753936287,
+        "ego_progress": 2.497158958592326,
+        "time_to_collision_within_bound": 0.6865616990113512,
+        "lane_keeping": 2.9281856462834126,
+        "history_comfort": 0.2025357012083486,
+        "two_frame_extended_comfort": 4.213200292932991
+      },
+      "reconstruction_max_abs_error": 2.1510571102112408e-16,
+      "aggregate_scope": "unweighted scene rows; official NavHard weights reported separately"
+    }
+  },
+  "Alpamayo-P": {
+    "navtest_v1/all": {
+      "n": 12146,
+      "official_metrics": {
+        "no_at_fault_collisions": 0.9918491684505187,
+        "drivable_area_compliance": 0.9830396838465338,
+        "ego_progress": 0.8882726257853812,
+        "time_to_collision_within_bound": 0.9617157912069817,
+        "comfort": 0.9997530051045612,
+        "driving_direction_compliance": 0.9465667709534002,
+        "score": 0.9264920719671973
+      },
+      "row_mean": 92.64920719671973,
+      "zero": 299,
+      "below50": 353,
+      "below90": 2236,
+      "component_failures": {
+        "time_to_collision_within_bound": 465,
+        "comfort": 3
+      },
+      "gate_zero": 299,
+      "NC_fail": 104,
+      "DAC_fail": 206,
+      "TTC_fail": 465,
+      "EP_below50": 424,
+      "safe_but_EP_below50": 119,
+      "additive_loss_points": {
+        "gate": 2.4987650255228058,
+        "ego_progress": 3.6249434152787328,
+        "time_to_collision_within_bound": 1.222967780888084,
+        "comfort": 0.004116581590647127
+      },
+      "reconstruction_max_abs_error": 2.983724378680108e-16,
+      "aggregate_scope": "full official scene population"
+    },
+    "navtest_v2/all": {
+      "n": 12146,
+      "official_metrics": {
+        "no_at_fault_collisions": 0.9736950436357649,
+        "drivable_area_compliance": 0.9830396838465338,
+        "driving_direction_compliance": 0.9707722707064054,
+        "traffic_light_compliance": 0.9939074592458422,
+        "ego_progress": 0.9170371326993081,
+        "time_to_collision_within_bound": 0.9742301992425489,
+        "lane_keeping": 0.8975794500246995,
+        "history_comfort": 0.9739832043471102,
+        "two_frame_extended_comfort": 0.45219123505976094,
+        "score": 0.8315812017793701
+      },
+      "row_mean": 83.15812017793701,
+      "zero": 801,
+      "below50": 1026,
+      "below90": 6940,
+      "component_failures": {
+        "time_to_collision_within_bound": 313,
+        "lane_keeping": 1244,
+        "history_comfort": 316,
+        "two_frame_extended_comfort": 5500
+      },
+      "gate_zero": 801,
+      "NC_fail": 324,
+      "DAC_fail": 206,
+      "TTC_fail": 313,
+      "EP_below50": 139,
+      "safe_but_EP_below50": 124,
+      "additive_loss_points": {
+        "gate": 7.652725177013009,
+        "ego_progress": 2.5182709325990937,
+        "time_to_collision_within_bound": 0.16558214344522595,
+        "lane_keeping": 1.0570793441697444,
+        "history_comfort": 0.26853343840417776,
+        "two_frame_extended_comfort": 5.179688786431747
+      },
+      "reconstruction_max_abs_error": 2.458970527197124e-16,
+      "aggregate_scope": "full official scene population"
+    },
+    "navhard/stage_one": {
+      "n": 450,
+      "official_metrics": {
+        "extended_pdm_score_stage_one": 0.7244488633499169,
+        "extended_pdm_score_stage_two": 0.4706551735044642,
+        "extended_pdm_score_combined": 0.3443082811471639
+      },
+      "row_mean": 72.44488633499171,
+      "zero": 57,
+      "below50": 79,
+      "below90": 338,
+      "component_failures": {
+        "time_to_collision_within_bound": 15,
+        "lane_keeping": 55,
+        "history_comfort": 11,
+        "two_frame_extended_comfort": 276
+      },
+      "gate_zero": 57,
+      "NC_fail": 12,
+      "DAC_fail": 29,
+      "TTC_fail": 15,
+      "EP_below50": 29,
+      "safe_but_EP_below50": 28,
+      "additive_loss_points": {
+        "gate": 15.0,
+        "ego_progress": 4.541224776119421,
+        "time_to_collision_within_bound": 0.3472222222222222,
+        "lane_keeping": 1.0555555555555556,
+        "history_comfort": 0.2916666666666667,
+        "two_frame_extended_comfort": 6.319444444444445
+      },
+      "reconstruction_max_abs_error": 1.6653345369377348e-16,
+      "aggregate_scope": "unweighted scene rows; official NavHard weights reported separately"
+    },
+    "navhard/stage_two": {
+      "n": 5462,
+      "official_metrics": {
+        "extended_pdm_score_stage_one": 0.7244488633499169,
+        "extended_pdm_score_stage_two": 0.4706551735044642,
+        "extended_pdm_score_combined": 0.3443082811471639
+      },
+      "row_mean": 50.31582160804062,
+      "zero": 1816,
+      "below50": 2221,
+      "below90": 5059,
+      "component_failures": {
+        "time_to_collision_within_bound": 754,
+        "lane_keeping": 2603,
+        "history_comfort": 210,
+        "two_frame_extended_comfort": 3720
+      },
+      "gate_zero": 1816,
+      "NC_fail": 600,
+      "DAC_fail": 914,
+      "TTC_fail": 754,
+      "EP_below50": 475,
+      "safe_but_EP_below50": 409,
+      "additive_loss_points": {
+        "gate": 36.52508238740388,
+        "ego_progress": 3.7726533095719836,
+        "time_to_collision_within_bound": 0.6407909190772612,
+        "lane_keeping": 3.1089802270230686,
+        "history_comfort": 0.26775906261442695,
+        "two_frame_extended_comfort": 5.3689124862687665
+      },
+      "reconstruction_max_abs_error": 2.1510571102112408e-16,
+      "aggregate_scope": "unweighted scene rows; official NavHard weights reported separately"
+    }
+  }
+}

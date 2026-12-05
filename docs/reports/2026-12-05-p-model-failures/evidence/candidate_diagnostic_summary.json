@@ -1,0 +1,262 @@
+{
+  "v1/Alpamayo-P/low50": {
+    "n": 128,
+    "expected": 128,
+    "selected": 6.900991266593337,
+    "oracle": 84.48635754175484,
+    "regret": 77.58536622859538,
+    "HQ90_found": 100,
+    "any_safe": 109,
+    "safe_but_unselected": 109,
+    "selected_HQ90": 0,
+    "mean_HQ_count": 5.1328125,
+    "topK": {
+      "1": 6.900991266593337,
+      "2": 39.057692559435964,
+      "4": 62.74064648896456,
+      "8": 76.49616827256978,
+      "16": 82.2804853785783,
+      "64": 84.48635754175484
+    },
+    "closest_HQ_ADE_median": 1.1838211417198181,
+    "closest_HQ_within1m": 48,
+    "all64_imperfect": {
+      "NC": 0,
+      "DAC": 14,
+      "DDC": 3,
+      "TTC": 1,
+      "C": 0
+    }
+  },
+  "v1/Alpamayo-P/uniform": {
+    "n": 128,
+    "expected": 128,
+    "selected": 92.68778674304485,
+    "oracle": 98.90035381540656,
+    "regret": 6.212567072361708,
+    "HQ90_found": 123,
+    "any_safe": 128,
+    "safe_but_unselected": 5,
+    "selected_HQ90": 99,
+    "mean_HQ_count": 16.640625,
+    "topK": {
+      "1": 92.68778674304485,
+      "2": 95.27755491435528,
+      "4": 96.42862579785287,
+      "8": 97.4892986472696,
+      "16": 98.21797907352448,
+      "64": 98.90035381540656
+    },
+    "closest_HQ_ADE_median": 0.0,
+    "closest_HQ_within1m": 111,
+    "all64_imperfect": {
+      "NC": 0,
+      "DAC": 0,
+      "DDC": 2,
+      "TTC": 0,
+      "C": 0
+    }
+  },
+  "v1/Qwen-P/low50": {
+    "n": 128,
+    "expected": 128,
+    "selected": 2.702701883390546,
+    "oracle": 94.51701489742845,
+    "regret": 91.81431306060404,
+    "HQ90_found": 116,
+    "any_safe": 120,
+    "safe_but_unselected": 120,
+    "selected_HQ90": 0,
+    "mean_HQ_count": 12.0,
+    "topK": {
+      "1": 2.702701883390546,
+      "2": 31.98140123859048,
+      "4": 54.545436589978635,
+      "8": 71.7447574948892,
+      "16": 85.84065353497863,
+      "64": 94.51701489742845
+    },
+    "closest_HQ_ADE_median": 0.9587987065315247,
+    "closest_HQ_within1m": 60,
+    "all64_imperfect": {
+      "NC": 0,
+      "DAC": 3,
+      "DDC": 4,
+      "TTC": 1,
+      "C": 0
+    }
+  },
+  "v1/Qwen-P/uniform": {
+    "n": 128,
+    "expected": 128,
+    "selected": 92.62481834739447,
+    "oracle": 99.35328080318868,
+    "regret": 6.728462455794215,
+    "HQ90_found": 128,
+    "any_safe": 128,
+    "safe_but_unselected": 7,
+    "selected_HQ90": 107,
+    "mean_HQ_count": 25.046875,
+    "topK": {
+      "1": 92.62481834739447,
+      "2": 93.88865795917809,
+      "4": 95.64888728782535,
+      "8": 97.30542884208262,
+      "16": 98.09465426951647,
+      "64": 99.35328080318868
+    },
+    "closest_HQ_ADE_median": 0.0,
+    "closest_HQ_within1m": 119,
+    "all64_imperfect": {
+      "NC": 0,
+      "DAC": 0,
+      "DDC": 2,
+      "TTC": 0,
+      "C": 0
+    }
+  },
+  "navhard/Alpamayo-P/stage2_low50": {
+    "n": 24,
+    "expected": 24,
+    "selected": 4.910714303453764,
+    "oracle": 54.78845375279585,
+    "regret": 49.87773957351844,
+    "HQ90_found": 6,
+    "any_safe": 14,
+    "safe_but_unselected": 14,
+    "selected_HQ90": 0,
+    "mean_HQ_count": 2.1666666666666665,
+    "topK": {
+      "1": 4.910714303453764,
+      "2": 23.68646115064621,
+      "4": 36.21169539789359,
+      "8": 37.257782494028405,
+      "16": 50.717926025390625,
+      "64": 54.78845375279585
+    },
+    "closest_HQ_ADE_median": 1.63014155626297,
+    "closest_HQ_within1m": 1,
+    "all64_imperfect": {
+      "NC": 3,
+      "DAC": 6,
+      "DDC": 3,
+      "TLC": 0,
+      "TTC": 3,
+      "LK": 5,
+      "HC": 0
+    },
+    "reference_mean": 49.05764783422153,
+    "reference_HQ90": 7,
+    "reference_HQ90_generator_below90": 1,
+    "initial_off_drivable": 0,
+    "all64_zero": 8
+  },
+  "navhard/Alpamayo-P/stage2_uniform": {
+    "n": 16,
+    "expected": 16,
+    "selected": 49.78420101106167,
+    "oracle": 62.590450048446655,
+    "regret": 12.806249037384987,
+    "HQ90_found": 7,
+    "any_safe": 10,
+    "safe_but_unselected": 2,
+    "selected_HQ90": 4,
+    "mean_HQ_count": 5.1875,
+    "topK": {
+      "1": 49.78420101106167,
+      "2": 50.073705054819584,
+      "4": 56.052846275269985,
+      "8": 57.06758592277765,
+      "16": 58.60773902386427,
+      "64": 62.590450048446655
+    },
+    "closest_HQ_ADE_median": 0.0,
+    "closest_HQ_within1m": 4,
+    "all64_imperfect": {
+      "NC": 2,
+      "DAC": 3,
+      "DDC": 3,
+      "TLC": 0,
+      "TTC": 3,
+      "LK": 4,
+      "HC": 0
+    },
+    "reference_mean": 59.707617945969105,
+    "reference_HQ90": 7,
+    "reference_HQ90_generator_below90": 3,
+    "initial_off_drivable": 0,
+    "all64_zero": 5
+  },
+  "navhard/Qwen-P/stage2_low50": {
+    "n": 24,
+    "expected": 24,
+    "selected": 3.8690476367870965,
+    "oracle": 49.39971802135308,
+    "regret": 45.530670384565994,
+    "HQ90_found": 2,
+    "any_safe": 13,
+    "safe_but_unselected": 13,
+    "selected_HQ90": 0,
+    "mean_HQ_count": 0.7083333333333334,
+    "topK": {
+      "1": 3.8690476367870965,
+      "2": 18.21417175233364,
+      "4": 21.832581236958504,
+      "8": 29.509119565288227,
+      "16": 33.91771217187245,
+      "64": 49.39971802135308
+    },
+    "closest_HQ_ADE_median": 0.6389206349849701,
+    "closest_HQ_within1m": 2,
+    "all64_imperfect": {
+      "NC": 3,
+      "DAC": 3,
+      "DDC": 6,
+      "TLC": 0,
+      "TTC": 5,
+      "LK": 16,
+      "HC": 1
+    },
+    "reference_mean": 51.154972364505134,
+    "reference_HQ90": 5,
+    "reference_HQ90_generator_below90": 3,
+    "initial_off_drivable": 0,
+    "all64_zero": 8
+  },
+  "navhard/Qwen-P/stage2_uniform": {
+    "n": 16,
+    "expected": 16,
+    "selected": 45.280392840504646,
+    "oracle": 65.81976413726807,
+    "regret": 20.53937129676342,
+    "HQ90_found": 8,
+    "any_safe": 11,
+    "safe_but_unselected": 3,
+    "selected_HQ90": 4,
+    "mean_HQ_count": 7.8125,
+    "topK": {
+      "1": 45.280392840504646,
+      "2": 47.95896429568529,
+      "4": 53.727456368505955,
+      "8": 53.9823779836297,
+      "16": 55.39133846759796,
+      "64": 65.81976413726807
+    },
+    "closest_HQ_ADE_median": 0.2544044852256775,
+    "closest_HQ_within1m": 6,
+    "all64_imperfect": {
+      "NC": 2,
+      "DAC": 3,
+      "DDC": 1,
+      "TLC": 0,
+      "TTC": 3,
+      "LK": 6,
+      "HC": 0
+    },
+    "reference_mean": 59.707617945969105,
+    "reference_HQ90": 7,
+    "reference_HQ90_generator_below90": 2,
+    "initial_off_drivable": 0,
+    "all64_zero": 5
+  }
+}
