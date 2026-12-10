@@ -1,0 +1,22 @@
+{
+  "source_checkpoint": "/mnt/project/VLA-AD/outputs/alpamayo_recovery_study_20261207/paired_recovery_20261208/systematic_recovery_method/matched_ordinary_scorer/evaluation/step_0128/checkpoint.pt",
+  "train_pairs": 611,
+  "pair_train_source_logs": 182,
+  "pair_dev_pairs": 135,
+  "pair_dev_source_logs": 49,
+  "world_size": 2,
+  "batch_per_gpu": 4,
+  "virtual_ranks": 2,
+  "updates": 128,
+  "generator": "paired real/recovery expert imitation plus source retention; generator and scorer parameter sets disjoint",
+  "scorer": "source-generator candidate/query exact native labels, replay and off-policy EC; not yet labels of updated G",
+  "control_quality_delta_weight": 0.0,
+  "experimental_quality_delta_weight": 0.5,
+  "generator_weight": 1.0,
+  "generator_retention_weight": 1.0,
+  "training_on_navhard": false,
+  "visual_backbone": "frozen cache",
+  "source_pretraining_exposure": "unknown",
+  "trainer_sha256": "a280c25aff98ac0ed3743fd9b596601d3d2eaa34956b6a1178bdf921fad79fed",
+  "pair_inventory_sha256": "a28c8f983d24245fa08b00ea36f79509777068af5a61793f5988145df18dcb9e"
+}

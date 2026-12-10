@@ -1,0 +1,27 @@
+{
+  "state": "passed",
+  "states": 206,
+  "source_logs": 88,
+  "changed_selection": 11,
+  "scope": "recorded off-policy next state and fixed source-selected previous plan; EC only; no next-state safety or closed-loop claim",
+  "metrics": {
+    "selected_ec": {
+      "control": 0.8398058252427184,
+      "actor": 0.8349514563106796,
+      "actor_minus_control": -0.0048543689320388345,
+      "cluster_bootstrap95": [
+        -0.015151515151515152,
+        0.0
+      ]
+    },
+    "ec_bce": {
+      "control": 0.30626864698534667,
+      "actor": 0.3061274322590709,
+      "actor_minus_control": -0.00014121472627575538,
+      "cluster_bootstrap95": [
+        -0.0009654163518844515,
+        0.0006130610375955263
+      ]
+    }
+  }
+}

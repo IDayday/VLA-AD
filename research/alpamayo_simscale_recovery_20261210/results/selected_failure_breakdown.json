@@ -1,0 +1,52 @@
+{
+  "state": "passed",
+  "scope": "aggregate only; fixed candidates with native single-frame labels",
+  "datasets": {
+    "real": {
+      "counts": {
+        "states": 251,
+        "selected_failed_any_gate": 5,
+        "selected_failed_and_safe_candidate_exists": 5,
+        "selected_failed_and_safe_q_ge_08_exists": 5,
+        "all_candidates_fail_gate": 0,
+        "selected_q_lt_08_but_q_ge_08_exists": 11,
+        "selected_fail_collision": 3,
+        "selected_fail_ttc": 3,
+        "selected_fail_drivable_area": 1,
+        "selected_fail_traffic_light": 1
+      },
+      "failed_gate_source_logs": {
+        "collision": 3,
+        "ttc": 3,
+        "drivable_area": 1,
+        "traffic_light": 1
+      },
+      "selected_q_mean": 0.9377995439734592,
+      "oracle_q_mean": 0.9928050663366735
+    },
+    "recovery": {
+      "counts": {
+        "states": 512,
+        "selected_failed_any_gate": 32,
+        "selected_failed_and_safe_candidate_exists": 26,
+        "selected_failed_and_safe_q_ge_08_exists": 25,
+        "all_candidates_fail_gate": 6,
+        "selected_q_lt_08_but_q_ge_08_exists": 41,
+        "selected_fail_ttc": 13,
+        "selected_fail_traffic_light": 6,
+        "selected_fail_drivable_area": 9,
+        "selected_fail_collision": 7,
+        "selected_fail_direction": 4
+      },
+      "failed_gate_source_logs": {
+        "ttc": 13,
+        "traffic_light": 4,
+        "drivable_area": 7,
+        "collision": 7,
+        "direction": 4
+      },
+      "selected_q_mean": 0.8929005395621061,
+      "oracle_q_mean": 0.9841556346509606
+    }
+  }
+}

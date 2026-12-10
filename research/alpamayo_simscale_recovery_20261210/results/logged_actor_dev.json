@@ -1,0 +1,95 @@
+{
+  "state": "passed",
+  "datasets": {
+    "real": {
+      "states": 251,
+      "source_logs": 93,
+      "changed_selection": 12,
+      "oracle_quality": 0.9928050663366735,
+      "metrics": {
+        "selected_quality": {
+          "control": 0.9377995439734592,
+          "actor": 0.9383661675738149,
+          "actor_minus_control": 0.0005666236003556575,
+          "cluster_bootstrap_95": [
+            -8.931590709068736e-05,
+            0.0016260788161273879
+          ]
+        },
+        "selected_safe": {
+          "control": 0.9800796812749004,
+          "actor": 0.9800796812749004,
+          "actor_minus_control": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "missed_good": {
+          "control": 0.043824701195219126,
+          "actor": 0.0398406374501992,
+          "actor_minus_control": -0.00398406374501992,
+          "cluster_bootstrap_95": [
+            -0.012244897959183673,
+            0.0
+          ]
+        },
+        "missed_safe": {
+          "control": 0.0199203187250996,
+          "actor": 0.0199203187250996,
+          "actor_minus_control": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "recovery": {
+      "states": 512,
+      "source_logs": 103,
+      "changed_selection": 13,
+      "oracle_quality": 0.9841556346509606,
+      "metrics": {
+        "selected_quality": {
+          "control": 0.8929005395621061,
+          "actor": 0.8924468867480755,
+          "actor_minus_control": -0.0004536528140306473,
+          "cluster_bootstrap_95": [
+            -0.0012742887976752147,
+            0.00017767241818483756
+          ]
+        },
+        "selected_safe": {
+          "control": 0.9375,
+          "actor": 0.9375,
+          "actor_minus_control": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "missed_good": {
+          "control": 0.080078125,
+          "actor": 0.08203125,
+          "actor_minus_control": 0.001953125,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.006073182449023162
+          ]
+        },
+        "missed_safe": {
+          "control": 0.05078125,
+          "actor": 0.05078125,
+          "actor_minus_control": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "bootstrap_draws": 5000,
+  "scope": "fixed generated candidates and native single-frame labels; no EC, no closed loop; source model exposure unknown"
+}

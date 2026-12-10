@@ -1,0 +1,49 @@
+{
+  "scope": "official per-group PCL reconstruction; subsets are not official aggregate; paired bootstrap over source logs; NavHard already explored; training-scene inclusion depends on model provenance",
+  "subsets": {
+    "all": {
+      "groups": 225,
+      "logs": 76,
+      "baseline": 0.4758261788515473,
+      "model": 0.4515708149164781,
+      "difference": -0.024255363935069163,
+      "log_bootstrap95": [
+        -0.044180593420903726,
+        -0.0063093765882495075
+      ]
+    },
+    "train": {
+      "groups": 168,
+      "logs": 53,
+      "baseline": 0.4668345078006424,
+      "model": 0.44060005349009873,
+      "difference": -0.026234454310543658,
+      "log_bootstrap95": [
+        -0.051984552848702785,
+        -0.004505575667820474
+      ]
+    },
+    "dev": {
+      "groups": 27,
+      "logs": 8,
+      "baseline": 0.48582093246106195,
+      "model": 0.45688282820706555,
+      "difference": -0.02893810425399634,
+      "log_bootstrap95": [
+        -0.06788784079721812,
+        -0.00401773249955955
+      ]
+    },
+    "heldout": {
+      "groups": 30,
+      "logs": 15,
+      "baseline": 0.5171842584880514,
+      "model": 0.508226266942674,
+      "difference": -0.00895799154537752,
+      "log_bootstrap95": [
+        -0.05594352943616578,
+        0.04198030541967346
+      ]
+    }
+  }
+}

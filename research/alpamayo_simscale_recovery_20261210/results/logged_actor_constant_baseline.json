@@ -1,0 +1,44 @@
+{
+  "state": "passed",
+  "train_states": 1997,
+  "dev_states": 251,
+  "classes": {
+    "pedestrian": {
+      "train_constant_log_distance": 3.0500292778015137,
+      "dev_states": 238,
+      "dev_source_logs": 92,
+      "constant_log_mae": 0.5936474754091572,
+      "head_log_mae": 2.087824094696205,
+      "head_minus_constant": 1.494176619287048,
+      "log_bootstrap95": [
+        1.3778143552806983,
+        1.6038608443226106
+      ]
+    },
+    "bicycle": {
+      "train_constant_log_distance": 3.4906558990478516,
+      "dev_states": 79,
+      "dev_source_logs": 51,
+      "constant_log_mae": 0.4613428040395809,
+      "head_log_mae": 2.859211630459073,
+      "head_minus_constant": 2.3978688264194923,
+      "log_bootstrap95": [
+        2.2573489128458855,
+        2.5265352431268293
+      ]
+    },
+    "vehicle": {
+      "train_constant_log_distance": 2.2089285850524902,
+      "dev_states": 251,
+      "dev_source_logs": 93,
+      "constant_log_mae": 0.4387783455065047,
+      "head_log_mae": 1.3245878457073197,
+      "head_minus_constant": 0.885809500200815,
+      "log_bootstrap95": [
+        0.8249424255868216,
+        0.9460431506871566
+      ]
+    }
+  },
+  "scope": "per-class pooled training-slot median, evaluated with scene-weighted observed-only log1p-distance MAE; no visibility or causal claims"
+}

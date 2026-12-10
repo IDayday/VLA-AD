@@ -1,0 +1,46 @@
+{
+  "state": "passed",
+  "states": 512,
+  "source_logs": 103,
+  "oracle_q": 0.9841556346509606,
+  "changed_selection": 11,
+  "metrics": {
+    "selected_q": {
+      "control": 0.8956511437427253,
+      "component_delta": 0.8942822982789949,
+      "difference": -0.0013688454637303948,
+      "log_bootstrap95": [
+        -0.005281928644764084,
+        0.00081124092418523
+      ]
+    },
+    "safe": {
+      "control": 0.939453125,
+      "component_delta": 0.9375,
+      "difference": -0.001953125,
+      "log_bootstrap95": [
+        -0.005988023952095809,
+        0.0
+      ]
+    },
+    "missed_good": {
+      "control": 0.0859375,
+      "component_delta": 0.087890625,
+      "difference": 0.001953125,
+      "log_bootstrap95": [
+        0.0,
+        0.005988023952095809
+      ]
+    },
+    "missed_safe": {
+      "control": 0.048828125,
+      "component_delta": 0.05078125,
+      "difference": 0.001953125,
+      "log_bootstrap95": [
+        0.0,
+        0.005988023952095809
+      ]
+    }
+  },
+  "scope": "Recovery development states, source logs checked against all this run training pools, earlier source-pretraining exposure unknown; same 64 candidates and native single-frame labels, 0.8 threshold illustrative, no EC or closed-loop."
+}

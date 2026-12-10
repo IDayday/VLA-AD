@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpamayo恢复能力实验总结</title>
+
+<meta name="generator" content="ARIS render-html (dashboard, v1)">
+<meta name="aris:source-path" content="research/alpamayo_simscale_recovery_20261210/实验总结.md">
+<meta name="aris:source-sha256" content="18493d6b003582ba9c333c15dc39d4047a27e1235610a739af11c9f01971b29e">
+<meta name="aris:generated-at" content="2026-12-10 01:17 UTC">
+
+<!-- offline mode: MathJax + highlight.js skipped; math and code blocks render as plain text -->
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-card: #ffffff;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 32px 48px;
+}
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+header.hero h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+header.hero .byline strong { color: var(--ink); font-weight: 600; }
+header.hero .meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 12px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 16px 0 28px;
+}
+.grid.metrics { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.card .card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.card .card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  letter-spacing: -0.01em;
+}
+.card .card-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+.card.accent .card-value { color: var(--accent); }
+.card.good .card-value { color: var(--good); }
+.card.warn .card-value { color: var(--warn); }
+.card.bad .card-value { color: var(--bad); }
+
+h2 {
+  font-size: 20px;
+  margin: 32px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h3 { font-size: 16px; margin: 22px 0 8px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 14px; margin: 16px 0 6px; color: var(--ink); font-weight: 600; }
+
+p { margin: 8px 0; }
+ul, ol { padding-left: 20px; margin: 8px 0; }
+ul li, ol li { margin: 3px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 12px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 12px 16px !important;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 12px; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  letter-spacing: 0.02em;
+}
+.badge-good { background: var(--good-bg); color: var(--good); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-bad { background: var(--bad-bg); color: var(--bad); }
+.badge-info { background: var(--info-bg); color: var(--primary); }
+
+.callout {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 14px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 9px 13px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 8px 13px; }
+
+footer.aris-footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 600px) {
+  .shell { padding: 20px 16px; }
+  header.hero h1 { font-size: 22px; }
+  .card .card-value { font-size: 24px; }
+}
+@media print {
+  .shell { padding: 0; }
+  body { background: white; }
+  .card { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="hero">
+
+  <h1>Alpamayo恢复能力实验总结</h1>
+
+
+  <div class="meta">
+    <span><strong>Source:</strong> <code>research/alpamayo_simscale_recovery_20261210/实验总结.md</code></span>
+    <span><strong>SHA256:</strong> <code>18493d6b0035</code></span>
+    <span><strong>Rendered:</strong> 2026-12-10 01:17 UTC</span>
+
+  </div>
+</header>
+
+<h1 id="alpamayo-恢复能力研究实验与结论">Alpamayo 恢复能力研究：实验与结论</h1>
+<p><strong>截至 2026-12-10 UTC。状态：暂停开发与训练，保留检查点；数据下载按既有任务继续。</strong>目标是在不牺牲常规驾驶的前提下，利用 SimScale 恢复数据提高 Alpamayo-64 的候选生成和评分能力，使 NavHard 超过 55 分。当前未使用 NavHard 测试来源训练的探索性最佳为 <strong>48.940</strong>，起点 <strong>47.098</strong>，提高 <strong>1.842 分</strong>，仍未达到目标。NavHard 已反复用于实验选择，不能称为独立盲测；组合改变多种监督，不能把提升归因于某一项损失。</p>
+<h2 id="一问题与研究过程">一、问题与研究过程</h2>
+<p>NavHard 包含 450 个第一阶段状态和 5,462 个第二阶段状态，共 <strong>5,912 个状态</strong>；它们不是 5,912 条独立来源日志。第二阶段要求在前一计划到达后的状态重新规划，还涉及跨帧舒适性（EC）等指标。我们先比较固定候选的生成质量与实际选轨，再构建恢复数据、增加真实驾驶回放和时序监督，随后分析恢复数据的标注质量及同源真实—恢复配对，开展辅助任务与配对训练小实验。</p>
+<p>主要发现是<strong>漏选与候选不足同时存在</strong>。在一个 512 状态恢复开发子集里，源模型在 8 个状态没有单帧质量 ≥0.8 的候选，另有 42 个状态存在这样的候选但未选中；最高质量候选均分约 98.42、实际选中均分约 89.96。该子集不是 NavHard 的代表性随机样本，指标不含 EC。另一组 scorer 的 512 恢复状态中，32 个状态选中轨迹至少违反碰撞、可行驶区域、方向、红灯和 TTC 中一项；其中 26 个存在五项都通过的替代，6 个所有候选均至少违反一项。故应分别评价生成器覆盖与评分器错选；五项通过也不等于闭环安全。</p>
+<h2 id="二数据与实际使用量">二、数据与实际使用量</h2>
+<table><thead><tr><th>数据或训练范围</th><th>已核对的数量与限制</th></tr></thead><tbody><tr><td>SimScale 恢复元数据</td><td><strong>147,288 个恢复状态 token</strong>，对应 <strong>44,866 个不同原始基础 token、1,134 条原始日志</strong>；恢复变体不是独立原始场景。仅使用恢复型数据，未下载规划型数据。</td></tr><tr><td>历史数据</td><td>历史传感器和元数据 163 个文件约 <strong>1.39 TB</strong> 已下载。</td></tr><tr><td>未来传感器</td><td>145 个压缩文件、官方清单约 <strong>2.709 TB</strong>；2026-12-10 检查时已有 <strong>99 个、约 1.856 TB</strong> 的历史 SHA-256 收据与清单、当前文件大小相符，仍在下载；本次数量汇总没有重新哈希所有文件。</td></tr><tr><td>48.940 scorer 的实际暴露</td><td>训练实际访问 <strong>1,780 个不同恢复单帧状态、2,048 对不同时序恢复状态、1,356 个不同真实单帧状态、1,194 对真实时序状态</strong>。各池可重叠，不能相加为独立场景。</td></tr><tr><td>134k 联合训练第 2,000 步</td><td>生成器见过 <strong>64,000 个不同恢复状态</strong>；在线 scorer 监督 <strong>16,000 次抽取 / 14,614 个不同上下文</strong>。它不是完整两阶段真值。</td></tr><tr><td>43 分片恢复时序池</td><td>42,271 对已核验，排除开发来源后 <strong>34,675 对 / 943 条日志</strong>；最终一轮实际覆盖 34,675 对。</td></tr><tr><td>最新配对联合预实验</td><td>可用训练池 <strong>611 对 / 182 条来源日志</strong>，128 步；训练池规模不等于实际不同样本暴露。独立的开发对照为 48 个状态 / 48 条日志。</td></tr></tbody></table>
+<p>现有历史观测、专家轨迹、地图、路线、交通灯、目标框及部分未来轨迹可构造监督，但字段存在不代表全部可靠或可见。未来相机数据有助于相邻观测与训练期未来教师；它不能自动提供缺失的下一帧完整 8 点未来、所有候选的反事实未来或完整两阶段评分。开发划分按来源日志隔离本轮训练；源模型更早预训练暴露是否包含这些日志未知。</p>
+<h2 id="三主要完整-navhard-结果">三、主要完整 NavHard 结果</h2>
+<p>下表分数均为探索性结果；并非所有行是同预算或同初始化的严格对照。来源日志自助法区间反映当前测试集采样不确定性，不包括多次尝试和标签误差。</p>
+<table><thead><tr><th>模型或对照</th><th style="text-align:right">分数</th><th>结论</th></tr></thead><tbody><tr><td>原始基线</td><td style="text-align:right"><strong>47.098</strong></td><td>比较起点。</td></tr><tr><td>固定源生成器、恢复与真实单帧及相邻时序 scorer</td><td style="text-align:right"><strong>48.940</strong></td><td>未使用 NavHard 测试来源训练的当前探索最高；实际训练暴露见上表。</td></tr><tr><td>134k 联合生成器与 scorer，第 2,000 步</td><td style="text-align:right"><strong>46.381</strong></td><td>更多恢复数据及联合更新在该配置下没有提高完整分数，不能由此单独判断数据规模的作用。</td></tr><tr><td>64×64 两帧目标，同初始化同 731 步：普通 / 两帧目标</td><td style="text-align:right"><strong>46.810 / 47.609</strong></td><td>差 +0.799 分，95% 来源日志区间 [−0.210,+2.016]，跨零；均低于 48.940。</td></tr><tr><td>配对质量差，256 步普通 / 配对</td><td style="text-align:right"><strong>47.910 / 48.566</strong></td><td>差 +0.656 分，区间 [−0.043,+1.464]，尚不能确认稳定收益。</td></tr><tr><td>恢复困难选轨排序，128 步普通 / 定向</td><td style="text-align:right"><strong>48.940 / 47.746</strong></td><td>差 −1.194 分，区间 [−2.220,−0.110]；单帧定向排序并未改善综合两阶段分数。</td></tr><tr><td>43 分片同次训练第 986 / 2,168 步</td><td style="text-align:right"><strong>47.583 / 45.157</strong></td><td>后期下降 2.426 分，区间 [−4.418,−0.631]；训练步数与数据暴露同时改变，不能说更多数据导致下降。</td></tr></tbody></table>
+<p>另有<strong>使用 NavHard 测试来源训练的样本内诊断 56.051</strong>，收益主要集中在训练来源，未训练保留来源未确认收益；它不满足本研究的泛化目标，不能与 48.940 混为一谈。多个检查点来自同一次训练，不是独立重复。</p>
+<h2 id="四配对与辅助监督实验">四、配对与辅助监督实验</h2>
+<table><thead><tr><th>方法与设置</th><th>结果</th><th>判断</th></tr></thead><tbody><tr><td><strong>配对分项差</strong>：固定生成器，同源真实—恢复候选在世界坐标下近似匹配，两组均 128 步，仅开关分项差监督；训练池 611 对 / 182 日志。</td><td>135 对开发集选中质量 <strong>0.89841→0.89930</strong>，区间跨零；另 512 恢复开发状态为 <strong>0.89565→0.89428</strong>，差 −0.00137，区间 [−0.00528,+0.00081]；11 状态改选。</td><td>未证明稳定收益，不宜直接放大该配方。近似匹配的动作和动态交通不完全相同，差值不是纯粹的扰动因果效应。</td></tr><tr><td><strong>静态局部对应生成器</strong>：108 对训练、29 对开发；相同轨迹学习及保留损失，实验组加局部对应损失。</td><td>29 对恢复开发集分别重生成并实算 64 候选，实际选中质量 <strong>0.92572→0.92677</strong>，差 +0.00105，区间 [−0.000018,+0.00296]；事后最优均 <strong>0.94335</strong>。</td><td>名义投影未完成遮挡和真实可见性验证；局部匹配损失下降不等于规划收益。样本小，不含 EC。</td></tr><tr><td><strong>记录参与者距离辅助头</strong>：固定生成器、同起点，辅助损失权重 0 / 1，128 步。</td><td>251 个真实开发状态所选质量 <strong>0.937800→0.938366</strong>；512 恢复状态 <strong>0.892901→0.892447</strong>，差异区间均跨零。</td><td>此辅助头在行人、自行车、车辆记录距离预测上均落后于训练集常数基线；该具体配方未证明规划收益。</td></tr><tr><td><strong>联合 G/S 加配对质量差</strong>：同起点、同 611 对训练池和 128 步，配对质量差权重 0 / 0.5。</td><td>48 个来源隔离恢复状态，两组候选逐值一致，只有 <strong>1/48</strong> 状态改选；选中单帧质量 <strong>0.91372→0.91423</strong>，来源日志区间 [0,+0.00153]；五项门槛均为 <strong>44/48</strong>。</td><td>微小差异由一次改选产生，样本小、无 EC，不能认定稳定改善或声称生成器间有质量差异。详见<a href="results/joint_paired_native_dev48.json">原始聚合结果</a>。</td></tr></tbody></table>
+<p>联合预实验中两组均有 105 个允许的生成器张量和 123 个允许的 scorer 张量更新，视觉骨干特征冻结。scorer 使用源生成器缓存候选及对应标签，梯度没有经 scorer 传回生成器；因此它是同时更新两个模块，<strong>不是评分驱动的端到端生成训练</strong>。</p>
+<h2 id="五数据质量与方法边界">五、数据质量与方法边界</h2>
+<ul><li>对按轮分层随机抽取的 1,000 条恢复日志，当前和未来 8 帧共 9,000 帧标注未见 pedestrian 或 bicycle；不能推断全量如此，更不能把缺失当作“场景中没有行人”。相比之下，抽样 NavHard 第二阶段的扩展未来中有大量行人标注。这是监督覆盖差异，不足以单独证明分数退化的原因。</li><li>上述抽样的 63,551 个当前标注目标中，1,729 个原始平面速度超过 100 m/s，存在与相邻位移不一致的异常尾部。根因未确定；少数固定候选敏感性检查观察到不同程度的参考轨迹或交通运动变化，不能据此推断整体分数影响，也不能未经验证地修正真值。</li><li>真实日志或恢复日志的记录未来只对应已经执行的行为。不能拿它当作任意未执行候选的反应式未来；缺少标签时应使用未知掩码。旧生成器的候选标签、查询和新生成器候选不能混用，必须重生成并校验轨迹哈希。</li><li>第 2,168 步 scorer 的训练损失较早期下降，但 NavHard 分数下降；原因尚未查明。不同规模数据池、步数、采样和初始化并未完全控制，现有实验不能证明“数据越多分数越高”，也不能证明更多数据必然有害。</li></ul>
+<h2 id="六文献启发与可验证方向">六、文献启发与可验证方向</h2>
+<p><a href="https://arxiv.org/abs/2511.23369">SimScale</a> 的真实与恢复数据共同训练提示保留真实回放；<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/3f81490ec61d3bb78f8f55070c661f2b-Abstract-Conference.html">RAP</a> 使用视图表征对齐，但我们的跨位姿配对并不等同其真实—栅格视图；<a href="https://arxiv.org/abs/2605.15120">CLOVER</a> 区分候选覆盖和评分，并表明扩大候选多样性可能引入低分尾部；<a href="https://arxiv.org/abs/2609.36438">World4Scorer</a> 以各候选仿真后果监督评分，用实际执行轨迹的记录未来锚定表征。</p>
+<p>可供恢复研究时评估的统一方向是：对同源真实—恢复状态只对齐可证实的静态结构，保留自车位姿与动态交通差异；联合学习候选生成和候选分项，随后固定 G，针对其新候选重新仿真并训练 S；在有效掩码下探索实际执行未来、地图和参与者辅助任务，并通过真实回放保持常规能力。这些是<strong>待验证假设</strong>，相关思想已有文献基础，不能直接宣称创新。当前开发已暂停，不自动启动上述实验。</p>
+<h2 id="七暂停状态与材料">七、暂停状态与材料</h2>
+<p>已停止旧联合训练并保存可恢复状态：<code>joint60k_online</code> 第 <strong>4,645</strong> 步、<code>joint134k_trust45_online</code> 第 <strong>2,846</strong> 步。一个此前排队的生成器任务在停训后自动启动，已保存并于第 <strong>641</strong> 步停止；相关后续训练派发器已暂停。新生成器 256 个训练状态的候选和查询已准备，但未标注或用于后续 scorer 训练。未来传感器下载继续；未把正在下载或准备中的数据计作训练收益。</p>
+<p>本目录包含精炼聚合结果、核心训练与审计代码、方法及详细过程报告；不包含原始数据、权重、逐场景记录或大型日志。代码来自实际实验快照，依赖本地 NAVSIM / nuPlan、DriveVLA-M0、缓存特征、SimScale 数据和原生仿真上下文，以及脚本内记录的绝对路径；<strong>仅凭本仓库不能一键复现实验</strong>。各结果的统计单位与限制以本报告及聚合文件为准。</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source <code>research/alpamayo_simscale_recovery_20261210/实验总结.md</code> ·
+  SHA256 <code>18493d6b0035</code> ·
+  generated at 2026-12-10 01:17 UTC.
+  Edit the source Markdown / JSON, then re-render.
+</footer>
+
+</div>
+</body>
+</html>

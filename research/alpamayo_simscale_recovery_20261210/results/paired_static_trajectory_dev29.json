@@ -1,0 +1,129 @@
+{
+  "state": "passed",
+  "smoke": false,
+  "pairs": 29,
+  "source_logs": 29,
+  "metrics": {
+    "recovery_min_ade": {
+      "source": 0.3760662715832557,
+      "control": 0.3807930915362977,
+      "static_local": 0.38767755103602863,
+      "static_minus_control": 0.006884459499730955,
+      "source_log_bootstrap95": [
+        -0.0034092562798024666,
+        0.01861337486379172
+      ]
+    },
+    "recovery_winner_fde": {
+      "source": 0.8563880314176396,
+      "control": 0.8543722981848331,
+      "static_local": 0.8551060711169928,
+      "static_minus_control": 0.0007337729321596564,
+      "source_log_bootstrap95": [
+        -0.023806367882966542,
+        0.025553299451339835
+      ]
+    },
+    "recovery_selected_ade": {
+      "source": 1.8581332729802253,
+      "control": 1.9140540191382902,
+      "static_local": 1.892187653965856,
+      "static_minus_control": -0.021866365172434152,
+      "source_log_bootstrap95": [
+        -0.06470054394114541,
+        0.00508562900205755
+      ]
+    },
+    "recovery_endpoint_spread": {
+      "source": 5.3210100634344695,
+      "control": 5.2642596672321185,
+      "static_local": 5.249424441107388,
+      "static_minus_control": -0.014835226124730604,
+      "source_log_bootstrap95": [
+        -0.020351851603080486,
+        -0.009040505721651276
+      ]
+    },
+    "real_min_ade": {
+      "source": 0.27373844289782334,
+      "control": 0.289246124062608,
+      "static_local": 0.29659671941479027,
+      "static_minus_control": 0.007350595352182347,
+      "source_log_bootstrap95": [
+        -0.0025904889534840254,
+        0.01772008686825489
+      ]
+    },
+    "real_winner_fde": {
+      "source": 0.5753874708948165,
+      "control": 0.6102616378899381,
+      "static_local": 0.6368908691812527,
+      "static_minus_control": 0.026629231291314587,
+      "source_log_bootstrap95": [
+        -0.0012847368675266604,
+        0.05626267858965726
+      ]
+    },
+    "real_selected_ade": {
+      "source": 1.0136253373177788,
+      "control": 0.9394387249230481,
+      "static_local": 0.9231477356329075,
+      "static_minus_control": -0.016290989290140584,
+      "source_log_bootstrap95": [
+        -0.052838438420007974,
+        0.010750405665959108
+      ]
+    },
+    "real_endpoint_spread": {
+      "source": 4.491337932389358,
+      "control": 4.478583064572565,
+      "static_local": 4.468149645575162,
+      "static_minus_control": -0.01043341899740285,
+      "source_log_bootstrap95": [
+        -0.02071615642514722,
+        -0.00029830727083930366
+      ]
+    },
+    "common_readout_accuracy": {
+      "source": 0.6102441903846018,
+      "control": 0.6269369808764294,
+      "static_local": 0.6400247550216215,
+      "static_minus_control": 0.013087774145192113,
+      "source_log_bootstrap95": [
+        -0.01379310262614283,
+        0.04623824563519708
+      ]
+    },
+    "own_readout_accuracy": {
+      "source": 0.6102441903846018,
+      "control": 0.6269369808764294,
+      "static_local": 0.6582809702075761,
+      "static_minus_control": 0.031343989331146765,
+      "source_log_bootstrap95": [
+        -0.014994471956943641,
+        0.09013390571906647
+      ]
+    },
+    "common_readout_loss": {
+      "source": 0.6384352774455629,
+      "control": 0.637216802301078,
+      "static_local": 0.6288410384079506,
+      "static_minus_control": -0.008375763893127441,
+      "source_log_bootstrap95": [
+        -0.011931722277197345,
+        -0.004887376520140418
+      ]
+    },
+    "own_readout_loss": {
+      "source": 0.6384352774455629,
+      "control": 0.637216802301078,
+      "static_local": 0.6064661278806883,
+      "static_minus_control": -0.030750674420389635,
+      "source_log_bootstrap95": [
+        -0.04509576872504991,
+        -0.017364938608531298
+      ]
+    }
+  },
+  "scope": "29 pair-dev logs excluded from this pilot gradients; source checkpoint may have seen logs, nominal correspondence ignores visibility; minADE/FDE use recorded experts and are not safety, native score or NavHard"
+}
