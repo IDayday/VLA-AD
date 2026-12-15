@@ -1,0 +1,142 @@
+{
+  "pool": "/mnt/workspace/compute-pool/pools/main",
+  "tasks": [
+    {
+      "id": "edge1210-s6-own-new-nodes-e02-04-v1-r1",
+      "argv": [
+        "/mnt/workspace/compute-pool/bin/pool",
+        "submit",
+        "--id",
+        "edge1210-s6-own-new-nodes-e02-04-v1-r1",
+        "--group",
+        "edge1210-s6-own-new-nodes-e02-04-v1",
+        "--priority",
+        "-1100",
+        "--exclusive",
+        "--gpus",
+        "16",
+        "--cpus",
+        "160",
+        "--mem-gb",
+        "1250",
+        "--cwd",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6",
+        "--label",
+        "mode=production",
+        "--require-path",
+        "/dev/shm/edge1210-stage6-dlc1lm9slngzahc4-master-0",
+        "--require-status",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/start.json=PASS",
+        "--env",
+        "STAGE5_TRANSPORT=rdma-host",
+        "--env",
+        "STAGE5_STAGED_ALLREDUCE=1",
+        "--env",
+        "PCCL_ALGO=Ring",
+        "--env",
+        "PCCL_PROTO=Simple",
+        "--timeout-seconds",
+        "43200",
+        "--stall-seconds",
+        "1800",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_node_v2.py",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_train_v2.sh",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_train_v2.py",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/epoch_only_audit.py",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/campaign_audit_v2.py",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/checkpoint_stage6.py",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_joint.py",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_data.py",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/environment.sh",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/config/formal.yaml",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/cluster.json",
+        "--code",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/roster-accepted.json",
+        "--",
+        "/bin/bash",
+        "-c",
+        "source \"$1\"\nexec \"$PY\" -B \"$2\" formal \"$3\" \"$4\"",
+        "handoff",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/environment.sh",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_node_v2.py",
+        "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1",
+        "1"
+      ]
+    }
+  ],
+  "receipt": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/records/node-rotation/own-new-nodes-e02-04-v1/submitted-r1.json",
+  "results": [
+    {
+      "schema": 1,
+      "id": "edge1210-s6-own-new-nodes-e02-04-v1-r1",
+      "group": "edge1210-s6-own-new-nodes-e02-04-v1",
+      "priority": -1100,
+      "submitted": "2026-12-12T17:46:13.400125+00:00",
+      "submitted_ns": 1797097573400141231,
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"\nexec \"$PY\" -B \"$2\" formal \"$3\" \"$4\"",
+        "handoff",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/environment.sh",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_node_v2.py",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1",
+        "1"
+      ],
+      "cwd": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6",
+      "resources": {
+        "gpus": 16,
+        "cpus": 160,
+        "memory_gb": 1250.0
+      },
+      "environment": {
+        "STAGE5_TRANSPORT": "rdma-host",
+        "STAGE5_STAGED_ALLREDUCE": "1",
+        "PCCL_ALGO": "Ring",
+        "PCCL_PROTO": "Simple"
+      },
+      "after": [],
+      "requires_status": [
+        {
+          "path": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/start.json",
+          "status": "PASS"
+        }
+      ],
+      "labels": {
+        "mode": "production"
+      },
+      "required_paths": [
+        "/dev/shm/edge1210-stage6-dlc1lm9slngzahc4-master-0"
+      ],
+      "code_files": {
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_data.py": "df541699c0421d73279038d3ba85cdc9ca85bc44de724494e183af603dec003a",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/cluster.json": "52ff2f3e8607b17ede3ff96a1ca0d0decdb49bc8664182c5c236beb747185195",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/campaign_audit_v2.py": "e9da813ce92a0d38110661fb3cbe6f4663965134c833084c46bd8dc0ccb5b632",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/epoch_only_audit.py": "70cc51e79795ca84186496444c5ff66c0071ee8ed86ec1ba6948acbd06bb6c77",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_node_v2.py": "ea5422730419226f3822e9db793fccbc0be5da1a1a6760b9f0898c30771c94e2",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/checkpoint_stage6.py": "8c37c3808cd870db3b634fcca603ddbfacfd8aabd2cc1bcec63b8efbacd7502a",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/environment.sh": "6caa7e85f42468db79a0c4654e1d581e4c9cb606d34ae13078bf8ed30af5d474",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_train_v2.py": "1fdb70a7d2f53a5ac0773763a0a750b800158654e06844bd1f66ffae99a83271",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_train_v2.sh": "df41cb7ad94d1c17d9650de9a856d681a2e83fa89583bbabcf69081b3449905e",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_joint.py": "00378b408f418c1b1c82304394e0b4df987092fbb84517a1681b3351c4647e28",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/roster-accepted.json": "c664a28632b6517759200e0bc6e34fc7ebfbdf7a4a26c3a2600fc78e09aa0ff0",
+        "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/own-new-nodes-e02-04-v1/config/formal.yaml": "ce435dc96396636caf18a73c141a63418b65c2b20fcca3ce6b6cffd6294d0f78"
+      },
+      "exclusive": true,
+      "stall_seconds": 1800.0,
+      "timeout_seconds": 43200.0,
+      "allow_idle_fill": true
+    }
+  ]
+}

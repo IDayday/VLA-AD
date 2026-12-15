@@ -1,0 +1,1739 @@
+{
+  "arms": [
+    "bb",
+    "ba",
+    "anchored",
+    "bba"
+  ],
+  "convergence_threshold": 1e-06,
+  "created_utc": "2026-12-01T21:34:36.815927+00:00",
+  "eligible": "Pair t,t+1 has two t>=2 BB states with forward speed >0.5 m/s and identifiable steering. t+2 must exist to recover the recorded acceleration at both decisions. Terminal commands and the first two decisions are excluded.",
+  "endpoint": "BA matches the original four-second HUGSIM crossing with tangent completion. BBA uses the same normalized pace as the registered own-range transplant.",
+  "estimand": "Mean absolute difference in counterfactual first commanded acceleration across pair / 0.25 s, first average within reconstruction then across reconstructions. BB, BA, anchored and BBA all reuse the same two saved RL-visited states and simultaneous head outputs.",
+  "hash_salt": "h81-bb-first-command-hashed-pairs-v1",
+  "minimum_speed_m_s_exclusive": 0.5,
+  "pairs_limit_per_reconstruction": 4,
+  "rows": [
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 2.3869795029440866e-15,
+        "max_steer_error_vs_displacement_rad": 2.804828851815655e-13,
+        "max_velocity_error_m_s": 2.930988785010413e-14,
+        "steering_displacement_checks": 148
+      },
+      "domain": "kitti360",
+      "eligible_steps": 146,
+      "excluded_reason": null,
+      "frames": 150,
+      "reconstruction": "kitti360/0000_10320_10520",
+      "scene": "kitti360/scene-10320_10520-easy-00",
+      "selected_steps": [
+        8,
+        22,
+        92,
+        145
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-10320_10520-easy-00/20261122/bb/attempt-31c413b0041e4f0ba9ce082583182346"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.6653345369377348e-15,
+        "max_steer_error_vs_displacement_rad": 6.919465000976288e-14,
+        "max_velocity_error_m_s": 5.551115123125783e-14,
+        "steering_displacement_checks": 235
+      },
+      "domain": "kitti360",
+      "eligible_steps": 233,
+      "excluded_reason": null,
+      "frames": 250,
+      "reconstruction": "kitti360/0000_10520_10720",
+      "scene": "kitti360/scene-10520_10720-easy-00",
+      "selected_steps": [
+        25,
+        29,
+        64,
+        213
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-10520_10720-easy-00/20261122/bb/attempt-0a5368632ed04aeb989fe680e4532eb5"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.3306690738754696e-16,
+        "max_steer_error_vs_displacement_rad": 3.0531133177191805e-15,
+        "max_velocity_error_m_s": 8.881784197001252e-16,
+        "steering_displacement_checks": 12
+      },
+      "domain": "kitti360",
+      "eligible_steps": 10,
+      "excluded_reason": null,
+      "frames": 14,
+      "reconstruction": "kitti360/0000_10720_10920",
+      "scene": "kitti360/scene-10720_10920-extreme-00",
+      "selected_steps": [
+        6,
+        7,
+        8,
+        11
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-10720_10920-extreme-00/20261122/bb/attempt-c30cd7beb9cf43859d364a98795d9d3e"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.219646771412954e-15,
+        "max_steer_error_vs_displacement_rad": 1.8055001937966608e-14,
+        "max_velocity_error_m_s": 2.4868995751603507e-14,
+        "steering_displacement_checks": 76
+      },
+      "domain": "kitti360",
+      "eligible_steps": 74,
+      "excluded_reason": null,
+      "frames": 78,
+      "reconstruction": "kitti360/0000_1126_1326",
+      "scene": "kitti360/scene-1126_1326-medium-00",
+      "selected_steps": [
+        8,
+        9,
+        18,
+        25
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-1126_1326-medium-00/20261122/bb/attempt-2cfb51f41d7d4767af5b13bf6a81f9cb"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 4.7253867485608225e-15,
+        "max_velocity_error_m_s": 1.3322676295501878e-14,
+        "steering_displacement_checks": 69
+      },
+      "domain": "kitti360",
+      "eligible_steps": 67,
+      "excluded_reason": null,
+      "frames": 71,
+      "reconstruction": "kitti360/0000_1290_1490",
+      "scene": "kitti360/scene-1290_1490-easy-00",
+      "selected_steps": [
+        2,
+        17,
+        18,
+        58
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-1290_1490-easy-00/20261122/bb/attempt-16ac01713d344487b9406539d839f78e"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.3322676295501878e-13,
+        "max_velocity_error_m_s": 5.5289106626332796e-14,
+        "steering_displacement_checks": 140
+      },
+      "domain": "kitti360",
+      "eligible_steps": 138,
+      "excluded_reason": null,
+      "frames": 142,
+      "reconstruction": "kitti360/0000_1560_1760",
+      "scene": "kitti360/scene-1560_1760-medium-00",
+      "selected_steps": [
+        23,
+        65,
+        84,
+        131
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-1560_1760-medium-00/20261122/bb/attempt-fa0a6de1149842b0a98372c02524241f"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.1086244689504383e-15,
+        "max_steer_error_vs_displacement_rad": 7.605027718682322e-15,
+        "max_velocity_error_m_s": 1.4210854715202004e-14,
+        "steering_displacement_checks": 54
+      },
+      "domain": "kitti360",
+      "eligible_steps": 52,
+      "excluded_reason": null,
+      "frames": 56,
+      "reconstruction": "kitti360/0000_1820_2020",
+      "scene": "kitti360/scene-1820_2020-medium-01",
+      "selected_steps": [
+        9,
+        12,
+        20,
+        43
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-1820_2020-medium-01/20261122/bb/attempt-0fbcc3032a05424b826d1f9f1f5992e5"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 8.372469384454462e-14,
+        "max_velocity_error_m_s": 4.440892098500626e-14,
+        "steering_displacement_checks": 143
+      },
+      "domain": "kitti360",
+      "eligible_steps": 141,
+      "excluded_reason": null,
+      "frames": 150,
+      "reconstruction": "kitti360/0000_250_450",
+      "scene": "kitti360/scene-250_450-easy-00",
+      "selected_steps": [
+        101,
+        108,
+        118,
+        138
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-250_450-easy-00/20261122/bb/attempt-7ab7bcb8eacd4aedb29b4c68ef1dab9a"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 2.831068712794149e-15,
+        "max_velocity_error_m_s": 3.1086244689504383e-15,
+        "steering_displacement_checks": 20
+      },
+      "domain": "kitti360",
+      "eligible_steps": 18,
+      "excluded_reason": null,
+      "frames": 22,
+      "reconstruction": "kitti360/0000_2510_2710",
+      "scene": "kitti360/scene-2510_2710-hard-00",
+      "selected_steps": [
+        8,
+        13,
+        16,
+        18
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-2510_2710-hard-00/20261122/bb/attempt-4e6ec62dbff643f7bc289827b639888e"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 2.0556473190325164e-15,
+        "max_velocity_error_m_s": 1.3322676295501878e-15,
+        "steering_displacement_checks": 11
+      },
+      "domain": "kitti360",
+      "eligible_steps": 9,
+      "excluded_reason": null,
+      "frames": 13,
+      "reconstruction": "kitti360/0000_2800_3000",
+      "scene": "kitti360/scene-2800_3000-extreme-00",
+      "selected_steps": [
+        3,
+        4,
+        6,
+        10
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-2800_3000-extreme-00/20261122/bb/attempt-5fb66f79f2f840ecb26e46dddaf91d95"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 4.510281037539698e-16,
+        "max_velocity_error_m_s": 5.329070518200751e-15,
+        "steering_displacement_checks": 23
+      },
+      "domain": "kitti360",
+      "eligible_steps": 21,
+      "excluded_reason": null,
+      "frames": 25,
+      "reconstruction": "kitti360/0000_3000_3200",
+      "scene": "kitti360/scene-3000_3200-medium-00",
+      "selected_steps": [
+        2,
+        3,
+        13,
+        20
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-3000_3200-medium-00/20261122/bb/attempt-8d6c45baac2a4623b14083065e5065f9"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 9.992007221626409e-16,
+        "max_steer_error_vs_displacement_rad": 5.377642775528102e-16,
+        "max_velocity_error_m_s": 3.1086244689504383e-15,
+        "steering_displacement_checks": 17
+      },
+      "domain": "kitti360",
+      "eligible_steps": 15,
+      "excluded_reason": null,
+      "frames": 19,
+      "reconstruction": "kitti360/0000_3200_3400",
+      "scene": "kitti360/scene-3200_3400-hard-00",
+      "selected_steps": [
+        7,
+        10,
+        11,
+        14
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-3200_3400-hard-00/20261122/bb/attempt-535738de04894206a83cbad97d3bead8"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7208456881689926e-15,
+        "max_steer_error_vs_displacement_rad": 1.6209256159527285e-14,
+        "max_velocity_error_m_s": 2.708944180085382e-14,
+        "steering_displacement_checks": 144
+      },
+      "domain": "kitti360",
+      "eligible_steps": 142,
+      "excluded_reason": null,
+      "frames": 146,
+      "reconstruction": "kitti360/0000_3400_3600",
+      "scene": "kitti360/scene-3400_3600-hard-00",
+      "selected_steps": [
+        11,
+        31,
+        62,
+        85
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-3400_3600-hard-00/20261122/bb/attempt-60a181b8aed7454987bb5f06cd0c4368"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.1086244689504383e-15,
+        "max_steer_error_vs_displacement_rad": 8.116840533034519e-13,
+        "max_velocity_error_m_s": 2.7977620220553945e-14,
+        "steering_displacement_checks": 62
+      },
+      "domain": "kitti360",
+      "eligible_steps": 61,
+      "excluded_reason": null,
+      "frames": 117,
+      "reconstruction": "kitti360/0000_3600_3800",
+      "scene": "kitti360/scene-3600_3800-easy-00",
+      "selected_steps": [
+        4,
+        34,
+        50,
+        51
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-3600_3800-easy-00/20261122/bb/attempt-835e66c24799458d9f93d43331f46058"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 5.412337245047638e-15,
+        "max_velocity_error_m_s": 2.6645352591003757e-15,
+        "steering_displacement_checks": 28
+      },
+      "domain": "kitti360",
+      "eligible_steps": 26,
+      "excluded_reason": null,
+      "frames": 30,
+      "reconstruction": "kitti360/0000_4480_4680",
+      "scene": "kitti360/scene-4480_4680-medium-01",
+      "selected_steps": [
+        2,
+        4,
+        11,
+        15
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-4480_4680-medium-01/20261122/bb/attempt-949d5abd38644cd7bb3c749e6f0281b9"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 4.2327252813834093e-16,
+        "max_steer_error_vs_displacement_rad": 5.68295410730002e-15,
+        "max_velocity_error_m_s": 3.1086244689504383e-15,
+        "steering_displacement_checks": 23
+      },
+      "domain": "kitti360",
+      "eligible_steps": 21,
+      "excluded_reason": null,
+      "frames": 25,
+      "reconstruction": "kitti360/0000_5240_5440",
+      "scene": "kitti360/scene-5240_5440-hard-00",
+      "selected_steps": [
+        3,
+        8,
+        10,
+        12
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-5240_5440-hard-00/20261122/bb/attempt-73b4805a49d0478cb72c7f4cbf453ac5"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 2.220446049250313e-15,
+        "max_steer_error_vs_displacement_rad": 2.498001805406602e-16,
+        "max_velocity_error_m_s": 5.329070518200751e-15,
+        "steering_displacement_checks": 19
+      },
+      "domain": "kitti360",
+      "eligible_steps": 17,
+      "excluded_reason": null,
+      "frames": 21,
+      "reconstruction": "kitti360/0000_570_770",
+      "scene": "kitti360/scene-570_770-extreme-00",
+      "selected_steps": [
+        4,
+        9,
+        16,
+        18
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-570_770-extreme-00/20261122/bb/attempt-3a44e5d96c7444e79b5f4f1c7763efa9"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 2.5977484052752686e-16,
+        "max_velocity_error_m_s": 3.552713678800501e-15,
+        "steering_displacement_checks": 23
+      },
+      "domain": "kitti360",
+      "eligible_steps": 21,
+      "excluded_reason": null,
+      "frames": 25,
+      "reconstruction": "kitti360/0000_5980_6180",
+      "scene": "kitti360/scene-5980_6180-medium-01",
+      "selected_steps": [
+        5,
+        8,
+        14,
+        18
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-5980_6180-medium-01/20261122/bb/attempt-828f15fd66bf47c49e026c0b99d0c397"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 4.355127369848333e-13,
+        "max_velocity_error_m_s": 1.4210854715202004e-14,
+        "steering_displacement_checks": 52
+      },
+      "domain": "kitti360",
+      "eligible_steps": 50,
+      "excluded_reason": null,
+      "frames": 154,
+      "reconstruction": "kitti360/0000_6180_6380",
+      "scene": "kitti360/scene-6180_6380-medium-00",
+      "selected_steps": [
+        6,
+        10,
+        33,
+        41
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-6180_6380-medium-00/20261122/bb/attempt-cea3d5df9ec5475a82d39811f6b238c3"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.885780586188048e-16,
+        "max_steer_error_vs_displacement_rad": 1.0408340855860843e-17,
+        "max_velocity_error_m_s": 8.881784197001252e-16,
+        "steering_displacement_checks": 4
+      },
+      "domain": "kitti360",
+      "eligible_steps": 2,
+      "excluded_reason": null,
+      "frames": 6,
+      "reconstruction": "kitti360/0000_6380_6580",
+      "scene": "kitti360/scene-6380_6580-medium-01",
+      "selected_steps": [
+        2,
+        3
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-6380_6580-medium-01/20261122/bb/attempt-787362e092f2459897c2f89e371f040d"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 7.771561172376096e-16,
+        "max_steer_error_vs_displacement_rad": 8.326672684688674e-17,
+        "max_velocity_error_m_s": 2.220446049250313e-15,
+        "steering_displacement_checks": 16
+      },
+      "domain": "kitti360",
+      "eligible_steps": 14,
+      "excluded_reason": null,
+      "frames": 18,
+      "reconstruction": "kitti360/0000_6580_6780",
+      "scene": "kitti360/scene-6580_6780-hard-00",
+      "selected_steps": [
+        5,
+        7,
+        12,
+        13
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-6580_6780-hard-00/20261122/bb/attempt-1918c3a0d17642d1b91b2ca479a1e351"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 2.220446049250313e-15,
+        "max_steer_error_vs_displacement_rad": 4.186234692227231e-14,
+        "max_velocity_error_m_s": 2.7533531010703882e-14,
+        "steering_displacement_checks": 92
+      },
+      "domain": "kitti360",
+      "eligible_steps": 90,
+      "excluded_reason": null,
+      "frames": 94,
+      "reconstruction": "kitti360/0000_770_970",
+      "scene": "kitti360/scene-770_970-medium-01",
+      "selected_steps": [
+        51,
+        55,
+        60,
+        61
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-770_970-medium-01/20261122/bb/attempt-268b475c8feb41199393c1b6ef0003fb"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.1561585022690224e-13,
+        "max_velocity_error_m_s": 5.684341886080802e-14,
+        "steering_displacement_checks": 191
+      },
+      "domain": "kitti360",
+      "eligible_steps": 189,
+      "excluded_reason": null,
+      "frames": 201,
+      "reconstruction": "kitti360/0000_8240_8440",
+      "scene": "kitti360/scene-8240_8440-easy-00",
+      "selected_steps": [
+        11,
+        123,
+        140,
+        143
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-8240_8440-easy-00/20261122/bb/attempt-030346d43fa94f2e97e1bfa5811ded9e"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 6.661338147750939e-16,
+        "max_steer_error_vs_displacement_rad": 1.1102230246251565e-16,
+        "max_velocity_error_m_s": 1.7763568394002505e-15,
+        "steering_displacement_checks": 16
+      },
+      "domain": "kitti360",
+      "eligible_steps": 14,
+      "excluded_reason": null,
+      "frames": 18,
+      "reconstruction": "kitti360/0000_8440_8640",
+      "scene": "kitti360/scene-8440_8640-extreme-00",
+      "selected_steps": [
+        6,
+        9,
+        13,
+        15
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-8440_8640-extreme-00/20261122/bb/attempt-b2db42746c414d78835e8181dd6ef3f2"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 4.40619762898109e-16,
+        "max_steer_error_vs_displacement_rad": 4.3576253716537394e-14,
+        "max_velocity_error_m_s": 2.1094237467877974e-15,
+        "steering_displacement_checks": 41
+      },
+      "domain": "kitti360",
+      "eligible_steps": 40,
+      "excluded_reason": null,
+      "frames": 279,
+      "reconstruction": "kitti360/0000_8880_9072",
+      "scene": "kitti360/scene-8880_9072-medium-00",
+      "selected_steps": [
+        19,
+        26,
+        203,
+        212
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-8880_9072-medium-00/20261122/bb/attempt-e19f5030015d4fa5bb5222a30c2674aa"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 4.440892098500626e-16,
+        "max_steer_error_vs_displacement_rad": 3.3029134982598407e-15,
+        "max_velocity_error_m_s": 3.1086244689504383e-15,
+        "steering_displacement_checks": 9
+      },
+      "domain": "kitti360",
+      "eligible_steps": 7,
+      "excluded_reason": null,
+      "frames": 11,
+      "reconstruction": "kitti360/0000_9540_9720",
+      "scene": "kitti360/scene-9540_9720-extreme-00",
+      "selected_steps": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/kitti360/scene-9540_9720-extreme-00/20261122/bb/attempt-d491c829dda24f549c0350781c2cff93"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 7.771561172376096e-16,
+        "max_steer_error_vs_displacement_rad": 2.0348306373207947e-15,
+        "max_velocity_error_m_s": 2.9976021664879227e-15,
+        "steering_displacement_checks": 18
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 16,
+      "excluded_reason": null,
+      "frames": 20,
+      "reconstruction": "nuscenes/scene-0013",
+      "scene": "nuscenes/scene-0013-hard-00",
+      "selected_steps": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0013-hard-00/20261122/bb/attempt-68207665fa294d3599cd0cdc062cd681"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 7.159550730051478e-14,
+        "max_velocity_error_m_s": 2.930988785010413e-14,
+        "steering_displacement_checks": 97
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 95,
+      "excluded_reason": null,
+      "frames": 99,
+      "reconstruction": "nuscenes/scene-0038",
+      "scene": "nuscenes/scene-0038-extreme-00",
+      "selected_steps": [
+        49,
+        55,
+        66,
+        88
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0038-extreme-00/20261122/bb/attempt-3d283f08d52d4d6bb5d708e5f1b72cbc"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.1086244689504383e-15,
+        "max_steer_error_vs_displacement_rad": 4.996003610813204e-16,
+        "max_velocity_error_m_s": 7.105427357601002e-15,
+        "steering_displacement_checks": 21
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 19,
+      "excluded_reason": null,
+      "frames": 23,
+      "reconstruction": "nuscenes/scene-0041",
+      "scene": "nuscenes/scene-0041-medium-01",
+      "selected_steps": [
+        3,
+        4,
+        13,
+        20
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0041-medium-01/20261122/bb/attempt-45abcc73a43e4713b26556e1287cd05f"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.6653345369377348e-16,
+        "max_velocity_error_m_s": 6.217248937900877e-15,
+        "steering_displacement_checks": 20
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 18,
+      "excluded_reason": null,
+      "frames": 22,
+      "reconstruction": "nuscenes/scene-0051",
+      "scene": "nuscenes/scene-0051-hard-00",
+      "selected_steps": [
+        3,
+        5,
+        13,
+        17
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0051-hard-00/20261122/bb/attempt-a3b09cfe9c88400d88eb074e99c370f6"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 4.975262823253557e-14,
+        "max_velocity_error_m_s": 2.5757174171303632e-14,
+        "steering_displacement_checks": 85
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 83,
+      "excluded_reason": null,
+      "frames": 87,
+      "reconstruction": "nuscenes/scene-0062",
+      "scene": "nuscenes/scene-0062-hard-00",
+      "selected_steps": [
+        22,
+        70,
+        75,
+        78
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0062-hard-00/20261122/bb/attempt-70826fdb75514db8ae62edbf1540b2db"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.033895191682177e-15,
+        "max_velocity_error_m_s": 1.4210854715202004e-14,
+        "steering_displacement_checks": 42
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 40,
+      "excluded_reason": null,
+      "frames": 44,
+      "reconstruction": "nuscenes/scene-0064",
+      "scene": "nuscenes/scene-0064-medium-01",
+      "selected_steps": [
+        27,
+        30,
+        31,
+        40
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0064-medium-01/20261122/bb/attempt-a33c86fad2974225ad28b915abdb7feb"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.0408340855860843e-16,
+        "max_velocity_error_m_s": 6.217248937900877e-15,
+        "steering_displacement_checks": 23
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 21,
+      "excluded_reason": null,
+      "frames": 25,
+      "reconstruction": "nuscenes/scene-0071",
+      "scene": "nuscenes/scene-0071-extreme-00",
+      "selected_steps": [
+        8,
+        9,
+        10,
+        14
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0071-extreme-00/20261122/bb/attempt-2b800b73f8c04f71b9fc61c2ce125a4e"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.4224732503009818e-16,
+        "max_velocity_error_m_s": 3.552713678800501e-15,
+        "steering_displacement_checks": 16
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 14,
+      "excluded_reason": null,
+      "frames": 18,
+      "reconstruction": "nuscenes/scene-0138",
+      "scene": "nuscenes/scene-0138-extreme-00",
+      "selected_steps": [
+        7,
+        8,
+        10,
+        13
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0138-extreme-00/20261122/bb/attempt-4567cbb3ea384aa689645b017ed5384c"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.497202527569243e-15,
+        "max_steer_error_vs_displacement_rad": 2.3546702782040185e-15,
+        "max_velocity_error_m_s": 2.6645352591003757e-14,
+        "steering_displacement_checks": 81
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 79,
+      "excluded_reason": null,
+      "frames": 83,
+      "reconstruction": "nuscenes/scene-0166",
+      "scene": "nuscenes/scene-0166-medium-01",
+      "selected_steps": [
+        46,
+        53,
+        63,
+        78
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0166-medium-01/20261122/bb/attempt-fe564ad2f1634aa695074eb3f7f05b30"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.469446951953614e-15,
+        "max_steer_error_vs_displacement_rad": 3.098714861093921e-14,
+        "max_velocity_error_m_s": 4.973799150320701e-14,
+        "steering_displacement_checks": 85
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 83,
+      "excluded_reason": null,
+      "frames": 87,
+      "reconstruction": "nuscenes/scene-0167",
+      "scene": "nuscenes/scene-0167-hard-00",
+      "selected_steps": [
+        5,
+        25,
+        27,
+        36
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0167-hard-00/20261122/bb/attempt-c626bc93a9db4805ba868d8ef0b5f101"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 1.5265566588595902e-16,
+        "max_velocity_error_m_s": 3.552713678800501e-15,
+        "steering_displacement_checks": 22
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 20,
+      "excluded_reason": null,
+      "frames": 24,
+      "reconstruction": "nuscenes/scene-0254",
+      "scene": "nuscenes/scene-0254-extreme-00",
+      "selected_steps": [
+        2,
+        5,
+        14,
+        18
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0254-extreme-00/20261122/bb/attempt-beb6b256fc8c46e2872666255055cb37"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 4.073130721593543e-14,
+        "max_velocity_error_m_s": 7.993605777301127e-15,
+        "steering_displacement_checks": 70
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 68,
+      "excluded_reason": null,
+      "frames": 72,
+      "reconstruction": "nuscenes/scene-0383",
+      "scene": "nuscenes/scene-0383-hard-00",
+      "selected_steps": [
+        27,
+        32,
+        61,
+        68
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0383-hard-00/20261122/bb/attempt-e24bb89834674f3ea7a58c904cf23487"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 2.220446049250313e-15,
+        "max_steer_error_vs_displacement_rad": 1.5853984791647235e-13,
+        "max_velocity_error_m_s": 2.842170943040401e-14,
+        "steering_displacement_checks": 74
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 72,
+      "excluded_reason": null,
+      "frames": 76,
+      "reconstruction": "nuscenes/scene-0411",
+      "scene": "nuscenes/scene-0411-easy-00",
+      "selected_steps": [
+        26,
+        30,
+        33,
+        44
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0411-easy-00/20261122/bb/attempt-d32afc28d58c4c9d82f08125bca9bf50"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 7.008282842946301e-16,
+        "max_steer_error_vs_displacement_rad": 1.6479873021779667e-17,
+        "max_velocity_error_m_s": 8.881784197001252e-16,
+        "steering_displacement_checks": 9
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 7,
+      "excluded_reason": null,
+      "frames": 11,
+      "reconstruction": "nuscenes/scene-0418",
+      "scene": "nuscenes/scene-0418-medium-01",
+      "selected_steps": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0418-medium-01/20261122/bb/attempt-5e698bd63b9745b2814c43eadc7f61e4"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.1086244689504383e-15,
+        "max_steer_error_vs_displacement_rad": 1.457167719820518e-16,
+        "max_velocity_error_m_s": 7.105427357601002e-15,
+        "steering_displacement_checks": 13
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 11,
+      "excluded_reason": null,
+      "frames": 15,
+      "reconstruction": "nuscenes/scene-0528",
+      "scene": "nuscenes/scene-0528-extreme-00",
+      "selected_steps": [
+        5,
+        6,
+        10,
+        12
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0528-extreme-00/20261122/bb/attempt-8eb3f786b3394832a4f7967523b60586"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 7.697835424647081e-16,
+        "max_velocity_error_m_s": 2.2648549702353193e-14,
+        "steering_displacement_checks": 69
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 67,
+      "excluded_reason": null,
+      "frames": 78,
+      "reconstruction": "nuscenes/scene-0661",
+      "scene": "nuscenes/scene-0661-medium-00",
+      "selected_steps": [
+        44,
+        59,
+        66,
+        74
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0661-medium-00/20261122/bb/attempt-75415ae1c91e48478cc26d974ef04ec6"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 7.91033905045424e-16,
+        "max_steer_error_vs_displacement_rad": 3.6637359812630166e-15,
+        "max_velocity_error_m_s": 3.1086244689504383e-15,
+        "steering_displacement_checks": 22
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 20,
+      "excluded_reason": null,
+      "frames": 24,
+      "reconstruction": "nuscenes/scene-0920",
+      "scene": "nuscenes/scene-0920-medium-00",
+      "selected_steps": [
+        3,
+        4,
+        11,
+        17
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0920-medium-00/20261122/bb/attempt-9bdf3082970d43cf949c53d4000ed41b"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 4.637262795981201e-14,
+        "max_velocity_error_m_s": 2.7533531010703882e-14,
+        "steering_displacement_checks": 63
+      },
+      "domain": "nuscenes",
+      "eligible_steps": 61,
+      "excluded_reason": null,
+      "frames": 65,
+      "reconstruction": "nuscenes/scene-0930",
+      "scene": "nuscenes/scene-0930-easy-00",
+      "selected_steps": [
+        19,
+        23,
+        34,
+        54
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/nuscenes/scene-0930-easy-00/20261122/bb/attempt-27fb699d336d4fd8a95026ed2c55dabd"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.3584246494910985e-15,
+        "max_steer_error_vs_displacement_rad": 7.598088824778415e-16,
+        "max_velocity_error_m_s": 2.7533531010703882e-14,
+        "steering_displacement_checks": 54
+      },
+      "domain": "pandaset",
+      "eligible_steps": 52,
+      "excluded_reason": null,
+      "frames": 56,
+      "reconstruction": "pandaset/021",
+      "scene": "pandaset/scene-021-medium-02",
+      "selected_steps": [
+        18,
+        23,
+        30,
+        49
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-021-medium-02/20261122/bb/attempt-b3fc2c16be0d45caa8168950604872b9"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.9984014443252818e-15,
+        "max_steer_error_vs_displacement_rad": 3.95516952522712e-15,
+        "max_velocity_error_m_s": 1.3766765505351941e-14,
+        "steering_displacement_checks": 45
+      },
+      "domain": "pandaset",
+      "eligible_steps": 43,
+      "excluded_reason": null,
+      "frames": 47,
+      "reconstruction": "pandaset/027",
+      "scene": "pandaset/scene-027-medium-01",
+      "selected_steps": [
+        11,
+        14,
+        20,
+        31
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-027-medium-01/20261122/bb/attempt-1f7329342e1244a4a58d447dae26cd22"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 5.023759186428833e-15,
+        "max_velocity_error_m_s": 1.4210854715202004e-14,
+        "steering_displacement_checks": 105
+      },
+      "domain": "pandaset",
+      "eligible_steps": 103,
+      "excluded_reason": null,
+      "frames": 107,
+      "reconstruction": "pandaset/028",
+      "scene": "pandaset/scene-028-medium-01",
+      "selected_steps": [
+        27,
+        30,
+        48,
+        87
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-028-medium-01/20261122/bb/attempt-cd2fe42547be4e68917e0ffa4bd57089"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.6653345369377348e-15,
+        "max_steer_error_vs_displacement_rad": 1.8735013540549517e-15,
+        "max_velocity_error_m_s": 9.769962616701378e-15,
+        "steering_displacement_checks": 36
+      },
+      "domain": "pandaset",
+      "eligible_steps": 34,
+      "excluded_reason": null,
+      "frames": 38,
+      "reconstruction": "pandaset/032",
+      "scene": "pandaset/scene-032-extreme-01",
+      "selected_steps": [
+        21,
+        22,
+        24,
+        32
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-032-extreme-01/20261122/bb/attempt-48e6aa6333904b1cb1ee60c5c376a5bb"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 1.141448047192739e-15,
+        "max_velocity_error_m_s": 2.6645352591003757e-14,
+        "steering_displacement_checks": 56
+      },
+      "domain": "pandaset",
+      "eligible_steps": 54,
+      "excluded_reason": null,
+      "frames": 58,
+      "reconstruction": "pandaset/033",
+      "scene": "pandaset/scene-033-medium-02",
+      "selected_steps": [
+        2,
+        4,
+        5,
+        32
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-033-medium-02/20261122/bb/attempt-27366b0289764d16a81e8d12d474b6d9"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.1102230246251565e-15,
+        "max_steer_error_vs_displacement_rad": 9.540979117872439e-17,
+        "max_velocity_error_m_s": 3.552713678800501e-15,
+        "steering_displacement_checks": 16
+      },
+      "domain": "pandaset",
+      "eligible_steps": 14,
+      "excluded_reason": null,
+      "frames": 18,
+      "reconstruction": "pandaset/034",
+      "scene": "pandaset/scene-034-extreme-01",
+      "selected_steps": [
+        3,
+        5,
+        7,
+        14
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-034-extreme-01/20261122/bb/attempt-6a619a89785e4b6e89c953b976f30ea1"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 2.9976021664879227e-15,
+        "max_steer_error_vs_displacement_rad": 2.0469737016526324e-16,
+        "max_velocity_error_m_s": 5.329070518200751e-15,
+        "steering_displacement_checks": 22
+      },
+      "domain": "pandaset",
+      "eligible_steps": 20,
+      "excluded_reason": null,
+      "frames": 24,
+      "reconstruction": "pandaset/038",
+      "scene": "pandaset/scene-038-medium-02",
+      "selected_steps": [
+        5,
+        6,
+        10,
+        18
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-038-medium-02/20261122/bb/attempt-a1c6307b15c9411991c5d96d892bd8eb"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 1.80855330711438e-13,
+        "max_velocity_error_m_s": 1.4210854715202004e-14,
+        "steering_displacement_checks": 50
+      },
+      "domain": "pandaset",
+      "eligible_steps": 48,
+      "excluded_reason": null,
+      "frames": 56,
+      "reconstruction": "pandaset/039",
+      "scene": "pandaset/scene-039-easy-00",
+      "selected_steps": [
+        20,
+        22,
+        36,
+        40
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-039-easy-00/20261122/bb/attempt-70cee2c975c84c0c9459664adef94850"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 3.0531133177191805e-16,
+        "max_velocity_error_m_s": 3.3306690738754696e-15,
+        "steering_displacement_checks": 21
+      },
+      "domain": "pandaset",
+      "eligible_steps": 19,
+      "excluded_reason": null,
+      "frames": 23,
+      "reconstruction": "pandaset/040",
+      "scene": "pandaset/scene-040-hard-00",
+      "selected_steps": [
+        2,
+        7,
+        10,
+        18
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-040-hard-00/20261122/bb/attempt-3868c324b1eb4e4ea91e831c231d25ba"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.524958103184872e-15,
+        "max_steer_error_vs_displacement_rad": 1.4377388168895777e-14,
+        "max_velocity_error_m_s": 2.7533531010703882e-14,
+        "steering_displacement_checks": 56
+      },
+      "domain": "pandaset",
+      "eligible_steps": 54,
+      "excluded_reason": null,
+      "frames": 58,
+      "reconstruction": "pandaset/044",
+      "scene": "pandaset/scene-044-easy-00",
+      "selected_steps": [
+        27,
+        32,
+        46,
+        55
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-044-easy-00/20261122/bb/attempt-65e239823da648cfb63d1db3974f0efc"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 8.673617379884035e-18,
+        "max_velocity_error_m_s": 7.105427357601002e-15,
+        "steering_displacement_checks": 15
+      },
+      "domain": "pandaset",
+      "eligible_steps": 13,
+      "excluded_reason": null,
+      "frames": 17,
+      "reconstruction": "pandaset/053",
+      "scene": "pandaset/scene-053-extreme-00",
+      "selected_steps": [
+        7,
+        8,
+        13,
+        14
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-053-extreme-00/20261122/bb/attempt-6fa7bb8aa3d944a0a696ff29db832980"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 5.042667672316981e-13,
+        "max_velocity_error_m_s": 2.842170943040401e-14,
+        "steering_displacement_checks": 71
+      },
+      "domain": "pandaset",
+      "eligible_steps": 69,
+      "excluded_reason": null,
+      "frames": 102,
+      "reconstruction": "pandaset/090",
+      "scene": "pandaset/scene-090-easy-00",
+      "selected_steps": [
+        2,
+        45,
+        53,
+        84
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-090-easy-00/20261122/bb/attempt-6e5d4176cdf64ca48953d98c41988f24"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 7.28583859910259e-16,
+        "max_velocity_error_m_s": 2.4868995751603507e-14,
+        "steering_displacement_checks": 41
+      },
+      "domain": "pandaset",
+      "eligible_steps": 39,
+      "excluded_reason": null,
+      "frames": 43,
+      "reconstruction": "pandaset/095",
+      "scene": "pandaset/scene-095-easy-00",
+      "selected_steps": [
+        4,
+        9,
+        35,
+        40
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-095-easy-00/20261122/bb/attempt-2254d509ef704c5ea99e4d991b406697"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 1.442942987317508e-14,
+        "max_velocity_error_m_s": 2.7533531010703882e-14,
+        "steering_displacement_checks": 66
+      },
+      "domain": "pandaset",
+      "eligible_steps": 64,
+      "excluded_reason": null,
+      "frames": 68,
+      "reconstruction": "pandaset/113",
+      "scene": "pandaset/scene-113-hard-00",
+      "selected_steps": [
+        34,
+        45,
+        52,
+        60
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-113-hard-00/20261122/bb/attempt-56ec0916706e42dab68850a2dd82c975"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 9.71445146547012e-17,
+        "max_velocity_error_m_s": 2.6645352591003757e-15,
+        "steering_displacement_checks": 9
+      },
+      "domain": "pandaset",
+      "eligible_steps": 7,
+      "excluded_reason": null,
+      "frames": 11,
+      "reconstruction": "pandaset/124",
+      "scene": "pandaset/scene-124-extreme-01",
+      "selected_steps": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/pandaset/scene-124-extreme-01/20261122/bb/attempt-923d88ab55624cd99bbf5c36167602e2"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.1780134079895106e-15,
+        "max_steer_error_vs_displacement_rad": 2.1276036488160344e-13,
+        "max_velocity_error_m_s": 2.708944180085382e-14,
+        "steering_displacement_checks": 77
+      },
+      "domain": "waymo",
+      "eligible_steps": 75,
+      "excluded_reason": null,
+      "frames": 89,
+      "reconstruction": "waymo/100613054308_0_200",
+      "scene": "waymo/scene-100613054308-easy-00",
+      "selected_steps": [
+        7,
+        65,
+        75,
+        79
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-100613054308-easy-00/20261122/bb/attempt-c25ec41b08ca4d859de01bb555ce6ab3"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 3.248512570053208e-13,
+        "max_velocity_error_m_s": 2.708944180085382e-14,
+        "steering_displacement_checks": 112
+      },
+      "domain": "waymo",
+      "eligible_steps": 110,
+      "excluded_reason": null,
+      "frames": 216,
+      "reconstruction": "waymo/102751446607_0_200",
+      "scene": "waymo/scene-102751446607-easy-00",
+      "selected_steps": [
+        4,
+        24,
+        38,
+        83
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-102751446607-easy-00/20261122/bb/attempt-d14deeda31bb45558b97f179b6b33744"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.1086244689504383e-15,
+        "max_steer_error_vs_displacement_rad": 4.579669976578771e-16,
+        "max_velocity_error_m_s": 1.0658141036401503e-14,
+        "steering_displacement_checks": 24
+      },
+      "domain": "waymo",
+      "eligible_steps": 22,
+      "excluded_reason": null,
+      "frames": 49,
+      "reconstruction": "waymo/106762673266_0_200",
+      "scene": "waymo/scene-106762673266-medium-01",
+      "selected_steps": [
+        2,
+        3,
+        38,
+        40
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-106762673266-medium-01/20261122/bb/attempt-2aed21e21ca5433d94c68594b37ccc0b"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 7.556455461354972e-15,
+        "max_velocity_error_m_s": 5.240252676230739e-14,
+        "steering_displacement_checks": 80
+      },
+      "domain": "waymo",
+      "eligible_steps": 78,
+      "excluded_reason": null,
+      "frames": 95,
+      "reconstruction": "waymo/113792265837_0_200",
+      "scene": "waymo/scene-113792265837-medium-00",
+      "selected_steps": [
+        4,
+        30,
+        49,
+        74
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-113792265837-medium-00/20261122/bb/attempt-4d30662cdd084dbeb176fe2fcddb2416"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 5.2735593669694936e-14,
+        "max_velocity_error_m_s": 6.217248937900877e-15,
+        "steering_displacement_checks": 41
+      },
+      "domain": "waymo",
+      "eligible_steps": 39,
+      "excluded_reason": null,
+      "frames": 43,
+      "reconstruction": "waymo/130854534658_0_200",
+      "scene": "waymo/scene-130854534658-hard-00",
+      "selected_steps": [
+        8,
+        20,
+        26,
+        33
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-130854534658-hard-00/20261122/bb/attempt-5b1125797366439eabe22139299d764d"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.3306690738754696e-15,
+        "max_steer_error_vs_displacement_rad": 1.0295722607800428e-12,
+        "max_velocity_error_m_s": 1.865174681370263e-14,
+        "steering_displacement_checks": 110
+      },
+      "domain": "waymo",
+      "eligible_steps": 108,
+      "excluded_reason": null,
+      "frames": 123,
+      "reconstruction": "waymo/131421903137_0_200",
+      "scene": "waymo/scene-131421903137-easy-00",
+      "selected_steps": [
+        11,
+        18,
+        55,
+        73
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-131421903137-easy-00/20261122/bb/attempt-57fdaef6890e4b239821828c755ab4ac"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.5543122344752192e-15,
+        "max_steer_error_vs_displacement_rad": 1.3357370765021415e-15,
+        "max_velocity_error_m_s": 6.217248937900877e-15,
+        "steering_displacement_checks": 13
+      },
+      "domain": "waymo",
+      "eligible_steps": 11,
+      "excluded_reason": null,
+      "frames": 15,
+      "reconstruction": "waymo/132384196576_0_200",
+      "scene": "waymo/scene-132384196576-hard-00",
+      "selected_steps": [
+        3,
+        7,
+        10,
+        11
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-132384196576-hard-00/20261122/bb/attempt-d7a2060785ed4774b669d97045793fc6"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.3322676295501878e-15,
+        "max_steer_error_vs_displacement_rad": 2.172741153660951e-15,
+        "max_velocity_error_m_s": 7.105427357601002e-15,
+        "steering_displacement_checks": 13
+      },
+      "domain": "waymo",
+      "eligible_steps": 11,
+      "excluded_reason": null,
+      "frames": 15,
+      "reconstruction": "waymo/140045460035_0_200",
+      "scene": "waymo/scene-140045460035-hard-00",
+      "selected_steps": [
+        5,
+        7,
+        9,
+        11
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-140045460035-hard-00/20261122/bb/attempt-2e5e857d006d44f5a654dd75d834669b"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.4416913763379853e-15,
+        "max_steer_error_vs_displacement_rad": 6.673828156777972e-14,
+        "max_velocity_error_m_s": 2.4868995751603507e-14,
+        "steering_displacement_checks": 72
+      },
+      "domain": "waymo",
+      "eligible_steps": 70,
+      "excluded_reason": null,
+      "frames": 74,
+      "reconstruction": "waymo/144248042870_0_200",
+      "scene": "waymo/scene-144248042870-medium-00",
+      "selected_steps": [
+        11,
+        33,
+        36,
+        59
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-144248042870-medium-00/20261122/bb/attempt-84e1ac8ea0234f89aab88267abae8bd7"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 2.7755575615628914e-15,
+        "max_steer_error_vs_displacement_rad": 6.494371013188172e-16,
+        "max_velocity_error_m_s": 2.842170943040401e-14,
+        "steering_displacement_checks": 71
+      },
+      "domain": "waymo",
+      "eligible_steps": 69,
+      "excluded_reason": null,
+      "frames": 73,
+      "reconstruction": "waymo/148697329729_0_200",
+      "scene": "waymo/scene-148697329729-medium-00",
+      "selected_steps": [
+        12,
+        25,
+        26,
+        40
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-148697329729-medium-00/20261122/bb/attempt-16c82d373fc84107a892ecf801a108dd"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.552713678800501e-15,
+        "max_steer_error_vs_displacement_rad": 1.6375789613221059e-15,
+        "max_velocity_error_m_s": 1.4210854715202004e-14,
+        "steering_displacement_checks": 56
+      },
+      "domain": "waymo",
+      "eligible_steps": 54,
+      "excluded_reason": null,
+      "frames": 64,
+      "reconstruction": "waymo/150623512729_0_200",
+      "scene": "waymo/scene-150623512729-medium-01",
+      "selected_steps": [
+        4,
+        14,
+        42,
+        59
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-150623512729-medium-01/20261122/bb/attempt-d563f1f7975d4f4682f69611e3e0c10b"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 3.350618393849203e-15,
+        "max_velocity_error_m_s": 6.217248937900877e-15,
+        "steering_displacement_checks": 18
+      },
+      "domain": "waymo",
+      "eligible_steps": 16,
+      "excluded_reason": null,
+      "frames": 20,
+      "reconstruction": "waymo/152217047339_0_200",
+      "scene": "waymo/scene-152217047339-medium-01",
+      "selected_steps": [
+        7,
+        11,
+        12,
+        16
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-152217047339-medium-01/20261122/bb/attempt-171bc35cbc9449f4bc2727155a731b75"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 8.881784197001252e-16,
+        "max_steer_error_vs_displacement_rad": 5.176414852314792e-15,
+        "max_velocity_error_m_s": 6.661338147750939e-15,
+        "steering_displacement_checks": 17
+      },
+      "domain": "waymo",
+      "eligible_steps": 15,
+      "excluded_reason": null,
+      "frames": 19,
+      "reconstruction": "waymo/153658214717_0_200",
+      "scene": "waymo/scene-153658214717-extreme-00",
+      "selected_steps": [
+        3,
+        6,
+        13,
+        16
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-153658214717-extreme-00/20261122/bb/attempt-45248536b75d46778dae09a1b69ca14a"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 2.675359933590471e-13,
+        "max_velocity_error_m_s": 2.842170943040401e-14,
+        "steering_displacement_checks": 147
+      },
+      "domain": "waymo",
+      "eligible_steps": 145,
+      "excluded_reason": null,
+      "frames": 156,
+      "reconstruction": "waymo/163453191685_0_200",
+      "scene": "waymo/scene-163453191685-hard-00",
+      "selected_steps": [
+        40,
+        105,
+        114,
+        146
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-163453191685-hard-00/20261122/bb/attempt-8ec1466dc610415595248826ab2707be"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 6.8262452981859845e-15,
+        "max_velocity_error_m_s": 4.440892098500626e-15,
+        "steering_displacement_checks": 14
+      },
+      "domain": "waymo",
+      "eligible_steps": 12,
+      "excluded_reason": null,
+      "frames": 16,
+      "reconstruction": "waymo/164701907483_0_200",
+      "scene": "waymo/scene-164701907483-extreme-00",
+      "selected_steps": [
+        4,
+        6,
+        9,
+        10
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-164701907483-extreme-00/20261122/bb/attempt-e7fa80bd57534f8f98b24c2f0f24feed"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 2.886579864025407e-15,
+        "max_steer_error_vs_displacement_rad": 1.2417844530432376e-13,
+        "max_velocity_error_m_s": 2.2648549702353193e-14,
+        "steering_displacement_checks": 113
+      },
+      "domain": "waymo",
+      "eligible_steps": 111,
+      "excluded_reason": null,
+      "frames": 195,
+      "reconstruction": "waymo/166085257829_0_200",
+      "scene": "waymo/scene-166085257829-hard-00",
+      "selected_steps": [
+        150,
+        154,
+        158,
+        160
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-166085257829-hard-00/20261122/bb/attempt-17b6bbc5b51744acb70a47844074f6f3"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.8127860323957634e-15,
+        "max_velocity_error_m_s": 5.329070518200751e-15,
+        "steering_displacement_checks": 12
+      },
+      "domain": "waymo",
+      "eligible_steps": 10,
+      "excluded_reason": null,
+      "frames": 14,
+      "reconstruction": "waymo/177619591943_0_200",
+      "scene": "waymo/scene-177619591943-extreme-00",
+      "selected_steps": [
+        3,
+        5,
+        8,
+        10
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-177619591943-extreme-00/20261122/bb/attempt-0ee38ccbf665443588774310f7639cc2"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.7763568394002505e-15,
+        "max_steer_error_vs_displacement_rad": 1.5254811303044846e-13,
+        "max_velocity_error_m_s": 5.595524044110789e-14,
+        "steering_displacement_checks": 113
+      },
+      "domain": "waymo",
+      "eligible_steps": 111,
+      "excluded_reason": null,
+      "frames": 123,
+      "reconstruction": "waymo/322492347634_0_200",
+      "scene": "waymo/scene-322492347634-easy-00",
+      "selected_steps": [
+        74,
+        76,
+        95,
+        118
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-322492347634-easy-00/20261122/bb/attempt-0c3ed8e7c6ba42fdaec831ecfc0751b6"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 3.3306690738754696e-15,
+        "max_steer_error_vs_displacement_rad": 4.489464355827977e-15,
+        "max_velocity_error_m_s": 1.0658141036401503e-14,
+        "steering_displacement_checks": 57
+      },
+      "domain": "waymo",
+      "eligible_steps": 55,
+      "excluded_reason": null,
+      "frames": 69,
+      "reconstruction": "waymo/342571611546_0_200",
+      "scene": "waymo/scene-342571611546-medium-01",
+      "selected_steps": [
+        23,
+        35,
+        42,
+        63
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-342571611546-medium-01/20261122/bb/attempt-e7069328a1484005a482854073af1185"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.3322676295501878e-15,
+        "max_steer_error_vs_displacement_rad": 3.2959746043559335e-17,
+        "max_velocity_error_m_s": 6.217248937900877e-15,
+        "steering_displacement_checks": 14
+      },
+      "domain": "waymo",
+      "eligible_steps": 12,
+      "excluded_reason": null,
+      "frames": 16,
+      "reconstruction": "waymo/398895700423_0_200",
+      "scene": "waymo/scene-398895700423-hard-00",
+      "selected_steps": [
+        4,
+        5,
+        7,
+        12
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-398895700423-hard-00/20261122/bb/attempt-30c431b889b444528b1258c907277559"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 1.3322676295501878e-15,
+        "max_steer_error_vs_displacement_rad": 9.813319861579073e-14,
+        "max_velocity_error_m_s": 1.4210854715202004e-14,
+        "steering_displacement_checks": 18
+      },
+      "domain": "waymo",
+      "eligible_steps": 16,
+      "excluded_reason": null,
+      "frames": 20,
+      "reconstruction": "waymo/881121006469_0_200",
+      "scene": "waymo/scene-881121006469-medium-00",
+      "selected_steps": [
+        3,
+        6,
+        8,
+        13
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-881121006469-medium-00/20261122/bb/attempt-152bfcc026014e7287cca9d32823cc9d"
+    },
+    {
+      "baseline_state_checks": {
+        "max_acceleration_error_m_s2": 7.105427357601002e-15,
+        "max_steer_error_vs_displacement_rad": 5.4001941807158005e-14,
+        "max_velocity_error_m_s": 5.3290705182007514e-14,
+        "steering_displacement_checks": 88
+      },
+      "domain": "waymo",
+      "eligible_steps": 86,
+      "excluded_reason": null,
+      "frames": 90,
+      "reconstruction": "waymo/938501362409_0_200",
+      "scene": "waymo/scene-938501362409-easy-00",
+      "selected_steps": [
+        17,
+        59,
+        69,
+        71
+      ],
+      "source_episode": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/episodes/waymo/scene-938501362409-easy-00/20261122/bb/attempt-189622884a4f43b78e86c70bde5b0934"
+    }
+  ],
+  "simulator_step_s": 0.25,
+  "solver_max_iterations": 100,
+  "solver_step_s": 0.5,
+  "sources_sha256": {
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/clock81-a1/frozen-code/method.py": "d3c107c66eb8a67a8371cbda603a25e0528a821ad1fa9715607e37a5aa73aa76",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/acceptance.json": "7ae63a622c9cbcd4ecd05e998b522eb3d3b4c67e1c703dc18c4923260231495d",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/frozen-code/operators.py": "4106c0c1cb539d165598f2f91732d1336f567e0492716a62bfbdc2c2171ad65c",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/h81-a1/protocol.json": "505bdc78e06c87eda5399c8ae3641bd5a4979e64a9ca04d52dbf8e1a15faae71",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/logs/hug/source-groups.json": "670a4dcdc11fa38b9a04bb4a85ca12733ae2562d367340380209dbd38d0f9004",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/src/hug/command_replay.py": "dff8f1ddf84c223376f5d12d2efca00d1df2b7f93990497afb6d37ca594839e0",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/src/hug/controller_replay.py": "dc2f7a2d9e01f3e1dc54796c66d359a69987dd0930b84082bc5f207cff5df340",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/src/hug/pace/project.py": "814a0da03b5fda548625f549f099c4049784a00c26905c39893070387ff51237",
+    "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/frozen_code/r006/hg_controller_diagnosis.py": "f843adbe53c6b75e059895c3d024f099ed16f1539a164d4c76367f0e46b7bc78",
+    "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/kinematic.yaml": "fc987ae8da2412ecca8e10b9e49daf2da366795151e970b139c3426ea9966c96",
+    "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/hugsim_env/envs/hug_sim.py": "c42ef368852754bdec76c81254b72dcda45eccef058dce015ea549c0b17c7d12",
+    "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/ilqr/lqr.py": "b32755c32de510e09ac726f5c77731d5f490df6a412e50a4d369d70bdef45faf",
+    "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/ilqr/lqr_solver.py": "0141d73d0ac38386184e63ce384d2e3cd341130943065b416bdacf4281e57c47",
+    "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/ilqr/utils.py": "041ed70028c105cfc102978ffddad4e92398d29b2454f1c2be6c81fb765c75fe"
+  },
+  "validation": "Reconstruct recorded BB acceleration from the next trace entry and independently from the speed increment. Where identifiable, reconstruct recorded steering-rate from consecutive inferred steering angles. Check the recorded two-component command against the same iterate in the uncapped BB sequence, which contains the wall-clock-capped BB prefixes.",
+  "wall_time_limit_s": null,
+  "wheelbase_m": 2.7
+}

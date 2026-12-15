@@ -1,0 +1,125 @@
+{
+  "repeats": 8,
+  "sampling": "4 labels on n paired states vs 2 labels on 2n distinct states",
+  "expert_supervision": "two common source folds, excluded from gate data and evaluation",
+  "all_group_oof": {
+    "paired_price": {
+      "mean": 67.78097889891043,
+      "ci95": [
+        60.97810971903456,
+        74.37950162368202
+      ]
+    },
+    "error_paired_price": {
+      "mean": 6.638926637422815,
+      "ci95": [
+        4.760102052297748,
+        8.809227475785459
+      ]
+    },
+    "paired_moments": {
+      "mean": 67.10128348117833,
+      "ci95": [
+        60.141260926146565,
+        73.61087749086444
+      ]
+    },
+    "error_paired_moments": {
+      "mean": 7.683006103537194,
+      "ci95": [
+        5.470442706551751,
+        10.193834423971353
+      ]
+    },
+    "unpaired_moments": {
+      "mean": 67.78137413565753,
+      "ci95": [
+        61.01291647326552,
+        74.42042872107848
+      ]
+    },
+    "error_unpaired_moments": {
+      "mean": 7.265716719384391,
+      "ci95": [
+        5.254726438293128,
+        9.610434709720929
+      ]
+    },
+    "paired_price_minus_unpaired_pp": {
+      "mean": -0.0003952367470799851,
+      "ci95": [
+        -0.7221773314432599,
+        0.7783309106487845
+      ]
+    },
+    "paired_moments_minus_unpaired_pp": {
+      "mean": -0.6800906544792138,
+      "ci95": [
+        -1.4998278674852916,
+        -0.0323349460586944
+      ]
+    },
+    "cases": 73,
+    "reconstructions": 73
+  },
+  "reserved_fold4": {
+    "paired_price": {
+      "mean": 74.84219838934378,
+      "ci95": [
+        59.02154874852767,
+        88.89742613555579
+      ]
+    },
+    "error_paired_price": {
+      "mean": 7.940593834595928,
+      "ci95": [
+        2.730034576047773,
+        14.888694978280979
+      ]
+    },
+    "paired_moments": {
+      "mean": 70.62481435899215,
+      "ci95": [
+        53.17459388324072,
+        86.4443959792235
+      ]
+    },
+    "error_paired_moments": {
+      "mean": 8.908051376467762,
+      "ci95": [
+        2.372685169075711,
+        16.85212044152522
+      ]
+    },
+    "unpaired_moments": {
+      "mean": 72.75283412176063,
+      "ci95": [
+        56.04925077768699,
+        87.7539679954603
+      ]
+    },
+    "error_unpaired_moments": {
+      "mean": 8.561099856087361,
+      "ci95": [
+        2.5425093667340564,
+        15.885075989511918
+      ]
+    },
+    "paired_price_minus_unpaired_pp": {
+      "mean": 2.089364267583142,
+      "ci95": [
+        0.0,
+        5.375703545728281
+      ]
+    },
+    "paired_moments_minus_unpaired_pp": {
+      "mean": -2.1280197627684836,
+      "ci95": [
+        -4.871755967717458,
+        0.0
+      ]
+    },
+    "cases": 14,
+    "reconstructions": 14
+  }
+}

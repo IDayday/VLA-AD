@@ -1,0 +1,260 @@
+{
+  "status": "PASS",
+  "seed": 20261122,
+  "models": {
+    "g2v2": {
+      "status": "PASS",
+      "model": "g2v2",
+      "seed": 20261122,
+      "driver_sha": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a",
+      "config_sha": "fbf2c64bd616cace6b8493a9b07e4d722e5b329adb280346cdb43e7a0cba623d",
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g2v2/evaluation",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 70.61734285714286,
+        "success_rate": 0.5785714285714286,
+        "efficiency_pct_mean": 196.98814814814816,
+        "efficiency_cells": 135,
+        "comfort_mean": 0.9397286738351255,
+        "terminations": {
+          "contact_at_fault": 28,
+          "goal_reached": 159,
+          "off_drivable": 64,
+          "deadlock": 17,
+          "contact_not_at_fault": 12
+        }
+      },
+      "seconds": 1786.0784441269934,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g2v2/accepted.json",
+      "layout": "4/4/1",
+      "task": "edge1214-navsafe-generic8-g2v2",
+      "node": null
+    },
+    "g5-inertial": {
+      "status": "PASS",
+      "model": "g5-inertial",
+      "seed": 20261122,
+      "driver_sha": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a",
+      "config_sha": "f95f0351fd1888ae7aebaa52615ba346725dfcc43d97134d9fd5a1bc77095271",
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g5-inertial/evaluation",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 73.31548928571428,
+        "success_rate": 0.6,
+        "efficiency_pct_mean": 187.80795454545455,
+        "efficiency_cells": 132,
+        "comfort_mean": 0.9501867383512546,
+        "terminations": {
+          "contact_at_fault": 32,
+          "goal_reached": 168,
+          "contact_not_at_fault": 12,
+          "deadlock": 12,
+          "off_drivable": 56
+        }
+      },
+      "seconds": 2019.2732264619844,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g5-inertial/accepted.json",
+      "layout": "4/4/1",
+      "task": "edge1214-navsafe-generic8-g5-inertial",
+      "node": null
+    },
+    "edge": {
+      "status": "PASS",
+      "model": "edge",
+      "seed": 20261122,
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/edge-resume-441/merged",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 64.77917500000001,
+        "success_rate": 0.5071428571428571,
+        "efficiency_pct_mean": 177.3820740740741,
+        "efficiency_cells": 135,
+        "comfort_mean": 0.9338157706093191,
+        "terminations": {
+          "off_drivable": 88,
+          "goal_reached": 138,
+          "contact_at_fault": 42,
+          "contact_not_at_fault": 12
+        }
+      },
+      "seconds": 4934.156868237027,
+      "node": null,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/edge-resume-441/accepted.json",
+      "layout": "2/2/1 → 4/4/1",
+      "task": "edge1214-navsafe-generic8-edge-resume-441"
+    },
+    "g1": {
+      "status": "PASS",
+      "model": "g1",
+      "seed": 20261122,
+      "driver_sha": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a",
+      "config_sha": "83e5ad4e31dfa7dd678ddc3bd3189840c6be98cfe63d511af10a29e08e00c636",
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g1/evaluation",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 70.3313,
+        "success_rate": 0.5678571428571428,
+        "efficiency_pct_mean": 194.99854961832062,
+        "efficiency_cells": 131,
+        "comfort_mean": 0.9421881720430108,
+        "terminations": {
+          "contact_at_fault": 37,
+          "goal_reached": 158,
+          "off_drivable": 50,
+          "deadlock": 23,
+          "contact_not_at_fault": 12
+        }
+      },
+      "seconds": 1922.150917196006,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g1/accepted.json",
+      "layout": "4/4/1",
+      "task": "edge1214-navsafe-generic8-g1",
+      "node": null
+    },
+    "g2": {
+      "status": "PASS",
+      "model": "g2",
+      "seed": 20261122,
+      "driver_sha": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a",
+      "config_sha": "1d727c31c30872e6743ef05b49d89dbc51e9359cc964b652749db37397cbaf37",
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g2/evaluation",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 68.23174999999999,
+        "success_rate": 0.5535714285714286,
+        "efficiency_pct_mean": 197.03112781954886,
+        "efficiency_cells": 133,
+        "comfort_mean": 0.9245620071684588,
+        "terminations": {
+          "contact_at_fault": 31,
+          "goal_reached": 151,
+          "off_drivable": 71,
+          "deadlock": 18,
+          "contact_not_at_fault": 9
+        }
+      },
+      "seconds": 1862.798419062994,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g2/accepted.json",
+      "layout": "4/4/1",
+      "task": "edge1214-navsafe-generic8-g2",
+      "node": null
+    },
+    "g5": {
+      "status": "PASS",
+      "model": "g5",
+      "seed": 20261122,
+      "driver_sha": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a",
+      "config_sha": "b38f9c0c31259e35c876375d0b3e31d00ed1d90043c48db1d04e897fc6f8d1a0",
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g5/evaluation",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 74.04794285714286,
+        "success_rate": 0.6035714285714285,
+        "efficiency_pct_mean": 206.3034814814815,
+        "efficiency_cells": 135,
+        "comfort_mean": 0.9480401433691756,
+        "terminations": {
+          "contact_at_fault": 33,
+          "goal_reached": 168,
+          "off_drivable": 49,
+          "contact_not_at_fault": 11,
+          "deadlock": 19
+        }
+      },
+      "seconds": 1979.7047429670056,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g5/accepted.json",
+      "layout": "4/4/1",
+      "task": "edge1214-navsafe-generic8-g5",
+      "node": null
+    },
+    "g2v2-inertial": {
+      "status": "PASS",
+      "model": "g2v2-inertial",
+      "seed": 20261122,
+      "driver_sha": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a",
+      "config_sha": "485198abde6dbb7795757c229cbc9f29e50c63e7da19d21d5c42205192775a3e",
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g2v2-inertial/evaluation",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 66.45029642857142,
+        "success_rate": 0.5178571428571429,
+        "efficiency_pct_mean": 191.92954198473282,
+        "efficiency_cells": 131,
+        "comfort_mean": 0.9489315412186379,
+        "terminations": {
+          "contact_at_fault": 35,
+          "goal_reached": 146,
+          "off_drivable": 60,
+          "deadlock": 20,
+          "contact_not_at_fault": 19
+        }
+      },
+      "seconds": 1790.7335965570092,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/g2v2-inertial/accepted.json",
+      "layout": "4/4/1",
+      "task": "edge1214-navsafe-generic8-g2v2-inertial",
+      "node": null
+    },
+    "ncoc-e7": {
+      "status": "PASS",
+      "model": "ncoc-e7",
+      "seed": 20261122,
+      "driver_sha": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a",
+      "config_sha": "1cf2a92fd436a970cd3bb00eed4640bbeebe323efa20d6bf4be12637dac62d5d",
+      "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/ncoc-e7/evaluation",
+      "summary": {
+        "cells": 280,
+        "scored": 280,
+        "excluded": 0,
+        "excluded_tokens": {},
+        "driving_score_mean": 58.814685714285716,
+        "success_rate": 0.425,
+        "efficiency_pct_mean": 167.48094890510947,
+        "efficiency_cells": 137,
+        "comfort_mean": 0.9816756272401433,
+        "terminations": {
+          "contact_at_fault": 47,
+          "off_drivable": 103,
+          "goal_reached": 116,
+          "contact_not_at_fault": 14
+        }
+      },
+      "seconds": 4385.737601503002,
+      "receipt": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/ncoc-e7/accepted.json",
+      "layout": "2/2/1",
+      "task": "edge1214-navsafe-generic8-ncoc-e7",
+      "node": null
+    }
+  },
+  "ranked": [
+    "g5",
+    "g5-inertial",
+    "g2v2",
+    "g1",
+    "g2",
+    "g2v2-inertial",
+    "edge",
+    "ncoc-e7"
+  ]
+}

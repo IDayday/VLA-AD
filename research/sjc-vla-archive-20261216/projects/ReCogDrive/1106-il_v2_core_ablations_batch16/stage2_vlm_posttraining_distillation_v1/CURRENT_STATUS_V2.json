@@ -1,0 +1,440 @@
+{
+  "time": "2026-11-11T06:36:05.855000+00:00",
+  "task": "Finish original S226-S243 plus activated S244/S245; all20 formal model acceptances and same comprehensive report",
+  "goal": "User cleared goal through UI; do not recreate without explicit request. Authorized task continues.",
+  "foreground_monitors": [
+    {
+      "session": 43776,
+      "pid": 3448531,
+      "role": "public_scope",
+      "live": "resources/public_observer_v3/LIVE.json",
+      "verified_live_time": "2026-11-11T01:23:09.146532+00:00",
+      "age_seconds_at_check": 64.936908
+    },
+    {
+      "session": 29378,
+      "pid": 793409,
+      "role": "cpu_overlap",
+      "live": "resources/scheduling_adjustments/LIVE.json"
+    },
+    {
+      "session": 14783,
+      "pid": 293471,
+      "role": "independent_acceptance",
+      "live": "resources/independent_observer_v2/LIVE.json"
+    },
+    {
+      "session": 12684,
+      "pid": 3448535,
+      "role": "selected_RL_signal",
+      "live": "resources/selected_RL_signal_v1/LIVE.json",
+      "verified_live_time": "2026-11-11T01:24:00.193443+00:00",
+      "age_seconds_at_check": 13.892086
+    },
+    {
+      "session": 86578,
+      "pid": 3448536,
+      "role": "rank_error",
+      "live": "resources/rank_log_observer_v1/LIVE.json",
+      "verified_live_time": "2026-11-11T01:24:02.075694+00:00",
+      "age_seconds_at_check": 12.010573
+    },
+    {
+      "session": 96305,
+      "pid": 3448533,
+      "role": "conditional_deployment_dsw",
+      "live": "resources/conditional_deployment_watch_v1/LIVE.json",
+      "verified_live_time": "2026-11-11T01:24:00.205054+00:00",
+      "age_seconds_at_check": 13.881948
+    },
+    {
+      "session": 91217,
+      "pid": 4044949,
+      "role": "monitor_health",
+      "live": "resources/monitor_health_v1/LIVE.json"
+    },
+    {
+      "session": 12972,
+      "pid": 4152147,
+      "role": "critical_path_priority",
+      "live": "resources/critical_path_priority_v1/LIVE.json"
+    }
+  ],
+  "all_other_DSW_or_helper_sessions": "Only these six foreground monitor sessions are active; selected RL and conditional deployment waiters later run locked DSW checks. Old six session IDs dead after interruption.",
+  "progress": {
+    "recovery_acceptance": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/SESSION_RECOVERY_20261111T0126_V1.json",
+    "source_monitor_time": "2026-11-11T03:13:06.755013+00:00",
+    "counts": {
+      "COMPLETE": 480,
+      "WAITING_DEPENDENCY": 125,
+      "FAILED": 1,
+      "QUEUED": 16,
+      "RUNNING": 7
+    },
+    "running_own": [
+      "b16_vlm_s231_s04_tune_plans_v1",
+      "b16_vlm_s235_s04_tune_merge_v1",
+      "b16_vlm_s236_train_s04_v1",
+      "b16_vlm_s237_train_s04_v1",
+      "b16_vlm_s238_train_s04_v1",
+      "b16_vlm_s240_train_s04_v1",
+      "b16_vlm_s241_train_s04_v1"
+    ],
+    "alerts": [],
+    "final_FULL_count_current": 2,
+    "curves": [
+      {
+        "experiment": "S226",
+        "points": 5,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 90.90435295970454,
+        "selected_segment": 4,
+        "last_TUNE": 90.90435295970454
+      },
+      {
+        "experiment": "S227",
+        "points": 5,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 91.59493820742966,
+        "selected_segment": 4,
+        "last_TUNE": 91.59493820742966
+      },
+      {
+        "experiment": "S228",
+        "points": 6,
+        "status": "COMPLETE_TUNE_SELECTED",
+        "best_TUNE": 92.46689846075928,
+        "selected_segment": 3,
+        "last_TUNE": 92.37826090833093
+      },
+      {
+        "experiment": "S229",
+        "points": 6,
+        "status": "COMPLETE_TUNE_SELECTED",
+        "best_TUNE": 91.99677412679425,
+        "selected_segment": 0,
+        "last_TUNE": 91.76762899375639
+      },
+      {
+        "experiment": "S230",
+        "points": 5,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 90.76293513158117,
+        "selected_segment": 4,
+        "last_TUNE": 90.76293513158117
+      },
+      {
+        "experiment": "S231",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 91.84951106756814,
+        "selected_segment": 3,
+        "last_TUNE": 91.84951106756814
+      },
+      {
+        "experiment": "S232",
+        "points": 6,
+        "status": "COMPLETE_TUNE_SELECTED",
+        "best_TUNE": 91.49259311296713,
+        "selected_segment": 0,
+        "last_TUNE": 90.54743271175315
+      },
+      {
+        "experiment": "S233",
+        "points": 6,
+        "status": "CONTINUE_DECLARED_DECAY_TAIL",
+        "best_TUNE": 91.25762075931638,
+        "selected_segment": 0,
+        "last_TUNE": 90.81489495372594
+      },
+      {
+        "experiment": "S234",
+        "points": 5,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 90.98597670315549,
+        "selected_segment": 1,
+        "last_TUNE": 90.93140254908786
+      },
+      {
+        "experiment": "S235",
+        "points": 5,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 91.28269267787536,
+        "selected_segment": 3,
+        "last_TUNE": 91.19909724993458
+      },
+      {
+        "experiment": "S236",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 92.08226232354086,
+        "selected_segment": 0,
+        "last_TUNE": 92.07692455692431
+      },
+      {
+        "experiment": "S237",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 92.47302386874863,
+        "selected_segment": 2,
+        "last_TUNE": 92.41857228247261
+      },
+      {
+        "experiment": "S238",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 91.96745125191318,
+        "selected_segment": 3,
+        "last_TUNE": 91.96745125191318
+      },
+      {
+        "experiment": "S239",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 92.3696674767356,
+        "selected_segment": 0,
+        "last_TUNE": 92.28141828157001
+      },
+      {
+        "experiment": "S240",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 89.78047367890318,
+        "selected_segment": 3,
+        "last_TUNE": 89.78047367890318
+      },
+      {
+        "experiment": "S241",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 90.94161794898446,
+        "selected_segment": 3,
+        "last_TUNE": 90.94161794898446
+      },
+      {
+        "experiment": "S242",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 91.93838548326434,
+        "selected_segment": 3,
+        "last_TUNE": 91.93838548326434
+      },
+      {
+        "experiment": "S243",
+        "points": 4,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 92.25567530368872,
+        "selected_segment": 3,
+        "last_TUNE": 92.25567530368872
+      },
+      {
+        "experiment": "S244",
+        "points": 2,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 90.8574250189723,
+        "selected_segment": 0,
+        "last_TUNE": 90.74809216756867
+      },
+      {
+        "experiment": "S245",
+        "points": 2,
+        "status": "CONTINUE_INITIAL_COURSE",
+        "best_TUNE": 91.35935879458648,
+        "selected_segment": 0,
+        "last_TUNE": 91.26413315513024
+      }
+    ],
+    "reconciliation_source": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/PROGRESS_20261111T0315_V1.json",
+    "first_accepted_TEST": {
+      "experiment": "S229",
+      "ePDMS": 88.45088907395089,
+      "relative_IL": 2.150579396110018,
+      "relative_main": -2.5856099577717373,
+      "source": "acceptance/independent_populations/S229_s00_TEST_V1.json",
+      "model_FULL_not_yet_claimed": true
+    },
+    "first_complete_model": {
+      "experiment": "S229",
+      "populations": {
+        "TRAIN": {
+          "ePDMS": 92.6325876078705,
+          "per_noise": [
+            92.63289406206921,
+            92.60603638784217,
+            92.63938609001794,
+            92.65329947563158,
+            92.63132202379167
+          ],
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S229/segment00/TRAIN/COMPLETE.json",
+            "sha256": "79d3e58788d4045b2922e5935f5ce7e415f8acc4fa410fefad8b6d873685a6b3"
+          }
+        },
+        "TUNE": {
+          "ePDMS": 91.99677412679425,
+          "per_noise": [
+            92.015657253605,
+            91.98662944698414,
+            91.93463523712525,
+            92.05923217574298,
+            91.98771652051391
+          ],
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S229/segment00/TUNE/COMPLETE.json",
+            "sha256": "a1c8f333f5011cfd4a37b87f35eb526eb4fe095f55009f4dfce442079c8c60fa"
+          }
+        },
+        "TEST": {
+          "ePDMS": 88.45088907395089,
+          "per_noise": [
+            88.43567514514,
+            88.36878927102524,
+            88.46822757903486,
+            88.46800315811369,
+            88.51375021644066
+          ],
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S229/segment00/TEST/COMPLETE.json",
+            "sha256": "621f46370c0586f424683b2bddcbe2f645325dad3742f661c761abf2bf0a61c6"
+          }
+        }
+      },
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S229_FULL_V1.json",
+        "sha256": "d45544ddb0aee0500fbac14cb89e76b1ab2d6e7a452170ebd9e7ebaedd8fce59"
+      },
+      "scope": "one of20; all other models continue"
+    },
+    "completed_family_analysis": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/P2_FAMILY_COMPLETE_INTERIM_V1.json"
+  },
+  "critical_next_decisions": [
+    "H finite2x2 calibration COMPLETE: analysis/H_OPTIMIZATION_REVIEW_V1.json. Final H absorption baseline5.12%, warmup8.79%, lowLR -0.66%/-1.06%; no full-data H calibration added from these probes. T minifit98.79% TRAIN/S0 proxy. Preserve original H/HT full courses; no universal optimization impossibility claim.",
+    "S244/S245 ACTIVATED AND SUBMITTED by two full TUNE points per original C1 parent; total formal scope now20. Read resources/FULL_SFT_CONDITIONAL_CALIBRATION_TASKS_V1.json. Keep original18; calibrations use originalIL, lower LR3e-7/1e-6 and134update warmup, same six-segment course. Final report/performance must include conditional models.",
+    "After original six full TUNE segments, any NEEDS_AGENT must be resolved; use prepared preserved-optimizer/RNG three-segment tail when justified, never silently short-train negative.",
+    "Original formal train v3 has incomplete exposure accounting on mid-segment resume; no actual formal resume used. If interruption occurs, fix under new identity/version and reconstruct exposure before claiming full acceptance."
+  ],
+  "prepared_code": {
+    "conditional_SFT": [
+      "code/vp_train_calibration_v1.py",
+      "code/vp_review_calibration_v1.py",
+      "configs/S244.json",
+      "configs/S245.json",
+      "resources/conditional_models/S244.json",
+      "resources/conditional_models/S245.json",
+      "acceptance/FULL_SFT_CALIBRATION_DSW_V1.json"
+    ],
+    "conditional_tail": [
+      "code/vp_train_tail_v1.py",
+      "code/vp_review_tail_v1.py",
+      "acceptance/CONDITIONAL_TAIL_DSW_V1.json"
+    ],
+    "coverage_final": "code/vp_sampling_coverage_v2.py -> analysis/VLM_SAMPLING_COVERAGE_V2.json; run only after all activated models accepted",
+    "deployment": [
+      "b16_vlm_selected_raw_deployment_public16_v1",
+      "b16_vlm_selected_raw_deployment_full_master_release_v2",
+      "code/vp_deployment_v4.py",
+      "code/vp_deployment_pool_v2.py",
+      "acceptance/VLM_DEPLOYMENT_V2.json"
+    ],
+    "report": "code/vp_report_v9.py syntax only, not run/promoted; independent report_v9. All20 scope, deploymentV3, coverageV2, selectedRL signal, teacher diagnostics24 identity, allTEST selection provenance METADATA_AUDIT, actual call counts, numeric E0 fallback, real reproduction inputs, manual executive/source/numeric/visual QA required. Apply REPORT_EXECUTIVE_REVIEW_PREPARATION_V2 templates.",
+    "selected_RL_signal": "code/vp_rl_selected_signal_v1.py -> acceptance/VLM_SELECTED_RL_SIGNAL_V1.json; terminal71295 active",
+    "deployment_v3_needed": "NOW PREPARED/QUEUED: code/vp_deployment_conditional_v1.py, resources/CONDITIONAL_DEPLOYMENT_TASKS_V1.json. DSW89281 waits calFULL; CPU public planner waits all20FULL+oldV2+DSWproof and selects C1 byTUNE; if changed automatically submits actual new-weight16card independent timings; writes VLM_DEPLOYMENT_V3.json.",
+    "diagnostic_acceptance": "CPU-only b16_vlm_teacher_diagnostics_identity_accept_v1: requires8 teacher-student FULL and24 panel COMPLETE. Checks each16-worker selected model source, population-specific Oracle labels, exact512+128 panel coverage and allH/T summaries. No new GPU/retraining."
+  },
+  "report_target": "/mnt/workspace/ReCogDrive/doc/work-output/1106-il_v2_core_ablations_batch16/ablation_comprehensive.html",
+  "accepted_old_report_SHA256": "9f2e5587793eff4449610385a92f2db0954dc657472c9201567898a9331e6147",
+  "report_promotion": "archive preserved. Stage and numeric/source/link/figure QA before promotion. ALL_18_AND_REPORT_COMPLETE.json only after scope really completed; private monitors then exit naturally, public workers/nodes retained.",
+  "reproducibility": "current report is fragment without body; insert before cost section. Main reference IL/v2 D48/K32/lambda1 TEST91.036499 historical highestTEST vs new TUNE-selected identities; preserve distinction.",
+  "fixed_fit_cautions": "128-case minifit T error is S0 normalized XY+heading proxy, not PDMS or unseen-noise generalization. Full evaluation always actual-policy joint v2 EC, all S0-S4.",
+  "details": "CURRENT_HANDOFF.md; resources graphs, configs, source_audit, acceptance, analysis",
+  "total_formal_scope": 20,
+  "active_conditional_tails": {
+    "S233": "configs/conditional_tails/S233_TAIL_V1.json: starts segment6, three512update segments preserving optimizer/scaler/rankRNG; based on monotonic last3 fullTUNE+0.0508769. No TEST used.",
+    "S227": "configs/conditional_tails/S227_TAIL_V1.json: segment6-8,3x1341 extra updates, continuous last3TUNE+0.0304191. Preserve optimizer/scaler/rankRNG; LR factor.1->.01. No TEST used."
+  },
+  "scheduling_policy": "CPU metrics QoS priority99(highest), calS244/S245 GPU100, other own pendingGPU101 until both calibrations FULL; then restore own pending changed GPUs100. Smaller number first, no running task/node/global changes. acceptance/CRITICAL_PATH_SCHEDULING_SCOPE_V1.json",
+  "known_metadata_erratum": "acceptance/TEST_METADATA_ERRATUM_DISCOVERY_V1.json; original evaluator boolean reversed on TEST. independent_accept_v2 strictly proves TUNE-only checkpoint freeze before TEST started; original numerical files kept. Final all20 TEST_SELECTION_METADATA_AUDIT required.",
+  "cost_request": "User now explicitly requires training costs for every experiment and fair comparison with low-cost main method. analysis/COST_ACCOUNTING_SCOPE_V1.json defines per-recipe, allactualstages, selected-vs-completed, shared/cache/teacher cost once, no main-vs-total20 unfairness. Existing vp_cost_ledger_v1 covers current public task resource times but main workflow cost reconstruction still to finish; source main A3 epoch4/F R2 epoch4 and GT3926+1557 actual budgets identified.",
+  "last_root_audit_time": "2026-11-11T16:42:20.158607+00:00",
+  "full_model_acceptance": [
+    "S228_FULL_V1",
+    "S229_FULL_V1",
+    "S232_FULL_V1",
+    "S234_FULL_V1",
+    "S235_FULL_V1",
+    "S241_FULL_V1"
+  ],
+  "current_report_preparation": "code/vp_report_v14.py",
+  "report_not_yet_promoted": true,
+  "cost_accounting_scope": "analysis/COST_ACCOUNTING_SCOPE_V1.json",
+  "cost_reference": "analysis/MAIN_WORKFLOW_COST_RECONSTRUCTION_V2.json",
+  "per_recipe_cost_task": "b16_vlm_per_recipe_cost_ledger_v1",
+  "active_monitor_terminals": [
+    43776,
+    29378,
+    14783,
+    12684,
+    96305,
+    91217,
+    27130,
+    45803
+  ],
+  "final_cost_source": "analysis/VLM_PER_RECIPE_COST_COMPARISON_V2.json",
+  "cost_scope_refinement_task": "b16_vlm_per_recipe_cost_scope_refinement_v1",
+  "critical_path_policy": "resources/critical_path_priority_v2/LIVE.json",
+  "full_language_tail_actual16_checkpoint_acceptance": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/FULL_LANGUAGE_TAIL_ACTUAL16_CHECKPOINT128_V1.json",
+    "sha256": "0ec0ade23c1fca6c0c3a281f7a8844e5ae2db6c2fd9a564acb07612d55f3f040"
+  },
+  "formal_FULL_model_count": 6,
+  "last_observed_running_GPU_tasks": [
+    "b16_vlm_s226_train_s06_tail_v1",
+    "b16_vlm_s233_train_s07_tail_v1",
+    "b16_vlm_s240_train_s06_tail_v1",
+    "b16_vlm_s242_train_s05_v1",
+    "b16_vlm_s244_train_s06_tail_v1",
+    "b16_vlm_s245_train_s06_tail_v1"
+  ],
+  "actual_kernel_utilization_not_measured_in_this_review": true,
+  "latest_private_monitor_recovery": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/RANK_MONITOR_RECOVERY_20261111T1328_V1.json",
+  "current_full_results": [
+    {
+      "experiment": "S228",
+      "TRAIN": 92.98747791738967,
+      "TUNE": 92.46689846075928,
+      "TEST": 88.54511033807789
+    },
+    {
+      "experiment": "S229",
+      "TRAIN": 92.6325876078705,
+      "TUNE": 91.99677412679425,
+      "TEST": 88.45088907395089
+    },
+    {
+      "experiment": "S232",
+      "TRAIN": 91.98952345637528,
+      "TUNE": 91.49259311296713,
+      "TEST": 87.54793072057296
+    },
+    {
+      "experiment": "S234",
+      "TRAIN": 91.52587700663344,
+      "TUNE": 90.98597670315549,
+      "TEST": 86.62957900345242
+    },
+    {
+      "experiment": "S235",
+      "TRAIN": 91.96791101734814,
+      "TUNE": 91.28269267787536,
+      "TEST": 87.06237114136988
+    },
+    {
+      "experiment": "S241",
+      "TRAIN": 92.76958932254445,
+      "TUNE": 91.3322932874744,
+      "TEST": 88.35416286609129
+    }
+  ],
+  "stage19_continuation": "1110-posttrained_base_repair_workflow_batch19/stage2/CURRENT_HANDOFF.md",
+  "actual_GPU_utilization_source": "stage19/stage2/analysis/gpu_utilization: half-hour minute metrics; nonresearch fill separately marked"
+}

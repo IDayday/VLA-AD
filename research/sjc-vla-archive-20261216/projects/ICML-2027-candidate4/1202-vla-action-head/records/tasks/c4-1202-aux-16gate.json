@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "c4-1202-aux-16gate",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T15:54:01.738221+00:00",
+  "submitted_ns": 1796226841738242421,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/aux_dlc_gate.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 72,
+    "memory_gb": 300.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/aux-preference-smoke.json": "38abe9fbdef421e1125c98753123e494cc4e99eaaceb93fd598aadff43e724f9",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/aux_preference_train.py": "b720cf16a728109fd89b9dbaf7bbba0c734f70bdd9aea9030463dbad8eb38bb5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/aux_dlc_gate.py": "12442fa0f983d9e80dcdbb5839ca47e3f76ab855b1fb55835f40834895ad2c20"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

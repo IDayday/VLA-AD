@@ -1,0 +1,2686 @@
+{
+  "status": "FROZEN_B13_IL_V1_EXPANDED_K_BY_REPEATED_TUNE",
+  "time": "2026-11-05T07:14:36.244414+00:00",
+  "K": 32,
+  "dose": 1.5,
+  "representative": {
+    "name": "MULTI_IL_v1_K32_L15_S20261026",
+    "K": 32,
+    "dose": 1.5,
+    "seed": 20261026,
+    "epoch": 4,
+    "TUNE_PDMS": 94.8527612983449,
+    "rows": [
+      {
+        "population": "TRAIN",
+        "epoch": 4,
+        "main": true,
+        "PDMS": 94.97963925730305,
+        "Base_PDMS": 91.00432610514582,
+        "delta": 3.975313152157235,
+        "Oracle_PDMS": 96.60575137027834,
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+          "sha256": "8e900aa4def0b69cf674c887411685d1985fead9d8659c76af2e4794257ece6e"
+        }
+      },
+      {
+        "population": "TUNE",
+        "epoch": 4,
+        "main": true,
+        "PDMS": 94.85276129834489,
+        "Base_PDMS": 90.6669444365314,
+        "delta": 4.185816861813492,
+        "Oracle_PDMS": 96.80049223389541,
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+          "sha256": "25cbbc1fa3d70f1d3bf2ed3b3ca4e46f254dbdde7af252ee33e36981b36afcce"
+        }
+      },
+      {
+        "population": "TEST",
+        "epoch": 4,
+        "main": true,
+        "PDMS": 91.73969335567216,
+        "Base_PDMS": 86.05530244657676,
+        "delta": 5.6843909090954,
+        "Oracle_PDMS": 95.80461239227502,
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+          "sha256": "06022b6635f9e68dbcfe01c8a31bcb68d3271989cd36915a32039bc5048ecf5b"
+        }
+      }
+    ],
+    "config": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261026.json",
+      "sha256": "6b27a2109d877f990565e8b85a2b1e20189a9b01f4b35e7e2b0b5df29f0fbb26"
+    }
+  },
+  "statistics": {
+    "TRAIN": {
+      "mean": 94.97382582357353,
+      "training_seed_SD": 0.00929730426773194,
+      "values": [
+        94.97963925730305,
+        94.97873529873885,
+        94.96310291467869
+      ],
+      "Base_PDMS": 91.00432610514582,
+      "delta": 3.9694997184277128,
+      "Oracle_PDMS": 96.60575137027834
+    },
+    "TUNE": {
+      "mean": 94.84876066445405,
+      "training_seed_SD": 0.006619342398404653,
+      "values": [
+        94.85276129834489,
+        94.85240055053164,
+        94.8411201444856
+      ],
+      "Base_PDMS": 90.6669444365314,
+      "delta": 4.181816227922653,
+      "Oracle_PDMS": 96.80049223389541
+    },
+    "TEST": {
+      "mean": 91.70034518861603,
+      "training_seed_SD": 0.03414833307043274,
+      "values": [
+        91.73969335567216,
+        91.68288469120117,
+        91.67845751897472
+      ],
+      "Base_PDMS": 86.05530244657676,
+      "delta": 5.645042742039266,
+      "Oracle_PDMS": 95.80461239227502
+    }
+  },
+  "groups": [
+    {
+      "K": 8,
+      "dose": 2.0,
+      "models": [
+        {
+          "name": "IL_V1_CLEAN_K8_L2_S20261026",
+          "K": 8,
+          "dose": 2.0,
+          "seed": 20261026,
+          "epoch": 3,
+          "TUNE_PDMS": 94.39258135239032,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 94.50948995867739,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.505163853531598,
+              "Oracle_PDMS": 96.12756027429293,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "64024e7b56c6f617edda3c19b817b00fedad40563d35e4f5c84fb413786b7b34"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 94.39258135239032,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.7256369158589258,
+              "Oracle_PDMS": 96.34771034458721,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+                "sha256": "8cb541ba54bc94615d1a58193b38beda1fd21a0f1bf6455491d1dc79f69fb4a5"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 91.176002664407,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.120700217830211,
+              "Oracle_PDMS": 95.20450932065296,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+                "sha256": "d96d874246cc924dc1c6de2e60201ca4bca193e8bea17f7eb4e56c918d7d374e"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": false,
+              "PDMS": 94.39202848106937,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.7250840445379647,
+              "Oracle_PDMS": 96.34771034458721,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "9be06644b300ea6f16eedd2c94bb3b96ce159220a87a16cbcfce6a0c8da54130"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": false,
+              "PDMS": 91.16258180592176,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.107279359344971,
+              "Oracle_PDMS": 95.20450932065296,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "c3c1265160bccf96a1028d375868baffd8963521df22dcce0d9cfdf206b8b1ea"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L2_S20261026.json",
+            "sha256": "d9f799e148fbf54a3ad2b1a6d9cb72f2ef02bfb7f830d40d79da4d1dd6332658"
+          }
+        },
+        {
+          "name": "IL_V1_CLEAN_K8_L2_S20261027",
+          "K": 8,
+          "dose": 2.0,
+          "seed": 20261027,
+          "epoch": 4,
+          "TUNE_PDMS": 94.39690314901496,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.531234582544,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.5269084773982096,
+              "Oracle_PDMS": 96.12756027429293,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "df25a64553a96151a46a6019b6b3510dd5c9e754a7b698d59a417af23ca3f2aa"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.39690314901497,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.7299587124835663,
+              "Oracle_PDMS": 96.34771034458721,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "6237d46a36de8114589c0c21bc632be1537775c8ab24ac2a41bca1b669100ef2"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.19967171107496,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.1443692644982,
+              "Oracle_PDMS": 95.20450932065296,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "d387c6205e56ffed5e31b75bf497ffbf928e82922f85c9c5f368ff3b79ac31df"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L2_S20261027.json",
+            "sha256": "667686475d68f7f654f660f92b10f0b2c63b274f3433d9815aa4ba352ad14de3"
+          }
+        },
+        {
+          "name": "IL_V1_CLEAN_K8_L2_S20261028",
+          "K": 8,
+          "dose": 2.0,
+          "seed": 20261028,
+          "epoch": 4,
+          "TUNE_PDMS": 94.40651406489745,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.53437076535266,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.5300446602068374,
+              "Oracle_PDMS": 96.12756027429293,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "98e4ef521e7f921eb6a9b03f462938e1fbfc731d857fd21e4a8e518a90b18f00"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.40651406489745,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.739569628366052,
+              "Oracle_PDMS": 96.34771034458721,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "cdc8f7e8029f11abbf4ce77660e73300f81214fd8bb5ec0f565c16f899205cf3"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.19106999172763,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.135767545150853,
+              "Oracle_PDMS": 95.20450932065296,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "f86fec1ede6a711af28496b6bb249686539aa2979d00ba9ecb4846e5a70a1383"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L2_S20261028.json",
+            "sha256": "589ce5c501dcbb5dfdb597888176899f1b3945695e6fa794b8e2179e7c3384a0"
+          }
+        }
+      ],
+      "statistics": {
+        "TRAIN": {
+          "mean": 94.52503176885801,
+          "training_seed_SD": 0.013550638672044485,
+          "values": [
+            94.50948995867739,
+            94.531234582544,
+            94.53437076535266
+          ],
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5207056637121923,
+          "Oracle_PDMS": 96.12756027429293
+        },
+        "TUNE": {
+          "mean": 94.39866618876759,
+          "training_seed_SD": 0.0071317144732893425,
+          "values": [
+            94.39258135239032,
+            94.39690314901497,
+            94.40651406489745
+          ],
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.731721752236197,
+          "Oracle_PDMS": 96.34771034458721
+        },
+        "TEST": {
+          "mean": 91.18891478906987,
+          "training_seed_SD": 0.01198080199379761,
+          "values": [
+            91.176002664407,
+            91.19967171107496,
+            91.19106999172763
+          ],
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.133612342493109,
+          "Oracle_PDMS": 95.20450932065296
+        }
+      }
+    },
+    {
+      "K": 9,
+      "dose": 1.5,
+      "models": [
+        {
+          "name": "IL_V1_EXT_K9_L15_S20261026",
+          "K": 9,
+          "dose": 1.5,
+          "seed": 20261026,
+          "epoch": 4,
+          "TUNE_PDMS": 94.44984053102532,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.54428282271454,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.539956717568701,
+              "Oracle_PDMS": 95.93579333214949,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "b440a1440f1bbacc4fb0dea861b412cff81b6e310c7f751b5f920ef098472929"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.4498405310253,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.782896094493907,
+              "Oracle_PDMS": 96.11522440562759,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "14d2d1958cb00f95a81e0a1cac6d2cbc0e2b16afaf18d58d4d038749a0cf93f2"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.16469706564928,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.1093946190725035,
+              "Oracle_PDMS": 94.82970336837543,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "f6e9832de0310e791f86a5e4487b0c2f0393ea2f56c3071ed64c4f65079daad1"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L15_S20261026.json",
+            "sha256": "bc5b38989994bfd7ab5ef4c4d0eb3898ff5cacc5ea576f4900a52d5bef551d07"
+          }
+        },
+        {
+          "name": "IL_V1_EXT_K9_L15_S20261027",
+          "K": 9,
+          "dose": 1.5,
+          "seed": 20261027,
+          "epoch": 4,
+          "TUNE_PDMS": 94.44790731497517,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.55179562524611,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.547469520100298,
+              "Oracle_PDMS": 95.93579333214949,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "c0e0fe2f050c0c458566ca93508d704fea2f588cb55b2f3f5b7b4fa14a08c6d5"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.44790731497515,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.780962878443761,
+              "Oracle_PDMS": 96.11522440562759,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "e7d5ba08a5619013faae0d23732e7e3b31b14eea76fbc7d4cbd7f0fc3794f82d"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.17436497070796,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.119062524131184,
+              "Oracle_PDMS": 94.82970336837543,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "520ac139cfcc80d623259854108d06e544bc350d93c8cda52c07afdab6283d87"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L15_S20261027.json",
+            "sha256": "d203c5d8c7eba5e209f2408e2d1ad84bfb1a64d8be9d0c21c1dedce0858bd38d"
+          }
+        },
+        {
+          "name": "IL_V1_EXT_K9_L15_S20261028",
+          "K": 9,
+          "dose": 1.5,
+          "seed": 20261028,
+          "epoch": 4,
+          "TUNE_PDMS": 94.44060442453926,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.54506234709108,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.54073624194526,
+              "Oracle_PDMS": 95.93579333214949,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "2b365be8256ce89517cc420218ef354b0a694ccc88b9d1769eb65a27db3c167f"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.44060442453926,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.773659988007856,
+              "Oracle_PDMS": 96.11522440562759,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "c389049834ece1e4d898d060e4fde9a80b4161eaaf87ca81fb068b46fcd5696e"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.17765958568413,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.122357139107345,
+              "Oracle_PDMS": 94.82970336837543,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "0ae904bcafb44ec44450d245eff7b678aa99b453f23e879d4211e10dbe1ff8ab"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L15_S20261028.json",
+            "sha256": "d415c64b7e4fccf1529198ae6e634d94dad8b6f9c21db606a0da3b8426a1659f"
+          }
+        }
+      ],
+      "statistics": {
+        "TRAIN": {
+          "mean": 94.54704693168391,
+          "training_seed_SD": 0.004130917873089246,
+          "values": [
+            94.54428282271454,
+            94.55179562524611,
+            94.54506234709108
+          ],
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.542720826538087,
+          "Oracle_PDMS": 95.93579333214949
+        },
+        "TUNE": {
+          "mean": 94.44611742351326,
+          "training_seed_SD": 0.004871262602186318,
+          "values": [
+            94.4498405310253,
+            94.44790731497515,
+            94.44060442453926
+          ],
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7791729869818624,
+          "Oracle_PDMS": 96.11522440562759
+        },
+        "TEST": {
+          "mean": 91.17224054068045,
+          "training_seed_SD": 0.006737331342584291,
+          "values": [
+            91.16469706564928,
+            91.17436497070796,
+            91.17765958568413
+          ],
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.116938094103688,
+          "Oracle_PDMS": 94.82970336837543
+        }
+      }
+    },
+    {
+      "K": 10,
+      "dose": 1.5,
+      "models": [
+        {
+          "name": "IL_V1_EXT_K10_L15_S20261026",
+          "K": 10,
+          "dose": 1.5,
+          "seed": 20261026,
+          "epoch": 4,
+          "TUNE_PDMS": 94.42252873480065,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.53353084023749,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.5292047350916844,
+              "Oracle_PDMS": 95.92253846065462,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "fd514811c0bcd981f7a95e428d8b7005fdcfe885cbbf0a87f2f7fe211c2fb8fb"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.42252873480064,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.7555842982692464,
+              "Oracle_PDMS": 96.11327201145437,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "2aebe98626aece27acdb720c95d5023270239a095504a350da645de2e1942648"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.19233583913919,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.137033392562416,
+              "Oracle_PDMS": 94.80652312097389,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "ba8214e79d5b648fbf8b24e40270939fb3fc3e7e222c775d5c726edd8d7bd101"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L15_S20261026.json",
+            "sha256": "e74a5e7b62afef411174724da845d72fbb5d4ac00659636887dd1c9d8abe1207"
+          }
+        },
+        {
+          "name": "IL_V1_EXT_K10_L15_S20261027",
+          "K": 10,
+          "dose": 1.5,
+          "seed": 20261027,
+          "epoch": 4,
+          "TUNE_PDMS": 94.41765492555628,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.53899793390833,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.5346718287625447,
+              "Oracle_PDMS": 95.92253846065462,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "4d77dab342a6cb1c25c7db5ddc76916efe1244d7a38c8e5f8d59c857df236066"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.41765492555626,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.750710489024876,
+              "Oracle_PDMS": 96.11327201145437,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "ede3023d07bf88b99b055a682f40e2aea8de1b9a9a482a5a09525c6704643972"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.16687134953506,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.111568902958292,
+              "Oracle_PDMS": 94.80652312097389,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "6fe0bfba9b376d0a5e90fdbd18e029d79a8e542f031ff32118d2e0d0ee4e111f"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L15_S20261027.json",
+            "sha256": "1641eb2fc41a7a01ebca2d343baeb13df8cacf74d025bd09aa163d317f0952cb"
+          }
+        },
+        {
+          "name": "IL_V1_EXT_K10_L15_S20261028",
+          "K": 10,
+          "dose": 1.5,
+          "seed": 20261028,
+          "epoch": 4,
+          "TUNE_PDMS": 94.4223011487687,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.53279261284054,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.5284665076947177,
+              "Oracle_PDMS": 95.92253846065462,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "b06802a96e9035c42d3cb48cd213169ce5f8430dc2c71f3cc77d5e326c3dd922"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.4223011487687,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.7553567122372824,
+              "Oracle_PDMS": 96.11327201145437,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "edd553a806a470eca7eb4f856df11c8713b8318ddbdc087b1e010d167c3b42a6"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.18845893724291,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.133156490666125,
+              "Oracle_PDMS": 94.80652312097389,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "bbeb307f0525bdd94e11b75b1f0ef4d1efe86ddb43032248ec45ff08057881e3"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L15_S20261028.json",
+            "sha256": "6d0aa6108b6ecebf4f0e398093bed9be4137cc6bced9073c7aadfef0478a12b8"
+          }
+        }
+      ],
+      "statistics": {
+        "TRAIN": {
+          "mean": 94.53510712899545,
+          "training_seed_SD": 0.0033896927699973026,
+          "values": [
+            94.53353084023749,
+            94.53899793390833,
+            94.53279261284054
+          ],
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5307810238496273,
+          "Oracle_PDMS": 95.92253846065462
+        },
+        "TUNE": {
+          "mean": 94.42082826970852,
+          "training_seed_SD": 0.0027505515232469236,
+          "values": [
+            94.42252873480064,
+            94.41765492555626,
+            94.4223011487687
+          ],
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7538838331771274,
+          "Oracle_PDMS": 96.11327201145437
+        },
+        "TEST": {
+          "mean": 91.18255537530571,
+          "training_seed_SD": 0.013720389584827828,
+          "values": [
+            91.19233583913919,
+            91.16687134953506,
+            91.18845893724291
+          ],
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.12725292872895,
+          "Oracle_PDMS": 94.80652312097389
+        }
+      }
+    },
+    {
+      "K": 16,
+      "dose": 1.5,
+      "models": [
+        {
+          "name": "MULTI_IL_v1_K16_L15_S20261026",
+          "K": 16,
+          "dose": 1.5,
+          "seed": 20261026,
+          "epoch": 3,
+          "TUNE_PDMS": 94.58098283945532,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 94.72699356868006,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.7226674635342616,
+              "Oracle_PDMS": 96.15737972519172,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "ea9c332144268a2ba21c426c8c353709f0c00c67d6e33141e5a42764e73be7fa"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 94.5809828394553,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.9140384029239037,
+              "Oracle_PDMS": 96.33666676477493,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+                "sha256": "d2b97ca1668ced1d30144bfd932de7f865de6ac9c18ceb702d25da4edab49a60"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 91.33291187189036,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.277609425313602,
+              "Oracle_PDMS": 95.18238210228783,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+                "sha256": "df7a9dd2a4a422c73b823c66ae8ccc56e26653128e6e98ff03710d747adb97c1"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": false,
+              "PDMS": 94.57852075841893,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.911576321887524,
+              "Oracle_PDMS": 96.33666676477493,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "ccb4a15fce15964c0e978a0ec172ccb51863698fdcacfa649731769cd0620073"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": false,
+              "PDMS": 91.31858856772428,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.263286121147507,
+              "Oracle_PDMS": 95.18238210228783,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "24a431c78df3cfe79c77c748879201f2c20cd2dee651c1b59f133e2991824ca1"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K16_L15_S20261026.json",
+            "sha256": "8205e09e8271b40e812e376c08acc0223c2815e05762da756aad1c3178629c41"
+          }
+        },
+        {
+          "name": "MULTI_IL_v1_K16_L15_S20261027",
+          "K": 16,
+          "dose": 1.5,
+          "seed": 20261027,
+          "epoch": 4,
+          "TUNE_PDMS": 94.57287026440618,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.72785351644671,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.7235274113009025,
+              "Oracle_PDMS": 96.15737972519172,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "b5060b79a2e68d440824a4a17bd24caa336704d94699a6fa0b2a9f7e75cc72c9"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.57287026440616,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.905925827874766,
+              "Oracle_PDMS": 96.33666676477493,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "2ce1982259e8c6c3de8e605a4ecf473d0a4a17f615f3b9310fb4e483c7cb1418"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.29452265659779,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.239220210021035,
+              "Oracle_PDMS": 95.18238210228783,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "320c6b9fd63ea255adaa984316314b100a58449959e02f8b5d18f8407cb3e0ce"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K16_L15_S20261027.json",
+            "sha256": "381efab87913ed530edeae049b493aabe4e68093757cff47f096222ec438e93a"
+          }
+        },
+        {
+          "name": "MULTI_IL_v1_K16_L15_S20261028",
+          "K": 16,
+          "dose": 1.5,
+          "seed": 20261028,
+          "epoch": 4,
+          "TUNE_PDMS": 94.58884240237785,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.72542354720095,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.721097442055144,
+              "Oracle_PDMS": 96.15737972519172,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "bd90d8ea7d63158c4284bb01727d4c30f488aa95cb40814e32fbb161e56518c1"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.58884240237784,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 3.921897965846439,
+              "Oracle_PDMS": 96.33666676477493,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "ab53f1bb010c6e598bdd3607c682e957aadce1eabf5671d615447b0adabf65b8"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.28539329509259,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.23009084851583,
+              "Oracle_PDMS": 95.18238210228783,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "26e2d750394c227580a8bdb047276fd406c96d538e66e8fe14aeedb09f72ca29"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K16_L15_S20261028.json",
+            "sha256": "376bdb798daae739010c2c3ff03a2478bd4f1db5a4bcc2be921ff80099ad4807"
+          }
+        }
+      ],
+      "statistics": {
+        "TRAIN": {
+          "mean": 94.72675687744258,
+          "training_seed_SD": 0.001232154491234958,
+          "values": [
+            94.72699356868006,
+            94.72785351644671,
+            94.72542354720095
+          ],
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.722430772296761,
+          "Oracle_PDMS": 96.15737972519172
+        },
+        "TUNE": {
+          "mean": 94.58089850207978,
+          "training_seed_SD": 0.00798640297262933,
+          "values": [
+            94.5809828394553,
+            94.57287026440616,
+            94.58884240237784
+          ],
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.9139540655483813,
+          "Oracle_PDMS": 96.33666676477493
+        },
+        "TEST": {
+          "mean": 91.30427594119358,
+          "training_seed_SD": 0.025216040639367658,
+          "values": [
+            91.33291187189036,
+            91.29452265659779,
+            91.28539329509259
+          ],
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.24897349461682,
+          "Oracle_PDMS": 95.18238210228783
+        }
+      }
+    },
+    {
+      "K": 32,
+      "dose": 1.5,
+      "models": [
+        {
+          "name": "MULTI_IL_v1_K32_L15_S20261026",
+          "K": 32,
+          "dose": 1.5,
+          "seed": 20261026,
+          "epoch": 4,
+          "TUNE_PDMS": 94.8527612983449,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.97963925730305,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.975313152157235,
+              "Oracle_PDMS": 96.60575137027834,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "8e900aa4def0b69cf674c887411685d1985fead9d8659c76af2e4794257ece6e"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.85276129834489,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 4.185816861813492,
+              "Oracle_PDMS": 96.80049223389541,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "25cbbc1fa3d70f1d3bf2ed3b3ca4e46f254dbdde7af252ee33e36981b36afcce"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.73969335567216,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.6843909090954,
+              "Oracle_PDMS": 95.80461239227502,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "06022b6635f9e68dbcfe01c8a31bcb68d3271989cd36915a32039bc5048ecf5b"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261026.json",
+            "sha256": "6b27a2109d877f990565e8b85a2b1e20189a9b01f4b35e7e2b0b5df29f0fbb26"
+          }
+        },
+        {
+          "name": "MULTI_IL_v1_K32_L15_S20261027",
+          "K": 32,
+          "dose": 1.5,
+          "seed": 20261027,
+          "epoch": 4,
+          "TUNE_PDMS": 94.85240055053164,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.97873529873885,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.9744091935930475,
+              "Oracle_PDMS": 96.60575137027834,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "09ed13af4b88e2f80b45f6f32eb3db8d8d0d4c531ab05776d614bd4c6bfc6588"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 94.85240055053164,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 4.1854561140002415,
+              "Oracle_PDMS": 96.80049223389541,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "3549b380204be80ec1946ffba4486818a0efd35cd8fdd10b8e5720c899aad6cb"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": true,
+              "PDMS": 91.68288469120117,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.627582244624392,
+              "Oracle_PDMS": 95.80461239227502,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "03fe3d08a76bd51b7b1ddec90bb6aff969eeead0e508b290067157c0b485ef09"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261027.json",
+            "sha256": "69a1260ee8f8841211790d3b6fc1e2eab5eea6f6d2da3252933a06328308e796"
+          }
+        },
+        {
+          "name": "MULTI_IL_v1_K32_L15_S20261028",
+          "K": 32,
+          "dose": 1.5,
+          "seed": 20261028,
+          "epoch": 3,
+          "TUNE_PDMS": 94.8411201444856,
+          "rows": [
+            {
+              "population": "TRAIN",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 94.96310291467869,
+              "Base_PDMS": 91.00432610514582,
+              "delta": 3.958776809532875,
+              "Oracle_PDMS": 96.60575137027834,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+                "sha256": "e61d21379f676e1a89cc5aebe7055d00967a975383095904c9807e14eaecdc2a"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 94.8411201444856,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 4.174175707954201,
+              "Oracle_PDMS": 96.80049223389541,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+                "sha256": "82e2ec9843feff7e934c354aec3f260a77d76cd283cd593c8fe89e158f906b5d"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 3,
+              "main": true,
+              "PDMS": 91.67845751897472,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.623155072397945,
+              "Oracle_PDMS": 95.80461239227502,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch3/evaluation/TEST/COMPLETE.json",
+                "sha256": "89bbf4853a87efd5386d9b998e10b0c31015f177465a2f1fb88daec906facc48"
+              }
+            },
+            {
+              "population": "TUNE",
+              "epoch": 4,
+              "main": false,
+              "PDMS": 94.83360877851368,
+              "Base_PDMS": 90.6669444365314,
+              "delta": 4.166664341982283,
+              "Oracle_PDMS": 96.80049223389541,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+                "sha256": "1f7407bf4115864658110a5142b7203d57d69e51d2c9a35e7ac0cdbf808f0b31"
+              }
+            },
+            {
+              "population": "TEST",
+              "epoch": 4,
+              "main": false,
+              "PDMS": 91.6855896632214,
+              "Base_PDMS": 86.05530244657676,
+              "delta": 5.630287216644651,
+              "Oracle_PDMS": 95.80461239227502,
+              "source": {
+                "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+                "sha256": "e9ee01a14d477a3c1a87a0c02b7675b294d27fe8b1e73d988e7e5800d51cbf39"
+              }
+            }
+          ],
+          "config": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261028.json",
+            "sha256": "45ba5755a57ee839f241c70c4c0aa94273a4a1102528591fc787ccb84def1afb"
+          }
+        }
+      ],
+      "statistics": {
+        "TRAIN": {
+          "mean": 94.97382582357353,
+          "training_seed_SD": 0.00929730426773194,
+          "values": [
+            94.97963925730305,
+            94.97873529873885,
+            94.96310291467869
+          ],
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.9694997184277128,
+          "Oracle_PDMS": 96.60575137027834
+        },
+        "TUNE": {
+          "mean": 94.84876066445405,
+          "training_seed_SD": 0.006619342398404653,
+          "values": [
+            94.85276129834489,
+            94.85240055053164,
+            94.8411201444856
+          ],
+          "Base_PDMS": 90.6669444365314,
+          "delta": 4.181816227922653,
+          "Oracle_PDMS": 96.80049223389541
+        },
+        "TEST": {
+          "mean": 91.70034518861603,
+          "training_seed_SD": 0.03414833307043274,
+          "values": [
+            91.73969335567216,
+            91.68288469120117,
+            91.67845751897472
+          ],
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.645042742039266,
+          "Oracle_PDMS": 95.80461239227502
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "name": "IL_V1_CLEAN_K8_L1_S20261026",
+      "K": 8,
+      "dose": 1.0,
+      "seed": 20261026,
+      "epoch": 3,
+      "TUNE_PDMS": 94.09476110995485,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.32209168535147,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.3177655802056525,
+          "Oracle_PDMS": 95.39242233939157,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L1_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "b93ee29c74f0b27f0fb1798e8941b99af26ba153d3b543bc7d49be0eae79c81e"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.09476110995485,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.4278166734234485,
+          "Oracle_PDMS": 95.48342052023483,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L1_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "80208da8b2ed73df3b34a55411dbaa2745b75081ea45d0c8ae95603515617b32"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 90.75244251820793,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 4.697140071631152,
+          "Oracle_PDMS": 93.71990654601603,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L1_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "9f9e107816cf1599189123e07c961077261e214f044c47c856db92cfd99b4425"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.09070187689872,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.4237574403673166,
+          "Oracle_PDMS": 95.48342052023483,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L1_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "6244f1ee7af3d6d8ec4060cc700292cb79c57189096333eb05ab008c8e649bcf"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 90.72881518267863,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 4.673512736101859,
+          "Oracle_PDMS": 93.71990654601603,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L1_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "fc0402a81cd9b412556ffbec4a2789ce49ac1ced98e92bc990fab94e3934c58d"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L1_S20261026.json",
+        "sha256": "d78fe64d04f9848a924b2952be32b8b3f7ad92393866f79fb7c3037d1f3f88a6"
+      }
+    },
+    {
+      "name": "IL_V1_CLEAN_K8_L15_S20261026",
+      "K": 8,
+      "dose": 1.5,
+      "seed": 20261026,
+      "epoch": 3,
+      "TUNE_PDMS": 94.37155141525736,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.49201245755721,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.4876863524113735,
+          "Oracle_PDMS": 95.88565310139377,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L15_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "f6d66dd09509cbf72108918e1f94ae058e0855556f5f6af662577b09f872621b"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.37155141525737,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7046069787259666,
+          "Oracle_PDMS": 96.05927570769488,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L15_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "45403e7c04ba9f742741df9c2e94bb0739574f255adf262630f57ccb511ad528"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 91.09651164992192,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.041209203345146,
+          "Oracle_PDMS": 94.74817231913055,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L15_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "1b51046cc54c6eddf30fda282af1678090cfcb831c63a4d4f436bc2fc904aaaa"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.35315635928109,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.6862119227496803,
+          "Oracle_PDMS": 96.05927570769488,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "7f0e42c91cbd0e7b8dfcece848c3418818430f85c3d479b51bd2c5a3ca60c25b"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 91.09887855787433,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.043576111297542,
+          "Oracle_PDMS": 94.74817231913055,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "7660e98f3f37fd8bb6ea15799b4e4acc2242cfb32ccb581b02de6f3246d97130"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L15_S20261026.json",
+        "sha256": "c1c587e94d93f6e6b73ccbb7dc1e63df29bee9d2e76bed102ebc0398d8d33ba3"
+      }
+    },
+    {
+      "name": "IL_V1_CLEAN_K8_L2_S20261026",
+      "K": 8,
+      "dose": 2.0,
+      "seed": 20261026,
+      "epoch": 3,
+      "TUNE_PDMS": 94.39258135239032,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.50948995867739,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.505163853531598,
+          "Oracle_PDMS": 96.12756027429293,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "64024e7b56c6f617edda3c19b817b00fedad40563d35e4f5c84fb413786b7b34"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.39258135239032,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7256369158589258,
+          "Oracle_PDMS": 96.34771034458721,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "8cb541ba54bc94615d1a58193b38beda1fd21a0f1bf6455491d1dc79f69fb4a5"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 91.176002664407,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.120700217830211,
+          "Oracle_PDMS": 95.20450932065296,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "d96d874246cc924dc1c6de2e60201ca4bca193e8bea17f7eb4e56c918d7d374e"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.39202848106937,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7250840445379647,
+          "Oracle_PDMS": 96.34771034458721,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "9be06644b300ea6f16eedd2c94bb3b96ce159220a87a16cbcfce6a0c8da54130"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 91.16258180592176,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.107279359344971,
+          "Oracle_PDMS": 95.20450932065296,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "c3c1265160bccf96a1028d375868baffd8963521df22dcce0d9cfdf206b8b1ea"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L2_S20261026.json",
+        "sha256": "d9f799e148fbf54a3ad2b1a6d9cb72f2ef02bfb7f830d40d79da4d1dd6332658"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K16_L1_S20261026",
+      "K": 16,
+      "dose": 1.0,
+      "seed": 20261026,
+      "epoch": 3,
+      "TUNE_PDMS": 94.33746209233213,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.49065633937089,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.4863302342250746,
+          "Oracle_PDMS": 95.62231904304909,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L1_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "241fa24274768eb8f3a85e9cd66f8afbdb664bbc772bc67bce690dc4fcaa5396"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.33746209233213,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.670517655800731,
+          "Oracle_PDMS": 95.73242975742791,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L1_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "7d5de1d54bb906437789b5f64a04ad76b4db38e0d5dcd3940e7c8b96f73e386f"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 91.15203133307602,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.096728886499256,
+          "Oracle_PDMS": 94.21771907425148,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L1_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "9d9ae5a81a05cb3560c966f99c19faafc6627c078aaa7dbbd55951e394d255f1"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.33510157504999,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.6681571385186023,
+          "Oracle_PDMS": 95.73242975742791,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L1_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "ce44e9a9908b157d7b4969e4f725cc34d53c8a1b25cba8e1212ef95bc9467bf0"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 91.14854844140089,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.093245994824111,
+          "Oracle_PDMS": 94.21771907425148,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L1_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "0878caeffd8bc34cf8c2f6a04f4ff2bdef6fbd53d432f62078cb043a7bcbcc15"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K16_L1_S20261026.json",
+        "sha256": "a63c6ee3c0c52a5a0a1ab05cdfe645566d0c81e8e4d5f9166256080b99d58ae2"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K16_L15_S20261026",
+      "K": 16,
+      "dose": 1.5,
+      "seed": 20261026,
+      "epoch": 3,
+      "TUNE_PDMS": 94.58098283945532,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.72699356868006,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.7226674635342616,
+          "Oracle_PDMS": 96.15737972519172,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "ea9c332144268a2ba21c426c8c353709f0c00c67d6e33141e5a42764e73be7fa"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.5809828394553,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.9140384029239037,
+          "Oracle_PDMS": 96.33666676477493,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "d2b97ca1668ced1d30144bfd932de7f865de6ac9c18ceb702d25da4edab49a60"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 91.33291187189036,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.277609425313602,
+          "Oracle_PDMS": 95.18238210228783,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "df7a9dd2a4a422c73b823c66ae8ccc56e26653128e6e98ff03710d747adb97c1"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.57852075841893,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.911576321887524,
+          "Oracle_PDMS": 96.33666676477493,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "ccb4a15fce15964c0e978a0ec172ccb51863698fdcacfa649731769cd0620073"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 91.31858856772428,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.263286121147507,
+          "Oracle_PDMS": 95.18238210228783,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "24a431c78df3cfe79c77c748879201f2c20cd2dee651c1b59f133e2991824ca1"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K16_L15_S20261026.json",
+        "sha256": "8205e09e8271b40e812e376c08acc0223c2815e05762da756aad1c3178629c41"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K32_L1_S20261026",
+      "K": 32,
+      "dose": 1.0,
+      "seed": 20261026,
+      "epoch": 4,
+      "TUNE_PDMS": 94.53801150342608,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.69932829577283,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.6950021906270476,
+          "Oracle_PDMS": 95.98398741979031,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L1_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "389bfd45ec280274db0ccb84d11ec2df27ae8f4ae046997b659b593f8d61975c"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.5380115034261,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.8710670668946783,
+          "Oracle_PDMS": 96.10772504232389,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L1_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "510a81f3639432a5508b4f17526b882a555c449da6157aad12778e0adf4a04e1"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.33623880730384,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.280936360727077,
+          "Oracle_PDMS": 94.71024355267427,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L1_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "1ee0e5d48eb4caf9fb00299842c133ad8e258f9f88b771e0c5f1ba84ede520fe"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L1_S20261026.json",
+        "sha256": "8f6692d5896d9a696b9e1207b04d848fbbf30eab4e065aa09dbaa369c02dca00"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K32_L15_S20261026",
+      "K": 32,
+      "dose": 1.5,
+      "seed": 20261026,
+      "epoch": 4,
+      "TUNE_PDMS": 94.8527612983449,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.97963925730305,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.975313152157235,
+          "Oracle_PDMS": 96.60575137027834,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "8e900aa4def0b69cf674c887411685d1985fead9d8659c76af2e4794257ece6e"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.85276129834489,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 4.185816861813492,
+          "Oracle_PDMS": 96.80049223389541,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "25cbbc1fa3d70f1d3bf2ed3b3ca4e46f254dbdde7af252ee33e36981b36afcce"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.73969335567216,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.6843909090954,
+          "Oracle_PDMS": 95.80461239227502,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "06022b6635f9e68dbcfe01c8a31bcb68d3271989cd36915a32039bc5048ecf5b"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261026.json",
+        "sha256": "6b27a2109d877f990565e8b85a2b1e20189a9b01f4b35e7e2b0b5df29f0fbb26"
+      }
+    },
+    {
+      "name": "IL_V1_CLEAN_K8_L2_S20261027",
+      "K": 8,
+      "dose": 2.0,
+      "seed": 20261027,
+      "epoch": 4,
+      "TUNE_PDMS": 94.39690314901496,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.531234582544,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5269084773982096,
+          "Oracle_PDMS": 96.12756027429293,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "df25a64553a96151a46a6019b6b3510dd5c9e754a7b698d59a417af23ca3f2aa"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.39690314901497,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7299587124835663,
+          "Oracle_PDMS": 96.34771034458721,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "6237d46a36de8114589c0c21bc632be1537775c8ab24ac2a41bca1b669100ef2"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.19967171107496,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.1443692644982,
+          "Oracle_PDMS": 95.20450932065296,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "d387c6205e56ffed5e31b75bf497ffbf928e82922f85c9c5f368ff3b79ac31df"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L2_S20261027.json",
+        "sha256": "667686475d68f7f654f660f92b10f0b2c63b274f3433d9815aa4ba352ad14de3"
+      }
+    },
+    {
+      "name": "IL_V1_CLEAN_K8_L2_S20261028",
+      "K": 8,
+      "dose": 2.0,
+      "seed": 20261028,
+      "epoch": 4,
+      "TUNE_PDMS": 94.40651406489745,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.53437076535266,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5300446602068374,
+          "Oracle_PDMS": 96.12756027429293,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "98e4ef521e7f921eb6a9b03f462938e1fbfc731d857fd21e4a8e518a90b18f00"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.40651406489745,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.739569628366052,
+          "Oracle_PDMS": 96.34771034458721,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "cdc8f7e8029f11abbf4ce77660e73300f81214fd8bb5ec0f565c16f899205cf3"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.19106999172763,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.135767545150853,
+          "Oracle_PDMS": 95.20450932065296,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/scorers/IL_V1_CLEAN_K8_L2_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "f86fec1ede6a711af28496b6bb249686539aa2979d00ba9ecb4846e5a70a1383"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L2_S20261028.json",
+        "sha256": "589ce5c501dcbb5dfdb597888176899f1b3945695e6fa794b8e2179e7c3384a0"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K16_L15_S20261027",
+      "K": 16,
+      "dose": 1.5,
+      "seed": 20261027,
+      "epoch": 4,
+      "TUNE_PDMS": 94.57287026440618,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.72785351644671,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.7235274113009025,
+          "Oracle_PDMS": 96.15737972519172,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "b5060b79a2e68d440824a4a17bd24caa336704d94699a6fa0b2a9f7e75cc72c9"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.57287026440616,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.905925827874766,
+          "Oracle_PDMS": 96.33666676477493,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "2ce1982259e8c6c3de8e605a4ecf473d0a4a17f615f3b9310fb4e483c7cb1418"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.29452265659779,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.239220210021035,
+          "Oracle_PDMS": 95.18238210228783,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "320c6b9fd63ea255adaa984316314b100a58449959e02f8b5d18f8407cb3e0ce"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K16_L15_S20261027.json",
+        "sha256": "381efab87913ed530edeae049b493aabe4e68093757cff47f096222ec438e93a"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K16_L15_S20261028",
+      "K": 16,
+      "dose": 1.5,
+      "seed": 20261028,
+      "epoch": 4,
+      "TUNE_PDMS": 94.58884240237785,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.72542354720095,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.721097442055144,
+          "Oracle_PDMS": 96.15737972519172,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "bd90d8ea7d63158c4284bb01727d4c30f488aa95cb40814e32fbb161e56518c1"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.58884240237784,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.921897965846439,
+          "Oracle_PDMS": 96.33666676477493,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "ab53f1bb010c6e598bdd3607c682e957aadce1eabf5671d615447b0adabf65b8"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.28539329509259,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.23009084851583,
+          "Oracle_PDMS": 95.18238210228783,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K16_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "26e2d750394c227580a8bdb047276fd406c96d538e66e8fe14aeedb09f72ca29"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K16_L15_S20261028.json",
+        "sha256": "376bdb798daae739010c2c3ff03a2478bd4f1db5a4bcc2be921ff80099ad4807"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K32_L15_S20261027",
+      "K": 32,
+      "dose": 1.5,
+      "seed": 20261027,
+      "epoch": 4,
+      "TUNE_PDMS": 94.85240055053164,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.97873529873885,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.9744091935930475,
+          "Oracle_PDMS": 96.60575137027834,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "09ed13af4b88e2f80b45f6f32eb3db8d8d0d4c531ab05776d614bd4c6bfc6588"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.85240055053164,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 4.1854561140002415,
+          "Oracle_PDMS": 96.80049223389541,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "3549b380204be80ec1946ffba4486818a0efd35cd8fdd10b8e5720c899aad6cb"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.68288469120117,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.627582244624392,
+          "Oracle_PDMS": 95.80461239227502,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "03fe3d08a76bd51b7b1ddec90bb6aff969eeead0e508b290067157c0b485ef09"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261027.json",
+        "sha256": "69a1260ee8f8841211790d3b6fc1e2eab5eea6f6d2da3252933a06328308e796"
+      }
+    },
+    {
+      "name": "MULTI_IL_v1_K32_L15_S20261028",
+      "K": 32,
+      "dose": 1.5,
+      "seed": 20261028,
+      "epoch": 3,
+      "TUNE_PDMS": 94.8411201444856,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.96310291467869,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.958776809532875,
+          "Oracle_PDMS": 96.60575137027834,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "e61d21379f676e1a89cc5aebe7055d00967a975383095904c9807e14eaecdc2a"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.8411201444856,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 4.174175707954201,
+          "Oracle_PDMS": 96.80049223389541,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "82e2ec9843feff7e934c354aec3f260a77d76cd283cd593c8fe89e158f906b5d"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 91.67845751897472,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.623155072397945,
+          "Oracle_PDMS": 95.80461239227502,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "89bbf4853a87efd5386d9b998e10b0c31015f177465a2f1fb88daec906facc48"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.83360877851368,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 4.166664341982283,
+          "Oracle_PDMS": 96.80049223389541,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "1f7407bf4115864658110a5142b7203d57d69e51d2c9a35e7ac0cdbf808f0b31"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 91.6855896632214,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.630287216644651,
+          "Oracle_PDMS": 95.80461239227502,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "e9ee01a14d477a3c1a87a0c02b7675b294d27fe8b1e73d988e7e5800d51cbf39"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261028.json",
+        "sha256": "45ba5755a57ee839f241c70c4c0aa94273a4a1102528591fc787ccb84def1afb"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K9_L1_S20261026",
+      "K": 9,
+      "dose": 1.0,
+      "seed": 20261026,
+      "epoch": 3,
+      "TUNE_PDMS": 94.16454819681796,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.3516629752747,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.3473368701288893,
+          "Oracle_PDMS": 95.43271326483227,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L1_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "61533bfc69b8861a6da637f0a39283f8f3c6e0c666ec0e968588bfe76edcfbcd"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.16454819681793,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.4976037602865473,
+          "Oracle_PDMS": 95.52542506067635,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L1_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "dc694752c7df7ea207dd6bd40cab525d619ab94fe998b770061ff7d7d6aea40d"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 90.8149650724639,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 4.759662625887132,
+          "Oracle_PDMS": 93.77274322269844,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L1_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "e85eea4d7a284358ac1275d5ef6896e09c9d55f7f7593af88d15bdbc4be9ed9a"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.16033032105399,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.493385884522585,
+          "Oracle_PDMS": 95.52542506067635,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L1_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "33a68e69ab2a1224d767aefbfab99766ac1409fe873be371847aac10be6c1631"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 90.8213855079089,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 4.766083061332121,
+          "Oracle_PDMS": 93.77274322269844,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L1_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "3948d4b5f2d510f3f87037c2da4b7507b6e62d9623ace57e15d45994571b6b41"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L1_S20261026.json",
+        "sha256": "ee90ce3d2288f54c688b2d493d8dcbe6e9ff965a5d30304d3abe73745ede8ee2"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K9_L15_S20261026",
+      "K": 9,
+      "dose": 1.5,
+      "seed": 20261026,
+      "epoch": 4,
+      "TUNE_PDMS": 94.44984053102532,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.54428282271454,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.539956717568701,
+          "Oracle_PDMS": 95.93579333214949,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "b440a1440f1bbacc4fb0dea861b412cff81b6e310c7f751b5f920ef098472929"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.4498405310253,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.782896094493907,
+          "Oracle_PDMS": 96.11522440562759,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "14d2d1958cb00f95a81e0a1cac6d2cbc0e2b16afaf18d58d4d038749a0cf93f2"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.16469706564928,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.1093946190725035,
+          "Oracle_PDMS": 94.82970336837543,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "f6e9832de0310e791f86a5e4487b0c2f0393ea2f56c3071ed64c4f65079daad1"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L15_S20261026.json",
+        "sha256": "bc5b38989994bfd7ab5ef4c4d0eb3898ff5cacc5ea576f4900a52d5bef551d07"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K9_L2_S20261026",
+      "K": 9,
+      "dose": 2.0,
+      "seed": 20261026,
+      "epoch": 4,
+      "TUNE_PDMS": 94.42648076496634,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.54137309608019,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5370469909343827,
+          "Oracle_PDMS": 96.19111446560883,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L2_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "96a72ccce2fb88edf0c14c5ad39551e4d1a74ff9623bbfcee39d8413831ca4e0"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.42648076496634,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7595363284349497,
+          "Oracle_PDMS": 96.40778152265246,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L2_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "bc704a0735c39b99ebe9fa46578ca315932fdf18576fa78c7c0ae563288b9e2c"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.1276271404528,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.072324693876007,
+          "Oracle_PDMS": 95.29126050789905,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L2_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "c047cbbaf756640775bacd37dff27ffaaa47ea7f257d1a12c934da8c6f431e4f"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L2_S20261026.json",
+        "sha256": "1ea0744755be7abb7d1adc50c6de37ca2890cce8e83f3794144c159d09bae1de"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K9_L15_S20261027",
+      "K": 9,
+      "dose": 1.5,
+      "seed": 20261027,
+      "epoch": 4,
+      "TUNE_PDMS": 94.44790731497517,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.55179562524611,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.547469520100298,
+          "Oracle_PDMS": 95.93579333214949,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "c0e0fe2f050c0c458566ca93508d704fea2f588cb55b2f3f5b7b4fa14a08c6d5"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.44790731497515,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.780962878443761,
+          "Oracle_PDMS": 96.11522440562759,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "e7d5ba08a5619013faae0d23732e7e3b31b14eea76fbc7d4cbd7f0fc3794f82d"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.17436497070796,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.119062524131184,
+          "Oracle_PDMS": 94.82970336837543,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "520ac139cfcc80d623259854108d06e544bc350d93c8cda52c07afdab6283d87"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L15_S20261027.json",
+        "sha256": "d203c5d8c7eba5e209f2408e2d1ad84bfb1a64d8be9d0c21c1dedce0858bd38d"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K9_L15_S20261028",
+      "K": 9,
+      "dose": 1.5,
+      "seed": 20261028,
+      "epoch": 4,
+      "TUNE_PDMS": 94.44060442453926,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.54506234709108,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.54073624194526,
+          "Oracle_PDMS": 95.93579333214949,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "2b365be8256ce89517cc420218ef354b0a694ccc88b9d1769eb65a27db3c167f"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.44060442453926,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.773659988007856,
+          "Oracle_PDMS": 96.11522440562759,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "c389049834ece1e4d898d060e4fde9a80b4161eaaf87ca81fb068b46fcd5696e"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.17765958568413,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.122357139107345,
+          "Oracle_PDMS": 94.82970336837543,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K9_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "0ae904bcafb44ec44450d245eff7b678aa99b453f23e879d4211e10dbe1ff8ab"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K9_L15_S20261028.json",
+        "sha256": "d415c64b7e4fccf1529198ae6e634d94dad8b6f9c21db606a0da3b8426a1659f"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K10_L1_S20261026",
+      "K": 10,
+      "dose": 1.0,
+      "seed": 20261026,
+      "epoch": 4,
+      "TUNE_PDMS": 94.18677404266245,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.34963632362262,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.345310218476793,
+          "Oracle_PDMS": 95.42263377455642,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L1_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "6466aaeb722f90eb619444f0c17c36ef13af5bc4df9d590f8ba19a2ad1ea06ae"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.18677404266245,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.5198296061310455,
+          "Oracle_PDMS": 95.53751250515784,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L1_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "8119f79eb190877b25a7a963a15205942dd1a2b10407b0ad9e910da31a36e94c"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 90.88467175817317,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 4.82936931159641,
+          "Oracle_PDMS": 93.80886554005076,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L1_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "68f584e6873cf3e1670b09ee158d08f5814771ef9e92967f4e1f6dd516083eb7"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L1_S20261026.json",
+        "sha256": "260ae198d3b05031cb4950446d78746e906ccef4d05ee8408ebf3f0fb5cce365"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K10_L15_S20261026",
+      "K": 10,
+      "dose": 1.5,
+      "seed": 20261026,
+      "epoch": 4,
+      "TUNE_PDMS": 94.42252873480065,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.53353084023749,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5292047350916844,
+          "Oracle_PDMS": 95.92253846065462,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "fd514811c0bcd981f7a95e428d8b7005fdcfe885cbbf0a87f2f7fe211c2fb8fb"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.42252873480064,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7555842982692464,
+          "Oracle_PDMS": 96.11327201145437,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "2aebe98626aece27acdb720c95d5023270239a095504a350da645de2e1942648"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.19233583913919,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.137033392562416,
+          "Oracle_PDMS": 94.80652312097389,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "ba8214e79d5b648fbf8b24e40270939fb3fc3e7e222c775d5c726edd8d7bd101"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L15_S20261026.json",
+        "sha256": "e74a5e7b62afef411174724da845d72fbb5d4ac00659636887dd1c9d8abe1207"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K10_L2_S20261026",
+      "K": 10,
+      "dose": 2.0,
+      "seed": 20261026,
+      "epoch": 3,
+      "TUNE_PDMS": 94.40800402535912,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.49730383512534,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.4929777299795064,
+          "Oracle_PDMS": 96.17364055536244,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L2_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "2ecf9af1380173afbe013884096047dd213dfea70797200b2a1f928dd790865a"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 94.40800402535912,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.741059588827717,
+          "Oracle_PDMS": 96.39031046877605,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L2_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+            "sha256": "76397b540c4f02b3154ea2e438ed49f60b63953860cef1cb11d9b6b7e015b09b"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 3,
+          "main": true,
+          "PDMS": 91.1162322883743,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.060929841797536,
+          "Oracle_PDMS": 95.27081551111544,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L2_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+            "sha256": "897f38b3911ccfbb76aea9e0bb4de479c5a9c7deb2e381a66f6370ce927d1d44"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 94.39908675803298,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7321423215015765,
+          "Oracle_PDMS": 96.39031046877605,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L2_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "9f39aba03fac7285d0f4dd5599934e3d122c2b11262fd981fa1370608c0b4e49"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": false,
+          "PDMS": 91.1273297167842,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.072027270207438,
+          "Oracle_PDMS": 95.27081551111544,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L2_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "fb9a1bd212e763e1ed48a3f99126d3288c1d5c047122923f8138ea9b662f73f9"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L2_S20261026.json",
+        "sha256": "e84179a496392b1d7ce513d048294fe7d4aed20f7365056d21c2ca82c71d415d"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K10_L15_S20261027",
+      "K": 10,
+      "dose": 1.5,
+      "seed": 20261027,
+      "epoch": 4,
+      "TUNE_PDMS": 94.41765492555628,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.53899793390833,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5346718287625447,
+          "Oracle_PDMS": 95.92253846065462,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "4d77dab342a6cb1c25c7db5ddc76916efe1244d7a38c8e5f8d59c857df236066"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.41765492555626,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.750710489024876,
+          "Oracle_PDMS": 96.11327201145437,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "ede3023d07bf88b99b055a682f40e2aea8de1b9a9a482a5a09525c6704643972"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.16687134953506,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.111568902958292,
+          "Oracle_PDMS": 94.80652312097389,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "6fe0bfba9b376d0a5e90fdbd18e029d79a8e542f031ff32118d2e0d0ee4e111f"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L15_S20261027.json",
+        "sha256": "1641eb2fc41a7a01ebca2d343baeb13df8cacf74d025bd09aa163d317f0952cb"
+      }
+    },
+    {
+      "name": "IL_V1_EXT_K10_L15_S20261028",
+      "K": 10,
+      "dose": 1.5,
+      "seed": 20261028,
+      "epoch": 4,
+      "TUNE_PDMS": 94.4223011487687,
+      "rows": [
+        {
+          "population": "TRAIN",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.53279261284054,
+          "Base_PDMS": 91.00432610514582,
+          "delta": 3.5284665076947177,
+          "Oracle_PDMS": 95.92253846065462,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+            "sha256": "b06802a96e9035c42d3cb48cd213169ce5f8430dc2c71f3cc77d5e326c3dd922"
+          }
+        },
+        {
+          "population": "TUNE",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 94.4223011487687,
+          "Base_PDMS": 90.6669444365314,
+          "delta": 3.7553567122372824,
+          "Oracle_PDMS": 96.11327201145437,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+            "sha256": "edd553a806a470eca7eb4f856df11c8713b8318ddbdc087b1e010d167c3b42a6"
+          }
+        },
+        {
+          "population": "TEST",
+          "epoch": 4,
+          "main": true,
+          "PDMS": 91.18845893724291,
+          "Base_PDMS": 86.05530244657676,
+          "delta": 5.133156490666125,
+          "Oracle_PDMS": 94.80652312097389,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow/scorers/IL_V1_EXT_K10_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+            "sha256": "bbeb307f0525bdd94e11b75b1f0ef4d1efe86ddb43032248ec45ff08057881e3"
+          }
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/configs/K10_L15_S20261028.json",
+        "sha256": "6d0aa6108b6ecebf4f0e398093bed9be4137cc6bced9073c7aadfef0478a12b8"
+      }
+    }
+  ],
+  "uses_TEST": false,
+  "highest_TEST_observation": {
+    "name": "MULTI_IL_v1_K32_L15_S20261026",
+    "K": 32,
+    "dose": 1.5,
+    "seed": 20261026,
+    "epoch": 4,
+    "TUNE_PDMS": 94.8527612983449,
+    "rows": [
+      {
+        "population": "TRAIN",
+        "epoch": 4,
+        "main": true,
+        "PDMS": 94.97963925730305,
+        "Base_PDMS": 91.00432610514582,
+        "delta": 3.975313152157235,
+        "Oracle_PDMS": 96.60575137027834,
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+          "sha256": "8e900aa4def0b69cf674c887411685d1985fead9d8659c76af2e4794257ece6e"
+        }
+      },
+      {
+        "population": "TUNE",
+        "epoch": 4,
+        "main": true,
+        "PDMS": 94.85276129834489,
+        "Base_PDMS": 90.6669444365314,
+        "delta": 4.185816861813492,
+        "Oracle_PDMS": 96.80049223389541,
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+          "sha256": "25cbbc1fa3d70f1d3bf2ed3b3ca4e46f254dbdde7af252ee33e36981b36afcce"
+        }
+      },
+      {
+        "population": "TEST",
+        "epoch": 4,
+        "main": true,
+        "PDMS": 91.73969335567216,
+        "Base_PDMS": 86.05530244657676,
+        "delta": 5.6843909090954,
+        "Oracle_PDMS": 95.80461239227502,
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/scorers/MULTI_IL_v1_K32_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+          "sha256": "06022b6635f9e68dbcfe01c8a31bcb68d3271989cd36915a32039bc5048ecf5b"
+        }
+      }
+    ],
+    "config": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/configs/K32_L15_S20261026.json",
+      "sha256": "6b27a2109d877f990565e8b85a2b1e20189a9b01f4b35e7e2b0b5df29f0fbb26"
+    }
+  },
+  "highest_TEST": 91.73969335567216,
+  "highest_observation_uses_TEST": true,
+  "conditional_E2E_trigger_strictly_above92": false,
+  "previous_selection": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/MAIN_SELECTION.json",
+    "sha256": "37c43ff899428d0a47ed6b6ef738e4fe90f7e20181c08607146151a3866916cf"
+  },
+  "extension": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/ACCEPTANCE.json",
+    "sha256": "3840e56f17ab6dee028de3c5b5aa0a47253d427b3552705267d8ad11d1c966ae"
+  }
+}

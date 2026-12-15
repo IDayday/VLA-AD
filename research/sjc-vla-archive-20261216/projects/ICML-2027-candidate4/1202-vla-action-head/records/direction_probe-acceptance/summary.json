@@ -1,0 +1,2114 @@
+{
+  "split": "TRAIN",
+  "scenes": 4,
+  "pairs": 2,
+  "study_design": "unseen TRAIN sessions only",
+  "condition_axes": [
+    "vision",
+    "time_shuffle",
+    "matched_other_pair",
+    "conditional_covariance",
+    "toward_conditional_mean"
+  ],
+  "signed_steps": [
+    -1.0,
+    -0.5,
+    0.5,
+    1.0
+  ],
+  "candidate_ids": [
+    "p",
+    "control:vision:minus1",
+    "control:vision:minus0.5",
+    "control:vision:plus0.5",
+    "control:vision:plus1",
+    "control:time_shuffle:minus1",
+    "control:time_shuffle:minus0.5",
+    "control:time_shuffle:plus0.5",
+    "control:time_shuffle:plus1",
+    "control:matched_other_pair:minus1",
+    "control:matched_other_pair:minus0.5",
+    "control:matched_other_pair:plus0.5",
+    "control:matched_other_pair:plus1",
+    "control:conditional_covariance:minus1",
+    "control:conditional_covariance:minus0.5",
+    "control:conditional_covariance:plus0.5",
+    "control:conditional_covariance:plus1",
+    "control:toward_conditional_mean:minus1",
+    "control:toward_conditional_mean:minus0.5",
+    "control:toward_conditional_mean:plus0.5",
+    "control:toward_conditional_mean:plus1",
+    "geometry:vision:minus1",
+    "geometry:vision:minus0.5",
+    "geometry:vision:plus0.5",
+    "geometry:vision:plus1",
+    "geometry:time_shuffle:minus1",
+    "geometry:time_shuffle:minus0.5",
+    "geometry:time_shuffle:plus0.5",
+    "geometry:time_shuffle:plus1",
+    "geometry:matched_other_pair:minus1",
+    "geometry:matched_other_pair:minus0.5",
+    "geometry:matched_other_pair:plus0.5",
+    "geometry:matched_other_pair:plus1",
+    "geometry:conditional_covariance:minus1",
+    "geometry:conditional_covariance:minus0.5",
+    "geometry:conditional_covariance:plus0.5",
+    "geometry:conditional_covariance:plus1",
+    "geometry:toward_conditional_mean:minus1",
+    "geometry:toward_conditional_mean:minus0.5",
+    "geometry:toward_conditional_mean:plus0.5",
+    "geometry:toward_conditional_mean:plus1"
+  ],
+  "oracle_scope": "retrospective attainable gains on the offered menu",
+  "mechanism_fit_and_matching": {
+    "population": {
+      "pilot_sessions_excluded": [
+        "2021.05.12.22.00.38_veh-35",
+        "2021.05.12.22.28.35_veh-35",
+        "2021.05.12.23.36.44_veh-35",
+        "2021.06.07.12.54.00_veh-35",
+        "2021.06.07.17.46.49_veh-35",
+        "2021.06.07.19.43.00_veh-35",
+        "2021.06.08.12.00.19_veh-35",
+        "2021.06.08.12.54.54_veh-26",
+        "2021.06.08.14.14.51_veh-35",
+        "2021.06.08.14.35.24_veh-26",
+        "2021.06.08.14.36.49_veh-38",
+        "2021.06.08.16.31.33_veh-38",
+        "2021.06.08.17.36.50_veh-26",
+        "2021.06.08.18.18.30_veh-38",
+        "2021.06.08.18.59.48_veh-12",
+        "2021.06.08.19.16.23_veh-26",
+        "2021.06.09.12.06.35_veh-35",
+        "2021.06.09.12.39.51_veh-26",
+        "2021.06.09.12.51.31_veh-35",
+        "2021.06.09.14.03.17_veh-12",
+        "2021.06.09.14.50.36_veh-26",
+        "2021.06.09.14.58.55_veh-35",
+        "2021.06.09.17.23.18_veh-38",
+        "2021.06.09.17.37.09_veh-12",
+        "2021.06.09.18.23.43_veh-35",
+        "2021.06.09.19.40.26_veh-12",
+        "2021.06.09.20.26.11_veh-35",
+        "2021.06.14.11.44.56_veh-35",
+        "2021.06.14.13.27.42_veh-35",
+        "2021.06.14.13.28.41_veh-12",
+        "2021.06.14.14.03.45_veh-38",
+        "2021.06.14.14.25.15_veh-26",
+        "2021.06.14.16.32.09_veh-35",
+        "2021.06.14.17.26.26_veh-38",
+        "2021.06.14.18.13.35_veh-26",
+        "2021.06.14.18.33.41_veh-35",
+        "2021.06.14.18.42.45_veh-12"
+      ],
+      "available_rows": 59094,
+      "fit_sessions": [
+        "2021.06.14.20.14.09_veh-26",
+        "2021.06.23.14.58.13_veh-35",
+        "2021.06.23.16.52.00_veh-26",
+        "2021.06.23.18.23.38_veh-26",
+        "2021.07.16.02.53.40_veh-17",
+        "2021.07.16.16.08.35_veh-35",
+        "2021.07.16.18.06.21_veh-38",
+        "2021.07.16.18.49.56_veh-26",
+        "2021.07.16.21.17.55_veh-26",
+        "2021.07.24.20.37.45_veh-17",
+        "2021.08.17.16.48.45_veh-43",
+        "2021.08.24.14.25.28_veh-42",
+        "2021.08.24.15.09.18_veh-45",
+        "2021.08.24.17.01.06_veh-45",
+        "2021.08.24.20.03.01_veh-45",
+        "2021.08.31.18.15.54_veh-40",
+        "2021.09.14.19.46.05_veh-45",
+        "2021.09.14.20.42.30_veh-45",
+        "2021.09.15.14.00.15_veh-28",
+        "2021.09.15.14.27.22_veh-39",
+        "2021.09.15.15.02.19_veh-39",
+        "2021.10.06.17.08.46_veh-28",
+        "2021.10.06.18.52.07_veh-28",
+        "2021.10.11.07.12.18_veh-50"
+      ],
+      "probe_sessions": [
+        "2021.06.14.19.22.11_veh-38",
+        "2021.06.23.14.06.20_veh-26",
+        "2021.06.23.14.54.32_veh-16",
+        "2021.06.23.15.18.10_veh-26",
+        "2021.06.23.16.54.19_veh-35",
+        "2021.06.23.17.31.36_veh-16",
+        "2021.06.23.20.00.35_veh-35",
+        "2021.07.09.02.42.50_veh-35",
+        "2021.07.09.15.53.28_veh-38",
+        "2021.07.09.17.06.37_veh-35",
+        "2021.07.09.20.26.06_veh-35",
+        "2021.07.09.20.59.12_veh-38",
+        "2021.07.16.00.24.14_veh-38",
+        "2021.07.16.00.51.05_veh-17",
+        "2021.07.16.01.22.41_veh-14",
+        "2021.07.16.16.01.30_veh-38",
+        "2021.07.16.18.19.22_veh-35",
+        "2021.07.24.16.07.03_veh-35",
+        "2021.07.24.22.52.16_veh-35",
+        "2021.07.24.23.50.16_veh-17",
+        "2021.08.09.17.55.59_veh-28",
+        "2021.08.09.18.37.41_veh-28",
+        "2021.08.17.13.10.50_veh-08",
+        "2021.08.17.13.15.12_veh-45",
+        "2021.08.17.14.32.33_veh-08",
+        "2021.08.17.14.45.12_veh-42",
+        "2021.08.17.16.57.11_veh-08",
+        "2021.08.17.17.17.01_veh-45",
+        "2021.08.17.17.55.18_veh-43",
+        "2021.08.17.18.11.12_veh-08",
+        "2021.08.17.18.13.38_veh-45",
+        "2021.08.17.18.54.02_veh-45",
+        "2021.08.17.19.18.39_veh-08",
+        "2021.08.24.14.35.46_veh-45",
+        "2021.08.24.17.37.11_veh-08",
+        "2021.08.24.18.07.48_veh-45",
+        "2021.08.24.19.30.33_veh-45",
+        "2021.08.31.11.47.30_veh-40",
+        "2021.08.31.12.54.56_veh-40",
+        "2021.08.31.13.27.52_veh-40",
+        "2021.08.31.14.01.15_veh-40",
+        "2021.08.31.16.37.21_veh-40",
+        "2021.08.31.17.42.52_veh-40",
+        "2021.09.14.15.03.51_veh-45",
+        "2021.09.14.16.46.51_veh-45",
+        "2021.09.15.12.32.43_veh-28",
+        "2021.09.15.13.16.40_veh-28",
+        "2021.09.15.13.52.55_veh-39",
+        "2021.09.15.14.50.05_veh-28",
+        "2021.09.15.15.34.53_veh-28",
+        "2021.09.15.16.51.15_veh-28",
+        "2021.10.01.13.28.54_veh-28",
+        "2021.10.01.15.32.11_veh-28",
+        "2021.10.01.17.52.06_veh-28",
+        "2021.10.01.18.26.05_veh-28",
+        "2021.10.05.04.03.05_veh-50",
+        "2021.10.05.06.24.06_veh-50",
+        "2021.10.05.06.57.40_veh-50",
+        "2021.10.05.07.10.04_veh-52",
+        "2021.10.05.07.38.12_veh-50",
+        "2021.10.05.07.49.39_veh-52",
+        "2021.10.05.08.11.15_veh-50",
+        "2021.10.06.13.21.47_veh-28",
+        "2021.10.06.17.43.07_veh-28",
+        "2021.10.06.19.27.33_veh-28",
+        "2021.10.11.02.57.41_veh-50",
+        "2021.10.11.05.34.05_veh-50",
+        "2021.10.11.07.47.13_veh-50",
+        "2021.10.11.08.31.07_veh-50"
+      ],
+      "fit_rows_before_sampling": 13884,
+      "probe_rows_before_sampling": 45210
+    },
+    "bit_replay": {
+      "queries": 708,
+      "exact_queries": 708,
+      "max_abs_error": 0.0
+    },
+    "within_pair_speed_m_s": {
+      "count": 4,
+      "mean": 0.08397459983825684,
+      "min": 0.017244815826416016,
+      "median": 0.08397459983825684,
+      "p90": 0.15070438385009766,
+      "max": 0.15070438385009766
+    },
+    "within_pair_state_distance": {
+      "count": 4,
+      "mean": 0.25985876473447955,
+      "min": 0.25095221969179554,
+      "median": 0.25985876473447955,
+      "p90": 0.2687653097771636,
+      "max": 0.2687653097771636
+    },
+    "cross_pair_speed_m_s": {
+      "count": 4,
+      "mean": 0.12438178062438965,
+      "min": 0.04040718078613281,
+      "median": 0.12438178062438965,
+      "p90": 0.20835638046264648,
+      "max": 0.20835638046264648
+    },
+    "cross_pair_historical_curvature_per_m": {
+      "count": 4,
+      "mean": 0.004208903759717941,
+      "min": 0.0032590385526418686,
+      "median": 0.004208903759717941,
+      "p90": 0.005158768966794014,
+      "max": 0.005158768966794014
+    },
+    "cross_pair_nominal_control_scaled_rms": {
+      "count": 4,
+      "mean": 0.13370776939661738,
+      "min": 0.1337011154812119,
+      "median": 0.13370776939661738,
+      "p90": 0.13371442331202285,
+      "max": 0.13371442331202285
+    },
+    "cross_pair_nominal_plan_xy_rms_m": {
+      "count": 4,
+      "mean": 0.5211882591247559,
+      "min": 0.4147889018058777,
+      "median": 0.5211882293224335,
+      "p90": 0.6275875568389893,
+      "max": 0.6275875568389893
+    },
+    "cross_pair_nominal_plan_yaw_max_rad": {
+      "count": 4,
+      "mean": 0.0453045479953289,
+      "min": 0.02896314673125744,
+      "median": 0.0453045479953289,
+      "p90": 0.06164595112204552,
+      "max": 0.06164595112204552
+    },
+    "cross_pair_nominal_mean_curvature_per_m": {
+      "count": 4,
+      "mean": 0.0012193850082166512,
+      "min": 0.00042552222914909316,
+      "median": 0.0012193850082166512,
+      "p90": 0.0020132477872842093,
+      "max": 0.0020132477872842093
+    },
+    "conditional_fallback_tier_counts": {
+      "0": 4
+    },
+    "conditional_neighbor_speed_gap_m_s": {
+      "count": 32,
+      "mean": 0.362416535615921,
+      "min": 0.007935047149658203,
+      "median": 0.325927734375,
+      "p90": 0.6394333600997925,
+      "max": 0.6978538036346436
+    },
+    "conditional_neighbor_history_curvature_gap_per_m": {
+      "count": 32,
+      "mean": 0.0030847215093672276,
+      "min": 8.946098387241364e-05,
+      "median": 0.0014923196285963058,
+      "p90": 0.008264130260795356,
+      "max": 0.023358672857284546
+    },
+    "control_spread_max": 1.3877787807814457e-17,
+    "geometry_spread_max": 1.8905848264694214e-07,
+    "feasibility_radius": {
+      "count": 4,
+      "mean": 1.0,
+      "min": 1.0,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0
+    },
+    "degenerate_scenes": 0,
+    "unshrunk_scenes": 4
+  },
+  "protocols": {
+    "v1": {
+      "nominal_mean_pp": 100.0,
+      "panels": {
+        "control": {
+          "axes": {
+            "vision": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.005228281819301069,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.038917966187000275,
+                "min": 0.009971127845346928,
+                "median": 0.032372708432376385,
+                "p90": 0.08084287866950035,
+                "max": 0.08508769422769547
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.6327406716300175,
+                "median": 0.0,
+                "p90": 0.46465541698853485,
+                "max": 0.6327406716300175
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.16822288930416107,
+                "min": 0.046290505677461624,
+                "median": 0.13495348021388054,
+                "p90": 0.3552814871072769,
+                "max": 0.3609752357006073
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.012050393968820572,
+                "min": 0.0017797352047637105,
+                "median": 0.00847695767879486,
+                "p90": 0.02839575707912445,
+                "max": 0.03168168663978577
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04100352565658852,
+                "min": 0.0348636013767543,
+                "median": 0.041059200188183265,
+                "p90": 0.04412250747914356,
+                "max": 0.0444080921723831
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "time_shuffle": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.005228281819301069,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.038600094616413116,
+                "min": 0.009969689883291721,
+                "median": 0.03246895223855972,
+                "p90": 0.07972011342644691,
+                "max": 0.08359622955322266
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.6236066910205409,
+                "median": 0.0,
+                "p90": 0.45588674416649155,
+                "max": 0.6236066910205409
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.16546034812927246,
+                "min": 0.04599818214774132,
+                "median": 0.13291040062904358,
+                "p90": 0.34814825654029846,
+                "max": 0.35507136583328247
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.012160753831267357,
+                "min": 0.0017648935317993164,
+                "median": 0.008545607794076204,
+                "p90": 0.028706534765660763,
+                "max": 0.032021015882492065
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003525656588526,
+                "min": 0.034848691125852135,
+                "median": 0.041059200188183265,
+                "p90": 0.04412342229868216,
+                "max": 0.044499663235186365
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.005228281819301068,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.04264523833990097,
+                "min": 0.00940783228725195,
+                "median": 0.03025639057159424,
+                "p90": 0.09426696226000786,
+                "max": 0.1078503429889679
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 2.220446049250313e-16,
+                "min": -0.8037430437769011,
+                "median": 0.0,
+                "p90": 0.5616948298998246,
+                "max": 0.8037430437769046
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1813221424818039,
+                "min": 0.04015296697616577,
+                "median": 0.14008262753486633,
+                "p90": 0.3997073173522949,
+                "max": 0.41486144065856934
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.00827016495168209,
+                "min": 0.003498256206512451,
+                "median": 0.007224738830700517,
+                "p90": 0.014961615204811096,
+                "max": 0.015967100858688354
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003525656588526,
+                "min": 0.03728884629634586,
+                "median": 0.041059200188183265,
+                "p90": 0.043924224795340326,
+                "max": 0.04458718325687819
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871096,
+                "min": 0.005228281819301069,
+                "median": 0.017469526731493837,
+                "p90": 0.04695512173413628,
+                "max": 0.04713849147917286
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.06322549283504486,
+                "min": 0.009591953828930855,
+                "median": 0.046290211379528046,
+                "p90": 0.13938065990805626,
+                "max": 0.17301936447620392
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.1628352441418457,
+                "median": 0.0,
+                "p90": 0.11739920320591146,
+                "max": 0.1628352441418457
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1363811492919922,
+                "min": 0.03718786686658859,
+                "median": 0.1020064540207386,
+                "p90": 0.28354647755622864,
+                "max": 0.332070916891098
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.023917799815535545,
+                "min": 0.002721428871154785,
+                "median": 0.0161435604095459,
+                "p90": 0.054056691005825996,
+                "max": 0.07162746787071228
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04100352565658852,
+                "min": 0.03525797306140001,
+                "median": 0.041059200188183265,
+                "p90": 0.04426574367979173,
+                "max": 0.04588706294835671
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.00522828181930107,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.05479154735803604,
+                "min": 0.011769706383347511,
+                "median": 0.04050096310675144,
+                "p90": 0.11580931395292282,
+                "max": 0.14413373172283173
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.7835968520154246,
+                "median": 0.0,
+                "p90": 0.29519135483381653,
+                "max": 0.7835968520154246
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1672876477241516,
+                "min": 0.04269540309906006,
+                "median": 0.12369770184159279,
+                "p90": 0.3575170636177063,
+                "max": 0.40565255284309387
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.016344241797924042,
+                "min": 0.0018010586500167847,
+                "median": 0.006915837526321411,
+                "p90": 0.04797491617500782,
+                "max": 0.06521636992692947
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003525656588526,
+                "min": 0.03650153233851286,
+                "median": 0.041059200188183265,
+                "p90": 0.04452738514951092,
+                "max": 0.04540861928547542
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vision_minus": {
+            "time_shuffle": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "best_control_per_scene_exploratory_extra_budget": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "geometry": {
+          "axes": {
+            "vision": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.020911147968021404,
+                "min": 0.00388287714960035,
+                "median": 0.01708507995709559,
+                "p90": 0.046292469178969536,
+                "max": 0.04666560102917944
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.037145376205444336,
+                "min": 0.009407725185155869,
+                "median": 0.02915397472679615,
+                "p90": 0.07972008734941483,
+                "max": 0.08359621465206146
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 9.753182017058215e-05,
+                "min": -0.6255918538649752,
+                "median": -0.0002578350258470863,
+                "p90": 0.4578294562776364,
+                "max": 0.6263930560923328
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1613031029701233,
+                "min": 0.03437864035367966,
+                "median": 0.13195616006851196,
+                "p90": 0.350245863199234,
+                "max": 0.3573170602321625
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.011702744290232658,
+                "min": 0.0013223886489868164,
+                "median": 0.00834624469280243,
+                "p90": 0.028003736399114132,
+                "max": 0.031116636469960213
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041002700196557385,
+                "min": 0.034910942444920365,
+                "median": 0.041059318218474555,
+                "p90": 0.04410258943694429,
+                "max": 0.04438832195833249
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "time_shuffle": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021125165087294707,
+                "min": 0.0037915365618098576,
+                "median": 0.017292910071688657,
+                "p90": 0.046955113305117153,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.03714539855718613,
+                "min": 0.009407881647348404,
+                "median": 0.02915395423769951,
+                "p90": 0.07972011342644691,
+                "max": 0.08359622955322266
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": -2.7451874120343334e-05,
+                "min": -0.6236064680014088,
+                "median": -0.000260913490924608,
+                "p90": 0.45588642822272263,
+                "max": 0.6236066910205409
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.16014307737350464,
+                "min": 0.03335792198777199,
+                "median": 0.1314629726111889,
+                "p90": 0.34814801812171936,
+                "max": 0.35507136583328247
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.011954477056860924,
+                "min": 0.0012807846069335938,
+                "median": 0.008483708370476961,
+                "p90": 0.028706534765660763,
+                "max": 0.032021015882492065
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003123675075095,
+                "min": 0.034848691125852135,
+                "median": 0.04105926196681337,
+                "p90": 0.044117960527225664,
+                "max": 0.0444764338215339
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.019273847884322792,
+                "min": 0.005228281819301068,
+                "median": 0.014254168938321491,
+                "p90": 0.040685895990709625,
+                "max": 0.04712127942213064
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.037145402282476425,
+                "min": 0.00940783228725195,
+                "median": 0.029153957031667233,
+                "p90": 0.07972009852528572,
+                "max": 0.08359625190496445
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": -0.005890680168129769,
+                "min": -0.7212546841824761,
+                "median": 0.0,
+                "p90": 0.46655532915458053,
+                "max": 0.6890755701571152
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.15973550081253052,
+                "min": 0.04015296697616577,
+                "median": 0.11969301477074623,
+                "p90": 0.34491512179374695,
+                "max": 0.3811076879501343
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.007454078644514084,
+                "min": 0.003382384777069092,
+                "median": 0.006874352693557739,
+                "p90": 0.01296001672744751,
+                "max": 0.015210002660751343
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04101294863039771,
+                "min": 0.037389064378927826,
+                "median": 0.041059200188183265,
+                "p90": 0.043926017747505604,
+                "max": 0.044568697397858084
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.013829870943485256,
+                "min": 0.0024837404768075534,
+                "median": 0.011249540663504982,
+                "p90": 0.02807305225826778,
+                "max": 0.03712484061962382
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.03714539855718613,
+                "min": 0.009407753124833107,
+                "median": 0.029153987765312195,
+                "p90": 0.07972012832760811,
+                "max": 0.08359620720148087
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": -0.000857711197855382,
+                "min": -0.15338078434090008,
+                "median": 2.769493346299612e-05,
+                "p90": 0.09751944330310636,
+                "max": 0.15338078434090008
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.08495877683162689,
+                "min": 0.017695603892207146,
+                "median": 0.08195134624838829,
+                "p90": 0.16368554532527924,
+                "max": 0.18482109904289246
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.01364636979997158,
+                "min": 0.002721428871154785,
+                "median": 0.01015628851018846,
+                "p90": 0.030493691563606262,
+                "max": 0.033646732568740845
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04100872380771818,
+                "min": 0.035913329308322584,
+                "median": 0.041058360000510746,
+                "p90": 0.043924224795340326,
+                "max": 0.0443795833079422
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.015396413860275907,
+                "min": 0.002879416468792391,
+                "median": 0.011279840335492423,
+                "p90": 0.032890193818038205,
+                "max": 0.04204636880120655
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.03714539110660553,
+                "min": 0.00940780621021986,
+                "median": 0.029154024086892605,
+                "p90": 0.07972012832760811,
+                "max": 0.08359618484973907
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.004160313969685525,
+                "min": -0.6537919704931987,
+                "median": 0.000111296324336152,
+                "p90": 0.22897071171476924,
+                "max": 0.7044295077717706
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.12092608213424683,
+                "min": 0.026304051280021667,
+                "median": 0.07720450684428215,
+                "p90": 0.25844283401966095,
+                "max": 0.36465173959732056
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.009848466143012047,
+                "min": 0.001521289348602295,
+                "median": 0.004481792449951172,
+                "p90": 0.02683916874229908,
+                "max": 0.03681328520178795
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04099413209462342,
+                "min": 0.0366182477601526,
+                "median": 0.04105932295660256,
+                "p90": 0.04393207613418598,
+                "max": 0.04458026844106159
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vision_minus": {
+            "time_shuffle": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "best_control_per_scene_exploratory_extra_budget": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "score_field": "score",
+      "metric_names": [
+        "no_at_fault_collisions",
+        "drivable_area_compliance",
+        "ego_progress",
+        "time_to_collision_within_bound",
+        "comfort",
+        "driving_direction_compliance",
+        "score"
+      ],
+      "score_receipt_sha256": "82bfff257e5b8df820c659b37b100608d68928de8d7686e30aa261ea49ba2e2e",
+      "all_verified": 164,
+      "max_singleton_delta": 0.0,
+      "timing": {
+        "elapsed_s": 8.739639789011562,
+        "cache_worker_s": 0.36608019898994826,
+        "batch_worker_s": 0.9287569930020254,
+        "singleton_worker_s": 4.854532812954858
+      }
+    },
+    "v2": {
+      "nominal_mean_pp": 100.0,
+      "panels": {
+        "control": {
+          "axes": {
+            "vision": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.005228281819301069,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.038917966187000275,
+                "min": 0.009971127845346928,
+                "median": 0.032372708432376385,
+                "p90": 0.08084287866950035,
+                "max": 0.08508769422769547
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.6327406716300175,
+                "median": 0.0,
+                "p90": 0.46465541698853485,
+                "max": 0.6327406716300175
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.16822288930416107,
+                "min": 0.046290505677461624,
+                "median": 0.13495348021388054,
+                "p90": 0.3552814871072769,
+                "max": 0.3609752357006073
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.012050393968820572,
+                "min": 0.0017797352047637105,
+                "median": 0.00847695767879486,
+                "p90": 0.02839575707912445,
+                "max": 0.03168168663978577
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04100352565658852,
+                "min": 0.0348636013767543,
+                "median": 0.041059200188183265,
+                "p90": 0.04412250747914356,
+                "max": 0.0444080921723831
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "time_shuffle": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.005228281819301069,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.038600094616413116,
+                "min": 0.009969689883291721,
+                "median": 0.03246895223855972,
+                "p90": 0.07972011342644691,
+                "max": 0.08359622955322266
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.6236066910205409,
+                "median": 0.0,
+                "p90": 0.45588674416649155,
+                "max": 0.6236066910205409
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.16546034812927246,
+                "min": 0.04599818214774132,
+                "median": 0.13291040062904358,
+                "p90": 0.34814825654029846,
+                "max": 0.35507136583328247
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.012160753831267357,
+                "min": 0.0017648935317993164,
+                "median": 0.008545607794076204,
+                "p90": 0.028706534765660763,
+                "max": 0.032021015882492065
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003525656588526,
+                "min": 0.034848691125852135,
+                "median": 0.041059200188183265,
+                "p90": 0.04412342229868216,
+                "max": 0.044499663235186365
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.005228281819301068,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.04264523833990097,
+                "min": 0.00940783228725195,
+                "median": 0.03025639057159424,
+                "p90": 0.09426696226000786,
+                "max": 0.1078503429889679
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 2.220446049250313e-16,
+                "min": -0.8037430437769011,
+                "median": 0.0,
+                "p90": 0.5616948298998246,
+                "max": 0.8037430437769046
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1813221424818039,
+                "min": 0.04015296697616577,
+                "median": 0.14008262753486633,
+                "p90": 0.3997073173522949,
+                "max": 0.41486144065856934
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.00827016495168209,
+                "min": 0.003498256206512451,
+                "median": 0.007224738830700517,
+                "p90": 0.014961615204811096,
+                "max": 0.015967100858688354
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003525656588526,
+                "min": 0.03728884629634586,
+                "median": 0.041059200188183265,
+                "p90": 0.043924224795340326,
+                "max": 0.04458718325687819
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871096,
+                "min": 0.005228281819301069,
+                "median": 0.017469526731493837,
+                "p90": 0.04695512173413628,
+                "max": 0.04713849147917286
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.06322549283504486,
+                "min": 0.009591953828930855,
+                "median": 0.046290211379528046,
+                "p90": 0.13938065990805626,
+                "max": 0.17301936447620392
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.1628352441418457,
+                "median": 0.0,
+                "p90": 0.11739920320591146,
+                "max": 0.1628352441418457
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1363811492919922,
+                "min": 0.03718786686658859,
+                "median": 0.1020064540207386,
+                "p90": 0.28354647755622864,
+                "max": 0.332070916891098
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.023917799815535545,
+                "min": 0.002721428871154785,
+                "median": 0.0161435604095459,
+                "p90": 0.054056691005825996,
+                "max": 0.07162746787071228
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04100352565658852,
+                "min": 0.03525797306140001,
+                "median": 0.041059200188183265,
+                "p90": 0.04426574367979173,
+                "max": 0.04588706294835671
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021734997107871093,
+                "min": 0.00522828181930107,
+                "median": 0.017469526731493833,
+                "p90": 0.04695512173413627,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.05479154735803604,
+                "min": 0.011769706383347511,
+                "median": 0.04050096310675144,
+                "p90": 0.11580931395292282,
+                "max": 0.14413373172283173
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.0,
+                "min": -0.7835968520154246,
+                "median": 0.0,
+                "p90": 0.29519135483381653,
+                "max": 0.7835968520154246
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1672876477241516,
+                "min": 0.04269540309906006,
+                "median": 0.12369770184159279,
+                "p90": 0.3575170636177063,
+                "max": 0.40565255284309387
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.016344241797924042,
+                "min": 0.0018010586500167847,
+                "median": 0.006915837526321411,
+                "p90": 0.04797491617500782,
+                "max": 0.06521636992692947
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003525656588526,
+                "min": 0.03650153233851286,
+                "median": 0.041059200188183265,
+                "p90": 0.04452738514951092,
+                "max": 0.04540861928547542
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vision_minus": {
+            "time_shuffle": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "best_control_per_scene_exploratory_extra_budget": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "geometry": {
+          "axes": {
+            "vision": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.020911147968021404,
+                "min": 0.00388287714960035,
+                "median": 0.01708507995709559,
+                "p90": 0.046292469178969536,
+                "max": 0.04666560102917944
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.037145376205444336,
+                "min": 0.009407725185155869,
+                "median": 0.02915397472679615,
+                "p90": 0.07972008734941483,
+                "max": 0.08359621465206146
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 9.753182017058215e-05,
+                "min": -0.6255918538649752,
+                "median": -0.0002578350258470863,
+                "p90": 0.4578294562776364,
+                "max": 0.6263930560923328
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.1613031029701233,
+                "min": 0.03437864035367966,
+                "median": 0.13195616006851196,
+                "p90": 0.350245863199234,
+                "max": 0.3573170602321625
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.011702744290232658,
+                "min": 0.0013223886489868164,
+                "median": 0.00834624469280243,
+                "p90": 0.028003736399114132,
+                "max": 0.031116636469960213
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041002700196557385,
+                "min": 0.034910942444920365,
+                "median": 0.041059318218474555,
+                "p90": 0.04410258943694429,
+                "max": 0.04438832195833249
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "time_shuffle": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.021125165087294707,
+                "min": 0.0037915365618098576,
+                "median": 0.017292910071688657,
+                "p90": 0.046955113305117153,
+                "max": 0.047138491479172845
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.03714539855718613,
+                "min": 0.009407881647348404,
+                "median": 0.02915395423769951,
+                "p90": 0.07972011342644691,
+                "max": 0.08359622955322266
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": -2.7451874120343334e-05,
+                "min": -0.6236064680014088,
+                "median": -0.000260913490924608,
+                "p90": 0.45588642822272263,
+                "max": 0.6236066910205409
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.16014307737350464,
+                "min": 0.03335792198777199,
+                "median": 0.1314629726111889,
+                "p90": 0.34814801812171936,
+                "max": 0.35507136583328247
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.011954477056860924,
+                "min": 0.0012807846069335938,
+                "median": 0.008483708370476961,
+                "p90": 0.028706534765660763,
+                "max": 0.032021015882492065
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.041003123675075095,
+                "min": 0.034848691125852135,
+                "median": 0.04105926196681337,
+                "p90": 0.044117960527225664,
+                "max": 0.0444764338215339
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.019273847884322792,
+                "min": 0.005228281819301068,
+                "median": 0.014254168938321491,
+                "p90": 0.040685895990709625,
+                "max": 0.04712127942213064
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.037145402282476425,
+                "min": 0.00940783228725195,
+                "median": 0.029153957031667233,
+                "p90": 0.07972009852528572,
+                "max": 0.08359625190496445
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": -0.005890680168129769,
+                "min": -0.7212546841824761,
+                "median": 0.0,
+                "p90": 0.46655532915458053,
+                "max": 0.6890755701571152
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.15973550081253052,
+                "min": 0.04015296697616577,
+                "median": 0.11969301477074623,
+                "p90": 0.34491512179374695,
+                "max": 0.3811076879501343
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.007454078644514084,
+                "min": 0.003382384777069092,
+                "median": 0.006874352693557739,
+                "p90": 0.01296001672744751,
+                "max": 0.015210002660751343
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04101294863039771,
+                "min": 0.037389064378927826,
+                "median": 0.041059200188183265,
+                "p90": 0.043926017747505604,
+                "max": 0.044568697397858084
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.013829870943485256,
+                "min": 0.0024837404768075534,
+                "median": 0.011249540663504982,
+                "p90": 0.02807305225826778,
+                "max": 0.03712484061962382
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.03714539855718613,
+                "min": 0.009407753124833107,
+                "median": 0.029153987765312195,
+                "p90": 0.07972012832760811,
+                "max": 0.08359620720148087
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": -0.000857711197855382,
+                "min": -0.15338078434090008,
+                "median": 2.769493346299612e-05,
+                "p90": 0.09751944330310636,
+                "max": 0.15338078434090008
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.08495877683162689,
+                "min": 0.017695603892207146,
+                "median": 0.08195134624838829,
+                "p90": 0.16368554532527924,
+                "max": 0.18482109904289246
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.01364636979997158,
+                "min": 0.002721428871154785,
+                "median": 0.01015628851018846,
+                "p90": 0.030493691563606262,
+                "max": 0.033646732568740845
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04100872380771818,
+                "min": 0.035913329308322584,
+                "median": 0.041058360000510746,
+                "p90": 0.043924224795340326,
+                "max": 0.0443795833079422
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "oracle_gain_pp": 0.0,
+              "zero_gain_fraction": 1.0,
+              "material_gain_fraction": 0.0,
+              "mean_gain_by_signed_step_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "oracle_choice_counts": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonzero_distinct_pose_count_average": 4.0,
+              "control_norm": {
+                "count": 16,
+                "mean": 0.015396413860275907,
+                "min": 0.002879416468792391,
+                "median": 0.011279840335492423,
+                "p90": 0.032890193818038205,
+                "max": 0.04204636880120655
+              },
+              "trajectory_norm": {
+                "count": 16,
+                "mean": 0.03714539110660553,
+                "min": 0.00940780621021986,
+                "median": 0.029154024086892605,
+                "p90": 0.07972012832760811,
+                "max": 0.08359618484973907
+              },
+              "length_change_m": {
+                "count": 16,
+                "mean": 0.004160313969685525,
+                "min": -0.6537919704931987,
+                "median": 0.000111296324336152,
+                "p90": 0.22897071171476924,
+                "max": 0.7044295077717706
+              },
+              "waypoint_xy_rms_m": {
+                "count": 16,
+                "mean": 0.12092608213424683,
+                "min": 0.026304051280021667,
+                "median": 0.07720450684428215,
+                "p90": 0.25844283401966095,
+                "max": 0.36465173959732056
+              },
+              "yaw_delta_max_rad": {
+                "count": 16,
+                "mean": 0.009848466143012047,
+                "min": 0.001521289348602295,
+                "median": 0.004481792449951172,
+                "p90": 0.02683916874229908,
+                "max": 0.03681328520178795
+              },
+              "curvature_peak_per_m": {
+                "count": 16,
+                "mean": 0.04099413209462342,
+                "min": 0.0366182477601526,
+                "median": 0.04105932295660256,
+                "p90": 0.04393207613418598,
+                "max": 0.04458026844106159
+              },
+              "speed_clip_scene_candidate_fraction": 0.0,
+              "yaw_clip_scene_candidate_fraction": 0.0,
+              "oracle_component_delta_pp": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vision_minus": {
+            "time_shuffle": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_other_pair": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "conditional_covariance": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "toward_conditional_mean": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "best_control_per_scene_exploratory_extra_budget": {
+              "mean_pp": 0.0,
+              "session_weighted_p025_p975_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "score_field": "score_no_ec",
+      "metric_names": [
+        "no_at_fault_collisions",
+        "drivable_area_compliance",
+        "driving_direction_compliance",
+        "traffic_light_compliance",
+        "ego_progress",
+        "time_to_collision_within_bound",
+        "lane_keeping",
+        "history_comfort",
+        "score_no_ec",
+        "pdm_score"
+      ],
+      "score_receipt_sha256": "59a01d068f388bc933899ef8bb33e8f9d61851b2fa3cdd6304942f3cfab12449",
+      "all_verified": 164,
+      "max_singleton_delta": 0.0,
+      "timing": {
+        "elapsed_s": 20.27843223401578,
+        "cache_worker_s": 0.7348554309864994,
+        "batch_worker_s": 2.0869840039813425,
+        "singleton_worker_s": 18.261585532978643
+      }
+    }
+  },
+  "per_scene_sha256": "fc75c90ff6414a85ecb7d54ea4d82336f652a3167626bbdac5c8c8e313135962"
+}

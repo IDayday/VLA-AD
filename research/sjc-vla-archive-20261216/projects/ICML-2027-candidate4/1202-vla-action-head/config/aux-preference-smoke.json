@@ -1,0 +1,105 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw-smoke",
+    "input_width": 1536,
+    "vocab": 256,
+    "width": 64,
+    "depth": 1,
+    "steps": 4,
+    "pairs": 4,
+    "lr": 0.00015,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.045,
+    "v1_weight": 0.5,
+    "local_slots": 64,
+    "global_slots": 48,
+    "edges": 16,
+    "margin": 0.25,
+    "top_band": 0.1,
+    "engineering": true,
+    "high_weight": 0.078379,
+    "low_weight": 0.111915,
+    "bce_weight": 0.3,
+    "gap_min": 0.15,
+    "binding": {
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/aux_preference_train.py": "b720cf16a728109fd89b9dbaf7bbba0c734f70bdd9aea9030463dbad8eb38bb5",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/continuous.py": "2aaf878170f53ace8d21c16d6d039f720497a23c5757b148ca01eab0df32733b",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/direct_actor.py": "1cce44d887bddece9bd9b600978bb4a3c763f5f42fab0e96f2663d99d2428593",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/action_head.py": "b7618ba6d9f6261f903fb10d2e336b641f4deb3852b97cfd63f43e64487e804e",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/tail_orbit.py": "5fe39d838cc3906224cab43d318325d527cd0d875c247d76acf121556b1cb0cf",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/train_data.py": "4e2594535603f191354598578225cf204de48f068dda9ed15ce3289d4dca3874",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/score_pack.py": "34c0e4cef42b65ea416b433a51e8e73fde5984b4e05736314fa532ef3922adb2",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/train_direct.py": "c65a6d5a41d46aff40e3378f5bc4797a6b557ec555d97735b4d2ec485d3fd305",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/drivesuprim-pack/protocol.json": "deaa88731a0da9760ac7b7bf2b316858c494332ed91681687595c0d6f01d128b",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/drivesuprim-pack/complete.json": "7dbfb32bbd6c9a5fe36b7d0e0394802c062041c59ca802e1ad2178b4381f0c5d",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/dawam-v1-pack/complete.json": "fe4b8f4367c1f99d908325c63801855541f1985cb4684ef868e8e55f50703847",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/corpus-raw-smoke/TRAIN/complete.json": "838d2ed3069f3117864d6659ed6061abc08bc32f690609382a23254d82dfaee4",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/corpus-raw-smoke/TUNE/complete.json": "123d2517a87c885353e79427e8dbf1401d99a390e35499660a4ebb973669b716"
+    }
+  },
+  "trials": [
+    {
+      "name": "high_only-s1",
+      "mode": "high_only",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "physical-s1",
+      "mode": "physical",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "residual_stop-s1",
+      "mode": "residual_stop",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "residual_joint-s1",
+      "mode": "residual_joint",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "residual_detached-s1",
+      "mode": "residual_detached",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "free_critic-s1",
+      "mode": "free_critic",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "shuffled_stop-s1",
+      "mode": "shuffled_stop",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "shuffled_joint-s1",
+      "mode": "shuffled_joint",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    },
+    {
+      "name": "component_bce-s1",
+      "mode": "component_bce",
+      "seed": 270531,
+      "init": "runtime/continuous-raw-gpu-reference/weights.pt",
+      "warm_sha256": "3fb742a684e9886843822e129f1ca942bfe3daefac8966cbe31c1757275b373c"
+    }
+  ]
+}

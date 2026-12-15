@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "c4-dec07-native-v1-score-v2",
+  "group": "c4-vla1202-edge",
+  "priority": -24,
+  "submitted": "2026-12-06T16:43:05.086251+00:00",
+  "submitted_ns": 1796575385086265528,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlch36bkb1sl1c3u",
+    "--",
+    "bash",
+    "{workspace}/ICML-2027-candidate4/1207-simscale-ranked-pair/code/nav.sh",
+    "score",
+    "v1",
+    "--workers",
+    "15"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4",
+  "resources": {
+    "gpus": 0,
+    "cpus": 16,
+    "memory_gb": 45.0
+  },
+  "environment": {},
+  "after": [
+    "c4-dec07-native-test-export"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1207-simscale-ranked-pair/code/nav_official.py": "27e2c3d35cca984e41028c063355236a7f725f66291ad188ed6818dfb25fb1c6",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1207-simscale-ranked-pair/code/native.py": "64d8dcdf0517110393ff51eddb0968372e813247cae90ab2f0375f52b3d58bd9",
+    "{workspace}/ICML-2027-candidate4/1207-simscale-ranked-pair/code/nav.sh": "b85178eb2b40d0825aaf80520761be838035eaf420b4c1ff9b82ae402816fc0f",
+    "{workspace}/ICML-2027-candidate4/1207-simscale-ranked-pair/code/action.py": "f745c2837defcdaab0cb9532066ab750b518652934728f0d40ab550e410be38c"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

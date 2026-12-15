@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单节点 16 PPU 闭环强化学习</title>
+<style>* {
+  box-sizing:border-box}
+html {
+  scroll-behavior:smooth}
+body {
+  margin:0;
+  background:#f6f7f3;
+  color:#1d302b;
+  font:16px/1.7 'Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+main {
+  max-width:1380px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr);
+  gap:42px;
+  padding:45px 4vw}
+aside {
+  align-self:start;
+  position:sticky;
+  top:30px;
+  border-left:3px solid #46736b;
+  padding:8px 15px}
+aside a {
+  display:block;
+  padding:5px 0;
+  color:#3d514b}
+a {
+  color:#155a52;
+  text-underline-offset:3px}
+header {
+  margin-bottom:30px}
+h1 {
+  font-size:clamp(1.8rem,3.4vw,3rem);
+  line-height:1.2;
+  margin:0 0 16px}
+h2 {
+  font-size:1.5rem;
+  margin:30px 0 12px}
+p {
+  margin:10px 0}
+section {
+  border-top:1px solid #ccd4cd;
+  padding:4px 0 16px}
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:.87rem;
+  background:#fff}
+th,td {
+  text-align:center;
+  border-bottom:1px solid #dce3dd;
+  padding:9px 8px}
+th {
+  color:#f5f7f4;
+  background:#365c51}
+td:nth-child(2),th:nth-child(2) {
+  text-align:left}
+.scroll {
+  overflow:auto}
+figure {
+  margin:20px 0}
+img {
+  display:block;
+  max-width:100%}
+figcaption,small {
+  color:#56645d;
+  font-size:.9rem}
+details {
+  margin:12px 0;
+  background:#eaf0ea;
+  padding:13px 18px}
+summary {
+  cursor:pointer;
+  font-weight:620}
+code {
+  font-size:.9em}
+footer {
+  font-size:.86rem;
+  margin-top:24px}
+ @media(max-width:800px) {
+  main {
+  display:block;
+  padding:22px 14px}
+aside {
+  position:static;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:22px}
+aside a {
+  font-size:.85rem}
+}
+
+.history-block{margin:2rem 0;min-width:0}.history-block h3{margin:1.65rem 0 .4rem;font-size:1.15rem}.history-block p{margin:.45rem 0 .8rem}.history-scroll{overflow-x:auto;margin:.7rem 0 1.1rem}.history-table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}.history-table th,.history-table td{text-align:center;padding:.4rem .48rem;border-bottom:1px solid #d7ded8;white-space:nowrap}.history-table td:first-child,.history-table th:first-child{text-align:left;white-space:normal;min-width:8rem}.history-table thead th{background:#31584f;color:white}.history-table tr:nth-child(even){background:#f0f4f0}.history-block .hist-note{font-size:.88rem;color:#53665e}.history-block .hist-callout{border-left:3px solid #407567;padding:.4rem .85rem;background:#eef4ef}.history-block details{margin:.7rem 0}.history-block summary{cursor:pointer;font-weight:650}@media print{section.history-block{break-inside:auto}.history-scroll{overflow:visible}.history-table{font-size:7.5pt}.history-table th,.history-table td{padding:2px;white-space:normal}.history-block h3{break-after:avoid}.history-table tr{break-inside:avoid}}</style></head><body>
+<main>
+<aside aria-label="目录"><a href="#result">实际分工</a><a href="#history">全程分工与耗时</a><a href="#render-history">渲染与驾驶分离</a><a href="#reuse-history">4 / 8 / 16 卡复用</a><a href="#timing">耗时图</a><a href="#policy">权重与回放</a><a href="#repeat">复核与使用</a></aside>
+<article>
+<header>
+<h1>单节点 16 PPU 闭环强化学习</h1>
+<p>团队 AlpaSim 0.197.0-ppu22 已在同一台 DLC 上完成三套闭环训练。Edge 分别验证了整个 VLM 和整个连续动作专家的更新，1.5-10B 验证了整个 VLM 更新。Edge 的默认配置按同批真实场景上的完整一轮耗时选择，1.5-10B 只验证流程。</p>
+</header>
+<section id="result">
+<h2>正式入口的实跑结果</h2><div class="scroll"><table><thead><tr><th>验收模型</th><th>默认分工</th><th>真实回合 / 决策</th><th>热轮秒数</th><th>有效决策 / 小时</th><th>全节点忙碌率</th></tr></thead><tbody><tr><td>2 Edge · VLM</td><td>16 张出图兼驾驶，每卡 2 路，16 张训练（16 张复用）</td><td>96 / 288</td><td>37.1 / 35.1</td><td>9,574</td><td>37.0%</td></tr><tr><td>2 Edge · 动作专家</td><td>16 张出图兼驾驶，每卡 2 路，16 张训练（16 张复用）</td><td>96 / 288</td><td>18.7 / 18.1</td><td>18,769</td><td>23.1%</td></tr><tr><td>1.5-10B · VLM</td><td>12 张出图兼驾驶，每卡 1 路，4 张训练</td><td>48 / 144</td><td>261.4 / 146.4</td><td>847</td><td>16.7%</td></tr></tbody></table></div>
+<p>每轮先并行开车，按同场景的两个回合计算优势，再更新一份模型。训练卡复用表示同一张物理卡在不同阶段承担两种工作。热轮吞吐把采样、等待评分、训练和发布全部计时。设备忙碌率取 PPU-SMI 各卡实测均值。筛选配比时各跑两轮，正式入口各跑三轮，表中分别列出正式运行的两个热轮。这里统计完整热轮，包含 CPU 评分和权重发布期间。云端节点长时间窗口的利用率口径另计。</p>
+</section>
+<section id="history" class="history-block">
+<h2>从单卡闭环到 16 卡分工，逐项实测</h2>
+<p>每一轮都包含开车、收齐真实回合的奖励、训练和发布。共卡采样表示一张 PPU 同时承载渲染和驾驶模型，物理、车辆控制和评分由 CPU 负责。专训卡在采样期间等候，复用卡在采样结束后切换到训练。同一张机器始终只有 16 张物理卡。</p>
+<h3 id="baseline-history">起点：先查验完整闭环，再比较系统速度</h3>
+<p>早期团队单卡入口先后在同一张卡上采样和更新，训练范围是动作专家的最后一层。旧验收摘要记录了模型、奖励和两轮权重，没有公布可与本次比较的每轮耗时。本次先用单卡验证 Edge VLM 的 6 个决策，纯训练为 9.2 秒，用双卡训练动作专家的同组 6 个决策，纯训练为 2.9 秒。这两个数字只计训练。随后用两路驾驶、两张独立训练卡联调 Edge，每轮两趟、6 个有效决策，VLM 首轮 115.6 秒、次轮 33.8 秒，动作专家分别为 102.5 秒和 21.5 秒。小规模联调只用一个场景，以下 16 卡组均使用两个相同场景和配对种子。</p>
+<h3 id="dedicated-history">第一组：从留 1 张卡训练，到采完以后复用 4 张卡</h3>
+<p>每轮固定 <b>16 趟、48 个有效决策</b>，每趟 25 个仿真步。下表是第二轮整轮时间，负值表示节省时间。最后一行在相同的两张专训卡下改用专门的渲染卡。</p>
+<div class="history-scroll"><table class="history-table"><thead><tr><th>设备怎么分</th><th>同时开车路数</th><th>VLM 秒/轮</th><th>动作专家 秒/轮</th><th>相对哪一行</th><th>VLM 快慢</th><th>动作专家快慢</th></tr></thead><tbody><tr><td>15 张共卡采样，1 张专训</td><td>15</td><td><b>102.3</b></td><td><b>50.9</b></td><td>本组起点</td><td>—</td><td>—</td></tr><tr><td>14 张共卡采样，2 张专训</td><td>14</td><td><b>80.4</b></td><td><b>48.7</b></td><td>1 张专训</td><td>-21.9 秒（-21.4%）</td><td>-2.2 秒（-4.3%）</td></tr><tr><td>12 张共卡采样，4 张专训</td><td>12</td><td><b>69.4</b></td><td><b>44.8</b></td><td>2 张专训</td><td>-11.0 秒（-13.6%）</td><td>-3.9 秒（-8.0%）</td></tr><tr><td>16 张共卡采样，采完复用 4 张训练</td><td>16</td><td><b>54.6</b></td><td><b>32.4</b></td><td>4 张专训</td><td>-14.8 秒（-21.4%）</td><td>-12.4 秒（-27.6%）</td></tr><tr><td>3 张专门渲染，11 张专门驾驶，2 张专训</td><td>11</td><td><b>82.7</b></td><td><b>51.5</b></td><td>2 张专训</td><td>+2.3 秒（+2.9%）</td><td>+2.8 秒（+5.7%）</td></tr></tbody></table></div>
+<p class="hist-callout">训练卡从 1 张增至 2 张、再增至 4 张时，VLM 纯训练耗时为 44.0、22.2、11.1 秒，动作专家为 20.0、9.9、5.3 秒。留下 4 张专训卡后，只有 12 路可以同时开车。让这 4 张也参加采样，VLM 整轮从 69.4 降到 54.6 秒，动作专家从 44.8 降到 32.4 秒。</p>
+<h3 id="render-history">渲染与驾驶分开：3 张出图、11 张驾驶、2 张训练</h3>
+<p>对照组是 14 张渲染与驾驶共卡、2 张专训。两组都完成同样的 16 趟。稳定实现的 VLM 热轮采样由 47.9 增至 50.1 秒，整轮 <b>80.4 → 82.7 秒</b>，动作专家整轮 <b>48.7 → 51.5 秒</b>。分卡后能同时开车的路数从 14 降到 11，因此这些数字衡量的是整机分工的得失。</p>
+<p>还试过让多路车同时调用同一个渲染进程。<a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-split/result.json">该版 VLM</a>完成两轮，分别为 179.8 秒和 84.1 秒。动作专家首轮在后视相机渲染时出现 CPU/PPU 设备混用，未得到完整轮次耗时。改成每路车独立使用一个单线程渲染进程后，两种模型按同样场景和种子复测通过。讨论过的“3 张渲染、12 张驾驶、1 张训练”只属于设计草案，实际跑的是本节的 3 / 11 / 2。</p>
+<p class="hist-note">早期共享渲染进程版 VLM 的冷启动为 38.2 秒。其热轮中采样 51.8 秒、等评分 6.7 秒、更新发布 25.6 秒，摊销 5.26 秒/趟、1.753 秒/有效决策。该版动作专家的失败批次不参与吞吐排名。</p>
+<h4>VLM 单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-ded1/result.json">1 张专训</a></td><td>40.6</td><td>169.4</td><td>47.7</td><td>6.93</td><td>44.0</td><td>47.7</td><td><b>102.3</b></td><td>6.40</td><td>2.132</td><td>1,689</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-ded2/result.json">2 张专训</a></td><td>39.1</td><td>192.4</td><td>47.9</td><td>6.72</td><td>22.2</td><td>25.8</td><td><b>80.4</b></td><td>5.02</td><td>1.675</td><td>2,150</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-ded4/result.json">4 张专训</a></td><td>39.0</td><td>179.7</td><td>48.1</td><td>6.60</td><td>11.1</td><td>14.8</td><td><b>69.4</b></td><td>4.34</td><td>1.446</td><td>2,489</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-share4/result.json">4 张复用</a></td><td>45.3</td><td>129.7</td><td>24.3</td><td>13.93</td><td>12.5</td><td>16.4</td><td><b>54.6</b></td><td>3.41</td><td>1.137</td><td>3,166</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-safe-edge-vlm-split/result.json">独立渲染卡</a></td><td>38.8</td><td>192.1</td><td>50.1</td><td>6.89</td><td>22.2</td><td>25.8</td><td><b>82.7</b></td><td>5.17</td><td>1.723</td><td>2,089</td></tr></tbody></table></div><h4>动作专家单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-ded1/result.json">1 张专训</a></td><td>40.3</td><td>125.9</td><td>23.0</td><td>7.34</td><td>20.0</td><td>20.5</td><td><b>50.9</b></td><td>3.18</td><td>1.061</td><td>3,394</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-ded2/result.json">2 张专训</a></td><td>40.0</td><td>162.4</td><td>31.7</td><td>6.59</td><td>9.9</td><td>10.4</td><td><b>48.7</b></td><td>3.05</td><td>1.015</td><td>3,546</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-ded4/result.json">4 张专训</a></td><td>39.1</td><td>156.1</td><td>31.9</td><td>6.95</td><td>5.3</td><td>5.9</td><td><b>44.8</b></td><td>2.80</td><td>0.934</td><td>3,854</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-share4/result.json">4 张复用</a></td><td>41.2</td><td>110.0</td><td>13.2</td><td>13.31</td><td>5.4</td><td>5.9</td><td><b>32.4</b></td><td>2.03</td><td>0.676</td><td>5,327</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-safe-edge-expert-split/result.json">独立渲染卡</a></td><td>38.6</td><td>160.5</td><td>34.3</td><td>7.08</td><td>9.5</td><td>10.1</td><td><b>51.5</b></td><td>3.22</td><td>1.073</td><td>3,354</td></tr></tbody></table></div>
+<h3 id="reuse-history">第二组：增加每轮工作量，把训练扩到 8 张、16 张</h3>
+<p>固定为 <b>32 趟、96 个有效决策</b>，CPU 评分进程在轮间常驻。先固定每卡开一路，仅改变参与训练的卡数，再固定训练卡数，让每卡同时开两路。最后直接比较两路驾驶下的 8 张和 16 张训练卡。</p>
+<div class="history-scroll"><table class="history-table"><thead><tr><th>设备怎么分</th><th>同时开车路数</th><th>VLM 秒/轮</th><th>动作专家 秒/轮</th><th>相对哪一行</th><th>VLM 快慢</th><th>动作专家快慢</th></tr></thead><tbody><tr><td>16 张共卡采样，每卡 1 路，采完用 4 张训练</td><td>16</td><td><b>75.3</b></td><td><b>44.2</b></td><td>本组起点</td><td>—</td><td>—</td></tr><tr><td>16 张共卡采样，每卡 1 路，采完用 8 张训练</td><td>16</td><td><b>63.6</b></td><td><b>38.5</b></td><td>1 路 / 4 训</td><td>-11.7 秒（-15.6%）</td><td>-5.7 秒（-12.9%）</td></tr><tr><td>16 张共卡采样，每卡 1 路，采完用 16 张训练</td><td>16</td><td><b>58.4</b></td><td><b>35.8</b></td><td>1 路 / 8 训</td><td>-5.2 秒（-8.2%）</td><td>-2.7 秒（-7.1%）</td></tr><tr><td>16 张共卡采样，每卡 2 路，采完用 8 张训练</td><td>32</td><td><b>40.6</b></td><td><b>21.3</b></td><td>1 路 / 8 训</td><td>-23.1 秒（-36.2%）</td><td>-17.3 秒（-44.8%）</td></tr><tr><td>16 张共卡采样，每卡 2 路，采完用 16 张训练</td><td>32</td><td><b>34.4</b></td><td><b>18.6</b></td><td>2 路 / 8 训</td><td>-6.1 秒（-15.1%）</td><td>-2.7 秒（-12.5%）</td></tr></tbody></table></div>
+<p class="hist-callout">固定 16 张训练卡，每卡一路改为两路，VLM 整轮 <b>58.4 → 34.4 秒</b>，动作专家 <b>35.8 → 18.6 秒</b>。固定 32 路驾驶，8 张训练卡改为 16 张，VLM <b>40.6 → 34.4 秒</b>，动作专家 <b>21.3 → 18.6 秒</b>。两个方向都测过，最后保留每卡两路、采完 16 张共同更新。</p>
+<h4>VLM 单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share4/result.json">1 路 / 4 训</a></td><td>40.1</td><td>187.1</td><td>49.7</td><td>0.04</td><td>22.1</td><td>25.6</td><td><b>75.3</b></td><td>2.35</td><td>0.785</td><td>4,587</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share8/result.json">1 路 / 8 训</a></td><td>40.8</td><td>175.8</td><td>48.8</td><td>0.08</td><td>11.2</td><td>14.8</td><td><b>63.6</b></td><td>1.99</td><td>0.663</td><td>5,432</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share16/result.json">1 路 / 16 训</a></td><td>44.4</td><td>172.2</td><td>49.0</td><td>0.04</td><td>5.7</td><td>9.4</td><td><b>58.4</b></td><td>1.83</td><td>0.608</td><td>5,917</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tunecheckvlm-edge-vlm-share8/result.json">2 路 / 8 训</a></td><td>47.0</td><td>122.4</td><td>25.5</td><td>0.07</td><td>11.3</td><td>15.0</td><td><b>40.6</b></td><td>1.27</td><td>0.423</td><td>8,520</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune2vlm-edge-vlm-share16/result.json">2 路 / 16 训</a></td><td>49.1</td><td>116.8</td><td>24.7</td><td>0.05</td><td>5.7</td><td>9.7</td><td><b>34.4</b></td><td>1.08</td><td>0.359</td><td>10,032</td></tr></tbody></table></div><h4>动作专家单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share4/result.json">1 路 / 4 训</a></td><td>40.6</td><td>158.0</td><td>33.2</td><td>0.04</td><td>10.4</td><td>11.0</td><td><b>44.2</b></td><td>1.38</td><td>0.461</td><td>7,814</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share8/result.json">1 路 / 8 训</a></td><td>41.0</td><td>151.8</td><td>32.5</td><td>0.03</td><td>5.5</td><td>5.9</td><td><b>38.5</b></td><td>1.20</td><td>0.401</td><td>8,970</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share16/result.json">1 路 / 16 训</a></td><td>44.6</td><td>150.1</td><td>32.1</td><td>0.04</td><td>3.1</td><td>3.6</td><td><b>35.8</b></td><td>1.12</td><td>0.373</td><td>9,656</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tunecheckexpert-edge-expert-share8/result.json">2 路 / 8 训</a></td><td>46.6</td><td>105.1</td><td>15.1</td><td>0.05</td><td>5.6</td><td>6.1</td><td><b>21.3</b></td><td>0.66</td><td>0.221</td><td>16,255</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune2expert-edge-expert-share16/result.json">2 路 / 16 训</a></td><td>49.3</td><td>103.7</td><td>14.9</td><td>0.04</td><td>3.2</td><td>3.6</td><td><b>18.6</b></td><td>0.58</td><td>0.194</td><td>18,584</td></tr></tbody></table></div>
+<h3 id="one-five-history">1.5-10B 的验收路线与代价</h3>
+<p>初次用 2 张卡采样、4 张卡训练，第一轮处理 6 个决策，用了 130.3 秒，第二轮训练显存不足。为 Transformer 增加中间结果重算后，换为 12 路采样、4 张专训。在每轮 16 趟、48 个决策下，首次完整两轮是 216.9、111.4 秒。团队入口的第三轮又暴露了文字过长、整段复算概率误差放大的问题。最终版本在文字上限处切到轨迹段，对必要的长回放按块复算并保持同样的校验门槛。</p>
+<p>同一份最终安装代码、同样 12 张采样加 4 张训练，三轮整轮耗时为 <b>211.2、261.4、146.4 秒</b>，其中训练分别为 33.2、184.1、72.3 秒，需分块复算的决策分别为 0、3、3 个。1.5 的任务是验证能完整更新 VLM，这条路线用来解释实跑成本，没有为 1.5 搜索最快卡比。</p>
+<h3 id="timing-method">怎样读这些时间</h3>
+<p><a href="../../../1208-alpagym-node16/evidence/round-times.csv">下载逐轮计时 CSV</a>，包含首轮、热轮、正式验收三轮和各阶段耗时。</p>
+<p>两组筛选均跑两轮。冷启动是启动驾驶、渲染和训练服务的时间，首轮另含场景首次加载。热轮总计约等于采样、等评分和更新发布之和，纯训练已包含在更新发布中。等评分统计最后一辆车跑完后仍需等多久，大部分评分可以与其他车并行。摊销秒/趟、秒/决策是整轮时间除以全节点的产出，用来比较吞吐，单辆车完成一趟实际需要更长时间。</p>
+<p>第一组共卡采样、4 卡更新时，VLM 与动作专家的评分尾部等待分别为 13.93、13.31 秒。第二组同时扩大了批次并改为常驻评分进程。同样按每卡一路、4 卡更新，等待均低于 0.1 秒。两组每轮工作量不同，跨组看有效决策/小时，具体节省多少应在组内用同批、同种子比较。</p>
+</section>
+<section id="timing">
+<h2>卡分给哪一步更合算</h2>
+<p>第一组对照固定两个公开 NuRec 场景、8 个组、16 个回合、每趟 25 个仿真步，模型内共用相同的种子。首轮包括场景和渲染初始化，下图比较第二轮。专用训练卡方案把采样与训练卡分开，共卡方案让采样卡在更新阶段参与训练。</p>
+<figure><img src="round-time.svg" alt="Edge 两种更新范围下，各配比的热轮采样、等评分和更新用时">
+<figcaption>ded1 / ded2 / ded4 为专用训练卡数，share4 为 4 张卡在采完后训练，split 使用 3 张专用渲染卡，各路由独立进程出图。</figcaption></figure><figure><img src="round-time-32.svg" alt="相同 32 趟下，五种驾驶并发与训练卡数的热轮秒数"><figcaption>每轮 32 趟、96 个有效决策。每根柱子表示从派车到新权重发布的完整热轮，单位为秒。</figcaption></figure>
+</section>
+<section id="policy">
+<h2>确认是哪部分模型真的学了</h2>
+<p>VLM 模式把推理文本和离散轨迹码作为实际采样的策略，将解码后的轨迹送入仿真。动作专家模式保留原 VLM，上下文和四步随机流匹配路径一起保存以重算连续动作的概率。冻结参数不进入优化器。每个采样进程在后续轮报告实际加载的参数指纹，训练端校验回放版本。</p><div class="scroll"><table><thead><tr><th>配方</th><th>可训练参数</th><th>末轮各部分梯度范数</th><th>最大轮均概率对数误差</th><th>后续轮采样端加载回执</th></tr></thead><tbody><tr><td>2 Edge · VLM</td><td>2,452,393,712</td><td>model.visual (0.28), model.projector (0.0548), model.language_model (0.234), lm_head (0.23)</td><td>0.01756</td><td>64 次</td></tr><tr><td>2 Edge · 动作专家</td><td>198,769,666</td><td>expert (0.0213), action_in_proj (0.0194), action_out_proj (0.013)</td><td>1.18e-08</td><td>64 次</td></tr><tr><td>1.5-10B · VLM</td><td>8,797,933,808</td><td>model.visual (0.374), model.language_model (1.01), lm_head (0.511)</td><td>0.02413</td><td>24 次</td></tr></tbody></table></div>
+<p>正式运行的文字上限触发次数为 edge 的 VLM 0 次、1.5 的 VLM 2 次。触发时固定轨迹起始符，训练只给真实采样的文字和动作码计算概率。较长文字按采样先后顺序分块复算，梯度贯穿视觉和语言主干。曾触发误差门槛的原批次已在四张训练卡上复核，见<a href="../../../1208-alpagym-node16/evidence/chunked-update.json">原批次复算</a>和<a href="../../../1208-alpagym-node16/evidence/long-replay-gradient.json">长序列各模块梯度</a>。指纹在每个参数张量的固定位置抽样。验收清单记录了最终 checkpoint 和代表回合的完整文件 SHA-256。GRPO 更新前会比较实际采样概率和重新计算的概率，各轮误差、裁剪范围外比例和每条回合的奖励都在执行记录内。</p>
+</section>
+<section id="repeat">
+<h2>使用与复核</h2>
+<p><a href="/mnt/data/alpasim/0.197.0-ppu22/alpagym/node16/README.md">团队启动说明</a> · <a href="/mnt/data/alpasim/0.197.0-ppu22/alpagym/node16/profiles.json">默认设备分工</a> · <a href="../../../1209-alpagym-async-grpo/evidence/team-publication/node16/VERIFICATION.json">团队验收摘要</a> · <a href="../../../1208-alpagym-node16/evidence/benchmark-metrics.json">全部可比计时与校验</a> · <a href="../../../1208-alpagym-node16/PLAN.md">任务记录</a></p>
+<p>逐回合记录保留了运行时的节点本地路径。每种正式配方留存首轮一组真实回合。验收权重已清理，清单保留其字节数和 SHA-256。</p><ul><li>2 Edge · VLM　<a href="../../../1208-alpagym-node16/evidence/installed-edge-vlm/result.json">逐回合记录</a> · <a href="../../../1208-alpagym-node16/artifacts/edge-vlm/manifest.json">留存回合与已清理权重摘要</a></li><li>2 Edge · 动作专家　<a href="../../../1208-alpagym-node16/evidence/installed-edge-expert/result.json">逐回合记录</a> · <a href="../../../1208-alpagym-node16/artifacts/edge-expert/manifest.json">留存回合与已清理权重摘要</a></li><li>1.5-10B · VLM　<a href="../../../1208-alpagym-node16/evidence/installed-1.5-vlm/result.json">逐回合记录</a> · <a href="../../../1208-alpagym-node16/artifacts/1.5-vlm/manifest.json">留存回合与已清理权重摘要</a></li></ul>
+<details>
+<summary>同版 AlpaSim Evaluator 的双指标</summary>
+<p>取正式验收首轮共同的 8 个组，共 16 条回合，三条路线使用相同的场景和种子。采用团队版官方聚合和统计程序。此处查验评分链路，短程行驶距离不足以比较模型安全性。</p><div class="scroll"><table><thead><tr><th>初始驾驶策略</th><th>回合</th><th>Scene Score (0–1)</th><th>At-fault Incident Distance (km)</th><th>累计观察 km</th><th>有责任事故回合</th></tr></thead><tbody><tr><td>2 Edge · VLM</td><td>16</td><td>1.0000</td><td>无事故，未定义</td><td>0.332</td><td>0</td></tr><tr><td>2 Edge · 动作专家</td><td>16</td><td>1.0000</td><td>无事故，未定义</td><td>0.332</td><td>0</td></tr><tr><td>1.5-10B · VLM</td><td>16</td><td>1.0000</td><td>无事故，未定义</td><td>0.332</td><td>0</td></tr></tbody></table></div></details>
+<details>
+<summary>运行环境与适用范围</summary>
+<p>验收节点为 dlc11yqzgrwk2fdt，16 张 PPU-ZW810E。正式启动时隐藏个人工作区和 Tang 挂载，团队仿真、数据和权重挂载只读。<a href="../../../1208-alpagym-node16/evidence/runtime.json">运行时版本</a> · <a href="../../../1208-alpagym-node16/evidence/node-image.json">镜像与单节点资源</a></p>
+<p>短程测试用于确认真实奖励、权重更新、下一轮加载与机器吞吐。长回合、更高图像分辨率、不同场景分布或以后联合更新 VLM 和动作专家时，需要重新测量显存和设备配比。驾驶能力提升须在独立评测集验证。本任务只涉及单节点。</p></details>
+</section>
+</article>
+</main></body>
+</html>

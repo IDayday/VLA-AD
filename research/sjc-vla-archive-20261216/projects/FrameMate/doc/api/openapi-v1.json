@@ -1,0 +1,301 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "FrameMate 取景推理接口",
+    "version": "1.0.0",
+    "description": "同一张实时取景帧的构图和场景分析。坐标、时序和数据生命周期见 contract-v1.md。"
+  },
+  "paths": {
+    "/v1/framing/analyze": {
+      "post": {
+        "operationId": "analyzeFrame",
+        "summary": "分析一张转正、未镜像的实时取景 JPEG",
+        "parameters": [
+          {
+            "name": "X-Frame-Id",
+            "in": "header",
+            "required": true,
+            "description": "客户端为本次发送生成的小写 UUID v4。",
+            "schema": {"$ref": "#/components/schemas/FrameId"},
+            "example": "19d359b5-cbca-4d60-8e67-baf47821d318"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "原始 JPEG 字节。实际可见视场，已去元数据和叠加层，长边最多 1280 px。",
+          "content": {
+            "image/jpeg": {
+              "x-max-long-edge-px": 1280,
+              "schema": {"contentMediaType": "image/jpeg", "maxLength": 524288},
+              "examples": {"syntheticFrame": {"externalValue": "./examples/frame.jpg"}}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "对本帧给出一个建议，或给出当前帧无建议的原因。两种响应均回传请求头中的帧标识。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {"$ref": "#/components/schemas/Guidance"},
+                    {"$ref": "#/components/schemas/NoGuidance"}
+                  ]
+                },
+                "examples": {
+                  "landscapeLeft": {"$ref": "#/components/examples/landscapeLeft"},
+                  "portraitReady": {"$ref": "#/components/examples/portraitReady"},
+                  "nightUp": {"$ref": "#/components/examples/nightUp"},
+                  "macroRight": {"$ref": "#/components/examples/macroRight"},
+                  "landscapeDown": {"$ref": "#/components/examples/landscapeDown"},
+                  "lowLight": {"$ref": "#/components/examples/lowLight"},
+                  "noSubject": {"$ref": "#/components/examples/noSubject"},
+                  "lowConfidence": {"$ref": "#/components/examples/lowConfidence"}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "帧标识缺失或无效，或 JPEG 为空、损坏、不可解码或带有 APP1、APP13、COM 元数据段。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Error"},
+                    {"properties": {"code": {"enum": ["invalid_frame_id", "invalid_jpeg"]}}}
+                  ]
+                },
+                "examples": {
+                  "invalidId": {"value": {"code": "invalid_frame_id"}},
+                  "invalidJpeg": {"value": {"code": "invalid_jpeg"}}
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "正文超过 524288 字节或 JPEG 长边超过 1280 px。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Error"},
+                    {"properties": {"code": {"const": "frame_too_large"}}}
+                  ]
+                },
+                "example": {"code": "frame_too_large"}
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type 缺失或并非 image/jpeg。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Error"},
+                    {"properties": {"code": {"const": "unsupported_media_type"}}}
+                  ]
+                },
+                "example": {"code": "unsupported_media_type"}
+              }
+            }
+          },
+          "429": {
+            "description": "服务限流。等待 Retry-After 指定的秒数后可发送新帧。",
+            "headers": {
+              "Retry-After": {
+                "required": true,
+                "description": "最少等待的整秒数。",
+                "schema": {"type": "integer", "minimum": 1},
+                "example": 2
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Error"},
+                    {"properties": {"code": {"const": "rate_limited"}}}
+                  ]
+                },
+                "example": {"code": "rate_limited"}
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Error"},
+                    {"properties": {"code": {"const": "internal_error"}}}
+                  ]
+                },
+                "example": {"code": "internal_error"}
+              }
+            }
+          },
+          "503": {"$ref": "#/components/responses/Unavailable"},
+          "504": {
+            "description": "本次推理未能在服务处理预算内完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "#/components/schemas/Error"},
+                    {"properties": {"code": {"const": "inference_timeout"}}}
+                  ]
+                },
+                "example": {"code": "inference_timeout"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "checkReadiness",
+        "summary": "供运维和开发自检构图与场景分支是否可接单",
+        "responses": {
+          "200": {
+            "description": "模型和两个推理分支均已就绪。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": {"status": {"const": "ready"}}
+                },
+                "example": {"status": "ready"}
+              }
+            }
+          },
+          "503": {"$ref": "#/components/responses/Unavailable"}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FrameId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "Box": {
+        "type": "object",
+        "description": "转正、未镜像 JPEG 中的归一化边界。四项均为有限数，left < right，top < bottom，可超出 [0,1]。",
+        "required": ["left", "top", "right", "bottom"],
+        "properties": {
+          "left": {"type": "number"},
+          "top": {"type": "number"},
+          "right": {"type": "number"},
+          "bottom": {"type": "number"}
+        }
+      },
+      "Guidance": {
+        "type": "object",
+        "required": ["frame_id", "status", "box", "direction", "scene"],
+        "properties": {
+          "frame_id": {"$ref": "#/components/schemas/FrameId"},
+          "status": {"const": "ok"},
+          "box": {"$ref": "#/components/schemas/Box"},
+          "direction": {"type": "string", "enum": ["left", "right", "up", "down", "hold"]},
+          "scene": {"type": "string", "enum": ["portrait", "landscape", "night", "macro"]},
+          "reason": false
+        }
+      },
+      "NoGuidance": {
+        "type": "object",
+        "required": ["frame_id", "status", "reason"],
+        "properties": {
+          "frame_id": {"$ref": "#/components/schemas/FrameId"},
+          "status": {"const": "no_guidance"},
+          "reason": {"type": "string", "enum": ["low_light", "no_subject", "low_confidence"]},
+          "box": false,
+          "direction": false,
+          "scene": false
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["code"],
+        "properties": {"code": {"type": "string"}}
+      }
+    },
+    "responses": {
+      "Unavailable": {
+        "description": "模型尚未就绪或服务暂时不可用。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {"$ref": "#/components/schemas/Error"},
+                {"properties": {"code": {"const": "unavailable"}}}
+              ]
+            },
+            "example": {"code": "unavailable"}
+          }
+        }
+      }
+    },
+    "examples": {
+      "landscapeLeft": {
+        "value": {
+          "frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318",
+          "status": "ok",
+          "box": {"left": -0.2, "top": 0.05, "right": 0.8, "bottom": 0.95},
+          "direction": "left",
+          "scene": "landscape"
+        }
+      },
+      "portraitReady": {
+        "value": {
+          "frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318",
+          "status": "ok",
+          "box": {"left": 0.05, "top": 0.05, "right": 0.95, "bottom": 0.95},
+          "direction": "hold",
+          "scene": "portrait"
+        }
+      },
+      "nightUp": {
+        "value": {
+          "frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318",
+          "status": "ok",
+          "box": {"left": 0.05, "top": -0.18, "right": 0.95, "bottom": 0.82},
+          "direction": "up",
+          "scene": "night"
+        }
+      },
+      "macroRight": {
+        "value": {
+          "frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318",
+          "status": "ok",
+          "box": {"left": 0.12, "top": 0.05, "right": 1.12, "bottom": 0.95},
+          "direction": "right",
+          "scene": "macro"
+        }
+      },
+      "landscapeDown": {
+        "value": {
+          "frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318",
+          "status": "ok",
+          "box": {"left": 0.05, "top": 0.18, "right": 0.95, "bottom": 1.18},
+          "direction": "down",
+          "scene": "landscape"
+        }
+      },
+      "lowLight": {
+        "value": {"frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318", "status": "no_guidance", "reason": "low_light"}
+      },
+      "noSubject": {
+        "value": {"frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318", "status": "no_guidance", "reason": "no_subject"}
+      },
+      "lowConfidence": {
+        "value": {"frame_id": "19d359b5-cbca-4d60-8e67-baf47821d318", "status": "no_guidance", "reason": "low_confidence"}
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/paper/build/manuscript.pdf",
+  "sha256": "8be23865e313b2fcb26c02481bdf86f3cff8b4676e4d4ca5b1660b830ed7469e",
+  "pages": 5,
+  "metadata": {
+    "format": "PDF 1.7",
+    "title": "",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "TeX",
+    "producer": "pdfTeX-1.40.29",
+    "creationDate": "D:20261202215015+08'00'",
+    "modDate": "D:20261202215015+08'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "page_sizes_pt": [
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ]
+  ],
+  "text_characters_per_page": [
+    4588,
+    5518,
+    4188,
+    3637,
+    3698
+  ],
+  "first_page_text": "000\n001\n002\n003\n004\n005\n006\n007\n008\n009\n010\n011\n012\n013\n014\n015\n016\n017\n018\n019\n020\n021\n022\n023\n024\n025\n026\n027\n028\n029\n030\n031\n032\n033\n034\n035\n036\n037\n038\n039\n040\n041\n042\n043\n044\n045\n046\n047\n048\n049\n050\n051\n052\n053\n054\nLearning One Driving Trajectory from Many Simulator Scores\nAnonymous Authors1\nAbstract\nA simulator can score thousands of actions for\na driving scene. A vision–language–action pol-\nicy with a continuous decoder must turn those\nobservations into one command. We study two as-\nsumptions that such supervision can make about\nthe geometry of actions. First, can one point lie on\nthe preferred side of every measured action com-\nparison? For 64 independently scored actions at\neach of 2,048 training scenes, a checkable infeasi-\nbility certificate rules this out in 89.0% of scenes\nfor one driving score and 85.8% for a second.\nSecond, does the nearest scored action predict\nthe outcome of the continuous command? On a\nfixed development panel, replacing one of three\npolicies’ outputs by its nearest site in an 8,192-\naction library changes the first score by 4.1–5.7\npoints in mean absolute value. We evaluate these\nassumptions by training identical single-trajectory\ndecoders with different subsets of the same simu-\nlator feedback. Learning the nearest high-scoring\nregion improves performance over several point-\nwise and structured objectives. A single reward\nthreshold explains much of this improvement. All\nreported driving scores come from executing the\npolicy’s submitted command.\n1. Introduction\nA planner can generate an action that never appeared in its\ntraining library. Consider a vehicle approaching an intersec-\ntion. Two nearby commands may straddle a drivable-area\nboundary after tracking. Two distant commands can both\ncomplete the maneuver safely. A simulator record tells us\nwhat happened to each command it evaluated. Using those\nrecords to teach a continuous planner requires deciding\nwhich relationships the output trajectory should express.\nThis question arises naturally in autonomous driving.\n1Anonymous Institution, Anonymous City, Anonymous\nRegion,\nAnonymous\nCountry.AUTHORERR:\nMissing\n\\icmlcorrespondingauthor.\nPreliminary work. Under review by the International Conference\non Machine Learning (ICML). Do not distribute.\nLibrary-based systems evaluate or predict the quality of\nmany trajectories before selecting one (Li et al., 2024; Yao\net al., 2025; Zhong et al., 2026). An alternative uses mul-\ntiple training targets to learn a driving policy that directly\ngenerates a trajectory (Zhang et al., 2026). Direct prediction\nremoves the dependency on the action vocabulary at deploy-\nment. Training objectives can nevertheless encourage the\ncontinuous output to approach preferred examples and move\naway from dispreferred examples (Li et al., 2026). Even\nwith exact scores on every available example, the desired\nordering may have no physical realization as a single point.\nA geometrically consistent ordering can also predict the\nwrong outcome for the point ultimately submitted.\nWe make both discrepancies observable. In one test, we\nreplay a library fitted exclusively to training demonstrations\nand use a simple dual bound to certify incompatible driving\npreferences. In another, we replay the actual continuous\noutput and its nearest library action at the very same scene.\nThese tests require no estimated reward model. We then\nask how the choice of supervision affects a new action head\nattached to an existing driving VLM (Li et al., 2025). All\ncompared direct heads receive the same observation and\nemit one four-second trajectory. We compare fitting individ-\nual preferences, imitating a high-return example, optimizing\na cost-augmented nearest-neighbor objective, and asking\nwhether the nearest action lies in a sequence of high-return\nsets. The comparison separates an absolute driving score\nfrom the evidence for a particular training mechanism.\n2. What a scored library says about one action\nLet s be a driving observation, p = πθ(s) a continuous plan,\nand Qs(p) ∈[0, 1] its simulator score. A training library\nprovides K commands ai and their scores qi. The simulator\ntracks the submitted command before scoring it. All library\ncomparisons below use the input commands in the same\nego frame. We use eight poses (xt, yt, ψt) at half-second\nintervals and fix the embedding\nϕ(p) =\n1\n√\n8\n[︁\n(xt/5, yt/2, 1.5 sin ψt, 1.5(cos ψt −1))\n]︁8\nt=1.\n(1)\nDistances in ϕ are dimensionless. The meter scales distin-\nguish longitudinal and lateral deviation. We fix the same\nmetric across the compared policies. Denote z = ϕ(p) and\nui = ϕ(ai).\n1\n",
+  "rendered_pages": [
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/paper-preview-v1/page-001.png",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/paper-preview-v1/page-002.png",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/paper-preview-v1/page-003.png",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/paper-preview-v1/page-004.png",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/paper-preview-v1/page-005.png"
+  ]
+}

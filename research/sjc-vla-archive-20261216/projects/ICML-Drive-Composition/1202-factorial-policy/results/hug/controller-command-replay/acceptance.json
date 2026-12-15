@@ -1,0 +1,100 @@
+{
+  "bootstrap_method": "5000 paired percentile replicates, reconstruction-weighted mean",
+  "bootstrap_reconstruction": {
+    "anchored": {
+      "hi": 1.056200628256529,
+      "lo": 0.8098299916914785,
+      "mean": 0.9279288378557372
+    },
+    "anchored_minus_bb": {
+      "hi": 0.019693941545141244,
+      "lo": -0.01893856650714992,
+      "mean": 7.375627481824661e-05
+    },
+    "ba": {
+      "hi": 1.004584107102069,
+      "lo": 0.7833742565906083,
+      "mean": 0.8893045379773213
+    },
+    "ba_minus_bb": {
+      "hi": -0.0004523318285022031,
+      "lo": -0.07644711933652931,
+      "mean": -0.03855054360359793
+    },
+    "bb": {
+      "hi": 1.0591993739087024,
+      "lo": 0.8042394837104394,
+      "mean": 0.9278550815809191
+    },
+    "bba": {
+      "hi": 1.1405353265261577,
+      "lo": 0.8566434398260051,
+      "mean": 0.9901085910587905
+    },
+    "bba_minus_bb": {
+      "hi": 0.10420547199533362,
+      "lo": 0.02179809893766033,
+      "mean": 0.062253509477871276
+    }
+  },
+  "bootstrap_source": {
+    "anchored": {
+      "hi": 1.0897964077086364,
+      "lo": 0.8271909110946256,
+      "mean": 0.9279288378557372
+    },
+    "anchored_minus_bb": {
+      "hi": 0.023473421161796102,
+      "lo": -0.019555109584105123,
+      "mean": 7.375627481824661e-05
+    },
+    "ba": {
+      "hi": 1.029563609343661,
+      "lo": 0.7990855181628832,
+      "mean": 0.8893045379773213
+    },
+    "ba_minus_bb": {
+      "hi": -0.00441613063840803,
+      "lo": -0.08601909592904804,
+      "mean": -0.03855054360359793
+    },
+    "bb": {
+      "hi": 1.0998380254584568,
+      "lo": 0.8215148514286227,
+      "mean": 0.9278550815809191
+    },
+    "bba": {
+      "hi": 1.1786488311572658,
+      "lo": 0.8776986771606016,
+      "mean": 0.9901085910587905
+    },
+    "bba_minus_bb": {
+      "hi": 0.11277976110950971,
+      "lo": 0.02212034751140131,
+      "mean": 0.062253509477871276
+    }
+  },
+  "domain_counts": {
+    "kitti360": 26,
+    "nuscenes": 18,
+    "pandaset": 15,
+    "waymo": 22
+  },
+  "elapsed_seconds": 23.10400468300213,
+  "known_source_groups": 52,
+  "pairs": 322,
+  "pairs_sha256": "4fce3b9ea8190e6f1826ab5758f5cc79c9afe9e0741dccf25c45392e962084c0",
+  "protocol_sha256": "0e38d8b8b3a7befcc11729af4944b3441b413679d2a4625f0ca000478123df32",
+  "reconstructions": 81,
+  "status": "accepted",
+  "units": "m/s^3 for absolute differences of first acceleration commands over 0.25 s",
+  "validated": true,
+  "validation": {
+    "atol_si": 1e-06,
+    "matched": 610,
+    "max_error_si": 4.0314973581701e-15,
+    "total": 610,
+    "two_components_matched": 608,
+    "two_components_tested": 608
+  }
+}

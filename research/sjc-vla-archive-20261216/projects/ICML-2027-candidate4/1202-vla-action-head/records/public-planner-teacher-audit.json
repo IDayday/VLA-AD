@@ -1,0 +1,118 @@
+{
+  "status": "BLOCK_CURRENT_PROJECT_TUNE",
+  "upstream_source_commit": "f02665403df799c1b4ddd8b0d34e073f0555c13a",
+  "release_assets": {
+    "v1": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/public_planner_teacher/drivor_Nav1_train_only_85k_25epochs.ckpt",
+      "bytes": 305525829,
+      "sha256": "0c4d66b0022826972571ab5c7519c6b1b6f49d3257accd7f66bb119d14b3f89d",
+      "release_asset_id": 341420018,
+      "filename": "drivor_Nav1_train_only_85k_25epochs.ckpt",
+      "release": "https://github.com/valeoai/DrivoR/releases/tag/model_weights",
+      "lightning_epoch": 23,
+      "optimizer_steps": 31896,
+      "batches_in_recorded_epoch": 1329,
+      "last_batch": true,
+      "state_dict_tensors": 467,
+      "pytorch_lightning_version": "2.5.4"
+    },
+    "v2": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/public_planner_teacher/drivor_Nav2_10epochs.pth",
+      "bytes": 305522875,
+      "sha256": "6d909158ce4dbb3baf80775c9925b271868915ee9dcec6946c0dd9e57ebddc66",
+      "release_asset_id": 337937539,
+      "filename": "drivor_Nav2_10epochs.pth",
+      "release": "https://github.com/valeoai/DrivoR/releases/tag/model_weights",
+      "lightning_epoch": 9,
+      "optimizer_steps": 13290,
+      "batches_in_recorded_epoch": 1329,
+      "last_batch": true,
+      "state_dict_tensors": 467,
+      "pytorch_lightning_version": "2.5.4"
+    }
+  },
+  "local_copies_of_trainval_variant": [
+    {
+      "path": "/mnt/yehr_workspace/DrivoR/model_weight/drivor_Nav1_25epochs.pth",
+      "bytes": 305523131,
+      "sha256": "e1a678f201e4f1ab93d117caad42782cd7ead293bdced2b5f80212bc92426ae3",
+      "release_asset_id": 337937452,
+      "filename": "drivor_Nav1_25epochs.pth",
+      "release": "https://github.com/valeoai/DrivoR/releases/tag/model_weights",
+      "lightning_epoch": 24,
+      "optimizer_steps": 40325,
+      "batches_in_recorded_epoch": 1613,
+      "last_batch": true,
+      "state_dict_tensors": 467,
+      "pytorch_lightning_version": "2.5.4"
+    },
+    {
+      "path": "/mnt/zhangt_workspace/ddp_drs_assets/drivor/drivor_Nav1_25epochs.pth",
+      "bytes": 305523131,
+      "sha256": "e1a678f201e4f1ab93d117caad42782cd7ead293bdced2b5f80212bc92426ae3",
+      "release_asset_id": 337937452,
+      "filename": "drivor_Nav1_25epochs.pth",
+      "release": "https://github.com/valeoai/DrivoR/releases/tag/model_weights"
+    }
+  ],
+  "splits": {
+    "rows": {
+      "TRAIN": {
+        "train": {
+          "tokens": 72075,
+          "logs": 845,
+          "recordings": 85
+        },
+        "val": {
+          "tokens": 13738,
+          "logs": 163,
+          "recordings": 45
+        }
+      },
+      "TUNE": {
+        "train": {
+          "tokens": 13034,
+          "logs": 133,
+          "recordings": 16
+        },
+        "val": {
+          "tokens": 4441,
+          "logs": 51,
+          "recordings": 16
+        }
+      }
+    },
+    "upstream_training_tokens": 85109,
+    "upstream_validation_tokens": 18179,
+    "upstream_recordings": {
+      "train": 101,
+      "val": 61
+    },
+    "simulator_runs": 0,
+    "tune_arrays_read": [
+      "token.npy",
+      "log.npy",
+      "session.npy"
+    ],
+    "test_data_read": 0,
+    "source_files_sha256": {
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/public_planner_teacher/upstream-f026654/navsim/planning/script/config/common/train_test_split/scene_filter/navtrain.yaml": "c37fea567a0cfdbc29076cca893d4f5dd32db59baec18ae214527206d6b64e6f",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/public_planner_teacher/upstream-f026654/navsim/planning/script/config/training/default_train_val_test_log_split.yaml": "3c2182f5ed60442710f34d8ce6bab5b4eae9a38ae5ac3f5615e470aa4c6cd150",
+      "TRAIN/token.npy": "eb2b3df92336f06ec25bddaf0061ca076b7782e9ddc6462276fe1d91a6896886",
+      "TRAIN/log.npy": "fdc4bc4eaabe3346b1603345431aa318175c25737ea61bdd6f85120d9bd66d4c",
+      "TRAIN/session.npy": "06a67719a222921b766166992e202b1c75ee801db5732a2b23baafc66dc0e34f",
+      "TUNE/token.npy": "a1f27e75d4816840b68ad5581e8acc0bfc3f52ce328ceabc30d852f1a12751a6",
+      "TUNE/log.npy": "96f9911269e0f7cfbb682ae593f8479c118621b821997c38b1c0bc51d9fdcde7",
+      "TUNE/session.npy": "9971272d7a9a50261106b1f8c6991fac9969c687970a24c2edf845ed475ba181"
+    }
+  },
+  "total_downloaded_bytes": 611048704,
+  "existing_team_export": {
+    "manifest_sha256": "56f780b772073c9e5af98f66964fa53e0b0248e6f858adc08e36094f7ae3bec3",
+    "config_sha256": "0bd49c5a7bf9893688e5a676563cb692a7af95f4c1f41025d3ffc04e08b3fde1",
+    "scenes": 103288,
+    "checkpoint_from_config": "/mnt/workspace/DrivoR/model_weight/drivor_Nav1_25epochs.pth",
+    "decision": "excluded; path names the unqualified 25-epoch checkpoint, no published 85k digest"
+  },
+  "created_utc": "2026-12-02T15:34:42.414905+00:00"
+}

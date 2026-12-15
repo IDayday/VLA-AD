@@ -1,0 +1,250 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "input_width": 1536,
+    "vocab": 8192,
+    "width": 192,
+    "depth": 2,
+    "steps": 4200,
+    "pairs": 40,
+    "lr": 0.00015,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.045,
+    "v1_weight": 0.5,
+    "aux_weight": 0.0,
+    "local_slots": 64,
+    "global_slots": 48,
+    "edges": 16,
+    "seed": 270511,
+    "margin": 0.25,
+    "top_band": 0.1,
+    "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+    "checkpoints": []
+  },
+  "trials": [
+    {
+      "name": "levels-s1",
+      "objective": "levels",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "levels-s2",
+      "objective": "levels",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "structured-s1",
+      "objective": "structured",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.081197
+    },
+    {
+      "name": "structured-s2",
+      "objective": "structured",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.081197
+    },
+    {
+      "name": "soft-reward-s1",
+      "objective": "soft_reward",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.915613
+    },
+    {
+      "name": "soft-reward-s2",
+      "objective": "soft_reward",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.915613
+    },
+    {
+      "name": "single-level-s1",
+      "objective": "single_level",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.078379
+    },
+    {
+      "name": "single-level-s2",
+      "objective": "single_level",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.078379
+    },
+    {
+      "name": "hard-hinge-s1",
+      "objective": "hard_hinge",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.173673
+    },
+    {
+      "name": "hard-hinge-s2",
+      "objective": "hard_hinge",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.173673
+    },
+    {
+      "name": "hard-regression-s1",
+      "objective": "hard_regression",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.2
+    },
+    {
+      "name": "hard-regression-s2",
+      "objective": "hard_regression",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.2
+    },
+    {
+      "name": "soft-set-s1",
+      "objective": "soft_set",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.320011
+    },
+    {
+      "name": "soft-set-s2",
+      "objective": "soft_set",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.320011
+    },
+    {
+      "name": "medoid-s1",
+      "objective": "medoid",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.386073
+    },
+    {
+      "name": "medoid-s2",
+      "objective": "medoid",
+      "seed": 270512,
+      "margin": 0.25,
+      "pref_weight": 0.386073
+    },
+    {
+      "name": "all-high-s1",
+      "objective": "all_high",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.059622
+    },
+    {
+      "name": "witness-s1",
+      "objective": "witness",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.152903
+    },
+    {
+      "name": "witness-sham-s1",
+      "objective": "witness_sham",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.144019
+    },
+    {
+      "name": "centroid-s1",
+      "objective": "centroid",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.411085
+    },
+    {
+      "name": "rank-levels-s1",
+      "objective": "rank_levels",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.111915
+    },
+    {
+      "name": "distill-s1",
+      "objective": "distill",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0
+    },
+    {
+      "name": "winner-level-s1",
+      "objective": "winner_level",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.063165
+    },
+    {
+      "name": "levels-m12-s1",
+      "objective": "levels",
+      "seed": 270511,
+      "margin": 0.12,
+      "pref_weight": 0.070589
+    },
+    {
+      "name": "levels-m50-s1",
+      "objective": "levels",
+      "seed": 270511,
+      "margin": 0.5,
+      "pref_weight": 0.168943
+    },
+    {
+      "name": "structured-m12-s1",
+      "objective": "structured",
+      "seed": 270511,
+      "margin": 0.12,
+      "pref_weight": 0.04431
+    },
+    {
+      "name": "structured-m50-s1",
+      "objective": "structured",
+      "seed": 270511,
+      "margin": 0.5,
+      "pref_weight": 0.144061
+    },
+    {
+      "name": "soft-reward-m12-s1",
+      "objective": "soft_reward",
+      "seed": 270511,
+      "margin": 0.12,
+      "pref_weight": 0.568217
+    },
+    {
+      "name": "soft-reward-m50-s1",
+      "objective": "soft_reward",
+      "seed": 270511,
+      "margin": 0.5,
+      "pref_weight": 1.484157
+    },
+    {
+      "name": "single-level-m12-s1",
+      "objective": "single_level",
+      "seed": 270511,
+      "margin": 0.12,
+      "pref_weight": 0.044456
+    },
+    {
+      "name": "single-level-m50-s1",
+      "objective": "single_level",
+      "seed": 270511,
+      "margin": 0.5,
+      "pref_weight": 0.144336
+    },
+    {
+      "name": "levels-strength2-s1",
+      "objective": "levels",
+      "seed": 270511,
+      "margin": 0.25,
+      "pref_weight": 0.206176
+    }
+  ]
+}

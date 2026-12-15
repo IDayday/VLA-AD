@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+  "recipe": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/configs/joint.yaml",
+  "expert_isolation": {
+    "llm_grad": false,
+    "lm_head_grad": false,
+    "expert_grad": true
+  },
+  "frozen_parameter_tensors": 443,
+  "peak_allocated_bytes": 29130500096,
+  "examples": [
+    {
+      "sample_id": "C-10-57cd511b3fd959cer3",
+      "token": "57cd511b3fd959ce",
+      "loss": 2.648944139480591,
+      "gradient_norms": {
+        "vlm.model.language_model.layers.0.input_layernorm.weight": 0.25221848487854004,
+        "vlm.lm_head.weight": 4.49603796005249,
+        "expert.action_out_proj.weight": 0.50570148229599
+      },
+      "sample_count": 22,
+      "history_count": 20,
+      "future_count": 64,
+      "seconds": 4.0372079310473055
+    }
+  ]
+}

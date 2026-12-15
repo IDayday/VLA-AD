@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "seed": 20261121,
+  "epoch": 4,
+  "pairs": 875,
+  "rollouts": 1750,
+  "models": {
+    "plain": {
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+      "scene_score": 0.65001117927481,
+      "incident_distance_km": 1.2260660376269983,
+      "incident_rollouts": 108,
+      "observed_km": 132.41513206371582
+    },
+    "coc": {
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage2/runs/train/checkpoint-5268",
+      "scene_score": 0.7680192454215908,
+      "incident_distance_km": 3.3393996095974865,
+      "incident_rollouts": 44,
+      "observed_km": 146.9335828222894
+    }
+  },
+  "source": "alpasim-handoff/complete-final",
+  "sha256": {
+    "plan.json": "8f2f5d51e4a153a51115645b0baa731f5e5cfc163bb04b26ecc0cec42407a0e2",
+    "execution.json": "26f894fddf345ba2652fc88a387a8a9ea087ddaf19173fdb6adb940362c52837",
+    "paired-scores.json": "ff88f78408c6b0f0d0f863dea8e6fd6da784f3a2b9689d9f7e33f919f47aa6c8",
+    "rollouts.json": "39381e91da599d97402faf903105d068639abc44ae471ea4f9e5629bd3b9cd37",
+    "scores/plain/results-summary.json": "cef7621581e28119f71ba6331b6b3d99d2f71890e1232a740c2753ed34c368c3",
+    "scores/coc/results-summary.json": "4cff29f84aa053c60f56bc6e7947ae37baf35881ab209d8e0e084a9cdf7f67ec"
+  }
+}

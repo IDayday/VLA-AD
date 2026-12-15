@@ -1,0 +1,43 @@
+{
+  "privileged_direct_cpu_sat": {
+    "cases": 54,
+    "world_action_calls": 3024,
+    "wall_s": 1.0589842509943992,
+    "wall_s_per_case": 0.019610819462859246,
+    "wall_s_per_world_action": 0.0003501932046939151,
+    "counted_cost": "construct actors and run native signed_margin up to all 17 ticks for each action"
+  },
+  "certificate_and_queries_cpu": {
+    "sat_grid_build": {
+      "sum_wall_s": 3.3347197889743256,
+      "median_case_wall_s": 0.059239116999378894
+    },
+    "initial_certificate_lookup": {
+      "sum_wall_s": 0.07675472001574235,
+      "median_case_wall_s": 0.0018931375016109087
+    },
+    "queries_all_three_orders_two_menus": {
+      "sum_wall_s": 3.490646095990087,
+      "median_case_wall_s": 0.09524826999404468
+    },
+    "student_visibility_materialize": {
+      "sum_wall_s": 2.014991033000115,
+      "median_case_wall_s": 0.05334398449122091
+    }
+  },
+  "native_gpu_hugsim_32_arms": {
+    "source_receipt": "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/world-motion-env/acceptance-4s.json",
+    "source_receipt_sha256": "16ac09af6541aec1a7c063104de5f73740e3537a4271d6c7d443cf0f0ca1e8e9",
+    "arms": 32,
+    "real_env_steps": 472,
+    "environment_step_wall_s_sum": 40.199408097068954,
+    "environment_step_wall_s_mean": 0.08516823749379016,
+    "environment_step_wall_s_median": 0.08323753049990046,
+    "per_arm_environment_step_wall_s_mean": 1.2562315030334048,
+    "per_arm_environment_step_wall_s_median": 1.2956751420060755,
+    "scene_initialization_wall_s_sum": 23.45796798200172,
+    "scene_initialization_wall_s_mean": 2.932245997750215,
+    "counted_cost": "env.step intervals and separately measured per scene initialization; not full program wall clock"
+  },
+  "number_of_calls_is_not_wall_clock": true
+}

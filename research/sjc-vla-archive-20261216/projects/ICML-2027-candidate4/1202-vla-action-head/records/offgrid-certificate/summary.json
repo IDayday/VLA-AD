@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "split": "TRAIN",
+  "scenes": 2048,
+  "pairs": 1024,
+  "certificate_source": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/physical-preference-feasibility",
+  "num_saved_proofs": 1822,
+  "positive_certificates_recomputed": 1822,
+  "failure_rows": [],
+  "proof_threshold": 1e-05,
+  "q_gap_threshold": 0.15,
+  "recomputed_lower": {
+    "min": 0.0009267087483511155,
+    "p10": 0.17788434679534124,
+    "median": 1.0207517868582703,
+    "p90": 2.0051848006485753,
+    "max": 3.252496989437931
+  },
+  "actor_float32_extra_box_padding": 2e-05,
+  "actor_float32_wide_box_still_positive": 1822,
+  "actor_float32_wide_box_lower": {
+    "min": 0.0009250497743756303,
+    "p10": 0.17787583301719795,
+    "median": 1.020747221224117,
+    "p90": 2.005181801375215,
+    "max": 3.2524866244290815
+  },
+  "weight_sum": {
+    "min": 0.9999999999999998,
+    "p10": 0.9999999999999999,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0000000000000004
+  },
+  "max_reported_bound_difference": 7.549516567451064e-15,
+  "controls": {
+    "top1": {
+      "controls": 2048,
+      "feasible_points_in_box": 2048,
+      "out_of_box": 0,
+      "verified_edges_in_box": 97930,
+      "row_matches_for_edge_counts": 2048,
+      "violations_inside_box": [],
+      "minimum_margins": {
+        "min": 0.038818117422960804,
+        "p10": 0.09532640759237418,
+        "median": 0.22960568915362534,
+        "p90": 0.5300048672075243,
+        "max": 1.3934758995156529
+      },
+      "tied_oracle_controls": 1284
+    },
+    "ideal": {
+      "controls": 8192,
+      "feasible_points_in_box": 8192,
+      "out_of_box": 0,
+      "verified_edges_in_box": 2043924,
+      "row_matches_for_edge_counts": 8192,
+      "violations_inside_box": [],
+      "minimum_margins": {
+        "min": 0.21556420630289674,
+        "p10": 0.3997686099586213,
+        "median": 0.7150578065366184,
+        "p90": 1.6570991763696512,
+        "max": 5.467388054799616
+      }
+    }
+  },
+  "solver_called": false,
+  "formal_box_speed_m_s": 38.0,
+  "input_hashes": {
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/physical-preference-feasibility/certificates.jsonl": "6fdff5bcf0d2e3e8df02bdbcd3d2d6161fedfda9c7248b3e1cc337e52c81d127",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/physical-preference-feasibility/per-scene.jsonl": "d34fb613c8cd1763a92b3b0eedfc241bb664d910a7e5d524c413a9839378ffdd",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/physical-preference-feasibility/summary.json": "7b391facdad31800c125596f395b66d0b1044554461fa979dea7529a58194b33",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/manifests/score-clean-4096-512/BANK.npz": "5506d697912c063e6275cfbcbe0d53b1be268a46b4693fa3518ea6879c0cf24a",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/v1-TRAIN.npy": "582de47ec81cf144d1560925a8d48b1c56e698c015f451fcc1922da0a30fce99",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/manifests/score-clean-4096-512/TRAIN.npz": "140e0bcda3efdaac472fd2403c1bf9d90e3e1493cb89304a6b5d2a9f4e30cde4",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/complete.json": "8784a0608dd743ea5a7ffbe1693145c9b0136194d2b8e449ea7a4ccaf33312b2"
+  },
+  "output_hashes": {
+    "certificates.jsonl": "0b45599808069b5173d97182e9dafd433c216840fd2e2deed6f99727be920b07",
+    "controls.jsonl": "6e853b280a217dbc6f2ff9471eefa278771c28f875b8937f19dd9dbeb316a6e2"
+  },
+  "elapsed_s": 3.2464648699969985
+}

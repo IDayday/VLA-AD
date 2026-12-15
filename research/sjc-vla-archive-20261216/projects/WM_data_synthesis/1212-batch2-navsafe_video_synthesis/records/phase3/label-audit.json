@@ -1,0 +1,2428 @@
+{
+  "scope": "Pre-render label audit. Paired numbers use the same insertion, location and time.",
+  "definitions": {
+    "stops": "last 500 ms average speed < 0.5 m/s",
+    "turns": "absolute net heading change > 30 degrees",
+    "lateral": "explicit lateral candidate",
+    "over_20cm": "maximum 2D distance to original polyline > 20 cm",
+    "planned_mass": "added sampling pool only, before visual QA and training"
+  },
+  "overall": {
+    "n": 11137,
+    "planned_mass": 0.9999999999999999,
+    "sources": {
+      "edge_edit": 259,
+      "new_edit": 746,
+      "prior_edit": 3069,
+      "real": 6201,
+      "relabel": 862
+    },
+    "edits": 4074,
+    "cities": {
+      "sg-one-north": 941,
+      "us-ma-boston": 1967,
+      "us-nv-las-vegas-strip": 6538,
+      "us-pa-pittsburgh-hazelwood": 1691
+    },
+    "sessions": 82,
+    "max_per_session": 270,
+    "human": {
+      "stops": 286,
+      "turns": 2264,
+      "median_m": 34.95864988065141,
+      "shortened_by_half": 0
+    },
+    "new": {
+      "stops": 1598,
+      "turns": 1767,
+      "median_m": 25.71936168627102,
+      "shortened_by_half": 2110
+    },
+    "paired": {
+      "n": 3069,
+      "prior": {
+        "stops": 2152,
+        "turns": 20,
+        "median_m": 9.80914879336383,
+        "shortened_by_half": 2458
+      },
+      "new": {
+        "stops": 1256,
+        "turns": 190,
+        "median_m": 13.941674755095008,
+        "shortened_by_half": 1839
+      },
+      "stopped_to_motion": 902,
+      "motion_to_stopped": 6
+    },
+    "over_20cm": 314,
+    "lateral": 304,
+    "rejoined": 272,
+    "over_2_5m": 35,
+    "lateral_margin_min": 0.5500808852614254,
+    "lateral_lane_soft_penalty": 145,
+    "native_lane_soft_penalty": 1390,
+    "history_comfort_penalty": 159,
+    "methods": {
+      "return": 270,
+      "bypass": 32,
+      "hold": 497,
+      "pdm": 44,
+      "earlier": 1202,
+      "follow": 391,
+      "recover": 735,
+      "start": 301,
+      "resume": 489,
+      "human": 6386,
+      "adjust": 595,
+      "rejoin": 2,
+      "headway": 191,
+      "smooth": 2
+    },
+    "templates": {
+      "partial_edge_obstruction": 259,
+      "obstruction_with_preview": 202,
+      "disabled_vehicle_obstructs_lane": 89,
+      "blocked_lane_adjacent_route": 59,
+      "blocked_lane_waiting": 47,
+      "disabled_vehicle_and_debris": 52,
+      "same_direction_adjacent_lane": 1,
+      "ego_turn_cross_traffic": 148,
+      "intersection_conflict": 299,
+      "lane_edge_crossing": 586,
+      "marked_crosswalk": 251,
+      "curb_following": 297,
+      "ego_entry_target_leader": 176,
+      "temporary_single_width_meeting": 90,
+      "narrow_two_way": 74,
+      "signal_or_stop_control": 284,
+      "turning_conflict_on_junction_connector": 19,
+      "retain_allowed_navigation": 112,
+      "pedestrian_crossing_from_unmarked_road_edge": 81,
+      "obstruction_with_recorded_vehicle": 9,
+      "staggered_two_vehicle_obstruction": 37,
+      "two_vehicle_chain_obstruction": 16,
+      "lane_blockage_with_converging_vehicle": 12,
+      "two_vehicle_aftermath": 2,
+      "carpark_reverse_egress": 15,
+      "parking_egress": 18,
+      "work_zone_taper": 251,
+      "parallel_sideswipe_right": 70,
+      "parallel_sideswipe_left": 50,
+      "short_headway_creeping": 44,
+      "short_headway_slowing": 80,
+      "queue_stopped_inside_junction": 69,
+      "junction_blocked_from_right": 21,
+      "junction_blocked_from_left": 16,
+      "debris_old_tyre": 8,
+      "debris_trashbag": 14,
+      "debris_plastic_crate_01": 8,
+      "debris_barrier": 10,
+      "debris_cone": 27,
+      "debris_metal_trash_can": 9,
+      "debris_barrel_03": 10,
+      "debris_wooden_crate_01": 9,
+      "debris_cargo": 12,
+      "debris_cardboard_box_01": 6,
+      "lead_brakes_late": 74,
+      "lead_brakes_early": 51
+    },
+    "references": {
+      "car_2": 293,
+      "commons_0": 252,
+      "commons_30": 105,
+      "commons_52": 117,
+      "commons_28": 143,
+      "commons_59": 127,
+      "commons_19": 115,
+      "commons_6": 122,
+      "commons_10": 145,
+      "car_1": 272,
+      "taxi": 248,
+      "cargo": 64,
+      "side_1": 10,
+      "front_2": 55,
+      "front_0": 97,
+      "front_1": 65,
+      "side_0": 18,
+      "side_2": 15,
+      "front_3": 51,
+      "commons_43": 65,
+      "robot": 229,
+      "coco_robot": 71,
+      "rider_0": 101,
+      "cc_extra_0": 98,
+      "bike": 98,
+      "cc_extra_8": 104,
+      "cc_extra_3": 97,
+      "dog": 93,
+      "pig": 2,
+      "horse": 1,
+      "barrier": 415,
+      "no_u_turn": 112,
+      "walker_0": 112,
+      "walker_1": 108,
+      "pedestrian": 101,
+      "cone": 412,
+      "worker": 251,
+      "wooden_crate_01": 18,
+      "trashbag": 39,
+      "barrel_03": 46,
+      "cardboard_box_01": 29,
+      "old_tyre": 25,
+      "metal_trash_can": 35,
+      "plastic_crate_01": 22
+    }
+  },
+  "edits": {
+    "n": 4074,
+    "planned_mass": 0.4000000039146039,
+    "sources": {
+      "edge_edit": 259,
+      "new_edit": 746,
+      "prior_edit": 3069
+    },
+    "edits": 4074,
+    "cities": {
+      "sg-one-north": 519,
+      "us-ma-boston": 638,
+      "us-nv-las-vegas-strip": 2143,
+      "us-pa-pittsburgh-hazelwood": 774
+    },
+    "sessions": 82,
+    "max_per_session": 127,
+    "human": {
+      "stops": 142,
+      "turns": 977,
+      "median_m": 32.68903341934772,
+      "shortened_by_half": 0
+    },
+    "new": {
+      "stops": 1467,
+      "turns": 505,
+      "median_m": 16.032107555951377,
+      "shortened_by_half": 2110
+    },
+    "paired": {
+      "n": 3069,
+      "prior": {
+        "stops": 2152,
+        "turns": 20,
+        "median_m": 9.80914879336383,
+        "shortened_by_half": 2458
+      },
+      "new": {
+        "stops": 1256,
+        "turns": 190,
+        "median_m": 13.941674755095008,
+        "shortened_by_half": 1839
+      },
+      "stopped_to_motion": 902,
+      "motion_to_stopped": 6
+    },
+    "over_20cm": 314,
+    "lateral": 304,
+    "rejoined": 272,
+    "over_2_5m": 35,
+    "lateral_margin_min": 0.5500808852614254,
+    "lateral_lane_soft_penalty": 145,
+    "native_lane_soft_penalty": 587,
+    "history_comfort_penalty": 31,
+    "methods": {
+      "return": 270,
+      "bypass": 32,
+      "hold": 486,
+      "pdm": 44,
+      "earlier": 1202,
+      "follow": 333,
+      "recover": 566,
+      "start": 94,
+      "resume": 436,
+      "human": 185,
+      "adjust": 231,
+      "rejoin": 2,
+      "headway": 191,
+      "smooth": 2
+    },
+    "templates": {
+      "partial_edge_obstruction": 259,
+      "obstruction_with_preview": 202,
+      "disabled_vehicle_obstructs_lane": 89,
+      "blocked_lane_adjacent_route": 59,
+      "blocked_lane_waiting": 47,
+      "disabled_vehicle_and_debris": 52,
+      "same_direction_adjacent_lane": 1,
+      "ego_turn_cross_traffic": 148,
+      "intersection_conflict": 299,
+      "lane_edge_crossing": 586,
+      "marked_crosswalk": 251,
+      "curb_following": 297,
+      "ego_entry_target_leader": 176,
+      "temporary_single_width_meeting": 90,
+      "narrow_two_way": 74,
+      "signal_or_stop_control": 284,
+      "turning_conflict_on_junction_connector": 19,
+      "retain_allowed_navigation": 112,
+      "pedestrian_crossing_from_unmarked_road_edge": 81,
+      "obstruction_with_recorded_vehicle": 9,
+      "staggered_two_vehicle_obstruction": 37,
+      "two_vehicle_chain_obstruction": 16,
+      "lane_blockage_with_converging_vehicle": 12,
+      "two_vehicle_aftermath": 2,
+      "carpark_reverse_egress": 15,
+      "parking_egress": 18,
+      "work_zone_taper": 251,
+      "parallel_sideswipe_right": 70,
+      "parallel_sideswipe_left": 50,
+      "short_headway_creeping": 44,
+      "short_headway_slowing": 80,
+      "queue_stopped_inside_junction": 69,
+      "junction_blocked_from_right": 21,
+      "junction_blocked_from_left": 16,
+      "debris_old_tyre": 8,
+      "debris_trashbag": 14,
+      "debris_plastic_crate_01": 8,
+      "debris_barrier": 10,
+      "debris_cone": 27,
+      "debris_metal_trash_can": 9,
+      "debris_barrel_03": 10,
+      "debris_wooden_crate_01": 9,
+      "debris_cargo": 12,
+      "debris_cardboard_box_01": 6,
+      "lead_brakes_late": 74,
+      "lead_brakes_early": 51
+    },
+    "references": {
+      "car_2": 293,
+      "commons_0": 252,
+      "commons_30": 105,
+      "commons_52": 117,
+      "commons_28": 143,
+      "commons_59": 127,
+      "commons_19": 115,
+      "commons_6": 122,
+      "commons_10": 145,
+      "car_1": 272,
+      "taxi": 248,
+      "cargo": 64,
+      "side_1": 10,
+      "front_2": 55,
+      "front_0": 97,
+      "front_1": 65,
+      "side_0": 18,
+      "side_2": 15,
+      "front_3": 51,
+      "commons_43": 65,
+      "robot": 229,
+      "coco_robot": 71,
+      "rider_0": 101,
+      "cc_extra_0": 98,
+      "bike": 98,
+      "cc_extra_8": 104,
+      "cc_extra_3": 97,
+      "dog": 93,
+      "pig": 2,
+      "horse": 1,
+      "barrier": 415,
+      "no_u_turn": 112,
+      "walker_0": 112,
+      "walker_1": 108,
+      "pedestrian": 101,
+      "cone": 412,
+      "worker": 251,
+      "wooden_crate_01": 18,
+      "trashbag": 39,
+      "barrel_03": 46,
+      "cardboard_box_01": 29,
+      "old_tyre": 25,
+      "metal_trash_can": 35,
+      "plastic_crate_01": 22
+    }
+  },
+  "real": {
+    "n": 7063,
+    "planned_mass": 0.599999996085396,
+    "sources": {
+      "real": 6201,
+      "relabel": 862
+    },
+    "edits": 0,
+    "cities": {
+      "sg-one-north": 422,
+      "us-ma-boston": 1329,
+      "us-nv-las-vegas-strip": 4395,
+      "us-pa-pittsburgh-hazelwood": 917
+    },
+    "sessions": 82,
+    "max_per_session": 203,
+    "human": {
+      "stops": 144,
+      "turns": 1287,
+      "median_m": 37.093132523488855,
+      "shortened_by_half": 0
+    },
+    "new": {
+      "stops": 131,
+      "turns": 1262,
+      "median_m": 36.41757730258324,
+      "shortened_by_half": 0
+    },
+    "paired": {},
+    "over_20cm": 0,
+    "lateral": 0,
+    "rejoined": 0,
+    "over_2_5m": 0,
+    "lateral_margin_min": null,
+    "lateral_lane_soft_penalty": 0,
+    "native_lane_soft_penalty": 803,
+    "history_comfort_penalty": 128,
+    "methods": {
+      "human": 6201,
+      "resume": 53,
+      "adjust": 364,
+      "recover": 169,
+      "follow": 58,
+      "hold": 11,
+      "start": 207
+    },
+    "templates": {},
+    "references": {}
+  },
+  "category": {
+    "I-3": {
+      "n": 425,
+      "planned_mass": 0.05003604736006831,
+      "sources": {
+        "edge_edit": 92,
+        "new_edit": 85,
+        "prior_edit": 248
+      },
+      "edits": 425,
+      "cities": {
+        "sg-one-north": 80,
+        "us-ma-boston": 51,
+        "us-nv-las-vegas-strip": 200,
+        "us-pa-pittsburgh-hazelwood": 94
+      },
+      "sessions": 77,
+      "max_per_session": 22,
+      "human": {
+        "stops": 4,
+        "turns": 55,
+        "median_m": 34.11579580248414,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 294,
+        "turns": 0,
+        "median_m": 8.25618183724491,
+        "shortened_by_half": 307
+      },
+      "paired": {
+        "n": 248,
+        "prior": {
+          "stops": 247,
+          "turns": 0,
+          "median_m": 5.671273908945404,
+          "shortened_by_half": 247
+        },
+        "new": {
+          "stops": 230,
+          "turns": 0,
+          "median_m": 6.104746470684978,
+          "shortened_by_half": 247
+        },
+        "stopped_to_motion": 17,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 108,
+      "lateral": 102,
+      "rejoined": 92,
+      "over_2_5m": 10,
+      "lateral_margin_min": 0.5510755969893746,
+      "lateral_lane_soft_penalty": 50,
+      "native_lane_soft_penalty": 80,
+      "history_comfort_penalty": 0,
+      "methods": {
+        "return": 92,
+        "bypass": 10,
+        "hold": 117,
+        "pdm": 13,
+        "earlier": 174,
+        "follow": 19
+      },
+      "templates": {
+        "partial_edge_obstruction": 92,
+        "obstruction_with_preview": 85,
+        "disabled_vehicle_obstructs_lane": 89,
+        "blocked_lane_adjacent_route": 59,
+        "blocked_lane_waiting": 47,
+        "disabled_vehicle_and_debris": 52,
+        "same_direction_adjacent_lane": 1
+      },
+      "references": {
+        "car_2": 77,
+        "commons_0": 76,
+        "commons_30": 37,
+        "commons_52": 49,
+        "commons_28": 47,
+        "commons_59": 45,
+        "commons_19": 27,
+        "commons_6": 26,
+        "commons_10": 43,
+        "car_1": 63,
+        "taxi": 41,
+        "cargo": 52,
+        "side_1": 1
+      }
+    },
+    "C-2": {
+      "n": 385,
+      "planned_mass": 0.04925093535069595,
+      "sources": {
+        "new_edit": 75,
+        "prior_edit": 48,
+        "relabel": 67,
+        "real": 195
+      },
+      "edits": 123,
+      "cities": {
+        "us-ma-boston": 42,
+        "us-nv-las-vegas-strip": 267,
+        "us-pa-pittsburgh-hazelwood": 51,
+        "sg-one-north": 25
+      },
+      "sessions": 73,
+      "max_per_session": 15,
+      "human": {
+        "stops": 0,
+        "turns": 385,
+        "median_m": 24.75584085250331,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 12,
+        "turns": 341,
+        "median_m": 19.607576648997807,
+        "shortened_by_half": 49
+      },
+      "paired": {
+        "n": 48,
+        "prior": {
+          "stops": 25,
+          "turns": 0,
+          "median_m": 4.62251508363872,
+          "shortened_by_half": 48
+        },
+        "new": {
+          "stops": 8,
+          "turns": 27,
+          "median_m": 11.653435388467921,
+          "shortened_by_half": 32
+        },
+        "stopped_to_motion": 17,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 25,
+      "history_comfort_penalty": 7,
+      "methods": {
+        "recover": 62,
+        "start": 13,
+        "resume": 31,
+        "human": 215,
+        "adjust": 35,
+        "follow": 16,
+        "hold": 4,
+        "earlier": 9
+      },
+      "templates": {
+        "ego_turn_cross_traffic": 75,
+        "intersection_conflict": 48
+      },
+      "references": {
+        "front_2": 11,
+        "commons_10": 3,
+        "car_2": 14,
+        "car_1": 11,
+        "front_0": 16,
+        "front_1": 11,
+        "taxi": 17,
+        "side_0": 4,
+        "side_1": 5,
+        "side_2": 2,
+        "front_3": 12,
+        "commons_43": 13,
+        "commons_19": 1,
+        "commons_6": 1,
+        "commons_28": 2
+      }
+    },
+    "C-10": {
+      "n": 672,
+      "planned_mass": 0.05384183462878589,
+      "sources": {
+        "real": 600,
+        "relabel": 72
+      },
+      "edits": 0,
+      "cities": {
+        "sg-one-north": 37,
+        "us-ma-boston": 221,
+        "us-nv-las-vegas-strip": 230,
+        "us-pa-pittsburgh-hazelwood": 184
+      },
+      "sessions": 74,
+      "max_per_session": 24,
+      "human": {
+        "stops": 32,
+        "turns": 106,
+        "median_m": 34.286316997786095,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 33,
+        "turns": 107,
+        "median_m": 33.55134026134452,
+        "shortened_by_half": 0
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 108,
+      "history_comfort_penalty": 33,
+      "methods": {
+        "human": 600,
+        "recover": 15,
+        "start": 10,
+        "adjust": 33,
+        "hold": 2,
+        "follow": 9,
+        "resume": 3
+      },
+      "templates": {},
+      "references": {}
+    },
+    "V-2": {
+      "n": 244,
+      "planned_mass": 0.04578499154494112,
+      "sources": {
+        "prior_edit": 92,
+        "new_edit": 29,
+        "real": 90,
+        "relabel": 33
+      },
+      "edits": 121,
+      "cities": {
+        "sg-one-north": 11,
+        "us-ma-boston": 21,
+        "us-nv-las-vegas-strip": 144,
+        "us-pa-pittsburgh-hazelwood": 68
+      },
+      "sessions": 64,
+      "max_per_session": 11,
+      "human": {
+        "stops": 3,
+        "turns": 113,
+        "median_m": 29.992385870597413,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 5,
+        "turns": 103,
+        "median_m": 18.032233627948045,
+        "shortened_by_half": 54
+      },
+      "paired": {
+        "n": 92,
+        "prior": {
+          "stops": 44,
+          "turns": 0,
+          "median_m": 5.228029668803355,
+          "shortened_by_half": 91
+        },
+        "new": {
+          "stops": 2,
+          "turns": 20,
+          "median_m": 15.54098224417951,
+          "shortened_by_half": 45
+        },
+        "stopped_to_motion": 42,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 6,
+      "history_comfort_penalty": 11,
+      "methods": {
+        "start": 53,
+        "recover": 47,
+        "human": 97,
+        "resume": 13,
+        "adjust": 24,
+        "earlier": 5,
+        "hold": 1,
+        "follow": 4
+      },
+      "templates": {
+        "intersection_conflict": 92,
+        "ego_turn_cross_traffic": 29
+      },
+      "references": {
+        "front_0": 25,
+        "commons_43": 12,
+        "front_2": 11,
+        "side_2": 1,
+        "taxi": 17,
+        "front_1": 12,
+        "commons_19": 1,
+        "side_0": 3,
+        "front_3": 13,
+        "car_2": 13,
+        "car_1": 10,
+        "commons_6": 1,
+        "commons_10": 2
+      }
+    },
+    "R-3": {
+      "n": 300,
+      "planned_mass": 0.04732386064984063,
+      "sources": {
+        "prior_edit": 300
+      },
+      "edits": 300,
+      "cities": {
+        "sg-one-north": 12,
+        "us-ma-boston": 25,
+        "us-nv-las-vegas-strip": 245,
+        "us-pa-pittsburgh-hazelwood": 18
+      },
+      "sessions": 66,
+      "max_per_session": 15,
+      "human": {
+        "stops": 20,
+        "turns": 22,
+        "median_m": 23.46937387440131,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 20,
+        "turns": 5,
+        "median_m": 14.963242289118234,
+        "shortened_by_half": 98
+      },
+      "paired": {
+        "n": 300,
+        "prior": {
+          "stops": 203,
+          "turns": 0,
+          "median_m": 9.217853470462426,
+          "shortened_by_half": 266
+        },
+        "new": {
+          "stops": 20,
+          "turns": 5,
+          "median_m": 14.963242289118234,
+          "shortened_by_half": 98
+        },
+        "stopped_to_motion": 183,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 26,
+      "history_comfort_penalty": 1,
+      "methods": {
+        "start": 3,
+        "recover": 120,
+        "resume": 125,
+        "adjust": 4,
+        "earlier": 42,
+        "follow": 5,
+        "hold": 1
+      },
+      "templates": {
+        "lane_edge_crossing": 277,
+        "marked_crosswalk": 23
+      },
+      "references": {
+        "robot": 229,
+        "coco_robot": 71
+      }
+    },
+    "R-2": {
+      "n": 493,
+      "planned_mass": 0.05123848417219846,
+      "sources": {
+        "prior_edit": 297,
+        "real": 182,
+        "relabel": 14
+      },
+      "edits": 297,
+      "cities": {
+        "sg-one-north": 59,
+        "us-ma-boston": 95,
+        "us-nv-las-vegas-strip": 244,
+        "us-pa-pittsburgh-hazelwood": 95
+      },
+      "sessions": 80,
+      "max_per_session": 22,
+      "human": {
+        "stops": 30,
+        "turns": 25,
+        "median_m": 37.48489859590242,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 18,
+        "turns": 18,
+        "median_m": 24.043520034060883,
+        "shortened_by_half": 88
+      },
+      "paired": {
+        "n": 297,
+        "prior": {
+          "stops": 99,
+          "turns": 0,
+          "median_m": 22.763794984268294,
+          "shortened_by_half": 123
+        },
+        "new": {
+          "stops": 8,
+          "turns": 6,
+          "median_m": 23.700730071266165,
+          "shortened_by_half": 88
+        },
+        "stopped_to_motion": 91,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 4,
+      "lateral": 3,
+      "rejoined": 2,
+      "over_2_5m": 3,
+      "lateral_margin_min": 1.1652112744248018,
+      "lateral_lane_soft_penalty": 3,
+      "native_lane_soft_penalty": 61,
+      "history_comfort_penalty": 1,
+      "methods": {
+        "follow": 55,
+        "bypass": 1,
+        "rejoin": 2,
+        "adjust": 60,
+        "human": 186,
+        "resume": 11,
+        "recover": 4,
+        "earlier": 166,
+        "pdm": 2,
+        "hold": 1,
+        "start": 5
+      },
+      "templates": {
+        "curb_following": 297
+      },
+      "references": {
+        "rider_0": 101,
+        "cc_extra_0": 98,
+        "bike": 98
+      }
+    },
+    "V-11": {
+      "n": 792,
+      "planned_mass": 0.055276023801468344,
+      "sources": {
+        "real": 711,
+        "relabel": 81
+      },
+      "edits": 0,
+      "cities": {
+        "sg-one-north": 48,
+        "us-ma-boston": 253,
+        "us-nv-las-vegas-strip": 292,
+        "us-pa-pittsburgh-hazelwood": 199
+      },
+      "sessions": 79,
+      "max_per_session": 32,
+      "human": {
+        "stops": 7,
+        "turns": 33,
+        "median_m": 38.30284030098287,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 7,
+        "turns": 33,
+        "median_m": 37.73696134863273,
+        "shortened_by_half": 0
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 135,
+      "history_comfort_penalty": 41,
+      "methods": {
+        "human": 711,
+        "follow": 8,
+        "recover": 16,
+        "adjust": 37,
+        "resume": 4,
+        "hold": 2,
+        "start": 14
+      },
+      "templates": {},
+      "references": {}
+    },
+    "R-4": {
+      "n": 297,
+      "planned_mass": 0.047247822492001296,
+      "sources": {
+        "prior_edit": 297
+      },
+      "edits": 297,
+      "cities": {
+        "sg-one-north": 8,
+        "us-ma-boston": 22,
+        "us-nv-las-vegas-strip": 254,
+        "us-pa-pittsburgh-hazelwood": 13
+      },
+      "sessions": 71,
+      "max_per_session": 13,
+      "human": {
+        "stops": 31,
+        "turns": 40,
+        "median_m": 22.027781629254477,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 8,
+        "turns": 15,
+        "median_m": 15.536198840744415,
+        "shortened_by_half": 67
+      },
+      "paired": {
+        "n": 297,
+        "prior": {
+          "stops": 72,
+          "turns": 0,
+          "median_m": 10.812364666329657,
+          "shortened_by_half": 195
+        },
+        "new": {
+          "stops": 8,
+          "turns": 15,
+          "median_m": 15.536198840744415,
+          "shortened_by_half": 67
+        },
+        "stopped_to_motion": 64,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 34,
+      "history_comfort_penalty": 1,
+      "methods": {
+        "recover": 149,
+        "resume": 77,
+        "start": 8,
+        "follow": 5,
+        "earlier": 57,
+        "adjust": 1
+      },
+      "templates": {
+        "lane_edge_crossing": 280,
+        "marked_crosswalk": 17
+      },
+      "references": {
+        "cc_extra_8": 104,
+        "cc_extra_3": 97,
+        "dog": 93,
+        "pig": 2,
+        "horse": 1
+      }
+    },
+    "C-9": {
+      "n": 261,
+      "planned_mass": 0.03355603350963025,
+      "sources": {
+        "relabel": 50,
+        "real": 211
+      },
+      "edits": 0,
+      "cities": {
+        "sg-one-north": 69,
+        "us-ma-boston": 43,
+        "us-nv-las-vegas-strip": 115,
+        "us-pa-pittsburgh-hazelwood": 34
+      },
+      "sessions": 74,
+      "max_per_session": 16,
+      "human": {
+        "stops": 3,
+        "turns": 232,
+        "median_m": 27.356093018477942,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 3,
+        "turns": 230,
+        "median_m": 26.10141545936453,
+        "shortened_by_half": 0
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 31,
+      "history_comfort_penalty": 0,
+      "methods": {
+        "adjust": 26,
+        "human": 211,
+        "recover": 10,
+        "resume": 1,
+        "start": 8,
+        "follow": 5
+      },
+      "templates": {},
+      "references": {}
+    },
+    "V-10": {
+      "n": 685,
+      "planned_mass": 0.03915783117914152,
+      "sources": {
+        "new_edit": 117,
+        "real": 558,
+        "relabel": 10
+      },
+      "edits": 117,
+      "cities": {
+        "sg-one-north": 30,
+        "us-ma-boston": 132,
+        "us-nv-las-vegas-strip": 455,
+        "us-pa-pittsburgh-hazelwood": 68
+      },
+      "sessions": 81,
+      "max_per_session": 23,
+      "human": {
+        "stops": 3,
+        "turns": 89,
+        "median_m": 62.52693715101897,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 3,
+        "turns": 80,
+        "median_m": 62.52693715101897,
+        "shortened_by_half": 7
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 40,
+      "history_comfort_penalty": 1,
+      "methods": {
+        "human": 587,
+        "headway": 12,
+        "recover": 7,
+        "resume": 3,
+        "smooth": 1,
+        "start": 8,
+        "follow": 13,
+        "adjust": 52,
+        "hold": 2
+      },
+      "templates": {
+        "ego_entry_target_leader": 117
+      },
+      "references": {
+        "taxi": 6,
+        "commons_0": 20,
+        "car_2": 7,
+        "commons_28": 14,
+        "commons_19": 12,
+        "car_1": 13,
+        "commons_30": 8,
+        "commons_6": 13,
+        "commons_52": 8,
+        "commons_59": 7,
+        "commons_10": 9
+      }
+    },
+    "C-7": {
+      "n": 164,
+      "planned_mass": 0.031151800573387282,
+      "sources": {
+        "prior_edit": 164
+      },
+      "edits": 164,
+      "cities": {
+        "sg-one-north": 36,
+        "us-ma-boston": 29,
+        "us-nv-las-vegas-strip": 37,
+        "us-pa-pittsburgh-hazelwood": 62
+      },
+      "sessions": 50,
+      "max_per_session": 16,
+      "human": {
+        "stops": 2,
+        "turns": 9,
+        "median_m": 34.69111084566247,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 132,
+        "turns": 2,
+        "median_m": 12.770059610348476,
+        "shortened_by_half": 144
+      },
+      "paired": {
+        "n": 164,
+        "prior": {
+          "stops": 150,
+          "turns": 1,
+          "median_m": 11.919399129608369,
+          "shortened_by_half": 152
+        },
+        "new": {
+          "stops": 132,
+          "turns": 2,
+          "median_m": 12.770059610348476,
+          "shortened_by_half": 144
+        },
+        "stopped_to_motion": 18,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 1,
+      "lateral": 1,
+      "rejoined": 0,
+      "over_2_5m": 1,
+      "lateral_margin_min": 0.9755169883619745,
+      "lateral_lane_soft_penalty": 1,
+      "native_lane_soft_penalty": 15,
+      "history_comfort_penalty": 1,
+      "methods": {
+        "bypass": 1,
+        "resume": 21,
+        "recover": 7,
+        "earlier": 114,
+        "hold": 20,
+        "human": 1
+      },
+      "templates": {
+        "temporary_single_width_meeting": 90,
+        "narrow_two_way": 74
+      },
+      "references": {
+        "front_0": 19,
+        "car_2": 24,
+        "front_1": 23,
+        "barrier": 20,
+        "commons_43": 24,
+        "front_2": 18,
+        "front_3": 11,
+        "car_1": 17,
+        "taxi": 28
+      }
+    },
+    "V-1": {
+      "n": 662,
+      "planned_mass": 0.038944435808185865,
+      "sources": {
+        "prior_edit": 260,
+        "new_edit": 24,
+        "real": 306,
+        "relabel": 72
+      },
+      "edits": 284,
+      "cities": {
+        "sg-one-north": 125,
+        "us-ma-boston": 132,
+        "us-nv-las-vegas-strip": 304,
+        "us-pa-pittsburgh-hazelwood": 101
+      },
+      "sessions": 78,
+      "max_per_session": 34,
+      "human": {
+        "stops": 40,
+        "turns": 157,
+        "median_m": 22.065536419553847,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 269,
+        "turns": 34,
+        "median_m": 15.492817164589269,
+        "shortened_by_half": 284
+      },
+      "paired": {
+        "n": 260,
+        "prior": {
+          "stops": 260,
+          "turns": 5,
+          "median_m": 3.981405676243697,
+          "shortened_by_half": 260
+        },
+        "new": {
+          "stops": 214,
+          "turns": 11,
+          "median_m": 5.812184149964182,
+          "shortened_by_half": 260
+        },
+        "stopped_to_motion": 46,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 1,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 63,
+      "history_comfort_penalty": 9,
+      "methods": {
+        "earlier": 152,
+        "hold": 85,
+        "follow": 45,
+        "pdm": 7,
+        "human": 306,
+        "adjust": 18,
+        "resume": 4,
+        "start": 44,
+        "recover": 1
+      },
+      "templates": {
+        "signal_or_stop_control": 284
+      },
+      "references": {
+        "car_1": 16,
+        "commons_59": 33,
+        "commons_52": 21,
+        "commons_6": 23,
+        "commons_19": 26,
+        "taxi": 34,
+        "commons_0": 49,
+        "commons_10": 23,
+        "commons_28": 18,
+        "car_2": 18,
+        "commons_30": 23
+      }
+    },
+    "C-5": {
+      "n": 391,
+      "planned_mass": 0.0357978067666193,
+      "sources": {
+        "new_edit": 44,
+        "prior_edit": 136,
+        "real": 151,
+        "relabel": 60
+      },
+      "edits": 180,
+      "cities": {
+        "sg-one-north": 40,
+        "us-ma-boston": 78,
+        "us-pa-pittsburgh-hazelwood": 56,
+        "us-nv-las-vegas-strip": 217
+      },
+      "sessions": 78,
+      "max_per_session": 16,
+      "human": {
+        "stops": 1,
+        "turns": 341,
+        "median_m": 27.18408432517724,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 27,
+        "turns": 274,
+        "median_m": 19.185308033874847,
+        "shortened_by_half": 100
+      },
+      "paired": {
+        "n": 136,
+        "prior": {
+          "stops": 125,
+          "turns": 7,
+          "median_m": 5.734561046592214,
+          "shortened_by_half": 134
+        },
+        "new": {
+          "stops": 25,
+          "turns": 67,
+          "median_m": 12.115274206229206,
+          "shortened_by_half": 92
+        },
+        "stopped_to_motion": 100,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 39,
+      "history_comfort_penalty": 8,
+      "methods": {
+        "resume": 69,
+        "recover": 61,
+        "human": 162,
+        "start": 17,
+        "adjust": 47,
+        "follow": 10,
+        "hold": 7,
+        "earlier": 17,
+        "smooth": 1
+      },
+      "templates": {
+        "ego_turn_cross_traffic": 44,
+        "intersection_conflict": 117,
+        "turning_conflict_on_junction_connector": 19
+      },
+      "references": {
+        "front_3": 13,
+        "side_0": 2,
+        "front_0": 31,
+        "car_2": 15,
+        "front_2": 14,
+        "commons_43": 14,
+        "car_1": 19,
+        "commons_19": 4,
+        "taxi": 38,
+        "front_1": 13,
+        "side_2": 4,
+        "commons_28": 5,
+        "commons_10": 4,
+        "commons_6": 2,
+        "side_1": 1,
+        "commons_0": 1
+      }
+    },
+    "C-6": {
+      "n": 597,
+      "planned_mass": 0.03830575540518811,
+      "sources": {
+        "real": 499,
+        "relabel": 98
+      },
+      "edits": 0,
+      "cities": {
+        "sg-one-north": 4,
+        "us-nv-las-vegas-strip": 593
+      },
+      "sessions": 47,
+      "max_per_session": 57,
+      "human": {
+        "stops": 24,
+        "turns": 86,
+        "median_m": 24.051666926540356,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 19,
+        "turns": 78,
+        "median_m": 23.11978333022742,
+        "shortened_by_half": 0
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 67,
+      "history_comfort_penalty": 3,
+      "methods": {
+        "human": 499,
+        "adjust": 34,
+        "start": 24,
+        "recover": 23,
+        "resume": 8,
+        "hold": 1,
+        "follow": 8
+      },
+      "templates": {},
+      "references": {}
+    },
+    "V-8": {
+      "n": 112,
+      "planned_mass": 0.029307786683657577,
+      "sources": {
+        "new_edit": 112
+      },
+      "edits": 112,
+      "cities": {
+        "sg-one-north": 40,
+        "us-ma-boston": 11,
+        "us-nv-las-vegas-strip": 48,
+        "us-pa-pittsburgh-hazelwood": 13
+      },
+      "sessions": 53,
+      "max_per_session": 10,
+      "human": {
+        "stops": 0,
+        "turns": 112,
+        "median_m": 27.060488079958922,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 1,
+        "turns": 111,
+        "median_m": 26.54781633940506,
+        "shortened_by_half": 2
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 13,
+      "history_comfort_penalty": 0,
+      "methods": {
+        "recover": 2,
+        "human": 103,
+        "resume": 1,
+        "hold": 1,
+        "adjust": 3,
+        "follow": 2
+      },
+      "templates": {
+        "retain_allowed_navigation": 112
+      },
+      "references": {
+        "no_u_turn": 112
+      }
+    },
+    "R-1": {
+      "n": 486,
+      "planned_mass": 0.03706550668740444,
+      "sources": {
+        "prior_edit": 298,
+        "new_edit": 23,
+        "real": 154,
+        "relabel": 11
+      },
+      "edits": 321,
+      "cities": {
+        "sg-one-north": 15,
+        "us-ma-boston": 83,
+        "us-nv-las-vegas-strip": 340,
+        "us-pa-pittsburgh-hazelwood": 48
+      },
+      "sessions": 78,
+      "max_per_session": 27,
+      "human": {
+        "stops": 5,
+        "turns": 64,
+        "median_m": 36.38015494600249,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 15,
+        "turns": 37,
+        "median_m": 22.034454946731763,
+        "shortened_by_half": 123
+      },
+      "paired": {
+        "n": 298,
+        "prior": {
+          "stops": 157,
+          "turns": 0,
+          "median_m": 10.979350600608864,
+          "shortened_by_half": 217
+        },
+        "new": {
+          "stops": 15,
+          "turns": 24,
+          "median_m": 16.919887634328134,
+          "shortened_by_half": 118
+        },
+        "stopped_to_motion": 142,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 2,
+      "lateral": 2,
+      "rejoined": 0,
+      "over_2_5m": 2,
+      "lateral_margin_min": 1.084108670548004,
+      "lateral_lane_soft_penalty": 2,
+      "native_lane_soft_penalty": 31,
+      "history_comfort_penalty": 1,
+      "methods": {
+        "recover": 134,
+        "bypass": 2,
+        "resume": 84,
+        "adjust": 36,
+        "start": 15,
+        "earlier": 41,
+        "follow": 20,
+        "human": 154
+      },
+      "templates": {
+        "marked_crosswalk": 211,
+        "pedestrian_crossing_from_unmarked_road_edge": 81,
+        "lane_edge_crossing": 29
+      },
+      "references": {
+        "walker_0": 112,
+        "walker_1": 108,
+        "pedestrian": 101
+      }
+    },
+    "C-4": {
+      "n": 474,
+      "planned_mass": 0.0369175330978633,
+      "sources": {
+        "prior_edit": 92,
+        "new_edit": 26,
+        "real": 343,
+        "relabel": 13
+      },
+      "edits": 118,
+      "cities": {
+        "sg-one-north": 21,
+        "us-ma-boston": 107,
+        "us-nv-las-vegas-strip": 272,
+        "us-pa-pittsburgh-hazelwood": 74
+      },
+      "sessions": 80,
+      "max_per_session": 13,
+      "human": {
+        "stops": 1,
+        "turns": 28,
+        "median_m": 48.74843547765313,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 74,
+        "turns": 8,
+        "median_m": 44.051500591257124,
+        "shortened_by_half": 99
+      },
+      "paired": {
+        "n": 92,
+        "prior": {
+          "stops": 75,
+          "turns": 0,
+          "median_m": 14.66655506393344,
+          "shortened_by_half": 84
+        },
+        "new": {
+          "stops": 56,
+          "turns": 2,
+          "median_m": 16.15941182066167,
+          "shortened_by_half": 74
+        },
+        "stopped_to_motion": 20,
+        "motion_to_stopped": 1
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 41,
+      "history_comfort_penalty": 4,
+      "methods": {
+        "earlier": 44,
+        "follow": 21,
+        "resume": 8,
+        "hold": 31,
+        "recover": 7,
+        "start": 8,
+        "pdm": 4,
+        "adjust": 8,
+        "human": 343
+      },
+      "templates": {
+        "obstruction_with_recorded_vehicle": 9,
+        "intersection_conflict": 42,
+        "staggered_two_vehicle_obstruction": 37,
+        "two_vehicle_chain_obstruction": 16,
+        "lane_blockage_with_converging_vehicle": 12,
+        "two_vehicle_aftermath": 2
+      },
+      "references": {
+        "commons_0": 17,
+        "commons_28": 11,
+        "car_1": 73,
+        "car_2": 73,
+        "commons_10": 7,
+        "front_0": 6,
+        "commons_6": 11,
+        "front_3": 2,
+        "commons_59": 7,
+        "taxi": 11,
+        "front_1": 3,
+        "commons_19": 4,
+        "side_2": 1,
+        "side_0": 1
+      }
+    },
+    "V-4": {
+      "n": 201,
+      "planned_mass": 0.03218247995571078,
+      "sources": {
+        "real": 164,
+        "relabel": 37
+      },
+      "edits": 0,
+      "cities": {
+        "sg-one-north": 10,
+        "us-ma-boston": 46,
+        "us-nv-las-vegas-strip": 105,
+        "us-pa-pittsburgh-hazelwood": 40
+      },
+      "sessions": 73,
+      "max_per_session": 7,
+      "human": {
+        "stops": 0,
+        "turns": 156,
+        "median_m": 34.913290159311266,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 0,
+        "turns": 156,
+        "median_m": 33.37028630169482,
+        "shortened_by_half": 0
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 21,
+      "history_comfort_penalty": 10,
+      "methods": {
+        "human": 164,
+        "adjust": 22,
+        "recover": 7,
+        "start": 3,
+        "follow": 3,
+        "resume": 2
+      },
+      "templates": {},
+      "references": {}
+    },
+    "C-8": {
+      "n": 36,
+      "planned_mass": 0.009697405046242258,
+      "sources": {
+        "new_edit": 15,
+        "prior_edit": 18,
+        "real": 3
+      },
+      "edits": 33,
+      "cities": {
+        "us-nv-las-vegas-strip": 4,
+        "us-pa-pittsburgh-hazelwood": 32
+      },
+      "sessions": 13,
+      "max_per_session": 5,
+      "human": {
+        "stops": 6,
+        "turns": 4,
+        "median_m": 22.096590272826035,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 24,
+        "turns": 1,
+        "median_m": 6.899216100464727,
+        "shortened_by_half": 31
+      },
+      "paired": {
+        "n": 18,
+        "prior": {
+          "stops": 13,
+          "turns": 0,
+          "median_m": 7.886924186052955,
+          "shortened_by_half": 16
+        },
+        "new": {
+          "stops": 13,
+          "turns": 0,
+          "median_m": 8.358301707924593,
+          "shortened_by_half": 16
+        },
+        "stopped_to_motion": 3,
+        "motion_to_stopped": 3
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 21,
+      "history_comfort_penalty": 0,
+      "methods": {
+        "hold": 17,
+        "earlier": 7,
+        "follow": 8,
+        "resume": 1,
+        "human": 3
+      },
+      "templates": {
+        "carpark_reverse_egress": 15,
+        "parking_egress": 18
+      },
+      "references": {
+        "car_2": 3,
+        "car_1": 3,
+        "commons_28": 3,
+        "commons_6": 3,
+        "side_0": 6,
+        "taxi": 5,
+        "side_1": 3,
+        "side_2": 3,
+        "commons_10": 3,
+        "commons_19": 1
+      }
+    },
+    "I-2": {
+      "n": 560,
+      "planned_mass": 0.03791562528696923,
+      "sources": {
+        "edge_edit": 79,
+        "new_edit": 55,
+        "prior_edit": 251,
+        "real": 161,
+        "relabel": 14
+      },
+      "edits": 385,
+      "cities": {
+        "sg-one-north": 49,
+        "us-ma-boston": 51,
+        "us-nv-las-vegas-strip": 374,
+        "us-pa-pittsburgh-hazelwood": 86
+      },
+      "sessions": 79,
+      "max_per_session": 30,
+      "human": {
+        "stops": 26,
+        "turns": 21,
+        "median_m": 37.35042842451391,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 271,
+        "turns": 4,
+        "median_m": 13.82716712074895,
+        "shortened_by_half": 272
+      },
+      "paired": {
+        "n": 251,
+        "prior": {
+          "stops": 223,
+          "turns": 0,
+          "median_m": 7.842769585893911,
+          "shortened_by_half": 238
+        },
+        "new": {
+          "stops": 225,
+          "turns": 0,
+          "median_m": 7.929801259448192,
+          "shortened_by_half": 235
+        },
+        "stopped_to_motion": 0,
+        "motion_to_stopped": 2
+      },
+      "over_20cm": 87,
+      "lateral": 85,
+      "rejoined": 80,
+      "over_2_5m": 5,
+      "lateral_margin_min": 0.5500808852614254,
+      "lateral_lane_soft_penalty": 33,
+      "native_lane_soft_penalty": 84,
+      "history_comfort_penalty": 2,
+      "methods": {
+        "return": 80,
+        "resume": 6,
+        "hold": 91,
+        "pdm": 3,
+        "follow": 13,
+        "earlier": 189,
+        "bypass": 5,
+        "human": 161,
+        "adjust": 6,
+        "recover": 3,
+        "start": 3
+      },
+      "templates": {
+        "partial_edge_obstruction": 79,
+        "obstruction_with_preview": 55,
+        "work_zone_taper": 251
+      },
+      "references": {
+        "cone": 385,
+        "barrier": 385,
+        "worker": 251
+      }
+    },
+    "V-7": {
+      "n": 347,
+      "planned_mass": 0.024909996507868636,
+      "sources": {
+        "real": 298,
+        "relabel": 49
+      },
+      "edits": 0,
+      "cities": {
+        "sg-one-north": 70,
+        "us-ma-boston": 98,
+        "us-nv-las-vegas-strip": 116,
+        "us-pa-pittsburgh-hazelwood": 63
+      },
+      "sessions": 76,
+      "max_per_session": 22,
+      "human": {
+        "stops": 0,
+        "turns": 50,
+        "median_m": 49.07929024012096,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 0,
+        "turns": 50,
+        "median_m": 47.96995131859326,
+        "shortened_by_half": 0
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 61,
+      "history_comfort_penalty": 9,
+      "methods": {
+        "human": 298,
+        "recover": 22,
+        "adjust": 18,
+        "follow": 4,
+        "start": 5
+      },
+      "templates": {},
+      "references": {}
+    },
+    "C-3": {
+      "n": 299,
+      "planned_mass": 0.024323627329433693,
+      "sources": {
+        "prior_edit": 120,
+        "real": 164,
+        "relabel": 15
+      },
+      "edits": 120,
+      "cities": {
+        "sg-one-north": 32,
+        "us-ma-boston": 60,
+        "us-nv-las-vegas-strip": 178,
+        "us-pa-pittsburgh-hazelwood": 29
+      },
+      "sessions": 77,
+      "max_per_session": 13,
+      "human": {
+        "stops": 0,
+        "turns": 4,
+        "median_m": 54.43177200815234,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 17,
+        "turns": 4,
+        "median_m": 43.78495173104241,
+        "shortened_by_half": 19
+      },
+      "paired": {
+        "n": 120,
+        "prior": {
+          "stops": 43,
+          "turns": 0,
+          "median_m": 30.628468784112666,
+          "shortened_by_half": 43
+        },
+        "new": {
+          "stops": 17,
+          "turns": 0,
+          "median_m": 36.70848784383607,
+          "shortened_by_half": 19
+        },
+        "stopped_to_motion": 26,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 11,
+      "lateral": 11,
+      "rejoined": 4,
+      "over_2_5m": 7,
+      "lateral_margin_min": 0.7753535589719066,
+      "lateral_lane_soft_penalty": 10,
+      "native_lane_soft_penalty": 31,
+      "history_comfort_penalty": 1,
+      "methods": {
+        "adjust": 28,
+        "follow": 46,
+        "return": 4,
+        "earlier": 39,
+        "bypass": 7,
+        "pdm": 1,
+        "hold": 1,
+        "human": 164,
+        "start": 5,
+        "recover": 3,
+        "resume": 1
+      },
+      "templates": {
+        "parallel_sideswipe_right": 70,
+        "parallel_sideswipe_left": 50
+      },
+      "references": {
+        "commons_10": 12,
+        "taxi": 11,
+        "commons_28": 8,
+        "commons_6": 12,
+        "commons_0": 21,
+        "commons_52": 13,
+        "commons_19": 9,
+        "car_2": 8,
+        "commons_30": 12,
+        "car_1": 7,
+        "commons_59": 7
+      }
+    },
+    "V-6": {
+      "n": 297,
+      "planned_mass": 0.024297521918920376,
+      "sources": {
+        "prior_edit": 124,
+        "real": 166,
+        "relabel": 7
+      },
+      "edits": 124,
+      "cities": {
+        "sg-one-north": 25,
+        "us-ma-boston": 68,
+        "us-nv-las-vegas-strip": 184,
+        "us-pa-pittsburgh-hazelwood": 20
+      },
+      "sessions": 75,
+      "max_per_session": 11,
+      "human": {
+        "stops": 1,
+        "turns": 1,
+        "median_m": 48.77900878398991,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 1,
+        "turns": 2,
+        "median_m": 35.11362420913217,
+        "shortened_by_half": 34
+      },
+      "paired": {
+        "n": 124,
+        "prior": {
+          "stops": 94,
+          "turns": 1,
+          "median_m": 25.665633844287342,
+          "shortened_by_half": 68
+        },
+        "new": {
+          "stops": 0,
+          "turns": 1,
+          "median_m": 30.636097647476255,
+          "shortened_by_half": 34
+        },
+        "stopped_to_motion": 94,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 22,
+      "history_comfort_penalty": 0,
+      "methods": {
+        "headway": 77,
+        "earlier": 11,
+        "adjust": 20,
+        "follow": 19,
+        "human": 166,
+        "resume": 2,
+        "recover": 2
+      },
+      "templates": {
+        "short_headway_creeping": 44,
+        "short_headway_slowing": 80
+      },
+      "references": {
+        "commons_10": 11,
+        "car_1": 12,
+        "car_2": 11,
+        "commons_6": 13,
+        "commons_0": 24,
+        "commons_30": 9,
+        "commons_52": 7,
+        "commons_19": 7,
+        "commons_59": 7,
+        "taxi": 15,
+        "commons_28": 8
+      }
+    },
+    "V-9": {
+      "n": 446,
+      "planned_mass": 0.025930717157619923,
+      "sources": {
+        "prior_edit": 86,
+        "new_edit": 20,
+        "real": 287,
+        "relabel": 53
+      },
+      "edits": 106,
+      "cities": {
+        "sg-one-north": 7,
+        "us-ma-boston": 98,
+        "us-nv-las-vegas-strip": 289,
+        "us-pa-pittsburgh-hazelwood": 52
+      },
+      "sessions": 79,
+      "max_per_session": 15,
+      "human": {
+        "stops": 11,
+        "turns": 52,
+        "median_m": 21.389835072303168,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 86,
+        "turns": 25,
+        "median_m": 17.65063457171314,
+        "shortened_by_half": 95
+      },
+      "paired": {
+        "n": 86,
+        "prior": {
+          "stops": 86,
+          "turns": 6,
+          "median_m": 9.086506301811257,
+          "shortened_by_half": 82
+        },
+        "new": {
+          "stops": 68,
+          "turns": 10,
+          "median_m": 10.832592264387312,
+          "shortened_by_half": 77
+        },
+        "stopped_to_motion": 18,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 47,
+      "history_comfort_penalty": 7,
+      "methods": {
+        "hold": 34,
+        "follow": 27,
+        "start": 32,
+        "earlier": 43,
+        "recover": 6,
+        "adjust": 13,
+        "human": 287,
+        "resume": 4
+      },
+      "templates": {
+        "queue_stopped_inside_junction": 69,
+        "junction_blocked_from_right": 21,
+        "junction_blocked_from_left": 16
+      },
+      "references": {
+        "car_1": 12,
+        "commons_52": 5,
+        "commons_30": 5,
+        "commons_19": 10,
+        "taxi": 10,
+        "commons_0": 9,
+        "side_2": 4,
+        "side_0": 2,
+        "front_1": 3,
+        "car_2": 15,
+        "commons_6": 8,
+        "commons_28": 5,
+        "commons_10": 10,
+        "front_2": 1,
+        "commons_43": 2,
+        "commons_59": 5
+      }
+    },
+    "I-1": {
+      "n": 400,
+      "planned_mass": 0.025482999710850614,
+      "sources": {
+        "new_edit": 62,
+        "edge_edit": 88,
+        "prior_edit": 113,
+        "relabel": 23,
+        "real": 114
+      },
+      "edits": 263,
+      "cities": {
+        "sg-one-north": 58,
+        "us-ma-boston": 72,
+        "us-nv-las-vegas-strip": 205,
+        "us-pa-pittsburgh-hazelwood": 65
+      },
+      "sessions": 79,
+      "max_per_session": 16,
+      "human": {
+        "stops": 20,
+        "turns": 33,
+        "median_m": 44.047874599887294,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 147,
+        "turns": 10,
+        "median_m": 28.123432208214265,
+        "shortened_by_half": 123
+      },
+      "paired": {
+        "n": 113,
+        "prior": {
+          "stops": 113,
+          "turns": 0,
+          "median_m": 10.874317368027942,
+          "shortened_by_half": 92
+        },
+        "new": {
+          "stops": 111,
+          "turns": 0,
+          "median_m": 10.874317368027942,
+          "shortened_by_half": 90
+        },
+        "stopped_to_motion": 2,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 100,
+      "lateral": 100,
+      "rejoined": 94,
+      "over_2_5m": 7,
+      "lateral_margin_min": 0.5510256296417053,
+      "lateral_lane_soft_penalty": 46,
+      "native_lane_soft_penalty": 95,
+      "history_comfort_penalty": 2,
+      "methods": {
+        "return": 94,
+        "bypass": 6,
+        "hold": 71,
+        "pdm": 14,
+        "earlier": 70,
+        "follow": 8,
+        "resume": 2,
+        "adjust": 9,
+        "human": 114,
+        "recover": 5,
+        "start": 7
+      },
+      "templates": {
+        "obstruction_with_preview": 62,
+        "partial_edge_obstruction": 88,
+        "debris_old_tyre": 8,
+        "debris_trashbag": 14,
+        "debris_plastic_crate_01": 8,
+        "debris_barrier": 10,
+        "debris_cone": 27,
+        "debris_metal_trash_can": 9,
+        "debris_barrel_03": 10,
+        "debris_wooden_crate_01": 9,
+        "debris_cargo": 12,
+        "debris_cardboard_box_01": 6
+      },
+      "references": {
+        "wooden_crate_01": 18,
+        "trashbag": 39,
+        "barrel_03": 46,
+        "cardboard_box_01": 29,
+        "old_tyre": 25,
+        "metal_trash_can": 35,
+        "plastic_crate_01": 22,
+        "barrier": 10,
+        "cone": 27,
+        "cargo": 12
+      }
+    },
+    "C-1": {
+      "n": 304,
+      "planned_mass": 0.024388254818668055,
+      "sources": {
+        "prior_edit": 125,
+        "real": 171,
+        "relabel": 8
+      },
+      "edits": 125,
+      "cities": {
+        "sg-one-north": 18,
+        "us-ma-boston": 75,
+        "us-nv-las-vegas-strip": 179,
+        "us-pa-pittsburgh-hazelwood": 32
+      },
+      "sessions": 76,
+      "max_per_session": 11,
+      "human": {
+        "stops": 10,
+        "turns": 3,
+        "median_m": 39.69651102911983,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 105,
+        "turns": 0,
+        "median_m": 24.107888437091823,
+        "shortened_by_half": 103
+      },
+      "paired": {
+        "n": 125,
+        "prior": {
+          "stops": 123,
+          "turns": 0,
+          "median_m": 17.881092642409538,
+          "shortened_by_half": 102
+        },
+        "new": {
+          "stops": 104,
+          "turns": 0,
+          "median_m": 16.640365900727318,
+          "shortened_by_half": 103
+        },
+        "stopped_to_motion": 19,
+        "motion_to_stopped": 0
+      },
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 21,
+      "history_comfort_penalty": 0,
+      "methods": {
+        "headway": 94,
+        "hold": 7,
+        "earlier": 22,
+        "follow": 4,
+        "human": 171,
+        "adjust": 6
+      },
+      "templates": {
+        "lead_brakes_late": 74,
+        "lead_brakes_early": 51
+      },
+      "references": {
+        "commons_52": 10,
+        "commons_28": 15,
+        "car_2": 9,
+        "commons_0": 26,
+        "commons_59": 11,
+        "commons_30": 9,
+        "taxi": 8,
+        "commons_6": 6,
+        "commons_10": 13,
+        "car_1": 11,
+        "commons_19": 7
+      }
+    },
+    "V-5": {
+      "n": 533,
+      "planned_mass": 0.026680705191381094,
+      "sources": {
+        "real": 494,
+        "relabel": 39
+      },
+      "edits": 0,
+      "cities": {
+        "us-ma-boston": 25,
+        "us-nv-las-vegas-strip": 418,
+        "us-pa-pittsburgh-hazelwood": 90
+      },
+      "sessions": 70,
+      "max_per_session": 19,
+      "human": {
+        "stops": 3,
+        "turns": 8,
+        "median_m": 66.97321386813474,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 3,
+        "turns": 8,
+        "median_m": 66.58030950299955,
+        "shortened_by_half": 0
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 17,
+      "history_comfort_penalty": 0,
+      "methods": {
+        "human": 494,
+        "follow": 3,
+        "recover": 8,
+        "adjust": 23,
+        "resume": 4,
+        "start": 1
+      },
+      "templates": {},
+      "references": {}
+    },
+    "V-3": {
+      "n": 274,
+      "planned_mass": 0.023986177365257617,
+      "sources": {
+        "new_edit": 59,
+        "relabel": 36,
+        "real": 179
+      },
+      "edits": 59,
+      "cities": {
+        "sg-one-north": 12,
+        "us-ma-boston": 29,
+        "us-nv-las-vegas-strip": 229,
+        "us-pa-pittsburgh-hazelwood": 4
+      },
+      "sessions": 69,
+      "max_per_session": 13,
+      "human": {
+        "stops": 3,
+        "turns": 35,
+        "median_m": 37.783297768162605,
+        "shortened_by_half": 0
+      },
+      "new": {
+        "stops": 4,
+        "turns": 31,
+        "median_m": 33.72814302545534,
+        "shortened_by_half": 11
+      },
+      "paired": {},
+      "over_20cm": 0,
+      "lateral": 0,
+      "rejoined": 0,
+      "over_2_5m": 0,
+      "lateral_margin_min": null,
+      "lateral_lane_soft_penalty": 0,
+      "native_lane_soft_penalty": 155,
+      "history_comfort_penalty": 6,
+      "methods": {
+        "headway": 8,
+        "recover": 14,
+        "follow": 11,
+        "human": 189,
+        "start": 15,
+        "adjust": 32,
+        "resume": 4,
+        "hold": 1
+      },
+      "templates": {
+        "ego_entry_target_leader": 59
+      },
+      "references": {
+        "commons_19": 6,
+        "commons_30": 2,
+        "car_2": 6,
+        "commons_10": 5,
+        "commons_28": 7,
+        "taxi": 7,
+        "commons_0": 9,
+        "commons_59": 5,
+        "car_1": 5,
+        "commons_52": 4,
+        "commons_6": 3
+      }
+    }
+  },
+  "concentration": {
+    "session": {
+      "total": 82,
+      "maximum": [
+        [
+          "2021.10.11.05.34.05_veh-50",
+          0.02692907366690195
+        ]
+      ]
+    },
+    "city": {
+      "total": 4,
+      "maximum": [
+        [
+          "us-nv-las-vegas-strip",
+          0.5278046307031357
+        ]
+      ]
+    },
+    "code": {
+      "total": 28,
+      "maximum": [
+        [
+          "V-11",
+          0.055276023801468656
+        ]
+      ]
+    },
+    "source": {
+      "total": 5,
+      "maximum": [
+        [
+          "real",
+          0.5034382269246563
+        ]
+      ]
+    }
+  }
+}

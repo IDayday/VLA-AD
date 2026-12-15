@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "c4-e4-human-navhard-columns-source-c-commands",
+  "group": "c4-e4-human-navhard-columns",
+  "priority": -41,
+  "submitted": "2026-12-06T09:13:52.512748+00:00",
+  "submitted_ns": 1796548432512761086,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--",
+    "{python}",
+    "-Bu",
+    "src/edge_target_explore/human_navhard_columns.py",
+    "export",
+    "--split",
+    "C"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 9,
+    "memory_gb": 35.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-human-shared-outcomes-navhard"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/human-navhard-columns/frozen.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_navhard_columns.py": "c0370efd6e15f53cc4b55db6f1fb9e67b34cb4e22fed91a5eeb3836acddbe1fd",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_anchor_assets.py": "d29c3fcc469585c5ef2812bef7b34c642bafb0e031bb84dde07216ebf23423de",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-human/run_shared.py": "29010b83f8e1db002202c023e09a4393c57754800599a0852d445d8ab5cb54c9",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/navhard_six_drivor_source_native.py": "8cc1073fabe5d5e0c499f9467dec38fcbc7b91e070cab0a19886ab30bf8c6bd4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_policies.py": "e6dafe4e0640c582cdee12098855510b949a458942318432edc100b84b7f9ca7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

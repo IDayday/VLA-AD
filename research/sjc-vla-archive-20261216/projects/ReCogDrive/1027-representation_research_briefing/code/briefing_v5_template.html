@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="表征修复研究汇报：从同场景配对与强专家库，到ROUTE选择、道路关系及关键候选精度。覆盖第六批与第七批全部已完成阶段。">
+<title>表征修复研究进展｜强专家之后，为什么仍然选不好？</title>
+<style>{{style}}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat-value{font-size:26px}.stat.amber{border-top-color:var(--amber)}.reading-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:21px 0}.reading-path div{border:1px solid var(--line);background:#f8fbfc;padding:13px 15px;border-radius:6px;font-size:14px}.reading-path b{display:block;color:var(--teal);margin-bottom:5px}.toc-subtitle{line-height:1.7}.metric-note{border-top:1px dashed var(--line);padding-top:9px}.source-label{font-size:12px;color:var(--muted)}.status{font-size:12px;border-radius:4px;padding:2px 6px;background:#eef5f5;color:var(--teal)}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.reading-path{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.reading-path{grid-template-columns:1fr}.stat-value{font-size:23px}}@media print{.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<input type="checkbox" id="toc-toggle" class="toc-toggle" aria-label="展开目录">
+<label for="toc-toggle" class="toc-button">☰　目录</label>
+<label for="toc-toggle" class="toc-backdrop" aria-label="收起目录"></label>
+<aside class="side-toc" aria-label="报告浮动目录">
+<label for="toc-toggle" class="toc-close" aria-label="关闭目录">×</label>
+<div class="toc-title">表征修复研究进展</div><div class="toc-subtitle">面向导师与研究合作者<br>截至第七批全部授权实验结束</div>
+<nav>
+<a href="#top">概览　关键结果</a>
+<a href="#framework">01　一个基础，两条路线</a><a href="#transition">02　为什么重建专家库</a>
+<a href="#paired">03　同场景配对与修复空间</a><a href="#library">04　原力度与增强专家库</a>
+<a href="#route">05　ROUTE怎样选专家</a><a href="#facts">06　准确关系确实有价值</a>
+<a href="#decision">07　两种选择都在丢分</a><a href="#alignment">08　先确认几何目标正确</a>
+<a href="#precision">09　读到了，还没读准</a><a href="#usage">10　信息利用也有瓶颈</a>
+<a href="#experiments">11　大量对照如何归纳</a><a href="#distillation">12　参数化路线的历史证据</a>
+<a href="#judgment">13　结论与研究重心</a><a href="#evidence">附录　范围、口径与来源</a>
+</nav><div class="toc-foot">普通路由、特权诊断、<br>事后上限分别报告。<br>总体PDMS是最终指标。</div>
+</aside>
+<main class="layout" id="top"><article class="paper">
+<header class="hero">
+<div class="eyebrow">REPRESENTATION REPAIR · RESEARCH BRIEFING</div>
+<h1>强专家已经有了，<br>为什么仍然选不好？</h1>
+<p class="subtitle">从同场景高质量状态构建少量修复专家，再沿着“能否选择、缺什么证据、能否读准证据”逐层排查。第六批完成广泛设计探索，第七批将问题推进到具体的道路关系、候选差异与信息利用。</p>
+<span class="tag">第六批三阶段＋第七批四阶段完成</span><span class="tag">原驾驶Base保持冻结</span><span class="tag">同场景固定选择 · S0–S4平均</span>
+<div class="stats">
+<div class="stat gray"><div class="stat-label">RL Base · TEST</div><div class="stat-value">{{base}}</div><div class="stat-note">不做表征修复</div></div>
+<div class="stat blue"><div class="stat-label">普通输入路由 · 最高观察</div><div class="stat-value">{{best}}</div><div class="stat-note">相对Base {{best_gain}}；探索性最高点，未达到92</div></div>
+<div class="stat amber"><div class="stat-label">给准确道路＋真实碰撞结果</div><div class="stat-value">{{diagnostic}}</div><div class="stat-note">三评分头种子平均；特权诊断，不能部署</div></div>
+<div class="stat"><div class="stat-label">原力度／增强力度 · 事后上限</div><div class="stat-value">95.28／96.24</div><div class="stat-note">真实评分揭晓后选专家；不是路由成绩</div></div>
+</div>
+<div class="callout"><p><strong>目前最明确的进展：</strong>修复库能产生好轨迹，准确的道路与碰撞事实也能帮助选对；普通模型已经读出一些场景结构，但还没有稳定恢复“这些候选究竟差在哪里”。这比“再换一个路由结构试试”更具体，也还不足以断言原始输入根本没有所需信息。</p></div>
+<p class="meta">证据整理：{{date}}（北京时间）。保留前置研究与关键原图；新增结果按研究问题组织，繁杂对照、统计与边界默认折叠。本次只整理报告，没有开展实验。</p>
+</header>
+
+{{framework}}
+{{transition}}
+{{paired}}
+{{library}}
+
+<section id="route">
+<div class="section-head"><span class="index">05</span><h2>ROUTE的想法：另学一份“怎样选择修复”的表示</h2></div>
+<p class="section-intro">原来的中间特征服务于生成驾驶动作；我们希望增加一个只读的辅助分支，专门判断哪种修复值得使用。</p>
+{{route_diagram}}
+<p>把一个可学习的 <strong>ROUTE Token</strong> 放在原输入序列末尾，但从语言模型第一层就开始参与计算。它可以读取前面的场景，前面的驾驶Token不能反过来读它。原驾驶参数与专家都冻结，只训练查询、评分头，以及后续尝试的辅助适配模块。</p>
+<p>选择器学习八个专家相对Base能多拿或少拿多少分；<strong>Base始终是收益为零的第九个选项</strong>。训练标签来自已实际执行的候选，不要求猜中唯一“正确专家编号”。每个场景决定一次，五组动作噪声沿用同一个选择。</p>
+<div class="reading-path"><div><b>先问：查询怎样读？</b>Token数量、读取层、辅助适配、数据和监督。</div><div><b>再问：选择难在哪？</b>是否接受修复，与八位专家谁更好，分开检查。</div><div><b>进一步问：缺什么事实？</b>给定准确的道路／对象关系，看同类评分器能否提高。</div><div><b>最后问：能恢复多准确？</b>对齐真实评分，检查关键候选之间的细小差别。</div></div>
+<p class="note">纯前置ROUTE只需执行获选分支的动作头；后续使用九条实际候选轨迹的方案，要先生成这些轨迹。二者都属于普通输入研究，但计算成本和决策可见材料不同。第七批也包含沿用ROUTE思路的独立关系网络与评分器，并非所有对照都再训练一个ROUTE Token。</p>
+<details><summary>首版怎样训练、后来具体扩展了什么？</summary><div class="detail-body">
+<p>首版使用1枚ROUTE、语言末层1536维读出，拼接24维历史／自车状态／导航，再接小MLP。冻结原前缀各层K/V缓存复用；学习中的ROUTE仍保留梯度，不用旧查询缓存冒充端到端训练。</p>
+<p>第一阶段做原力度／增强力度 × 相对收益回归／分差加权排序，另有固定查询对照。回归学习预计增量，排序学习同场景谁更好，并让大分差排错付出更大代价。增强专家与更复杂目标没有自动变成更高收益。</p>
+<p>第二阶段展开读取、容量、数据与目标；第三阶段在有竞争力的组件之间做组合和重复训练。完整范围见<a href="#experiments">第11节</a>。参数更新只发生在辅助路径，普通驾驶分支没有被这些LoRA或记忆变换改写。</p>
+</div></details>
+<p class="source">来源：<a href="#src-batch6">第六批完整报告</a>。所有路由结果以真实总体PDMS衡量；碰撞、越界等分项用于解释得失，不作为额外否决条件。</p>
+</section>
+
+<section id="facts">
+<div class="section-head"><span class="index">06</span><h2>最有价值的正证据：准确关系确实能帮助选专家</h2></div>
+<p class="section-intro">先不要求模型自己从图像理解道路，直接告诉它“每条候选离道路边界多远”。如果这时选择更好，便说明这些具体事实值得去恢复。</p>
+<p>第七批第二阶段，在相同小评分结构、三次训练下，<strong>给准确道路关系后，TEST从90.414提高到91.028</strong>，相对无道路控制提高约0.614分，配对统计支持这一增量。早期简化的对象关系没有同样明确的增量；这只能评价当时那种对象描述，不能据此删除碰撞问题。</p>
+<h3>对齐评分之后：道路有用，碰撞结果还有独立价值</h3>
+<p>第四阶段把道路定义与真实评分过程对齐，再给同一类轻量评分头更准确的材料。下表均是<strong>三个评分头训练种子的平均</strong>，各自主权重由完整调参集选出：</p>
+{{facts_table}}
+<p class="note">普通预测统一展示共享道路场版本，保持这一材料来源一致；另一种候选条件预测和全部组合见下方折叠表。这里比较同一评分族的材料，不是在历史最强路由上直接追加标签；增量不能直接加到90.8611上。</p>
+<div class="callout blue"><p><strong>这排除了一个简单解释：</strong>当前最后的小评分头并非完全不会利用道路和碰撞证据。给对材料，它能把这套固定专家库选到92以上；普通模型自己预测的材料，还没有达到同样作用。</p></div>
+<p class="note"><strong>92.8695不是普通路由突破。</strong>这里的“真实碰撞评分”是候选执行后才知道的NC结果，本身就是PDMS的组成项；准确道路也依赖特权地图。它们仅用于判断“如果事实已足够准确，后面的选择能否做好”。不能据此承诺只用当前图像也能恢复这些事实，更不能与普通输入模型排成一个排行榜。</p>
+<details><summary>配对统计、训练／调参／测试完整集成绩，以及早期道路／对象对照</summary><div class="detail-body">
+{{facts_stats}}
+<p>会话区间衡量不同采集会话带来的不确定性；多重比较校正避免大量比较中偶然挑到一个有利点。此处校正后的增量仍有支持。三种子仅指末端评分头，普通关系提取器固定为主模型，不等于整条链重新训练三次。</p>
+{{facts_all_pop}}
+<p>两套匹配评分族及所有材料组合完整列出，避免只保留某一种普通预测：</p>
+{{all_matching}}
+<p>早期对照使用较粗的道路／对象代理，不与第四阶段直接作逐项提分归因：</p>
+{{road_control}}
+<p>新的当前对象恒速几何与真实未来对象几何也做了匹配对照。在固定准确道路后，两者均有增量，未来对象更大；因此旧简化对象描述的弱结果，不能推广为“碰撞信息没有价值”。未来轨迹只作特权诊断。</p>
+{{objects}}
+</div></details>
+<p class="source">来源：<a href="#src-batch7_s2">第七批阶段二·事实价值</a>；<a href="#src-batch7_s4">阶段四·对象与匹配评分</a>。</p>
+</section>
+
+<section id="decision">
+<div class="section-head"><span class="index">07</span><h2>不是只差一个门控：用不用、选哪个都在丢分</h2></div>
+<p>此前容易把困难统称为“精准触发”。分开诊断后发现，<strong>即使完美决定是否采用当前首选专家，仍会漏掉其他专家本来能提供的收益</strong>。</p>
+{{bounds}}
+<p class="note">上表从第六批同一个90.8425权重出发，分别替换一项决定；后两项是特权纠正，不是训练得到的模型。两种纠正相互影响，不能把它们的增量简单相加。它说明专家比较不能被忽略，不证明专家比较已经可以从普通输入学好。</p>
+<p>第七批确实将它拆成了两个分别训练的任务：<strong>先提名一位非Base专家，再判断是否接受该提案</strong>。独立查询、条件查询、简单小头和共享查询都做了对照；尚未形成稳定突破。这个新提名器即使配上完美验收，TEST也只有约91.869，因此只把“要不要修”做得更准，仍受提名本身限制。</p>
+<h3>决定总分的，往往是少量大错</h3>
+<p>对固定九选一路由，在17,475例调参场景中，只有403例选错后少拿至少20分，占场景约{{rare_fraction}}，却解释了<strong>70.88%的可补回差距</strong>。大量候选近似并列时，平均分类正确率很容易掩盖这些大错。</p>
+{{ledger}}
+<p class="note">“差距”是同场景最佳固定专家的五噪声均分减去实际选择。表中阈值人群互相包含，不能相加。碰撞、越界与噪声反转标签也可重叠，不能直接当作互斥根因。</p>
+<details><summary>独立提名／验收的实际结果，及拆成二选一之后仍存在的困难</summary><div class="detail-body">
+{{accept}}
+<p>这些是各路线预先选定主权重的完整TEST。多种子验收复验固定同一提名器，未证明专用ROUTE稳定优于简单头；也没有把任一单点最高值当成整个任务拆分的可靠优势。</p>
+<p>更早还逐一训练了“Base和某个专家二选一”，以及不含Base的两专家比较。八个独立头比共享头更容易拟合训练集，但新会话上平均差异很小：</p>
+{{b7simple}}
+<p>部分两专家比较显著好于始终使用同一专家，说明确有可学线索；它们仍留下大幅事后选择空间。不能把二选一不够强归结为九个类别太多，也不能把少数二选一成功解释为整个路由已经可解决。</p>
+</div></details>
+<p class="source">来源：<a href="#src-batch6">第六批·两项分离纠正</a>；<a href="#src-batch7_s1">第七批阶段一·任务拆分</a>；<a href="#src-batch7_s2">阶段二·推荐与验收</a>；<a href="#src-batch7_s4">阶段四·错误账本</a>。</p>
+</section>
+
+<section id="alignment">
+<div class="section-head"><span class="index">08</span><h2>先确认教对了：旧几何目标与实际评分确实有错位</h2></div>
+<p class="section-intro">如果训练目标只近似“是否越界”，即使模型把它学准，也可能仍然判断错最终PDMS。</p>
+<p>旧关系在候选轨迹的八个点上测距离。真实评价却先模拟车辆如何执行轨迹，再在更密的时刻检查整车占用，还使用特定的可行驶道路图层。第四阶段逐项对齐，直接检查几何判定与真实越界评分是否一致；下表为完整调参集：</p>
+{{alignment}}
+<p><strong>只加密原轨迹，解决不了主要错位；跟实际执行过程与道路定义对齐，才基本消除漏报。</strong> 后续普通关系学习已经改用对齐后的滚动车辆角点距离，因此后面的失败不能再笼统归为沿用旧错误目标。</p>
+<p class="note">这张表是使用地图真值构造的几何判定检查，0.00%不代表神经网络达到了零误差；对齐目标是必要修正，也不保证学会或提分。</p>
+<details><summary>要学绝对位置，还是候选相对Base的变化？</summary><div class="detail-body">
+<p>两条轨迹都往边界靠近时，既要知道当前离边界多远，也要知道换专家究竟移动了多少。四格替换显示：仅修正绝对锚点，帮助有限；修正候选差分的数值更有利；两者都准确时最好。</p>
+{{anchors}}
+<p>这组保留历史A11上下文，属于条件化误差诊断，不与第06节的新评分链直接横比。进一步用同一车辆角点曲线匹配旧／滚动目标，重新计算最小余量；部分增量方向一致，但保守统计未全部通过，不能声称单独某一种误差已解释全部损失。</p>
+{{aligned_stats}}
+</div></details>
+<p class="source">来源：<a href="#src-batch7_s4">第七批阶段四·几何代理对齐与真值替换</a>。</p>
+</section>
+
+<section id="precision">
+<div class="section-head"><span class="index">09</span><h2>模型确实读到了图像，但还没看清关键差别</h2></div>
+<p>为了避免“没提分，所以什么都没学到”的推断，我们把关系学习单独拿出来：只监督道路几何，暂不让它同时学习选专家；再比较不读场景、读场景、按共同道路空间读取三种方式。下表为完整调参集、三个关系模型训练种子的平均：</p>
+{{road_ability}}
+<p>加入场景后，全局道路距离误差约从2.28米降到1.08米。把图像对应关系打乱，误差又升到约3.6—3.8米。<strong>所以不能说视觉通道完全没有发挥作用。</strong></p>
+<div class="callout amber"><p><strong>难点在于需要分清的差别，比全局改善细得多。</strong> 固定路由在调参集有148组“当前选择与最佳专家的越界结果不同”的关键对；它们离边界最近的绝对余量中位数只有{{boundary}}，约40.5%低于10厘米。能看出道路大致在哪，并不等于能分清这两条很接近的候选谁会越界。</p></div>
+<p>碰撞也出现类似现象：模型较容易学到“这个场景整体有风险”，却没有稳定超过计划先验，回答“改用哪一位专家才更少碰撞”。<strong>场景风险识别，与同场景候选比较，是两种能力。</strong></p>
+<p class="note">米级全局误差与厘米级关键余量来自不同统计范围，这里说明问题的尺度差异，不是宣称所有场景的全局误差都必须小于某个厘米阈值。图像打乱数值来自主种子固定权重诊断，且会造成不自然输入，不能据此证明冻结表征中已经保留了所有必要细节。</p>
+<details><summary>差分目标确实学会了一部分能力，但大变化方向正确不等于关键边界判断正确</summary><div class="detail-body">
+<p>第二阶段将绝对位置目标与候选相对变化目标分开，并比较纯关系训练和联合排序。只在道路余量变化超过0.5米的候选对上，纯差分学习的方向正确率达到83.5%，高于纯绝对学习的72.9%。这是一项真实能力进展，但不代表最接近边界的关键对也已解决。</p>
+{{difference}}
+<p>联合训练曾降低关系能力；辅助梯度已经核实有效，不能只归因为没有梯度。平均梯度方向也不支持“一切都是梯度对冲”的唯一解释。</p>
+<p>第四阶段改为对齐评分的目标后，继续按关键错选的重要程度统计误差：</p>
+{{road_full}}{{road_stats}}
+<p>共享道路场的误差有改善趋势，但关键对照的多重比较校正未达到常用显著标准；它还没有形成稳定PDMS收益。共享场本身保证同一空间点得到一致答案，这只是结构性质，不是正确性的证明。</p>
+{{swap}}
+<p>图像错配对全局几何影响很大，对关键差别的影响较小，提示已学部分主要是粗略结构。另做跨噪声检查和2,048例有界拟合：训练误差能再降，留出未同步改善，不支持普遍靠长训解决。</p>
+</div></details>
+<details><summary>碰撞支线：连续对象距离、直接碰撞监督，都检查了什么？</summary><div class="detail-body">
+<p>先学对象连续距离，再直接监督真实无责任碰撞NC。当前对象恒速与真实未来对象分别作标签；普通推理仍只使用现有观测与计划。下面三次训练的比较，尤其关注同一场景中碰撞结果不同的候选，而不只看把所有场景混起来的风险指标。</p>
+{{collision}}
+<p>AP衡量能否把少数有碰撞风险的候选排到前面；它不是百分比准确率。同场景候选比较没有稳定胜过计划先验，因此不能把“风险分类变好”写成“专家选择已经更准确”。普通碰撞预测也已经通过会话外材料接回评分器，未兑现稳定净增量。</p>
+</div></details>
+<details><summary>更直接的空间视觉读取是否解决了问题？</summary><div class="detail-body">
+<p>使用相同空间偏置与轻量共享场，一组读取语言末层对应图像位置的Token，另一组直接读取语言骨干之前的视觉投影Token。相机标定、图像块坐标与缓存一致性均核验；不是只多拼一份摘要。</p>
+{{spatial}}{{spatial_stats}}
+<p>两个具体版本均未超过原共享场；会话区间排除了预设10%的整体关键误差改善，所以没有继续追加其下游评分训练。这是关闭这两个版本，不是证明所有空间视觉读取无效。</p>
+{{projectability}}
+<p>两个关键点都能名义投影进相机时，早期视觉特征有局部小幅改善；其他子集较差，整体无优势。“能投影”不等于无遮挡、实际可见，且分组使用真值最小点，只能作诊断，不能直接用来在线门控。</p>
+</div></details>
+<p class="source">来源：<a href="#src-batch7_s2">第七批阶段二·纯关系与差分能力</a>；<a href="#src-batch7_s4">阶段四·关系、对象与空间读取</a>。</p>
+</section>
+
+<section id="usage">
+<div class="section-head"><span class="index">10</span><h2>信息怎么用也重要，但尚无“换一种读法就解决”的证据</h2></div>
+<p>“信息不够”与“没有用好”不能简单二选一。给定相同真值关系，不同函数组织获得的收益并不相同；而把更准确的普通预测交给一个会用真值的小头，也仍未得到同等收益。</p>
+<div class="cols"><div class="card"><h3>有效干预，不等于容易判断干预后果</h3><p>直接展示各专家修改后的真实接口状态，理论上省去了评分器自己推算变换的负担。但第七批第三阶段的共享MLP／注意力对照，没有证明它稳定优于原状态＋专家身份。</p></div><div class="card"><h3>监督后果，不等于已经学会后果</h3><p>加入实际候选轨迹，并监督碰撞、越界、进度等真实分项后，部分损失下降；关键的候选分项差异仍弱，无法把未提分简单归为“后面不会用准确能力”。</p></div></div>
+<p><strong>更强库也不是直接替换即可。</strong> 第三阶段将九个冻结普通评分器迁移到增强力度库，全部出现负收益。增强库提高的是事后最优空间，同时放大了误选损失；它没有让旧选择器突然更会选。此前也在增强库上直接训练过首版路由，未形成优势。</p>
+<details><summary>实际修复后状态、查询／记忆拆分，以及关系使用的对照细节</summary><div class="detail-body">
+{{post}}
+<p>相同专家库、相同真实标签，在“仅原状态和身份／增加实际修复状态”与“共享MLP／注意力读取”之间作有限交叉。主权重与共同末轮分别报告，QUERY补三种子。</p>
+{{post_stats}}
+<p>给同一组真实关系时，身份查询比修复后状态查询更容易得到收益。进一步拆开查询描述符和场景记忆：</p>
+{{material_use}}
+<p>它提示材料组织会影响使用，但没有锁定单一根因：仅恢复原记忆，未恢复收益；交互趋势的保守多重校正也未充分通过，不能推广为所有修复后状态都不适合评分。</p>
+{{material_interaction}}
+<p>交换实际修复状态会破坏某些模型表现，证明模型依赖候选对应关系；它不能证明模型已经理解道路后果。该阶段候选计划打乱也未表现出稳定损伤，不能只因输入里放了轨迹就认定它被有效使用。</p>
+</div></details>
+<details><summary>后果分项监督的能力检查，以及增强库迁移的边界</summary><div class="detail-body">
+<p>分项包括碰撞NC、可行驶区域DAC、碰撞时间TTC、进度EP、舒适度和行驶方向字段。监督用实际S0分项，主目标仍是五噪声平均收益；这两个口径不强行视为同一个标签。</p>
+{{outcome}}
+<p>已将过弱的辅助力度重新定标到有效梯度范围，仍未形成明确增量。方向正确率需与专家身份先验比较：道路与进度方向尚未超过该简单控制，不能说候选后果已经学准了。</p>
+<p>增强迁移是冻结旧权重、门槛，直接改用已有增强库；九个模型TEST增量落在−0.036至−0.572之间。它证明这些选择器没有稳健迁移，不证明增强库上重新训练所有可能选择器都无效。更早增强库原生训练也未突破，两种证据不混为一次实验。</p>
+</div></details>
+<p class="source">来源：<a href="#src-batch7_s2">第七批阶段二·同头关系利用</a>；<a href="#src-batch7_s3">阶段三·候选状态、后果监督与力度迁移</a>。</p>
+</section>
+
+<section id="experiments">
+<div class="section-head"><span class="index">11</span><h2>大量对照怎样归纳：保留能改变判断的证据</h2></div>
+<p class="section-intro">第六批回答“哪些设计值得组合”，第七批逐步改为“这个环节究竟会不会、准不准、用没用上”。没有显著增量的实验，不统一解释为整条路线无效。</p>
+<p>例如，非线性记忆读取取得了第六批最高观察90.8425；第七批一个整轨迹查询复验达到90.8611。二者都是探索中的有利点。另一些模型训练集涨得更多，却在新会话失去收益：</p>
+{{fit}}
+<p>这些现象同时包含<strong>训练侧仍未充分拟合</strong>与<strong>学到的选择规律未迁移</strong>。后一模型不能代表所有读出都只是过拟合，前一模型也不能证明现有输入足够。后续小型诊断架构不是连续升级的同一模型，各阶段最高分不能当成学习曲线。</p>
+<details><summary>第六批：三阶段设计范围与最终判断（按研究问题压缩）</summary><div class="detail-body">
+<div class="table-wrap"><table><thead><tr><th class="left">问题</th><th class="left">已经做过的范围</th><th class="left">本轮能得出的判断</th></tr></thead><tbody>
+<tr><td class="left">查询是否太少？</td><td class="left">1／2／4／8／16枚、均值汇聚、专家专用查询、语义初始化</td><td class="left">没有随数量单调变好；个别有利点不足以证明容量是主瓶颈。</td></tr>
+<tr><td class="left">读错层或材料？</td><td class="left">语言7／14／21／28层、1536／384／D48、原驾驶摘要、完整Token</td><td class="left">部分读出有增量，未形成通用最优；读取范围更大不自动更准。</td></tr>
+<tr><td class="left">查询／记忆不会加工？</td><td class="left">辅助前／中／后／全层LoRA；线性、非线性K/V变换；参数匹配控制</td><td class="left">中层LoRA与非线性记忆较有竞争力，仍为小幅收益。</td></tr>
+<tr><td class="left">目标与数据分布不合适？</td><td class="left">相对收益回归、加权／顶部／Base相关排序、分类、直接收益、列表目标；多种重采样与重要性权重</td><td class="left">排序较有竞争力；粗暴平衡常退化，换成直接收益也未解决留出选择。</td></tr>
+<tr><td class="left">需要更多数据或训练？</td><td class="left">8,192例SimScale补齐九候选×五噪声；混合比例；网络宽度；最长9轮；树模型</td><td class="left">持续合成混合多不利，回真实域可恢复部分表现；扩大容量、长训往往只改善训练。</td></tr>
+<tr><td class="left">缺少计划后果？</td><td class="left">Base计划、九条实际S0候选、候选查询、评分分项辅助</td><td class="left">部分输入确实被用到，但增量小且依赖读取方式，没有稳定消除选择缺口。</td></tr>
+<tr><td class="left">联合或复杂结构能否补齐？</td><td class="left">LoRA×记忆×候选、查询数、读出组合；MLP／自注意力／交叉注意力／Transformer与等参控制</td><td class="left">收益不普遍叠加；注意力未确立稳定优势，不能只挑某一有利组合。</td></tr>
+<tr><td class="left">只是正则或门槛？</td><td class="left">19组权重衰减、分数校准、启用门槛、多个模型评分组合</td><td class="left">可减少部分误用，但没有填补专家比较能力；不能把阈值改善当作理解更好。</td></tr>
+</tbody></table></div>
+<p>三次配对训练中，在中层辅助LoRA上加入候选计划的共同末轮平均增量只有约+0.0141；主种子单独有+0.1086，另两种子为负。这是“组合不能只看一次”的直接例子。</p>
+{{b6seeds}}
+<p>全部登记与完成范围如下；检查点、RAW/CAL阈值视图、统计重放不算额外独立模型。</p>
+{{b6scope}}
+</div></details>
+<details><summary>第六批32条路线预选主权重：完整TRAIN／TUNE／TEST</summary><div class="detail-body">
+<p>每条路线保留按TUNE预选的主权重；以下不是把各自在TEST最好的检查点拼成表。RAW为原生零门槛，CAL是开发侧确定后冻结的门槛。缩写与逐配置来源见第六批正式报告。</p>
+{{b6primaries}}
+</div></details>
+<details><summary>第七批：哪些对照没有给出明确方向，为什么仍然有价值？</summary><div class="detail-body">
+<div class="table-wrap"><table><thead><tr><th class="left">阶段／对照</th><th class="left">完成的检验</th><th class="left">保留的结论与限制</th></tr></thead><tbody>
+<tr><td class="left">阶段一：简化任务</td><td class="left">Base—专家二选一、两专家比较</td><td class="left">九类竞争不是唯一困难；部分专家对有真实可迁移选择信号，不能说全部不可学。</td></tr>
+<tr><td class="left">阶段一：重编码／逐点读取</td><td class="left">辅助前缀也允许LoRA；整轨迹查询与逐点查询三种子</td><td class="left">增加自由度能改善训练，没有稳定留出优势。控制条件下未通过，不能关闭所有编码路线。</td></tr>
+<tr><td class="left">阶段二：绝对／差分、纯任务／联合</td><td class="left">有效梯度复核、边界锚点、对象隔离、留出关系进入同头评分</td><td class="left">形成部分方向能力；边界与候选差异仍不够。联合损害能力，但尚未确认唯一梯度冲突原因。</td></tr>
+<tr><td class="left">阶段二：提名与验收</td><td class="left">独立头、ROUTE、提案条件查询、共享与独立读取</td><td class="left">任务划分便于定位，没有自动变成更强方案；验收受提名上限约束。</td></tr>
+<tr><td class="left">阶段三：实际修复状态</td><td class="left">ID／POST × MLP／查询；关系真值替换；查询与记忆四格</td><td class="left">可控状态未必更好评分；信息利用受函数组织影响，有限交互尚不足以唯一归因。</td></tr>
+<tr><td class="left">阶段三：后果与跨力度</td><td class="left">实际计划＋分项监督；有效力度复核；候选对应交换；九模型增强迁移</td><td class="left">候选后果差异尚弱，增强库适应性不足；不是证明所有后果建模或增强库训练无效。</td></tr>
+<tr><td class="left">阶段四：几何对齐与纯关系</td><td class="left">原轨迹／执行滚动／道路图层；计划／场景／共享场三种子；普通折外关系接回评分</td><td class="left">坐实旧代理错位，确认粗几何可读；关键精度仍不足，普通链未兑现。</td></tr>
+<tr><td class="left">阶段四：对象与空间视觉</td><td class="left">连续对象、纯碰撞目标、三种子、折外评分；语言后／语言前视觉空间读取</td><td class="left">风险不等于候选比较；两个空间读取版本可有条件关闭，不代表所有空间表征无潜力。</td></tr>
+</tbody></table></div>
+<p>辅助前缀重编码的共同第三轮比较：</p>{{b7prefix}}
+<p>整轨迹与逐点查询的三种子主权重：</p>{{b7point}}
+<p>“区间跨零”表示本轮不能定方向，不等于两个方法完全等效；更强的关闭结论需要预设实用幅度、足够精度和有效正控制。第七批后期正是用真值替换与能力检查，减少共享瓶颈掩盖设计差异的问题。</p>
+</div></details>
+</section>
+
+{{distillation}}
+
+<section id="judgment">
+<div class="section-head"><span class="index">13</span><h2>当前判断：难点已收窄，但还不能宣布普通输入无解</h2></div>
+<div class="table-wrap"><table><thead><tr><th class="left">证据层次</th><th class="left">现在可以说什么</th><th class="left">还不能说什么</th></tr></thead><tbody>
+<tr><td class="left">修复能力</td><td class="left">统一接口的少量专家有较高事后选择上限，且跨场景实际成立。</td><td class="left">上限高，便保证选择可由现有输入学会。</td></tr>
+<tr><td class="left">有价值的信息</td><td class="left">准确道路关系有重复正证据；碰撞结果与更完整对象事实还有额外价值。</td><td class="left">前视图像一定包含地图与未来标注的全部事实。</td></tr>
+<tr><td class="left">目标正确性</td><td class="left">旧几何代理与实际执行、道路图层确实错位，已经修正。</td><td class="left">只修正目标就足够提分。</td></tr>
+<tr><td class="left">普通读取能力</td><td class="left">模型使用了视觉信息，能恢复粗道路结构和部分变化方向。</td><td class="left">已经准确恢复造成大分差的候选细节。</td></tr>
+<tr><td class="left">决策与迁移</td><td class="left">小评分头能用准确事实；现有普通材料和读法仍未兑现稳定大增益。</td><td class="left">根因已经唯一锁定为信息丢失、网络太小或训练不够。</td></tr>
+</tbody></table></div>
+<p class="section-intro">目前最值得继续追问的是：<strong>在真正决定分数的那些场景中，候选差异是看不见、没有被表示出来，还是可以表示却没有学准？</strong></p>
+<p>新的工作若要有实质增量，应针对这些关键对分别检查可见范围、训练拟合与会话外精度；只有新材料确实改善关键差异，才继续接回路由。现有证据降低了继续堆Token、扩大MLP、简单拼组件或只调启用门槛的优先级。</p>
+<p>这不是否定表征修复：专家库与事实正控制都仍有价值。也不是已经证明“再给一点信息就能到92”：真实碰撞结果包含事后答案，普通视觉可恢复到哪一步仍是研究问题。本稿汇报到第七批结束，不将条件设想记为已完成实验。</p>
+</section>
+
+<section id="evidence">
+<div class="section-head"><span class="index">附</span><h2>完成范围、评价口径与复核来源</h2></div>
+<p>完整研究结果保存在各批正式报告，本稿按问题综合，不逐条复制上百份配置。正文数字均对应已完成资产；未触发的条件分支不算负结果，也不是待自动执行的任务。</p>
+{{scope}}
+<details><summary>统一口径：普通成绩、特权诊断、事后上限为何必须分开？</summary><div class="detail-body">
+<p><strong>普通输入：</strong>只用当前允许的图像、状态、导航、Base／候选表征，以及相应方案实际生成的候选计划。<strong>特权诊断：</strong>额外提供地图真值、未来对象、真实分项或修正后的关系。<strong>事后上限：</strong>直接用真实完整PDMS挑最优。后两者没有作为普通部署成绩。</p>
+<p>TRAIN为85,813例／130会话，TUNE为17,475例／32会话，TEST为12,146例／44会话。TUNE由历史开发与确认集合并，用于选模；TEST也存在历史适应性研究使用。本报告如实报告冻结候选的成绩，不把多轮探索后的最高观察称为全新盲测确认。</p>
+<p>每个场景先确定一个固定专家或Base，S0–S4沿用；按五个实际PDMS的均值评价。读取S0候选计划不等于每个噪声都重新看九条轨迹并选择。动作噪声根seed为20261008；路由常用训练种子20261026／27／28，与动作噪声分开。</p>
+<p>总体平均PDMS是唯一主目标，所有质量层都允许有益修复。历史第六批质量分组主要按Base S0；部分第七批表按五噪声均分分组，人数不同，不能跨表直接比较组数。本文核心比较使用完整自然分布。</p>
+<p>三种子要看重复了哪一层：纯关系关键对照重复关系模型，部分PDMS表只重复评分头；固定提名器的验收复验也不是完整链路重复。部分阶段二／三诊断依赖曾在全TRAIN上训练的A11特征，只称条件化留出。阶段四主关系链改用原生冻结场景、三折生成TRAIN预测；历史专家库仍未随每折重建。</p>
+<p>置信区间按采集会话统计，多重比较校正只针对各自比较族。不能把场景内多候选、同模型多轮检查点、同源重放当独立重复。区间跨零与证据证明无实用增量，分别措辞。</p>
+</div></details>
+<details><summary>第七批第四阶段匹配评分的全部配对统计</summary><div class="detail-body">{{boundary_stats}}<p>这些比较属于固定函数族、材料和训练预算。特权条件有较大增量，普通条件没有相应增量；它不提供原始观测的信息论上界。</p></div></details>
+<details><summary>实验覆盖、来源绑定和本次文档核验</summary><div class="detail-body">
+<p>第七批阶段二／三已有557条完整集端点核验；阶段四复算1,004条PDMS端点并核验90条纯关系端点。端点包含多种集、权重、分支和诊断条件，不能把它们称为相同数量的独立实验。本次复用上述验收及冻结证据，没有重跑模型或评分。</p>
+<p>本稿保留原报告、代码与来源版本的备份；新的完整HTML、结构化摘要及来源哈希见任务目录 <code>1027-representation_research_briefing/</code>。新来源快照位于 <code>sources/v5_batch7_complete/</code>；数值与表格绑定见 <code>analysis/REPORT_DATA.json</code>，结构核验见 <code>analysis/VALIDATION.json</code>。</p>
+<p>原图继续内嵌：共同两路线框架、子空间干预示意、同剂量中等维度曲线、D48／R48散点、ROUTE结构，以及折叠的历史蒸馏图。全部可直接阅读，无下载依赖。</p>
+<p>本次检查锚点、折叠、按列对齐、内嵌图像／脚本与证据数字；当前环境没有浏览器渲染器，未执行浏览器视觉验收。</p>
+</div></details>
+{{sources}}
+<p class="note">路径与哈希用于复核；正文已包含理解结论所需内容，不依赖打开相对文档链接。</p>
+</section>
+<footer class="footer">表征修复研究汇报 · 覆盖第六批三阶段与第七批四阶段全部完成结果<br>整理时间 {{date}}（北京时间） · 本次仅整理证据与报告，未开展或监控实验。</footer>
+</article></main>
+<script>
+(()=>{const links=[...document.querySelectorAll('.side-toc nav a[href^="#"]')];const toggle=document.getElementById('toc-toggle');links.forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=800)toggle.checked=false;}));if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(visible.length)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+visible[0].target.id));},{rootMargin:'-5% 0px -65% 0px',threshold:0});document.querySelectorAll('section[id]').forEach(s=>observer.observe(s));}})();
+</script>
+</body></html>

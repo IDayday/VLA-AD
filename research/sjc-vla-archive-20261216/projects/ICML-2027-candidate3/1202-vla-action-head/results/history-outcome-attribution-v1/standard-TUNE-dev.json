@@ -1,0 +1,266 @@
+{
+  "status": "PASS",
+  "observations": 1577,
+  "native_edges": 1285,
+  "source_recordings": 6,
+  "protocol": "standard",
+  "scope": "TUNE-dev",
+  "agreement": "all official diagonal EC bits exact; all native scores absolute error <=2e-12",
+  "source": "890da69e7084bda009aa9d52fa257b42d8065fc3b44551a81827e0399fe65b5e",
+  "seal": "24ccb190341215922b73b0f216573ee972fc2a59b5fef68e1a620750f4d9571c",
+  "registration": "6e2e8770f5477f66fb73571b75edfca0e82eb62db6f7adec22aac69561f522eb",
+  "results": {
+    "request-constrained": {
+      "effects": {
+        "total": {
+          "mean": 0.007703063388048161,
+          "recording_ci95": [
+            0.0041155512135377355,
+            0.011014494810162992
+          ]
+        },
+        "current_alone": {
+          "mean": 0.00909019084524537,
+          "recording_ci95": [
+            0.005079669927620436,
+            0.012790272885272331
+          ]
+        },
+        "previous_alone": {
+          "mean": -0.00027742549143944196,
+          "recording_ci95": [
+            -0.0007549611734253667,
+            9.952229299363058e-05
+          ]
+        },
+        "interaction": {
+          "mean": -0.0011097019657577679,
+          "recording_ci95": [
+            -0.001836646499567848,
+            -0.00043103448275862063
+          ]
+        },
+        "current_average_order": {
+          "mean": 0.008535339862366487,
+          "recording_ci95": [
+            0.004630038499267277,
+            0.012225671022389728
+          ]
+        },
+        "previous_average_order": {
+          "mean": -0.0008322764743183259,
+          "recording_ci95": [
+            -0.0014829030006978368,
+            -0.0002585315408479835
+          ]
+        },
+        "no_ec_score": {
+          "mean": 0.0010415290017089173,
+          "recording_ci95": [
+            -0.0013768131646669198,
+            0.0033423015589314504
+          ]
+        }
+      },
+      "changed_among_native_edges": {
+        "neither": 1078,
+        "current_only": 88,
+        "previous_only": 91,
+        "both": 28
+      },
+      "base": 0.8975759787151545,
+      "self": 0.9052790421032025,
+      "hybrid_base_previous": 0.9066661695603998,
+      "hybrid_base_current": 0.8972985532237151
+    },
+    "online-constrained": {
+      "effects": {
+        "total": {
+          "mean": 0.010817771365947098,
+          "recording_ci95": [
+            0.005267718971195532,
+            0.015944761815799156
+          ]
+        },
+        "current_alone": {
+          "mean": 0.009034321778122115,
+          "recording_ci95": [
+            0.004370176607304059,
+            0.013353723665217304
+          ]
+        },
+        "previous_alone": {
+          "mean": 3.9632213062777425e-05,
+          "recording_ci95": [
+            -0.0006345177664974619,
+            0.0011050683656973217
+          ]
+        },
+        "interaction": {
+          "mean": 0.0017438173747622067,
+          "recording_ci95": [
+            0.0007628596338273757,
+            0.0025780379041248605
+          ]
+        },
+        "current_average_order": {
+          "mean": 0.009906230465503218,
+          "recording_ci95": [
+            0.004806309575222378,
+            0.014489847044303075
+          ]
+        },
+        "previous_average_order": {
+          "mean": 0.0009115409004438808,
+          "recording_ci95": [
+            0.0003402286336418073,
+            0.001812509839678828
+          ]
+        },
+        "no_ec_score": {
+          "mean": -0.000590904651436851,
+          "recording_ci95": [
+            -0.0042159754353164715,
+            0.0024610831068791247
+          ]
+        }
+      },
+      "changed_among_native_edges": {
+        "neither": 1043,
+        "current_only": 120,
+        "previous_only": 96,
+        "both": 26
+      },
+      "base": 0.8975759787151545,
+      "self": 0.9083937500811016,
+      "hybrid_base_previous": 0.9066103004932765,
+      "hybrid_base_current": 0.8976156109282173
+    },
+    "request-metric-first": {
+      "effects": {
+        "total": {
+          "mean": 0.007933214067246357,
+          "recording_ci95": [
+            0.0030298086564247914,
+            0.012540518536808267
+          ]
+        },
+        "current_alone": {
+          "mean": 0.010350779064075779,
+          "recording_ci95": [
+            0.004791553622867744,
+            0.015427385577442604
+          ]
+        },
+        "previous_alone": {
+          "mean": -0.0006737476220672162,
+          "recording_ci95": [
+            -0.0009124087591240876,
+            -0.0005386181706224819
+          ]
+        },
+        "interaction": {
+          "mean": -0.0017438173747622067,
+          "recording_ci95": [
+            -0.0027533039647577094,
+            -0.0007755946225439503
+          ]
+        },
+        "current_average_order": {
+          "mean": 0.009478870376694676,
+          "recording_ci95": [
+            0.004204305300720093,
+            0.01436280022612561
+          ]
+        },
+        "previous_average_order": {
+          "mean": -0.0015456563094483197,
+          "recording_ci95": [
+            -0.0022290809327846365,
+            -0.0009907529722589167
+          ]
+        },
+        "no_ec_score": {
+          "mean": -0.0002869448952899141,
+          "recording_ci95": [
+            -0.004006100690313668,
+            0.002866554205076386
+          ]
+        }
+      },
+      "changed_among_native_edges": {
+        "neither": 1016,
+        "current_only": 111,
+        "previous_only": 116,
+        "both": 42
+      },
+      "base": 0.8975759787151545,
+      "self": 0.9055091927824008,
+      "hybrid_base_previous": 0.9079267577792303,
+      "hybrid_base_current": 0.8969022310930873
+    },
+    "online-metric-first": {
+      "effects": {
+        "total": {
+          "mean": 0.013707647775160958,
+          "recording_ci95": [
+            0.006753470845479467,
+            0.019823703275773628
+          ]
+        },
+        "current_alone": {
+          "mean": 0.008713988929251,
+          "recording_ci95": [
+            0.003697280239311713,
+            0.013475359427181926
+          ]
+        },
+        "previous_alone": {
+          "mean": -0.0009908053265694355,
+          "recording_ci95": [
+            -0.0017523364485981308,
+            0.00028538812785388126
+          ]
+        },
+        "interaction": {
+          "mean": 0.005984464172479391,
+          "recording_ci95": [
+            0.002608267716535433,
+            0.008525372439478585
+          ]
+        },
+        "current_average_order": {
+          "mean": 0.011706221015490697,
+          "recording_ci95": [
+            0.00598243355375858,
+            0.01688314476065532
+          ]
+        },
+        "previous_average_order": {
+          "mean": 0.00200142675967026,
+          "recording_ci95": [
+            0.0007060669456066946,
+            0.003117487980769231
+          ]
+        },
+        "no_ec_score": {
+          "mean": -0.0031764032673765163,
+          "recording_ci95": [
+            -0.007305407193903152,
+            0.00011106991504133599
+          ]
+        }
+      },
+      "changed_among_native_edges": {
+        "neither": 945,
+        "current_only": 146,
+        "previous_only": 112,
+        "both": 82
+      },
+      "base": 0.8975759787151545,
+      "self": 0.9112836264903152,
+      "hybrid_base_previous": 0.9062899676444053,
+      "hybrid_base_current": 0.8965851733885851
+    }
+  }
+}

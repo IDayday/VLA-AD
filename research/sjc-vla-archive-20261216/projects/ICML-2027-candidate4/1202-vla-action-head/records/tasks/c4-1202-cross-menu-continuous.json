@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "c4-1202-cross-menu-continuous",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T17:02:45.731874+00:00",
+  "submitted_ns": 1796230965731891950,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-B",
+    "src/cross_menu_dlc.py",
+    "continuous"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 32,
+    "memory_gb": 100.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_dlc.py": "19ed9299e0f569c5baba38f76cade78a059a16144e8d2017d69df672ecdcbf92",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_audit.py": "70d659a03ef4c4be77f925542f543dc3ad33a91f00b930111993f389e50d5280",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/cross-menu-contract.md": "e5f6324a8b080be1450e297f113b9e9a40ed9433f31a4ef683fb0a7dd3b5da3e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_data.py": "1d91594f32412f3b87659d7fbb7c4f5dc14378cbf112c82102a2d14f0124ea3e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/heldout_action_eval.py": "d3ddc9f31173dac137b50c5e6ea6763b34eb8168dbd1edc468e950109916560b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_solve.py": "35c86af793e0b052eab276d3f50e23f060ecd8641d7eac5181a8e667b5b7e99c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/heldout_action.py": "f0dcb2686e15178959b803d97cd7d3a161db82b6d84687ba73efd761501c65ca",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/records/cross-menu-contract-lock.json": "ee45efb0c9cdeab46384d8cd834061d013d9e49514f0d0371b22d4048ffb4e2b"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

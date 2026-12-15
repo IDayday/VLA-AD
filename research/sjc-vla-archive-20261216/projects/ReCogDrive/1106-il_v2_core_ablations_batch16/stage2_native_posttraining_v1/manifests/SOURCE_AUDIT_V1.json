@@ -1,0 +1,2473 @@
+{
+  "status": "PASS_NATIVE_METHOD_AND_SOURCE_IDENTITIES",
+  "official": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/source_audit/official_recogdrive_diffusion_planner.py",
+    "sha256": "c349bf196611034ebcdfb3dd30fe02e1ac8ee4fc6a76d65934b70dbf583d994a"
+  },
+  "local": {
+    "path": "/mnt/workspace/ReCogDrive/1016-rl_representation_analysis/code/upstream/model/recogdrive_diffusion_planner.py",
+    "sha256": "caa18fd74454e21bcb8e0f6dba518c6f330bfd919ac2e9e108cbd24b612c26e8"
+  },
+  "method_AST_equality": {
+    "forward": true,
+    "forward_grpo": true,
+    "sample_chain": true,
+    "get_logprobs": true,
+    "p_mean_variance": true,
+    "norm_odo": true,
+    "denorm_odo": true,
+    "sample_time": true
+  },
+  "IL_model": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+    "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+  },
+  "IL_head": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/behavior_teacher/COMPLETE.json",
+    "sha256": "4fa073a7a465001bbdef9037594c26411485e0cdec3c8c2c1e77e2252a7ec731"
+  },
+  "trainable": [
+    {
+      "name": "model.timestep_encoder.timestep_embedder.linear_1.weight",
+      "shape": [
+        384,
+        256
+      ],
+      "parameters": 98304
+    },
+    {
+      "name": "model.timestep_encoder.timestep_embedder.linear_1.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.timestep_encoder.timestep_embedder.linear_2.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.timestep_encoder.timestep_embedder.linear_2.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.0.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.0.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.0.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.0.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.0.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.0.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.1.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.1.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.1.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.1.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.1.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.1.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.1.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.1.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.1.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.2.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.2.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.2.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.2.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.2.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.2.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.2.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.2.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.2.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.3.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.3.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.3.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.3.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.3.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.3.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.3.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.3.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.3.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.4.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.4.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.4.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.4.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.4.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.4.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.4.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.4.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.4.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.5.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.5.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.5.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.5.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.5.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.5.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.5.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.5.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.5.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.6.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.6.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.6.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.6.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.6.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.6.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.6.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.6.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.6.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.7.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.7.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.7.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.7.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.7.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.7.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.7.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.7.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.7.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.8.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.8.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.8.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.8.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.8.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.8.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.8.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.8.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.8.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.9.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.9.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.9.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.9.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.9.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.9.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.9.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.9.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.9.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.10.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.10.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.10.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.10.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.10.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.10.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.10.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.10.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.10.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.11.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.11.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.11.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.11.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.11.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.11.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.11.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.11.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.11.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.12.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.12.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.12.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.12.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.12.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.12.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.12.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.12.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.12.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.13.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.13.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.13.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.13.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.13.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.13.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.13.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.13.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.13.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.14.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.14.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.14.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.14.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.14.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.14.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.14.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.14.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.14.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.transformer_blocks.15.norm1.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_q.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_q.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_k.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_k.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_v.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_v.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.q_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.k_norm.weight",
+      "shape": [
+        48
+      ],
+      "parameters": 48
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_out.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.15.attn.to_out.0.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.15.norm2.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.15.ffn.w12.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.transformer_blocks.15.ffn.w12.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "model.transformer_blocks.15.ffn.w3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "model.transformer_blocks.15.ffn.w3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.transformer_blocks.15.adaLN_modulation.1.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "parameters": 884736
+    },
+    {
+      "name": "model.transformer_blocks.15.adaLN_modulation.1.bias",
+      "shape": [
+        2304
+      ],
+      "parameters": 2304
+    },
+    {
+      "name": "model.final_layer.norm_final.weight",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "model.final_layer.linear.weight",
+      "shape": [
+        512,
+        384
+      ],
+      "parameters": 196608
+    },
+    {
+      "name": "model.final_layer.linear.bias",
+      "shape": [
+        512
+      ],
+      "parameters": 512
+    },
+    {
+      "name": "model.final_layer.modulation_proj.1.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "model.final_layer.modulation_proj.1.bias",
+      "shape": [
+        768
+      ],
+      "parameters": 768
+    },
+    {
+      "name": "his_traj_encoder.fc1.weight",
+      "shape": [
+        1024,
+        12
+      ],
+      "parameters": 12288
+    },
+    {
+      "name": "his_traj_encoder.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "his_traj_encoder.norm.weight",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "his_traj_encoder.norm.bias",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "his_traj_encoder.fc2.weight",
+      "shape": [
+        384,
+        1024
+      ],
+      "parameters": 393216
+    },
+    {
+      "name": "his_traj_encoder.fc2.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "ego_status_encoder.fc1.weight",
+      "shape": [
+        1024,
+        8
+      ],
+      "parameters": 8192
+    },
+    {
+      "name": "ego_status_encoder.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "ego_status_encoder.norm.weight",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "ego_status_encoder.norm.bias",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "ego_status_encoder.fc2.weight",
+      "shape": [
+        384,
+        1024
+      ],
+      "parameters": 393216
+    },
+    {
+      "name": "ego_status_encoder.fc2.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "action_encoder.fc1.weight",
+      "shape": [
+        384,
+        3
+      ],
+      "parameters": 1152
+    },
+    {
+      "name": "action_encoder.fc1.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "action_encoder.fc2.weight",
+      "shape": [
+        384,
+        768
+      ],
+      "parameters": 294912
+    },
+    {
+      "name": "action_encoder.fc2.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "action_encoder.fc3.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "parameters": 147456
+    },
+    {
+      "name": "action_encoder.fc3.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "feature_encoder.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "parameters": 589824
+    },
+    {
+      "name": "feature_encoder.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "fusion_projector.weight",
+      "shape": [
+        384,
+        1152
+      ],
+      "parameters": 442368
+    },
+    {
+      "name": "fusion_projector.bias",
+      "shape": [
+        384
+      ],
+      "parameters": 384
+    },
+    {
+      "name": "action_decoder.fc1.weight",
+      "shape": [
+        1024,
+        512
+      ],
+      "parameters": 524288
+    },
+    {
+      "name": "action_decoder.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "action_decoder.norm.weight",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "action_decoder.norm.bias",
+      "shape": [
+        1024
+      ],
+      "parameters": 1024
+    },
+    {
+      "name": "action_decoder.fc2.weight",
+      "shape": [
+        3,
+        1024
+      ],
+      "parameters": 3072
+    },
+    {
+      "name": "action_decoder.fc2.bias",
+      "shape": [
+        3
+      ],
+      "parameters": 3
+    },
+    {
+      "name": "position_embedding.weight",
+      "shape": [
+        8,
+        384
+      ],
+      "parameters": 3072
+    }
+  ],
+  "trainable_parameters": 34329219,
+  "VLM_frozen": true,
+  "projector_trainable": true,
+  "no_post384_cache_for_training": true,
+  "reference_boundary": "Frozen original IL head including its own projector consumes identical pre1536 inputs",
+  "synthetic_source": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage5_synthetic_rl/resources/source_v2/DATA32.json",
+    "sha256": "6b170a2343b4f585a9844a9698f20ef3fa6c22873c9f64a5f1280f94746d0d99"
+  },
+  "synthetic_audit": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage5_synthetic_rl/resources/source_v2/SYN_RL_DATA_AUDIT.json",
+    "sha256": "74ea9423d3055f9b1229dcda6173369eaeac6b7be8b2ffb23b88c64554527974"
+  },
+  "synthetic_scenes": 32768,
+  "synthetic_unique_source_tokens": 32768,
+  "synthetic_selection": "Source-uniform, no outcome filter; full existing32768",
+  "groups": [
+    "IL_HARD_REPLAY",
+    "IL_REAL_NATURAL",
+    "IL_REAL_SIM",
+    "GRPO_HARD_REPLAY",
+    "GRPO_REAL_NATURAL",
+    "GRPO_REAL_SIM"
+  ],
+  "training_seed": 20261027,
+  "evaluation_noises": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

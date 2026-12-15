@@ -1,0 +1,96 @@
+{
+  "status": "accepted",
+  "name": "v023-stock-rig-motion",
+  "stage": "persistent-full",
+  "archive": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4",
+  "scores": {
+    "1": 78.90340220080715,
+    "2": 77.14928401696629
+  },
+  "by_seed": {
+    "1": {
+      "20261121": 78.56805500218346,
+      "20261122": 79.42383785775216,
+      "20261123": 78.71831374248585
+    },
+    "2": {
+      "20261121": 76.64276079220853,
+      "20261122": 77.51163244988483,
+      "20261123": 77.29345880880548
+    }
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "endpoints": 12146,
+  "logs": 136,
+  "sessions": 44,
+  "rows_per_protocol": 36438,
+  "produced_trajectories": 36437,
+  "native_missing": 1,
+  "full_trajectory_coverage": false,
+  "score_definition": "per-seed valid-trajectory mean; each seed equally weighted",
+  "fixed_denominator_bounds": {
+    "1": [
+      78.90124186506583,
+      78.90398625279293
+    ],
+    "2": [
+      77.14456826774811,
+      77.15005704320231
+    ]
+  },
+  "coverage": {
+    "1": {
+      "20261121": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261122": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261123": {
+        "requested": 12146,
+        "valid": 12145,
+        "no_output": [
+          "cb50b764d69557b9"
+        ],
+        "missing_ec_predecessor": []
+      }
+    },
+    "2": {
+      "20261121": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261122": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261123": {
+        "requested": 12146,
+        "valid": 12145,
+        "no_output": [
+          "cb50b764d69557b9"
+        ],
+        "missing_ec_predecessor": [
+          "01da0653d99c5903"
+        ]
+      }
+    }
+  },
+  "physical_gpus": 16,
+  "performance_receipt": "2f2c89e463d86162c984ebed677694a3f63ad7f741a8150e3a45d00b74431725",
+  "manifest": "b01a6cabb3cca1ba3392972687e851236943ef8e238d514d9443b63c3f638737"
+}

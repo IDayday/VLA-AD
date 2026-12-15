@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,graphicx}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\icmltitlerunning{When Can One Driving Simulation Supervise Another Action?}
+\begin{document}
+\twocolumn[
+\icmltitle{When Can One Driving Simulation Supervise Another Action?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{}
+\icmlkeywords{active learning, autonomous driving, counterfactual supervision, decision identification}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Evaluating several trajectories from a driving vision--language--action model under several traffic interventions requires a table of simulator outcomes. How many entries must a teacher query to certify the table, or just its best action? We model shared traffic geometry and action-specific hazards, derive exact instance certificates, and construct a family where sharing reduces the minimum winner proof from $1+W(A-1)$ tests to one for $W$ interventions and $A$ actions. For reactive traffic we give a sufficient condition for reusing an agent response across ego actions and demonstrate the failure of unguarded reuse.
+\input{sections/abstract-results}
+\end{abstract}
+
+\section{Introduction}
+A vehicle approaching a slowing lead car may have several plausible plans. A simulator can tell a learner whether each plan succeeds if the lead car brakes, cruises or accelerates. Suppose that the first query reports a collision. The lead vehicle could explain the result. The ego vehicle might instead have left the drivable corridor, in which case changing the lead vehicle's speed may have little effect. Now suppose that the same plan passes under another intervention. If the corridor and the ego controls really are shared, this second observation rules out a world-independent failure for that plan. It changes what the learner can infer about the lead vehicle and, through it, about other plans.
+
+This example raises two questions for simulator supervision. Which additional labels are identifiable given the interface the learner actually has? Which of those labels affect the choice among trajectories that a driving model actually proposes? Current driving models expose both natural-language and action sampling, and can have distinct imitation- and reinforcement-trained action heads \citep{drQwen,drAlpa}. Methods that score a candidate, select a policy or train from simulation use the same motion data in different ways. A complete table of failure outcomes is a possible training target. The action that minimizes failure across a fixed set of stress tests is a much smaller target. Several candidates can fail in exactly the same worlds even when their paths and predicted scores differ.
+
+Three mechanisms can reduce supervision cost. A tester can reuse identical controls, reason across interventions for one action, or infer a layout shared by several actions. Our within-action control receives the same public motion, physics and marginal prior as the joint tester and queries adaptively. For richer interfaces, we time direct geometry and native response caching. Uncertainty intervals resample complete reconstructions or recordings.
+
+The distinction matters on driving-model proposals. Joint inference recovered all 2,736 labels of the controlled test with 442 fewer native queries than the optimal per-action tester. Nevertheless, in 44 of its 57 reconstructions, all eight proposed actions had the same failure count. A second experiment with a learned trajectory scorer found that an improvement in training-label accuracy did not establish an improvement over a fixed generator on independent evaluation data. We use minimum certificates, alternative candidate families and actual response computations to explain where fewer tests can change the supervision available for a decision.
+
+\input{sections/formulation}
+\input{sections/bounds}
+\input{sections/reactive}
+\input{sections/evaluation}
+\input{sections/confirmed-results}
+\input{sections/related}
+
+\section{Scope}
+Each deterministic certificate concerns the specified simulator, the allowable foreground set, a fixed set of interventions and the exact controls submitted. A sampled outcome from a stochastic traffic policy is conditional on its random draws. Estimating collision risk over possible traffic behavior requires additional draws or explicit distributional assumptions. The data and code distinguish certified outcomes, empirical predictions, recorded traffic replay and full reactive simulation. None of these measurements is a physical-road safety guarantee.
+\label{endmain}
+
+\section*{Impact Statement}
+Reducing the cost of simulator supervision could allow researchers to test more alternatives before training a driving policy. An incorrect transfer can conceal a physically plausible collision. Our evaluation therefore counts false certificates and compares inferred results with independent native executions. The settings use simulated or recorded scenes. The study does not deploy vehicle control.
+
+\section*{AI Disclosure Statement}
+An autonomous generative AI coding system and its research assistants participated substantially in formulating the research question, deriving and checking the mathematical arguments, searching the literature, designing controls, implementing and running the experiments, producing the analyses, and drafting and editing the manuscript. The human collaborator specified the research scope, authorized the data and compute resources, and set the delivery criteria. Mathematical checks include enumeration of finite hypothesis classes, comparison with independent calculations and replayable counterexamples. Empirical checks include original simulator executions, logged query receipts, independent geometry calculations and recording-level resampling. The driving models used as experimental subjects are described separately. The verification described here was run with AI assistance.
+
+\bibliography{methods,driving}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\input{sections/theory-appendix}
+\input{sections/reproducibility}
+\input{sections/experimental-appendix}
+\end{document}

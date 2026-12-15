@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "c4-1202-qwen-native-p2",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T15:06:54.078168+00:00",
+  "submitted_ns": 1796224014078185527,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/qwen_native_pack.py",
+    "launch",
+    "--plan",
+    "runtime/qwen_native_tiles_bench_plan",
+    "--out",
+    "runtime/qwen_native_tiles_bench_p2",
+    "--split",
+    "TRAIN",
+    "--gpus",
+    "16",
+    "--processes",
+    "2"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 95,
+    "memory_gb": 390.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-qwen-native-p1"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_native.py": "c5809dac7f2c03ce9da257cb51e5b865f6a2411a72c47ed825767d4d32f8eda5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_native_pack.py": "9ddc28afb099ce5e7b6196b4118a53dc19d305da1ccd5c2149afaa0f52d2ec83",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_native_features.py": "6d5da3160914628c02df9de6ff2ba6a69a05587ac25cf77c6b10de669fad97b2"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

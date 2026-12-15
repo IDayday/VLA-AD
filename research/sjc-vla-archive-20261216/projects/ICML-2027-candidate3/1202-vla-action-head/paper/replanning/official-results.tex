@@ -1,0 +1,13 @@
+\begin{table*}[t]\centering\small
+\caption{Independent requests passed directly to the official \texttt{AgentInput} implementation. The strict previous-image reference uses the same fixed strength as the raw prototype. Scores and paired differences are in points. Intervals resample recordings for single-stage scores and official groups for the two-stage NavHard score.}\label{tab:strict}
+\begin{tabular}{lrrrr}\toprule Panel & Requests & Memory-free ePDMS & Strict ePDMS & Paired difference [95\% CI]\\\midrule
+Confirmation & 15,859 & 92.153 & 92.697 & 0.54 [0.46, 0.64]\\
+NAVTEST & 12,146 & 89.793 & 90.454 & 0.66 [0.54, 0.79]\\
+NavHard two-stage & 5,912 & 40.995 & 42.275 & 1.28 [0.01, 2.56]\\
+\bottomrule\end{tabular}\end{table*}
+
+\paragraph{Native scores from standard requests.} Table~\ref{tab:strict} uses genuine independently constructed requests. On NAVTEST, PDMS moved from 90.247 to 90.321. NavHard reports the two-stage weighted product over 225 official groups.
+
+\paragraph{Operating point.} Selecting purely for development ePDMS chose $\beta=0.01$ for reconstruction and $0.04$ for persistent memory before target access. NAVTEST scores 90.568 for independent reconstruction and 91.000 for persistent memory. Their NAVTEST PDMS values are 90.279 and 89.940. NavHard scores 43.084 for independent reconstruction and 45.801 for persistent memory.
+
+\paragraph{A perturbation-trained action head.} A separately registered readout trained on 49,152 additional simulated observations scores 45.041 on NavHard using one official request and 47.283 with online memory. Its corresponding NAVTEST scores are 90.064 and 90.447.

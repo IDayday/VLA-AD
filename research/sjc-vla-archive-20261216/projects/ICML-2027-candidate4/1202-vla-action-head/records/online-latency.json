@@ -1,0 +1,55 @@
+{
+  "real_observations_per_arm": 28,
+  "excluded_warmup": 4,
+  "timed": 24,
+  "batch_size": 1,
+  "run_order": [
+    "public-il",
+    "direct"
+  ],
+  "same_input_time_and_tiles": true,
+  "results": {
+    "direct": {
+      "log_s": {
+        "median_ms": 48.90972400608007,
+        "p90_ms": 175.77440520108212
+      },
+      "frontend_s": {
+        "median_ms": 363.2455164915882,
+        "p90_ms": 379.7947752929758
+      },
+      "head_s": {
+        "median_ms": 3.6035484954481944,
+        "p90_ms": 4.337884610868058
+      },
+      "end_to_end_s": {
+        "median_ms": 415.5005234788405,
+        "p90_ms": 538.9769045053981
+      },
+      "initialization_s": 8.578484757017577,
+      "peak_allocated_gib": 4.868933200836182
+    },
+    "public-il": {
+      "log_s": {
+        "median_ms": 77.13557250099257,
+        "p90_ms": 193.79645791777872
+      },
+      "frontend_s": {
+        "median_ms": 373.8010599918198,
+        "p90_ms": 391.10342430358287
+      },
+      "head_s": {
+        "median_ms": 108.75738400500268,
+        "p90_ms": 143.38592999847606
+      },
+      "end_to_end_s": {
+        "median_ms": 575.6401975086192,
+        "p90_ms": 704.0345783141673
+      },
+      "initialization_s": 37.030701917014085,
+      "peak_allocated_gib": 5.094693183898926
+    }
+  },
+  "hardware": "PPU-ZW810E",
+  "scope": "GPU-synchronized local paths including raw log access, image preprocessing, VLM and CPU plan return. Filesystem cache was not cleared."
+}

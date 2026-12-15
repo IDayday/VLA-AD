@@ -1,0 +1,77 @@
+{
+  "status": "PASS_DSW_HUGSIM_STRICT_RAW1536_SHORT_CONNECTIVITY",
+  "engineering": true,
+  "gpu": [
+    "PPU-ZW810E"
+  ],
+  "noises": [
+    0
+  ],
+  "scenarios": [
+    "kitti360/scene-10320_10520-easy-00",
+    "nuscenes/scene-0013-hard-00"
+  ],
+  "controllers": [
+    "strict_upstream",
+    "corrected_heading_v1"
+  ],
+  "episodes": 8,
+  "paired_first_observations_and_seeds": 4,
+  "verified_rear_axle_to_controller_decisions": 24,
+  "official_hugsim_metric_files": 0,
+  "launch_seconds_including_map_localization": 351.3,
+  "arms": {
+    "native-il": {
+      "feature_shape": [
+        2800,
+        384
+      ],
+      "initial_valid_inputs": [
+        1251
+      ],
+      "active_slots": [
+        1251
+      ],
+      "padding": "left",
+      "initial_token_offsets": [
+        1549
+      ],
+      "decision_count": 12,
+      "peak_actor_reserved_gib": 5.486328125,
+      "decision_ms_median_excluding_first": 389.6299504995113
+    },
+    "learned": {
+      "feature_shape": [
+        64,
+        1536
+      ],
+      "initial_valid_inputs": [
+        1251
+      ],
+      "active_slots": [
+        24
+      ],
+      "padding": "right",
+      "initial_token_offsets": [
+        0
+      ],
+      "decision_count": 12,
+      "peak_actor_reserved_gib": 5.390625,
+      "decision_ms_median_excluding_first": 253.8199624978006
+    }
+  },
+  "protocol": {
+    "path": "runtime/transfer_raw1536_gate/protocol.json",
+    "sha256": "3d4b6d660f2ae4a0247833183358ada95226300593e54c13d9c5438402fcec48"
+  },
+  "pairing": {
+    "path": "runtime/transfer_raw1536_gate/paired-observations.json",
+    "sha256": "bcaffeb26f411e6939fce1023e76007bea96a6da860d605d5d287c8255a6c311"
+  },
+  "source": {
+    "path": "records/transfer_raw1536_source.sha256",
+    "sha256": "5e03e27e4ff1d9b3509096ec94ce122cd477d2a3907239ee575165b58437a408"
+  },
+  "legacy_384_source_manifest_rechecked": "runtime/transfer_native_smoke/protocol.json",
+  "full_public_protocol_run": false
+}

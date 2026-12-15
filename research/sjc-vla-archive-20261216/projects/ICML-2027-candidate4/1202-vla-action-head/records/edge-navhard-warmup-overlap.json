@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "warmup_two_stage": "6b7d2fa4a62cc0d9236c908f81e6c3601bbf61c10db9102130205a73746a3bb8",
+    "navhard_two_stage": "dabe0ff0e3dc1da6b56525e9be8a84f3d6df0d5858f49ee6b15b648d6949e255"
+  },
+  "fields": {
+    "synthetic_scene_token": {
+      "warmup": 204,
+      "navhard": 5462,
+      "overlap": 204
+    },
+    "corresponding_original_scene_token": {
+      "warmup": 16,
+      "navhard": 450,
+      "overlap": 16
+    },
+    "previous_original_scene_initial_token": {
+      "warmup": 16,
+      "navhard": 450,
+      "overlap": 16
+    },
+    "pair_identifier": {
+      "warmup": 102,
+      "navhard": 2731,
+      "overlap": 102
+    },
+    "log_name": {
+      "warmup": 7,
+      "navhard": 76,
+      "overlap": 7
+    },
+    "original_recording": {
+      "warmup": 7,
+      "navhard": 34,
+      "overlap": 7
+    }
+  },
+  "use": "complete warmup is included in target, use zero warmup rows for additional source training"
+}

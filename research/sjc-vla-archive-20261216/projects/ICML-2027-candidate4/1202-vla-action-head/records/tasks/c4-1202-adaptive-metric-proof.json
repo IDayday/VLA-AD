@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "c4-1202-adaptive-metric-proof",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T13:46:16.934783+00:00",
+  "submitted_ns": 1796219176934798907,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/adaptive_metric_verify.py",
+    "--root",
+    "runtime/adaptive_metric_full"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "memory_gb": 27.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-adaptive-metric-full"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/adaptive_metric_data.py": "ec46350a017aed3352ed9de713b45f016f0530a29e19fc8f679fe2fb8a07b115",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/adaptive_metric_verify.py": "bfcafe57b49277512fb968ae07b804a1bdcdee47a6930ae4e0889b286529151b"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

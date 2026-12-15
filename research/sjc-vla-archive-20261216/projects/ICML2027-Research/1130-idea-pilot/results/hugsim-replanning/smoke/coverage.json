@@ -1,0 +1,511 @@
+{
+  "decisions": 1595,
+  "failures": [],
+  "frames_sha256": "0aa5d60766f0678b711eeeef3641bd9852e5559570c2223681295a906232b574",
+  "protocol_sha256": "55a160716e69850235f7019ceeea29d1ff631ecc24d64185495f6ec2c63b03d4",
+  "reconstructions": [
+    "kitti360/scene-1290_1490",
+    "kitti360/scene-1820_2020",
+    "kitti360/scene-2510_2710",
+    "kitti360/scene-2800_3000",
+    "kitti360/scene-3200_3400",
+    "nuscenes/scene-0051",
+    "nuscenes/scene-0064",
+    "nuscenes/scene-0071",
+    "nuscenes/scene-0138",
+    "nuscenes/scene-0166",
+    "pandaset/scene-034",
+    "pandaset/scene-038",
+    "pandaset/scene-039",
+    "waymo/scene-106762673266",
+    "waymo/scene-113792265837",
+    "waymo/scene-130854534658",
+    "waymo/scene-131421903137",
+    "waymo/scene-132384196576",
+    "waymo/scene-140045460035"
+  ],
+  "records": [
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.15972533213912524,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "05774a3276c42c3d0143c9788983c13bab91ea19e117689b3baab8f36a9ae58f",
+      "decisions": 21,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-04/il/eval/episodes/kitti360/scene-1290_1490-extreme-00/20261121/attempt-000",
+      "head": "il",
+      "inference_sha256": "39ca674132c299f8bf0407b07baac51673d27c6a897f92426a90dbf2c2a6fb3d",
+      "max_transform_error_m": 3.580361673049448e-15,
+      "max_transform_yaw_error_rad": 7.771561172376096e-16,
+      "official_metrics_sha256": "0ec68ce63730bf9bf88729e45a8b4e5e10722db8b5b3d7db0002c1c67aee8498",
+      "reconstruction": "kitti360/scene-1290_1490",
+      "scenario": "kitti360/scene-1290_1490-extreme-00",
+      "seed": 20261121,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0009462016761286,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "5e57e20599e7efb562fbc43698836bf40bef1dc0402133b0df73feab5afa8bf0",
+      "decisions": 80,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-06/il/eval/episodes/nuscenes/scene-0051-medium-00/20261121/attempt-000",
+      "head": "il",
+      "inference_sha256": "27d8f1b2a74798a03ddc7b2d32590e3f5e696947d2357f8d06578876c153ec03",
+      "max_transform_error_m": 1.4238583238573986e-14,
+      "max_transform_yaw_error_rad": 5.460909502374989e-15,
+      "official_metrics_sha256": "34fb589994d3b4a6e1f788f81dcad17870ec86d8eee0e6396621211963bedfe9",
+      "reconstruction": "nuscenes/scene-0051",
+      "scenario": "nuscenes/scene-0051-medium-00",
+      "seed": 20261121,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0030742204655247,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "9a9824bae377365a48819df97dc2a67edc4cf92492cb3efb9185d9cd5b097f55",
+      "decisions": 61,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-00/il/eval/episodes/pandaset/scene-034-easy-00/20261121/attempt-000",
+      "head": "il",
+      "inference_sha256": "891e79b6f488ceb4791860e7e9e6e097298b8bc8858e2c09b8d2ebe38966336c",
+      "max_transform_error_m": 1.4238583238573986e-14,
+      "max_transform_yaw_error_rad": 9.575673587391975e-16,
+      "official_metrics_sha256": "9819301566f8d84a1c270638f11e9f6e16bf4ef211a4b1a9669d57fb905eaa09",
+      "reconstruction": "pandaset/scene-034",
+      "scenario": "pandaset/scene-034-easy-00",
+      "seed": 20261121,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.07426541814659347,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "f9e6ed30d2d46139670d4aa082d229230425a845f91a34b890006d7d31b9f31e",
+      "decisions": 25,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-06/il/eval/episodes/waymo/scene-106762673266-hard-00/20261121/attempt-000",
+      "head": "il",
+      "inference_sha256": "d79fc88fbe1f816ffa7325e685d82920b3f8c10bcf10998d96581b4aea63059d",
+      "max_transform_error_m": 1.7772239894833365e-15,
+      "max_transform_yaw_error_rad": 2.1260770921571748e-13,
+      "official_metrics_sha256": "75b7a7ddcc56f5d37a87d51068c3fb81fa449e124930047b500c657900b63cca",
+      "reconstruction": "waymo/scene-106762673266",
+      "scenario": "waymo/scene-106762673266-hard-00",
+      "seed": 20261121,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0042510042510042,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "3fb96e4434e03e9574eee85f01a210cea90d2a591ea734e463581592396d9a94",
+      "decisions": 140,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-12/il/eval/episodes/kitti360/scene-1820_2020-medium-01/20261122/attempt-000",
+      "head": "il",
+      "inference_sha256": "f1d3d96f4be7050304918739e2756a8ee2b6839dafbbdb4387e0abb2402e11a9",
+      "max_transform_error_m": 1.5888218580782548e-14,
+      "max_transform_yaw_error_rad": 1.176836406102666e-14,
+      "official_metrics_sha256": "a57996e94d54c765644e671ff295dfb8613591ce27821ce04e4d5795f69fe772",
+      "reconstruction": "kitti360/scene-1820_2020",
+      "scenario": "kitti360/scene-1820_2020-medium-01",
+      "seed": 20261122,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.7647058823529411,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "046e448ff5cfb620bcb0e72c4469285a2fb7257502a3c8ff2af4b24a80e21f64",
+      "decisions": 75,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-04/il/eval/episodes/nuscenes/scene-0064-hard-00/20261122/attempt-000",
+      "head": "il",
+      "inference_sha256": "8060830c8d73970c6fa8444d7612353d72b5f22c1f43e6c7892f80f113a2ba3f",
+      "max_transform_error_m": 1.4238583238573986e-14,
+      "max_transform_yaw_error_rad": 1.942890293094024e-15,
+      "official_metrics_sha256": "cd392c7d838c8c3693a5f05dddf9a85c6906c1b08ee09b3453efc699708b90e5",
+      "reconstruction": "nuscenes/scene-0064",
+      "scenario": "nuscenes/scene-0064-hard-00",
+      "seed": 20261122,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0118577075098814,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "27e40b7f3e21d2fde9bc03d433482b847cf9906bee7934414a4bd1bf04b64e61",
+      "decisions": 51,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-14/il/eval/episodes/pandaset/scene-038-easy-00/20261122/attempt-000",
+      "head": "il",
+      "inference_sha256": "58b741f85f8e41e8e5d1294141a7e7b244ce611602f09b5f09d77e80e1b15497",
+      "max_transform_error_m": 1.4212589332811784e-14,
+      "max_transform_yaw_error_rad": 3.122502256758253e-16,
+      "official_metrics_sha256": "b440d6e44efe6655ff21ca97d986e0de5d7caab8801a409e95bde6a19106eea6",
+      "reconstruction": "pandaset/scene-038",
+      "scenario": "pandaset/scene-038-easy-00",
+      "seed": 20261122,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.36982004292554066,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "b9354859ab1119778101dd317539d5aa1abb7962502d4e7e301cffc740ba810f",
+      "decisions": 38,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-02/il/eval/episodes/waymo/scene-130854534658-hard-00/20261122/attempt-000",
+      "head": "il",
+      "inference_sha256": "08756245a04bff778da6518464cd7b8f019686dec550a4c142745e6b7bc7526c",
+      "max_transform_error_m": 3.972054645195637e-15,
+      "max_transform_yaw_error_rad": 9.992007221626409e-15,
+      "official_metrics_sha256": "d83897f46055fb621d5c5ba62a4a152ad2a755e5784ddb6aad781b205d7ccfc4",
+      "reconstruction": "waymo/scene-130854534658",
+      "scenario": "waymo/scene-130854534658-hard-00",
+      "seed": 20261122,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.06114671022322737,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "cac637ce09a617d1fd834554d9d9102b991aa3a7446ea148b28a2a2a371fa6c8",
+      "decisions": 16,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-00/il/eval/episodes/kitti360/scene-2800_3000-hard-00/20261123/attempt-000",
+      "head": "il",
+      "inference_sha256": "e1f1c1214a793e2449eb4261236b80fb7c2bc611f8dd50865714c1c6b7ec203d",
+      "max_transform_error_m": 1.790180836524724e-15,
+      "max_transform_yaw_error_rad": 1.429412144204889e-15,
+      "official_metrics_sha256": "73efe7619f99713cca07a1eb7b9121c4bb66661da1a68a2cf64a6b48803dbf6c",
+      "reconstruction": "kitti360/scene-2800_3000",
+      "scenario": "kitti360/scene-2800_3000-hard-00",
+      "seed": 20261123,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.17256141737469538,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "565128bde4dfad4ade3cb367fa5662155dcad6efbc4464de752a37491ad72ecd",
+      "decisions": 22,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-10/il/eval/episodes/nuscenes/scene-0138-extreme-00/20261123/attempt-000",
+      "head": "il",
+      "inference_sha256": "7a65af1e66d9851e12b7a13f0dd618daa19c415cdcab3549872937bcd6e4bc55",
+      "max_transform_error_m": 3.5596458096434965e-15,
+      "max_transform_yaw_error_rad": 5.023759186428833e-15,
+      "official_metrics_sha256": "247dcef16caec5aaae37e2fdbfee6f1d6cfa52075da7d5d796a5f3b910421968",
+      "reconstruction": "nuscenes/scene-0138",
+      "scenario": "nuscenes/scene-0138-extreme-00",
+      "seed": 20261123,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0294246815985946,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "71f6349cb0258bc8c48e4e255ba9320c64c84124256c37dbb9346d1eca4c40d5",
+      "decisions": 34,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-12/il/eval/episodes/pandaset/scene-039-easy-00/20261123/attempt-000",
+      "head": "il",
+      "inference_sha256": "e15a0f3367089392f08251822dd8ad4dd88e0b8379b57c546597425dda034e4a",
+      "max_transform_error_m": 1.4217791915866692e-14,
+      "max_transform_yaw_error_rad": 3.5388358909926865e-16,
+      "official_metrics_sha256": "793c1fc7f8e9583d9c00d61bafb41e6f3a774be3abcaa269dfb78c541a5b0f58",
+      "reconstruction": "pandaset/scene-039",
+      "scenario": "pandaset/scene-039-easy-00",
+      "seed": 20261123,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0061331226248258,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "e38ef90df4eff6338541eebc8052e0627a90cda135b443927d2bb3034c6c22b3",
+      "decisions": 101,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-06/il/eval/episodes/waymo/scene-132384196576-medium-00/20261123/attempt-000",
+      "head": "il",
+      "inference_sha256": "304e84c901b544d7da90cd8c5b00e360d210f3fd94151f2aee55fe2766f43687",
+      "max_transform_error_m": 3.1776437161565096e-14,
+      "max_transform_yaw_error_rad": 1.0325074129013956e-14,
+      "official_metrics_sha256": "bb03ee21fed49ae5f7763d57e5266e1578e24c5ce71a181d6fa6357527212331",
+      "reconstruction": "waymo/scene-132384196576",
+      "scenario": "waymo/scene-132384196576-medium-00",
+      "seed": 20261123,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.5393705393705394,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "98f9434569aa59df4ed9b6293cb89fc1f1df9d50a494f467f397977bd9c96833",
+      "decisions": 54,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-09/rl/eval/episodes/kitti360/scene-1820_2020-easy-00/20261121/attempt-000",
+      "head": "rl",
+      "inference_sha256": "cf17c8790fa31cafef1e309e6229afdb0924e94683bb0914c4286198714ce200",
+      "max_transform_error_m": 1.0048591735576161e-14,
+      "max_transform_yaw_error_rad": 5.995204332975845e-15,
+      "official_metrics_sha256": "e73f3d0dff87d9d5b94baac33feda12edee70125c5956de6ca0b441f285d0442",
+      "reconstruction": "kitti360/scene-1820_2020",
+      "scenario": "kitti360/scene-1820_2020-easy-00",
+      "seed": 20261121,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.003734827264239,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "1df36825d0b38c7630e7216d4f4be810b216677a31bf3e3592147d1ecb9feb32",
+      "decisions": 46,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-07/rl/eval/episodes/nuscenes/scene-0064-easy-00/20261121/attempt-000",
+      "head": "rl",
+      "inference_sha256": "3d8d4bddbae5f0a50b1acf91f1b714468126a255bb562d4cbc8ffe5bc097e51a",
+      "max_transform_error_m": 1.4238583238573986e-14,
+      "max_transform_yaw_error_rad": 3.1086244689504383e-15,
+      "official_metrics_sha256": "c86514fd174ff4ae285cc49439e236865d4b09315264d838210d1204d5a9d84b",
+      "reconstruction": "nuscenes/scene-0064",
+      "scenario": "nuscenes/scene-0064-easy-00",
+      "seed": 20261121,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.8748353096179183,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "6e95487a45d32fde06fc457ee7dfa61c32bc778f801b1d141b41bce7b208d6c3",
+      "decisions": 94,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-01/rl/eval/episodes/pandaset/scene-034-medium-01/20261121/attempt-000",
+      "head": "rl",
+      "inference_sha256": "65e7fbc729fb310c279ab094e523d288242b88891a30af8728fd20133aa51226",
+      "max_transform_error_m": 1.4238583238573986e-14,
+      "max_transform_yaw_error_rad": 1.3766765505351941e-14,
+      "official_metrics_sha256": "465b0fa144b50eee2474bb1f8b63d1b18ffb76fc4169e7a24c87ccc1225a71a8",
+      "reconstruction": "pandaset/scene-034",
+      "scenario": "pandaset/scene-034-medium-01",
+      "seed": 20261121,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.005507760935864,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "8ff32bc7017ae8e0dad5dbd697bc5e1b713485e719486e23e703c77155ce2b19",
+      "decisions": 78,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-09/rl/eval/episodes/waymo/scene-113792265837-hard-00/20261121/attempt-000",
+      "head": "rl",
+      "inference_sha256": "16e8df7132fcdabf38569f2ec35ecfc6fc2f6e578f40746507d34e27215f2586",
+      "max_transform_error_m": 2.929642751054232e-14,
+      "max_transform_yaw_error_rad": 1.567634910770721e-13,
+      "official_metrics_sha256": "4fc69860460efadbd616a0b72a9fd8f7dc5a7d019f2aeb2e02c59e8694236909",
+      "reconstruction": "waymo/scene-113792265837",
+      "scenario": "waymo/scene-113792265837-hard-00",
+      "seed": 20261121,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.061439133604082055,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "5a224d5ace1e163e191a9ae6bcbe4f6797bbc354995215d5e6ff117689c46a3d",
+      "decisions": 22,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-11/rl/eval/episodes/kitti360/scene-2510_2710-hard-00/20261122/attempt-000",
+      "head": "rl",
+      "inference_sha256": "a3ffe8f4c08429875e58c25bc8d9e013bcd19d641ee2523e09b2d4fdee89c453",
+      "max_transform_error_m": 1.7798229048217483e-15,
+      "max_transform_yaw_error_rad": 5.273559366969494e-16,
+      "official_metrics_sha256": "e04caa0311581b0e470322e53e57d365c910c0f435156c23a2ae5bdfdd7bf373",
+      "reconstruction": "kitti360/scene-2510_2710",
+      "scenario": "kitti360/scene-2510_2710-hard-00",
+      "seed": 20261122,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0029892514151244,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "a0ab7f2a11ad1cd665d4ab4f490209c6c7f37528dd619e0d5e14125dbef5211f",
+      "decisions": 102,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-09/rl/eval/episodes/nuscenes/scene-0071-medium-01/20261122/attempt-000",
+      "head": "rl",
+      "inference_sha256": "d3dd68de6a03d976b639db688c0668d904189097475de20d73ccff2b46b2f36e",
+      "max_transform_error_m": 1.432144669219779e-14,
+      "max_transform_yaw_error_rad": 7.109868249699502e-13,
+      "official_metrics_sha256": "73869e7510fc49bc2fd1bfabc1f62bf72e1bb598694cca8d1348aadc74368b1a",
+      "reconstruction": "nuscenes/scene-0071",
+      "scenario": "nuscenes/scene-0071-medium-01",
+      "seed": 20261122,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0048309178743962,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "6b989521477b36e3c7fcdecedaa71f02e89e7889a8a26bd7fbcb8f15c95c6c05",
+      "decisions": 56,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-11/rl/eval/episodes/pandaset/scene-038-medium-01/20261122/attempt-000",
+      "head": "rl",
+      "inference_sha256": "694de3525c6ca36322d2a85f8fb7325eb8176547c4eb4e6aaf32761471118a1b",
+      "max_transform_error_m": 1.4217791915866692e-14,
+      "max_transform_yaw_error_rad": 4.0245584642661925e-16,
+      "official_metrics_sha256": "4cd9069c5472d9bb2be65e753c9630c2c3cb916e896ad928e88c47302e3492d0",
+      "reconstruction": "pandaset/scene-038",
+      "scenario": "pandaset/scene-038-medium-01",
+      "seed": 20261122,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.0009471113105028,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "acf4f5e6bbc2ea290d02de2f46e8bda2b2cd4841e851c398bb59ccc1ffd696ac",
+      "decisions": 136,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-07/rl/eval/episodes/waymo/scene-131421903137-medium-00/20261122/attempt-000",
+      "head": "rl",
+      "inference_sha256": "9d44e0fa2dba220cf605a286c2502160ae7f02e66a017a33c8799c186cd47b63",
+      "max_transform_error_m": 2.0097183471152322e-14,
+      "max_transform_yaw_error_rad": 1.110334046927619e-12,
+      "official_metrics_sha256": "7ba93351b84cb4b9d5d63ecc6f79f7c5167397d5f814a658ecb5726ee03787dc",
+      "reconstruction": "waymo/scene-131421903137",
+      "scenario": "waymo/scene-131421903137-medium-00",
+      "seed": 20261122,
+      "terminal": "goal"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.07386130488305293,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "eaacd1737dfa8fc416829447418a035c5c971ce519da98d0fd6764030b50564b",
+      "decisions": 19,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-03/rl/eval/episodes/kitti360/scene-3200_3400-hard-00/20261123/attempt-000",
+      "head": "rl",
+      "inference_sha256": "272eec219c8eafc74a7ffe621dc46bff12c47e0164bb3c266aca5811e6242b07",
+      "max_transform_error_m": 3.66205343881779e-15,
+      "max_transform_yaw_error_rad": 9.43689570931383e-16,
+      "official_metrics_sha256": "4300749ab47a7fe0a7fb9e812f054615bc75cea8e13a44b9f024302b947d0b43",
+      "reconstruction": "kitti360/scene-3200_3400",
+      "scenario": "kitti360/scene-3200_3400-hard-00",
+      "seed": 20261123,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.254641038278298,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "72b49b072f66fa96b1eca48f868a688f6bfc9d70b4c4bbba79ac16b21d6aca85",
+      "decisions": 160,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-05/rl/eval/episodes/nuscenes/scene-0166-medium-00/20261123/attempt-000",
+      "head": "rl",
+      "inference_sha256": "2126110449c7baf957b466e74d90098c3b068eeabc329cfdb90d767aa3138e27",
+      "max_transform_error_m": 7.106294666405892e-15,
+      "max_transform_yaw_error_rad": 3.1044056214568627e-12,
+      "official_metrics_sha256": "c82cbee0a43c05a9048366ffd036657519ca3eefa5ac25c2dc9674ae06168da3",
+      "reconstruction": "nuscenes/scene-0166",
+      "scenario": "nuscenes/scene-0166-medium-00",
+      "seed": 20261123,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": true,
+        "route_completion": 0.2916117698726394,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "433d18eec1b3d23bf831ef6e6d2498e4e3b5cdd7918744b9fd8c5231702a0c30",
+      "decisions": 30,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-00/rank-05/rl/eval/episodes/pandaset/scene-039-medium-00/20261123/attempt-000",
+      "head": "rl",
+      "inference_sha256": "7ce575938fabcde1325c471bbd07f7ce814b8c3a1d1bde2b583b47a034ca12b6",
+      "max_transform_error_m": 7.119291619286993e-15,
+      "max_transform_yaw_error_rad": 4.440892098500626e-16,
+      "official_metrics_sha256": "d9f87a647932ed089cec532496784787464ff1f31d372ab2868cea6f95358e3d",
+      "reconstruction": "pandaset/scene-039",
+      "scenario": "pandaset/scene-039-medium-00",
+      "seed": 20261123,
+      "terminal": "contact"
+    },
+    {
+      "complete": {
+        "collision": false,
+        "route_completion": 1.009085833206436,
+        "terminated": true,
+        "truncated": false
+      },
+      "data_sha256": "f50a36c0c0697321d76c82a8ee248a4e687ed0259aab944f1720dce100b20532",
+      "decisions": 134,
+      "episode": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/hugsim-full/part-01/rank-03/rl/eval/episodes/waymo/scene-140045460035-medium-00/20261123/attempt-000",
+      "head": "rl",
+      "inference_sha256": "14338ecb60d61adc02d583753e9755efa231b1de4a181f91011cf368a9586385",
+      "max_transform_error_m": 2.929642751054232e-14,
+      "max_transform_yaw_error_rad": 4.3711700925541663e-11,
+      "official_metrics_sha256": "7c63d211d813ddba8cedd5ddda56cf64aa4850f933fc9bf273407e374004c4de",
+      "reconstruction": "waymo/scene-140045460035",
+      "scenario": "waymo/scene-140045460035-medium-00",
+      "seed": 20261123,
+      "terminal": "goal"
+    }
+  ],
+  "requested": 24,
+  "verified": 24
+}

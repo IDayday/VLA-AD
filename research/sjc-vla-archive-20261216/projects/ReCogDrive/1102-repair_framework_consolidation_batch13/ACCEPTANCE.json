@@ -1,0 +1,628 @@
+{
+  "status": "PASS_B13_FINAL_USER_SCOPE_SCIENCE_AND_REBUILT_DELIVERY",
+  "time": "2026-11-04T20:58:39.200607+00:00",
+  "current_compute_scope": {
+    "status": "PASS_B13_CURRENT_COMPUTE_SCOPE_COMPLETE",
+    "time": "2026-11-04T20:58:38.264610+00:00",
+    "accepted_scientific_receipts": [
+      {
+        "requirement": "source_initializations",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage0_sources/INITIALIZATIONS.json",
+          "sha256": "a055202786948c709307d0b92572c4a162e20d3331ece5e0e3b583930648d844"
+        },
+        "status": "PASS_B13_DECLARED_MAIN_INITIALIZATIONS"
+      },
+      {
+        "requirement": "source_native_replay",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage0_sources/V1_REPLAY_GATE.json",
+          "sha256": "31f96a66720915d92bf1425f16405b45ffaaffc09c64492406ff41f5b5c57269"
+        },
+        "status": "PASS_B13_V1_ORIGINAL_G_EXPERT_TEACHER_REPLAY"
+      },
+      {
+        "requirement": "course_two_by_three_seeds",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/THREE_SEED_ACCEPTANCE.json",
+          "sha256": "4baa6841f1d0b26066bd51f7c632d4696107f26c0197f5bf065f2654bd349124"
+        },
+        "status": "PASS_B13_V1_THREE_SEED_REPRODUCIBLE_COURSES"
+      },
+      {
+        "requirement": "three_doses_three_seeds",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/ACCEPTANCE.json",
+          "sha256": "98f282fc60d22c9aac0377e5b27979a5059767024be75bfc6a66e9b118dd813e"
+        },
+        "status": "PASS_B13_CLEAN_MAIN_WORKFLOW_THREE_DOSES_THREE_SEEDS"
+      },
+      {
+        "requirement": "historical_matched_frontend",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_ablations/FINAL_ACCEPTANCE.json",
+          "sha256": "0c48f2b5150cfb2a34af5d96eb62d01e78726293e0dfdc56b0e5e209d6249fa6"
+        },
+        "status": "PASS_B13_ALL_FRONTEND_BEHAVIOR_AND_END_TO_END_DELIVERY"
+      },
+      {
+        "requirement": "native_corrected_space",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3d_native_core_space_v1/FINAL_ACCEPTANCE.json",
+          "sha256": "2838c2fdaa9a76c50aeb3d664c8295f5901ff9ab81b61919c45ed0ae76d7f67e"
+        },
+        "status": "PASS_B13_NATIVE_CORE_SPACE_FULL_END_TO_END_CONTROLS"
+      },
+      {
+        "requirement": "native_light_vs_three_step",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/ACCEPTANCE.json",
+          "sha256": "063289c144103b1a11aa79ccbd332876ad20fd52f7e1e66b71d0d1aecac095f3"
+        },
+        "status": "PASS_B13_MATCHED_LIGHT_CONTROL_FULL_THREE_SEEDS"
+      },
+      {
+        "requirement": "native_light_strict_raw_cost",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/deployment_serial_v2/formal/RL_LIGHT_K8_L15/ACCEPTANCE.json",
+          "sha256": "6eb4e8b9885acc5f798c2fab1254a2e07b82a97daf1c32778fcfa27db3e587ef"
+        },
+        "status": "PASS_B13_RAW_END_TO_END_AND_TRUE_PDMS"
+      },
+      {
+        "requirement": "IL_v2_full_repeated",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/workflow/FINAL_ACCEPTANCE.json",
+          "sha256": "c51add02bebb0bfdde4f1feac330bfc5d374b34e3817361236b2d173a1f7e65a"
+        },
+        "status": "PASS_B13_IL_MATCHED_WORKFLOW_REPEATED_FULL_EVALUATION"
+      },
+      {
+        "requirement": "IL_v2_K10_official_replay",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/workflow/official_aggregation_replay/ACCEPTANCE.json",
+          "sha256": "d6186519edc323841e909cd9c0478ab34c1a3d8f9b68fd4bceb4e1fd96a7175c"
+        },
+        "status": "PASS_B13_IL_FULL_SELECTED_POLICY_STOCK_OFFICIAL_REPLAY"
+      },
+      {
+        "requirement": "IL_v2_K10_two_stage",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/navhard_transfer/ACCEPTANCE.json",
+          "sha256": "f248cb5f4024d5c1bd6cf1a7176a86d02ffd3fd43f55034a96f544c59719875b"
+        },
+        "status": "PASS_B13_IL_COMPLETE_FROZEN_METHOD_TWO_STAGE_TRANSFER"
+      },
+      {
+        "requirement": "IL_v2_K8_official_replay",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/workflow/official_aggregation_replay_user_K8_v1/ACCEPTANCE.json",
+          "sha256": "3f8d76927eeb98cd450eaea5fef45d2d2b97dc61a6b6c4674f65a65c29d8d164"
+        },
+        "status": "PASS_B13_IL_FULL_SELECTED_POLICY_STOCK_OFFICIAL_REPLAY"
+      },
+      {
+        "requirement": "IL_v2_K8_two_stage",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/navhard_transfer_user_K8_v1/ACCEPTANCE.json",
+          "sha256": "bf2f75def5bd27724d3f8d0396b5f53cfe40600184d91fd1408d5910d0255131"
+        },
+        "status": "PASS_B13_IL_COMPLETE_FROZEN_METHOD_TWO_STAGE_TRANSFER"
+      },
+      {
+        "requirement": "synthetic_RL_five_full_budgets",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage5_synthetic_rl/BUDGET_ACCEPTANCE.json",
+          "sha256": "5cd6d26656e359f463f6f0d1fea743187142515546fc477ffd9c99fb35d1eef5"
+        },
+        "status": "PASS_B13_FIVE_RL_COURSES_FULL_BUDGET_RANKS_AND_SAMPLING"
+      },
+      {
+        "requirement": "synthetic_RL_selected_Base",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage5_synthetic_rl/SELECTED_BASE_ACCEPTANCE.json",
+          "sha256": "cedea18e21717ec8fb136ec179cda51ee014b3c00042ab5c06d5b263c0d9328f"
+        },
+        "status": "PASS_B13_FULL_SELECTED_CONTINUED_RL_BASE"
+      },
+      {
+        "requirement": "synthetic_RL_expanded_rebuild",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage6_repair_after_synthetic_rl/mixed_v1/workflow/ACCEPTANCE.json",
+          "sha256": "5eb014304746b33c06bcf57691ad660c53371293286ae568b92063e4f4135945"
+        },
+        "status": "PASS_B13_EXPANDED_SYNTHETIC_RL_AND_REPAIR_WORKFLOW"
+      },
+      {
+        "requirement": "synthetic_RL_expanded_numeric",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage6_repair_after_synthetic_rl/mixed_v1/workflow/FINAL_NUMERIC_AUDIT.json",
+          "sha256": "978a3f22d2434c31b79c59d5cd63baa78045e9d227e1af1832372e08ea9a66d3"
+        },
+        "status": "PASS_B13_MIXED_THREE_MODELS_12_POPULATIONS_INDEPENDENTLY_RECOMPUTED"
+      },
+      {
+        "requirement": "formal_core_raw_deployment",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage7_deployment/CORE_ACCEPTANCE.json",
+          "sha256": "c5547ee45c1f4d042903933be4affa0dc149e70ab015a5e287c09518781c928e"
+        },
+        "status": "PASS_B13_FROZEN_CORE_RAW_PERFORMANCE"
+      },
+      {
+        "requirement": "RL_v1_largeK_full_repeats",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/RL_v1/run_v1/workflow/FINAL_ACCEPTANCE.json",
+          "sha256": "6dd5a0c67ba1cf13191fa1153fc30fcb0a1216616541836ab104293592db74fa"
+        },
+        "status": "PASS_B13_MULTIK_TWO_K_COMPLETE_REPEATED_WORKFLOWS"
+      },
+      {
+        "requirement": "RL_v1_highest_raw_cost",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/RL_v1/deployment_highest_v3/ACCEPTANCE.json",
+          "sha256": "511eff9dfd64b1457f7c3be416c36535af5fcc1994e169a00a85896db58edea3"
+        },
+        "status": "PASS_B13_HIGHEST_MULTIK_RAW_COST"
+      },
+      {
+        "requirement": "IL_v2_largeK_full_repeats",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/workflow/FINAL_ACCEPTANCE.json",
+          "sha256": "590466ce94ef7c57e7d80213057557a6887b8314b0d9257b45b0deabefb15191"
+        },
+        "status": "PASS_B13_MULTIK_TWO_K_COMPLETE_REPEATED_WORKFLOWS"
+      },
+      {
+        "requirement": "IL_v2_highest_raw_cost",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/deployment_highest_v3/ACCEPTANCE.json",
+          "sha256": "1d763e2c4904d638825162f46a90432ecdc28e72a5f1e9da5ed7f2b0639a5b37"
+        },
+        "status": "PASS_B13_HIGHEST_MULTIK_RAW_COST"
+      },
+      {
+        "requirement": "IL_v2_highest_largeK_two_stage",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/navhard_highest_v2/ACCEPTANCE.json",
+          "sha256": "4c186fb61fb6e5a3368552633f80b3c4da3080636c194e521deb511e6ddd9068"
+        },
+        "status": "PASS_B13_IL_COMPLETE_FROZEN_METHOD_TWO_STAGE_TRANSFER"
+      },
+      {
+        "requirement": "independent_HUGSIM_FINAL_EVALUATION_ACCEPTANCE.json",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/resources/FINAL_EVALUATION_ACCEPTANCE.json",
+          "sha256": "0148b961537a6b2df904f75d81df49bd0e66fe15964644f8f1fdc8bcfc88c38a"
+        },
+        "status": "PASS_HUGSIM_COMPLETE_EVALUATION"
+      },
+      {
+        "requirement": "independent_HUGSIM_FINAL_IL_K8_K10_COMPARISON.json",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/resources/FINAL_IL_K8_K10_COMPARISON.json",
+          "sha256": "aceaa52cba18f7557fd27b3d16d3b99db6edbe6a172c50e83e90badc8d33c2df"
+        },
+        "status": "PASS_HUGSIM_IL_K8_K10_COMPARISON"
+      },
+      {
+        "requirement": "independent_HUGSIM_FINAL_IL_K10_TUNE_REPRESENTATIVE.json",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/resources/FINAL_IL_K10_TUNE_REPRESENTATIVE.json",
+          "sha256": "07a7843713a0d85bd2935ec68bd6c8249c2ce731f5499c403baaef29f1768a07"
+        },
+        "status": "PASS_HUGSIM_IL_V2_MAIN_K10_TUNE_REPRESENTATIVE"
+      },
+      {
+        "requirement": "formal_core_logical_training_cost",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage7_deployment/OFFLINE_LOGICAL_COST_LEDGER.json",
+          "sha256": "47e89ffe954590cc2befb31756fa1455c796d5d8a109bdd06bb735944bc777eb"
+        },
+        "status": "AUDITED_B13_CORE_LOGICAL_COST_AND_REUSE_BOUNDARIES"
+      },
+      {
+        "requirement": "clean_IL_PDMS_pairs",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/pairs/FINAL_ACCEPTANCE.json",
+          "sha256": "f39cfae3bcf9b289bd00b322c88f3fd20520f32c85bfd7eed0b54041c77b5d13"
+        },
+        "status": "PASS_B13_CLEAN_IL_PDMS_PAIRING_FULL_WORKFLOW"
+      },
+      {
+        "requirement": "clean_IL_all_K_full_repeats",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/USER_GRID_FINAL_ACCEPTANCE.json",
+          "sha256": "0fe1cb1144b37255cc1f01992e5e515a06ced6614db339cf835db4f63e71bf39"
+        },
+        "status": "PASS_B13_USER_IL_V1_FINAL_GRID"
+      },
+      {
+        "requirement": "clean_IL_reporting_roles",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/REPORTING_ROLES_ACCEPTANCE.json",
+          "sha256": "46cc35bfd98e7154ed645f6d5dada3a015d37920ae4c0f8054c11e861f685302"
+        },
+        "status": "PASS_B13_USER_IL_V1_SELECTED_REPORTING_ROLES"
+      },
+      {
+        "requirement": "clean_IL_large_K_full_repeats",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/run_v1/workflow/FINAL_ACCEPTANCE.json",
+          "sha256": "73fb84f22c324ca93ddc3189e55f6f4941072891f10b53b5b0f5a73579da710c"
+        },
+        "status": "PASS_B13_MULTIK_TWO_K_COMPLETE_REPEATED_WORKFLOWS"
+      },
+      {
+        "requirement": "clean_IL_highest_large_K_raw_cost",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v1/deployment_highest_v3/ACCEPTANCE.json",
+          "sha256": "6f3e1bee7c10422b9e17f06c18c38ccfe302a71e85be493513c8dbbcd877697e"
+        },
+        "status": "PASS_B13_HIGHEST_MULTIK_RAW_COST"
+      },
+      {
+        "requirement": "conditional_IL_E2E_resolution",
+        "source": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage9_il_pdms_ablations/CONDITIONAL_CLOSEOUT.json",
+          "sha256": "876d3e1cdf1b41cf0d3513a531259dd89564879b2ba852cf6f356d6d21065172"
+        },
+        "status": "PASS_B13_IL_V1_E2E_ABLATIONS_NOT_TRIGGERED"
+      }
+    ],
+    "pending": [],
+    "IL_v2_final_reporting_roles": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/resources/CURRENT_IL_V2_REPORTING_SELECTION.json",
+      "sha256": "23538a6e283f1dc79b3a22ce703daa20563494490cab6f3474e8c075dd24248c"
+    },
+    "IL_v2_main_K": 10,
+    "IL_v2_main_seed": 20261028,
+    "IL_v2_two_stage": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/navhard_transfer/ACCEPTANCE.json",
+      "sha256": "f248cb5f4024d5c1bd6cf1a7176a86d02ffd3fd43f55034a96f544c59719875b"
+    },
+    "HUGSIM_main": {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/resources/FINAL_IL_K10_TUNE_REPRESENTATIVE.json",
+      "sha256": "07a7843713a0d85bd2935ec68bd6c8249c2ce731f5499c403baaef29f1768a07"
+    },
+    "original_RL_core_unchanged": true,
+    "old_E1_is_not_core": true,
+    "report_reconstruction_is_separate": true,
+    "does_not_claim_goal_complete": true,
+    "current_scope_overrides_legacy_b13_closeout": true
+  },
+  "reports": [
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage0_sources_and_protocol.html",
+        "sha256": "62a520f1d4879cad9d21c4284ce4561db5d5b2c33c2adcea10774b5b9be67749"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": []
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage1_reproducible_workflow.html",
+        "sha256": "ceea6314e2d67350b7b4803a33d9f32ea593e2a683884bd6f54ff1d395044c03"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 5,
+      "critical_numbers_checked": []
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage2_strength_and_main_results.html",
+        "sha256": "9fbbedc2eae3192d6af676f0545215d78444d527052aaa29913e2c87d13cc2fa"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": [
+        "92.4074",
+        "90.4793",
+        "20261028"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage4_epdms_transfer.html",
+        "sha256": "5ab9cb6fb21bae93244d82a46cf0f24ca1cd849ec926e3c042c7a9b5279d4c07"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 8,
+      "critical_numbers_checked": [
+        "90.5778",
+        "86.3003",
+        "38.8995",
+        "20261028",
+        "K10"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage5_synthetic_rl.html",
+        "sha256": "e0a73727e8d544e50eda81c348aea766565238e13054b1c90776b0e665dfa12e"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 7,
+      "critical_numbers_checked": []
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage3_representation_ablations.html",
+        "sha256": "45503ec834936f5a0f5d637a73d1fee781301c8dbbab253f53891b2ed91ec673"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": []
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage3b_selection_bridge.html",
+        "sha256": "76b27b8ca9a919628cea2dd5e35d4361f6961036d4ab2c2a01c40a7747004488"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 4,
+      "critical_numbers_checked": [
+        "90.5475",
+        "92.4074",
+        "严格串行"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end.html",
+        "sha256": "7baddc171d7406069b22b2ceaaa0658afbbec178e008a4fa53a558c93a44c9bd"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 4,
+      "critical_numbers_checked": []
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage3d_native_core_space.html",
+        "sha256": "66b39801962df5e52e47c84b05b3443923a5aee91b02a16ce6c15e00b0363b5f"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": [
+        "92.4074",
+        "92.3640",
+        "92.2974",
+        "INDEPENDENT_RANDOM384"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage4b_il_pdms_transfer.html",
+        "sha256": "bad2591c2ab13f763d700da992b7bd694f71113b46a9dc9dfba1e73b4217adb1"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": [
+        "91.7003",
+        "91.7397",
+        "K16",
+        "K32"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage6_repair_after_synthetic_rl.html",
+        "sha256": "ceb7be56fef4178f44ff4fadca3501ca0a2bfbea614aa1b093620ac9df487013"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": [
+        "92.0021",
+        "6522",
+        "92.4074"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage8_multi_expert_capacity.html",
+        "sha256": "784aa1586bbd94ab1b6728324fb98b4f0ec7b0bfbaae8371823973c6e996fc4e"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": [
+        "92.7577",
+        "90.9863",
+        "TRAIN",
+        "TUNE",
+        "TEST",
+        "实际额外成本"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage7_deployment_cost.html",
+        "sha256": "a0a6d9b75a3255b78d644f438cd45e20e14be6452b7c9140e2c321eeda71e78b"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": [
+        "549.93",
+        "483.85",
+        "PPU-ZW810E",
+        "128",
+        "峰值预留"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage7_final_summary.html",
+        "sha256": "e9e3d7fe9356688682cef9617bc9564891e5931dd4929f37b0f14ceac9ffcf76"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 7,
+      "critical_numbers_checked": [
+        "92.4074",
+        "90.5778",
+        "38.8995",
+        "91.7003"
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/mnt/workspace/ReCogDrive/doc/work-output/1104-hugsim_core_workflow_evaluation/hugsim_core_workflow.html",
+        "sha256": "19634f02d82bda38bb36370c9c3144652aad282cb25ca28d21ca9520c0977f30"
+      },
+      "HTML_validation": {
+        "unique_ids": true,
+        "all_TOC_targets_present": true,
+        "self_contained": true,
+        "no_download_controls": true
+      },
+      "local_navigation_targets_checked": 6,
+      "critical_numbers_checked": [
+        "17.8245",
+        "23.4644",
+        "11.6899",
+        "19.0570",
+        "20261028",
+        "26160",
+        "HD-score"
+      ]
+    }
+  ],
+  "report_replacement_ledger": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/report_rebuild_final_v2/REPORT_REPLACEMENT_LEDGER.json",
+    "sha256": "cf472a7368344fba9ca6ce95678fd79186af2989096059970f25687937007453"
+  },
+  "IL_v2_main": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/resources/CURRENT_IL_V2_REPORTING_SELECTION.json",
+    "sha256": "23538a6e283f1dc79b3a22ce703daa20563494490cab6f3474e8c075dd24248c"
+  },
+  "IL_v1_main": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/MAIN_SELECTION.json",
+    "sha256": "37c43ff899428d0a47ed6b6ef738e4fe90f7e20181c08607146151a3866916cf"
+  },
+  "IL_v1_observed_competitor": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/workflow/USER_COMPETITOR_SELECTION.json",
+    "sha256": "7a690c0420b2d08eee50b78e1a9c12b260cd73aefc01b06c4d124ca553fb8fe0"
+  },
+  "IL_v1_highest_observation": 91.73969335567216,
+  "IL_v1_conditional_E2E_triggered": false,
+  "independent_HUGSIM": {
+    "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/resources/FINAL_REPORT_DELIVERY.json",
+    "sha256": "143c30ac49734f6000c9a9822f3a5f88761660dffcdeed687acd38eba373a361"
+  },
+  "K32_extra_preparation_cost": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/resources/K32_A_PREPARATION_EXTRA_COST_FINAL.json",
+    "sha256": "1adc6413ba1f6f6f9b79e29d59c65399d961dab8969f962de299d189b8bdb1fa"
+  },
+  "authorized_node_snapshot": [
+    {
+      "pod": "dlc1lmkqvfbiz3p7-master-0",
+      "status": "READY_IDLE",
+      "task": null,
+      "heartbeat_age_seconds": 48.85472
+    },
+    {
+      "pod": "dlc1ooga2zq8x5wx-master-0",
+      "status": "READY_IDLE",
+      "task": null,
+      "heartbeat_age_seconds": 25.81147
+    },
+    {
+      "pod": "dlcolygwbt7qr6eg-master-0",
+      "status": "READY_IDLE",
+      "task": null,
+      "heartbeat_age_seconds": 11.079001
+    },
+    {
+      "pod": "dlcrxtlhnu3meza6-master-0",
+      "status": "READY_IDLE",
+      "task": null,
+      "heartbeat_age_seconds": 5.903287
+    },
+    {
+      "pod": "dlcg0b217zbpjr8j-master-0",
+      "status": "READY_IDLE",
+      "task": null,
+      "heartbeat_age_seconds": 23.455019
+    },
+    {
+      "pod": "dlcjm5s0badnid9v-master-0",
+      "status": "READY_IDLE",
+      "task": null,
+      "heartbeat_age_seconds": 45.035292
+    }
+  ],
+  "instances_residents_and_shared_queue_retained": true,
+  "no_other_research_directions_started": true,
+  "old_E1_not_used_as_formal_main": true,
+  "TEST_has_been_repeatedly_observed_and_is_not_new_blind_evaluation": true
+}

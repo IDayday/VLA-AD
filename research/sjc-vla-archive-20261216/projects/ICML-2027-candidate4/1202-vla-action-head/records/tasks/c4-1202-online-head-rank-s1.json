@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "c4-1202-online-head-rank-s1",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T19:24:49.126173+00:00",
+  "submitted_ns": 1796239489126190260,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "bash",
+    "src/online_levels_run.sh",
+    "full",
+    "head-rank",
+    "1"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 80,
+    "memory_gb": 300.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-online-16gate"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_train.py": "78e3372fac77cf83fc171e3e90450b5f14f32f357cc44ff4894d8c13d34348c7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_16gate.py": "ba76f7d6a694517defb82ef74ada04fcfcbb4640585efdac8dfefb38b2fe3de7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_run.sh": "1a16ede43e12283716c187b5faa6a8eec859397111199c0e8f85c7540cb31e4d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/online-levels-scaling.md": "fd724e1703e89fdfac3a6c57920280323b9d5783de657fb363e2c6868c3883d1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/lora_vlm_online_levels_gate/paired-s1.json": "db2a3c69705f80db1ad8c877dde6c5f858a3e650cc2bf20a2e33dd43f70122a2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_16gate.sh": "6e1461ed8d7563fba5028be743a6e8c7d0e7cd41114666bc77e6025cbb84bb2d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm.py": "8f0bec7c02cafa4bcddb115d73497bd958cab2c2cad9cbc9c2e085fa4c65df0b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_loss.py": "a405ff588256c7c8779801b4b2d7742bf116698df4814ab8abea70f9c3d2da2c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_train.py": "3c04bf74b2f48bb5313299659c9431acb779b83fd7b0afcc6db7a918cc0491f5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/lora_vlm_online_levels_inputs/complete.json": "08065946281b8ea8ad5d597c6d2144d6448a47e087706e71fc751331a2dd851c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/records/online-levels-cpu-gate.json": "b2429f8b01276c271af970ea147e498626f14f4606ed494fac9ce29966766aa0",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/direct_actor.py": "1cce44d887bddece9bd9b600978bb4a3c763f5f42fab0e96f2663d99d2428593",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous.py": "2aaf878170f53ace8d21c16d6d039f720497a23c5757b148ca01eab0df32733b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/raw_vlm.py": "aaba397b173b8316daaf444feb3ec43c0239b3442bdf71494a50aeb9bbd665aa",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/lora_vlm_online_levels_16gate/selection.json": "278c847505052345ff989efee2f4ad157a19a10ab524f27d162bb8e9f46e2606",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_inputs.py": "578683399b5c743b349e4a03bbfce214cd92ca6b0e234f50ebc815db247edc8b"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,10 @@
+\paragraph{A single lead vehicle.}
+Suppose the lead vehicle's shape is known and its longitudinal gap $g$ is hidden. Assume each world--action pair has a known threshold $\tau_{wa}$ such that its foreground contact is $F_{wa}(g)=1[g\leq\tau_{wa}]$. Empty and universal contact sets are allowed. Each action still has an arbitrary private failure bit. The local comparator allows an independent gap per action, preserving every feasible column.
+
+\textbf{Proposition 1.} A shared online tester can recover the full table in at most
+\[
+ A+\left\lceil\log_2\!\big(1+A(W-1)\big)\right\rceil
+\]
+queries. First test the easiest world (smallest threshold) of each action. A failure there certifies an all-failure column. A pass fixes its private bit to zero. The remaining tests on actions that passed now compare the \emph{same} gap against known thresholds. With $K$ distinct unresolved thresholds, ordered bisection needs at most $\lceil\log_2(K+1)\rceil$ additional tests.
+
+If $\tau_{wa}=\tau_w$ in every action, with $W$ distinct values, $K\le W-1$. On a realizable single-lane family with six worlds and eight distinct trajectories, the exact worst-case online costs are \textbf{11 shared versus 24 local queries}. A second separation holds for selecting an action. On a target where every action has the same nontrivial failure count and the highest-priority action is already optimal, its minimum winner certificate costs \textbf{one versus eight}. Sharing can therefore make a decision easier to prove even with zero opportunity to improve it. Appendix~\ref{app:singlelead} gives physical trajectories, matching lower bounds and the limits of the threshold condition. A separate multi-gate family attains a larger hindsight separation of $1$ versus $1+W(A-1)$.

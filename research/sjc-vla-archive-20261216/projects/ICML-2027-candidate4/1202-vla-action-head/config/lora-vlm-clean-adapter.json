@@ -1,0 +1,27 @@
+{
+  "epochs": 2,
+  "pairs_per_rank": 1,
+  "load_group": 4,
+  "model_seed": 270425,
+  "exposure_seed": 270431,
+  "adapter": {
+    "rank": 8,
+    "alpha": 8.0,
+    "blocks": 1,
+    "include_o": false
+  },
+  "lora_lr": 8e-05,
+  "actor_lr": 2e-05,
+  "weight_decay": 0.015,
+  "clip": 5.0,
+  "objective": {
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.0,
+    "v1_weight": 0.5,
+    "pair_weight": 0.2,
+    "edges": 12,
+    "local_slots": 48,
+    "projection_scale": 0.75,
+    "cross_fraction": 0.65
+  }
+}

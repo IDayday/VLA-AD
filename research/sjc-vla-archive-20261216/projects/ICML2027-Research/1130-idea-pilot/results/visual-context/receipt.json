@@ -1,0 +1,26 @@
+{
+  "source": "Qwen batch1 SDK2.0 v1-train",
+  "model_vlm_sha256": "b9de4bf448f57485fdaa45c60b1eea8e41a4b6ae82ec0cee8855a1e0301caccc",
+  "layer": -1,
+  "position": "last_cache_token",
+  "source_dtype": "bfloat16",
+  "source_shape": [
+    103288,
+    2560
+  ],
+  "source_files": 1614,
+  "seed": 20261201,
+  "fit_role": "TRAIN proxy via feedback_data.session_roles across complete TRAIN sessions",
+  "fit_population": 23327,
+  "fit_count": 8192,
+  "components": 128,
+  "method": "centered PCA randomized iterated_power=3",
+  "explained_variance_ratio_sum": 0.9112033603014424,
+  "counts": {
+    "TRAIN": 85813,
+    "TUNE": 17475,
+    "TEST": 0
+  },
+  "test_status": "missing source hidden tensors: all 190 v1-test shards lack them; no TEST.npz written",
+  "elapsed_s": 114.59470200538635
+}

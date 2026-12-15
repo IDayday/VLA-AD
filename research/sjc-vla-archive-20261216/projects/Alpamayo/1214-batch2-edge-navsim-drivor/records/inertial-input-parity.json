@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "cache_fields": {
+    "prepare_ego.py": [
+      "ego_state",
+      "log_name",
+      "scene_type",
+      "timepoint"
+    ],
+    "navhard_runner.py": [
+      "ego_state",
+      "log_name",
+      "timepoint"
+    ]
+  },
+  "navhard_past_input_links": 2956,
+  "model_inputs": [
+    "current ego state",
+    "timestamp",
+    "own candidate trajectories",
+    "predicted component logits",
+    "previous selected simulated trajectory"
+  ],
+  "track_selection_artifact": "selected.npz",
+  "scorer_stage": "after trajectory selection commits",
+  "navtest_smokes": [
+    "runs/inertial-smoke/g5-e10/accepted.json",
+    "runs/inertial-smoke/g2v2-e09/accepted.json"
+  ]
+}

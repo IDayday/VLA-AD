@@ -1,0 +1,32 @@
+\section{What relative progress can reveal}
+\label{sec:opportunity}
+Fix the observable history $x$ and a complete driving command $a$. The logged world supplies random quantities whose joint law is conditional on $(x,a)$. Let $D\geq0$ be the displacement of the tracked vehicle centre along the route, in metres. Let $R\geq0$ be the reference vehicle's displacement after multiplication by its raw compliance gate. The candidate has a raw gate $g\in[0,1]$ and a final gate $G\in[0,1]$. Under nonreactive traffic, the reference is shared by the candidates in each world. Reactive traffic can make the reference action-dependent.
+
+Define $d=gD$ for the first evaluator and $d=D$ for the second. In the first evaluator $G=g$. In the second, the human-trajectory filter can change $G$. Its single-trajectory progress is always one. These choices reproduce the gate-weighted, two-trajectory progress component. Other score components retain their original values throughout the following intervention.
+
+A multiplier $b>0$ specifies the desired fraction of reference progress. A second parameter $u\geq0$ specifies the reference opportunity, in metres, below which the progress requirement is waived. Thus the cutoff in the scaled comparison is $bu$. The native evaluation uses $(b,u)=(1,5)$. For $R>0$ put $Z=d/R$. At $R=0$ assign the arbitrary value zero to $Z$. The conditional mean of the progress contribution is
+\begin{equation}
+ C(b,u)=\mathbb E\!\left[G\left({\bf1}_{R\leq u}+{\bf1}_{R>u}\min(1,Z/b)\right)\mid x,a\right].
+ \label{eq:opportunity-surface}
+\end{equation}
+This comparison holds candidate and traffic trajectories fixed. It changes the interpretation of an outcome. Replacing a traffic policy can change the outcome itself.
+
+\paragraph{Aliasing under a single diagnostic.}
+Consider two deterministic outcomes with $G=g=1$ and $(R,D)=(10,7)$ and $(20,14)$ metres. For a fixed five-metre cutoff and arbitrary scaled reference $bR$, both progress curves equal one up to $b=0.7$ and $0.7/b$ thereafter. Their full native progress contributions agree. Under a fixed absolute ten-metre comparator the two contributions are $0.7$ and $1$. At $(b,u)=(1,15)$ in~\eqref{eq:opportunity-surface}, they are $1$ and $0.7$. Both situations can therefore induce the same one-dimensional relative-progress signal despite different realized distances.
+
+\paragraph{A policy-level ambiguity with a shared scene reference.}
+Two equally likely, visually indistinguishable road situations have $R=20$ and $R=40$ metres, shared by all actions within each situation. Both candidate commands satisfy every gate. In environment $P$, the relative achievements of $a$ over these situations are $(0.4,0.8)$ and those of $b$ are $(0.8,0.4)$. In environment $Q$, the assignments to $a$ and $b$ are interchanged. All four achievements exceed $5/R$. For every $b_0>0$, each action's fixed-five-metre comparison curve is therefore the same mixture of $\min(1,0.4/b_0)$ and $\min(1,0.8/b_0)$. Even the joint distribution of the two actions' relative-score vectors and the marginal distribution of reference opportunities agree between the environments. In $P$, the actual mean distances of the two actions are 20 and 16 metres. In $Q$ those values are 16 and 20. A decision rule given these relative-score observations alone has worst-case physical-distance regret at least two metres, including randomized rules. A probe at $(b_0,u)=(1,30)$ distinguishes the choices: it assigns $a,b$ values $0.9,0.7$ in $P$ and $0.7,0.9$ in $Q$. The native objective ties both actions; the ambiguity concerns a change to an absolute or opportunity-conditioned driving objective.
+
+\paragraph{Identification from two controlled quantities.}
+Write $m=\mathbb E[G\mid x,a]$, and suppose $R$ is finite and $Z$ is finite on $R>0$. Let $H(b,u)=b[m-C(b,u)]$. Substitution gives
+\begin{equation}
+ H(b,u)=\mathbb E\!\left[G(b-Z)_+\,{\bf1}_{R>u}\mid x,a\right].
+\end{equation}
+The positive-part function has right derivative ${\bf1}_{Z\leq b}$ and is one-Lipschitz. Bounded convergence gives
+\begin{equation}
+ \partial_b^+ H(b,u)=\mathbb E[G\,{\bf1}_{Z\leq b,\,R>u}\mid x,a].
+\end{equation}
+Differences across $b$ and $u$ recover the mass of rectangles for the finite measure $\mathbb E[G\,\delta_{(R,Z)}\mid x,a]$ on $R>0$. Taking $b\downarrow0$ retains zero achieved distance. With known $m$, the remaining mass at $R=0$ is determined. Its realized displacement is unconstrained. A finite grid gives integrals on its supported intervals and leaves finer detail unresolved. Worlds with $G=0$ contribute zero mass. For the second evaluator, $RZ=D$ on positive reference opportunities. In the first, $RZ=gD$, so the first moment of the weighted law gives $\mathbb E[g^2D\,{\bf1}_{R>0}\mid x,a]$. Physical evaluation must retain the original gates and metres to distinguish these cases.
+
+\paragraph{Statistical implication.}
+A direct predictor of the true conditional mean of the complete native score is already Bayes-optimal for a fixed finite action menu and that objective. The question for learning is whether privileged physical measurements and a shared description of reference opportunity improve generalization at finite sample size. Direct two-dimensional outcome-distribution training and an unconstrained multi-objective value regressor have access to the same training measurements. They provide consequential comparisons for any proposed structured decoder.

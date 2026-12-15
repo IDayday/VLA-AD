@@ -1,0 +1,35 @@
+{
+  "feedback": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/S255_LEARNED_D48_RANDOM_V1/S255_LEARNED_D48_RANDOM_C2026111603/K32/merged/v1/L0/COMPLETE.json",
+  "delta_path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/S255_LEARNED_D48_RANDOM_V1/S255_LEARNED_D48_RANDOM_C2026111603/teacher/delta.npy",
+  "name": "S255_C2026111603_S20261027",
+  "K": 32,
+  "base_family": "IL_V2",
+  "course": "DIRECT3",
+  "seed": 20261027,
+  "epochs": 4,
+  "global_batch": 2,
+  "learning_rate": 1e-05,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 1.0,
+  "workflow_root": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_learned_d48_random_directions_v1/workflow",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/S255_LEARNED_D48_RANDOM_V1/S255_LEARNED_D48_RANDOM_C2026111603/teacher/COMPLETE.json",
+  "driver_conditions": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/input_cache/COMPLETE.json",
+  "native_head_source": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/behavior_teacher/COMPLETE.json",
+  "teacher_count": 32768,
+  "view": "current front only",
+  "no_CEM": true,
+  "no_synthetic": true,
+  "source_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/MULTI_SPEC.json",
+    "sha256": "8b355275f65db20745bbbd710d94c5c5604c770b9f90aac74cb1f47a87836476"
+  },
+  "initialization": "declared native current Base G plus zero noise adapter; native DrivoR attention and six heads",
+  "ablation": "S255_LEARNED_D48_RANDOM",
+  "source_library": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_learned_d48_random_directions_v1/libraries/S255_LEARNED_D48_RANDOM_C2026111603/COMPLETE.json",
+  "construction_seed": 2026111603,
+  "engineering_DSW_only_batch_change": true,
+  "formal_configuration": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_learned_d48_random_directions_v1/configs/S255_LEARNED_D48_RANDOM_C2026111603.json"
+}

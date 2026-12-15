@@ -1,0 +1,66 @@
+{
+  "status": "PASS_EXISTING_G1_REFERENCE_IDENTITY_ONLY_NO_RETRAIN",
+  "time": "2026-11-15T04:31:36.386031+00:00",
+  "scores": {
+    "TRAIN": 93.9678673924539,
+    "TUNE": 93.54501418475849,
+    "TEST": 91.0301860830862
+  },
+  "budget_GPU_hours": 199.9400766488888,
+  "construction_PFLOPs": 2462.939168165965,
+  "source_delivery": {
+    "status": "PASS_B21_TWO_FULL_MODELS_COSTS_AND_REPORT_DELIVERED",
+    "time": "2026-11-14T02:58:51.123846+00:00",
+    "all_required_work_complete": true,
+    "report": {
+      "path": "/mnt/workspace/ReCogDrive/doc/work-output/1113-minimal_repair_workflow_cost_batch21/minimal_workflow_cost.html",
+      "sha256": "0d39b12ab5533835ee7a9158a6165c27c69146ed68c70546e1541ebfe6c671be"
+    },
+    "groups": [
+      {
+        "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/acceptance/G1_FULL_REFERENCE.json",
+        "sha256": "2238f6ec29e62a34682f038b71bf900953ebbb408b0d9561cf5b37733ce7a85b"
+      },
+      {
+        "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/acceptance/G2_INITIAL_ONLY.json",
+        "sha256": "061cf8fb3d950e5b441cfac42275acddfcbe5723bf34b7b7ac7ecd1b966d7383"
+      }
+    ],
+    "costs": {
+      "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/costs/PER_GROUP_TOTALS.json",
+      "sha256": "60bb2c391bdbf245898b42e6f107043f12da1421afb3f28afdfb4f90cbe326dc"
+    },
+    "models": {
+      "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/manifests/FINAL_MODELS.json",
+      "sha256": "205e7c9e970a443cfb2673dc1e0d8c6ca0233654808dedbbe87e1bd407004698"
+    },
+    "comparison": {
+      "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/analysis/PAIRED_COMPARISON_V1.json",
+      "sha256": "b9108363eeb63b7e7bb6365a9acd35c291f36a29ed6886ec85607377ae227715"
+    },
+    "report_audit": {
+      "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/analysis/REPORT_NUMBER_AND_LINK_AUDIT_V1.json",
+      "sha256": "0e7b46c126ca2c7a75f52edb75feedb426b8175515225436d0da636ed3c27f4f"
+    },
+    "no_training_seed_stability_claim": true,
+    "no_hardware_exact_FLOPs_claim": true,
+    "explicit_CPU_lower_bound_and_non_contiguous_cold_wall_limits": true,
+    "can_enable_prepared_K2_K3": true,
+    "does_not_stop_or_release_any_node": true,
+    "previous_delivery": {
+      "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/acceptance/FINAL_DELIVERY_V1.json",
+      "sha256": "a7b999ab02764955f723ee889d28992a50bfdf197c4893c3c3800f24aa507ba5"
+    },
+    "previous_report_snapshot": {
+      "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/analysis/final_report_raw_gate_v2/REPORT_BEFORE.html",
+      "sha256": "c0cfbaf68953d5e40a725c1ec6cf4daae674eeaa71063009324345274c641bf7"
+    },
+    "raw_input_behavior_supplement": {
+      "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/G2_INITIAL_ONLY/deployment/v2/SEMANTIC_REPLAY.json",
+      "sha256": "d767fb6b6da883adefa3d06e3f125335bbea266fa850a74cd8c8bc0464db1b73"
+    },
+    "all_original_scientific_and_cost_results_preserved": true,
+    "strict_score_gate_failure_disclosed_not_hidden": true
+  },
+  "read_only_no_main_recomputation": true
+}

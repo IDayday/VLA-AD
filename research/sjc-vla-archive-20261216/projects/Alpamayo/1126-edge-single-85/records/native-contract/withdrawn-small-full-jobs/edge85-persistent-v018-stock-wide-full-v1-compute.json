@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "edge85-persistent-v018-stock-wide-full-v1-compute",
+  "group": "edge85-stream",
+  "priority": 3,
+  "submitted": "2026-11-26T10:32:44.266546+00:00",
+  "submitted_ns": 1795689164266562424,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_full.py",
+    "run",
+    "v018-stock-wide"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 160,
+    "memory_gb": 1250.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/native-contract/execution/PERFORMANCE.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/EXECUTION-CHANGE.json": "db0dcefc78c5af82834e3420653d85853069d0e95c4092a1665811fcaf1c964c",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_infer.py": "962fe177398ad079f16bee51d40655e8a21758d4891a80f81ebfc451dc05d60c",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/FREEZE.json": "c55661a27f8cff6ac5945cb29b5beb3d79f7a83bf97f0cc283e12801b8a9194c",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_score.py": "74e3da38188b4e65c2198b4978122e968a4479352c0d263ac2beeb281c2fffeb",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_full.py": "67620ead395b92289d6f7e1d667389ea9548460b9379d6b687ddad4bcac39c2f",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v018-stock-wide/CHECKPOINT.json": "c3b32c045e6954f752b63d5ce50fd17e02088680255371391e30699c2db1b9ba",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/execution/full-score-locators.json": "b8361a8f3f8380f4a924cf14f168049c98982a0ebf2e65efffacb6dfe56b8fad",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_launch.py": "627dff473cde0ec2f0ca9016283e3e9b00efc8b15355d12955715b9a1472ed1f",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/execution/full-observation-locators.json": "b01a6cabb3cca1ba3392972687e851236943ef8e238d514d9443b63c3f638737",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_bench.py": "32dfe28bfeb25074a389f482718151634f8146b242b32014cf404d51aed68b9b"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

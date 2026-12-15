@@ -1,0 +1,544 @@
+{
+  "full": {
+    "recordings_expected": 1,
+    "recordings_accepted": 1,
+    "native_target_cells": 6,
+    "methods": {
+      "stock": {
+        "counts": {
+          "queried": 6,
+          "guard_refusals": 0,
+          "cross_ego_certified": 0
+        },
+        "native_work": {},
+        "sum_per_scene_wall_s": 6.2860276350111235
+      },
+      "prefix_incremental": {
+        "counts": {
+          "queried": 5,
+          "geometry": 1,
+          "local_fallback_worlds": 0,
+          "cross_action_worlds_certified": 0
+        },
+        "native_work": {
+          "setup_s": 0.0009635049937060103,
+          "corridor_queries": 1883,
+          "corridor_pair_tests_native": 2602,
+          "corridor_wall_s": 0.3039476528647356,
+          "transition_native_s": 0.0050845071382354945,
+          "transition_native": 538,
+          "solver_and_lookup_s": 0.015278490100172348,
+          "agent_propagation_s": 0.02636479862849228,
+          "agent_propagation_requests": 1883,
+          "footprint_native_s": 0.33354737622721586,
+          "footprint_native": 538,
+          "footprint_wall_s": 0.4699885430163704,
+          "nearest_requests": 588,
+          "nearest_indexed": 314,
+          "nearest_wall_s": 0.058808583111385815,
+          "exact_prefix_snapshots": 19,
+          "exact_prefix_steps_hit": 31,
+          "exact_prefix_restores": 4,
+          "geometry_exact_checks": 1783,
+          "same_corridor_with_source": 1349,
+          "geometry_identity_hits": 4235,
+          "corridor_pair_tests_reused": 4239,
+          "transition_cache_hits": 1345,
+          "footprint_cache_hits": 1345,
+          "corridor_all_narrow_tests_reused": 1129,
+          "nearest_cache_hits": 274
+        },
+        "sum_per_scene_wall_s": 1.7634448269964196
+      },
+      "across": {
+        "counts": {
+          "queried": 2,
+          "certified": 3,
+          "geometry": 1,
+          "guard_refusals": 1,
+          "cross_ego_certified": 0
+        },
+        "native_work": {},
+        "sum_per_scene_wall_s": 1.565836632013088
+      },
+      "prefix_within": {
+        "counts": {
+          "queried": 2,
+          "certified": 3,
+          "geometry": 1,
+          "local_fallback_worlds": 0,
+          "cross_action_worlds_certified": 0
+        },
+        "native_work": {
+          "setup_s": 0.0003878450079355389,
+          "corridor_queries": 833,
+          "corridor_pair_tests_native": 2459,
+          "corridor_wall_s": 0.2526118560053874,
+          "rich_trace_containers_s": 0.001534663126221858,
+          "transition_native_s": 0.004680258862208575,
+          "transition_native": 538,
+          "solver_and_lookup_s": 0.009490184136666358,
+          "agent_propagation_s": 0.013960485244751908,
+          "agent_propagation_requests": 833,
+          "footprint_native_s": 0.33311111936927773,
+          "footprint_native": 538,
+          "footprint_wall_s": 0.3658027890633093,
+          "nearest_requests": 258,
+          "nearest_indexed": 247,
+          "nearest_wall_s": 0.0457436330470955,
+          "exact_prefix_snapshots": 19,
+          "exact_prefix_steps_hit": 1,
+          "exact_prefix_restores": 1,
+          "geometry_exact_checks": 618,
+          "same_corridor_with_source": 299,
+          "geometry_identity_hits": 585,
+          "corridor_pair_tests_reused": 589,
+          "corridor_all_narrow_tests_reused": 212,
+          "transition_cache_hits": 295,
+          "footprint_cache_hits": 295,
+          "nearest_cache_hits": 11
+        },
+        "sum_per_scene_wall_s": 1.2810241830011364
+      },
+      "prefix_hybrid": {
+        "counts": {
+          "queried": 2,
+          "certified": 3,
+          "geometry": 1,
+          "local_fallback_worlds": 1,
+          "cross_action_worlds_certified": 0
+        },
+        "native_work": {
+          "setup_s": 0.00034528500691521913,
+          "corridor_queries": 833,
+          "corridor_pair_tests_native": 2459,
+          "corridor_wall_s": 0.259845263833995,
+          "rich_trace_containers_s": 0.0017071728652808815,
+          "transition_native_s": 0.004798393027158454,
+          "transition_native": 538,
+          "solver_and_lookup_s": 0.010003414965467528,
+          "agent_propagation_s": 0.014901524962624535,
+          "agent_propagation_requests": 833,
+          "footprint_native_s": 0.3423981459636707,
+          "footprint_native": 538,
+          "footprint_wall_s": 0.3805752372427378,
+          "nearest_requests": 258,
+          "nearest_indexed": 247,
+          "nearest_wall_s": 0.04837458106339909,
+          "exact_prefix_snapshots": 19,
+          "exact_prefix_steps_hit": 1,
+          "exact_prefix_restores": 1,
+          "geometry_exact_checks": 618,
+          "same_corridor_with_source": 299,
+          "geometry_identity_hits": 585,
+          "corridor_pair_tests_reused": 589,
+          "corridor_all_narrow_tests_reused": 212,
+          "transition_cache_hits": 295,
+          "footprint_cache_hits": 295,
+          "nearest_cache_hits": 11
+        },
+        "sum_per_scene_wall_s": 1.226781049001147
+      }
+    },
+    "wall_comparisons": {
+      "prefix_hybrid_versus_prefix_incremental": {
+        "sum_ratio": 0.6956730543652205,
+        "median_paired_ratio": 0.6956730543652205
+      },
+      "across_versus_prefix_incremental": {
+        "sum_ratio": 0.8879419463778139,
+        "median_paired_ratio": 0.8879419463778139
+      },
+      "prefix_hybrid_versus_prefix_within": {
+        "sum_ratio": 0.9576564324703766,
+        "median_paired_ratio": 0.9576564324703766
+      }
+    },
+    "records_hybrid_faster_than_incremental": 1,
+    "cross_action_queries_avoided": 0
+  },
+  "errors": {},
+  "per_scene": [
+    {
+      "token": "d1bf2624a83a566f",
+      "recording": "2021.09.16.17.40.35_veh-08",
+      "stratum": "development",
+      "actors_t0": 7,
+      "methods": {
+        "stock": {
+          "wall_s": 6.2860276350111235,
+          "counts": {
+            "queried": 6,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 6.499903975054622e-07,
+            "envelope_s": 2.8420035960152745e-06,
+            "regular_rollout_s": 6.2692547389888205,
+            "scoring_s": 0.016663703019730747
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 1.7634448269964196,
+          "counts": {
+            "queried": 5,
+            "geometry": 1,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0009635049937060103,
+            "corridor_queries": 1883,
+            "corridor_pair_tests_native": 2602,
+            "corridor_wall_s": 0.3039476528647356,
+            "transition_native_s": 0.0050845071382354945,
+            "transition_native": 538,
+            "solver_and_lookup_s": 0.015278490100172348,
+            "agent_propagation_s": 0.02636479862849228,
+            "agent_propagation_requests": 1883,
+            "footprint_native_s": 0.33354737622721586,
+            "footprint_native": 538,
+            "footprint_wall_s": 0.4699885430163704,
+            "nearest_requests": 588,
+            "nearest_indexed": 314,
+            "nearest_wall_s": 0.058808583111385815,
+            "exact_prefix_snapshots": 19,
+            "exact_prefix_steps_hit": 31,
+            "exact_prefix_restores": 4,
+            "geometry_exact_checks": 1783,
+            "same_corridor_with_source": 1349,
+            "geometry_identity_hits": 4235,
+            "corridor_pair_tests_reused": 4239,
+            "transition_cache_hits": 1345,
+            "footprint_cache_hits": 1345,
+            "corridor_all_narrow_tests_reused": 1129,
+            "nearest_cache_hits": 274
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.0017345840024063364,
+            "foreground_per_cell_s": 0.003341970979818143,
+            "initial_local_source_s": 1.7475176989973988,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.010038816995802335
+          }
+        },
+        "across": {
+          "wall_s": 1.565836632013088,
+          "counts": {
+            "queried": 2,
+            "certified": 3,
+            "geometry": 1,
+            "guard_refusals": 1,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 3.8799771573394537e-07,
+            "envelope_s": 0.00010104499233420938,
+            "known_background_once_s": 0.0020617459958884865,
+            "foreground_geometry_s": 0.003666782009531744,
+            "rich_trace_build_s_included_in_rollout": 0.012700692124781199,
+            "audited_rollout_s": 0.7713299550086958,
+            "scoring_s": 0.0039146199997048825,
+            "rich_trace_read_and_guard_s": 0.07682067199493758,
+            "scoring_transferred_geometry_s": 0.007587806991068646,
+            "fallback_rollout_s": 0.699944592997781
+          }
+        },
+        "prefix_within": {
+          "wall_s": 1.2810241830011364,
+          "counts": {
+            "queried": 2,
+            "certified": 3,
+            "geometry": 1,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0003878450079355389,
+            "corridor_queries": 833,
+            "corridor_pair_tests_native": 2459,
+            "corridor_wall_s": 0.2526118560053874,
+            "rich_trace_containers_s": 0.001534663126221858,
+            "transition_native_s": 0.004680258862208575,
+            "transition_native": 538,
+            "solver_and_lookup_s": 0.009490184136666358,
+            "agent_propagation_s": 0.013960485244751908,
+            "agent_propagation_requests": 833,
+            "footprint_native_s": 0.33311111936927773,
+            "footprint_native": 538,
+            "footprint_wall_s": 0.3658027890633093,
+            "nearest_requests": 258,
+            "nearest_indexed": 247,
+            "nearest_wall_s": 0.0457436330470955,
+            "exact_prefix_snapshots": 19,
+            "exact_prefix_steps_hit": 1,
+            "exact_prefix_restores": 1,
+            "geometry_exact_checks": 618,
+            "same_corridor_with_source": 299,
+            "geometry_identity_hits": 585,
+            "corridor_pair_tests_reused": 589,
+            "corridor_all_narrow_tests_reused": 212,
+            "transition_cache_hits": 295,
+            "footprint_cache_hits": 295,
+            "nearest_cache_hits": 11
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.001684189002844505,
+            "foreground_per_cell_s": 0.003131901001324877,
+            "initial_local_source_s": 1.2036979389813496,
+            "extra_hook_reads_s_included_in_local_s": 0.010808475082740188,
+            "scoring_s": 0.00392252899473533,
+            "whole_guard_s": 0.061263226001756266,
+            "target_scoring_from_source_s": 0.006301281013293192
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 1.226781049001147,
+          "counts": {
+            "queried": 2,
+            "certified": 3,
+            "geometry": 1,
+            "local_fallback_worlds": 1,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.00034528500691521913,
+            "corridor_queries": 833,
+            "corridor_pair_tests_native": 2459,
+            "corridor_wall_s": 0.259845263833995,
+            "rich_trace_containers_s": 0.0017071728652808815,
+            "transition_native_s": 0.004798393027158454,
+            "transition_native": 538,
+            "solver_and_lookup_s": 0.010003414965467528,
+            "agent_propagation_s": 0.014901524962624535,
+            "agent_propagation_requests": 833,
+            "footprint_native_s": 0.3423981459636707,
+            "footprint_native": 538,
+            "footprint_wall_s": 0.3805752372427378,
+            "nearest_requests": 258,
+            "nearest_indexed": 247,
+            "nearest_wall_s": 0.04837458106339909,
+            "exact_prefix_snapshots": 19,
+            "exact_prefix_steps_hit": 1,
+            "exact_prefix_restores": 1,
+            "geometry_exact_checks": 618,
+            "same_corridor_with_source": 299,
+            "geometry_identity_hits": 585,
+            "corridor_pair_tests_reused": 589,
+            "corridor_all_narrow_tests_reused": 212,
+            "transition_cache_hits": 295,
+            "footprint_cache_hits": 295,
+            "nearest_cache_hits": 11
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.0017411449953215197,
+            "foreground_per_cell_s": 0.0032771459955256432,
+            "initial_local_source_s": 0.6887516350107035,
+            "extra_hook_reads_s_included_in_local_s": 0.011612426824285649,
+            "scoring_s": 0.004098969002370723,
+            "whole_guard_s": 0.06377157199312933,
+            "target_scoring_from_source_s": 0.006405128006008454,
+            "local_fallback_s": 0.45767836600134615
+          }
+        }
+      },
+      "native_target_cells": 6,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 420,
+          "first_source_native_solver_calls": 420,
+          "first_source_native_box_rebuilds": 420,
+          "compared_source_worlds": 4,
+          "compared_source_changed_actor_steps": 118,
+          "compared_source_native_solver_calls": 118,
+          "compared_source_native_box_rebuilds": 118
+        },
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 420,
+          "first_source_native_solver_calls": 420,
+          "first_source_native_box_rebuilds": 420,
+          "compared_source_worlds": 1,
+          "compared_source_changed_actor_steps": 118,
+          "compared_source_native_solver_calls": 118,
+          "compared_source_native_box_rebuilds": 118
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 420,
+          "first_source_native_solver_calls": 420,
+          "first_source_native_box_rebuilds": 420,
+          "compared_source_worlds": 1,
+          "compared_source_changed_actor_steps": 118,
+          "compared_source_native_solver_calls": 118,
+          "compared_source_native_box_rebuilds": 118
+        }
+      }
+    }
+  ],
+  "strata": {
+    "development": {
+      "recordings_expected": 1,
+      "recordings_accepted": 1,
+      "native_target_cells": 6,
+      "methods": {
+        "stock": {
+          "counts": {
+            "queried": 6,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 6.2860276350111235
+        },
+        "prefix_incremental": {
+          "counts": {
+            "queried": 5,
+            "geometry": 1,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.0009635049937060103,
+            "corridor_queries": 1883,
+            "corridor_pair_tests_native": 2602,
+            "corridor_wall_s": 0.3039476528647356,
+            "transition_native_s": 0.0050845071382354945,
+            "transition_native": 538,
+            "solver_and_lookup_s": 0.015278490100172348,
+            "agent_propagation_s": 0.02636479862849228,
+            "agent_propagation_requests": 1883,
+            "footprint_native_s": 0.33354737622721586,
+            "footprint_native": 538,
+            "footprint_wall_s": 0.4699885430163704,
+            "nearest_requests": 588,
+            "nearest_indexed": 314,
+            "nearest_wall_s": 0.058808583111385815,
+            "exact_prefix_snapshots": 19,
+            "exact_prefix_steps_hit": 31,
+            "exact_prefix_restores": 4,
+            "geometry_exact_checks": 1783,
+            "same_corridor_with_source": 1349,
+            "geometry_identity_hits": 4235,
+            "corridor_pair_tests_reused": 4239,
+            "transition_cache_hits": 1345,
+            "footprint_cache_hits": 1345,
+            "corridor_all_narrow_tests_reused": 1129,
+            "nearest_cache_hits": 274
+          },
+          "sum_per_scene_wall_s": 1.7634448269964196
+        },
+        "across": {
+          "counts": {
+            "queried": 2,
+            "certified": 3,
+            "geometry": 1,
+            "guard_refusals": 1,
+            "cross_ego_certified": 0
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 1.565836632013088
+        },
+        "prefix_within": {
+          "counts": {
+            "queried": 2,
+            "certified": 3,
+            "geometry": 1,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.0003878450079355389,
+            "corridor_queries": 833,
+            "corridor_pair_tests_native": 2459,
+            "corridor_wall_s": 0.2526118560053874,
+            "rich_trace_containers_s": 0.001534663126221858,
+            "transition_native_s": 0.004680258862208575,
+            "transition_native": 538,
+            "solver_and_lookup_s": 0.009490184136666358,
+            "agent_propagation_s": 0.013960485244751908,
+            "agent_propagation_requests": 833,
+            "footprint_native_s": 0.33311111936927773,
+            "footprint_native": 538,
+            "footprint_wall_s": 0.3658027890633093,
+            "nearest_requests": 258,
+            "nearest_indexed": 247,
+            "nearest_wall_s": 0.0457436330470955,
+            "exact_prefix_snapshots": 19,
+            "exact_prefix_steps_hit": 1,
+            "exact_prefix_restores": 1,
+            "geometry_exact_checks": 618,
+            "same_corridor_with_source": 299,
+            "geometry_identity_hits": 585,
+            "corridor_pair_tests_reused": 589,
+            "corridor_all_narrow_tests_reused": 212,
+            "transition_cache_hits": 295,
+            "footprint_cache_hits": 295,
+            "nearest_cache_hits": 11
+          },
+          "sum_per_scene_wall_s": 1.2810241830011364
+        },
+        "prefix_hybrid": {
+          "counts": {
+            "queried": 2,
+            "certified": 3,
+            "geometry": 1,
+            "local_fallback_worlds": 1,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.00034528500691521913,
+            "corridor_queries": 833,
+            "corridor_pair_tests_native": 2459,
+            "corridor_wall_s": 0.259845263833995,
+            "rich_trace_containers_s": 0.0017071728652808815,
+            "transition_native_s": 0.004798393027158454,
+            "transition_native": 538,
+            "solver_and_lookup_s": 0.010003414965467528,
+            "agent_propagation_s": 0.014901524962624535,
+            "agent_propagation_requests": 833,
+            "footprint_native_s": 0.3423981459636707,
+            "footprint_native": 538,
+            "footprint_wall_s": 0.3805752372427378,
+            "nearest_requests": 258,
+            "nearest_indexed": 247,
+            "nearest_wall_s": 0.04837458106339909,
+            "exact_prefix_snapshots": 19,
+            "exact_prefix_steps_hit": 1,
+            "exact_prefix_restores": 1,
+            "geometry_exact_checks": 618,
+            "same_corridor_with_source": 299,
+            "geometry_identity_hits": 585,
+            "corridor_pair_tests_reused": 589,
+            "corridor_all_narrow_tests_reused": 212,
+            "transition_cache_hits": 295,
+            "footprint_cache_hits": 295,
+            "nearest_cache_hits": 11
+          },
+          "sum_per_scene_wall_s": 1.226781049001147
+        }
+      },
+      "wall_comparisons": {
+        "prefix_hybrid_versus_prefix_incremental": {
+          "sum_ratio": 0.6956730543652205,
+          "median_paired_ratio": 0.6956730543652205
+        },
+        "across_versus_prefix_incremental": {
+          "sum_ratio": 0.8879419463778139,
+          "median_paired_ratio": 0.8879419463778139
+        },
+        "prefix_hybrid_versus_prefix_within": {
+          "sum_ratio": 0.9576564324703766,
+          "median_paired_ratio": 0.9576564324703766
+        }
+      },
+      "records_hybrid_faster_than_incremental": 1,
+      "cross_action_queries_avoided": 0
+    }
+  }
+}

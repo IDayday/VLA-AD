@@ -1,0 +1,24 @@
+\section{Additional results for shared direct policies}
+\label{app:more_direct}
+We further use 1,282 training scenes to test whether robustness of the finite classifier transfers to a native score threshold of 0.85. Starting from a continuous command whose native score already qualifies, we consider nonzero command perturbations inside a certified ball of a 256-action classifier (Appendix~\ref{app:cert}). The classifier stays above threshold on every such perturbation. The simulator returns a lower score for 147 of 8,793 commands in v1 and 136 of 10,512 in v2. These crossings affect 100 of 915 and 91 of 923 eligible scenes. The experiment distinguishes a geometric guarantee about the library from an empirical claim about nearby physical commands.
+
+\paragraph{Which targets guide a continuous decoder?}
+A decoder first learns from logged trajectories, score-regularized teacher actions and widely separated action comparisons. We hold each resulting model fixed as a starting point while varying the subsequent loss. In each optimization step, 40 pairs of scenes share 120 action slots sampled from state-local, globally sampled and near-demonstration actions. We calibrate the initial gradient norm on 256 TRAIN scenes. Each reported score comes from a fresh replay on the complete development set. The confirmation uses three previously trained initial heads, paired seeds, common exposures within seed and 7,200 additional updates. Table~\ref{tab:objectives} reports the outcomes. Compared to one high-return threshold, the mean PDMS gain from integrating score levels is 0.21 points. The ePDMS difference is 0.07 with a session-bootstrap interval of $[-0.04,0.21]$. Rank-based level weighting and a conjunction over high-return points are competitive. Their results limit the interpretation of the exact jump weighting in Eq.~\ref{eq:layer}.
+
+\input{development_table}
+
+\paragraph{Predicting the quality of an action with no label.}
+We split the 64 commands into 32 evidence sites and 32 decision sites, exchange the halves, and average the two decisions per scene. Each objective can read evidence-site scores and the coordinates of the decision sites. All method outputs were sealed before revealing decision-site scores. Ties were broken by original command ID. One split randomly partitions IDs. The other splits the menu into lower and upper halves of a fixed projection of terminal position and velocity (Appendix~\ref{app:holdout}).
+
+Return-weighted levels lose 23.11 and 22.98 points on the random split, compared with 32.47 and 30.10 for minimax. Under the geometric shift, they lose 45.04 and 46.65 points. Copying the nearest measured site's score to each unseen command then does better at 37.19 and 37.34. For v2 the paired return-level minus minimax regret changes from $-7.12$ points (95\% CI $[-8.62,-5.56]$) to $+4.03$ ($[2.06,5.94]$). Different subsets of the same physical library thus reverse the apparent advantage of reducing comparisons. The random and geometric splits have different spreads in available scores. We interpret comparisons within each split.
+
+Independently, we ask what every output satisfying the evidence could select. Require one continuous point to have a near-best nearest command in each of two disjoint 16-action evidence menus. On random v1, an average 24.80 of the 32 unseen commands can still be nearest to some such point. Among nonempty compatible sets, the best compatible regret averages 0.59 points and the worst 97.25. Only 23 of 4,096 scene--folds certify that all compatible decisions are near-best. The point estimates above describe a particular predictor; these intervals of compatible returns describe what the evidence constraints alone can determine (Appendix~\ref{app:crossmenu}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\textwidth]{figures/measured-and-unseen.pdf}
+\caption{The same 32 labeled sites supervise a decision among 32 commands. On the left of each panel the decision set equals the measured set. On the right every decision site is held out. We swap both halves so all actions enter each role. The curves show how each objective's choice fares under native scores. A score copied from the nearest measured site has zero regret when the choice and evidence menus coincide.}
+\label{fig:crossfit}
+\end{figure*}
+\input{heldout}
+\input{all_objectives}

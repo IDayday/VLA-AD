@@ -1,0 +1,9 @@
+\section{Optimizing the output trajectory}
+\begin{table*}[t]\centering
+\caption{Trajectory optimization at one inference sample per head. PDMS and ePDMS use the same NAVTEST observations (higher is better); Hard denotes official two-stage NAVHARD ePDMS. ReCogDrive uses fresh camera encoding and action inference. The fitted bias is learned separately for each model. HUGSIM shows mean HD-score (0--1) and the mean episode 95th percentile of executed absolute longitudinal jerk (the time derivative of acceleration) (m/s$^3$) on the same 81 reconstructions. Clock transplantation in this table uses four-second paths with tangent continuation. Pace transplantation keeps the reinforced four-second distance. Dashes indicate unmeasured cells.}
+\label{tab:main}
+\small\input{sections/benchmarks-table}
+\end{table*}
+\input{sections/transfer-results}
+\input{sections/public-family}
+\input{sections/hug}

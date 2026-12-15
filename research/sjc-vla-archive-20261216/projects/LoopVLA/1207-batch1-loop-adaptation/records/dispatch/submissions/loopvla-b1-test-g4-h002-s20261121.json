@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "loopvla-b1-test-g4-h002-s20261121",
+  "group": "loopvla-b1",
+  "priority": -59,
+  "submitted": "2026-12-07T09:38:16.579456+00:00",
+  "submitted_ns": 1796636296579477432,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/run.sh",
+    "eval",
+    "4",
+    "2",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/runs/g4/checkpoint-1317",
+    "TEST",
+    "20261121"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 128,
+    "memory_gb": 700.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/LoopVLA/1207-batch1-loop-adaptation/records/dispatch/evaluation-accepted.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/loopvla-1207-batch1"
+  ],
+  "code_files": {
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/predict.py": "75f36fe4f310ced8adb395506370d425584e7844d7cdcec583ce63c710b5c65b",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/run.sh": "4abb5303c51d1c10085ef53be00beb34de05688f4d4221b33668ca9383db32b1",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/environment.sh": "6e6e36bb390ecb9a4fe53573fff2694729aca0586dc11ec220b7bab6a64c34f8",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/score_loop.py": "803ad48dc20512f34ed6a2346fe531e6e90373904ce73da593521ad21887509a",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/evaluate.py": "75d788716a165e5918979bb01e1b8aee88fa24085ce13d57c95508903115db3a",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/loop_model.py": "a9a2bb2fd6033b80cef5ae0bfa9f518b6db44c26a729cf239b203c3fc3477d04"
+  },
+  "exclusive": true,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

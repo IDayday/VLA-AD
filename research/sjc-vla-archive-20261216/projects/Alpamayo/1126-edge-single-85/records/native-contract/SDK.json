@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-26T10:13:18.640844+00:00",
+  "status": "verified",
+  "model_revision": "f8951d095de3589b3face1dec3f4394c8ecedb38",
+  "weights": {
+    "00000.safetensors": "d13c1a427218baf7b7d365098c0f5496c0e5e6a6bf662836b8eebbe7eb7cfe7f",
+    "00001.safetensors": "cfe424a7320ce729cd927b5ceaab4323a62443b50f461a2f5c0dd0b10634e0b5"
+  },
+  "sdk_git_revision": "02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e",
+  "sdk_source_count": 37,
+  "driver_model_source_count": 12,
+  "matched_local_sources": true,
+  "sdk_differences_from_git": [
+    "alpamayo2_edge/helper.py"
+  ],
+  "helper_change": "Optional reuse of the same image processor instance in prepare_model_inputs.",
+  "overridden_driver_methods": [
+    "_prepare_sample"
+  ],
+  "sample_count": 1,
+  "additional_weights": [],
+  "versions": {
+    "v018-stock-wide": {
+      "archive": "c3b32c045e6954f752b63d5ce50fd17e02088680255371391e30699c2db1b9ba",
+      "parent": "v000-wide",
+      "entry_sha256": "a06ad019d6450cea7ddc567c24a60e255b8ab0e809cd7657cc36a808ff9018a1",
+      "adapter_sha256": "843452a1100e2448250bd0435bef172f9f30afd349fadac52a69cc2d607a3a2b"
+    },
+    "v019-stock-native": {
+      "archive": "f287dee6c3b96e7c9baf146e0a55d66e41e8ed84290f023b04a0b4b238852f1e",
+      "parent": "v018-stock-wide",
+      "entry_sha256": "a06ad019d6450cea7ddc567c24a60e255b8ab0e809cd7657cc36a808ff9018a1",
+      "adapter_sha256": "843452a1100e2448250bd0435bef172f9f30afd349fadac52a69cc2d607a3a2b"
+    },
+    "v020-stock-clock": {
+      "archive": "264bb805604cefb6daa91d10b79cbcb4998f0a2c6f5962e8185e189dfbd45177",
+      "parent": "v018-stock-wide",
+      "entry_sha256": "a06ad019d6450cea7ddc567c24a60e255b8ab0e809cd7657cc36a808ff9018a1",
+      "adapter_sha256": "843452a1100e2448250bd0435bef172f9f30afd349fadac52a69cc2d607a3a2b"
+    },
+    "v021-stock-motion": {
+      "archive": "f2b6204c652dcbe2cd0b66aeb333b0a9cfa4581099991ab2572119800ec9d418",
+      "parent": "v018-stock-wide",
+      "entry_sha256": "a06ad019d6450cea7ddc567c24a60e255b8ab0e809cd7657cc36a808ff9018a1",
+      "adapter_sha256": "843452a1100e2448250bd0435bef172f9f30afd349fadac52a69cc2d607a3a2b"
+    },
+    "v022-stock-tele": {
+      "archive": "dc0e67458ea2c966e9c7f442b12926deb00b2ee1dc242d522066425be23a2e1d",
+      "parent": "v019-stock-native",
+      "entry_sha256": "a06ad019d6450cea7ddc567c24a60e255b8ab0e809cd7657cc36a808ff9018a1",
+      "adapter_sha256": "843452a1100e2448250bd0435bef172f9f30afd349fadac52a69cc2d607a3a2b"
+    },
+    "v023-stock-rig-motion": {
+      "archive": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4",
+      "parent": "v019-stock-native",
+      "entry_sha256": "a06ad019d6450cea7ddc567c24a60e255b8ab0e809cd7657cc36a808ff9018a1",
+      "adapter_sha256": "843452a1100e2448250bd0435bef172f9f30afd349fadac52a69cc2d607a3a2b"
+    }
+  }
+}

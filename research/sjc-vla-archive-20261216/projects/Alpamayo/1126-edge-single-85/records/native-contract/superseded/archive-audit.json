@@ -1,0 +1,98 @@
+{
+  "utc": "2026-11-26T09:44:32.607535+00:00",
+  "status": "accepted",
+  "versions": {
+    "v000-wide": {
+      "parent": null,
+      "sha256": "494e9820da1c5c34ef79f964a471fa7ab8cdfd2f39e5f49f3b1319c1ab4b15c7",
+      "files": 118
+    },
+    "v001-brown-front": {
+      "parent": "v000-wide",
+      "sha256": "ec61889881467b6d1480c0e4ccd133f5c4caf3c43add58647d9ee4cdfc1745f7",
+      "files": 119
+    },
+    "v002-brown-cross": {
+      "parent": "v001-brown-front",
+      "sha256": "ad63619426bff6f00e2db898641e1635c733b5e51753c76fec4201eda265263a",
+      "files": 119
+    },
+    "v003-native-front": {
+      "parent": "v001-brown-front",
+      "sha256": "8f8667db8e0970a19d5e5fd442b115b2a6e3f33d041a02197ef491b6537c25a1",
+      "files": 121
+    },
+    "v004-native-cross": {
+      "parent": "v003-native-front",
+      "sha256": "27c14ed25ae2a8aac1e69d4ea7320ec48515347d4d4be9566d4c7c8cf3296e0e",
+      "files": 121
+    },
+    "v005-action-half": {
+      "parent": "v000-wide",
+      "sha256": "76a37c13a8d2efa4434e4130a48f1facd8a51377ff54b73873b2313fb015cead",
+      "files": 118
+    },
+    "v006-action-zero": {
+      "parent": "v005-action-half",
+      "sha256": "4a09dce449fc7ff62729b42b38005ff67c8672ffe4193cbb41c85993647618ac",
+      "files": 118
+    },
+    "v007-wide-residual": {
+      "parent": "v000-wide",
+      "sha256": "90ff3fcc5816772bd1481c13e4aaf6ed587767188e2eb6928680df0f29e64eec",
+      "files": 129
+    },
+    "v008-original-residual": {
+      "parent": "v007-wide-residual",
+      "sha256": "5fcc4b5436ca69df7d93f311f848878bc6644674a3a29d02d3b1dd1e63fe1bd9",
+      "files": 129
+    },
+    "v009-original-large": {
+      "parent": "v008-original-residual",
+      "sha256": "85e0725cc54d51ce5242cfe7228dbf66b1cac5316fc4847289ad7e1b3e8fac82",
+      "files": 129
+    },
+    "v010-original-visual": {
+      "parent": "v009-original-large",
+      "sha256": "b5380c53dac8376badbfc2e37d729c8d5deb3a61baacd7baba0d36757794999f",
+      "files": 144
+    },
+    "v011-original-mirror": {
+      "parent": "v009-original-large",
+      "sha256": "114a5c7273ec0bc69a4b3c120220845c58fdef5c1195f44f96e80deb47cef8c7",
+      "files": 131
+    },
+    "v012-original-axle": {
+      "parent": "v009-original-large",
+      "sha256": "cd4ef6677b44ededffca8e4e7b31cf8a26e13a2b088565a405ae4768d998dda4",
+      "files": 131
+    },
+    "v013-original-route": {
+      "parent": "v009-original-large",
+      "sha256": "08bf2d74edc18988789e7320ae131815680a0a3575d573d0e3252c4e718cd2cd",
+      "files": 129
+    },
+    "v014-wide-large": {
+      "parent": "v009-original-large",
+      "sha256": "48a47c2ab69396eac8a47320ec44823711b7f02aba49b827ae9b8b8ea74817b5",
+      "files": 129
+    },
+    "v015-three-views": {
+      "parent": "v010-original-visual",
+      "sha256": "cb878f73c08e265cf64ec91dcee1b91fac6fb31d2e14236b1a437db0cac6b85b",
+      "files": 154
+    },
+    "v016-visual-axles": {
+      "parent": "v010-original-visual",
+      "sha256": "c20490ff39572354113dfae522646eb310575339d7e8d696530ee3018d7f8dfb",
+      "files": 150
+    },
+    "v017-native-large": {
+      "parent": "v009-original-large",
+      "sha256": "c87a6830ebcefd96ba66100b05f72248d175109e51706ddd6876b11700653180",
+      "files": 132
+    }
+  },
+  "default_at_audit": "v010-original-visual",
+  "empirical_restore": "8d7ad6b49c8c66058bbffb8717a7c85455ab0937df973f337166b33d361acd87"
+}

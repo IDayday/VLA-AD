@@ -1,0 +1,4316 @@
+{
+  "category_sizes": {
+    "Construction": 15,
+    "Cut_ins": 20,
+    "Cyclist": 71,
+    "Foreign Object Debris": 78,
+    "Interections": 116,
+    "Multi-Lane Maneuvers": 42,
+    "Others": 22,
+    "Pedestrian": 52,
+    "Single-Lane Maneuvers": 38,
+    "Special Vehicles": 25
+  },
+  "comparisons": {
+    "absolute-m00 minus compact-continuation": {
+      "ci95": [
+        -0.19100026019990943,
+        0.060128239045255646
+      ],
+      "diff": -0.0613814313738022
+    },
+    "absolute-m00 minus compact-nominee": {
+      "ci95": [
+        -0.21623875283129307,
+        0.08423328807816752
+      ],
+      "diff": -0.06195474464264823
+    },
+    "absolute-m00 minus drivor-mean": {
+      "ci95": [
+        -0.18903268014687552,
+        0.01669937444222978
+      ],
+      "diff": -0.08134411021287039
+    },
+    "absolute-m00 minus expert": {
+      "ci95": [
+        -1.8297525659934988,
+        -1.259138660915736
+      ],
+      "diff": -1.5422838887162538
+    },
+    "absolute-m00 minus expert-original": {
+      "ci95": [
+        -1.4029275997778512,
+        -0.8840260356070265
+      ],
+      "diff": -1.1388775660923223
+    },
+    "absolute-m00 minus kinematic-old-target": {
+      "ci95": [
+        -0.011875436599278429,
+        0.3800383032776693
+      ],
+      "diff": 0.17879897123739108
+    },
+    "absolute-m00 minus kinematic-signed": {
+      "ci95": [
+        -0.08359906163174005,
+        0.34415043294831765
+      ],
+      "diff": 0.12716744161429766
+    },
+    "absolute-m00 minus local-drivor-mean": {
+      "ci95": [
+        -0.18903268014687552,
+        0.01669937444222978
+      ],
+      "diff": -0.08134411021287039
+    },
+    "absolute-m00 minus local-hard-behavior": {
+      "ci95": [
+        -0.029441508742540905,
+        0.3957139631529638
+      ],
+      "diff": 0.18016128518165755
+    },
+    "absolute-m00 minus local-nominee": {
+      "ci95": [
+        -0.094732756011293,
+        0.29777269859054023
+      ],
+      "diff": 0.09884716614385614
+    },
+    "absolute-m00 minus native-soft-mix": {
+      "ci95": [
+        -0.034794937957092535,
+        0.3570033111011001
+      ],
+      "diff": 0.157435475228493
+    },
+    "absolute-m00 minus original": {
+      "ci95": [
+        -0.08893063800550306,
+        0.3608882349577704
+      ],
+      "diff": 0.13809115126750018
+    },
+    "absolute-m00 minus recovery-held-target": {
+      "ci95": [
+        -1.3232315907805074,
+        -0.7449075608977138
+      ],
+      "diff": -1.0340788319257321
+    },
+    "absolute-m00 minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.08207192266404707,
+        0.32506610576932987
+      ],
+      "diff": 0.1158973061130153
+    },
+    "absolute-m00 minus tie-central": {
+      "ci95": [
+        -0.03606790776217451,
+        0.3931580489925768
+      ],
+      "diff": 0.17439046243969897
+    },
+    "anchor-bc-mean-joint-a33 minus compact-continuation": {
+      "ci95": [
+        -0.03178931387076083,
+        0.3875166257898439
+      ],
+      "diff": 0.1788570445985476
+    },
+    "anchor-bc-mean-joint-a33 minus compact-nominee": {
+      "ci95": [
+        -0.017656715960326804,
+        0.3728360819188506
+      ],
+      "diff": 0.17828373132970154
+    },
+    "anchor-bc-mean-joint-a33 minus drivor-mean": {
+      "ci95": [
+        -0.04664547330888671,
+        0.36178167364921304
+      ],
+      "diff": 0.15889436575947938
+    },
+    "anchor-bc-mean-joint-a33 minus expert": {
+      "ci95": [
+        -1.5701365481764311,
+        -1.0398025618294697
+      ],
+      "diff": -1.302045412743904
+    },
+    "anchor-bc-mean-joint-a33 minus expert-original": {
+      "ci95": [
+        -1.1361587588231732,
+        -0.6679299818038885
+      ],
+      "diff": -0.8986390901199725
+    },
+    "anchor-bc-mean-joint-a33 minus kinematic-old-target": {
+      "ci95": [
+        0.2680714726957013,
+        0.5738008242074885
+      ],
+      "diff": 0.41903744720974084
+    },
+    "anchor-bc-mean-joint-a33 minus kinematic-signed": {
+      "ci95": [
+        0.22713320668019027,
+        0.5105527519632391
+      ],
+      "diff": 0.3674059175866474
+    },
+    "anchor-bc-mean-joint-a33 minus local-drivor-mean": {
+      "ci95": [
+        -0.04664547330888671,
+        0.36178167364921304
+      ],
+      "diff": 0.15889436575947938
+    },
+    "anchor-bc-mean-joint-a33 minus local-hard-behavior": {
+      "ci95": [
+        0.2849482365878126,
+        0.5568087252609322
+      ],
+      "diff": 0.4203997611540073
+    },
+    "anchor-bc-mean-joint-a33 minus local-nominee": {
+      "ci95": [
+        0.21286646903846565,
+        0.47006768326039144
+      ],
+      "diff": 0.3390856421162059
+    },
+    "anchor-bc-mean-joint-a33 minus native-soft-mix": {
+      "ci95": [
+        0.25539127859550703,
+        0.5416478489959035
+      ],
+      "diff": 0.39767395120084276
+    },
+    "anchor-bc-mean-joint-a33 minus original": {
+      "ci95": [
+        0.2294523010980842,
+        0.5311008885826578
+      ],
+      "diff": 0.37832962723985
+    },
+    "anchor-bc-mean-joint-a33 minus recovery-held-target": {
+      "ci95": [
+        -1.0801498821716249,
+        -0.5087247531618093
+      ],
+      "diff": -0.7938403559533824
+    },
+    "anchor-bc-mean-joint-a33 minus teacher-native-soft-mix": {
+      "ci95": [
+        0.21497223475454935,
+        0.4999614550665334
+      ],
+      "diff": 0.35613578208536506
+    },
+    "anchor-bc-mean-joint-a33 minus tie-central": {
+      "ci95": [
+        0.28039839720006143,
+        0.5485670754123588
+      ],
+      "diff": 0.4146289384120487
+    },
+    "anchor-bc-mean-pure-control minus compact-continuation": {
+      "ci95": [
+        0.35735426605038173,
+        0.8008161758769589
+      ],
+      "diff": 0.5796855604702579
+    },
+    "anchor-bc-mean-pure-control minus compact-nominee": {
+      "ci95": [
+        0.3545051392847617,
+        0.8071444480765244
+      ],
+      "diff": 0.5791122472014119
+    },
+    "anchor-bc-mean-pure-control minus drivor-mean": {
+      "ci95": [
+        0.3341842585370182,
+        0.7816291229872717
+      ],
+      "diff": 0.5597228816311897
+    },
+    "anchor-bc-mean-pure-control minus expert": {
+      "ci95": [
+        -1.1506124475559254,
+        -0.6559832838041916
+      ],
+      "diff": -0.9012168968721938
+    },
+    "anchor-bc-mean-pure-control minus expert-original": {
+      "ci95": [
+        -0.7001080736042962,
+        -0.3058971672122721
+      ],
+      "diff": -0.49781057424826225
+    },
+    "anchor-bc-mean-pure-control minus kinematic-old-target": {
+      "ci95": [
+        0.5752769868226486,
+        1.0681184637565224
+      ],
+      "diff": 0.8198659630814511
+    },
+    "anchor-bc-mean-pure-control minus kinematic-signed": {
+      "ci95": [
+        0.5077173523312015,
+        1.0365614251292667
+      ],
+      "diff": 0.7682344334583576
+    },
+    "anchor-bc-mean-pure-control minus local-drivor-mean": {
+      "ci95": [
+        0.3341842585370182,
+        0.7816291229872717
+      ],
+      "diff": 0.5597228816311897
+    },
+    "anchor-bc-mean-pure-control minus local-hard-behavior": {
+      "ci95": [
+        0.5528260426963251,
+        1.0946147843137957
+      ],
+      "diff": 0.8212282770257175
+    },
+    "anchor-bc-mean-pure-control minus local-nominee": {
+      "ci95": [
+        0.48056329473196174,
+        1.0097360176980934
+      ],
+      "diff": 0.7399141579879162
+    },
+    "anchor-bc-mean-pure-control minus native-soft-mix": {
+      "ci95": [
+        0.5456430144451513,
+        1.049569681192212
+      ],
+      "diff": 0.798502467072553
+    },
+    "anchor-bc-mean-pure-control minus original": {
+      "ci95": [
+        0.5299244357126097,
+        1.0340752901761865
+      ],
+      "diff": 0.7791581431115603
+    },
+    "anchor-bc-mean-pure-control minus recovery-held-target": {
+      "ci95": [
+        -0.6516325836248915,
+        -0.1312065431729564
+      ],
+      "diff": -0.39301184008167217
+    },
+    "anchor-bc-mean-pure-control minus teacher-native-soft-mix": {
+      "ci95": [
+        0.5065637371312989,
+        1.007735404742227
+      ],
+      "diff": 0.7569642979570752
+    },
+    "anchor-bc-mean-pure-control minus tie-central": {
+      "ci95": [
+        0.548973174555028,
+        1.0893973480564356
+      ],
+      "diff": 0.815457454283759
+    },
+    "bc-mean-source-guard minus compact-continuation": {
+      "ci95": [
+        0.08994056140494416,
+        0.5132683283764725
+      ],
+      "diff": 0.3021965487078346
+    },
+    "bc-mean-source-guard minus compact-nominee": {
+      "ci95": [
+        0.0900064573185689,
+        0.5186406339943684
+      ],
+      "diff": 0.3016232354389886
+    },
+    "bc-mean-source-guard minus drivor-mean": {
+      "ci95": [
+        0.07078283210423021,
+        0.4925899903192682
+      ],
+      "diff": 0.2822338698687664
+    },
+    "bc-mean-source-guard minus expert": {
+      "ci95": [
+        -1.4451170247530554,
+        -0.9168132306138158
+      ],
+      "diff": -1.178705908634617
+    },
+    "bc-mean-source-guard minus expert-original": {
+      "ci95": [
+        -1.018252177197203,
+        -0.5472779253275949
+      ],
+      "diff": -0.7752995860106855
+    },
+    "bc-mean-source-guard minus kinematic-old-target": {
+      "ci95": [
+        0.3553990911820283,
+        0.7323579956801274
+      ],
+      "diff": 0.5423769513190279
+    },
+    "bc-mean-source-guard minus kinematic-signed": {
+      "ci95": [
+        0.29814025983388265,
+        0.684771542083639
+      ],
+      "diff": 0.4907454216959345
+    },
+    "bc-mean-source-guard minus local-drivor-mean": {
+      "ci95": [
+        0.07078283210423021,
+        0.4925899903192682
+      ],
+      "diff": 0.2822338698687664
+    },
+    "bc-mean-source-guard minus local-hard-behavior": {
+      "ci95": [
+        0.3479563436407564,
+        0.7451530614057498
+      ],
+      "diff": 0.5437392652632944
+    },
+    "bc-mean-source-guard minus local-nominee": {
+      "ci95": [
+        0.27491629760129743,
+        0.6594967933183066
+      ],
+      "diff": 0.46242514622549297
+    },
+    "bc-mean-source-guard minus native-soft-mix": {
+      "ci95": [
+        0.326465064423648,
+        0.7208784681804095
+      ],
+      "diff": 0.5210134553101298
+    },
+    "bc-mean-source-guard minus original": {
+      "ci95": [
+        0.29700779980042835,
+        0.711169313651507
+      ],
+      "diff": 0.501669131349137
+    },
+    "bc-mean-source-guard minus recovery-held-target": {
+      "ci95": [
+        -0.9543935730785015,
+        -0.39039221741540464
+      ],
+      "diff": -0.6705008518440954
+    },
+    "bc-mean-source-guard minus teacher-native-soft-mix": {
+      "ci95": [
+        0.2868414783737834,
+        0.6787557929085004
+      ],
+      "diff": 0.47947528619465213
+    },
+    "bc-mean-source-guard minus tie-central": {
+      "ci95": [
+        0.3442392991953857,
+        0.737566832197109
+      ],
+      "diff": 0.5379684425213357
+    },
+    "compact-behavior minus compact-continuation": {
+      "ci95": [
+        -0.07441280547107067,
+        0.21150733218649817
+      ],
+      "diff": 0.06753765578022973
+    },
+    "compact-behavior minus compact-nominee": {
+      "ci95": [
+        -0.08560600650512663,
+        0.21875097130570992
+      ],
+      "diff": 0.06696434251138375
+    },
+    "compact-behavior minus drivor-mean": {
+      "ci95": [
+        -0.10593360782734067,
+        0.20552604144778192
+      ],
+      "diff": 0.047574976941161584
+    },
+    "compact-behavior minus expert": {
+      "ci95": [
+        -1.7078423214295386,
+        -1.1164282834798018
+      ],
+      "diff": -1.4133648015622218
+    },
+    "compact-behavior minus expert-original": {
+      "ci95": [
+        -1.2618978451162688,
+        -0.7677948864614887
+      ],
+      "diff": -1.0099584789382903
+    },
+    "compact-behavior minus kinematic-old-target": {
+      "ci95": [
+        0.07627171252855289,
+        0.5476087416293015
+      ],
+      "diff": 0.3077180583914231
+    },
+    "compact-behavior minus kinematic-signed": {
+      "ci95": [
+        0.004779993256683111,
+        0.5033350742433492
+      ],
+      "diff": 0.25608652876832955
+    },
+    "compact-behavior minus local-drivor-mean": {
+      "ci95": [
+        -0.10593360782734067,
+        0.20552604144778192
+      ],
+      "diff": 0.047574976941161584
+    },
+    "compact-behavior minus local-hard-behavior": {
+      "ci95": [
+        0.053748434920097996,
+        0.5660163590942408
+      ],
+      "diff": 0.3090803723356895
+    },
+    "compact-behavior minus local-nominee": {
+      "ci95": [
+        -0.013048207905416007,
+        0.47116134951778676
+      ],
+      "diff": 0.22776625329788808
+    },
+    "compact-behavior minus native-soft-mix": {
+      "ci95": [
+        0.060037901546542344,
+        0.5126661153236981
+      ],
+      "diff": 0.2863545623825249
+    },
+    "compact-behavior minus original": {
+      "ci95": [
+        0.02360720287164905,
+        0.5092071832986217
+      ],
+      "diff": 0.26701023842153215
+    },
+    "compact-behavior minus recovery-held-target": {
+      "ci95": [
+        -1.1889265320153803,
+        -0.6280242818742403
+      ],
+      "diff": -0.9051597447717002
+    },
+    "compact-behavior minus teacher-native-soft-mix": {
+      "ci95": [
+        0.003499340776763325,
+        0.4817499458237478
+      ],
+      "diff": 0.2448163932670472
+    },
+    "compact-behavior minus tie-central": {
+      "ci95": [
+        0.04588894848829845,
+        0.558773191502242
+      ],
+      "diff": 0.3033095495937309
+    },
+    "compact-continuation minus compact-nominee": {
+      "ci95": [
+        -0.09682986596525171,
+        0.09565500693240096
+      ],
+      "diff": -0.0005733132688460179
+    },
+    "compact-continuation minus drivor-mean": {
+      "ci95": [
+        -0.09577354216796548,
+        0.05583513226462851
+      ],
+      "diff": -0.019962678839068177
+    },
+    "compact-continuation minus expert": {
+      "ci95": [
+        -1.7787562212387837,
+        -1.1900403590674191
+      ],
+      "diff": -1.4809024573424516
+    },
+    "compact-continuation minus expert-original": {
+      "ci95": [
+        -1.3359708403027004,
+        -0.8259366528770896
+      ],
+      "diff": -1.0774961347185201
+    },
+    "compact-continuation minus kinematic-old-target": {
+      "ci95": [
+        0.02274761469080882,
+        0.4615289094147392
+      ],
+      "diff": 0.2401804026111934
+    },
+    "compact-continuation minus kinematic-signed": {
+      "ci95": [
+        -0.04740640466890789,
+        0.41856656885236065
+      ],
+      "diff": 0.18854887298809989
+    },
+    "compact-continuation minus local-drivor-mean": {
+      "ci95": [
+        -0.09577354216796548,
+        0.05583513226462851
+      ],
+      "diff": -0.019962678839068177
+    },
+    "compact-continuation minus local-hard-behavior": {
+      "ci95": [
+        0.005236367520142151,
+        0.47996569358858726
+      ],
+      "diff": 0.24154271655545972
+    },
+    "compact-continuation minus local-nominee": {
+      "ci95": [
+        -0.05643010223486372,
+        0.3824719832340577
+      ],
+      "diff": 0.16022859751765842
+    },
+    "compact-continuation minus native-soft-mix": {
+      "ci95": [
+        -0.008985263471668265,
+        0.44383095139773815
+      ],
+      "diff": 0.21881690660229522
+    },
+    "compact-continuation minus original": {
+      "ci95": [
+        -0.03203804589669788,
+        0.4319635613933031
+      ],
+      "diff": 0.19947258264130244
+    },
+    "compact-continuation minus recovery-held-target": {
+      "ci95": [
+        -1.2585987735786188,
+        -0.6885278190560251
+      ],
+      "diff": -0.9726974005519299
+    },
+    "compact-continuation minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.04982854068105724,
+        0.4037837483182174
+      ],
+      "diff": 0.17727873748681747
+    },
+    "compact-continuation minus tie-central": {
+      "ci95": [
+        -0.004592215294686809,
+        0.47785280012866016
+      ],
+      "diff": 0.2357718938135011
+    },
+    "compact-nominee minus compact-continuation": {
+      "ci95": [
+        -0.09565500693240099,
+        0.09682986596525169
+      ],
+      "diff": 0.0005733132688460179
+    },
+    "compact-nominee minus drivor-mean": {
+      "ci95": [
+        -0.12820519516676945,
+        0.09077905635675586
+      ],
+      "diff": -0.01938936557022216
+    },
+    "compact-nominee minus expert": {
+      "ci95": [
+        -1.7723117439580842,
+        -1.1871517943384509
+      ],
+      "diff": -1.4803291440736053
+    },
+    "compact-nominee minus expert-original": {
+      "ci95": [
+        -1.3395578915119473,
+        -0.8250947508620575
+      ],
+      "diff": -1.076922821449674
+    },
+    "compact-nominee minus kinematic-old-target": {
+      "ci95": [
+        0.03591818762766244,
+        0.45216113134626884
+      ],
+      "diff": 0.2407537158800393
+    },
+    "compact-nominee minus kinematic-signed": {
+      "ci95": [
+        -0.03376275846085102,
+        0.4047662162317771
+      ],
+      "diff": 0.18912218625694588
+    },
+    "compact-nominee minus local-drivor-mean": {
+      "ci95": [
+        -0.12820519516676945,
+        0.09077905635675586
+      ],
+      "diff": -0.01938936557022216
+    },
+    "compact-nominee minus local-hard-behavior": {
+      "ci95": [
+        0.015096005289481119,
+        0.4683899589296561
+      ],
+      "diff": 0.24211602982430577
+    },
+    "compact-nominee minus local-nominee": {
+      "ci95": [
+        -0.048562948518615236,
+        0.3663345542871762
+      ],
+      "diff": 0.16080191078650444
+    },
+    "compact-nominee minus native-soft-mix": {
+      "ci95": [
+        0.011933895792001947,
+        0.4261084147971351
+      ],
+      "diff": 0.2193902198711412
+    },
+    "compact-nominee minus original": {
+      "ci95": [
+        -0.013451425972612806,
+        0.40967132403754813
+      ],
+      "diff": 0.2000458959101484
+    },
+    "compact-nominee minus recovery-held-target": {
+      "ci95": [
+        -1.2572703310533644,
+        -0.6928533647258505
+      ],
+      "diff": -0.9721240872830841
+    },
+    "compact-nominee minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.03134684738594918,
+        0.38689451447196876
+      ],
+      "diff": 0.17785205075566352
+    },
+    "compact-nominee minus tie-central": {
+      "ci95": [
+        0.007520898923640723,
+        0.46422310301383324
+      ],
+      "diff": 0.23634520708234716
+    },
+    "dense-nominee minus compact-continuation": {
+      "ci95": [
+        -0.5271632090722811,
+        -0.06171272063769897
+      ],
+      "diff": -0.2984817964550446
+    },
+    "dense-nominee minus compact-nominee": {
+      "ci95": [
+        -0.5237088184615266,
+        -0.07473332190546117
+      ],
+      "diff": -0.29905510972389066
+    },
+    "dense-nominee minus drivor-mean": {
+      "ci95": [
+        -0.5445170485819529,
+        -0.09318483121564608
+      ],
+      "diff": -0.3184444752941128
+    },
+    "dense-nominee minus expert": {
+      "ci95": [
+        -2.063274107515326,
+        -1.4898545118068423
+      ],
+      "diff": -1.779384253797496
+    },
+    "dense-nominee minus expert-original": {
+      "ci95": [
+        -1.6440236145748366,
+        -1.1033229644722085
+      ],
+      "diff": -1.3759779311735647
+    },
+    "dense-nominee minus kinematic-old-target": {
+      "ci95": [
+        -0.1908593918180546,
+        0.07970041055202098
+      ],
+      "diff": -0.05830139384385132
+    },
+    "dense-nominee minus kinematic-signed": {
+      "ci95": [
+        -0.22235963349124707,
+        -0.0010144374846602414
+      ],
+      "diff": -0.10993292346694479
+    },
+    "dense-nominee minus local-drivor-mean": {
+      "ci95": [
+        -0.5445170485819529,
+        -0.09318483121564608
+      ],
+      "diff": -0.3184444752941128
+    },
+    "dense-nominee minus local-hard-behavior": {
+      "ci95": [
+        -0.15574661569456055,
+        0.03966463440215828
+      ],
+      "diff": -0.05693907989958487
+    },
+    "dense-nominee minus local-nominee": {
+      "ci95": [
+        -0.2455982429386968,
+        -0.03524704225347987
+      ],
+      "diff": -0.13825319893738625
+    },
+    "dense-nominee minus native-soft-mix": {
+      "ci95": [
+        -0.21659834359185393,
+        0.058234637138080476
+      ],
+      "diff": -0.07966488985274944
+    },
+    "dense-nominee minus original": {
+      "ci95": [
+        -0.2512982247516881,
+        0.05437473434905915
+      ],
+      "diff": -0.09900921381374223
+    },
+    "dense-nominee minus recovery-held-target": {
+      "ci95": [
+        -1.568985357211127,
+        -0.9782696285118392
+      ],
+      "diff": -1.2711791970069748
+    },
+    "dense-nominee minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.2560747910617319,
+        0.011505880905934976
+      ],
+      "diff": -0.12120305896822711
+    },
+    "dense-nominee minus tie-central": {
+      "ci95": [
+        -0.16172487993195137,
+        0.033762763175003985
+      ],
+      "diff": -0.06270990264154346
+    },
+    "dense-tie minus compact-continuation": {
+      "ci95": [
+        -0.5271632090722811,
+        -0.06171272063769897
+      ],
+      "diff": -0.2984817964550446
+    },
+    "dense-tie minus compact-nominee": {
+      "ci95": [
+        -0.5237088184615266,
+        -0.07473332190546117
+      ],
+      "diff": -0.29905510972389066
+    },
+    "dense-tie minus drivor-mean": {
+      "ci95": [
+        -0.5445170485819529,
+        -0.09318483121564608
+      ],
+      "diff": -0.3184444752941128
+    },
+    "dense-tie minus expert": {
+      "ci95": [
+        -2.063274107515326,
+        -1.4898545118068423
+      ],
+      "diff": -1.779384253797496
+    },
+    "dense-tie minus expert-original": {
+      "ci95": [
+        -1.6440236145748366,
+        -1.1033229644722085
+      ],
+      "diff": -1.3759779311735647
+    },
+    "dense-tie minus kinematic-old-target": {
+      "ci95": [
+        -0.1908593918180546,
+        0.07970041055202098
+      ],
+      "diff": -0.05830139384385132
+    },
+    "dense-tie minus kinematic-signed": {
+      "ci95": [
+        -0.22235963349124707,
+        -0.0010144374846602414
+      ],
+      "diff": -0.10993292346694479
+    },
+    "dense-tie minus local-drivor-mean": {
+      "ci95": [
+        -0.5445170485819529,
+        -0.09318483121564608
+      ],
+      "diff": -0.3184444752941128
+    },
+    "dense-tie minus local-hard-behavior": {
+      "ci95": [
+        -0.15574661569456055,
+        0.03966463440215828
+      ],
+      "diff": -0.05693907989958487
+    },
+    "dense-tie minus local-nominee": {
+      "ci95": [
+        -0.2455982429386968,
+        -0.03524704225347987
+      ],
+      "diff": -0.13825319893738625
+    },
+    "dense-tie minus native-soft-mix": {
+      "ci95": [
+        -0.21659834359185393,
+        0.058234637138080476
+      ],
+      "diff": -0.07966488985274944
+    },
+    "dense-tie minus original": {
+      "ci95": [
+        -0.2512982247516881,
+        0.05437473434905915
+      ],
+      "diff": -0.09900921381374223
+    },
+    "dense-tie minus recovery-held-target": {
+      "ci95": [
+        -1.568985357211127,
+        -0.9782696285118392
+      ],
+      "diff": -1.2711791970069748
+    },
+    "dense-tie minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.2560747910617319,
+        0.011505880905934976
+      ],
+      "diff": -0.12120305896822711
+    },
+    "dense-tie minus tie-central": {
+      "ci95": [
+        -0.16172487993195137,
+        0.033762763175003985
+      ],
+      "diff": -0.06270990264154346
+    },
+    "drivor-mean minus compact-continuation": {
+      "ci95": [
+        -0.05583513226462866,
+        0.09577354216796546
+      ],
+      "diff": 0.019962678839068177
+    },
+    "drivor-mean minus compact-nominee": {
+      "ci95": [
+        -0.09077905635675589,
+        0.12820519516676945
+      ],
+      "diff": 0.01938936557022216
+    },
+    "drivor-mean minus expert": {
+      "ci95": [
+        -1.7579832542969323,
+        -1.1692452225676127
+      ],
+      "diff": -1.4609397785033835
+    },
+    "drivor-mean minus expert-original": {
+      "ci95": [
+        -1.3165386124277052,
+        -0.8083594658533072
+      ],
+      "diff": -1.057533455879452
+    },
+    "drivor-mean minus kinematic-old-target": {
+      "ci95": [
+        0.050733548363101316,
+        0.4787441956508576
+      ],
+      "diff": 0.26014308145026155
+    },
+    "drivor-mean minus kinematic-signed": {
+      "ci95": [
+        -0.020599883331494824,
+        0.44278861788026747
+      ],
+      "diff": 0.208511551827168
+    },
+    "drivor-mean minus local-drivor-mean": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "diff": 0.0
+    },
+    "drivor-mean minus local-hard-behavior": {
+      "ci95": [
+        0.028206374056376615,
+        0.5002439637451981
+      ],
+      "diff": 0.261505395394528
+    },
+    "drivor-mean minus local-nominee": {
+      "ci95": [
+        -0.030261223368457744,
+        0.3953880278122681
+      ],
+      "diff": 0.18019127635672655
+    },
+    "drivor-mean minus native-soft-mix": {
+      "ci95": [
+        0.023107759726779413,
+        0.4530032015287248
+      ],
+      "diff": 0.2387795854413634
+    },
+    "drivor-mean minus original": {
+      "ci95": [
+        -0.003543565071180486,
+        0.4422769964653058
+      ],
+      "diff": 0.21943526148037065
+    },
+    "drivor-mean minus recovery-held-target": {
+      "ci95": [
+        -1.2339347430871352,
+        -0.6662164634440326
+      ],
+      "diff": -0.9527347217128618
+    },
+    "drivor-mean minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.01898933479910805,
+        0.41273979425564455
+      ],
+      "diff": 0.1972414163258857
+    },
+    "drivor-mean minus tie-central": {
+      "ci95": [
+        0.021412054764463402,
+        0.49213793934490646
+      ],
+      "diff": 0.2557345726525694
+    },
+    "drivor-projected minus compact-continuation": {
+      "ci95": [
+        -0.4850739418592227,
+        -0.25428695733237394
+      ],
+      "diff": -0.367552687468603
+    },
+    "drivor-projected minus compact-nominee": {
+      "ci95": [
+        -0.5230260209029102,
+        -0.20721041894409026
+      ],
+      "diff": -0.36812600073744894
+    },
+    "drivor-projected minus drivor-mean": {
+      "ci95": [
+        -0.5127260027470704,
+        -0.26546892107975617
+      ],
+      "diff": -0.3875153663076711
+    },
+    "drivor-projected minus expert": {
+      "ci95": [
+        -2.1299366948529967,
+        -1.5602351648661206
+      ],
+      "diff": -1.8484551448110544
+    },
+    "drivor-projected minus expert-original": {
+      "ci95": [
+        -1.7028561079712576,
+        -1.1880776450143296
+      ],
+      "diff": -1.4450488221871232
+    },
+    "drivor-projected minus kinematic-old-target": {
+      "ci95": [
+        -0.34812090140947866,
+        0.10034558150212884
+      ],
+      "diff": -0.12737228485740965
+    },
+    "drivor-projected minus kinematic-signed": {
+      "ci95": [
+        -0.4237403063703872,
+        0.06812083808372872
+      ],
+      "diff": -0.1790038144805031
+    },
+    "drivor-projected minus local-drivor-mean": {
+      "ci95": [
+        -0.5127260027470704,
+        -0.26546892107975617
+      ],
+      "diff": -0.3875153663076711
+    },
+    "drivor-projected minus local-hard-behavior": {
+      "ci95": [
+        -0.37254599923209797,
+        0.12631062257712275
+      ],
+      "diff": -0.1260099709131432
+    },
+    "drivor-projected minus local-nominee": {
+      "ci95": [
+        -0.4391376061238301,
+        0.02958850781379694
+      ],
+      "diff": -0.2073240899509446
+    },
+    "drivor-projected minus native-soft-mix": {
+      "ci95": [
+        -0.3773160528045955,
+        0.0860539340796339
+      ],
+      "diff": -0.1487357808663077
+    },
+    "drivor-projected minus original": {
+      "ci95": [
+        -0.40614736895388465,
+        0.08134263955162052
+      ],
+      "diff": -0.16808010482730049
+    },
+    "drivor-projected minus recovery-held-target": {
+      "ci95": [
+        -1.6216928634868184,
+        -1.0545911301383748
+      ],
+      "diff": -1.3402500880205328
+    },
+    "drivor-projected minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.42743779311458996,
+        0.05171240660223558
+      ],
+      "diff": -0.1902739499817854
+    },
+    "drivor-projected minus tie-central": {
+      "ci95": [
+        -0.37850483646473315,
+        0.12421369116998747
+      ],
+      "diff": -0.13178079365510173
+    },
+    "expert minus compact-continuation": {
+      "ci95": [
+        1.1900403590674182,
+        1.7787562212387837
+      ],
+      "diff": 1.4809024573424516
+    },
+    "expert minus compact-nominee": {
+      "ci95": [
+        1.1871517943384509,
+        1.7723117439580842
+      ],
+      "diff": 1.4803291440736053
+    },
+    "expert minus drivor-mean": {
+      "ci95": [
+        1.1692452225676124,
+        1.757983254296932
+      ],
+      "diff": 1.4609397785033835
+    },
+    "expert minus expert-original": {
+      "ci95": [
+        0.20053690639469102,
+        0.600198481689156
+      ],
+      "diff": 0.4034063226239315
+    },
+    "expert minus kinematic-old-target": {
+      "ci95": [
+        1.4216716790538404,
+        2.0046401306183084
+      ],
+      "diff": 1.7210828599536447
+    },
+    "expert minus kinematic-signed": {
+      "ci95": [
+        1.37333009263026,
+        1.953456612149432
+      ],
+      "diff": 1.6694513303305516
+    },
+    "expert minus local-drivor-mean": {
+      "ci95": [
+        1.1692452225676124,
+        1.757983254296932
+      ],
+      "diff": 1.4609397785033835
+    },
+    "expert minus local-hard-behavior": {
+      "ci95": [
+        1.428723178252542,
+        2.0075210184103214
+      ],
+      "diff": 1.7224451738979112
+    },
+    "expert minus local-nominee": {
+      "ci95": [
+        1.3582208861561667,
+        1.9249076520538873
+      ],
+      "diff": 1.6411310548601101
+    },
+    "expert minus native-soft-mix": {
+      "ci95": [
+        1.4085792142763165,
+        1.9811298332456266
+      ],
+      "diff": 1.6997193639447468
+    },
+    "expert minus original": {
+      "ci95": [
+        1.3911487589070544,
+        1.9697428008007971
+      ],
+      "diff": 1.680375039983754
+    },
+    "expert minus recovery-held-target": {
+      "ci95": [
+        0.3168927353458324,
+        0.7028809979269699
+      ],
+      "diff": 0.5082050567905216
+    },
+    "expert minus teacher-native-soft-mix": {
+      "ci95": [
+        1.3720789297626077,
+        1.9420315785494573
+      ],
+      "diff": 1.6581811948292693
+    },
+    "expert minus tie-central": {
+      "ci95": [
+        1.4205724813811818,
+        2.0046065465167233
+      ],
+      "diff": 1.7166743511559528
+    },
+    "expert-native-5s minus compact-continuation": {
+      "ci95": [
+        1.1989899368214079,
+        1.772756263843211
+      ],
+      "diff": 1.484498901150432
+    },
+    "expert-native-5s minus compact-nominee": {
+      "ci95": [
+        1.1926372057461776,
+        1.7692825119131523
+      ],
+      "diff": 1.4839255878815856
+    },
+    "expert-native-5s minus drivor-mean": {
+      "ci95": [
+        1.184709521834656,
+        1.7506989080942268
+      ],
+      "diff": 1.4645362223113636
+    },
+    "expert-native-5s minus expert": {
+      "ci95": [
+        -0.05198510209875466,
+        0.05440525723323118
+      ],
+      "diff": 0.0035964438079803098
+    },
+    "expert-native-5s minus expert-original": {
+      "ci95": [
+        0.21531980176913057,
+        0.5930878604949621
+      ],
+      "diff": 0.40700276643191186
+    },
+    "expert-native-5s minus kinematic-old-target": {
+      "ci95": [
+        1.431248115663469,
+        2.0032919694535076
+      ],
+      "diff": 1.724679303761625
+    },
+    "expert-native-5s minus kinematic-signed": {
+      "ci95": [
+        1.3763029786643544,
+        1.954117291386699
+      ],
+      "diff": 1.673047774138532
+    },
+    "expert-native-5s minus local-drivor-mean": {
+      "ci95": [
+        1.184709521834656,
+        1.7506989080942268
+      ],
+      "diff": 1.4645362223113636
+    },
+    "expert-native-5s minus local-hard-behavior": {
+      "ci95": [
+        1.430392490604823,
+        2.0110651903596963
+      ],
+      "diff": 1.7260416177058917
+    },
+    "expert-native-5s minus local-nominee": {
+      "ci95": [
+        1.359334005881502,
+        1.9249554514968283
+      ],
+      "diff": 1.6447274986680902
+    },
+    "expert-native-5s minus native-soft-mix": {
+      "ci95": [
+        1.414454712446215,
+        1.9854603860488524
+      ],
+      "diff": 1.7033158077527273
+    },
+    "expert-native-5s minus original": {
+      "ci95": [
+        1.3976359764405568,
+        1.966106528654915
+      ],
+      "diff": 1.6839714837917346
+    },
+    "expert-native-5s minus recovery-held-target": {
+      "ci95": [
+        0.3201851759422655,
+        0.7033374225623386
+      ],
+      "diff": 0.5118015005985019
+    },
+    "expert-native-5s minus teacher-native-soft-mix": {
+      "ci95": [
+        1.3804486118706,
+        1.938812072430408
+      ],
+      "diff": 1.6617776386372494
+    },
+    "expert-native-5s minus tie-central": {
+      "ci95": [
+        1.4242716651702987,
+        2.0050206432441926
+      ],
+      "diff": 1.7202707949639329
+    },
+    "expert-original minus compact-continuation": {
+      "ci95": [
+        0.8259366528770896,
+        1.3359708403027002
+      ],
+      "diff": 1.0774961347185201
+    },
+    "expert-original minus compact-nominee": {
+      "ci95": [
+        0.8250947508620573,
+        1.339557891511947
+      ],
+      "diff": 1.076922821449674
+    },
+    "expert-original minus drivor-mean": {
+      "ci95": [
+        0.8083594658533072,
+        1.316538612427705
+      ],
+      "diff": 1.057533455879452
+    },
+    "expert-original minus expert": {
+      "ci95": [
+        -0.6001984816891561,
+        -0.20053690639469127
+      ],
+      "diff": -0.4034063226239315
+    },
+    "expert-original minus kinematic-old-target": {
+      "ci95": [
+        1.051764675783144,
+        1.579272028663388
+      ],
+      "diff": 1.3176765373297132
+    },
+    "expert-original minus kinematic-signed": {
+      "ci95": [
+        1.0040469152636187,
+        1.5313233771264227
+      ],
+      "diff": 1.26604500770662
+    },
+    "expert-original minus local-drivor-mean": {
+      "ci95": [
+        0.8083594658533072,
+        1.316538612427705
+      ],
+      "diff": 1.057533455879452
+    },
+    "expert-original minus local-hard-behavior": {
+      "ci95": [
+        1.0545977209354322,
+        1.5849032127004685
+      ],
+      "diff": 1.3190388512739797
+    },
+    "expert-original minus local-nominee": {
+      "ci95": [
+        0.973117805107603,
+        1.5015734362069626
+      ],
+      "diff": 1.2377247322361784
+    },
+    "expert-original minus native-soft-mix": {
+      "ci95": [
+        1.0308658987722148,
+        1.5534755356684846
+      ],
+      "diff": 1.2963130413208153
+    },
+    "expert-original minus original": {
+      "ci95": [
+        1.0194453283126963,
+        1.5389773470100416
+      ],
+      "diff": 1.2769687173598225
+    },
+    "expert-original minus recovery-held-target": {
+      "ci95": [
+        -0.11361221195253747,
+        0.32491881032433906
+      ],
+      "diff": 0.10479873416659014
+    },
+    "expert-original minus teacher-native-soft-mix": {
+      "ci95": [
+        0.9892444443806675,
+        1.5088906078895792
+      ],
+      "diff": 1.2547748722053373
+    },
+    "expert-original minus tie-central": {
+      "ci95": [
+        1.046489292444816,
+        1.5769300285835455
+      ],
+      "diff": 1.3132680285320213
+    },
+    "expert-projected minus compact-continuation": {
+      "ci95": [
+        -0.1749782474311238,
+        0.11663820145408169
+      ],
+      "diff": -0.028830150996912007
+    },
+    "expert-projected minus compact-nominee": {
+      "ci95": [
+        -0.17966087663301195,
+        0.11968730059344068
+      ],
+      "diff": -0.029403464265758034
+    },
+    "expert-projected minus drivor-mean": {
+      "ci95": [
+        -0.20805631311498643,
+        0.10856451001941038
+      ],
+      "diff": -0.048792829835980205
+    },
+    "expert-projected minus expert": {
+      "ci95": [
+        -1.8013228286905967,
+        -1.2167972490335628
+      ],
+      "diff": -1.5097326083393634
+    },
+    "expert-projected minus expert-original": {
+      "ci95": [
+        -1.3613367186138239,
+        -0.8595118743097199
+      ],
+      "diff": -1.1063262857154321
+    },
+    "expert-projected minus kinematic-old-target": {
+      "ci95": [
+        -0.03003758609775767,
+        0.45085873742770377
+      ],
+      "diff": 0.21135025161428134
+    },
+    "expert-projected minus kinematic-signed": {
+      "ci95": [
+        -0.09641525710664477,
+        0.4106850972070073
+      ],
+      "diff": 0.15971872199118786
+    },
+    "expert-projected minus local-drivor-mean": {
+      "ci95": [
+        -0.20805631311498643,
+        0.10856451001941038
+      ],
+      "diff": -0.048792829835980205
+    },
+    "expert-projected minus local-hard-behavior": {
+      "ci95": [
+        -0.051005038238613264,
+        0.4731941892540357
+      ],
+      "diff": 0.21271256555854778
+    },
+    "expert-projected minus local-nominee": {
+      "ci95": [
+        -0.11787517084939524,
+        0.3756128905533947
+      ],
+      "diff": 0.1313984465207464
+    },
+    "expert-projected minus native-soft-mix": {
+      "ci95": [
+        -0.05104567253040098,
+        0.42795769836745173
+      ],
+      "diff": 0.1899867556053832
+    },
+    "expert-projected minus original": {
+      "ci95": [
+        -0.07703498968589394,
+        0.4226546977133746
+      ],
+      "diff": 0.17064243164439036
+    },
+    "expert-projected minus recovery-held-target": {
+      "ci95": [
+        -1.2873022676895662,
+        -0.7266877613140855
+      ],
+      "diff": -1.001527551548842
+    },
+    "expert-projected minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.09895957183536873,
+        0.39017598000021275
+      ],
+      "diff": 0.1484485864899055
+    },
+    "expert-projected minus tie-central": {
+      "ci95": [
+        -0.05939709964047321,
+        0.46558993132614196
+      ],
+      "diff": 0.20694174281658917
+    },
+    "g2-drivor minus compact-continuation": {
+      "ci95": [
+        -0.13267943710807442,
+        0.05286998955713968
+      ],
+      "diff": -0.03657313516465431
+    },
+    "g2-drivor minus compact-nominee": {
+      "ci95": [
+        -0.1371071816636637,
+        0.05808744682777199
+      ],
+      "diff": -0.03714644843350033
+    },
+    "g2-drivor minus drivor-mean": {
+      "ci95": [
+        -0.13592653693327375,
+        0.020512907689792137
+      ],
+      "diff": -0.0565358140037225
+    },
+    "g2-drivor minus expert": {
+      "ci95": [
+        -1.8180337470844303,
+        -1.2158130638488025
+      ],
+      "diff": -1.5174755925071062
+    },
+    "g2-drivor minus expert-original": {
+      "ci95": [
+        -1.3711413896743825,
+        -0.8623412068397686
+      ],
+      "diff": -1.1140692698831745
+    },
+    "g2-drivor minus kinematic-old-target": {
+      "ci95": [
+        -0.011005607754559428,
+        0.421891316156548
+      ],
+      "diff": 0.203607267446539
+    },
+    "g2-drivor minus kinematic-signed": {
+      "ci95": [
+        -0.08171608128216021,
+        0.3809816716395064
+      ],
+      "diff": 0.15197573782344553
+    },
+    "g2-drivor minus local-drivor-mean": {
+      "ci95": [
+        -0.13592653693327375,
+        0.020512907689792137
+      ],
+      "diff": -0.0565358140037225
+    },
+    "g2-drivor minus local-hard-behavior": {
+      "ci95": [
+        -0.029970538527240458,
+        0.4360934825655872
+      ],
+      "diff": 0.20496958139080546
+    },
+    "g2-drivor minus local-nominee": {
+      "ci95": [
+        -0.09328477334322441,
+        0.33988129971926306
+      ],
+      "diff": 0.12365546235300406
+    },
+    "g2-drivor minus native-soft-mix": {
+      "ci95": [
+        -0.03135369822679297,
+        0.397710767532116
+      ],
+      "diff": 0.18224377143764087
+    },
+    "g2-drivor minus original": {
+      "ci95": [
+        -0.06319076690421709,
+        0.38727111008972687
+      ],
+      "diff": 0.16289944747664814
+    },
+    "g2-drivor minus recovery-held-target": {
+      "ci95": [
+        -1.297274394784936,
+        -0.723237654505526
+      ],
+      "diff": -1.0092705357165843
+    },
+    "g2-drivor minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.07414567927230492,
+        0.35653554689227757
+      ],
+      "diff": 0.1407056023221632
+    },
+    "g2-drivor minus tie-central": {
+      "ci95": [
+        -0.03691271898876196,
+        0.42842868003869217
+      ],
+      "diff": 0.19919875864884684
+    },
+    "kinematic-forward minus compact-continuation": {
+      "ci95": [
+        -0.4416202174095041,
+        0.024592764041416616
+      ],
+      "diff": -0.20775601158691695
+    },
+    "kinematic-forward minus compact-nominee": {
+      "ci95": [
+        -0.4318446321657836,
+        0.017447985308776306
+      ],
+      "diff": -0.20832932485576294
+    },
+    "kinematic-forward minus drivor-mean": {
+      "ci95": [
+        -0.456643113316866,
+        -0.00044264731425830786
+      ],
+      "diff": -0.22771869042598508
+    },
+    "kinematic-forward minus expert": {
+      "ci95": [
+        -1.9742366401110985,
+        -1.3896560221358947
+      ],
+      "diff": -1.6886584689293684
+    },
+    "kinematic-forward minus expert-original": {
+      "ci95": [
+        -1.5529918560716733,
+        -1.0241575297990082
+      ],
+      "diff": -1.2852521463054372
+    },
+    "kinematic-forward minus kinematic-old-target": {
+      "ci95": [
+        -0.07493650512575314,
+        0.14388620494626214
+      ],
+      "diff": 0.03242439102427637
+    },
+    "kinematic-forward minus kinematic-signed": {
+      "ci95": [
+        -0.061252040349664166,
+        0.014258863037483126
+      ],
+      "diff": -0.01920713859881709
+    },
+    "kinematic-forward minus local-drivor-mean": {
+      "ci95": [
+        -0.456643113316866,
+        -0.00044264731425830786
+      ],
+      "diff": -0.22771869042598508
+    },
+    "kinematic-forward minus local-hard-behavior": {
+      "ci95": [
+        -0.0267672026063784,
+        0.09659960252606603
+      ],
+      "diff": 0.03378670496854282
+    },
+    "kinematic-forward minus local-nominee": {
+      "ci95": [
+        -0.12756326926794775,
+        0.033586973766451096
+      ],
+      "diff": -0.04752741406925857
+    },
+    "kinematic-forward minus native-soft-mix": {
+      "ci95": [
+        -0.10783869194965381,
+        0.13378788182524715
+      ],
+      "diff": 0.011060895015378259
+    },
+    "kinematic-forward minus original": {
+      "ci95": [
+        -0.13316512806580702,
+        0.12239455871369803
+      ],
+      "diff": -0.008283428945614523
+    },
+    "kinematic-forward minus recovery-held-target": {
+      "ci95": [
+        -1.4768688697894488,
+        -0.8844391671154718
+      ],
+      "diff": -1.180453412138847
+    },
+    "kinematic-forward minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.14764258223020804,
+        0.08716261692372801
+      ],
+      "diff": -0.030477274100099445
+    },
+    "kinematic-forward minus tie-central": {
+      "ci95": [
+        -0.030832963252457546,
+        0.08897253952236556
+      ],
+      "diff": 0.028015882226584233
+    },
+    "kinematic-old-target minus compact-continuation": {
+      "ci95": [
+        -0.4615289094147393,
+        -0.022747614690809232
+      ],
+      "diff": -0.2401804026111934
+    },
+    "kinematic-old-target minus compact-nominee": {
+      "ci95": [
+        -0.452161131346269,
+        -0.03591818762766244
+      ],
+      "diff": -0.2407537158800393
+    },
+    "kinematic-old-target minus drivor-mean": {
+      "ci95": [
+        -0.47874419565085785,
+        -0.05073354836310206
+      ],
+      "diff": -0.26014308145026155
+    },
+    "kinematic-old-target minus expert": {
+      "ci95": [
+        -2.004640130618309,
+        -1.4216716790538408
+      ],
+      "diff": -1.7210828599536447
+    },
+    "kinematic-old-target minus expert-original": {
+      "ci95": [
+        -1.5792720286633881,
+        -1.0517646757831443
+      ],
+      "diff": -1.3176765373297132
+    },
+    "kinematic-old-target minus kinematic-signed": {
+      "ci95": [
+        -0.17236050774509606,
+        0.058725732655206
+      ],
+      "diff": -0.051631529623093475
+    },
+    "kinematic-old-target minus local-drivor-mean": {
+      "ci95": [
+        -0.47874419565085785,
+        -0.05073354836310206
+      ],
+      "diff": -0.26014308145026155
+    },
+    "kinematic-old-target minus local-hard-behavior": {
+      "ci95": [
+        -0.12569510963110017,
+        0.12164342662778534
+      ],
+      "diff": 0.0013623139442664471
+    },
+    "kinematic-old-target minus local-nominee": {
+      "ci95": [
+        -0.206740011721103,
+        0.0417930891632992
+      ],
+      "diff": -0.07995180509353492
+    },
+    "kinematic-old-target minus native-soft-mix": {
+      "ci95": [
+        -0.1273877993756401,
+        0.08088911494383932
+      ],
+      "diff": -0.021363496008898114
+    },
+    "kinematic-old-target minus original": {
+      "ci95": [
+        -0.1812873349505733,
+        0.09246275660958198
+      ],
+      "diff": -0.040707819969890896
+    },
+    "kinematic-old-target minus recovery-held-target": {
+      "ci95": [
+        -1.5099623542709784,
+        -0.9078706916635026
+      ],
+      "diff": -1.212877803163123
+    },
+    "kinematic-old-target minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.18248756150428536,
+        0.04956457350488535
+      ],
+      "diff": -0.06290166512437581
+    },
+    "kinematic-old-target minus tie-central": {
+      "ci95": [
+        -0.13052618824692983,
+        0.11314518293357896
+      ],
+      "diff": -0.0044085087976921365
+    },
+    "kinematic-signed minus compact-continuation": {
+      "ci95": [
+        -0.4185665688523609,
+        0.04740640466890772
+      ],
+      "diff": -0.18854887298809989
+    },
+    "kinematic-signed minus compact-nominee": {
+      "ci95": [
+        -0.4047662162317771,
+        0.03376275846085097
+      ],
+      "diff": -0.18912218625694588
+    },
+    "kinematic-signed minus drivor-mean": {
+      "ci95": [
+        -0.4427886178802676,
+        0.020599883331493797
+      ],
+      "diff": -0.208511551827168
+    },
+    "kinematic-signed minus expert": {
+      "ci95": [
+        -1.9534566121494321,
+        -1.3733300926302603
+      ],
+      "diff": -1.6694513303305516
+    },
+    "kinematic-signed minus expert-original": {
+      "ci95": [
+        -1.531323377126423,
+        -1.0040469152636189
+      ],
+      "diff": -1.26604500770662
+    },
+    "kinematic-signed minus kinematic-old-target": {
+      "ci95": [
+        -0.05872573265520606,
+        0.17236050774509595
+      ],
+      "diff": 0.051631529623093475
+    },
+    "kinematic-signed minus local-drivor-mean": {
+      "ci95": [
+        -0.4427886178802676,
+        0.020599883331493797
+      ],
+      "diff": -0.208511551827168
+    },
+    "kinematic-signed minus local-hard-behavior": {
+      "ci95": [
+        -0.01303128623267805,
+        0.1239084919729617
+      ],
+      "diff": 0.05299384356735991
+    },
+    "kinematic-signed minus local-nominee": {
+      "ci95": [
+        -0.1123087999319389,
+        0.059404641185614344
+      ],
+      "diff": -0.02832027547044148
+    },
+    "kinematic-signed minus native-soft-mix": {
+      "ci95": [
+        -0.08743692563210508,
+        0.1563179263180317
+      ],
+      "diff": 0.03026803361419535
+    },
+    "kinematic-signed minus original": {
+      "ci95": [
+        -0.11901613330648154,
+        0.14338463965667317
+      ],
+      "diff": 0.010923709653202574
+    },
+    "kinematic-signed minus recovery-held-target": {
+      "ci95": [
+        -1.4605447117054218,
+        -0.8647044579876559
+      ],
+      "diff": -1.1612462735400297
+    },
+    "kinematic-signed minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.13128561232320302,
+        0.11161652724431864
+      ],
+      "diff": -0.011270135501282346
+    },
+    "kinematic-signed minus tie-central": {
+      "ci95": [
+        -0.017126431247769643,
+        0.1164043096468507
+      ],
+      "diff": 0.04722302082540132
+    },
+    "kinematic-source-target minus compact-continuation": {
+      "ci95": [
+        -0.4335115778322516,
+        0.0038891605089289203
+      ],
+      "diff": -0.21576221900297385
+    },
+    "kinematic-source-target minus compact-nominee": {
+      "ci95": [
+        -0.42177205138934865,
+        -0.01105214061305301
+      ],
+      "diff": -0.2163355322718199
+    },
+    "kinematic-source-target minus drivor-mean": {
+      "ci95": [
+        -0.4523542759659551,
+        -0.02749457968738959
+      ],
+      "diff": -0.23572489784204204
+    },
+    "kinematic-source-target minus expert": {
+      "ci95": [
+        -1.9854806205645845,
+        -1.3925734481214993
+      ],
+      "diff": -1.6966646763454254
+    },
+    "kinematic-source-target minus expert-original": {
+      "ci95": [
+        -1.5521184907303662,
+        -1.0297154177772663
+      ],
+      "diff": -1.2932583537214941
+    },
+    "kinematic-source-target minus kinematic-old-target": {
+      "ci95": [
+        -0.017083255330146613,
+        0.0856241300016676
+      ],
+      "diff": 0.02441818360821945
+    },
+    "kinematic-source-target minus kinematic-signed": {
+      "ci95": [
+        -0.13820910101877207,
+        0.07324393611074133
+      ],
+      "diff": -0.027213346014874008
+    },
+    "kinematic-source-target minus local-drivor-mean": {
+      "ci95": [
+        -0.4523542759659551,
+        -0.02749457968738959
+      ],
+      "diff": -0.23572489784204204
+    },
+    "kinematic-source-target minus local-hard-behavior": {
+      "ci95": [
+        -0.08727586228393147,
+        0.13308338664100397
+      ],
+      "diff": 0.02578049755248591
+    },
+    "kinematic-source-target minus local-nominee": {
+      "ci95": [
+        -0.16790030746875326,
+        0.055702041896982656
+      ],
+      "diff": -0.0555336214853155
+    },
+    "kinematic-source-target minus native-soft-mix": {
+      "ci95": [
+        -0.08882133001669096,
+        0.09579345368729705
+      ],
+      "diff": 0.0030546875993213373
+    },
+    "kinematic-source-target minus original": {
+      "ci95": [
+        -0.14639214120849725,
+        0.10915333321772701
+      ],
+      "diff": -0.01628963636167144
+    },
+    "kinematic-source-target minus recovery-held-target": {
+      "ci95": [
+        -1.4842795976255128,
+        -0.8911728099495696
+      ],
+      "diff": -1.188459619554904
+    },
+    "kinematic-source-target minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.14091347996516823,
+        0.06606902102142985
+      ],
+      "diff": -0.03848348151615637
+    },
+    "kinematic-source-target minus tie-central": {
+      "ci95": [
+        -0.09177568854884577,
+        0.12818707718236452
+      ],
+      "diff": 0.02000967481052731
+    },
+    "local-drivor-mean minus compact-continuation": {
+      "ci95": [
+        -0.05583513226462866,
+        0.09577354216796546
+      ],
+      "diff": 0.019962678839068177
+    },
+    "local-drivor-mean minus compact-nominee": {
+      "ci95": [
+        -0.09077905635675589,
+        0.12820519516676945
+      ],
+      "diff": 0.01938936557022216
+    },
+    "local-drivor-mean minus drivor-mean": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "diff": 0.0
+    },
+    "local-drivor-mean minus expert": {
+      "ci95": [
+        -1.7579832542969323,
+        -1.1692452225676127
+      ],
+      "diff": -1.4609397785033835
+    },
+    "local-drivor-mean minus expert-original": {
+      "ci95": [
+        -1.3165386124277052,
+        -0.8083594658533072
+      ],
+      "diff": -1.057533455879452
+    },
+    "local-drivor-mean minus kinematic-old-target": {
+      "ci95": [
+        0.050733548363101316,
+        0.4787441956508576
+      ],
+      "diff": 0.26014308145026155
+    },
+    "local-drivor-mean minus kinematic-signed": {
+      "ci95": [
+        -0.020599883331494824,
+        0.44278861788026747
+      ],
+      "diff": 0.208511551827168
+    },
+    "local-drivor-mean minus local-hard-behavior": {
+      "ci95": [
+        0.028206374056376615,
+        0.5002439637451981
+      ],
+      "diff": 0.261505395394528
+    },
+    "local-drivor-mean minus local-nominee": {
+      "ci95": [
+        -0.030261223368457744,
+        0.3953880278122681
+      ],
+      "diff": 0.18019127635672655
+    },
+    "local-drivor-mean minus native-soft-mix": {
+      "ci95": [
+        0.023107759726779413,
+        0.4530032015287248
+      ],
+      "diff": 0.2387795854413634
+    },
+    "local-drivor-mean minus original": {
+      "ci95": [
+        -0.003543565071180486,
+        0.4422769964653058
+      ],
+      "diff": 0.21943526148037065
+    },
+    "local-drivor-mean minus recovery-held-target": {
+      "ci95": [
+        -1.2339347430871352,
+        -0.6662164634440326
+      ],
+      "diff": -0.9527347217128618
+    },
+    "local-drivor-mean minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.01898933479910805,
+        0.41273979425564455
+      ],
+      "diff": 0.1972414163258857
+    },
+    "local-drivor-mean minus tie-central": {
+      "ci95": [
+        0.021412054764463402,
+        0.49213793934490646
+      ],
+      "diff": 0.2557345726525694
+    },
+    "local-hard-behavior minus compact-continuation": {
+      "ci95": [
+        -0.4799656935885873,
+        -0.005236367520142189
+      ],
+      "diff": -0.24154271655545972
+    },
+    "local-hard-behavior minus compact-nominee": {
+      "ci95": [
+        -0.468389958929657,
+        -0.015096005289481355
+      ],
+      "diff": -0.24211602982430577
+    },
+    "local-hard-behavior minus drivor-mean": {
+      "ci95": [
+        -0.5002439637451981,
+        -0.028206374056376642
+      ],
+      "diff": -0.261505395394528
+    },
+    "local-hard-behavior minus expert": {
+      "ci95": [
+        -2.007521018410322,
+        -1.4287231782525422
+      ],
+      "diff": -1.7224451738979112
+    },
+    "local-hard-behavior minus expert-original": {
+      "ci95": [
+        -1.5849032127004685,
+        -1.0545977209354322
+      ],
+      "diff": -1.3190388512739797
+    },
+    "local-hard-behavior minus kinematic-old-target": {
+      "ci95": [
+        -0.12164342662778543,
+        0.12569510963110003
+      ],
+      "diff": -0.0013623139442664471
+    },
+    "local-hard-behavior minus kinematic-signed": {
+      "ci95": [
+        -0.12390849197296173,
+        0.013031286232678041
+      ],
+      "diff": -0.05299384356735991
+    },
+    "local-hard-behavior minus local-drivor-mean": {
+      "ci95": [
+        -0.5002439637451981,
+        -0.028206374056376642
+      ],
+      "diff": -0.261505395394528
+    },
+    "local-hard-behavior minus local-nominee": {
+      "ci95": [
+        -0.14683988923568375,
+        -0.020760838876246558
+      ],
+      "diff": -0.08131411903780139
+    },
+    "local-hard-behavior minus native-soft-mix": {
+      "ci95": [
+        -0.12995214186886916,
+        0.08820595574051354
+      ],
+      "diff": -0.02272580995316457
+    },
+    "local-hard-behavior minus original": {
+      "ci95": [
+        -0.16591906079789814,
+        0.07988304325275783
+      ],
+      "diff": -0.04207013391415735
+    },
+    "local-hard-behavior minus recovery-held-target": {
+      "ci95": [
+        -1.5168369774960062,
+        -0.912477997119081
+      ],
+      "diff": -1.2142401171073895
+    },
+    "local-hard-behavior minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.17017819796280148,
+        0.04552345911014693
+      ],
+      "diff": -0.06426397906864226
+    },
+    "local-hard-behavior minus tie-central": {
+      "ci95": [
+        -0.025424420026088572,
+        0.012732324316442922
+      ],
+      "diff": -0.005770822741958588
+    },
+    "local-nominee minus compact-continuation": {
+      "ci95": [
+        -0.382471983234058,
+        0.0564301022348636
+      ],
+      "diff": -0.16022859751765842
+    },
+    "local-nominee minus compact-nominee": {
+      "ci95": [
+        -0.36633455428717643,
+        0.048562948518615194
+      ],
+      "diff": -0.16080191078650444
+    },
+    "local-nominee minus drivor-mean": {
+      "ci95": [
+        -0.3953880278122681,
+        0.030261223368457688
+      ],
+      "diff": -0.18019127635672655
+    },
+    "local-nominee minus expert": {
+      "ci95": [
+        -1.9249076520538875,
+        -1.3582208861561669
+      ],
+      "diff": -1.6411310548601101
+    },
+    "local-nominee minus expert-original": {
+      "ci95": [
+        -1.5015734362069628,
+        -0.9731178051076033
+      ],
+      "diff": -1.2377247322361784
+    },
+    "local-nominee minus kinematic-old-target": {
+      "ci95": [
+        -0.04179308916329923,
+        0.20674001172110298
+      ],
+      "diff": 0.07995180509353492
+    },
+    "local-nominee minus kinematic-signed": {
+      "ci95": [
+        -0.059404641185614344,
+        0.11230879993193887
+      ],
+      "diff": 0.02832027547044148
+    },
+    "local-nominee minus local-drivor-mean": {
+      "ci95": [
+        -0.3953880278122681,
+        0.030261223368457688
+      ],
+      "diff": -0.18019127635672655
+    },
+    "local-nominee minus local-hard-behavior": {
+      "ci95": [
+        0.02076083887624655,
+        0.14683988923568375
+      ],
+      "diff": 0.08131411903780139
+    },
+    "local-nominee minus native-soft-mix": {
+      "ci95": [
+        -0.047677302493087687,
+        0.16500637041289112
+      ],
+      "diff": 0.05858830908463684
+    },
+    "local-nominee minus original": {
+      "ci95": [
+        -0.08214736583021025,
+        0.15780757922969663
+      ],
+      "diff": 0.03924398512364404
+    },
+    "local-nominee minus recovery-held-target": {
+      "ci95": [
+        -1.4354016092946962,
+        -0.827422608454652
+      ],
+      "diff": -1.1329259980695883
+    },
+    "local-nominee minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.08805233692475563,
+        0.12168367771337334
+      ],
+      "diff": 0.017050139969159127
+    },
+    "local-nominee minus tie-central": {
+      "ci95": [
+        0.009261466156483999,
+        0.1458848464504254
+      ],
+      "diff": 0.0755432962958428
+    },
+    "local-same-epsilon-ungated minus compact-continuation": {
+      "ci95": [
+        -0.2553570468072841,
+        0.14024816166846377
+      ],
+      "diff": -0.055342441306138114
+    },
+    "local-same-epsilon-ungated minus compact-nominee": {
+      "ci95": [
+        -0.2342457647316683,
+        0.1266783073333995
+      ],
+      "diff": -0.05591575457498412
+    },
+    "local-same-epsilon-ungated minus drivor-mean": {
+      "ci95": [
+        -0.26868888241659195,
+        0.11076783769304181
+      ],
+      "diff": -0.07530512014520631
+    },
+    "local-same-epsilon-ungated minus expert": {
+      "ci95": [
+        -1.815221294334335,
+        -1.2548932316330914
+      ],
+      "diff": -1.5362448986485897
+    },
+    "local-same-epsilon-ungated minus expert-original": {
+      "ci95": [
+        -1.38189402169607,
+        -0.8880026129601596
+      ],
+      "diff": -1.1328385760246582
+    },
+    "local-same-epsilon-ungated minus kinematic-old-target": {
+      "ci95": [
+        0.05493172825817891,
+        0.3211260051456732
+      ],
+      "diff": 0.1848379613050552
+    },
+    "local-same-epsilon-ungated minus kinematic-signed": {
+      "ci95": [
+        0.01193493153528485,
+        0.2483409331939472
+      ],
+      "diff": 0.13320643168196172
+    },
+    "local-same-epsilon-ungated minus local-drivor-mean": {
+      "ci95": [
+        -0.26868888241659195,
+        0.11076783769304181
+      ],
+      "diff": -0.07530512014520631
+    },
+    "local-same-epsilon-ungated minus local-hard-behavior": {
+      "ci95": [
+        0.08049639003665984,
+        0.2920014063240579
+      ],
+      "diff": 0.18620027524932165
+    },
+    "local-same-epsilon-ungated minus local-nominee": {
+      "ci95": [
+        0.02266091225150272,
+        0.18858365410370095
+      ],
+      "diff": 0.10488615621152027
+    },
+    "local-same-epsilon-ungated minus native-soft-mix": {
+      "ci95": [
+        0.04178284435192841,
+        0.28953776321331437
+      ],
+      "diff": 0.16347446529615708
+    },
+    "local-same-epsilon-ungated minus original": {
+      "ci95": [
+        0.0017728882636995798,
+        0.2882085172986286
+      ],
+      "diff": 0.1441301413351643
+    },
+    "local-same-epsilon-ungated minus recovery-held-target": {
+      "ci95": [
+        -1.3259862345787847,
+        -0.7321843059668561
+      ],
+      "diff": -1.0280398418580683
+    },
+    "local-same-epsilon-ungated minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.0012581451764665068,
+        0.2440916639979155
+      ],
+      "diff": 0.12193629618067939
+    },
+    "local-same-epsilon-ungated minus tie-central": {
+      "ci95": [
+        0.07233349812103158,
+        0.28791492915879957
+      ],
+      "diff": 0.18042945250736306
+    },
+    "local-transfer minus compact-continuation": {
+      "ci95": [
+        -0.4056997040975381,
+        0.04645941383735179
+      ],
+      "diff": -0.17610221247370794
+    },
+    "local-transfer minus compact-nominee": {
+      "ci95": [
+        -0.388644097593354,
+        0.03823710381156474
+      ],
+      "diff": -0.17667552574255402
+    },
+    "local-transfer minus drivor-mean": {
+      "ci95": [
+        -0.4154730767083008,
+        0.01892208707924247
+      ],
+      "diff": -0.19606489131277616
+    },
+    "local-transfer minus expert": {
+      "ci95": [
+        -1.93852628205928,
+        -1.3707410016379646
+      ],
+      "diff": -1.6570046698161598
+    },
+    "local-transfer minus expert-original": {
+      "ci95": [
+        -1.516761782066416,
+        -0.9896471754342199
+      ],
+      "diff": -1.253598347192228
+    },
+    "local-transfer minus kinematic-old-target": {
+      "ci95": [
+        -0.06014642804541478,
+        0.19305807137401534
+      ],
+      "diff": 0.06407819013748532
+    },
+    "local-transfer minus kinematic-signed": {
+      "ci95": [
+        -0.07407656669790416,
+        0.09154548319259642
+      ],
+      "diff": 0.01244666051439186
+    },
+    "local-transfer minus local-drivor-mean": {
+      "ci95": [
+        -0.4154730767083008,
+        0.01892208707924247
+      ],
+      "diff": -0.19606489131277616
+    },
+    "local-transfer minus local-hard-behavior": {
+      "ci95": [
+        0.010015983414851508,
+        0.12187007150472248
+      ],
+      "diff": 0.06544050408175177
+    },
+    "local-transfer minus local-nominee": {
+      "ci95": [
+        -0.04825316245201519,
+        0.012481038660928537
+      ],
+      "diff": -0.015873614956049612
+    },
+    "local-transfer minus native-soft-mix": {
+      "ci95": [
+        -0.06366261897039792,
+        0.14827682573685702
+      ],
+      "diff": 0.042714694128587215
+    },
+    "local-transfer minus original": {
+      "ci95": [
+        -0.0957777298288823,
+        0.14028368650896988
+      ],
+      "diff": 0.02337037016759443
+    },
+    "local-transfer minus recovery-held-target": {
+      "ci95": [
+        -1.453950348788455,
+        -0.8462725614078745
+      ],
+      "diff": -1.148799613025638
+    },
+    "local-transfer minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.10506710328080503,
+        0.10704254001422525
+      ],
+      "diff": 0.0011765250131095055
+    },
+    "local-transfer minus tie-central": {
+      "ci95": [
+        -3.894735139144595e-05,
+        0.11847112035018989
+      ],
+      "diff": 0.05966968133979318
+    },
+    "native-soft-mix minus compact-continuation": {
+      "ci95": [
+        -0.4438309513977383,
+        0.008985263471668229
+      ],
+      "diff": -0.21881690660229522
+    },
+    "native-soft-mix minus compact-nominee": {
+      "ci95": [
+        -0.4261084147971353,
+        -0.011933895792002585
+      ],
+      "diff": -0.2193902198711412
+    },
+    "native-soft-mix minus drivor-mean": {
+      "ci95": [
+        -0.45300320152872486,
+        -0.02310775972677951
+      ],
+      "diff": -0.2387795854413634
+    },
+    "native-soft-mix minus expert": {
+      "ci95": [
+        -1.9811298332456269,
+        -1.4085792142763165
+      ],
+      "diff": -1.6997193639447468
+    },
+    "native-soft-mix minus expert-original": {
+      "ci95": [
+        -1.553475535668485,
+        -1.030865898772215
+      ],
+      "diff": -1.2963130413208153
+    },
+    "native-soft-mix minus kinematic-old-target": {
+      "ci95": [
+        -0.08088911494383942,
+        0.12738779937564007
+      ],
+      "diff": 0.021363496008898114
+    },
+    "native-soft-mix minus kinematic-signed": {
+      "ci95": [
+        -0.1563179263180317,
+        0.08743692563210502
+      ],
+      "diff": -0.03026803361419535
+    },
+    "native-soft-mix minus local-drivor-mean": {
+      "ci95": [
+        -0.45300320152872486,
+        -0.02310775972677951
+      ],
+      "diff": -0.2387795854413634
+    },
+    "native-soft-mix minus local-hard-behavior": {
+      "ci95": [
+        -0.08820595574051363,
+        0.12995214186886916
+      ],
+      "diff": 0.02272580995316457
+    },
+    "native-soft-mix minus local-nominee": {
+      "ci95": [
+        -0.16500637041289126,
+        0.047677302493087534
+      ],
+      "diff": -0.05858830908463684
+    },
+    "native-soft-mix minus original": {
+      "ci95": [
+        -0.12465094630833842,
+        0.0851761518016893
+      ],
+      "diff": -0.019344323960992785
+    },
+    "native-soft-mix minus recovery-held-target": {
+      "ci95": [
+        -1.4910835524596944,
+        -0.887791514090283
+      ],
+      "diff": -1.191514307154225
+    },
+    "native-soft-mix minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.11694959593044107,
+        0.02773649995271247
+      ],
+      "diff": -0.0415381691154777
+    },
+    "native-soft-mix minus tie-central": {
+      "ci95": [
+        -0.0917828378701096,
+        0.12245033427316586
+      ],
+      "diff": 0.016954987211205984
+    },
+    "original minus compact-continuation": {
+      "ci95": [
+        -0.4319635613933031,
+        0.032038045896697724
+      ],
+      "diff": -0.19947258264130244
+    },
+    "original minus compact-nominee": {
+      "ci95": [
+        -0.40967132403754825,
+        0.013451425972612686
+      ],
+      "diff": -0.2000458959101484
+    },
+    "original minus drivor-mean": {
+      "ci95": [
+        -0.44227699646530627,
+        0.003543565071180212
+      ],
+      "diff": -0.21943526148037065
+    },
+    "original minus expert": {
+      "ci95": [
+        -1.9697428008007971,
+        -1.3911487589070546
+      ],
+      "diff": -1.680375039983754
+    },
+    "original minus expert-original": {
+      "ci95": [
+        -1.5389773470100419,
+        -1.0194453283126967
+      ],
+      "diff": -1.2769687173598225
+    },
+    "original minus kinematic-old-target": {
+      "ci95": [
+        -0.092462756609582,
+        0.1812873349505733
+      ],
+      "diff": 0.040707819969890896
+    },
+    "original minus kinematic-signed": {
+      "ci95": [
+        -0.1433846396566732,
+        0.11901613330648138
+      ],
+      "diff": -0.010923709653202574
+    },
+    "original minus local-drivor-mean": {
+      "ci95": [
+        -0.44227699646530627,
+        0.003543565071180212
+      ],
+      "diff": -0.21943526148037065
+    },
+    "original minus local-hard-behavior": {
+      "ci95": [
+        -0.07988304325275784,
+        0.1659190607978981
+      ],
+      "diff": 0.04207013391415735
+    },
+    "original minus local-nominee": {
+      "ci95": [
+        -0.15780757922969663,
+        0.08214736583021025
+      ],
+      "diff": -0.03924398512364404
+    },
+    "original minus native-soft-mix": {
+      "ci95": [
+        -0.08517615180168936,
+        0.1246509463083383
+      ],
+      "diff": 0.019344323960992785
+    },
+    "original minus recovery-held-target": {
+      "ci95": [
+        -1.4681252403998,
+        -0.8791350849388625
+      ],
+      "diff": -1.1721699831932324
+    },
+    "original minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.11541301629918856,
+        0.07319155793732132
+      ],
+      "diff": -0.022193845154484918
+    },
+    "original minus tie-central": {
+      "ci95": [
+        -0.08558587975993906,
+        0.1598976300425699
+      ],
+      "diff": 0.03629931117219876
+    },
+    "paired-m00 minus compact-continuation": {
+      "ci95": [
+        -0.29636843422081316,
+        -0.02582008596270831
+      ],
+      "diff": -0.1555013422585128
+    },
+    "paired-m00 minus compact-nominee": {
+      "ci95": [
+        -0.319095565966398,
+        0.002689484809398376
+      ],
+      "diff": -0.1560746555273588
+    },
+    "paired-m00 minus drivor-mean": {
+      "ci95": [
+        -0.2979296716825445,
+        -0.06521379788345717
+      ],
+      "diff": -0.17546402109758094
+    },
+    "paired-m00 minus expert": {
+      "ci95": [
+        -1.9223241266299995,
+        -1.3515525005644244
+      ],
+      "diff": -1.6364037996009642
+    },
+    "paired-m00 minus expert-original": {
+      "ci95": [
+        -1.5023549042583857,
+        -0.9732493180929147
+      ],
+      "diff": -1.2329974769770327
+    },
+    "paired-m00 minus kinematic-old-target": {
+      "ci95": [
+        -0.11187761212649917,
+        0.29312130265392305
+      ],
+      "diff": 0.08467906035268055
+    },
+    "paired-m00 minus kinematic-signed": {
+      "ci95": [
+        -0.17500125014985335,
+        0.2473536525733974
+      ],
+      "diff": 0.03304753072958704
+    },
+    "paired-m00 minus local-drivor-mean": {
+      "ci95": [
+        -0.2979296716825445,
+        -0.06521379788345717
+      ],
+      "diff": -0.17546402109758094
+    },
+    "paired-m00 minus local-hard-behavior": {
+      "ci95": [
+        -0.122711348053701,
+        0.3026613025438861
+      ],
+      "diff": 0.08604137429694697
+    },
+    "paired-m00 minus local-nominee": {
+      "ci95": [
+        -0.18978246341748,
+        0.209297394393415
+      ],
+      "diff": 0.0047272552591456
+    },
+    "paired-m00 minus native-soft-mix": {
+      "ci95": [
+        -0.13488560452625376,
+        0.27104609939520014
+      ],
+      "diff": 0.06331556434378242
+    },
+    "paired-m00 minus original": {
+      "ci95": [
+        -0.18180400616584672,
+        0.27242574382646945
+      ],
+      "diff": 0.04397124038278964
+    },
+    "paired-m00 minus recovery-held-target": {
+      "ci95": [
+        -1.4249835581352195,
+        -0.8359067004642088
+      ],
+      "diff": -1.1281987428104427
+    },
+    "paired-m00 minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.17759164151958975,
+        0.23195115968994454
+      ],
+      "diff": 0.02177739522830472
+    },
+    "paired-m00 minus tie-central": {
+      "ci95": [
+        -0.1280908502189935,
+        0.2962395807072972
+      ],
+      "diff": 0.08027055155498841
+    },
+    "recovery-demonstration minus compact-continuation": {
+      "ci95": [
+        0.6422648814786829,
+        1.2241964469395856
+      ],
+      "diff": 0.9314927324166267
+    },
+    "recovery-demonstration minus compact-nominee": {
+      "ci95": [
+        0.6491791584192595,
+        1.2102758124203539
+      ],
+      "diff": 0.9309194191477805
+    },
+    "recovery-demonstration minus drivor-mean": {
+      "ci95": [
+        0.6258400615848296,
+        1.1958425358226967
+      ],
+      "diff": 0.9115300535775583
+    },
+    "recovery-demonstration minus expert": {
+      "ci95": [
+        -0.7385828638744775,
+        -0.35726241007434856
+      ],
+      "diff": -0.549409724925825
+    },
+    "recovery-demonstration minus expert-original": {
+      "ci95": [
+        -0.3586738459115619,
+        0.07079582074751094
+      ],
+      "diff": -0.1460034023018935
+    },
+    "recovery-demonstration minus kinematic-old-target": {
+      "ci95": [
+        0.8740708886496068,
+        1.4658794732298581
+      ],
+      "diff": 1.1716731350278198
+    },
+    "recovery-demonstration minus kinematic-signed": {
+      "ci95": [
+        0.8284691518287335,
+        1.4135986127083995
+      ],
+      "diff": 1.1200416054047264
+    },
+    "recovery-demonstration minus local-drivor-mean": {
+      "ci95": [
+        0.6258400615848296,
+        1.1958425358226967
+      ],
+      "diff": 0.9115300535775583
+    },
+    "recovery-demonstration minus local-hard-behavior": {
+      "ci95": [
+        0.8857437798762503,
+        1.4591137960518852
+      ],
+      "diff": 1.1730354489720862
+    },
+    "recovery-demonstration minus local-nominee": {
+      "ci95": [
+        0.8079632692080894,
+        1.377008672737204
+      ],
+      "diff": 1.091721329934285
+    },
+    "recovery-demonstration minus native-soft-mix": {
+      "ci95": [
+        0.8639035105336493,
+        1.4305905283183353
+      ],
+      "diff": 1.1503096390189218
+    },
+    "recovery-demonstration minus original": {
+      "ci95": [
+        0.8498714083589441,
+        1.4064834480515986
+      ],
+      "diff": 1.130965315057929
+    },
+    "recovery-demonstration minus recovery-held-target": {
+      "ci95": [
+        -0.2065822926648242,
+        0.12493847772452212
+      ],
+      "diff": -0.04120466813530334
+    },
+    "recovery-demonstration minus teacher-native-soft-mix": {
+      "ci95": [
+        0.8224536936642702,
+        1.393464542042279
+      ],
+      "diff": 1.1087714699034439
+    },
+    "recovery-demonstration minus tie-central": {
+      "ci95": [
+        0.8792761571599135,
+        1.4532123200360108
+      ],
+      "diff": 1.1672646262301276
+    },
+    "recovery-held-target minus compact-continuation": {
+      "ci95": [
+        0.688527819056025,
+        1.2585987735786188
+      ],
+      "diff": 0.9726974005519299
+    },
+    "recovery-held-target minus compact-nominee": {
+      "ci95": [
+        0.6928533647258499,
+        1.257270331053364
+      ],
+      "diff": 0.9721240872830841
+    },
+    "recovery-held-target minus drivor-mean": {
+      "ci95": [
+        0.6662164634440325,
+        1.233934743087135
+      ],
+      "diff": 0.9527347217128618
+    },
+    "recovery-held-target minus expert": {
+      "ci95": [
+        -0.70288099792697,
+        -0.3168927353458325
+      ],
+      "diff": -0.5082050567905216
+    },
+    "recovery-held-target minus expert-original": {
+      "ci95": [
+        -0.3249188103243391,
+        0.11361221195253746
+      ],
+      "diff": -0.10479873416659014
+    },
+    "recovery-held-target minus kinematic-old-target": {
+      "ci95": [
+        0.9078706916635024,
+        1.5099623542709781
+      ],
+      "diff": 1.212877803163123
+    },
+    "recovery-held-target minus kinematic-signed": {
+      "ci95": [
+        0.8647044579876558,
+        1.4605447117054218
+      ],
+      "diff": 1.1612462735400297
+    },
+    "recovery-held-target minus local-drivor-mean": {
+      "ci95": [
+        0.6662164634440325,
+        1.233934743087135
+      ],
+      "diff": 0.9527347217128618
+    },
+    "recovery-held-target minus local-hard-behavior": {
+      "ci95": [
+        0.9124779971190808,
+        1.5168369774960062
+      ],
+      "diff": 1.2142401171073895
+    },
+    "recovery-held-target minus local-nominee": {
+      "ci95": [
+        0.827422608454652,
+        1.4354016092946962
+      ],
+      "diff": 1.1329259980695883
+    },
+    "recovery-held-target minus native-soft-mix": {
+      "ci95": [
+        0.8877915140902829,
+        1.4910835524596944
+      ],
+      "diff": 1.191514307154225
+    },
+    "recovery-held-target minus original": {
+      "ci95": [
+        0.8791350849388624,
+        1.4681252403997997
+      ],
+      "diff": 1.1721699831932324
+    },
+    "recovery-held-target minus teacher-native-soft-mix": {
+      "ci95": [
+        0.8496033171114148,
+        1.4477347932980704
+      ],
+      "diff": 1.1499761380387472
+    },
+    "recovery-held-target minus tie-central": {
+      "ci95": [
+        0.9066672235632537,
+        1.5119323830513882
+      ],
+      "diff": 1.2084692943654312
+    },
+    "recovery-own-expert minus compact-continuation": {
+      "ci95": [
+        1.0339481061075129,
+        1.553098848685774
+      ],
+      "diff": 1.2897996261455573
+    },
+    "recovery-own-expert minus compact-nominee": {
+      "ci95": [
+        1.029232866460131,
+        1.5529020636781996
+      ],
+      "diff": 1.2892263128767114
+    },
+    "recovery-own-expert minus drivor-mean": {
+      "ci95": [
+        1.0070245226196253,
+        1.531189900676891
+      ],
+      "diff": 1.2698369473064892
+    },
+    "recovery-own-expert minus expert": {
+      "ci95": [
+        -0.3641944273676417,
+        -0.016902715040069113
+      ],
+      "diff": -0.19110283119689436
+    },
+    "recovery-own-expert minus expert-original": {
+      "ci95": [
+        0.10772851310664043,
+        0.32104683169731824
+      ],
+      "diff": 0.2123034914270372
+    },
+    "recovery-own-expert minus kinematic-old-target": {
+      "ci95": [
+        1.246985290597599,
+        1.8018879999781467
+      ],
+      "diff": 1.5299800287567504
+    },
+    "recovery-own-expert minus kinematic-signed": {
+      "ci95": [
+        1.1997451353856268,
+        1.7505583637465636
+      ],
+      "diff": 1.478348499133657
+    },
+    "recovery-own-expert minus local-drivor-mean": {
+      "ci95": [
+        1.0070245226196253,
+        1.531189900676891
+      ],
+      "diff": 1.2698369473064892
+    },
+    "recovery-own-expert minus local-hard-behavior": {
+      "ci95": [
+        1.253202933684561,
+        1.8060224787016161
+      ],
+      "diff": 1.5313423427010169
+    },
+    "recovery-own-expert minus local-nominee": {
+      "ci95": [
+        1.177408708127184,
+        1.7231447148555665
+      ],
+      "diff": 1.4500282236632156
+    },
+    "recovery-own-expert minus native-soft-mix": {
+      "ci95": [
+        1.227207197557327,
+        1.7812477428826499
+      ],
+      "diff": 1.5086165327478525
+    },
+    "recovery-own-expert minus original": {
+      "ci95": [
+        1.21031392976293,
+        1.7641940401264233
+      ],
+      "diff": 1.4892722087868597
+    },
+    "recovery-own-expert minus recovery-held-target": {
+      "ci95": [
+        0.13325327209652074,
+        0.5075222762427231
+      ],
+      "diff": 0.31710222559362733
+    },
+    "recovery-own-expert minus teacher-native-soft-mix": {
+      "ci95": [
+        1.1880964888904748,
+        1.7401871314390633
+      ],
+      "diff": 1.467078363632375
+    },
+    "recovery-own-expert minus tie-central": {
+      "ci95": [
+        1.2454087420485023,
+        1.7992711843157265
+      ],
+      "diff": 1.5255715199590583
+    },
+    "six-components minus compact-continuation": {
+      "ci95": [
+        -0.48362890780117485,
+        -0.006491490628154734
+      ],
+      "diff": -0.24489489445388832
+    },
+    "six-components minus compact-nominee": {
+      "ci95": [
+        -0.4684241616386129,
+        -0.018233407648429865
+      ],
+      "diff": -0.24546820772273437
+    },
+    "six-components minus drivor-mean": {
+      "ci95": [
+        -0.5032715484844398,
+        -0.029069862664334378
+      ],
+      "diff": -0.2648575732929566
+    },
+    "six-components minus expert": {
+      "ci95": [
+        -2.012486076887203,
+        -1.4301600533171948
+      ],
+      "diff": -1.72579735179634
+    },
+    "six-components minus expert-original": {
+      "ci95": [
+        -1.5882807015565534,
+        -1.0557104381145594
+      ],
+      "diff": -1.3223910291724086
+    },
+    "six-components minus kinematic-old-target": {
+      "ci95": [
+        -0.123668516170275,
+        0.12275084498866745
+      ],
+      "diff": -0.004714491842695073
+    },
+    "six-components minus kinematic-signed": {
+      "ci95": [
+        -0.12330527786400404,
+        0.005416494207146216
+      ],
+      "diff": -0.05634602146578853
+    },
+    "six-components minus local-drivor-mean": {
+      "ci95": [
+        -0.5032715484844398,
+        -0.029069862664334378
+      ],
+      "diff": -0.2648575732929566
+    },
+    "six-components minus local-hard-behavior": {
+      "ci95": [
+        -0.029467718885347112,
+        0.020840707846386884
+      ],
+      "diff": -0.0033521778984286106
+    },
+    "six-components minus local-nominee": {
+      "ci95": [
+        -0.153784858746911,
+        -0.017835290420249766
+      ],
+      "diff": -0.08466629693623
+    },
+    "six-components minus native-soft-mix": {
+      "ci95": [
+        -0.133014486908956,
+        0.08539351155377675
+      ],
+      "diff": -0.02607798785159319
+    },
+    "six-components minus original": {
+      "ci95": [
+        -0.17025529327473996,
+        0.07941665248455022
+      ],
+      "diff": -0.04542231181258596
+    },
+    "six-components minus recovery-held-target": {
+      "ci95": [
+        -1.519531743583716,
+        -0.9136672112674046
+      ],
+      "diff": -1.2175922950058182
+    },
+    "six-components minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.17425288485696724,
+        0.042649790628578016
+      ],
+      "diff": -0.06761615696707088
+    },
+    "six-components minus tie-central": {
+      "ci95": [
+        -0.03230670030769381,
+        0.011402958956146889
+      ],
+      "diff": -0.009123000640387199
+    },
+    "six-components-guard minus compact-continuation": {
+      "ci95": [
+        -0.32916973505781527,
+        0.08388340244549833
+      ],
+      "diff": -0.12352746957644323
+    },
+    "six-components-guard minus compact-nominee": {
+      "ci95": [
+        -0.33028702005394805,
+        0.08242503027735666
+      ],
+      "diff": -0.12410078284528922
+    },
+    "six-components-guard minus drivor-mean": {
+      "ci95": [
+        -0.3425470250225336,
+        0.05193814584141002
+      ],
+      "diff": -0.14349014841551141
+    },
+    "six-components-guard minus expert": {
+      "ci95": [
+        -1.8931921807621064,
+        -1.3099687338573454
+      ],
+      "diff": -1.6044299269188946
+    },
+    "six-components-guard minus expert-original": {
+      "ci95": [
+        -1.4691278270007424,
+        -0.9346024581653485
+      ],
+      "diff": -1.2010236042949634
+    },
+    "six-components-guard minus kinematic-old-target": {
+      "ci95": [
+        -0.03135144034177162,
+        0.26895172068063933
+      ],
+      "diff": 0.11665293303475008
+    },
+    "six-components-guard minus kinematic-signed": {
+      "ci95": [
+        -0.05847017897827121,
+        0.19328286638453648
+      ],
+      "diff": 0.06502140341165663
+    },
+    "six-components-guard minus local-drivor-mean": {
+      "ci95": [
+        -0.3425470250225336,
+        0.05193814584141002
+      ],
+      "diff": -0.14349014841551141
+    },
+    "six-components-guard minus local-hard-behavior": {
+      "ci95": [
+        -0.012171279031280196,
+        0.2529530910311087
+      ],
+      "diff": 0.11801524697901652
+    },
+    "six-components-guard minus local-nominee": {
+      "ci95": [
+        -0.09610916758771917,
+        0.17488207480130927
+      ],
+      "diff": 0.036701127941215175
+    },
+    "six-components-guard minus native-soft-mix": {
+      "ci95": [
+        -0.054962872244238216,
+        0.24735177655217921
+      ],
+      "diff": 0.09528943702585198
+    },
+    "six-components-guard minus original": {
+      "ci95": [
+        -0.09606723719503667,
+        0.24976955128728154
+      ],
+      "diff": 0.07594511306485918
+    },
+    "six-components-guard minus recovery-held-target": {
+      "ci95": [
+        -1.3966937058933282,
+        -0.8022676521366023
+      ],
+      "diff": -1.0962248701283732
+    },
+    "six-components-guard minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.09946410714292561,
+        0.21198549290829863
+      ],
+      "diff": 0.05375126791037427
+    },
+    "six-components-guard minus tie-central": {
+      "ci95": [
+        -0.018049179987143973,
+        0.24779856169522013
+      ],
+      "diff": 0.11224442423705797
+    },
+    "target-joint-a50 minus compact-continuation": {
+      "ci95": [
+        -0.1268971451157458,
+        0.20777700875949692
+      ],
+      "diff": 0.038892793775059734
+    },
+    "target-joint-a50 minus compact-nominee": {
+      "ci95": [
+        -0.10825940135735052,
+        0.189124116815355
+      ],
+      "diff": 0.03831948050621372
+    },
+    "target-joint-a50 minus drivor-mean": {
+      "ci95": [
+        -0.13286029007293823,
+        0.17411782905363274
+      ],
+      "diff": 0.018930114935991546
+    },
+    "target-joint-a50 minus expert": {
+      "ci95": [
+        -1.7197803660350317,
+        -1.160364099120943
+      ],
+      "diff": -1.442009663567392
+    },
+    "target-joint-a50 minus expert-original": {
+      "ci95": [
+        -1.2788765058463794,
+        -0.7980735730789362
+      ],
+      "diff": -1.0386033409434603
+    },
+    "target-joint-a50 minus kinematic-old-target": {
+      "ci95": [
+        0.13091354522658058,
+        0.4302431129827363
+      ],
+      "diff": 0.27907319638625305
+    },
+    "target-joint-a50 minus kinematic-signed": {
+      "ci95": [
+        0.07709715050876775,
+        0.3741898161587812
+      ],
+      "diff": 0.22744166676315958
+    },
+    "target-joint-a50 minus local-drivor-mean": {
+      "ci95": [
+        -0.13286029007293823,
+        0.17411782905363274
+      ],
+      "diff": 0.018930114935991546
+    },
+    "target-joint-a50 minus local-hard-behavior": {
+      "ci95": [
+        0.13553057288486983,
+        0.4251319171587054
+      ],
+      "diff": 0.2804355103305195
+    },
+    "target-joint-a50 minus local-nominee": {
+      "ci95": [
+        0.0778648894875033,
+        0.32361018143000353
+      ],
+      "diff": 0.19912139129271814
+    },
+    "target-joint-a50 minus native-soft-mix": {
+      "ci95": [
+        0.11453248260872498,
+        0.4028123516427177
+      ],
+      "diff": 0.25770970037735497
+    },
+    "target-joint-a50 minus original": {
+      "ci95": [
+        0.075848706741278,
+        0.3985604719660681
+      ],
+      "diff": 0.23836537641636216
+    },
+    "target-joint-a50 minus recovery-held-target": {
+      "ci95": [
+        -1.2254569175355132,
+        -0.6444499942822147
+      ],
+      "diff": -0.9338046067768702
+    },
+    "target-joint-a50 minus teacher-native-soft-mix": {
+      "ci95": [
+        0.07453353854352426,
+        0.3561246146289198
+      ],
+      "diff": 0.21617153126187727
+    },
+    "target-joint-a50 minus tie-central": {
+      "ci95": [
+        0.12611912602015257,
+        0.4248931151592377
+      ],
+      "diff": 0.27466468758856094
+    },
+    "target-v1-e25-a33 minus compact-continuation": {
+      "ci95": [
+        -0.3901193906184675,
+        0.002865577387916288
+      ],
+      "diff": -0.19274654994905754
+    },
+    "target-v1-e25-a33 minus compact-nominee": {
+      "ci95": [
+        -0.3741798966918274,
+        -0.009212110210313448
+      ],
+      "diff": -0.19331986321790365
+    },
+    "target-v1-e25-a33 minus drivor-mean": {
+      "ci95": [
+        -0.4001565250955165,
+        -0.025585930172812868
+      ],
+      "diff": -0.21270922878812576
+    },
+    "target-v1-e25-a33 minus expert": {
+      "ci95": [
+        -1.9501793552033013,
+        -1.3876917194815777
+      ],
+      "diff": -1.6736490072915093
+    },
+    "target-v1-e25-a33 minus expert-original": {
+      "ci95": [
+        -1.5314441345499097,
+        -1.01004954761174
+      ],
+      "diff": -1.2702426846675774
+    },
+    "target-v1-e25-a33 minus kinematic-old-target": {
+      "ci95": [
+        -0.08099616587596443,
+        0.17906181684145597
+      ],
+      "diff": 0.047433852662135755
+    },
+    "target-v1-e25-a33 minus kinematic-signed": {
+      "ci95": [
+        -0.14465263177782134,
+        0.13791181821961174
+      ],
+      "diff": -0.004197676960957708
+    },
+    "target-v1-e25-a33 minus local-drivor-mean": {
+      "ci95": [
+        -0.4001565250955165,
+        -0.025585930172812868
+      ],
+      "diff": -0.21270922878812576
+    },
+    "target-v1-e25-a33 minus local-hard-behavior": {
+      "ci95": [
+        -0.08529565866219944,
+        0.18454111679988114
+      ],
+      "diff": 0.04879616660640222
+    },
+    "target-v1-e25-a33 minus local-nominee": {
+      "ci95": [
+        -0.1548432668742257,
+        0.09440783095415756
+      ],
+      "diff": -0.03251795243139917
+    },
+    "target-v1-e25-a33 minus native-soft-mix": {
+      "ci95": [
+        -0.11625502385180111,
+        0.16879344684224004
+      ],
+      "diff": 0.026070356653237668
+    },
+    "target-v1-e25-a33 minus original": {
+      "ci95": [
+        -0.15481708745360337,
+        0.1712329053362037
+      ],
+      "diff": 0.006726032692244871
+    },
+    "target-v1-e25-a33 minus recovery-held-target": {
+      "ci95": [
+        -1.4646942629638322,
+        -0.8718682487947513
+      ],
+      "diff": -1.1654439505009873
+    },
+    "target-v1-e25-a33 minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.15545171056662066,
+        0.12819987910676275
+      ],
+      "diff": -0.015467812462240039
+    },
+    "target-v1-e25-a33 minus tie-central": {
+      "ci95": [
+        -0.0912195302667426,
+        0.18111966070814997
+      ],
+      "diff": 0.043025343864443635
+    },
+    "target-v2-e80-a50 minus compact-continuation": {
+      "ci95": [
+        -0.0936429601636956,
+        0.23530791996239042
+      ],
+      "diff": 0.06865575662484198
+    },
+    "target-v2-e80-a50 minus compact-nominee": {
+      "ci95": [
+        -0.07292948728017486,
+        0.211020288998675
+      ],
+      "diff": 0.06808244335599596
+    },
+    "target-v2-e80-a50 minus drivor-mean": {
+      "ci95": [
+        -0.09920602999373541,
+        0.1971073438336853
+      ],
+      "diff": 0.04869307778577381
+    },
+    "target-v2-e80-a50 minus expert": {
+      "ci95": [
+        -1.6941364542656785,
+        -1.1288279409702888
+      ],
+      "diff": -1.4122467007176096
+    },
+    "target-v2-e80-a50 minus expert-original": {
+      "ci95": [
+        -1.2527403168852007,
+        -0.7723072560720922
+      ],
+      "diff": -1.008840378093678
+    },
+    "target-v2-e80-a50 minus kinematic-old-target": {
+      "ci95": [
+        0.15666559364165045,
+        0.46444100221794243
+      ],
+      "diff": 0.3088361592360353
+    },
+    "target-v2-e80-a50 minus kinematic-signed": {
+      "ci95": [
+        0.09972185068979286,
+        0.40850324302972657
+      ],
+      "diff": 0.2572046296129418
+    },
+    "target-v2-e80-a50 minus local-drivor-mean": {
+      "ci95": [
+        -0.09920602999373541,
+        0.1971073438336853
+      ],
+      "diff": 0.04869307778577381
+    },
+    "target-v2-e80-a50 minus local-hard-behavior": {
+      "ci95": [
+        0.16150340429818927,
+        0.45832496442208664
+      ],
+      "diff": 0.3101984731803017
+    },
+    "target-v2-e80-a50 minus local-nominee": {
+      "ci95": [
+        0.1032314801187452,
+        0.3578313123729088
+      ],
+      "diff": 0.22888435414250038
+    },
+    "target-v2-e80-a50 minus native-soft-mix": {
+      "ci95": [
+        0.1399088696016395,
+        0.4340731182859265
+      ],
+      "diff": 0.28747266322713727
+    },
+    "target-v2-e80-a50 minus original": {
+      "ci95": [
+        0.11143139400688258,
+        0.42528990568035063
+      ],
+      "diff": 0.2681283392661444
+    },
+    "target-v2-e80-a50 minus recovery-held-target": {
+      "ci95": [
+        -1.1912431228446019,
+        -0.6165245952588831
+      ],
+      "diff": -0.9040416439270877
+    },
+    "target-v2-e80-a50 minus teacher-native-soft-mix": {
+      "ci95": [
+        0.09840451729134318,
+        0.3911303550910788
+      ],
+      "diff": 0.24593449411165946
+    },
+    "target-v2-e80-a50 minus tie-central": {
+      "ci95": [
+        0.1527681862436594,
+        0.4526083456224241
+      ],
+      "diff": 0.3044276504383432
+    },
+    "teacher-native-soft-mix minus compact-continuation": {
+      "ci95": [
+        -0.40378374831821784,
+        0.04982854068105721
+      ],
+      "diff": -0.17727873748681747
+    },
+    "teacher-native-soft-mix minus compact-nominee": {
+      "ci95": [
+        -0.3868945144719691,
+        0.03134684738594914
+      ],
+      "diff": -0.17785205075566352
+    },
+    "teacher-native-soft-mix minus drivor-mean": {
+      "ci95": [
+        -0.4127397942556447,
+        0.01898933479910722
+      ],
+      "diff": -0.1972414163258857
+    },
+    "teacher-native-soft-mix minus expert": {
+      "ci95": [
+        -1.9420315785494573,
+        -1.3720789297626081
+      ],
+      "diff": -1.6581811948292693
+    },
+    "teacher-native-soft-mix minus expert-original": {
+      "ci95": [
+        -1.5088906078895794,
+        -0.9892444443806676
+      ],
+      "diff": -1.2547748722053373
+    },
+    "teacher-native-soft-mix minus kinematic-old-target": {
+      "ci95": [
+        -0.04956457350488539,
+        0.1824875615042853
+      ],
+      "diff": 0.06290166512437581
+    },
+    "teacher-native-soft-mix minus kinematic-signed": {
+      "ci95": [
+        -0.11161652724431866,
+        0.13128561232320293
+      ],
+      "diff": 0.011270135501282346
+    },
+    "teacher-native-soft-mix minus local-drivor-mean": {
+      "ci95": [
+        -0.4127397942556447,
+        0.01898933479910722
+      ],
+      "diff": -0.1972414163258857
+    },
+    "teacher-native-soft-mix minus local-hard-behavior": {
+      "ci95": [
+        -0.04552345911014711,
+        0.1701781979628014
+      ],
+      "diff": 0.06426397906864226
+    },
+    "teacher-native-soft-mix minus local-nominee": {
+      "ci95": [
+        -0.12168367771337342,
+        0.08805233692475552
+      ],
+      "diff": -0.017050139969159127
+    },
+    "teacher-native-soft-mix minus native-soft-mix": {
+      "ci95": [
+        -0.027736499952712514,
+        0.11694959593044102
+      ],
+      "diff": 0.0415381691154777
+    },
+    "teacher-native-soft-mix minus original": {
+      "ci95": [
+        -0.0731915579373214,
+        0.1154130162991885
+      ],
+      "diff": 0.022193845154484918
+    },
+    "teacher-native-soft-mix minus recovery-held-target": {
+      "ci95": [
+        -1.4477347932980706,
+        -0.8496033171114149
+      ],
+      "diff": -1.1499761380387472
+    },
+    "teacher-native-soft-mix minus tie-central": {
+      "ci95": [
+        -0.04800845829721796,
+        0.1652483351364848
+      ],
+      "diff": 0.058493156326683685
+    },
+    "tie-behavior minus compact-continuation": {
+      "ci95": [
+        -0.4799656935885873,
+        -0.005236367520142189
+      ],
+      "diff": -0.24154271655545972
+    },
+    "tie-behavior minus compact-nominee": {
+      "ci95": [
+        -0.468389958929657,
+        -0.015096005289481355
+      ],
+      "diff": -0.24211602982430577
+    },
+    "tie-behavior minus drivor-mean": {
+      "ci95": [
+        -0.5002439637451981,
+        -0.028206374056376642
+      ],
+      "diff": -0.261505395394528
+    },
+    "tie-behavior minus expert": {
+      "ci95": [
+        -2.007521018410322,
+        -1.4287231782525422
+      ],
+      "diff": -1.7224451738979112
+    },
+    "tie-behavior minus expert-original": {
+      "ci95": [
+        -1.5849032127004685,
+        -1.0545977209354322
+      ],
+      "diff": -1.3190388512739797
+    },
+    "tie-behavior minus kinematic-old-target": {
+      "ci95": [
+        -0.12164342662778543,
+        0.12569510963110003
+      ],
+      "diff": -0.0013623139442664471
+    },
+    "tie-behavior minus kinematic-signed": {
+      "ci95": [
+        -0.12390849197296173,
+        0.013031286232678041
+      ],
+      "diff": -0.05299384356735991
+    },
+    "tie-behavior minus local-drivor-mean": {
+      "ci95": [
+        -0.5002439637451981,
+        -0.028206374056376642
+      ],
+      "diff": -0.261505395394528
+    },
+    "tie-behavior minus local-hard-behavior": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "diff": 0.0
+    },
+    "tie-behavior minus local-nominee": {
+      "ci95": [
+        -0.14683988923568375,
+        -0.020760838876246558
+      ],
+      "diff": -0.08131411903780139
+    },
+    "tie-behavior minus native-soft-mix": {
+      "ci95": [
+        -0.12995214186886916,
+        0.08820595574051354
+      ],
+      "diff": -0.02272580995316457
+    },
+    "tie-behavior minus original": {
+      "ci95": [
+        -0.16591906079789814,
+        0.07988304325275783
+      ],
+      "diff": -0.04207013391415735
+    },
+    "tie-behavior minus recovery-held-target": {
+      "ci95": [
+        -1.5168369774960062,
+        -0.912477997119081
+      ],
+      "diff": -1.2142401171073895
+    },
+    "tie-behavior minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.17017819796280148,
+        0.04552345911014693
+      ],
+      "diff": -0.06426397906864226
+    },
+    "tie-behavior minus tie-central": {
+      "ci95": [
+        -0.025424420026088572,
+        0.012732324316442922
+      ],
+      "diff": -0.005770822741958588
+    },
+    "tie-central minus compact-continuation": {
+      "ci95": [
+        -0.47785280012866016,
+        0.004592215294686248
+      ],
+      "diff": -0.2357718938135011
+    },
+    "tie-central minus compact-nominee": {
+      "ci95": [
+        -0.46422310301383324,
+        -0.007520898923640848
+      ],
+      "diff": -0.23634520708234716
+    },
+    "tie-central minus drivor-mean": {
+      "ci95": [
+        -0.49213793934490657,
+        -0.02141205476446344
+      ],
+      "diff": -0.2557345726525694
+    },
+    "tie-central minus expert": {
+      "ci95": [
+        -2.0046065465167238,
+        -1.420572481381182
+      ],
+      "diff": -1.7166743511559528
+    },
+    "tie-central minus expert-original": {
+      "ci95": [
+        -1.5769300285835455,
+        -1.0464892924448164
+      ],
+      "diff": -1.3132680285320213
+    },
+    "tie-central minus kinematic-old-target": {
+      "ci95": [
+        -0.11314518293357906,
+        0.13052618824692971
+      ],
+      "diff": 0.0044085087976921365
+    },
+    "tie-central minus kinematic-signed": {
+      "ci95": [
+        -0.11640430964685075,
+        0.017126431247769604
+      ],
+      "diff": -0.04722302082540132
+    },
+    "tie-central minus local-drivor-mean": {
+      "ci95": [
+        -0.49213793934490657,
+        -0.02141205476446344
+      ],
+      "diff": -0.2557345726525694
+    },
+    "tie-central minus local-hard-behavior": {
+      "ci95": [
+        -0.012732324316442924,
+        0.025424420026088565
+      ],
+      "diff": 0.005770822741958588
+    },
+    "tie-central minus local-nominee": {
+      "ci95": [
+        -0.14588484645042543,
+        -0.009261466156484023
+      ],
+      "diff": -0.0755432962958428
+    },
+    "tie-central minus native-soft-mix": {
+      "ci95": [
+        -0.1224503342731659,
+        0.09178283787010953
+      ],
+      "diff": -0.016954987211205984
+    },
+    "tie-central minus original": {
+      "ci95": [
+        -0.15989763004256996,
+        0.08558587975993899
+      ],
+      "diff": -0.03629931117219876
+    },
+    "tie-central minus recovery-held-target": {
+      "ci95": [
+        -1.5119323830513882,
+        -0.906667223563254
+      ],
+      "diff": -1.2084692943654312
+    },
+    "tie-central minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.1652483351364848,
+        0.04800845829721794
+      ],
+      "diff": -0.058493156326683685
+    },
+    "tie-transfer minus compact-continuation": {
+      "ci95": [
+        -0.26007488276130913,
+        -0.032228828813664484
+      ],
+      "diff": -0.14483530992114407
+    },
+    "tie-transfer minus compact-nominee": {
+      "ci95": [
+        -0.26205669220783223,
+        -0.03216061432375471
+      ],
+      "diff": -0.1454086231899901
+    },
+    "tie-transfer minus drivor-mean": {
+      "ci95": [
+        -0.2707342672548626,
+        -0.06567016986652881
+      ],
+      "diff": -0.16479798876021223
+    },
+    "tie-transfer minus expert": {
+      "ci95": [
+        -1.916162784410169,
+        -1.3260782589407722
+      ],
+      "diff": -1.6257377672635953
+    },
+    "tie-transfer minus expert-original": {
+      "ci95": [
+        -1.4731922568329405,
+        -0.9704114913186465
+      ],
+      "diff": -1.222331444639664
+    },
+    "tie-transfer minus kinematic-old-target": {
+      "ci95": [
+        -0.0988746310841273,
+        0.29819289997595366
+      ],
+      "diff": 0.09534509269004923
+    },
+    "tie-transfer minus kinematic-signed": {
+      "ci95": [
+        -0.16540078089340773,
+        0.25794873189766615
+      ],
+      "diff": 0.043713563066955785
+    },
+    "tie-transfer minus local-drivor-mean": {
+      "ci95": [
+        -0.2707342672548626,
+        -0.06567016986652881
+      ],
+      "diff": -0.16479798876021223
+    },
+    "tie-transfer minus local-hard-behavior": {
+      "ci95": [
+        -0.1051603373669958,
+        0.3102841164613843
+      ],
+      "diff": 0.09670740663431569
+    },
+    "tie-transfer minus local-nominee": {
+      "ci95": [
+        -0.18273429599370153,
+        0.22599954211603876
+      ],
+      "diff": 0.015393287596514316
+    },
+    "tie-transfer minus native-soft-mix": {
+      "ci95": [
+        -0.1215745202870708,
+        0.27870756199776403
+      ],
+      "diff": 0.07398159668115109
+    },
+    "tie-transfer minus original": {
+      "ci95": [
+        -0.15766797338636449,
+        0.2700384314026211
+      ],
+      "diff": 0.05463727272015839
+    },
+    "tie-transfer minus recovery-held-target": {
+      "ci95": [
+        -1.3949408848148217,
+        -0.8349822060992962
+      ],
+      "diff": -1.1175327104730741
+    },
+    "tie-transfer minus teacher-native-soft-mix": {
+      "ci95": [
+        -0.16942948367068897,
+        0.24059922903037043
+      ],
+      "diff": 0.03244342756567341
+    },
+    "tie-transfer minus tie-central": {
+      "ci95": [
+        -0.11234748463684736,
+        0.305700262898346
+      ],
+      "diff": 0.09093658389235706
+    }
+  },
+  "frames": 479,
+  "scores": {
+    "absolute-m00": {
+      "ade4": 2.13714731323493,
+      "rfs": 6.620699170332053,
+      "source": "runtime/edge-waymo/extensions/heads/absolute-m00/dlc/accepted.json"
+    },
+    "anchor-bc-mean-joint-a33": {
+      "ade4": 1.971230966771963,
+      "rfs": 6.860937646304403,
+      "source": "runtime/edge-waymo/extensions/heads/anchor-bc-mean-joint-a33/dlc/accepted.json"
+    },
+    "anchor-bc-mean-pure-control": {
+      "ade4": 1.7689451721222478,
+      "rfs": 7.261766162176113,
+      "source": "runtime/edge-waymo/extensions/heads/anchor-bc-mean-pure-control/dlc/accepted.json"
+    },
+    "bc-mean-source-guard": {
+      "ade4": 1.8885507089663696,
+      "rfs": 6.984277150413691,
+      "source": "runtime/edge-waymo/extensions/heads/bc-mean-source-guard/dlc/accepted.json"
+    },
+    "compact-behavior": {
+      "ade4": 2.0094876227290466,
+      "rfs": 6.749618257486084,
+      "source": "runtime/edge-waymo/extensions/heads/compact-behavior/dlc/accepted.json"
+    },
+    "compact-continuation": {
+      "ade4": 2.043849453506428,
+      "rfs": 6.682080601705856,
+      "source": "runtime/edge-waymo/extensions/heads/compact-continuation/dlc/accepted.json"
+    },
+    "compact-nominee": {
+      "ade4": 2.0219922780328705,
+      "rfs": 6.682653914974702,
+      "source": "runtime/edge-waymo/extensions/heads/compact-nominee/dlc/accepted.json"
+    },
+    "dense-nominee": {
+      "ade4": 2.3480203865666103,
+      "rfs": 6.38359880525081,
+      "source": "runtime/edge-waymo/extensions/heads/dense-nominee/dlc/accepted.json"
+    },
+    "dense-tie": {
+      "ade4": 2.3480203865666103,
+      "rfs": 6.38359880525081,
+      "source": "runtime/edge-waymo/extensions/heads/dense-tie/dlc/accepted.json"
+    },
+    "drivor-mean": {
+      "ade4": 2.067055022683477,
+      "rfs": 6.702043280544923,
+      "source": "runtime/edge-waymo/extensions/heads/drivor-mean/dlc/accepted.json"
+    },
+    "drivor-projected": {
+      "ade4": 2.308121920427281,
+      "rfs": 6.314527914237251,
+      "source": "runtime/edge-waymo/extensions/heads/drivor-projected/dlc/accepted.json"
+    },
+    "expert": {
+      "ade4": 1.645022791831304,
+      "rfs": 8.162983059048306,
+      "source": "runtime/edge-waymo/dlc/accepted.json"
+    },
+    "expert-native-5s": {
+      "ade4": null,
+      "rfs": 8.166579502856289,
+      "source": "runtime/edge-waymo/dlc/accepted.json"
+    },
+    "expert-original": {
+      "ade4": 1.6115505820152025,
+      "rfs": 7.759576736424376,
+      "source": "runtime/edge-waymo/extensions/heads/expert-original/dlc/accepted.json"
+    },
+    "expert-projected": {
+      "ade4": 2.070243871465147,
+      "rfs": 6.653250450708943,
+      "source": "runtime/edge-waymo/extensions/heads/expert-projected/dlc/accepted.json"
+    },
+    "g2-drivor": {
+      "ade4": 2.066398802420652,
+      "rfs": 6.6455074665412015,
+      "source": "runtime/edge-waymo/extensions/heads/g2-drivor/dlc/accepted.json"
+    },
+    "kinematic-forward": {
+      "ade4": 2.310116780942969,
+      "rfs": 6.474324590118938,
+      "source": "runtime/edge-waymo/extensions/heads/kinematic-forward/dlc/accepted.json"
+    },
+    "kinematic-old-target": {
+      "ade4": 2.2817072837908454,
+      "rfs": 6.441900199094663,
+      "source": "runtime/edge-waymo/extensions/heads/kinematic-old-target/dlc/accepted.json"
+    },
+    "kinematic-signed": {
+      "ade4": 2.3096565296183034,
+      "rfs": 6.493531728717755,
+      "source": "runtime/edge-waymo/extensions/heads/kinematic-signed/dlc/accepted.json"
+    },
+    "kinematic-source-target": {
+      "ade4": 2.2874769853086154,
+      "rfs": 6.466318382702882,
+      "source": "runtime/edge-waymo/extensions/heads/kinematic-source-target/dlc/accepted.json"
+    },
+    "local-drivor-mean": {
+      "ade4": 2.067055022683477,
+      "rfs": 6.702043280544923,
+      "source": "runtime/edge-waymo/extensions/heads/local-drivor-mean/dlc/accepted.json"
+    },
+    "local-hard-behavior": {
+      "ade4": 2.311109111330682,
+      "rfs": 6.440537885150396,
+      "source": "runtime/edge-waymo/extensions/heads/local-hard-behavior/dlc/accepted.json"
+    },
+    "local-nominee": {
+      "ade4": 2.2413666800675673,
+      "rfs": 6.521852004188197,
+      "source": "runtime/edge-waymo/extensions/heads/local-nominee/dlc/accepted.json"
+    },
+    "local-same-epsilon-ungated": {
+      "ade4": 2.133554063419248,
+      "rfs": 6.626738160399716,
+      "source": "runtime/edge-waymo/extensions/heads/local-same-epsilon-ungated/dlc/accepted.json"
+    },
+    "local-transfer": {
+      "ade4": 2.2503364755619617,
+      "rfs": 6.505978389232148,
+      "source": "runtime/edge-waymo/extensions/heads/local-transfer/dlc/accepted.json"
+    },
+    "native-soft-mix": {
+      "ade4": 2.2601032239248693,
+      "rfs": 6.463263695103561,
+      "source": "runtime/edge-waymo/dlc/accepted.json"
+    },
+    "original": {
+      "ade4": 2.26266265423281,
+      "rfs": 6.4826080190645525,
+      "source": "runtime/edge-waymo/dlc/accepted.json"
+    },
+    "paired-m00": {
+      "ade4": 2.1940129563560897,
+      "rfs": 6.526579259447343,
+      "source": "runtime/edge-waymo/extensions/heads/paired-m00/dlc/accepted.json"
+    },
+    "recovery-demonstration": {
+      "ade4": 1.8153434348802615,
+      "rfs": 7.613573334122482,
+      "source": "runtime/edge-waymo/extensions/heads/recovery-demonstration/dlc/accepted.json"
+    },
+    "recovery-held-target": {
+      "ade4": 1.8222085464496454,
+      "rfs": 7.654778002257785,
+      "source": "runtime/edge-waymo/extensions/heads/recovery-held-target/dlc/accepted.json"
+    },
+    "recovery-own-expert": {
+      "ade4": 1.5998444806254823,
+      "rfs": 7.971880227851413,
+      "source": "runtime/edge-waymo/extensions/heads/recovery-own-expert/dlc/accepted.json"
+    },
+    "six-components": {
+      "ade4": 2.32107752893608,
+      "rfs": 6.437185707251968,
+      "source": "runtime/edge-waymo/dlc/accepted.json"
+    },
+    "six-components-guard": {
+      "ade4": 2.215612666415424,
+      "rfs": 6.558553132129413,
+      "source": "runtime/edge-waymo/extensions/heads/six-components-guard/dlc/accepted.json"
+    },
+    "target-joint-a50": {
+      "ade4": 2.082639554748262,
+      "rfs": 6.720973395480914,
+      "source": "runtime/edge-waymo/extensions/heads/target-joint-a50/dlc/accepted.json"
+    },
+    "target-v1-e25-a33": {
+      "ade4": 2.1893652125670764,
+      "rfs": 6.4893340517567975,
+      "source": "runtime/edge-waymo/extensions/heads/target-v1-e25-a33/dlc/accepted.json"
+    },
+    "target-v2-e80-a50": {
+      "ade4": 2.0487168763261447,
+      "rfs": 6.7507363583306965,
+      "source": "runtime/edge-waymo/extensions/heads/target-v2-e80-a50/dlc/accepted.json"
+    },
+    "teacher-native-soft-mix": {
+      "ade4": 2.262459978317719,
+      "rfs": 6.504801864219037,
+      "source": "runtime/edge-waymo/dlc/accepted.json"
+    },
+    "tie-behavior": {
+      "ade4": 2.311109111330682,
+      "rfs": 6.440537885150396,
+      "source": "runtime/edge-waymo/extensions/heads/tie-behavior/dlc/accepted.json"
+    },
+    "tie-central": {
+      "ade4": 2.320576940294449,
+      "rfs": 6.446308707892354,
+      "source": "runtime/edge-waymo/extensions/heads/tie-central/dlc/accepted.json"
+    },
+    "tie-transfer": {
+      "ade4": 2.141106575493063,
+      "rfs": 6.5372452917847115,
+      "source": "runtime/edge-waymo/extensions/heads/tie-transfer/dlc/accepted.json"
+    }
+  },
+  "sequences": 478,
+  "source_freeze": "7849398d4c28d905a717368c3619b86e7ea677e96735222c019349e825ead9d8"
+}

@@ -1,0 +1,131 @@
+\section{Decisions among measured physical commands}
+\label{app:decision}
+For each scene, the material edges are ordered pairs $(i,k)$ such that $q_i-q_k\geq 0.15$ and $\|u_i-u_k\|>10^{-9}$. The denominator remains the original unweighted norm throughout. At a fixed candidate $p=u_j$, define
+\begin{equation}
+ d_{e,g}(p)=\sum_{d:g(d)=g}\frac{(p_d-u_{i,d})^2-(p_d-u_{k,d})^2}{2\|u_i-u_k\|},\qquad
+ f_j=\min_{w\in\mathcal W}\left[\max_{e}\sum_g w_g d_{e,g}(u_j)\right]_+.
+\end{equation}
+The empty edge set gives $f_j=0$. For a fixed $w$, a direct maximum gives an upper bound. Nonnegative unit-sum edge multipliers $\lambda$ give a lower bound by replacing the maximum with a weighted mean and minimizing the resulting linear function over $\mathcal W$. The same box-budget allocation as in Appendix~\ref{app:cert} solves this last minimization. A separate program recalculated all 786,432 candidate profiles from the original commands, sparse dual supports and feasible weights. Its maximum discrepancy on the signed objectives was $4.45\times10^{-16}$, and the largest final interval width including the numerical guard was $1.17\times10^{-7}$. No case was unresolved at the registered exclusion threshold. The 95\% recording-bootstrap intervals for the fixed-metric exclusion rates are $[69.16,74.11]\%$ (v1) and $[66.85,71.89]\%$ (v2). Conditioning separately on the three coordinate groups yields 69.14\% and 64.01\%.
+
+The 2,048 scenes include 1,521 with at least one perfect v1 score. Only 16 scenes admit a globally highest-return command that satisfies every comparison to numerical tolerance under the fixed metric. Nevertheless, in 582 scenes the optimum of the comparison criterion retains a command within five score points of the best. The two tests target different failures. For minimum worst violation, the best and worst among exact tied minimizers lose an average 36.485 and 36.488 v1 points. For rank-weighted levels, their mean losses round to 0.19 points. Including all sites within 0.01 additive loss of the optimum gives mean worst regret of 0.22 points for rank-weighted levels and 45.37 for softplus on 16 hard pairs. Additive tolerances use the units of the particular objective. Results concern the specific finite menu on which the loss and return were measured. The winner-only level can trivially keep a winner with the true scores in hand. Its zero menu regret illustrates why this experiment alone cannot establish how well a policy learns from images.
+
+\section{Held-out actions within a labeled scene}
+\label{app:holdout}
+For the random split we hash the pair ID, a fixed integer (270884), and each original bank ID, then partition the resulting order in half. Both scenes in a pair get the same partition. For the geometry split we sort by $u^\top(x_8/20+(x_8-x_7)/(0.5\cdot8))$, where $x_t$ denotes the two-dimensional position at step $t$ and $u=(\sqrt 3/2,1/2)$. Both directions are evaluated. In each fold an isolated labeling step collects only the 32 evidence scores. A predictor sees those scores, the geometry of all sites, and their identifiers. No decision site can supply a preference endpoint. A separate scoring step requires all eight prediction files (two splits, two directions and two protocols) and checks their digests before reading decision returns. Regret is the difference from the best available decision site in that fold. Flat menus and menus with no material evidence edges remain in all unconditional denominators.
+
+\begin{table}[h]
+\centering
+\caption{Native regret among 32 unseen actions. Means cover both directions of each split and all 2,048 TRAIN scenes. The uniform reference averages the 32 possible choices exactly.}
+\label{tab:crossfit}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Random ID split} & \multicolumn{2}{c}{Geometric block split}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Objective on 32 evidence sites & v1 & v2 & v1 & v2 \\
+\midrule
+Uniform decision & 63.43 & 62.26 & 56.08 & 55.26 \\
+Nearest evidence score & 25.73 & 26.44 & 37.19 & 37.34 \\
+Worst material comparison & 32.47 & 30.10 & 44.25 & 42.62 \\
+Mean material-pair softplus & 25.81 & 25.13 & 43.10 & 42.15 \\
+Cost-augmented structured & 24.87 & 24.44 & 38.82 & 38.84 \\
+Single level (0.10 band) & 26.32 & 24.83 & 51.53 & 52.32 \\
+Rank-weighted levels & 23.92 & 25.00 & 45.17 & 45.98 \\
+Return-weighted levels & 23.11 & 22.98 & 45.04 & 46.65 \\
+Winner-only level & 29.52 & 29.61 & 46.71 & 47.84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 95\% intervals for the return-weighted v1 regret are $[21.72,24.50]$ for random sites and $[43.79,46.41]$ for the geometric blocks. We bootstrap the same 130 source recordings 2,000 times, keeping both fold decisions for each scene together. The two-stage ordering of prediction and reveal measures generalization to new commands at known scenes. The held-out policy experiments also change scenes and require generalization from camera inputs.
+
+\section{A controlled intervention on low-return identities}
+\label{app:tail}
+Permuting non-target information has been used to study what a teacher transmits to a student. Group averaging is a general formulation of data augmentation. We use those ideas to test whether the identities of low-return physical commands carry information when all upper-band outcomes stay fixed \citep{bornagain,groupaug}.
+For each sampled menu we remove repeated action IDs and break equal distances by original ID. Hold fixed every ID whose original score lies within 0.10 of the maximum and its actual score. For distinct scores $v_1,\dots,v_m$, define $r(v_k)=v_1+(v_m-v_1)(k-1)/(m-1)$, taking the constant value when $m=1$. Consider a uniform permutation of the rank utilities among low IDs, retaining their multiplicities. If the nearest ID is high, its permuted regret is unchanged. If it is low, its expected regret is $r(v_m)-\bar r_L$, where $\bar r_L$ averages the low IDs' rank utilities. Assigning every low ID exactly $\bar r_L$ and retaining the high utilities therefore gives the same zero--one library regret in expectation at every point. Recomputing a fresh rank transform after this filling would change that identity.
+
+The two smooth losses can differ. For each threshold at or below the first high site value, every high site is good and a uniformly random subset of $k$ among the $n$ low sites is good. Sort sites by distance to $z$. The selected pair consists of the first site and the first subsequent site with the opposite label. If $b$ of the preceding sites are low, the probability that all preceding labels are good is $(k)_b/(n)_b$, with falling factorials. If every preceding site is low, the probability that they are all bad is $(n-k)_b/(n)_b$; it is zero when a fixed high site is present. Conditional on either event, the probability that the next low site's label switches is read from the remaining counts. A fixed high site is good with probability one. Summing the two possible signed margin penalties over the first-switch position computes the exact group-average soft loss per level. Higher thresholds have fixed membership. Computing all levels takes $O(K^2)$ arithmetic. On 1,286 exhaustively enumerated permutations the largest discrepancy in the computed soft loss was $1.91\times10^{-6}$ and in the plan gradient $3.58\times10^{-7}$. The proof uses the finite transformed utility at the nearest site. The native score of an executed trajectory is a separate measurement.
+
+\begin{table}[h]
+\centering
+\caption{Low-return interventions on the complete development set. Every row uses the same three independent starting heads, scene and action exposures, and original unpermuted imitation teacher. Only the preference term changes.}
+\begin{tabular}{lrr}
+\toprule
+Low-label treatment or comparison & PDMS & ePDMS\\
+\midrule
+All original rank utilities & 91.04 & 90.93 \\
+Exact low-identity permutation average & 90.77 & 90.76 \\
+One random permutation per update & 90.80 & 90.79 \\
+All low values set to minimum, then re-ranked & 90.41 & 90.63 \\
+Mean rank utility, with original high utilities & 90.79 & 90.80 \\
+Single 0.10 band & 90.90 & 90.79 \\
+Maximum positive comparison violation & 90.58 & 90.45 \\
+Demonstration and fixed teacher only & 89.61 & 89.83 \\
+Group average with matched initial gradient scale & 90.74 & 90.76 \\
+Mean filling with matched initial gradient scale & 90.74 & 90.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matched-scale analysis calibrates output gradients on the same 256 TRAIN observations before refinement. Averaging out low identities loses 0.27 PDMS ($[-0.37,-0.17]$) relative to keeping them. The comparison between exact averaging and mean rank filling is $-0.02$ PDMS ($[-0.10,0.06]$) and $-0.04$ ePDMS ($[-0.10,0.02]$). This controlled experiment was registered after the first frozen benchmark evaluation. It used only training and development data and supplied no new official-test checkpoint.
+
+\paragraph{Where can low-return comparisons help?}
+We paired nine objectives across three initial heads and 7,200 updates per arm. All arms used the same imitation teacher, the same high-return threshold loss and the same scene and action exposures. In each scene we drew up to 16 comparisons between two commands both more than 0.10 below the best, with a score gap of at least 0.15. A training-only residual scored each measured action as $-D(p,a)+R(h,a)$ given the shared policy features $h$, physical output $p$ and squared physical distance $D$. One arm stopped the low-comparison gradient at $p$ while retaining its path through $h$. A second arm allowed both paths. For each we repeated training after shuffling comparison signs within scene, preserving endpoints, gap weights and sign counts. Cutting both paths produced exactly the high-only actor tensors and predictions at all three seeds.
+
+\begin{table}[h]
+\centering
+\caption{Effect of low-return supervision on actual single-trajectory development scores. Each entry averages three matched training seeds on 17,475 development scenes. Auxiliary networks are discarded at inference.}
+\begin{tabular}{lrr}
+\toprule
+Training supervision & PDMS & ePDMS \\
+\midrule
+High threshold only & 90.90 & 90.79 \\
+Physical low comparisons & 90.71 & 90.32 \\
+Residual, stopped at physical output & 90.98 & 90.88 \\
+Residual, both gradient paths & 90.99 & 90.89 \\
+Residual, both paths cut & 90.90 & 90.79 \\
+Free auxiliary scalar critic & 90.97 & 90.86 \\
+Shuffled signs, stopped at physical output & 90.89 & 90.78 \\
+Shuffled signs, both gradient paths & 90.94 & 90.85 \\
+Auxiliary prediction of 14 score components & 90.99 & 90.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the direct path to $p$ cut, true signs improve on shuffled signs by 0.091 PDMS (95\% recording interval $[0.019,0.153]$) and 0.099 ePDMS ($[0.034,0.159]$). The corresponding real-minus-shuffled effect changes by 0.042 PDMS ($[-0.012,0.094]$) and 0.056 ePDMS ($[0.007,0.109]$) when cutting the direct path. The stopped residual itself trails the fully differentiable residual by 0.012 and 0.011 points, respectively. Its ePDMS gain over a free scalar critic is 0.017 ($[-0.040,0.082]$). These controls support a small auxiliary benefit of true low-return comparisons in this configuration. They give no performance advantage to stopping their coordinate gradients or to this residual over ordinary auxiliary supervision. The experiment supplies development evidence only.
+
+\paragraph{Predicting where a loss will help the learned policy.}
+For each development scene we estimated the finite-menu regret of the best near-minimizer of the hard-pair regression objective, taking the best-scoring tie. A value greater than five score points designated a high-regret scene. For 512 scenes we used 48 independently simulated commands. A second analysis used a state-local and global sample of 48 published commands per scene for all 17,475 development scenes. We sealed the covariates and assignments before comparing execution scores of rank-level and hard-regression heads. Assignments agreed on 66.2\% of the 512 shared scenes. The rank-minus-regression ePDMS contrast was 0.59 points larger in the high-regret group of the full public panel. On the native panel the interaction was $-0.11$ points. A privileged selector using the label-derived group improves over the stronger pure head by only 0.023 points ($[-0.076,0.098]$) on the full panel. This comparison uses each original policy's cross-frame comfort contribution. It missed the prespecified 0.25-point condition for an actual mixed-policy replay with recomputed comfort.
+
+\paragraph{Can disjoint commands identify the same high-return regions?}
+We split all 8,192 published actions by a fixed hash into two disjoint halves and analyzed 512 TRAIN scenes from 130 recordings. Each half induces an undirected eight-nearest-neighbor graph in the fixed trajectory embedding. In the first half we remove commands scoring more than 0.20 below its maximum. A qualifying connected component contains at least three sites within 0.05 of the maximum. We choose two such components that belong to the same connected component before thresholding. From each we take its three high sites closest to their centroid and designate their nearest distinct commands in the second half, without reading that half's scores. Replication requires two near-best designated sites in each group and distinct retained components that reconnect in the full second graph. We swap the roles of the halves. The utility is the same mean of released v1 and reconstructed v2 training scores used by the policy.
+
+Two qualifying components appeared in 86 of 1,024 scene--directions. Both groups retained high-score support in 28, and the full separation criterion replicated in 12 (eight recordings). Permuting actual returns within endpoint-position bins gave 0.26\% replication versus 1.17\% observed. The difference was 0.92 percentage points ($[0.24,1.74]$). Within the 86 eligible directions we changed only the relative count weights of the two high-site groups, from 80:20 to 20:80. This moved the unnormalized high-site kernel-density peak between groups in 83 directions, with a median root-mean-square trajectory displacement of 4.36 m. The distinct physical trajectories and their scores were identical under the two weightings. The registered 10\% replication condition for training a component-based teacher was missed. The graph test addresses connectivity on measured sites at a specified resolution.
+
+\section{Data construction and policy training}
+\paragraph{Independent library and scored menus.}
+We sampled demonstrations by recording session from the training partition, clustered eight-pose trajectories into 256 groups and retained distinct actual trajectories nearest the cluster centers. In each of 2,048 pairs of scenes, the two endpoints have the same navigation command, come from different source sessions and share a menu of 64 commands. The menu has 32 commands compatible with the recent motion of both endpoints, 16 chosen for geometric coverage, and eight near each training demonstration. Our primary feasibility panel contains a prespecified 1,024 of these pairs. The development panel contains 512 scenes covering 32 recordings. Its choices use only past motion and geometric coverage. Each protocol scores 4,096 training scenes and 512 development scenes times 64 actions. Across 9,408 singleton comparisons per protocol, all native scores match the batched independent-action computation. We also repeat 192 scene--action evaluations per protocol and find zero component differences. The condition on matched scenes and the use of training demonstrations in menu construction limit the representativeness of our training audit.
+
+\paragraph{Published library.}
+The 8,192 public commands have 40 poses at 10\,Hz. Submission retains every fifth pose. Reinterpolating those poses to the original sampling rate changes position by at most 0.0921\,m and heading by at most 0.0149\,rad. On a prespecified sanity check of 96 commands, the released v1 aggregate agrees with native v1 to $2.44\times 10^{-4}$, on the 0--1 scale. The published v2 surrogate differs from the independently evaluated one-scene, no-EC aggregate by a mean absolute 0.0091 and a maximum 0.8572. Published component names alone cannot guarantee identical progress normalization or score filtering. The exact fitting scenes for the published vocabulary are unavailable. Our independent library has an explicit training-only manifest. We train policy weights only on TRAIN and use actual submitted trajectories for full-split scoring.
+
+\paragraph{Action head.}
+At horizon step $t$ the two scalar outputs determine bounded longitudinal acceleration and curvature. The acceleration range is $[-6,6]$\,m/s$^2$. Speed is initialized from observed motion and clamped after integration to $[0,38]$\,m/s. We add a decaying observed yaw-rate prior to the predicted curvature and clamp the heading increment of each 0.5-second step to $[-0.8,0.8]$\,rad. Integrating distance with the midpoint heading gives rear-axle positions in the observation frame. The head uses eight time tokens, four attention heads and two transformer blocks with hidden width 192. BF16 arithmetic is used for the network. Physical losses, action integration and score computations use higher precision as appropriate.
+
+\paragraph{Supervision and comparison.}
+The common starting heads use 14,000 AdamW updates, training seeds $270404$ through $270406$, initial learning rate $4.5\times10^{-4}$ and a fixed 4,096-command subset of the published bank. We select informative pairs of scenes according to TRAIN scores and train the ordinary within-scene comparison at both ends. The retained rank-level and single-level heads then receive 7,200 updates with learning rate $1.5\times10^{-4}$, weight decay 0.015, cosine decay, gradient norm bound 5, and respective seeds $270691$ through $270693$. The supervised trajectory target combines the logged command with a teacher drawn from the sampled menu. Its teacher coefficient is 0.45 and its return is regularized by 0.045 times distance to the demonstration. We sample 64 locally compatible slots, 48 global slots and eight near the paired demonstrations per step and scene pair. An observation therefore sees only the sampled menu in an update. The shared training utility is the equal-weight average of the released v1 and reconstructed v2 score. The stage-two objective adds a level penalty with temperature 0.25. Coefficients calibrated using initial TRAIN gradients are 0.111915 (rank levels), 0.103088 (return levels), and 0.078379 (single level, 0.10 upper band). Stage two uses no auxiliary outcome loss. We apply the same labels, capacity, initialization and update count within each matched seed. For the hard-pair regression control, let $D_i=\|z-u_i\|^2/2$, $g_{ij}=\max(0.03,\|u_i-u_j\|)$, and $d=q_i-q_j$. Take the 16 pairs of greatest $|d|/(g_{ij}+0.22)$, including zero gaps if selected. Put $s=(D_j-D_i)/g_{ij}$. The per-pair term is $\operatorname{SmoothL1}_{0.25}(s,0.75d)+0.25\,\operatorname{BCEWithLogits}(s/0.1125,\sigma(d/0.15))$. Its training coefficient after averaging those pairs is 0.20. A separate development study using every published command per update changes the teacher construction as well as the sampling scheme, so its comparison is descriptive.
+
+\paragraph{Statistical units.}
+\label{app:uncertainty}
+For policy contrasts we reconstruct per-scene scores or intact two-stage group scores, take differences at paired training seeds, average within evaluation unit, and then resample source recordings 5,000 times. These percentile intervals characterize the observed recordings conditional on the trained seeds. They are not a model for the entire distribution over learning runs. HUGSIM intervals use 4,000 draws of reconstruction clusters. The two NAVTEST versions share most sources of difficulty, and some benchmark observations recur across NavHard and NAVTEST. Statistical uncertainty and supervision targets must be interpreted at the stated units.
+
+\paragraph{Runtime of the measured implementations.}
+On one PPU-ZW810E we timed 28 genuine training observations from 28 recordings at batch size one. We discarded four warm-up observations per arm and synchronized device work before and after each component. Both policies received exactly the same images and visible history. Median head time was 3.60\,ms for the direct policy and 108.76\,ms for the published five-step diffusion head. End-to-end medians including raw log access, image preprocessing, VLM and CPU plan return were 415.50 and 575.64\,ms. The released path ran first and filesystem caches were retained. These numbers compare the local implementations and include their respective transfer costs. The action-head speedup accounts for only part of the total pipeline time.
+
+\paragraph{Restricted vision--language fine-tuning.}
+In a matched single-seed control, we unrolled the original front-camera backbone during action-head training on 4,096 TRAIN observations for two passes. One arm added rank-eight, scale-eight updates to the query and value projections of the last language block, with 38,912 trainable adapter parameters. The head-only arm used the same initialized adapters at zero adapter learning rate. Both updated their physical action head. On all 17,475 development scenes the two arms used matching pixels, token positions and ego states. The adapted arm reached 90.420 PDMS and 90.472 ePDMS, compared to 90.384 and 90.453 for the head-only arm. The small supervised sample and single seed limit what this comparison says about more extensive backbone tuning.
+
+\paragraph{Where the navigation condition enters.}
+The primary ReCogDrive action head reads the causal visual prefix and an explicit ego/navigation vector. Text following the image cannot alter those earlier hidden states. We tested a separate cross-attention residual from the eight time queries to 12 pooled non-image hidden states. The residual scale begins at zero, so the initial predictions match the visual-prefix head. A capacity control uses 12 pooled groups of the same visual slots. Other controls mask the residual or scramble the assignment of the language features. All variants share the available navigation and ego information. Under the level objective, two optimization seeds and 4,200 updates give 90.910 development ePDMS for the genuine language residual, 90.930 for the extra visual branch, 90.943 for masking, and 90.922 for scrambling. These controls give little evidence for extra benefit from this particular language readout.
+
+\paragraph{Study order and upstream training.}
+The first policy study selected the two objective families and their representatives on the complete development partition before opening their formal test and closed-loop outcomes. The low-identity intervention and the Qwen replication were subsequently registered as separate experiments. We preserve the original choices and report all nominated training seeds in the replication. The dataset splits and zero-shot designation refer to training and selection in our study. The published foundation weights and action vocabularies have their own prior training histories. We can verify the explicit source of the independent medoid bank, while the complete scene provenance of the upstream weights and published vocabulary remains unavailable.

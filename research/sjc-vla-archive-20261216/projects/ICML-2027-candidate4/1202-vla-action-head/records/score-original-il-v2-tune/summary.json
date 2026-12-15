@@ -1,0 +1,53 @@
+{
+  "status": "smoke",
+  "evaluator": "NAVSIM v2.2 one-stage",
+  "split": "TUNE",
+  "protocol": "v2",
+  "summary_unit": "percentage_points",
+  "per_scene_unit": "0_to_1",
+  "predictions": 2,
+  "expected_full_split": 17475,
+  "missing_from_full_split": 17473,
+  "groups": null,
+  "value": 95.54388360512188,
+  "metric_values": {
+    "no_at_fault_collisions": 100.0,
+    "drivable_area_compliance": 100.0,
+    "driving_direction_compliance": 100.0,
+    "traffic_light_compliance": 100.0,
+    "ego_progress": 87.52287409434125,
+    "time_to_collision_within_bound": 100.0,
+    "lane_keeping": 100.0,
+    "history_comfort": 100.0,
+    "two_frame_extended_comfort": null
+  },
+  "metric_counts": {
+    "no_at_fault_collisions": 2,
+    "drivable_area_compliance": 2,
+    "driving_direction_compliance": 2,
+    "traffic_light_compliance": 2,
+    "ego_progress": 2,
+    "time_to_collision_within_bound": 2,
+    "lane_keeping": 2,
+    "history_comfort": 2,
+    "two_frame_extended_comfort": 0
+  },
+  "input_sha256": "ac029ce5e0527b805acfdb7844df247afa95e4c780f439dd0bb914620acef22a",
+  "binding_sha256": "f87653365dc6910e0014c8f2e83701776e2f798260a40aaad6b5091e15780c50",
+  "hard_mapping_sha256": null,
+  "evaluator_files_sha256": {
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/score_navsim.py": "46f53375d93adf1f9298678aef90174a45a14e6349de661fbfa358575e2202de",
+    "/mnt/workspace/Alpamayo/1121-first-baselines/code/navsim_r2/contract.py": "34e5b534ecacf1d71bb5d06185f488e6e515cef58fec44f68550c8e42b2e72d2",
+    "/mnt/workspace/Alpamayo/1121-first-baselines/code/navsim_r2/score.py": "1c9f3a6f3e233783b6b98df8655f0033455318898d062f80eae0abcec34a7db2",
+    "/mnt/workspace/Alpamayo/1121-first-baselines/code/navsim_r2/aggregate.py": "7da36b9c6627f546542075f7e25f2228997365bc2e5380fd62fcc9d3f21ade8d",
+    "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/planning/script/config/pdm_scoring/scorer/pdm_scorer.yaml": "7047ff088ad32bb9c747bdff3248e54c21f29c5ec9b19015f0a602557fe60d1d",
+    "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/planning/script/run_pdm_score_one_stage.py": "8c491eac2cda6c4dc320f21092553e28814cf25fad20022d9a2042289e8edb8c",
+    "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/frozen_code/r035/nv2_fast_ec.py": "e68393df93a0cf9678d05ecff6a761309c1d8ba49545d764f68688c76761b744",
+    "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/evaluate/pdm_score.py": "066ff166f8cd9de69499f522d78b9d82207c1ce0daf36bd4d0870ad9439e4b1a",
+    "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/planning/simulation/planner/pdm_planner/simulation/pdm_simulator.py": "30efc69ffc36409a496c84f560ba7201727c5e87c6a13d3f7a8e79f19ab6df4a",
+    "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/planning/simulation/planner/pdm_planner/scoring/pdm_scorer.py": "9ed5527bace1a272c869a26ed714dcddceced16219d8e2859f45503d3cf032eb"
+  },
+  "workers": 2,
+  "elapsed_s": 12.577413032006007,
+  "scene_scores_sha256": "d4ab09e70d7b72f549c51779fa4b102ea8c83101002c79f5cbe7409f423c1bd5"
+}

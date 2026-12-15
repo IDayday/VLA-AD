@@ -1,0 +1,159 @@
+{
+  "time_utc": "2026-11-27T03:08:41.080729+00:00",
+  "groups": [
+    {
+      "group": "g1",
+      "job": "dlcdi0uff8vhciu2",
+      "task": "edge1127-b4-g1-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g1-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 150,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748909.6736763,
+        "elapsed": 375.22982120513916
+      },
+      "last_training_log": {
+        "step": 154,
+        "loss": 0.5790960788726807,
+        "grad_norm": 0.2906842529773712,
+        "learning_rate": 1.3556962025316456e-05,
+        "expert_diffusion": 0.5790961384773254,
+        "epoch": 0.11699905033238367
+      },
+      "verified_parameter_change": {
+        "step": 5,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748557.8413396,
+        "elapsed": 23.397484302520752,
+        "changed_probes": [
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    },
+    {
+      "group": "g2",
+      "job": "dlc1vm4wlneg3r9p",
+      "task": "edge1127-b4-g2-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g2-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 70,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748899.802671,
+        "elapsed": 365.27099800109863
+      },
+      "last_training_log": {
+        "step": 74,
+        "loss": 3.4541289806365967,
+        "grad_norm": 1.5984736680984497,
+        "learning_rate": 1.6170886075949367e-06,
+        "vlm_ce": 2.7400782108306885,
+        "expert_diffusion": 0.7140510082244873,
+        "future_traj_ce": 2.7400782108306885,
+        "others_ce": 0.0,
+        "epoch": 0.056220322886989554
+      },
+      "verified_parameter_change": {
+        "step": 5,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748569.618439,
+        "elapsed": 35.08676600456238,
+        "changed_probes": [
+          "vlm.model.visual.embeddings.patch_embedding.weight",
+          "vlm.model.language_model.embed_tokens.weight",
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    },
+    {
+      "group": "g3",
+      "job": "dlc1jf3mkrufjx9s",
+      "task": "edge1127-b4-g3-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g3-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 60,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748913.8386214,
+        "elapsed": 389.0311620235443
+      },
+      "last_training_log": {
+        "step": 61,
+        "loss": 0.9777191877365112,
+        "grad_norm": 0.7142621874809265,
+        "learning_rate": 5.3164556962025316e-06,
+        "expert_diffusion": 0.9777191877365112,
+        "epoch": 0.04634377967711301
+      },
+      "verified_parameter_change": {
+        "step": 5,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748564.2400045,
+        "elapsed": 39.43254590034485,
+        "changed_probes": [
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    },
+    {
+      "group": "g4",
+      "job": "dlc1y4rxu3c0eowm",
+      "task": "edge1127-b4-g4-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g4-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 50,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748859.9738998,
+        "elapsed": 335.946186542511
+      },
+      "last_training_log": {
+        "step": 55,
+        "loss": 3.671703338623047,
+        "grad_norm": 3.590553045272827,
+        "learning_rate": 1.1962025316455696e-06,
+        "vlm_ce": 2.9618492126464844,
+        "expert_diffusion": 0.7098541259765625,
+        "future_traj_ce": 2.9618492126464844,
+        "others_ce": 0.0,
+        "epoch": 0.04178537511870845
+      },
+      "verified_parameter_change": {
+        "step": 5,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748572.2120433,
+        "elapsed": 48.18432974815369,
+        "changed_probes": [
+          "vlm.model.visual.embeddings.patch_embedding.weight",
+          "vlm.model.language_model.embed_tokens.weight",
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    }
+  ]
+}

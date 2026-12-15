@@ -1,0 +1,19 @@
+{
+  "id": "round3",
+  "utc": "2026-11-26T09:18:59.689937+00:00",
+  "anchor": "v008-original-residual",
+  "candidates": [
+    "v012-original-axle",
+    "v013-original-route",
+    "v014-wide-large",
+    "v015-three-views",
+    "v016-visual-axles"
+  ],
+  "reference": "the second-round winner fixed by the independent TUNE selection",
+  "cohorts": {
+    "dev2048": "6323f5b42e36de19c86d4b463d0d55e862a05e95f04855959e96a5b13584c12e",
+    "confirm3072": "9453574e824fe1f0e2167f3950baa957658235ac535c17e48ef7639e5556f142"
+  },
+  "selection": "Only if the already frozen round-two test misses the dual goal: compare candidates with complete scores on both disjoint TUNE groups. Rank by worst delta over v008 among the four protocol/cohort comparisons, then mean delta. Test at most one new policy if its key exceeds that of the round-two winner and all four deltas are positive. No NAVTEST tokens, failures, geometry or labels enter ranking.",
+  "success": "Both complete NAVTEST means strictly greater than 85. One trajectory per endpoint and seed. Physical 16-device direct test gate."
+}

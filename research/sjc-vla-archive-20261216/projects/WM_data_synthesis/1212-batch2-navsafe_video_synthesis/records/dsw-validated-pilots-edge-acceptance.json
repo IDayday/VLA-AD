@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+  "recipe": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/configs/joint.yaml",
+  "expert_isolation": {
+    "llm_grad": false,
+    "lm_head_grad": false,
+    "expert_grad": true
+  },
+  "frozen_parameter_tensors": 443,
+  "peak_allocated_bytes": 29133299200,
+  "examples": [
+    {
+      "sample_id": "I-3-25cb1e8a328e5616",
+      "token": "25cb1e8a328e5616",
+      "loss": 2.8888401985168457,
+      "gradient_norms": {
+        "vlm.model.language_model.layers.0.input_layernorm.weight": 0.1118265762925148,
+        "vlm.lm_head.weight": 4.469289302825928,
+        "expert.action_out_proj.weight": 0.8129128813743591
+      },
+      "sample_count": 22,
+      "history_count": 20,
+      "future_count": 64,
+      "seconds": 4.778009444009513
+    },
+    {
+      "sample_id": "C-2-148e4fa45b0f5e3b",
+      "token": "148e4fa45b0f5e3b",
+      "loss": 1.770824670791626,
+      "gradient_norms": {
+        "vlm.model.language_model.layers.0.input_layernorm.weight": 0.26217135787010193,
+        "vlm.lm_head.weight": 3.777163505554199,
+        "expert.action_out_proj.weight": 0.43596336245536804
+      },
+      "sample_count": 22,
+      "history_count": 20,
+      "future_count": 64,
+      "seconds": 1.7551484670257196
+    },
+    {
+      "sample_id": "R-3-37f68d61c06f5720coco",
+      "token": "37f68d61c06f5720",
+      "loss": 2.6214354038238525,
+      "gradient_norms": {
+        "vlm.model.language_model.layers.0.input_layernorm.weight": 0.2564576268196106,
+        "vlm.lm_head.weight": 4.763848304748535,
+        "expert.action_out_proj.weight": 1.1938707828521729
+      },
+      "sample_count": 22,
+      "history_count": 20,
+      "future_count": 64,
+      "seconds": 2.587669695960358
+    },
+    {
+      "sample_id": "R-4-a1f85c3a9e1d52eb",
+      "token": "a1f85c3a9e1d52eb",
+      "loss": 14.947206497192383,
+      "gradient_norms": {
+        "vlm.model.language_model.layers.0.input_layernorm.weight": 0.37351295351982117,
+        "vlm.lm_head.weight": 4.776023864746094,
+        "expert.action_out_proj.weight": 7.468917369842529
+      },
+      "sample_count": 22,
+      "history_count": 20,
+      "future_count": 64,
+      "seconds": 1.5830378360114992
+    }
+  ]
+}

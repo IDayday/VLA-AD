@@ -1,0 +1,112 @@
+{
+  "status": "PASS_B13_D64_AND_IDENTITY384_FIT_SCOPE",
+  "time": "2026-11-04T02:22:50.787329+00:00",
+  "records": [
+    {
+      "library": "SPACE_D64",
+      "rank": 64,
+      "fit_pairs": 1807,
+      "no_projection": false,
+      "full_fit_diagnostics": [
+        {
+          "split": "fit",
+          "method": "centroid_D0",
+          "pairs": 1807,
+          "failure_prediction_physical384_RMS": 0.3790848788265883,
+          "optimized_success_fixed_point_physical384_RMS": 0.24878877311154157
+        },
+        {
+          "split": "fit",
+          "method": "mlp",
+          "pairs": 1807,
+          "failure_prediction_physical384_RMS": 0.25235080006148547,
+          "optimized_success_fixed_point_physical384_RMS": 0.062111931528607944
+        }
+      ],
+      "held_fold0_diagnostics": [
+        {
+          "split": "fit",
+          "method": "centroid_D0",
+          "pairs": 1526,
+          "failure_prediction_physical384_RMS": 0.37594910738434345,
+          "optimized_success_fixed_point_physical384_RMS": 0.248856688144628
+        },
+        {
+          "split": "fit",
+          "method": "mlp",
+          "pairs": 1526,
+          "failure_prediction_physical384_RMS": 0.24037751693387469,
+          "optimized_success_fixed_point_physical384_RMS": 0.05885090182392183
+        },
+        {
+          "split": "held_session",
+          "method": "centroid_D0",
+          "pairs": 281,
+          "failure_prediction_physical384_RMS": 0.39816813335133305,
+          "optimized_success_fixed_point_physical384_RMS": 0.24885668814462797
+        },
+        {
+          "split": "held_session",
+          "method": "mlp",
+          "pairs": 281,
+          "failure_prediction_physical384_RMS": 0.4089055169381337,
+          "optimized_success_fixed_point_physical384_RMS": 0.22722557468905805
+        }
+      ]
+    },
+    {
+      "library": "SPACE_FULL384",
+      "rank": 384,
+      "fit_pairs": 1807,
+      "no_projection": true,
+      "full_fit_diagnostics": [
+        {
+          "split": "fit",
+          "method": "centroid_D0",
+          "pairs": 1807,
+          "failure_prediction_physical384_RMS": 0.37874092911990503,
+          "optimized_success_fixed_point_physical384_RMS": 0.24878877311154138
+        },
+        {
+          "split": "fit",
+          "method": "mlp",
+          "pairs": 1807,
+          "failure_prediction_physical384_RMS": 0.15387715486631912,
+          "optimized_success_fixed_point_physical384_RMS": 0.06063042729222151
+        }
+      ],
+      "held_fold0_diagnostics": [
+        {
+          "split": "fit",
+          "method": "centroid_D0",
+          "pairs": 1526,
+          "failure_prediction_physical384_RMS": 0.37555844926316123,
+          "optimized_success_fixed_point_physical384_RMS": 0.24885668814462802
+        },
+        {
+          "split": "fit",
+          "method": "mlp",
+          "pairs": 1526,
+          "failure_prediction_physical384_RMS": 0.13208434041301517,
+          "optimized_success_fixed_point_physical384_RMS": 0.0553632471043026
+        },
+        {
+          "split": "held_session",
+          "method": "centroid_D0",
+          "pairs": 281,
+          "failure_prediction_physical384_RMS": 0.39828299804138056,
+          "optimized_success_fixed_point_physical384_RMS": 0.24885668814462808
+        },
+        {
+          "split": "held_session",
+          "method": "mlp",
+          "pairs": 281,
+          "failure_prediction_physical384_RMS": 0.5099219754416862,
+          "optimized_success_fixed_point_physical384_RMS": 0.3871652309043969
+        }
+      ]
+    }
+  ],
+  "common_hidden96_and_pairs1807": true,
+  "no_ordinary_gain_yet": true
+}

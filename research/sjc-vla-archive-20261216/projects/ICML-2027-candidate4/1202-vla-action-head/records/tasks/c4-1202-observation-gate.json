@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-1202-observation-gate",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T13:50:14.355681+00:00",
+  "submitted_ns": 1796219414355697391,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/continuous_grid.py",
+    "--trainer",
+    "src/observation_train.py",
+    "--grid",
+    "config/observation-smoke.json",
+    "--out",
+    "runs/observation-smoke",
+    "--devices",
+    "16"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 34,
+    "memory_gb": 132.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_train.py": "c64c35f427a1f56b16b3555f5819fa60ef4778a0da5fa0fbfbb485774e7f0ed0",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_train.py": "e5b2d670a426f7b0886cd237981dcef582b0e6935da4bef6e1914cfe0d9663c8",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/observation_train.py": "7986e18f102cda184249c20dd81cc7b3ae384a87af104490e5d24d84a2286fd4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/observation-smoke.json": "6589d56d4b4af8480665b9e1afbfd98d98d0c60b97368e5380da4fce60ae9fc1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_grid.py": "668190cab7edebc41fccc50ea1c6dfd5136ccd0e82b7d6792c38f82d856faae2"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

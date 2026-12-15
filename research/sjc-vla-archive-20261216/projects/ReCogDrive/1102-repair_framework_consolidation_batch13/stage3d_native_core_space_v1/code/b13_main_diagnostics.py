@@ -1,0 +1,18 @@
+"""Read-only behaviour/selection decomposition and session-resampled uncertainty."""
+from b13_common import *
+def main():
+ check_code();import numpy as np
+ accepted=read(ROOT/'stage2_strength/ACCEPTANCE.json');selection=read(ROOT/'stage2_strength/MAIN_METHOD_SELECTION.json');meta=read(W/'1028-drivor_trajectory_selection_batch8/stage2/manifests/DATA.json');outputs=[]
+ for dose in ['L1','L15','L2']:
+  models=[m for m in selection['models'] if m['dose']==dose];cfg=read(models[0]['config']['path']);raw=np.load(cfg.get('components_path',str(W/'1028-drivor_trajectory_selection_batch8/analysis/true_feedback/D_C8_original/COMPONENTS.npy')),mmap_mode='r');physical=np.load(cfg.get('trajectory_path',str(W/'1028-drivor_trajectory_selection_batch8/cache/candidates/D_C8_original/TRAJECTORIES.npy')),mmap_mode='r');predictions=[]
+  for model in models:
+   p=read(ROOT/f'stage1_workflow/predictions/{model["name"]}/formal/COMPLETE.json');data=np.load(p['result']['path']);assert len(data['indices'])==115434 and np.array_equal(data['indices'],np.arange(115434));predictions.append(data['trajectories'])
+  for pop in ['TRAIN','TUNE','TEST']:
+   ids=np.array(meta['indices'][pop]);r=np.array(raw[ids,...,0]).mean(2)*100;base=r[:,0];oracle=r.max(1);positive=r[:,1:]>base[:,None]+1e-6;good=(r>90)&(r>=oracle[:,None]-1.);modelrows=[];all_delta=[]
+   for model,plans in zip(models,predictions):
+    d=read(ROOT/f'stage1_workflow/scorers/{model["name"]}/formal/epoch{model["epoch"]}/evaluation/{pop}/COMPLETE.json');z=np.load(d['result']['path']);assert np.array_equal(z['indices'],ids);choice=z['choice'];chosen=r[np.arange(len(ids)),choice];delta=chosen-base;all_delta.append(delta);truth=np.array(physical[ids,:,0]);p=np.array(plans[ids]);err=np.linalg.norm(p[...,:2]-truth[...,:2],axis=-1);ang=np.abs(np.arctan2(np.sin(p[...,2]-truth[...,2]),np.cos(p[...,2]-truth[...,2])))
+    modelrows.append(dict(seed=model['seed'],PDMS=float(chosen.mean()),delta=float(delta.mean()),positive_contribution=float(np.maximum(delta,0).mean()),negative_contribution=float(np.minimum(delta,0).mean()),intervention_fraction=float((choice>0).mean()),selection_regret=float((oracle-chosen).mean()),choice_frequency=np.bincount(choice,minlength=9).tolist(),proxy_xy_error_mean=float(err.mean()),proxy_heading_error_rad=float(ang.mean())))
+   average=np.mean(all_delta,axis=0);sessions=np.array([meta['sessions'][int(i)] for i in ids]);keys,inv=np.unique(sessions,return_inverse=True);counts=np.bincount(inv);sums=np.bincount(inv,weights=average);rng=np.random.default_rng(20261113);draw=rng.integers(0,len(keys),size=(5000,len(keys)));boot=sums[draw].sum(1)/counts[draw].sum(1);interval=np.percentile(boot,[2.5,97.5]).tolist()
+   outputs.append(dict(dose=dose,population=pop,scenes=len(ids),sessions=len(keys),Base_PDMS=float(base.mean()),fixed_scene_five_noise_Oracle=float(oracle.mean()),Oracle_gain=float((oracle-base).mean()),no_candidate_above90_fraction=float((r.max(1)<=90).mean()),positive_expert_count_distribution=np.bincount(positive.sum(1),minlength=9).tolist(),near_best_and_above90_count_distribution=np.bincount(good.sum(1),minlength=10).tolist(),seed_mean_delta=float(average.mean()),session_bootstrap_95=interval,bootstrap_interpretation='resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use',models=modelrows))
+ atomic(ROOT/'stage2_strength/BEHAVIOR_AND_SELECTION_DIAGNOSIS.json',dict(status='PASS_B13_MATCHED_MAIN_BEHAVIOR_DECOMPOSITION',time=stamp(),acceptance=ref(ROOT/'stage2_strength/ACCEPTANCE.json'),rows=outputs,Oracle_is_privileged=True),True);print('B13_MAIN_DIAGNOSIS_COMPLETE',flush=True)
+if __name__=='__main__':main()

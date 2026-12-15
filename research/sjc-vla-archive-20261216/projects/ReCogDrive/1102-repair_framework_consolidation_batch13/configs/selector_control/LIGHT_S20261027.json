@@ -1,0 +1,37 @@
+{
+  "name": "LIGHT_READOUT_S20261027",
+  "course": "LIGHT_READOUT",
+  "seed": 20261027,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 0.0001,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 1.5,
+  "view": "front",
+  "no_synthetic": true,
+  "no_CEM": true,
+  "initialization": "declared original RL action head only; fresh zero noise adapter",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/L15/merged/COMPLETE.json",
+  "main_priority_restored": true,
+  "stage": "S2",
+  "trajectory_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/L15/merged/v1/TRAJECTORIES.npy",
+  "components_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/L15/merged/v1/COMPONENTS.npy",
+  "frozen_course_decision": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/COURSE_SELECTION.json",
+    "sha256": "55ae656c5e38755f02719139526dfee467cd078718f32a7715c9920531aa15e8"
+  },
+  "auxiliary_kind": "TOKEN_READOUT",
+  "workflow_root": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/workflow",
+  "light_blocks": 2,
+  "light_width": 256,
+  "light_queries": 8,
+  "light_initialization": "fresh random seed; no historical encoder",
+  "light_native_DiT_calls": 0,
+  "comparison_source": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/MAIN_METHOD_SELECTION.json",
+    "sha256": "617175c1256924b80d45932131f48779302fc3a2d833dab1930662fc5c65c0c5"
+  }
+}

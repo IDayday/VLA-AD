@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "loopvla-b1p2-depth-followup-tune-g3-h007-s20261121",
+  "group": "loopvla-b1p2-depth-followup",
+  "priority": -65,
+  "submitted": "2026-12-08T05:20:09.583132+00:00",
+  "submitted_ns": 1796707209583152808,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/run.sh",
+    "eval",
+    "3",
+    "7",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/runs/continuation-004/g3/checkpoint-4610",
+    "TUNE",
+    "20261121"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 128,
+    "memory_gb": 700.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/records/dispatch/evaluation-accepted.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/loopvla-1207-batch1"
+  ],
+  "code_files": {
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/evaluate.py": "75d788716a165e5918979bb01e1b8aee88fa24085ce13d57c95508903115db3a",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/loop_model.py": "a9a2bb2fd6033b80cef5ae0bfa9f518b6db44c26a729cf239b203c3fc3477d04",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/score_loop.py": "c5c545fbfd1ef56402f0ac4ff160d993f9292acf7eadc0390512f2541de3714c",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/environment.sh": "f39f9709e643a0f63321d88d1176a17172d36b32e8197fb71404456896dc6c95",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/loop_depth.py": "85331a0735c1c40866e4b6e8baa54aa50e1a13e5b96ffd9779594508c021139d",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/run.sh": "bc154fa721fcf4dc938dde266f98a73b288b8ef0824ff684cbd81a75ae913ce3",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/predict.py": "c6eabd81fda6556c6a1eab20ba987b0e0b91051da7862f191d8515a880cdf49a"
+  },
+  "exclusive": true,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,77 @@
+{
+  "id": "m-5a78bbfc56da-middle-endpoints",
+  "group": "kitti360/scene-6180_6380",
+  "fold": 3,
+  "head": "rl",
+  "horizon_s": 4,
+  "mode": "Commit to native plan, re-track this plan at 4 Hz.",
+  "seeds": {
+    "20261131": {
+      "worlds": [
+        "slow",
+        "fast"
+      ],
+      "plans": [
+        "slow",
+        "fast",
+        "repeated-current"
+      ],
+      "scores_pp_of_nominal_proceed": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          94.66998485752856,
+          94.75347015041166,
+          98.96382366773165
+        ]
+      ],
+      "reference_metres": 19.948788327494864,
+      "untruncated_metres": [
+        18.885514888899813,
+        18.90216919326165,
+        19.74208370427105
+      ],
+      "foreground_contact": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "control_ids": [
+        "cd306c1670a3b6b2c8320394c4a1ea8c2276f46024ff9b0ac87c8e5d13d9b079",
+        "87ee2b92c6c0bd496a267c72b5d36ff71158bc2597a9335d87a97a2bacba6de8",
+        "9fca877759cd7756164ceca284922f958f478c8bbc081c337c6a239d565e323e"
+      ],
+      "actual_first_controls": [
+        [
+          0.47050526127415565,
+          -0.04339507087842201
+        ],
+        [
+          0.4248264948077014,
+          -0.042439223562848995
+        ],
+        [
+          0.5173102286949551,
+          -0.020019333290430697
+        ]
+      ],
+      "matched_minus_best_fixed_pp": 0.0,
+      "matched_pp": 47.37673507520583,
+      "best_fixed_pp": 47.37673507520583,
+      "menu_opportunity_pp": 0.0,
+      "matched_minus_repeated_current_pp": -2.1051767586599937,
+      "same_text": true,
+      "mean_plan_xy_difference_m": 0.06569614788915552
+    }
+  }
+}

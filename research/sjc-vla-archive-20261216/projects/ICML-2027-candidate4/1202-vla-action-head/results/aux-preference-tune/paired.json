@@ -1,0 +1,516 @@
+{
+  "scope": "complete TUNE, shared observations and original teacher, nine learning objectives",
+  "training_audit_sha256": "0efbffb6c2e52856b9ef0040871883988abfc612e3aa97b81f5bcde749b854da",
+  "protocols": {
+    "v1": {
+      "scores": {
+        "high_only": {
+          "mean": 90.90063601353602,
+          "seeds": [
+            91.00488531091291,
+            91.09583911870024,
+            90.60118361099491
+          ]
+        },
+        "physical": {
+          "mean": 90.71336367532572,
+          "seeds": [
+            90.75510969576806,
+            90.66624430917902,
+            90.7187370210301
+          ]
+        },
+        "residual_stop": {
+          "mean": 90.97914379094931,
+          "seeds": [
+            90.99529972819415,
+            91.21561490167205,
+            90.72651674298169
+          ]
+        },
+        "residual_joint": {
+          "mean": 90.99127548525225,
+          "seeds": [
+            91.05757114353341,
+            91.21789573760097,
+            90.69835957462236
+          ]
+        },
+        "residual_detached": {
+          "mean": 90.90063601353602,
+          "seeds": [
+            91.00488531091291,
+            91.09583911870024,
+            90.60118361099491
+          ]
+        },
+        "free_critic": {
+          "mean": 90.97472501258804,
+          "seeds": [
+            91.06421607746483,
+            91.17385160000677,
+            90.6861073602925
+          ]
+        },
+        "shuffled_stop": {
+          "mean": 90.88820263467035,
+          "seeds": [
+            90.93556559875356,
+            91.12213821219665,
+            90.60690409306079
+          ]
+        },
+        "shuffled_joint": {
+          "mean": 90.94257817920581,
+          "seeds": [
+            90.98382832962749,
+            91.18381555465025,
+            90.66009065333974
+          ]
+        },
+        "component_bce": {
+          "mean": 90.99298722994716,
+          "seeds": [
+            91.05894398809443,
+            91.16864768677844,
+            90.75137001496863
+          ]
+        }
+      },
+      "residual_stop_minus": {
+        "high_only": {
+          "mean_points": 0.07850777741327906,
+          "ci95_session_points": [
+            0.01529957674496724,
+            0.1428833565444585
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 5216,
+          "worsened_scenes": 5036,
+          "seed_differences": [
+            -0.009585582718743864,
+            0.11977578297181625,
+            0.12533313198676474
+          ]
+        },
+        "physical": {
+          "mean_points": 0.2657801156235691,
+          "ci95_session_points": [
+            -0.0542181769591818,
+            0.6607488408521467
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 9086,
+          "worsened_scenes": 1981,
+          "seed_differences": [
+            0.2401900324261006,
+            0.5493705924930307,
+            0.007779721951576109
+          ]
+        },
+        "residual_joint": {
+          "mean_points": -0.012131694302950604,
+          "ci95_session_points": [
+            -0.05412055631874802,
+            0.02782650898074033
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4292,
+          "worsened_scenes": 5715,
+          "seed_differences": [
+            -0.06227141533924492,
+            -0.002280835928919233,
+            0.028157168359312333
+          ]
+        },
+        "residual_detached": {
+          "mean_points": 0.07850777741327906,
+          "ci95_session_points": [
+            0.01529957674496724,
+            0.1428833565444585
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 5216,
+          "worsened_scenes": 5036,
+          "seed_differences": [
+            -0.009585582718743864,
+            0.11977578297181625,
+            0.12533313198676474
+          ]
+        },
+        "free_critic": {
+          "mean_points": 0.004418778361261999,
+          "ci95_session_points": [
+            -0.055685166282584596,
+            0.0774737900510724
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 5035,
+          "worsened_scenes": 5128,
+          "seed_differences": [
+            -0.06891634927067088,
+            0.041763301665276434,
+            0.040409382689180415
+          ]
+        },
+        "shuffled_stop": {
+          "mean_points": 0.09094115627896436,
+          "ci95_session_points": [
+            0.01874262686383876,
+            0.15314498256348652
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4859,
+          "worsened_scenes": 5417,
+          "seed_differences": [
+            0.05973412944061013,
+            0.09347668947541524,
+            0.11961264992086765
+          ]
+        },
+        "shuffled_joint": {
+          "mean_points": 0.036565611743472705,
+          "ci95_session_points": [
+            -0.059272295475306117,
+            0.11618711841358452
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 5085,
+          "worsened_scenes": 5199,
+          "seed_differences": [
+            0.011471398566673684,
+            0.03179934702178928,
+            0.06642608964195522
+          ]
+        },
+        "component_bce": {
+          "mean_points": -0.013843438997858169,
+          "ci95_session_points": [
+            -0.06984555697743765,
+            0.04687121117240259
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4662,
+          "worsened_scenes": 5577,
+          "seed_differences": [
+            -0.0636442599002561,
+            0.04696721489361392,
+            -0.024853271986932313
+          ]
+        }
+      },
+      "real_minus_shuffled_stop": {
+        "mean_points": 0.09094115627896436,
+        "ci95_session_points": [
+          0.01874262686383876,
+          0.15314498256348652
+        ],
+        "recordings": 32,
+        "scenes": 17475,
+        "improved_scenes": 4859,
+        "worsened_scenes": 5417,
+        "seed_differences": [
+          0.05973412944061013,
+          0.09347668947541524,
+          0.11961264992086765
+        ]
+      },
+      "real_minus_shuffled_joint": {
+        "mean_points": 0.04869730604642332,
+        "ci95_session_points": [
+          -0.03449759364538524,
+          0.12314371894807499
+        ],
+        "recordings": 32,
+        "scenes": 17475,
+        "improved_scenes": 5459,
+        "worsened_scenes": 4813,
+        "seed_differences": [
+          0.07374281390591858,
+          0.03408018295070852,
+          0.038268921282642886
+        ]
+      },
+      "stop_minus_joint_difference_in_differences": {
+        "mean_points": 0.042243850232541014,
+        "ci95_session_points": [
+          -0.011744768606384898,
+          0.09369674650280396
+        ],
+        "recordings": 32,
+        "scenes": 17475,
+        "improved_scenes": 4132,
+        "worsened_scenes": 6106,
+        "seed_differences": [
+          -0.014008684465308464,
+          0.059396506524706724,
+          0.08134372863822477
+        ]
+      },
+      "official_sha256": "0540a5f884a2479f43390ab44ac2ac6af189e552449eb21899dbdce70bccd398"
+    },
+    "v2": {
+      "scores": {
+        "high_only": {
+          "mean": 90.79081571896448,
+          "seeds": [
+            90.85749266284026,
+            90.9182692815728,
+            90.59668521248035
+          ]
+        },
+        "physical": {
+          "mean": 90.3155937325189,
+          "seeds": [
+            90.30596620238737,
+            90.23379095922311,
+            90.40702403594628
+          ]
+        },
+        "residual_stop": {
+          "mean": 90.87931443031594,
+          "seeds": [
+            90.89786530643417,
+            91.06910145692365,
+            90.67097652759
+          ]
+        },
+        "residual_joint": {
+          "mean": 90.89016375478278,
+          "seeds": [
+            90.96114155350777,
+            91.05275614616421,
+            90.65659356467636
+          ]
+        },
+        "residual_detached": {
+          "mean": 90.79081571896448,
+          "seeds": [
+            90.85749266284026,
+            90.9182692815728,
+            90.59668521248035
+          ]
+        },
+        "free_critic": {
+          "mean": 90.86219379131684,
+          "seeds": [
+            90.96437851408139,
+            91.0052190098033,
+            90.61698385006576
+          ]
+        },
+        "shuffled_stop": {
+          "mean": 90.77990043936866,
+          "seeds": [
+            90.79188925929162,
+            90.94804520694943,
+            90.59976685186498
+          ]
+        },
+        "shuffled_joint": {
+          "mean": 90.84686753391705,
+          "seeds": [
+            90.8652877207494,
+            91.01509375406248,
+            90.66022112693928
+          ]
+        },
+        "component_bce": {
+          "mean": 90.87630170876574,
+          "seeds": [
+            90.99752833421607,
+            90.96956139575491,
+            90.6618153963262
+          ]
+        }
+      },
+      "residual_stop_minus": {
+        "high_only": {
+          "mean_points": 0.08849871135146815,
+          "ci95_session_points": [
+            0.016869220826732135,
+            0.15261046534504408
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 5119,
+          "worsened_scenes": 4948,
+          "seed_differences": [
+            0.040372643593904876,
+            0.15083217535085205,
+            0.07429131510964747
+          ]
+        },
+        "physical": {
+          "mean_points": 0.563720697797026,
+          "ci95_session_points": [
+            0.23222850052509436,
+            0.9820481322546499
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 9149,
+          "worsened_scenes": 1902,
+          "seed_differences": [
+            0.5918991040468154,
+            0.8353104977005482,
+            0.26395249164371476
+          ]
+        },
+        "residual_joint": {
+          "mean_points": -0.010849324466835744,
+          "ci95_session_points": [
+            -0.05143576812554201,
+            0.029271522578151007
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4226,
+          "worsened_scenes": 5527,
+          "seed_differences": [
+            -0.06327624707360274,
+            0.01634531075944316,
+            0.014382962913652349
+          ]
+        },
+        "residual_detached": {
+          "mean_points": 0.08849871135146815,
+          "ci95_session_points": [
+            0.016869220826732135,
+            0.15261046534504408
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 5119,
+          "worsened_scenes": 4948,
+          "seed_differences": [
+            0.040372643593904876,
+            0.15083217535085205,
+            0.07429131510964747
+          ]
+        },
+        "free_critic": {
+          "mean_points": 0.017120638999119895,
+          "ci95_session_points": [
+            -0.039856011453134145,
+            0.0818200332453609
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4946,
+          "worsened_scenes": 5035,
+          "seed_differences": [
+            -0.06651320764722934,
+            0.06388244712036824,
+            0.05399267752422079
+          ]
+        },
+        "shuffled_stop": {
+          "mean_points": 0.09941399094726644,
+          "ci95_session_points": [
+            0.03359950336458109,
+            0.15938140480643775
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4789,
+          "worsened_scenes": 5315,
+          "seed_differences": [
+            0.10597604714255647,
+            0.12105624997423585,
+            0.07120967572500696
+          ]
+        },
+        "shuffled_joint": {
+          "mean_points": 0.03244689639889296,
+          "ci95_session_points": [
+            -0.04834581617560414,
+            0.10656640114729046
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4917,
+          "worsened_scenes": 5188,
+          "seed_differences": [
+            0.03257758568478565,
+            0.054007702861173505,
+            0.010755400650719766
+          ]
+        },
+        "component_bce": {
+          "mean_points": 0.0030127215502080535,
+          "ci95_session_points": [
+            -0.06102051320601418,
+            0.06402925777359457
+          ],
+          "recordings": 32,
+          "scenes": 17475,
+          "improved_scenes": 4556,
+          "worsened_scenes": 5512,
+          "seed_differences": [
+            -0.09966302778189617,
+            0.09954006116873221,
+            0.00916113126378813
+          ]
+        }
+      },
+      "real_minus_shuffled_stop": {
+        "mean_points": 0.09941399094726644,
+        "ci95_session_points": [
+          0.03359950336458109,
+          0.15938140480643775
+        ],
+        "recordings": 32,
+        "scenes": 17475,
+        "improved_scenes": 4789,
+        "worsened_scenes": 5315,
+        "seed_differences": [
+          0.10597604714255647,
+          0.12105624997423585,
+          0.07120967572500696
+        ]
+      },
+      "real_minus_shuffled_joint": {
+        "mean_points": 0.04329622086572872,
+        "ci95_session_points": [
+          -0.03620491259386074,
+          0.1210421346938104
+        ],
+        "recordings": 32,
+        "scenes": 17475,
+        "improved_scenes": 5298,
+        "worsened_scenes": 4808,
+        "seed_differences": [
+          0.09585383275838838,
+          0.03766239210173035,
+          -0.003627562262932596
+        ]
+      },
+      "stop_minus_joint_difference_in_differences": {
+        "mean_points": 0.05611777008153772,
+        "ci95_session_points": [
+          0.006716315471782185,
+          0.10923135605257252
+        ],
+        "recordings": 32,
+        "scenes": 17475,
+        "improved_scenes": 4158,
+        "worsened_scenes": 5870,
+        "seed_differences": [
+          0.010122214384168098,
+          0.0833938578725055,
+          0.07483723798793954
+        ]
+      },
+      "official_sha256": "06b4b09d463f0e2e366770f8f59fece9cde3e3f19b736911b92dd86861e92318"
+    }
+  }
+}

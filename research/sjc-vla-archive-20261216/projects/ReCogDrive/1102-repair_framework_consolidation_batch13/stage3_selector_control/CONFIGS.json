@@ -1,0 +1,19 @@
+{
+  "status": "READY_B13_MATCHED_LIGHT_READOUT_CONTROL",
+  "time": "2026-11-04T00:02:18.852475+00:00",
+  "configs": [
+    "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/selector_control/LIGHT_S20261026.json",
+    "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/selector_control/LIGHT_S20261027.json",
+    "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/selector_control/LIGHT_S20261028.json"
+  ],
+  "source_method": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/MAIN_METHOD_SELECTION.json",
+    "sha256": "617175c1256924b80d45932131f48779302fc3a2d833dab1930662fc5c65c0c5"
+  },
+  "same_native_K8_L15_feedback": true,
+  "same_teacher32768_four_epochs": true,
+  "same_FH_full_TRAIN_four_epochs": true,
+  "light_learning_rate": 0.0001,
+  "native_auxiliary_learning_rate": 1e-05,
+  "comparison": "whole lightweight-readout vs native-prior A3 route, not a pure count-of-calls causal ablation"
+}

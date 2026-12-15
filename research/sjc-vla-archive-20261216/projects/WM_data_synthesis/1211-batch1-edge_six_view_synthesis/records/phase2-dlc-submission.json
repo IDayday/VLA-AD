@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "wm1211-batch1-nurec-closed-loop",
+  "group": "wm1211-phase2",
+  "priority": 1,
+  "submitted": "2026-12-11T06:40:55.221177+00:00",
+  "submitted_ns": 1796971255221193089,
+  "argv": [
+    "{python}",
+    "-B",
+    "-u",
+    "code/phase2_pool.py",
+    "--run",
+    "dlc-final"
+  ],
+  "cwd": "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis",
+  "resources": {
+    "gpus": 16,
+    "cpus": 80,
+    "memory_gb": 320.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/mnt/data/alpasim/0.197.0-ppu22/bin/nurec-ppu",
+    "/mnt/data/alpasim/datasets/NuRec-26.01/all-usdzs/b04dc18d-d0f4-49aa-97d4-f1197fb5c183.usdz",
+    "/mnt/data/alpasim/datasets/NuRec-26.01/all-usdzs/fb24c51c-e32f-4358-b82a-7c97c2b82458.usdz",
+    "/mnt/data/alpasim/datasets/NuRec-26.01/all-usdzs/1a3e45d2-075f-48cf-aa64-73b4ebb785f6.usdz",
+    "/mnt/LLM_weight/nvidia/Alpamayo2-Edge/config.json"
+  ],
+  "code_files": {
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/phase2_pool.py": "027f93eaad304dcb9dc83b01081b8ae8ea115ca06e33afa6328656bbd36140a3",
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/phase2_review.py": "53fccfdd1033440692ca1492fcef004e736f23145df3067351d8389c428134e8",
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/phase2_edit_rpc.py": "b31a2057f8b7e0a578b76581d5355baca79791f73332fcca348aff9f8df38fbe",
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/run_phase2.sh": "72cb69dd1669ef7f8b46aeea2f1ae68781e1268f25024797c705b2101b11ec39",
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/phase2_run.py": "95ca79db585c0673336a48019b2fd02d7947a98cc928eb1235d0b85abeb34726"
+  },
+  "exclusive": false,
+  "stall_seconds": 1800.0,
+  "timeout_seconds": 5400.0,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "edge85-rd2-v008-original-residual-confirm3072-a2",
+  "group": "edge85-dev2",
+  "priority": 4,
+  "submitted": "2026-11-26T08:21:27.746079+00:00",
+  "submitted_ns": 1795681287746093697,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/score_round2.py",
+    "aggregate",
+    "confirm3072",
+    "--version",
+    "2"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 8,
+    "memory_gb": 48.0
+  },
+  "environment": {
+    "EDGE85_POLICY": "v008-original-residual"
+  },
+  "after": [
+    "edge85-rd2-v008-original-residual-confirm3072-p00",
+    "edge85-rd2-v008-original-residual-confirm3072-p01",
+    "edge85-rd2-v008-original-residual-confirm3072-p02",
+    "edge85-rd2-v008-original-residual-confirm3072-p03",
+    "edge85-rd2-v008-original-residual-confirm3072-p04",
+    "edge85-rd2-v008-original-residual-confirm3072-p05"
+  ],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v008-original-residual/smoke.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v008-original-residual/CHECKPOINT.json": "5fcc4b5436ca69df7d93f311f848878bc6644674a3a29d02d3b1dd1e63fe1bd9",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/score_round2.py": "06741bffa5ddf6e49819fcf7845956b0a3a7c5811ade9cc193cf2e550178738b",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/v008-original-residual/confirm3072/inputs/MANIFEST.json": "9453574e824fe1f0e2167f3950baa957658235ac535c17e48ef7639e5556f142"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

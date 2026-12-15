@@ -1,0 +1,25 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S245",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S245/formal/segment05/weights.pt",
+    "sha256": "6c5e124bdc0376cf5620ca8668ffa7f2329224b6baa619be0a37ce365e39b591"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S245/REVIEW_s05.json",
+    "sha256": "86330763d3333fe86c96e60178635cd9461235a4de1a09c9e6e351fe8811747f"
+  },
+  "decision_basis": "Calibration H50 six fullTUNE complete; last3=[91.49683931883766, 91.50270334335093, 91.54508405943758] recover by0.0482447 to within0.002641 of earlierbest91.547725. Improvement is small and may be plateau recovery, not established sustained gain; one finite3-segment confirmation follows declared upward-tail rule, no TEST. Warmup is not restarted; optimization/RNG and all losses/data unchanged.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "full_language_DSW": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/FULL_LANGUAGE_TAIL_DSW_V1.json",
+    "sha256": "68be97f7bb6b0d65104b17c5e927b8fbba55dab125be04357c8a96853c9dea5a"
+  },
+  "time": "2026-11-11T10:14:25.923693+00:00"
+}

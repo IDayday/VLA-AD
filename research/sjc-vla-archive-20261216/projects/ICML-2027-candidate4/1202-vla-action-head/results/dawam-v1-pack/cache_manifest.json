@@ -1,0 +1,58 @@
+{
+  "anchor": {
+    "path": "data/8192.npy",
+    "raw_shape": [
+      8192,
+      40,
+      3
+    ],
+    "sampled_shape": [
+      8192,
+      8,
+      3
+    ],
+    "sampling": "raw[:, 4::5]",
+    "sha256": "cc44a31e75a53406db59f026f0358de97931e726f10254542f98d2a87a38ad35"
+  },
+  "array_bytes": 10166844416,
+  "description": "Full NAVSIM v1 anchor scores for DA-WAM Joint30 and SafetyFinal.",
+  "file_index_sha256": "057f27a415dde0a3de7be74d19da6085d6894528bedb5362a9a1e369cd050caf",
+  "pdm_scorer_config": {
+    "comfortable_weight": 2.0,
+    "driving_direction_compliance_threshold": 2.0,
+    "driving_direction_horizon": 1.0,
+    "driving_direction_violation_threshold": 6.0,
+    "driving_direction_weight": 0.0,
+    "progress_distance_threshold": 5.0,
+    "progress_weight": 5.0,
+    "stopped_speed_threshold": 0.005,
+    "ttc_weight": 5.0
+  },
+  "proposal_sampling": {
+    "interval_length": 0.1,
+    "num_poses": 40
+  },
+  "scene_count": 103288,
+  "schema_version": 2,
+  "score_dtype": "float16",
+  "score_head_order": [
+    "noc",
+    "dac",
+    "ep",
+    "ttc",
+    "comfort",
+    "final"
+  ],
+  "score_shape": [
+    8192,
+    6
+  ],
+  "signature": "31835a91115e102793565b795d72dd694a3593bde668784484160d9606fba97e",
+  "source_cache_signature": "504aa98efbb3e1fd3bf4d263039e3e57db0e4086c82c6c29c7d20ef4a8535686",
+  "source_generation_completed_at": "2026-07-16T06:30:38.412005+00:00",
+  "source_sha256": {
+    "compute_navsim_score": "7cce5f5e12cb4f4fc52f88ef424f9958c4e8b5e858bd0ad15b375fcf678566ef",
+    "precompute_script": "8a7a54a7cb3db8ffc0dd746b0625b45f1897dfe0753cbb679a36b6520937bbab",
+    "train_pdm_scorer": "82809d98f045ad2d516eb179d5c7f80c67714a8153117365ae4bf907ab0eca0b"
+  }
+}

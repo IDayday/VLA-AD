@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-26T09:18:20.826557+00:00",
+  "old": 325424,
+  "new": 330789,
+  "worker": "b3aa0ce8d1c643cb99444856f9d9499118a344a9ee3b29bb2e61fe6ed1bdd008",
+  "log": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/dlc15cu3grkqd5xb-dedicated.log",
+  "preflight": {
+    "utc": "2026-11-26T09:18:17.813705+00:00",
+    "node": "dlc15cu3grkqd5xb-master-0",
+    "job": "dlc15cu3grkqd5xb",
+    "boot_id": "12098068-9c4a-41e7-a304-20ab98986725",
+    "worker_pid": 325424,
+    "start_ticks": "11491204",
+    "worker_argv": [
+      "/usr/local/bin/python3",
+      "-u",
+      "-B",
+      "/mnt/workspace/Alpamayo/1126-edge-single-85/code/dedicated_worker.py"
+    ],
+    "worker_state": "DRAINED",
+    "tasks": [],
+    "drain": true,
+    "processes": [
+      {
+        "pid": 325424,
+        "entry": [
+          "/mnt/workspace/Alpamayo/1126-edge-single-85/code/dedicated_worker.py"
+        ]
+      },
+      {
+        "pid": 330760,
+        "entry": [
+          "/mnt/workspace/Alpamayo/1126-edge-single-85/code/upgrade_capacity.py"
+        ]
+      }
+    ],
+    "devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cpu_limit": [
+      -1,
+      -1
+    ],
+    "as_limit": [
+      -1,
+      -1
+    ]
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "status": "ALL_FOUR_REAL_SERIAL_ROLLOUTS_REPRODUCED; PARALLEL_DIVERGENCE_FIRST_IN_RGB",
+  "scope": "two fixed holdout clips and two already frozen policies; engineering only",
+  "main_numeric_receipt": "runtime/alpasim-parallel-numeric-final/complete.json",
+  "main_numeric_receipt_sha256": "f0316bbb77d22defc862414de94cbad73da0a6a4fe53d6cb6d81a2b6f520fb8d",
+  "original_engineering_gate_status": "REJECT_CONCURRENCY_REPLAY_DIFFERENCE",
+  "original_serial_wall_seconds": 868.5187697610236,
+  "original_parallel_wall_seconds": 720.2270713800099,
+  "repeat_performance": {
+    "status": "all_registered_lanes_finished",
+    "wall_seconds": 915.1185162809852,
+    "rollouts": 4,
+    "peak_used_mib_by_device": {
+      "0": 12928
+    }
+  },
+  "same_DSW_PPU_UUID": "GPU-019e2226-4162-0330-0000-00006066b96c",
+  "same_CPUs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "repeat_service_port_base": 31280,
+  "repeat_score_values_opened": false,
+  "scene_event_scope": "ASL only",
+  "prior_interrupted_attempt": "detached repeat followed an externally delivered SIGTERM before first complete rollout",
+  "production_gate_decision": "retain frozen single stream; concurrency rejected",
+  "four_same_scene_same_arm_comparisons": [
+    {
+      "clip": "clipgt-cdd9448c-8808-46b1-85c1-883bcc5862ff",
+      "arm": "native",
+      "serial_A_B_real_exact": true,
+      "archive_DLC_vs_serial_B_real_exact": true,
+      "first_rgb_difference_s": 2.8,
+      "first_rgb_difference_policy_decision": 6,
+      "first_rgb_difference_pixel_count": 2073596,
+      "first_rgb_difference_consumed_s": 2.8,
+      "first_applied_plan_difference_s": 2.8,
+      "first_EGO_pose_difference_s": 2.9,
+      "max_applied_plan_xyz_difference_m": 12.196060491103733,
+      "max_EGO_xyz_difference_m": 3.536351583275199,
+      "final_EGO_xyz_difference_m": 2.018936300678379,
+      "identical_render_rpc_with_changed_rgb": [],
+      "final_ego_xyz_wxyz": {
+        "archive_DLC_serial": [
+          81.3751220703125,
+          -0.7018659114837646,
+          0.8405153751373291,
+          0.9975316524505615,
+          -0.014251231215894222,
+          -0.004126457497477531,
+          -0.06863313913345337
+        ],
+        "DSW_serial_A": [
+          81.3751220703125,
+          -0.7018659114837646,
+          0.8405153751373291,
+          0.9975316524505615,
+          -0.014251231215894222,
+          -0.004126457497477531,
+          -0.06863313913345337
+        ],
+        "DSW_parallel": [
+          79.35755920410156,
+          -0.6290806531906128,
+          0.8248254656791687,
+          0.9941702485084534,
+          -0.0120595283806324,
+          -0.004878466483205557,
+          -0.1070343405008316
+        ],
+        "DSW_serial_B": [
+          81.3751220703125,
+          -0.7018659114837646,
+          0.8405153751373291,
+          0.9975316524505615,
+          -0.014251231215894222,
+          -0.004126457497477531,
+          -0.06863313913345337
+        ]
+      },
+      "changed_navigation_events": 119,
+      "MPC_failure_or_ground_correction_error_or_driver_stop": false
+    },
+    {
+      "clip": "clipgt-cdd9448c-8808-46b1-85c1-883bcc5862ff",
+      "arm": "direct",
+      "serial_A_B_real_exact": true,
+      "archive_DLC_vs_serial_B_real_exact": true,
+      "first_rgb_difference_s": 2.9,
+      "first_rgb_difference_policy_decision": 7,
+      "first_rgb_difference_pixel_count": 2073591,
+      "first_rgb_difference_consumed_s": 2.9,
+      "first_applied_plan_difference_s": 2.9,
+      "first_EGO_pose_difference_s": 3.0,
+      "max_applied_plan_xyz_difference_m": 18.865232807896252,
+      "max_EGO_xyz_difference_m": 3.4676983394126504,
+      "final_EGO_xyz_difference_m": 3.4676983394126504,
+      "identical_render_rpc_with_changed_rgb": [],
+      "final_ego_xyz_wxyz": {
+        "archive_DLC_serial": [
+          85.94581604003906,
+          2.02506685256958,
+          0.784026026725769,
+          0.9745386242866516,
+          -0.014002608135342598,
+          -0.004847213160246611,
+          -0.22372986376285553
+        ],
+        "DSW_serial_A": [
+          85.94581604003906,
+          2.02506685256958,
+          0.784026026725769,
+          0.9745386242866516,
+          -0.014002608135342598,
+          -0.004847213160246611,
+          -0.22372986376285553
+        ],
+        "DSW_parallel": [
+          86.47081756591797,
+          -1.400875210762024,
+          0.8945979475975037,
+          0.9396312832832336,
+          -0.01595684327185154,
+          -0.008527626283466816,
+          -0.34171000123023987
+        ],
+        "DSW_serial_B": [
+          85.94581604003906,
+          2.02506685256958,
+          0.784026026725769,
+          0.9745386242866516,
+          -0.014002608135342598,
+          -0.004847213160246611,
+          -0.22372986376285553
+        ]
+      },
+      "changed_navigation_events": 98,
+      "MPC_failure_or_ground_correction_error_or_driver_stop": false
+    },
+    {
+      "clip": "clipgt-5d794411-c055-43a0-8f33-0118cbb902e5",
+      "arm": "native",
+      "serial_A_B_real_exact": true,
+      "archive_DLC_vs_serial_B_real_exact": true,
+      "first_rgb_difference_s": 0.9,
+      "first_rgb_difference_policy_decision": 3,
+      "first_rgb_difference_pixel_count": 1909264,
+      "first_rgb_difference_consumed_s": 2.5,
+      "first_applied_plan_difference_s": 2.5,
+      "first_EGO_pose_difference_s": 2.6,
+      "max_applied_plan_xyz_difference_m": 9.263702945847134,
+      "max_EGO_xyz_difference_m": 7.779454754989723,
+      "final_EGO_xyz_difference_m": 7.568679899885134,
+      "identical_render_rpc_with_changed_rgb": [
+        {
+          "key": [
+            2240203922275,
+            2240203892275,
+            "camera_front_wide_120fov"
+          ],
+          "rgb_exactly_equal": false,
+          "pixel_count_differing": 1906800,
+          "render_request_sha256": "225b7ebb806fde265502897c6d7e53b55de2a59832da91e7a08891fed4e7cf02",
+          "encoded_sha256": [
+            "42fe3cd4600ae64e48e47e80f584b9525479bc3999fa71239e7332a17954aa9e",
+            "18f6ad7c3ceb02d0709fbaa0a8527cfbca297d1085ad28a2ca0a7737df96c88a"
+          ]
+        }
+      ],
+      "final_ego_xyz_wxyz": {
+        "archive_DLC_serial": [
+          131.74754333496094,
+          18.56770896911621,
+          0.6844317317008972,
+          0.9969210624694824,
+          -0.00852093193680048,
+          -0.0012266974663361907,
+          0.07793819904327393
+        ],
+        "DSW_serial_A": [
+          131.74754333496094,
+          18.56770896911621,
+          0.6844317317008972,
+          0.9969210624694824,
+          -0.00852093193680048,
+          -0.0012266974663361907,
+          0.07793819904327393
+        ],
+        "DSW_parallel": [
+          124.23432159423828,
+          17.653175354003906,
+          0.6778919696807861,
+          0.9968995451927185,
+          -0.008050070144236088,
+          -0.00022527598775923252,
+          0.0782717913389206
+        ],
+        "DSW_serial_B": [
+          131.74754333496094,
+          18.56770896911621,
+          0.6844317317008972,
+          0.9969210624694824,
+          -0.00852093193680048,
+          -0.0012266974663361907,
+          0.07793819904327393
+        ]
+      },
+      "changed_navigation_events": 0,
+      "MPC_failure_or_ground_correction_error_or_driver_stop": false
+    },
+    {
+      "clip": "clipgt-5d794411-c055-43a0-8f33-0118cbb902e5",
+      "arm": "direct",
+      "serial_A_B_real_exact": true,
+      "archive_DLC_vs_serial_B_real_exact": true,
+      "first_rgb_difference_s": 0.6,
+      "first_rgb_difference_policy_decision": 5,
+      "first_rgb_difference_pixel_count": 1908040,
+      "first_rgb_difference_consumed_s": 2.7,
+      "first_applied_plan_difference_s": 2.7,
+      "first_EGO_pose_difference_s": 2.8,
+      "max_applied_plan_xyz_difference_m": 18.679319482781985,
+      "max_EGO_xyz_difference_m": 10.196440501816127,
+      "final_EGO_xyz_difference_m": 10.196440501816127,
+      "identical_render_rpc_with_changed_rgb": [
+        {
+          "key": [
+            2240204122275,
+            2240204092275,
+            "camera_front_wide_120fov"
+          ],
+          "rgb_exactly_equal": false,
+          "pixel_count_differing": 1906906,
+          "render_request_sha256": "4f205a376a2720b519918992f59d8ddaa55d8ec7c7ca72efa987513e59d43b2d",
+          "encoded_sha256": [
+            "2fe0d0848e070a50ac1da726c7149e138c4073fa876f5dd3660f559bbe3d2fd6",
+            "676cc6ae3dfd3889f77aa137d62e0fc44de13656a6fed4a0a9730609d924673d"
+          ]
+        }
+      ],
+      "final_ego_xyz_wxyz": {
+        "archive_DLC_serial": [
+          128.9073028564453,
+          17.32201385498047,
+          0.6930731534957886,
+          0.9939139485359192,
+          -0.00672641396522522,
+          -7.09096493665129e-05,
+          0.10995412617921829
+        ],
+        "DSW_serial_A": [
+          128.9073028564453,
+          17.32201385498047,
+          0.6930731534957886,
+          0.9939139485359192,
+          -0.00672641396522522,
+          -7.09096493665129e-05,
+          0.10995412617921829
+        ],
+        "DSW_parallel": [
+          118.71717834472656,
+          16.963497161865234,
+          0.6780025362968445,
+          0.9961151480674744,
+          -0.00684088421985507,
+          0.0004704885359387845,
+          0.08779334276914597
+        ],
+        "DSW_serial_B": [
+          128.9073028564453,
+          17.32201385498047,
+          0.6930731534957886,
+          0.9939139485359192,
+          -0.00672641396522522,
+          -7.09096493665129e-05,
+          0.10995412617921829
+        ]
+      },
+      "changed_navigation_events": 0,
+      "MPC_failure_or_ground_correction_error_or_driver_stop": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "status": "held",
+  "reason": "1.5-point minimum improvement over v008 on each protocol and both training-side cohorts.",
+  "evidence": [
+    {
+      "parent": "v008-original-residual",
+      "version": "v009-original-large",
+      "stage": "dev2048",
+      "results": {
+        "1": {
+          "parent": 86.05206451093407,
+          "child": 87.1479260627311,
+          "delta": 1.09586155179702,
+          "ci": [
+            0.4909237298402073,
+            1.7919457348466088
+          ],
+          "tokens": 2048
+        },
+        "2": {
+          "parent": 86.29160485213995,
+          "child": 87.35902565487761,
+          "delta": 1.0674208027376462,
+          "ci": [
+            0.3034940546883731,
+            2.0223407863703153
+          ],
+          "tokens": 2048
+        }
+      }
+    },
+    {
+      "parent": "v008-original-residual",
+      "version": "v009-original-large",
+      "stage": "confirm3072",
+      "results": {
+        "1": {
+          "parent": 86.17531791062463,
+          "child": 86.43572479400723,
+          "delta": 0.26040688338259205,
+          "ci": [
+            -0.1446914383885645,
+            0.819013459944545
+          ],
+          "tokens": 3072
+        },
+        "2": {
+          "parent": 86.88277152964943,
+          "child": 87.22916523874876,
+          "delta": 0.3463937090993171,
+          "ci": [
+            -0.09636503593881672,
+            0.9321137654929972
+          ],
+          "tokens": 3072
+        }
+      }
+    }
+  ]
+}

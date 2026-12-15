@@ -1,0 +1,59 @@
+{
+  "status": "verified_875_paired_official_scores",
+  "clips": 875,
+  "rollouts": 1750,
+  "seed": 20261122,
+  "arms": [
+    "direct",
+    "native"
+  ],
+  "acceptance_sha256": "f7064b05ed96968fac9ab7adce9fc58baabd3fd1411415bb1483a9126fa7f164",
+  "official_sha256": {
+    "direct": "097178b8f814e7321f90bf0ad5fe849e26a9ff9b1d55f4cde34bf9cd35308e8a",
+    "native": "c13d516fce7fa75fdf79c5999dbe86eafdb20ec509ca93bf8c2aaa6e414bfe9b"
+  },
+  "score_criteria": {
+    "collision_at_fault": "== 0",
+    "left_corridor_laterally": "== 0 (lateral corridor exit fails; passing the end of the recording does not)",
+    "offroad": "== 0",
+    "progress_score": "min(clamp(progress_clipped_rel, 0, 1) / 0.8, 1.0)",
+    "short_gt_distance_override": "progress_score = 1.0 when gt_dist_traveled_m < 5.0"
+  },
+  "direct": 0.3463552881098407,
+  "native": 0.37583253027396046,
+  "direct_minus_native": -0.029477242164119254,
+  "direct_minus_native_ci95": [
+    -0.051835372905380324,
+    -0.007109525958028388
+  ],
+  "ci95": {
+    "direct": [
+      0.3221129146621278,
+      0.37112276665272315
+    ],
+    "native": [
+      0.3516622845798069,
+      0.40039790847580564
+    ],
+    "direct_minus_native": [
+      -0.051835372905380324,
+      -0.007109525958028388
+    ]
+  },
+  "bootstrap_unit": "paired clip",
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 270986,
+  "above_below_tied": [
+    233,
+    286,
+    356
+  ],
+  "non_alpamayo_threshold": 0.6,
+  "threshold_met": false,
+  "incident_distance": {
+    "direct": 0.23254147678582068,
+    "native": 0.24464828339381992
+  },
+  "per_clip_sha256": "5c603efbdaad3a9abe5938d8b0c11089f6ef6326fcbd307aeb305ec11bbb0e40",
+  "source_sha256": "5cf63d4cad7986e43ab40bd0da3f098f4577d5f0927bd5e15b57759d905ee923"
+}

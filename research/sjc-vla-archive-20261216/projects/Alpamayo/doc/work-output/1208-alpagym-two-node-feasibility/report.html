@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两个独立 DLC 作业能否共同运行 AlpaGym</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f8f5;color:#18342f;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1220px;margin:auto;display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:48px 4vw}nav{position:sticky;top:30px;align-self:start;border-left:3px solid #377667;padding:6px 14px}nav a{display:block;margin:4px 0}a{color:#115c51;text-underline-offset:3px}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.22;margin:0 0 18px}h2{font-size:1.35rem;margin:28px 0 8px}p{margin:8px 0}.lead{font-size:1.13rem}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;font-size:.94rem}th{background:#28554d;color:white}th,td{padding:8px 12px;text-align:center;border-bottom:1px solid #d5ded9}.text{text-align:left}code{font-size:.92em}section{margin:20px 0}footer{margin-top:26px;color:#50665f}details{background:white;padding:10px 16px;border:1px solid #d5ded9}summary{cursor:pointer}li{margin:5px 0}@media(max-width:740px){main{display:block;padding:20px}nav{position:static;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}th,td{padding:7px}}
+</style></head><body><main><nav aria-label="目录"><a href="#decision">作业选择</a><a href="#measure">通信结果</a><a href="#training">闭环与速度</a><a href="#evidence">复核依据</a></nav><article>
+<header id="decision"><h1>两个独立 DLC 作业能否共同运行 AlpaGym</h1>
+<p class="lead"><strong>可以沿用现有两台机器做双节点闭环适配。</strong> 两个不同作业上的真实 PPU 已经一起完成张量求和与广播。为打通通信，无需先重建成一个双节点作业。完整 RL 与 32 卡提速仍需用真实驾驶回合验收。</p>
+<p>A 为 <code>dlcjguzuzzb9f98u</code>，B 为 <code>dlc11yqzgrwk2fdt</code>。云端返回两者各有一个 Pod，落在不同物理节点，每台 16 张 PPU。两者的镜像标签、工作空间、网络配置、七个挂载点和实测 PPU 软件版本一致。<a href="../../../1208-alpagym-two-node-feasibility/evidence/jobs.json">作业配置</a> · <a href="../../../1208-alpagym-two-node-feasibility/evidence/hosts.json">容器内核查</a></p></header>
+<section id="measure"><h2>两台机器实际传了什么</h2>
+<div class="scroll"><table><thead><tr><th class="text">测试</th><th class="text">操作与结果</th></tr></thead><tbody>
+<tr><td class="text">共享盘</td><td class="text">A、B 分别在共享工作区写入新生成的随机值，双方读回并确认对方的数据。</td></tr>
+<tr><td class="text">网络直连</td><td class="text">两个方向分别主动建连，在 eth0、net0 上均通过随机值验证。</td></tr>
+<tr><td class="text">CPU 协同</td><td class="text">两个 PyTorch 进程组成同一组，在 eth0 上通过 Gloo 完成 1 MiB、16 MiB 张量求和和 1 MiB 广播。</td></tr>
+<tr><td class="text">PPU 协同</td><td class="text">每台只用一张 PPU。A 的张量填 1、B 填 2，求和后两边每个元素都等于 3。B 再广播 1 MiB 不同数值，A 逐项核对相同。</td></tr></tbody></table></div>
+<p>PPU 使用 PCCL 2.2.1，日志记录跨机数据经 <code>NET/Socket</code>。下表为每个大小预热一次、再连续测三次的中位数，单位为毫秒。两端分别计时。RDMA 和 32 卡并发带宽留待独立测量。</p>
+<div class="scroll"><table><thead><tr><th>PPU 求和数据量</th><th>A 用时</th><th>B 用时</th></tr></thead><tbody><tr><td>1 MiB</td><td>1.22 ms</td><td>1.00 ms</td></tr><tr><td>16 MiB</td><td>8.21 ms</td><td>8.32 ms</td></tr></tbody></table></div>
+<p><a href="../../../1208-alpagym-two-node-feasibility/evidence/collective-0.json">A 原始测量</a> · <a href="../../../1208-alpagym-two-node-feasibility/evidence/collective-1.json">B 原始测量</a> · <a href="../../../1208-alpagym-two-node-feasibility/evidence/pool.json">任务回执及 PCCL 日志摘录</a></p></section>
+<section id="training"><h2>闭环还要接哪一段</h2>
+<p>现在两个作业启动时都把自己当作第 0 台，默认联络地址都是本机。团队的 16 卡入口也用 <code>--standalone</code> 启动训练器。把原命令各跑一遍，会得到两份各自更新的模型。本次用同一个联络地址给两台机器分别编号 0、1，让它们组成了一个两进程训练通信组。公共池按单节点派单，这次用两张定向任务单分别领取资源；每台按该节点支持的调度粒度短暂预留 16 卡，程序只看见其中一张。<a href="/mnt/data/alpasim/0.197.0-ppu22/alpagym/node16/orchestrate.py">团队单机入口</a> · <a href="/mnt/workspace/compute-pool/README.md">公共池调度说明</a></p>
+<p>下一步适合先用现有两台机器测试 2 Edge。由一个调度器分配完整的 GRPO 采样组，两台各自在本机出图、开车、处理回放，共同算出一次模型更新。所有采样进程确认拿到同一份新权重后，才进入下一轮。使用独立作业时还要让两边同时就绪，约定一边退出时另一边及时退出，从双方一致的轮次恢复。长时间固定占用 32 卡时，提交一个包含两节点的 DLC 作业可以让平台统一分配和管理节点，并提供节点编号与主节点地址。<a href="https://help.aliyun.com/zh/pai/general-environment-variables">阿里云 DLC 分布式环境变量</a></p>
+<h2>怎样判断第二台机器值得用</h2>
+<p>单机版 2 Edge 已实测每轮 32 个驾驶回合、96 次有效决策。更新整个 VLM 的两个热轮分别为 37.07、35.13 秒；更新整个动作专家分别为 18.74、18.09 秒。以最后一轮为例，两种配置的采样分别占 25.53、14.61 秒。可先把相同的 16 个双回合采样组对半分给两台，固定相同场景、种子、每轮更新量，查验双方更新前后权重摘要，再比较热轮总耗时、每小时有效决策数和卡时。若只增加并行回合数，应另外报告吞吐与每轮耗时。<a href="/mnt/data/alpasim/0.197.0-ppu22/alpagym/node16/VERIFICATION.json">单机原始轮记录</a></p>
+<p>上一版单机每轮 VLM 回放约 3.43 GB，动作专家回放约 36.1 GB。双节点设计宜让各自的训练进程就地读取本机回放，通过卡间通信汇总梯度和同步参数；共享盘可保存轮次、分工和权重摘要。两个模型模块应分别计时。<a href="../../../1208-alpagym-node16/artifacts/edge-vlm/driver-times.json">VLM 回放量</a> · <a href="../../../1208-alpagym-node16/artifacts/edge-expert/driver-times.json">动作专家回放量</a></p></section>
+<section id="evidence"><h2>复核依据</h2><details><summary>测试条件、程序与原始记录</summary>
+<p>2026 年 12 月 8 日。实测使用团队发布目录中的 Python 和两台节点各自的原生 PPU 库。每端仅运行一个测试进程，PPU 型号为 ZW810E。训练通信使用 eth0，显式保留 <code>NCCL_IB_DISABLE=1</code>。两台均使用 Torch 2.11.0，分发包版本带 PPU 2.2.0 后缀。本次没有加载驾驶模型、保存训练权重或启动仿真。新节点或更换网络时应重新验证连通性。</p>
+<p><a href="../../../1208-alpagym-two-node-feasibility/PLAN.md">评估范围</a> · <a href="../../../1208-alpagym-two-node-feasibility/endpoints.py">双向通信程序</a> · <a href="../../../1208-alpagym-two-node-feasibility/collective.py">集合通信程序</a> · <a href="../../../1208-alpagym-two-node-feasibility/evidence/tcp-0.json">A 收发回执</a> · <a href="../../../1208-alpagym-two-node-feasibility/evidence/tcp-1.json">B 收发回执</a> · <a href="../../../1208-alpagym-two-node-feasibility/evidence/torch.json">Python 与 Torch 版本</a></p></details></section>
+</article></main></body></html>

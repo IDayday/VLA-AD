@@ -1,0 +1,122 @@
+{
+  "status": "TARGETS_VISIBLE_IN_REVIEW",
+  "visual": {
+    "sample_id": "I-2-3b934bf535775848s3462561c225",
+    "status": "TARGETS_VISIBLE_IN_REVIEW",
+    "reason": "训练观察窗中橙色护栏可辨，近处多帧能同时辨认锥桶和护栏。仅验证单一场景的前广角内容，不能确定所有视角、全部素材或几何边缘都准确。",
+    "montage_sha256": "552eeba6553844034b0cd7a1b3889ae76b68677424f50fabddbed12eaf350bb7",
+    "frames": [
+      44,
+      48,
+      52,
+      56
+    ]
+  },
+  "training_update": false,
+  "in_formal_selection": false,
+  "sample_id": "I-2-3b934bf535775848s3462561c225",
+  "edited": [
+    "CAM_F0"
+  ],
+  "streams": {
+    "front_tele": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "7187f06f3d15674a2f70e073b70a7201fce7c3c86ab44e2ed02afaa7866c5fa1"
+    },
+    "front_wide": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "f2f608d3c90efad57942de8b5f82474475276939131376ae6c39ab3353d60a40"
+    },
+    "left_front": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "71fbcbc5f2063d0b1399fde5022f0ec22e58830e178ba1c67e524f3d6bd37fe4"
+    },
+    "left_rear": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "efe179e012c5d5f7871030fd599906dec299efd4e6c046389e53ee7a8e0de3c7"
+    },
+    "right_front": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "f175c4d0bc4291642e30316b1976a14fe16c7d4dcaf3ea1b71f3f2c358c7b4f8"
+    },
+    "right_rear": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "bf8bed0e5061a4b47e7f83ad8fab0bad272fcf3e129f7eb5b2871d13f6792437"
+    }
+  },
+  "comparison": {
+    "width": 1664,
+    "height": 480,
+    "r_frame_rate": "8/1",
+    "duration": "7.125000",
+    "nb_read_frames": "57",
+    "sha256": "d61df91c89f7c56613926abe9678c0668dd2caa0de1b01fc8b5cb560d4d9491f"
+  },
+  "expert": {
+    "progress_m": 37.285776959518195,
+    "peak_accel_mps2": 1.983430897517002,
+    "peak_jerk_mps3": 6.402168695091102,
+    "peak_yaw_rate_rps": 0.33047554713468597,
+    "rms_accel_mps2": 1.1141293015841862,
+    "end_mps": 5.45456828334069,
+    "turn_deg": 10.076228358752468,
+    "family": "return",
+    "name": "return_-1.45_0.74_0.0",
+    "maneuver": {
+      "offset_m": -1.45,
+      "rejoined": true,
+      "start_s": 0.0,
+      "shared_boundary": "47915",
+      "start_lane": "52309",
+      "target_lane": "52465",
+      "lane_group": "39023",
+      "boundary_type": 0
+    },
+    "min_edit_margin_m": 0.6189452424394971,
+    "native_metrics": {
+      "no_at_fault_collisions": 1.0,
+      "drivable_area_compliance": 1.0,
+      "driving_direction_compliance": 1.0,
+      "traffic_light_compliance": 1.0,
+      "ego_progress": 0.6287055141348075,
+      "time_to_collision_within_bound": 1.0,
+      "lane_keeping": 0.0,
+      "history_comfort": 1.0,
+      "multiplicative_metrics_prod": 1.0,
+      "pdm_score": 0.7245376836195742
+    },
+    "ordering_value": 8.781369305663654
+  },
+  "steps": 18,
+  "feature": "I-2 lateral avoidance and return",
+  "original_margin_m": 0.0,
+  "technical": "SIX_STREAMS_DECODER_PASS",
+  "training": null,
+  "checkpoint": null,
+  "frozen_parameter_tensors": null,
+  "review": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase3/workzone/review/I-2-3b934bf535775848s3462561c225.jpg"
+}

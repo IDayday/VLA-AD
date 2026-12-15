@@ -1,0 +1,285 @@
+{
+  "menu": "qwen5",
+  "id": "gs-8b6da067e6c3",
+  "group": "kitti360/scene-5240_5440",
+  "shape": [
+    2,
+    5
+  ],
+  "seconds_geometry_and_model": 0.13162388300406747,
+  "outer_signatures": 21,
+  "inner_signatures": 11,
+  "outer_atoms": 9296,
+  "inner_points": 7056,
+  "exact_upper": {
+    "status": "optimal",
+    "minimum": 5,
+    "cells_wa": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "iterations": [
+      {
+        "cuts": 5,
+        "optimum_of_current_cuts": 5,
+        "integer_solver_dual_bound": 5.0
+      }
+    ],
+    "hitting_constraints": [
+      {
+        "difference_mask": "2",
+        "rival": {
+          "geometry_index": 39,
+          "action_words": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "64",
+        "rival": {
+          "geometry_index": 34,
+          "action_words": [
+            3,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "12",
+        "rival": {
+          "geometry_index": 40,
+          "action_words": [
+            3,
+            3,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "48",
+        "rival": {
+          "geometry_index": 40,
+          "action_words": [
+            3,
+            0,
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "768",
+        "rival": {
+          "geometry_index": 40,
+          "action_words": [
+            3,
+            0,
+            0,
+            0,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "exact_lower": {
+    "status": "optimal",
+    "minimum": 5,
+    "cells_wa": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "iterations": [
+      {
+        "cuts": 5,
+        "optimum_of_current_cuts": 5,
+        "integer_solver_dual_bound": 5.0
+      }
+    ],
+    "hitting_constraints": [
+      {
+        "difference_mask": "2",
+        "rival": {
+          "geometry_index": 27,
+          "action_words": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "length_width_gap_m": [
+            1.5,
+            0.75,
+            5.257117435830192
+          ],
+          "background_bits_canonical": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "64",
+        "rival": {
+          "geometry_index": 21,
+          "action_words": [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          "length_width_gap_m": [
+            1.5,
+            0.75,
+            2.4604314673688945
+          ],
+          "background_bits_canonical": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "12",
+        "rival": {
+          "geometry_index": 28,
+          "action_words": [
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          "length_width_gap_m": [
+            1.5,
+            0.75,
+            5.414059050934352
+          ],
+          "background_bits_canonical": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "48",
+        "rival": {
+          "geometry_index": 28,
+          "action_words": [
+            3,
+            0,
+            3,
+            0,
+            0
+          ],
+          "length_width_gap_m": [
+            1.5,
+            0.75,
+            5.414059050934352
+          ],
+          "background_bits_canonical": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "difference_mask": "768",
+        "rival": {
+          "geometry_index": 28,
+          "action_words": [
+            3,
+            0,
+            0,
+            0,
+            3
+          ],
+          "length_width_gap_m": [
+            1.5,
+            0.75,
+            5.414059050934352
+          ],
+          "background_bits_canonical": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "local_upper": 5,
+  "local_lower": 5,
+  "calls": {
+    "fixed": 6,
+    "lookahead": 5,
+    "ec2": 6,
+    "gbs": 6,
+    "independent_bayes": 9,
+    "independent_empirical": 6,
+    "independent_fixed": 6
+  }
+}

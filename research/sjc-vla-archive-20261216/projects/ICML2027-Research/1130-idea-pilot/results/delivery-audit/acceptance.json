@@ -1,0 +1,760 @@
+{
+  "method": "Independent arithmetic from frozen arrays, B=4 visible prefix and trace. Fallback calls derived from unknown unique world/trajectory pairs; full-label equivalence reconstructed with verified contacts. Does not independently rerun geometry.",
+  "panels": {
+    "main195": {
+      "cases": 195,
+      "reconstructions": 73,
+      "folds": {
+        "0": 43,
+        "1": 37,
+        "2": 39,
+        "3": 38,
+        "4": 38
+      },
+      "coverage": {
+        "slow:native_il": {
+          "total": 585,
+          "safe": 196,
+          "unknown": 239,
+          "contact": 150,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:native_rl": {
+          "total": 390,
+          "safe": 88,
+          "unknown": 187,
+          "contact": 115,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:dense_control": {
+          "total": 4095,
+          "safe": 2077,
+          "unknown": 1443,
+          "contact": 575,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:all_targets": {
+          "total": 5070,
+          "safe": 2361,
+          "unknown": 1869,
+          "contact": 840,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_il": {
+          "total": 585,
+          "safe": 450,
+          "unknown": 116,
+          "contact": 19,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_rl": {
+          "total": 390,
+          "safe": 280,
+          "unknown": 92,
+          "contact": 18,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:dense_control": {
+          "total": 4095,
+          "safe": 3492,
+          "unknown": 588,
+          "contact": 15,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:all_targets": {
+          "total": 5070,
+          "safe": 4222,
+          "unknown": 796,
+          "contact": 52,
+          "false_safe": 0,
+          "false_contact": 0
+        }
+      },
+      "costs": {
+        "native_vla:maximum_split": {
+          "cases": 195,
+          "complete_total": 1229,
+          "complete_mean": 6.302564102564102,
+          "target_exhaustive_total": 1950,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:fixed_order": {
+          "cases": 195,
+          "complete_total": 1278,
+          "complete_mean": 6.553846153846154,
+          "target_exhaustive_total": 1950,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:random_order": {
+          "cases": 195,
+          "complete_total": 1276,
+          "complete_mean": 6.543589743589743,
+          "target_exhaustive_total": 1950,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "all_targets:maximum_split": {
+          "cases": 195,
+          "complete_total": 1673,
+          "complete_mean": 8.57948717948718,
+          "target_exhaustive_total": 9824,
+          "target_exhaustive_mean": 50.37948717948718,
+          "visible_wrong": 0
+        },
+        "all_targets:fixed_order": {
+          "cases": 195,
+          "complete_total": 2084,
+          "complete_mean": 10.687179487179487,
+          "target_exhaustive_total": 9824,
+          "target_exhaustive_mean": 50.37948717948718,
+          "visible_wrong": 0
+        },
+        "all_targets:random_order": {
+          "cases": 195,
+          "complete_total": 2127,
+          "complete_mean": 10.907692307692308,
+          "target_exhaustive_total": 9824,
+          "target_exhaustive_mean": 50.37948717948718,
+          "visible_wrong": 0
+        }
+      },
+      "fingerprint_errors": 0,
+      "representative_errors": 0,
+      "sat_archive_mismatches": 0,
+      "alignment_problems": [],
+      "cost_errors": [],
+      "binding_hashes": {
+        "blind-features.npz": {
+          "actual": "9684a68fb62ec9b408e5c96ed19bd192e6461f523d157de2de11b3aff6b46348",
+          "expected": "9684a68fb62ec9b408e5c96ed19bd192e6461f523d157de2de11b3aff6b46348",
+          "match": true
+        },
+        "blind-predictions.npz": {
+          "actual": "16c0d5642280da23b8ee331bbf4fe805703c3e42c37e96f6ccad37c38e118c09",
+          "expected": "16c0d5642280da23b8ee331bbf4fe805703c3e42c37e96f6ccad37c38e118c09",
+          "match": true
+        },
+        "blind-lock.json": {
+          "actual": "bbed1304981d5200e23200910ee194d35e8bbed0e36f1316526eaefee825a544",
+          "expected": "bbed1304981d5200e23200910ee194d35e8bbed0e36f1316526eaefee825a544",
+          "match": true
+        }
+      },
+      "sources": {
+        "blind-features.npz": "results/motion-label-transport/blind-features.npz",
+        "blind-predictions.npz": "results/motion-label-transport/blind-predictions.npz",
+        "verified-contacts.npz": "results/motion-label-transport/verified-contacts.npz",
+        "blind-path-fingerprints.json": "results/motion-label-transport/blind-path-fingerprints.json",
+        "blind-lock.json": "results/motion-label-transport/blind-lock.json",
+        "query-traces.json": "results/motion-label-transport/query-traces.json",
+        "visible-training/budget-4.npz": "results/motion-label-transport/visible-training/budget-4.npz"
+      }
+    },
+    "wide195": {
+      "cases": 195,
+      "reconstructions": 73,
+      "folds": {
+        "0": 43,
+        "1": 37,
+        "2": 39,
+        "3": 38,
+        "4": 38
+      },
+      "coverage": {
+        "slow:native_il": {
+          "total": 585,
+          "safe": 188,
+          "unknown": 249,
+          "contact": 148,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:native_rl": {
+          "total": 390,
+          "safe": 78,
+          "unknown": 203,
+          "contact": 109,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:dense_control": {
+          "total": 4095,
+          "safe": 2007,
+          "unknown": 1535,
+          "contact": 553,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:all_targets": {
+          "total": 5070,
+          "safe": 2273,
+          "unknown": 1987,
+          "contact": 810,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_il": {
+          "total": 585,
+          "safe": 448,
+          "unknown": 119,
+          "contact": 18,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_rl": {
+          "total": 390,
+          "safe": 277,
+          "unknown": 97,
+          "contact": 16,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:dense_control": {
+          "total": 4095,
+          "safe": 3487,
+          "unknown": 593,
+          "contact": 15,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:all_targets": {
+          "total": 5070,
+          "safe": 4212,
+          "unknown": 809,
+          "contact": 49,
+          "false_safe": 0,
+          "false_contact": 0
+        }
+      },
+      "costs": {
+        "native_vla:maximum_split": {
+          "cases": 195,
+          "complete_total": 1257,
+          "complete_mean": 6.446153846153846,
+          "target_exhaustive_total": 1950,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:fixed_order": {
+          "cases": 195,
+          "complete_total": 1306,
+          "complete_mean": 6.697435897435898,
+          "target_exhaustive_total": 1950,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:random_order": {
+          "cases": 195,
+          "complete_total": 1300,
+          "complete_mean": 6.666666666666667,
+          "target_exhaustive_total": 1950,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "all_targets:maximum_split": {
+          "cases": 195,
+          "complete_total": 1792,
+          "complete_mean": 9.189743589743589,
+          "target_exhaustive_total": 9824,
+          "target_exhaustive_mean": 50.37948717948718,
+          "visible_wrong": 0
+        },
+        "all_targets:fixed_order": {
+          "cases": 195,
+          "complete_total": 2209,
+          "complete_mean": 11.328205128205129,
+          "target_exhaustive_total": 9824,
+          "target_exhaustive_mean": 50.37948717948718,
+          "visible_wrong": 0
+        },
+        "all_targets:random_order": {
+          "cases": 195,
+          "complete_total": 2307,
+          "complete_mean": 11.830769230769231,
+          "target_exhaustive_total": 9824,
+          "target_exhaustive_mean": 50.37948717948718,
+          "visible_wrong": 0
+        }
+      },
+      "fingerprint_errors": 0,
+      "representative_errors": 0,
+      "sat_archive_mismatches": 0,
+      "alignment_problems": [],
+      "cost_errors": [],
+      "binding_hashes": {
+        "blind-features.npz": {
+          "actual": "9684a68fb62ec9b408e5c96ed19bd192e6461f523d157de2de11b3aff6b46348",
+          "expected": "9684a68fb62ec9b408e5c96ed19bd192e6461f523d157de2de11b3aff6b46348",
+          "match": true
+        },
+        "blind-predictions.npz": {
+          "actual": "65b52cd19fd0ca37346f0d3604c127dc12bf7dbfaf4d73aa11289b456fb27bb8",
+          "expected": "65b52cd19fd0ca37346f0d3604c127dc12bf7dbfaf4d73aa11289b456fb27bb8",
+          "match": true
+        },
+        "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/motion-label-transport/blind-features.npz": {
+          "expected": "9684a68fb62ec9b408e5c96ed19bd192e6461f523d157de2de11b3aff6b46348",
+          "actual": "9684a68fb62ec9b408e5c96ed19bd192e6461f523d157de2de11b3aff6b46348",
+          "match": true
+        },
+        "blind-lock.json": {
+          "actual": "5593be1ae7edc8bf27f2330963fbc86da27f8bc7f508bf835f93d6d0532b6131",
+          "expected": "5593be1ae7edc8bf27f2330963fbc86da27f8bc7f508bf835f93d6d0532b6131",
+          "match": true
+        }
+      },
+      "sources": {
+        "blind-features.npz": "results/motion-label-transport/wide195/blind-features.npz",
+        "blind-predictions.npz": "results/motion-label-transport/wide195/blind-predictions.npz",
+        "verified-contacts.npz": "results/motion-label-transport/wide195/verified-contacts.npz",
+        "blind-path-fingerprints.json": "results/motion-label-transport/wide195/blind-path-fingerprints.json",
+        "blind-lock.json": "results/motion-label-transport/wide195/blind-lock.json",
+        "query-traces.json": "results/motion-label-transport/wide195/query-traces.json",
+        "visible-training/budget-4.npz": "results/motion-label-transport/wide195/visible-training/budget-4.npz"
+      }
+    },
+    "blind54": {
+      "cases": 54,
+      "reconstructions": 28,
+      "folds": {
+        "3": 26,
+        "4": 28
+      },
+      "coverage": {
+        "slow:native_il": {
+          "total": 162,
+          "safe": 63,
+          "unknown": 80,
+          "contact": 19,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:native_rl": {
+          "total": 108,
+          "safe": 35,
+          "unknown": 60,
+          "contact": 13,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:dense_control": {
+          "total": 1134,
+          "safe": 690,
+          "unknown": 390,
+          "contact": 54,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:all_targets": {
+          "total": 1404,
+          "safe": 788,
+          "unknown": 530,
+          "contact": 86,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_il": {
+          "total": 162,
+          "safe": 142,
+          "unknown": 19,
+          "contact": 1,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_rl": {
+          "total": 108,
+          "safe": 92,
+          "unknown": 15,
+          "contact": 1,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:dense_control": {
+          "total": 1134,
+          "safe": 1084,
+          "unknown": 50,
+          "contact": 0,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:all_targets": {
+          "total": 1404,
+          "safe": 1318,
+          "unknown": 84,
+          "contact": 2,
+          "false_safe": 0,
+          "false_contact": 0
+        }
+      },
+      "costs": {
+        "native_vla:maximum_split": {
+          "cases": 54,
+          "complete_total": 332,
+          "complete_mean": 6.148148148148148,
+          "target_exhaustive_total": 540,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:fixed_order": {
+          "cases": 54,
+          "complete_total": 340,
+          "complete_mean": 6.296296296296297,
+          "target_exhaustive_total": 540,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:random_order": {
+          "cases": 54,
+          "complete_total": 354,
+          "complete_mean": 6.555555555555555,
+          "target_exhaustive_total": 540,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "all_targets:maximum_split": {
+          "cases": 54,
+          "complete_total": 435,
+          "complete_mean": 8.055555555555555,
+          "target_exhaustive_total": 2734,
+          "target_exhaustive_mean": 50.629629629629626,
+          "visible_wrong": 0
+        },
+        "all_targets:fixed_order": {
+          "cases": 54,
+          "complete_total": 486,
+          "complete_mean": 9.0,
+          "target_exhaustive_total": 2734,
+          "target_exhaustive_mean": 50.629629629629626,
+          "visible_wrong": 0
+        },
+        "all_targets:random_order": {
+          "cases": 54,
+          "complete_total": 546,
+          "complete_mean": 10.11111111111111,
+          "target_exhaustive_total": 2734,
+          "target_exhaustive_mean": 50.629629629629626,
+          "visible_wrong": 0
+        }
+      },
+      "fingerprint_errors": 0,
+      "representative_errors": 0,
+      "sat_archive_mismatches": 0,
+      "alignment_problems": [],
+      "cost_errors": [],
+      "binding_hashes": {
+        "blind-features.npz": {
+          "actual": "3f6bd33aca84ed851cbb124c56d118a796cd8c24f4e17ce209089c917a1f423d",
+          "expected": "3f6bd33aca84ed851cbb124c56d118a796cd8c24f4e17ce209089c917a1f423d",
+          "match": true
+        },
+        "blind-predictions.npz": {
+          "actual": "6dc9738d23f6a06629d12b030a4e97f97ca0a4806a742e9f7890736943e120a6",
+          "expected": "6dc9738d23f6a06629d12b030a4e97f97ca0a4806a742e9f7890736943e120a6",
+          "match": true
+        },
+        "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/world-gap-shift/blind-features.json": {
+          "expected": "15b9bed381dc8ad94fe0bacac9d9c4ba85300fa27b64c81ae0678922c9593f91",
+          "actual": "15b9bed381dc8ad94fe0bacac9d9c4ba85300fa27b64c81ae0678922c9593f91",
+          "match": true
+        },
+        "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/world-gap-shift/probe-only.json": {
+          "expected": "1fc003587974ca02db925690eac6b33d79742b956cca8b9ac6d77d89c32a9ba6",
+          "actual": "1fc003587974ca02db925690eac6b33d79742b956cca8b9ac6d77d89c32a9ba6",
+          "match": true
+        },
+        "blind-lock.json": {
+          "actual": "d23289b592d5338b3784fb5caa0a8f1ef97bc232d18feccdee5b23dd88deab49",
+          "expected": "d23289b592d5338b3784fb5caa0a8f1ef97bc232d18feccdee5b23dd88deab49",
+          "match": true
+        }
+      },
+      "sources": {
+        "blind-features.npz": "results/motion-label-transport/blind54/blind-features.npz",
+        "blind-predictions.npz": "results/motion-label-transport/blind54/blind-predictions.npz",
+        "verified-contacts.npz": "results/motion-label-transport/blind54/verified-contacts.npz",
+        "blind-path-fingerprints.json": "results/motion-label-transport/blind54/blind-path-fingerprints.json",
+        "blind-lock.json": "results/motion-label-transport/blind54/blind-lock.json",
+        "query-traces.json": "results/motion-label-transport/blind54/query-traces.json",
+        "visible-training/budget-4.npz": "results/motion-label-transport/blind54/visible-training/budget-4.npz"
+      }
+    },
+    "crossing": {
+      "cases": 15,
+      "reconstructions": 5,
+      "folds": {
+        "0": 3,
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3
+      },
+      "coverage": {
+        "slow:native_il": {
+          "total": 45,
+          "safe": 17,
+          "unknown": 28,
+          "contact": 0,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:native_rl": {
+          "total": 30,
+          "safe": 13,
+          "unknown": 17,
+          "contact": 0,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:dense_control": {
+          "total": 315,
+          "safe": 151,
+          "unknown": 160,
+          "contact": 4,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "slow:all_targets": {
+          "total": 390,
+          "safe": 181,
+          "unknown": 205,
+          "contact": 4,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_il": {
+          "total": 45,
+          "safe": 19,
+          "unknown": 26,
+          "contact": 0,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:native_rl": {
+          "total": 30,
+          "safe": 14,
+          "unknown": 16,
+          "contact": 0,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:dense_control": {
+          "total": 315,
+          "safe": 178,
+          "unknown": 137,
+          "contact": 0,
+          "false_safe": 0,
+          "false_contact": 0
+        },
+        "fast:all_targets": {
+          "total": 390,
+          "safe": 211,
+          "unknown": 179,
+          "contact": 0,
+          "false_safe": 0,
+          "false_contact": 0
+        }
+      },
+      "costs": {
+        "native_vla:maximum_split": {
+          "cases": 15,
+          "complete_total": 124,
+          "complete_mean": 8.266666666666667,
+          "target_exhaustive_total": 150,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:fixed_order": {
+          "cases": 15,
+          "complete_total": 135,
+          "complete_mean": 9.0,
+          "target_exhaustive_total": 150,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "native_vla:random_order": {
+          "cases": 15,
+          "complete_total": 130,
+          "complete_mean": 8.666666666666666,
+          "target_exhaustive_total": 150,
+          "target_exhaustive_mean": 10.0,
+          "visible_wrong": 0
+        },
+        "all_targets:maximum_split": {
+          "cases": 15,
+          "complete_total": 309,
+          "complete_mean": 20.6,
+          "target_exhaustive_total": 774,
+          "target_exhaustive_mean": 51.6,
+          "visible_wrong": 0
+        },
+        "all_targets:fixed_order": {
+          "cases": 15,
+          "complete_total": 369,
+          "complete_mean": 24.6,
+          "target_exhaustive_total": 774,
+          "target_exhaustive_mean": 51.6,
+          "visible_wrong": 0
+        },
+        "all_targets:random_order": {
+          "cases": 15,
+          "complete_total": 390,
+          "complete_mean": 26.0,
+          "target_exhaustive_total": 774,
+          "target_exhaustive_mean": 51.6,
+          "visible_wrong": 0
+        }
+      },
+      "fingerprint_errors": 0,
+      "representative_errors": 0,
+      "sat_archive_mismatches": 0,
+      "alignment_problems": [],
+      "cost_errors": [],
+      "binding_hashes": {
+        "blind-features.npz": {
+          "actual": "a1e732651dbf8be2f0586698ea70b1e6722a68eeb736ac38d513b86631af2d76",
+          "expected": "a1e732651dbf8be2f0586698ea70b1e6722a68eeb736ac38d513b86631af2d76",
+          "match": true
+        },
+        "blind-predictions.npz": {
+          "actual": "66f66897e922887925eee406981dc48f432a51744d8f2e5d4e98a09572f3d182",
+          "expected": "66f66897e922887925eee406981dc48f432a51744d8f2e5d4e98a09572f3d182",
+          "match": true
+        },
+        "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/world-crossing/blind-features.json": {
+          "expected": "30c5732eafc41b231b014d2fdecca8ccb10c4d4e4fe343ef46f06b6db2a3e460",
+          "actual": "30c5732eafc41b231b014d2fdecca8ccb10c4d4e4fe343ef46f06b6db2a3e460",
+          "match": true
+        },
+        "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/world-crossing/probe-only.json": {
+          "expected": "eb647b2ceed4dfb50395c1fe1038306cc505d0233866631b84bdf8b362646b0b",
+          "actual": "eb647b2ceed4dfb50395c1fe1038306cc505d0233866631b84bdf8b362646b0b",
+          "match": true
+        },
+        "blind-lock.json": {
+          "actual": "1302d91f5aff08d3b2d78d8f153b577fd5a9b72fd08be315d1c03fad0e8a67bc",
+          "expected": "1302d91f5aff08d3b2d78d8f153b577fd5a9b72fd08be315d1c03fad0e8a67bc",
+          "match": true
+        }
+      },
+      "sources": {
+        "blind-features.npz": "results/motion-label-transport/crossing/blind-features.npz",
+        "blind-predictions.npz": "results/motion-label-transport/crossing/blind-predictions.npz",
+        "verified-contacts.npz": "results/motion-label-transport/crossing/verified-contacts.npz",
+        "blind-path-fingerprints.json": "results/motion-label-transport/crossing/blind-path-fingerprints.json",
+        "blind-lock.json": "results/motion-label-transport/crossing/blind-lock.json",
+        "query-traces.json": "results/motion-label-transport/crossing/query-traces.json",
+        "visible-training/budget-4.npz": "results/motion-label-transport/crossing/visible-training/budget-4.npz"
+      }
+    }
+  },
+  "controls": {
+    "main195": {
+      "summary_vs_rows": {
+        "vla": {
+          "rows": 195,
+          "mean_mismatches": {},
+          "joint_fraction": 0.6748717948717949,
+          "any_single_probe_fraction": 0.6748717948717949,
+          "same_world_only_fraction": 0.48820512820512824
+        },
+        "all": {
+          "rows": 195,
+          "mean_mismatches": {},
+          "joint_fraction": 0.7371794871794872,
+          "any_single_probe_fraction": 0.7370808678500986,
+          "same_world_only_fraction": 0.6016765285996055
+        }
+      },
+      "source": "results/motion-query-controls/all-rows.json",
+      "limitation": "checks reported aggregation only, not independent recomputation of control policy or geometry"
+    },
+    "blind54": {
+      "summary_vs_rows": {
+        "vla": {
+          "rows": 54,
+          "mean_mismatches": {},
+          "joint_fraction": 0.6777777777777779,
+          "any_single_probe_fraction": 0.6777777777777779,
+          "same_world_only_fraction": 0.4425925925925925
+        },
+        "all": {
+          "rows": 54,
+          "mean_mismatches": {},
+          "joint_fraction": 0.7813390313390314,
+          "any_single_probe_fraction": 0.7813390313390314,
+          "same_world_only_fraction": 0.5747863247863249
+        }
+      },
+      "source": "results/motion-query-controls/blind54/all-rows.json",
+      "limitation": "checks reported aggregation only, not independent recomputation of control policy or geometry"
+    },
+    "crossing": {
+      "summary_vs_rows": {
+        "vla": {
+          "rows": 15,
+          "mean_mismatches": {},
+          "joint_fraction": 0.42000000000000004,
+          "any_single_probe_fraction": 0.3133333333333333,
+          "same_world_only_fraction": 0.30666666666666664
+        },
+        "all": {
+          "rows": 15,
+          "mean_mismatches": {},
+          "joint_fraction": 0.5076923076923077,
+          "any_single_probe_fraction": 0.4307692307692308,
+          "same_world_only_fraction": 0.4282051282051282
+        }
+      },
+      "source": "results/motion-query-controls/crossing/all-rows.json",
+      "limitation": "checks reported aggregation only, not independent recomputation of control policy or geometry"
+    }
+  },
+  "files": {},
+  "split": {
+    "main_train_fold_0_2_groups": 45,
+    "blind54_groups": 28,
+    "group_overlap": [],
+    "case_id_overlap": [],
+    "actual_training_file": {
+      "folds": [
+        0,
+        1,
+        2
+      ],
+      "group_overlap": []
+    }
+  },
+  "student": {
+    "all": {
+      "cases": 119,
+      "complete_mismatches": 0,
+      "cost_sums_initial_priority_complete_exhaustive": [
+        476,
+        850,
+        1018,
+        6458
+      ],
+      "source": "results/motion-certificate-student/all-training-labels.npz"
+    },
+    "without_il": {
+      "cases": 119,
+      "complete_mismatches": 0,
+      "cost_sums_initial_priority_complete_exhaustive": [
+        476,
+        809,
+        962,
+        5744
+      ],
+      "source": "results/motion-certificate-student/without_il-training-labels.npz"
+    }
+  }
+}

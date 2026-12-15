@@ -1,0 +1,131 @@
+# 第16批第二阶段执行
+
+用户已明确授权接续执行，原PLAN S2.0“仅计划、不启动”已被后续指令覆盖。保持第一阶段在途任务；在同队列以较低优先级接续。范围和有限菜单见resources/EXECUTION_SCOPE_V1.json；最终综合报告同时整合第一、二阶段，不只另写第二阶段。
+
+先准备S2-01实际轨迹匹配F（无需新G）；并审计S2-04共同端点，准备K1会话划分、随机空间、CPU稳定性和3x3数据网格。
+
+执行范围权威入口改为resources/EXECUTION_SCOPE_V2.json；V1的活PLAN哈希对应授权前文本，已逐字重建并SHA核验为PLAN_AT_AUTHORIZATION_V1.md，V2指向不可变快照。所有配置/菜单不变。
+
+S201完整真实轨迹匹配F已通过：TEST91.00869895，delta主方法−.02780008，会话CI[-.09694127,.03569889]；TRAIN93.9589583/TUNE93.5344157。初始化至COMPLETE 116.159271秒，阶段等待器在完成后重启时误以EARLY命名输出，应以S201_PHASE_REVIEW_CLARIFICATION_V1为准，明确为延迟回溯，不冒称实时初期检查。独立全量结果不受影响。S206完成64会话bootstrap（几何诊断非驾驶分）；S204发现完整133827端点、3926皆GT改善，GT选2386与真分选2386重叠1578，不需重做GT优化。
+
+当前准备已完成：S205三随机正交空间、S207九个比例×K库均已CPU拟合、串行DSW实际G/真实评分冒烟通过并由各自26任务完整工作流入队（STATIC_DSW_PROMOTION_COMPLETE_V1 / static00—11_TASK_GRAPH），public组b16_s2_static_libraries_v1；优先级150/155与160/165，A/F140、第一阶段任务仍高于它们。物理输出统一R/feedback/S2，经stage2/feedback软链接可访问；代码/配置/workflow/接受在stage2。S202 Base33独立噪声+同条件KV已DSW通过（native SHA seed已源码核查），新增动态G三文件 frozen/feedback_v2，仅增加按场景delta/CAL索引与Base采样噪声；Base反馈21任务已提交组b16_s2_Base_sampling_v1（S202_FEEDBACK_TASK_GRAPH_V1），优先级134/138先于后续静态库，F/noise-alignment与预算点及部署代码待准备。S202正式normal每噪声重选，SOURCE接受额外求每噪声joint Oracle，旧merge固定索引Oracle只作诊断。
+S203 IL-only INNER/CAL已冻结，4条CPU MLP拟合路径已完成（S203_INNER_FIT_COMPLETE_V1）；下一步做13候选CAL（Base+2宽×2初值×3端点）普通TRAIN留出G反馈、按自然权重五噪声边际选每宽初值/端点，再ALLTRAIN重拟合，再2宽×3力度合批采6修复反馈、逐K1切分重训。数据划分与CAL2048详见S203_K1/SOURCE_MANIFEST.json，不能用RL旧名单。
+S204全133827端点GT选择冻结2386，1578与旧高质量配对重叠；原real质量选2386的全部request/cap与正式库来源逐位一致，可复用主方法。CPU重放native edit首case norm reduction引起5.7e-6差，未放宽阈值或冒充exact，v1失败保持；DSW同float32 GPU edit重放v2正在运行（96084），新输出S204_quality_pairs_gpu_v2。通过后以该新配对重拟合D48/K32，固定旧标量RMS、无ePDMS补筛，再自身完整反馈/A/F。
+S208两个其他合法TUNE epoch的seed26/28传输包已准备（S208_TRANSFER_PREPARATION_V1），复制已接受main transfer的code/frozen并替换自身根目录；未复制episode、未训练新权重。尚需DSW raw preflight+闭环/真实16/full navhard与HUGSIM两口径排队。
+S209末尾重复名单在EXECUTION_SCOPE_V2已预先冻结，不能按TEST有利程度再挑。不要先启动重复抢前述不同问题首轮。S201actual-F首轮已接受，原图性能尚待补。S206 64bootstrap完成属几何结果非驾驶分。最终必须单份研究问题组织的综合报告，第一阶段V7只是该阶段门，不能complete新goal。
+
+综合报告路径决定见REPORT_DELIVERY_DECISION_V1：新建ablation_comprehensive.html完整整合阶段1+2，保留原4专题V7字节不变；仅覆盖原scope中计划的报告文件名，实验范围不变。
+
+用户新增S2-10/11/12已读全PLAN S2.14，已冻结EXECUTION_SCOPE_EXTENSION_S210_12_V1。前2仅复用main A/F/选择、去重补S1–S4的Base和选中A3分支，必须自行真实v2评分EC；不生成全部33辅助真实质量网格、不训练。第3只取原G80/60/40第三次状态x3，原G不训练，只重训F，最终G5及Oracle复用。旧cache只有0/2/5端点，不能冒充x3，需要补采。A3跨度80/40/0不同，比较整体方案，不宣称纯“训练A”唯一因素。按原图协议补三组部署成本，S211计时不能读存好的选择。此追加不阻塞原9项首轮，不自动加训练seed或其他基准。
+
+
+### 用户调度修订：S2-07 九格最后执行
+
+用户最新明确要求：S2-07（25%／50%／75% × K4／K8／K32，共九格）排在当前其余所有剩余实验之后，包括新增S2-10／11／12、既定部署／迁移评价和S2-09必要重复。此修订优先于前文“S2-09最后”的原顺序。其他实验之间的既定相对优先级不变，已在运行的任务不抢占；不取消九格，也不更改其数据、初始化、预算、科学协议和结果保留范围。最终综合报告待九格完成后一并验收，不把报告作为九格的循环前置条件。
+
+九格尚未启动，已对九个未领取真实16卡入口施加研究侧验收释放门及末尾优先级；下游任务保持原样。此项仅为用户授权的调度元数据变更，原始任务单、差异及执行记录保存在 `stage2_paper_supplement_v1/resources/S207_DEFERRED_SCHEDULING_V1.json` 及同名审计目录，不改公共调度器、全局队列控制或在途任务。待其余实验完成科学验收后，发布 `S207_RELEASE_AFTER_OTHER_EXPERIMENTS_V1.json`，状态为 `PASS_ALL_OTHER_B16_REMAINING_EXPERIMENTS`，附具体接受记录清单，再由原公共队列动态领取。已冻结科学执行范围文件不回写。
+
+
+### 最新调度：RL K32补评与九格内部顺序
+
+用户已授权执行新增EVAL-RL-K32完整navhard及HUGSIM原版／修正版；它高于S2-07，不改变其他已定优先级。S2-07内部按K32三个数据量→K8三个→K4三个推进。九格入口同时等待其余实验释放门与新增RL迁移独立接受；K8另外等待三个K32完整普通评价接受，K4等待三个K8。其余在途均不抢占。原任务单及这次纯调度差异见 `stage2_paper_supplement_v1/resources/S207_K_ORDER_SCHEDULING_V1.json`。RL独立执行目录 `extra_RL_K32_transfer_v1`，不把它命名为消融。
+
+
+### 最高效力调度澄清：仅优先级，不设人为先决门
+
+用户明确：所有“先／后”均指优先级；高优先级因科学依赖／资源不足尚不能执行时，允许低优先级任务领取，不能为了等待而空置节点。此前九格的“等其余实验全部验收”“等RL迁移验收”和K组间完成门均撤销；其审计记录只保留为历史，不再有效。九格各阶段全部采用优先级偏移：K32＝3000＋原阶段priority，K8＝4000＋原阶段priority，K4＝5000＋原阶段priority。其他剩余实验及新增RL K32迁移使用更高优先级，其内部先后仍按真实依赖。保留原本必要的DSW／真实16卡／反馈／训练／评价依赖，不抢占已运行任务，不改公共调度器。当前生效记录为 `stage2_paper_supplement_v1/resources/S207_PRIORITY_ONLY_OVERRIDE_V1.json`；不再等待或发布原人为S207释放门。
+
+执行接续：S201_NORMAL五噪声实际G查询缓存完整115434已接受（最大DSW/16卡差7.2479e-5，未超预设1e-4）；仅离线训练缓存，非原图计时输入。自噪声F已DSW真实梯度通过，真实16卡→四轮全量训练→独立EC接受已提交组b16_s2_own_noise_F_v1；new code noise_matched_F_v1/noise_F_accept_v1均已冻结不可原地改动。S204 GT-only新库GPU重放0.0误差，CPU构库与DSW完成，26任务入队b16_s2_GT_quality_v1；原teacher/merge可用静态协议。S203 INNER12端点已组成13候选CAL，只在2048留出TRAIN会话取真实五噪声反馈，DSW完成，real16→CAL G→自然权重每宽度选fitseed/更新量→ALLTRAIN两宽重拟合5任务已入队b16_s2_K1_calibration_v1；frozen/feedback_v3只新增按已加载Z计算条件MLP，不改已冻结v2。ALLTRAIN六力度pack生成后须DSW、真实16卡/full反馈→逐Base+一候选拆6个独立A/F工作流，尚未完成。S2-07现在仅优先级，不等人为释放门。
+新增RL迁移已严格核验A/F SHA，独立root extra_RL_K32_transfer_v1；DSW三例原图的Z/aux/修复量/最终轨迹误差全0，选择与源RL评分记录全一致。正在跑双控制口径短闭环smoke；后续需要RL navhard DSW及real16/full。S208两个IL其他seed包尚待DSW/formal，已新增hugsim_v2/hugsim_final_job_v3确保b13_common从各包自有frozen/train导入（不能继续用旧v2job默认其他线程路径）；不改旧准备记录，后续保存新版本来源。所有正式迁移仍使用公共队列，高于S207，仅优先级，不强制节点等待。
+
+新增已入队工作：S208的seed26/28均已完成DSW原图选择／轨迹和双控制短闭环、navhard完整链单卡＋CPU评分检查，分别进入b16_transfer_S208_S20261026/28；只重跑各自新策略，不复用别的模型闭环观察。额外RL K32最高92.75774214的SOURCE SHA、DSW原图Z/aux/delta/轨迹全0误差、双控制冒烟和navhard实际评分均完成；组b16_transfer_extra_RL_K32。HUGSIM每任务64worker、每worker最多8正式episode，9个有限任务覆盖每模型4360episode，保留各episode落盘。对应RL Base头权重／源checkpoint已核对完全相同，可复用既有Base26.62014687 navhard和HUGSIM基线；RL自己的v1排序公式完整保留，未换IL/v2系数。所有迁移无跨实验人为依赖，priority180/185优先于九格，16卡在途不抢占。
+S212前缀代码v1 DSW因inference_mode张量没有版本计数、与现有CrossKV guard不兼容而失败，源和日志／半成品保留。v2换为和已接受原生实现相同的no_grad，不改权重或数学过程；DSW成功：原标量完整0/2/5轨迹trace逐位一致、截断原生x3逐位一致，批33中间材料最大误差1.02997e-4（门2e-4）。新的原生F实际梯度也通过，real16前缀→全量前缀→匹配F→独立真G5策略接受已排b16_s212_native_prefix3_v1，G5反馈／Oracle不变。
+S210／11 direct_A_policies_v2仅生成Base和主选分支，choice0时去重；固定主A/F及S0选择，复用同SHA的S0，其余四噪声真实运行A3。DSW三例含非Base选择已通过源S0／单噪声一致性和实际官方v2模拟评分（没有查旧G分数）。组b16_s210_s211_A_driving_v1：real16→全量生成→48个CPU评分分片（12核／10worker，能与160CPU反馈任务共存）→两完整政策独立EC／官方聚合；不是33个A质量新Oracle网格。原图成本未完成。
+S209五种已接受源（A1第一构库seed1601、A3第一、A4第一、A6、K1中心）已准备seed26/28十个完整重训，加S201 actual-fixed两个F重训，共12已入队b16_s2_declared_repeats_v1，priority250/255，不设跨实验完成门；五结构DSW真实反传已通过。K1两宽最终TUNE力度和Base33额外重复仍待源结果，不漏做。accept_declared_workflow_v2处理预声明seed／K1剂量，accept_matched_F_v2分别标记G-prefix与实际G-fixed／重复，代码已随任务冻结。
+S203 full CAL成功之后可调用code/promote_strong_K1_pack_v1.py（DSW，不能和其他GPU调试重叠）：它用已准备frozen/feedback_v3、真实16卡和16分片采Base＋六修复反馈，再用slice_strong_K1_v1逐Base＋一个候选切六套，逐套重算二候选联合Oracle、32768教师，最后动态public提交六套新A/F（64CPU＋16卡），不把六修复打包当成部署库。代码已准备尚未正式触发，CAL_SELECTION／ALLTRAIN_refit仍在原CAL组中。
+原图预算N选择、Base33 own-noise F训练、各新路线原图部署成本、S203最终TUNE力度重复、最终综合报告等仍未完成。不要以首阶段报告或目前这些DSW／队列提交误报全goal完成。
+
+D4现已完整普通验收，第一阶段22/22模型计算全部完成：TRAIN93.99708443／TUNE93.61584400／TEST90.78839502，相对冻结D48主模型−0.24810402，会话配对95%CI[-0.40806885,-0.07970133]；不是低维全都无差异。D8及更高维的接近仍应按具体区间说明，D4提供明显压缩损失证据。figures_d4_v3四张PNG已在当前轮全部实际view_image原图检查，已发布DIMENSION4_FIGURES_VISUAL_REVIEW_V1（SHA e28e4868...manifest）；旧frontend不同y轴/标签交叉问题如实记录，V7已有clear图替换。S1报告链V5→V6→V7正在自动接续，不结束总goal。
+只读RL transfer pool watch工具会话98721意外exit143，原因尚未确定，已仅恢复同group公共watch为98218；未碰计算任务、worker或全局控制。当前全部有效终端在functions store b16_live_monitor_sessions_v7。上一后台桥g4:1161已结束，b16_monitor_bridge_events_v8含事件与ended IDs，已清理旧13391/42831/98721；桥不写canonical v7，后续新增handle不会被旧桥覆盖。
+
+第一阶段V7完整22模型及四报告已通过FINAL_REPORT_ACCEPTANCE_V7，冻结支持报告，不覆盖；整体goal仍等待第二阶段。S201_NORMAL实际当前噪声匹配F完整接受：TEST91.06700559，delta主+.03050655，会话CI[-.04940198,.09859845]；原S201fixed91.00869895。Base原图预算先导按预声明规则选择N33（主599.0195ms、Base33 559.2731ms），无需另加N，先导不是正式部署成本。新preview_action_runtime_v1原图DSW通过S210/S211及原生G3→G5前缀复用；只复用原G，绝不复用A为G前缀。stage2_raw_cost_v1、promote_stage2_raw_cost_v1已准备，六有限路线逐源接受后DSW独占锁检查并提交真实16卡及128例五噪声一致性／640次原图计时，CPU独立真实v2审计。原图总成本尚未完成。
+
+本轮接续已核对六授权节点全部COMPUTING；未重启worker、未碰在途任务或全局控制。用户全部先后均仅优先级的要求已生效；PLAN旧人为门段落标题明确标为历史撤销，今后不得再用这些门阻止九格利用空闲。当前单卡准备统一使用本批runtime/DSW_SINGLE_GPU.lock串行，公共DLC仍动态领取。
+新增自动接续脚本：promote_Base_matched_F_v1等待Base来源后DSW与三NN种子F（首轮140，重复250）；wait_promote_K1_pack_v1等待CAL/refit后DSW/fullpack；promote_K1_selected_repeats_v1等待六首轮完整TUNE按宽选剂量后4重复；promote_K1_raw_cost_v1只测两宽TUNE剂量的原图成本。它们是有限PLAN依赖接续，不新增科学网格。新accept_transfer_delivery_v1为两个IL额外seed与额外RL冻结迁移加独立绑定／组数组复核任务。
+综合报告已生成首份进度稿ablation_comprehensive.html，阶段2未完成明确留空；代码comprehensive_data_v1、comprehensive_figures_v1、build_comprehensive_v1。首轮5图已实际查看，前端第三子图底部标注贴轴已在生成器修正，最终重建后必须重新查看，不能拿本轮查看冒充最终图。S212首轮完整TEST85.52273812（delta主−5.51376091，CI[-6.64421084,-4.41134322]），保持负结果；已排一个只读现有A3／原G x3材料误差与训练曲线诊断，不新训、不另开第四方案。最终报告必须包含这项验收。
+
+所有后续控制的代码和前台等待器已准备：stage2_raw_cost_v1（6路线）已随S201fixed/normal与S212原图任务冻结；不得编辑此v1。K1另外使用尚未提交的stage2_raw_cost_v2＋conditional_K1_runtime_v1，按同一反馈GPU均值／CPU标准化MLP真实在线构造δ，不读逐场景缓存。K1 v2增加各host/device私有缓存，不能回改在途v1。wait_comprehensive_ready_v1在完整有限科学接受全部齐备后自动strict build，返回必须实际看最终5图并发布COMPREHENSIVE_FIGURES_VISUAL_REVIEW_V1，再运行accept_comprehensive_report_v1；未看最终图不能发布。comprehensive_data_v1已明确把GT_quality.json作为必做普通结果，不能漏掉GT误差选择组。新增preview_material_diagnosis_v1为现有材料只读诊断，已进入required清单。最终综合文档目前仍为进度稿，不是交付完成。
+
+只读材料诊断preview_material_diagnosis_v1已科学完成：全115434例33候选S0相对同分支G5，TEST learnedA3坐标RMSE=.04708007m，native更新后x3直接解码=6.55123019m；候选相对Base差分误差/真实差分能量分别.00282127/.14900638。F的TUNE从E0 85.20993逐轮升到E4 89.01886，但仍低于Base；不能说训练没有发生。报告须限定为“更新后x3直接解码＋固定位置编码器＋4轮F”，x3不是该步clean-x0预测，不能据此否定所有原生G3信息。没有新增第四种训练／生成方案。已额外排一个S201normal vs Base33normal相同当前候选选择频率的直接会话配对比较，只读已有结果，required清单已加；final builder子进程会读取最新清单。
+当前长桥g4:1250在等前台监控，functions store b16_live_monitor_sessions_v7为权威handle；它结束后读取b16_monitor_bridge_events_v14并清理ended IDs。桥仅写事件、不覆写canonical句柄。
+
+S202完整Base33反馈已接受：逐噪声joint Oracle TRAIN94.11406969／TUNE93.76914033／TEST90.38784265；候选0全部五噪声与原Base逐位相同，位级重复计数0。固定S0采样索引Oracle TEST88.80322023仅诊断，严禁用它作为正式best-of-N上限。修复同频率逐噪声Oracle TEST95.05222827；主普通91.03649903本身已高于Base33正常上限，但仅对该预固定33池成立，不否定更大N。此覆盖结果已写入综合生成器，普通Base33 F三训练seed均已DSW＋入队，不拿Oracle代普通。QUERY_BASE33缓存也已public接受。
+上一个短桥g4:1262完成，事件store b16_monitor_bridge_events_v16的ended为98017/82156，清理canonical后再开新桥；新增公共watch source-manifest等待器wait_public_group_manifest_v1已挂Base缓存82156（已结束）、Base首轮F70360、K1fullpack93148。COMPREHENSIVE进度二稿已生成并编译成功，原4报告未覆盖；最终strict要重建并实际看图。
+
+S210/S211两普通政策已完整接受：TEST BaseA3=86.31878567（Base86.30030968），frozen-main-choice A3=91.01379526，相对主−.02270377、会话CI[-.07513184,.02878283]。不能再写“原G最终执行必需”，也不能以CI跨零冒充正式非劣证明；无A3直接策略HUG复验，不自动更换冻结主模型。
+原部署promoter58607在S211 DSW caught index103660/noise1 trajectory .12448m，原因AffineKV因式分解假设Base为首候选且δ库固定，selected-only非零编辑支路已加δ，再用affine会重复偏置且缓存投影仍为33候选。科学生成/评分用普通CrossKV，不受影响。新preview_action_runtime_v2对非零噪声selected-only关闭affine（保留精确调用内KV），v1不可编辑；stage2_raw_cost_v3只服务新deployment/S211_A_SELECTED_v2。新DSW全部通过，dispatch_S211_raw_v2已3任务入队，RAW_S211_A_SELECTED_TASK_GRAPH_V2；原S211失败目录和日志保留，未改任何在途任务。
+原raw自动promoter终止后，其余只剩Base33未入队，已用promote_stage2_Base_raw_cost_v2恢复等待/DSW（session89891）；不重跑已提交四路线。comprehensive_data成本required改为S211_A_SELECTED_v2。为避免旧只读报告等待器缓存旧path永远等不到，通过核验PID847329仅停止该waiter并重启wait_comprehensive_ready_v2（41680），每分钟reload当前catalogue，未碰计算/worker/全局控制；记录REPORT_WAITER_RELOAD_RESTART_V1。
+长桥g4:1265仍在收事件，store b16_monitor_bridge_events_v17结束后读取并清理40526/58607/61254等ended；新增89891/41680已加入canonical b16_live_monitor_sessions_v7，桥不覆写canonical。下一个继续保持前台脚本等待。
+
+Base33 first ordinary matched F已完整接受，TEST88.82127667（deltaBase+2.52096699、deltaMain−2.21522237）。与同为逐次选择的repairactualF91.06700559直接比较，TEST差+2.24572892、session CI[1.58586452,2.87697481]，TRAIN/TUNE也为正；S201_S202_NORMAL_SOURCE_COMPARISON_V1已接受。Base另外2NNrepeat仍按S209250队列，不误报三seed完成。Base33原图DSW已通过并由89891提交三正式cost任务，后该promoter已正常exit0；Base缓存82156、BaseF70360／sourceCompare86148公共watch已结束（桥v18待清理）。
+综合报告已加所有普通模型TRAIN/TUNE/TEST共同Base-mean5质量分组（comprehensive_quality_groups_v1，x/y误差/干预率不混用），每组人口贡献精确复原总增益；每次build保存QUALITY_GROUPS.json。构建v3先catch两处多行拼接语法问题，v4发现官方A7的result要从其source COMPLETE取，均已修复，v5功能构建成功（29模型，38required pending）；此前有效进度HTML不受失败构建覆盖。最终strict QA已增加质量组覆盖与贡献重算。表格新版按语义整列设置长文本左对齐，数字/短列居中，不再首列一律左。
+
+S210原图formal在128例覆盖中捕获index105706/S0标量A3与源批66的FP32误差0.0002822876；DSW对affine/普通KV结果完全相同，复制66个相同Base输入即可逐位复现源S0，说明不是缓存偏置/权重/噪声错误。旧失败和0.0002严格门保留。按照用户允许微小舍入而不追求极致工程的授权，新deployment/S210_A_BASE_v2、stage2_raw_cost_v4显式放宽这一项轨迹数值门到0.001坐标单位，真实ePDMS0.001和离散NC/DAC/choice完全一致要求不变，另做DSW含原失败样本、real16与原图128×5真评分审计。comprehensive_data required更新为新路径，报告明确写出差异。监控使用项目内watch_public_group_acknowledged_v1调用公共snapshot，仅忽略明确的旧S210 formal失败与其永远不运行的accept两ID，所有新错误/节点健康照常告警，不改全局设施。当前bridge g4:1302事件store v20；DSW S210重验26631。
+
+接续进展：S203 held-TRAIN CAL与ALLTRAIN重拟合已完成，两宽均选fitseed2026110802、U2000；60294已完成DSW并提交fullpack反馈，26533组完成，已从canonical handles移除。新S210 scalar raw_v4已DSW含105706/103660五噪声通过，并以新ID提交real16/formal/audit，RAW_S210_A_BASE_TASK_GRAPH_V2；新目录不会覆盖旧严格失败。raw公共snapshot监控会话74368仅按明确失败审计过滤旧两任务，其他故障照常提醒。最新bridge g4:1334/store b16_monitor_bridge_events_v22每轮从canonical动态读取句柄。
+综合进度稿v6构建成功，29模型／36required待齐。新增comprehensive_compute_cost_v1只绑定同配置公共完整正式A／预测／F任务，分配卡时不冒充利用率、缺项留空；最终报告QA新增训练成本哈希。正文明确当前同库实际G轨迹匹配F原图P50约566.5ms，比主581.7ms还短，不能用3步调用数宣称当前主线在线更快。直接A3五噪声实际质量／同G点距离误差已在原接受里，无需另算，报告已展开表格；原生x3坐标裁剪比例4.0151%也从已有缓存接受读取。GT_quality已实际进入A训练5分钟，曲线/梯度与三步课程正常，但full反馈merge尚无COMPLETE，不把这种A／反馈并行误报为完整普通接受。
+
+六条已知普通路线原图完整接受：S201fixed P50/P95=566.5067/581.8933ms，S201normal564.8692/573.7803，Base33=552.2587/561.1630，BaseA3 scalar=461.8685/473.6258，mainchoiceA3=499.7428/507.3912，nativeG3prefix=545.5212/554.8828。全部主卡128例×5噪声真实评分误差<.001、choice及NC/DAC完全一致；S210实际最大轨迹误差.0002975464、ePDMS.0002306254，新显式舍入门通过。raw监控74368已正常完成并移除，等24772提交K1两成本后再按公共snapshot脚本重挂同组（历史失败审计保持）。
+
+K1 fullpack反馈与六独立来源均已完成，六A/F已提交；其中W256/λ1的A_v1在TCPStore EADDRINUSE、参数更新前失败。已核验原节点处理下一个L1.5任务、原runs/formal为空，DDP子进程全结束；失败launch/runs/log三路径移到recovery/K1_W256_L1_port_collision_v1并记录RECOVERY.json。科学配置及原冻结训练核不变，新private launch_K1_port_recovery_v1在15000–24999且避开实际ephemeral范围选闲端口，train_job_K1_port_recovery_v1只改启动器。新A/predict/F/accept四ID *_v2入同组，S203_SIX_K1_TRAIN_TASK_GRAPH_V2保留旧四ID。旧未运行下游不篡改；新公共snapshot监控9997只忽略明确旧四ID，其余故障仍报警。新accepted仍按相同cfg/name/正式路径输出，自动剂量、重复、成本控制无需改动；失败空目录及日志已先完整保留。当前bridge g4:1338已完成（事件store v23），93148已移除，canonical加入9997，下一桥v24起。
+
+监控90495因为CPFS瞬时Err116 stale file handle退出，未影响任何计算。新watch_stage2_scientific_reviews_v2（65703）只在项目内增加有界8次I/O重试，沿用原已审查状态；A阶段按最新epoch累计训练时间触发5分钟检查，避免短epoch每轮重置秒数后直到训练结束才被发现。恢复后已实际检查W256λ1 recovery及其余五K1的当前三步课程／正梯度／四轮曝光，recovery已进入epoch2，无需再重启任何计算。源强K1六库完整TEST Oracle依次88.0370/88.6184/89.0751与88.2729/88.9132/89.3709，均低于主普通91.0365；只是候选覆盖诊断，普通A/F仍须完整接受。报告已加相应条件化解释但不凭Oracle冒充普通成绩。接下来桥v26；canonical handles权威。
+
+静态科学watch42105也遇到原子LIVE文件的Err116而退出；只读新watch_static_science_v2已恢复为65003，增加有界I/O重试、累计epoch时间，保留原已审查状态。综合报告catalogue亦增加本地有界读取重试，避免新结果落盘瞬间使报告等待器退出；不改被队列冻结的s201公共读取代码、不改全局FS/公共环境。65703 generic与65003 static均前台托管。最新桥g4:1358已结束（store v26，ended42105已移除），下一桥v27。
+
+当前前台监控接续：bridge g4:1363，事件store b16_monitor_bridge_events_v28。65003已正常返回static00早期科学检查并移除，静态单事件等待器已重新挂为33285；generic65703持续审查，其余句柄从functions store b16_live_monitor_sessions_v7读取。报告进度稿最近29模型/40required pending（manifest展开发生的正常数量变化，不算结果缺失回退）；最终strict需全部accepted后重新构建，实际查看最终5图，再运行QA。最新生成器哈希已加入BUILD/QA，最终图不能复用早期视觉门。
+
+K1六首轮现已全部完整接受，W256 λ1/1.5/2 TEST87.6474333/88.0800960/88.3722298，W512为87.8504443/88.2541073/88.4239556。完整TUNE两宽均选λ2；98196已完成DSW/4重复提交并exit0，9997 fullpack+六工作流监控正常完成，均已移除。24772已完成width256原图DSW并提交3cost任务，width512继续由该控制器处理；raw公共snapshot已恢复96108，审计只忽略旧S210两ID。46677 GT组也完成，GTquality普通TEST90.8675674，相对主−.1689317，CI[-.2903698,-.0381074]，Oracle94.5572220；仍较Base+4.5673，不应夸大为GT误差没有价值。
+新增strong_K1_physical_diagnosis_v2已只读全部6库实际δ与保存拟合曲线，analysis/strong_K1_physical_v2/COMPLETE已接受式完成，加入required。v1仅字段checkpoint读取报错，未产生结果，不影响模型；v2修正后保存原曲线及18个人口RMS统计。实际K1 λ1 TEST RMS中位W256约.10216、W512约.13017，触边率0；λ2同比放大但未替换为定长，报告已展示。报告第二阶段现35+普通行，最终仍等待其余库／重复／迁移／两K1cost。
+核查训练并行依赖是正确的：static/GT A读取的是prepare_teacher已完整填充的teacher/delta.npy，而不是尚在合并的反馈delta；K1则在全反馈切片接受后才训练。未发现A与G合并数据竞争，不增加人为依赖。当前桥g4:1386已结束、事件store v34，下一桥v35；canonical有新raw96108，generic65703、static33285。
+
+所有第二阶段8条原图成本现已独立接受，K1 TUNEλ2的W256 P50/P95=547.10124/558.99449ms，W512=539.37573/552.79500ms，两者主卡真实ePDMS重放误差0、完整128×5、16单卡副本均保留。96108 raw组正常完成已从canonical移除，后续无新raw任务。当前桥g4:1393已结束/store v36，下一v37。剩主要为三随机D48／九格、18个补充NN重复及三冻结迁移；GTquality和六K1首轮均已完成，scope不扩。
+
+报告完整性补充：已加入comprehensive_transfer_summary_v1，读取主seed27与后续3个冻结迁移的已接受原始组数组，输出每模型navhard/HUG双控制的对应Base、五噪声和明确单位的配对区间；主navhard的225映射组bootstrap增量CI[8.7124,14.5529]，HUG既有重建场景区间保留。这里只读复算，不新rollout／训练；build每版保存TRANSFER_SUMMARY.json，finalQA要求最终12行（4模型×3口径），核对来源／数组哈希和噪声均值。生成器hash链已纳入此helper。报告还明确K1条件修复实际幅度收缩、有限读入信息的边界，不把K1负结果泛化为任意单网络不可能；未运行可选D16/D384重复、未恢复取消项也明确列出。
+当前前台桥g4:1401/store b16_monitor_bridge_events_v37，functions store canonical有9个监控。暂无可新增的准备任务，不手动轮询计算；保留公共脚本托管静默等待，出结果/异常再处理。最终strict、最终5图实际view、独立报告QA与scope再核查均仍未完成，不能结束goal。
+
+最新报告功能构建已完成：37个普通/官方接受模型，恰好32个required待齐＝29个普通模型＋3个新增冻结迁移交付。8条第二阶段raw成本均已完成，不再有cost待跑。source第二随机D48 static01已经进入训练5分钟并通过科学内容检查；S209 A1 first-bank NN26也开始训练，说明真实依赖未满足的高优先任务没有强制其他节点等待。static01普通结果还未出来；static00第一随机空间TEST89.7440586／Oracle91.5962742，不以此单库代替三随机空间结论。
+当前前台桥g4:1411、store事件v41，另有functions store b16_current_monitor_bridge_v1指向当前桥；canonical仍b16_live_monitor_sessions_v7。新资源快照MONITOR_SESSION_HANDOFF_V4.json。static监控已升级连续v3/70131，正常事件无需每次重启，只有全部12完成才自然退出；generic65703持续。当前goal不能结束，等待后继续验收，不手动轮询。
+
+前台聚合监控改为持久yield桥g4:1419（仍仅托管已有公共/项目监控，不改任何计算），无需每个正常事件重启桥。functions.wait该cell每次会返回新事件并继续存活；sequence写b16_persistent_monitor_sequence_v1，完整事件存b16_persistent_monitor_event_<sequence>，按返回sequence读取/处理并从canonical移除ended。读取canonical会话只能由桥负责，模型不要再直接write_stdin这些ID。全部句柄自然完成后桥才结束。当前快照MONITOR_SESSION_HANDOFF_V5，store b16_current_monitor_bridge_v1已指向持久桥。此前g4:1418/v45只收到K1 NN28早期检查、已结束；9个监控句柄仍有效。第二随机D48已接受TEST89.7010093、Oracle91.6130243；第三还未完成，不据2库提前定总体结论。
+
+
+2026-11-08 07:24 UTC纠正前台桥说明：上段“持久yield桥”已撤销。该机制在活跃exec之间不发布store更新，不能据此取事件。g4:1419仅JS聚合器已终止，未停止任何监控终端/计算。恢复每次事件结束exec的短桥模式；canonical仍为functions store b16_live_monitor_sessions_v7。当前短桥g4:1434/v46读取旧8终端，新NN26恢复watch73148另已加入canonical，下一短桥必须取最新9句柄。
+S208 seed26 NAV CPU评分实停，原80worker均退出，仅父进程/管理线程等待，cgroup OOM kill计数0，根因未证实；已核对boot/start/完整PGID精确停止3个本任务进程，未碰其余任务/worker。保留原失败及4704个已接受叶场景，DSW用冻结官方评分函数补算首个缺失场景成功。recovery/S208_nav_metric_stall_v1保留诊断与SIGTERM证据；新有界40worker执行器只处理缺失，不改科学规则，任务b16_S208_S20261026_NAV_metric_recovery_v2及相应delivery_v2已提交。原metric与永不就绪旧delivery两ID仅被任务局部审计watch准确忽略，不删历史不改全局。第一次缺失探针因同名train模块优先而读错root，已明确由带root断言的MISSING_AT_RECOVERY_V2替代，旧探针不作有效证据。
+所有“先/后”仅调度优先级；用户最新澄清一致。无新人为依赖门，真实科学前置保持。最终goal仍未完成。
+
+2026-11-08 07:30UTC用户追加D1/2/3。build_libraries_v6同SVD前1/2/3，三DSW实际G五噪声及真实评分均通过；物理控制独立重放通过，各非零RMS匹配主方法。D1唯一非零偏置2（含Base3），D2/D3各含Base33。DIMENSION123_TASK_GRAPH_V1包含n21/22/23共78任务，全部priority5—15，已最高优先级提交，无在途抢占、无其余任务变更。完整普通/Oracle三人口及会话CI、各一匹配NN27，最终综合data动态纳入并将新图/3普通/物理审计列为required；原V7四专题不回写。新公共watch30472、science63108，canonical已纳入。
+额外RL HUG p08 worker49因官方dense_cam_poses漏末端导航命令越界；其余已完成episode保留。KNOWN_FAILURE_AUDIT_V1与public7363监控正常，已异步问用户是否允许私有补原始末端命令（不变动力学/评分/控制器）；未收到前不运行改变导航的补丁。其他计算不等待此答复。原S208 NN26恢复CPU评分已在node03运行，未改变科学函数。
+
+S208 NN26有界恢复v2正确暴露了一个无COMPLETE但有RAW.pkl的旧半成品断言。已将仅两个未接受半成品文件归档至recovery/S208_nav_metric_stall_v1/orphaned_unaccepted_raw_v2，完整场景未触碰；DSW重算确切出错token 9dc9fc49b0eb8dd9c成功。新恢复v3使用8worker/12CPU，能与160CPU正式反馈同节点并行；原冻结评分/反应式交通/两阶段聚合均不变。新metric及delivery_v3入队，publicwatch83334用RECOVERY_AUDIT_V2准确忽略4个旧失败/不可就绪旧链ID，其他告警保留。
+综合进度新构建为38普通/官方行、34required待齐（含新增D1-3），最终有限ordinary行数69。源代码改动只为把D123纳入报告和最后required，不回写四份冻结支持报告。最终实际看5图及独立final QA仍必做。
+
+新增只读跨基准分项监控watch_transfer_parts_v1/18066，各NAV或HUG单项完成即复核原数组均值并发事件，不等另一基准完成；不改任何模型/评价。已接受单项：IL seed28 navhard37.64977304（IL Base26.34779687，+11.30197617）；额外RL K32 navhard35.11221083（RL Base26.62014687，+8.49206396）。整模型跨基准交付仍待HUG/最终delivery，不用单项冒充全迁移完成。当前桥g4:1485/v50使用加入18066前的快照，下一桥取canonical最新12句柄。
+
+新增D123正式反馈5分钟内容监控78542（watch_dimension123_feedback_v1），每维读取已实际落盘三个场景，核实物理delta、33候选五噪声、float64仿真状态、Base真实分与有限分项范围；三维总回执DIMENSION123_EARLY_FEEDBACK_SEMANTICS已加入最终required。这是内容复核，不以进程或利用率替代。canonical最新13监控；当前g4:1485/v50旧11快照尚未含18066和78542，但两者自身前台终端均仍由工具托管；下一桥用最新canonical。
+
+08:40UTC脚本完成D1正式反馈三场景语义核查，actualelapsed3648.96s：这次监控部署迟了，不能记成5分钟检查；已向用户如实说明。此前128例真实16卡Gate已在长跑前通过。D2/3由78542按实际开始后300秒触发。当前D1两分片已完成，其余活跃分片持续推进，未改冻结科学内核或为重复方向改采样。新前台桥已用文件动态读取ACTIVE_FOREGROUND_MONITORS_V1（g4:1506/v51正常收到D1事件已结束），无需再依赖exec store的活跃隔离快照。下一桥继续此文件模式并用最新13句柄；先前g4:1485只终止JS聚合，不停止终端/计算。
+
+用户最新资源指令（09:13起）：PAUSED停止领取，六在途D1 p08—p13自然完成，不取消2350任务单。随后用户明确授权由本线程核验后StopJob释放旧六，并提供新六ID，完整授权和自动自然排空→落盘+显存核验→StopJob/retire→新节点逐个真实16卡资源预检→bind→首个合格即RUNNING的流程见resources/node_replacement_20261108_v1。86902自然排空、43272核验/释放、82014新节点接入、50790公共GetJob等待，均前台；canonical及ACTIVE_FOREGROUND_MONITORS_V1当前17句柄。当前动态文件聚合桥g4:1538/v54，事件store b16_monitor_bridge_events_v54。不得结束goal/会话，不擅自恢复旧节点领取；仅自动接续授权新六。
+
+
+最新接续（20261109T003344Z）：见[当前完整交接](resources/EXECUTION_HANDOFF_20261109T003344Z.md)。S207九格已完成，S216企业合成加权新库正在全量真实反馈；S217完整真实分项仍在计算。原代码／失败保留，新接续实际依赖为v4，统一公共观察器84387继续，不结束goal。
+
+
+2026-11-09 01:22 UTC监控接续：原只读公共观察器／租期／scope／通用科学检查器收到SIGTERM，原因未明；DLC六个在途反馈持续健康，未重启或停止。新托管终端为公共3202、租期53100、scope90873、通用科学99724；保留原就绪等待41680和S216科学4306及资源43772。注册以resources/ACTIVE_FOREGROUND_MONITORS_V1.json为准；旧84387／7344／41585／65703不可继续使用。恢复记录位于../stage2_new_controls_v1/resources/DSW_MONITOR_EXIT_RECOVERY_20261109T0122_V1.json。S217已完整接受，REAL_EXTRA91.0397、SYN_EXTRA91.0136，差的会话区间跨零；没有可信TUNE优势，不扩网格。综合进度稿V16已77行，仍待S216。
+
+
+最新接续（20261109T023109Z）：见[当前完整交接](resources/EXECUTION_HANDOFF_20261109T023109Z.md)。新增4节点已验收；S217完整收尾，S216仅剩匹配A/F普通链路及条件重复决策；最终严格报告及视觉/数字验收仍未完成。
+
+
+2026-11-09T03:04:59.705264+00:00：S216首seed完整验收；TUNE+0.10344且会话区间正，按原条件开启26/28完整训练，各自独立A3/F，8任务已排队并正在并行A训练。后读TEST−0.01720且区间跨零，不能宣称提分。最终还需两个重复、科学reviews COMPLETE、THREE_SEED_COMPARISON及严格综合报告。新唯一主要事件等待68881（cached_final_events_v2），另有重复内容80920；公共3202和原科学/lease仍运行，但旧终端输出可能被早期聚合cell读取，不再聚合读取它们。公开观察器已动态加第14个repeat group，不增加全局轮询。V20进度稿正在DSW18466构建。

@@ -1,0 +1,110 @@
+{
+  "scope": "The same 436 episodes and 81 reconstructions. Intervals are conditional on the available fixed-seed executions.",
+  "runs": {
+    "hard": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/six-hard-mean/full/complete.json",
+      "sha256": "7f7f5ddeba33279eb6d2e05a4ca7678699ac56eb196f3e8a99d7d674a907b642"
+    },
+    "independent_B": {
+      "path": "runtime/edge-target-explore/six-hard-closure/B-independent-replay/corrected_heading_v1/proposal-ensemble-se2-mean/full/complete.json",
+      "sha256": "dbe4cd0a729ca2023328d1efc59548ee737c0142e804a31d5102f290f2661d03"
+    },
+    "original_B": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/proposal-ensemble-se2-mean/full/complete.json",
+      "sha256": "27da17f7c84c83930233f4c1a3ea463b086d8e97dd5fc23ee352ee84dcda67aa"
+    },
+    "same_node_hard": {
+      "path": "runtime/edge-target-explore/six-hard-closure/same-hardware/hard-replay/corrected_heading_v1/six-hard-mean/full/complete.json",
+      "sha256": "a9d55bb6d65584683aa6d2085c95ab02a07c83e7e0920168cd23f736862e2155"
+    }
+  },
+  "baseline_episode_archive": {
+    "path": "runtime/edge-target-explore/hug-native-quality/scenes.json",
+    "sha256": "1d26e13e368de70d65a8dcc25f112c233bdae3aab658fc1f33b3d1bb4d903678"
+  },
+  "draws": 10000,
+  "seed": 271160,
+  "first_B": {
+    "mean": 0.4519895495773265,
+    "ci95": [
+      0.4180946664397479,
+      0.4858076829590841
+    ]
+  },
+  "repeated_B": {
+    "mean": 0.45869779859921445,
+    "ci95": [
+      0.4257658498042674,
+      0.49183600249094855
+    ]
+  },
+  "mean_B": {
+    "mean": 0.45534367408827053,
+    "ci95": [
+      0.4219397075175222,
+      0.48871860193268113
+    ]
+  },
+  "repeat_minus_first_B": {
+    "mean": 0.006708249021887877,
+    "ci95": [
+      -0.0019830041520604337,
+      0.016478929313874627
+    ]
+  },
+  "B_repeat_variation": {
+    "mean_episode_absolute_HD_difference": 0.017740171272313237,
+    "episodes_differing_by_more_than_0.02": 42
+  },
+  "B_mean_minus_each_reference": {
+    "hard": {
+      "mean": 0.04094576086158354,
+      "ci95": [
+        0.013024895505759868,
+        0.06887611316392309
+      ]
+    },
+    "same_node_hard": {
+      "mean": 0.048681446069078614,
+      "ci95": [
+        0.022755805831848643,
+        0.0755638040891016
+      ]
+    },
+    "anchor-bc-mean-joint-a33": {
+      "mean": 0.02445588310253449,
+      "ci95": [
+        0.003686203361753325,
+        0.04646772102035413
+      ]
+    },
+    "anchor-bc-mean-pure-control": {
+      "mean": 0.07389131681728385,
+      "ci95": [
+        0.04546675990707804,
+        0.10407645875644297
+      ]
+    },
+    "expert": {
+      "mean": -0.0248150476817105,
+      "ci95": [
+        -0.054423083847719544,
+        0.00681457485863052
+      ]
+    },
+    "two_B_mean_minus_two_hard_mean": {
+      "mean": 0.04481360346533107,
+      "ci95": [
+        0.019173134506410294,
+        0.07143207565071269
+      ]
+    },
+    "hard_same_node_minus_hard_other_node": {
+      "mean": -0.007735685207495062,
+      "ci95": [
+        -0.024129840866587243,
+        0.005943724566814902
+      ]
+    }
+  }
+}

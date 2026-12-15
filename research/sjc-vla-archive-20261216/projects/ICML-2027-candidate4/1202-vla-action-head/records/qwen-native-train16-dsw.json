@@ -1,0 +1,127 @@
+{
+  "status": "PASS_QWEN_NATIVE_TRAIN16_ENGINEERING",
+  "spec": "two original TRAIN and two original TUNE scenes",
+  "training_device": "cpu",
+  "device_routing": "simulated CUDA visibility",
+  "routes": {
+    "registered": {
+      "argv": [
+        "/usr/local/bin/python",
+        "-u",
+        "-B",
+        "src/qwen_native_train.py",
+        "--recipe",
+        "config/qwen-native-tiles-scratch.json",
+        "--out",
+        "runtime/qwen_native_tiles_scratch",
+        "--devices",
+        "8"
+      ],
+      "CUDA_VISIBLE_DEVICES": "15,14,13,12,11,10,9,8",
+      "trial_devices": {
+        "levels-w192-s1": "15",
+        "levels-w192-s2": "14",
+        "single-level-w192-s1": "13",
+        "single-level-w192-s2": "12",
+        "distill-w192-s1": "11",
+        "distill-w192-s2": "10",
+        "rank-levels-w192-s1": "9",
+        "rank-levels-w192-s2": "8"
+      },
+      "seeds": [
+        270781,
+        270782
+      ],
+      "official_selection_eligible": true
+    },
+    "supplementary": {
+      "argv": [
+        "/usr/local/bin/python",
+        "-u",
+        "-B",
+        "src/qwen_native_train16.py",
+        "grid-extra"
+      ],
+      "CUDA_VISIBLE_DEVICES": "7,6,5,4,3,2,1,0",
+      "trial_devices": {
+        "levels-w192-s3": "7",
+        "levels-w192-s4": "6",
+        "single-level-w192-s3": "5",
+        "single-level-w192-s4": "4",
+        "distill-w192-s3": "3",
+        "distill-w192-s4": "2",
+        "rank-levels-w192-s3": "1",
+        "rank-levels-w192-s4": "0"
+      },
+      "seeds": [
+        270783,
+        270784
+      ],
+      "official_selection_eligible": false
+    }
+  },
+  "tokens": {
+    "TRAIN": [
+      "0002d40d9c7753d8",
+      "002aad888ed15aaa"
+    ],
+    "TUNE": [
+      "0000be0b1dc65be3",
+      "00029eec66d650e1"
+    ]
+  },
+  "sources": {
+    "config/qwen-native-tiles-scratch.json": "5e9a7dc9d289ff23a84a299de14edb2796ed68491fbdaf1435ac8ab7ca71813d",
+    "src/qwen_native_train.py": "b69d9f00792b820e4f54b606de0b6c247fb88277fa352f3a1e459ae4e737c32e",
+    "config/qwen-native-tiles-extra-seeds.json": "b95fd1eeb38fefeddd238547c22a6c1fbb1e868d78d477f9d9ac169d2475bb16",
+    "research/qwen_native_extra_seeds.md": "111ef75a9f941f2325e1b67e16be7d665630a2cfe82f33db187c412d7791a818",
+    "src/qwen_native_train16.py": "73d48fa00265ed137de4cc48dea4014d560d3a960d763c9ee8fdb5a9bc7a70b5",
+    "src/continuous_grid.py": "668190cab7edebc41fccc50ea1c6dfd5136ccd0e82b7d6792c38f82d856faae2"
+  },
+  "trials": {
+    "rank-levels-w192-s1": {
+      "role": "registered",
+      "receipt_sha256": "58c698f32b604528beb812a840dd50f3a7eee3d6b21cbd8680074950e2a53422",
+      "exposure": [
+        "780b72687e96cbe9dd6e14789a7a82874dfc16ce7a2bad6728dd84ec6b5c047c",
+        "77e4b164cbe200c57e764bc8cad1d55882d1501b5cd9b69086d5f6e7e5531fdf",
+        4
+      ],
+      "predictions_sha256": "7a9049bd9bde115eea1ba9cb858287e9845bd7011a719c4dd5c0038b21abc611",
+      "steps": 2
+    },
+    "rank-levels-w192-s3": {
+      "role": "supplementary",
+      "receipt_sha256": "2ebc392e2e342efced19397f091852e082e50f3d9dc2d8a66484dcb8e5d85707",
+      "exposure": [
+        "5ab0f8cda1f44c7b0d1480f6a991577fe28c4c378ddcc33b57a009f30c506fb0",
+        "19fec89ac3c56650489b84099dcae2b1bd2ce3677620fe9dd62c062d2efa1944",
+        4
+      ],
+      "predictions_sha256": "a9702cb8123f48f5a05fa80c2bf8ab3f848a80f04ad6822e523a633dcce7cb0d",
+      "steps": 2
+    },
+    "distill-w192-s3": {
+      "role": "supplementary",
+      "receipt_sha256": "f2381ad1ac4a3be5b693586eff3625985b297b7ef2577cb61c109fb05f314ea0",
+      "exposure": [
+        "5ab0f8cda1f44c7b0d1480f6a991577fe28c4c378ddcc33b57a009f30c506fb0",
+        "19fec89ac3c56650489b84099dcae2b1bd2ce3677620fe9dd62c062d2efa1944",
+        4
+      ],
+      "predictions_sha256": "5190f492fe619c84b29423f8bb92d43349e0ccf939c99e8e8112589ce0073e49",
+      "steps": 2
+    },
+    "rank-levels-w192-s4": {
+      "role": "supplementary",
+      "receipt_sha256": "dbc181c8cdea0e6d450f1aea3aa196f1359d4b1e64b221ba9051c27b863e6f24",
+      "exposure": [
+        "e8e15223a5f3fdf5a508e1851bdceef6e3ac45d334509e96ce9132e1f537b7fe",
+        "64e1fe10fa8a915fc65b48cfe8dd89fca4439d11404ba4fded43d788b29804b5",
+        4
+      ],
+      "predictions_sha256": "de4b359b6713defca1181ab322b1a7f7e09582cebc2a0452d2d2d601cb25af8e",
+      "steps": 2
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-1202-continuous-choice-2",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T15:57:49.241353+00:00",
+  "submitted_ns": 1796227069241368850,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/continuous_ranking_cell.py",
+    "--out",
+    "runtime/continuous-ranking-cell-full",
+    "--shards",
+    "4",
+    "--shard",
+    "2",
+    "--workers",
+    "18",
+    "--adaptive",
+    "all"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 22,
+    "memory_gb": 75.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/adaptive_metric_data.py": "ec46350a017aed3352ed9de713b45f016f0530a29e19fc8f679fe2fb8a07b115",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/continuous-ranking-cell-contract.md": "cc4abc81e766e5e57006118174363f5e8256df78ad0b756fc09ef4d4211d2cbd",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_ranking_cell.py": "d6f0790796ab55205a4fa5f84d7f116c692caeda27b9cc48f023140feffde685",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

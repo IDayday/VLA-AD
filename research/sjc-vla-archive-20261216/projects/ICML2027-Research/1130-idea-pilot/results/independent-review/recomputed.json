@@ -1,0 +1,206 @@
+{
+  "symbolic": {
+    "families": {
+      "direct": {
+        "total": 276,
+        "true_hit": 74,
+        "proven_hit": 37,
+        "wrong": 0,
+        "opposed_witnesses": 130,
+        "true_clear": 202,
+        "proven_clear": 109
+      },
+      "retimed": {
+        "total": 414,
+        "true_hit": 51,
+        "proven_hit": 15,
+        "wrong": 0,
+        "true_clear": 363,
+        "opposed_witnesses": 93,
+        "proven_clear": 306
+      }
+    },
+    "pooled_reconstruction_count": 31,
+    "panel_reconstructions": {
+      "blind54": 28,
+      "crossing": 5
+    }
+  },
+  "natural": {
+    "train_probe_prevalences": [
+      0.375,
+      0.3854166666666667,
+      0.03125,
+      0.03125
+    ],
+    "sparse_paid_train_labels": 384,
+    "results": {
+      "all19": {
+        "four": {
+          "mean": 0.9868149279913986,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.9735988122847705,
+            0.9971677559912853
+          ]
+        },
+        "four_plus_cert": {
+          "mean": 0.9918654330419036,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.984039043858284,
+            0.9989495798319327
+          ]
+        },
+        "recipe_only": {
+          "mean": 0.9777890954361542,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.9536049836601305,
+            0.9926470588235292
+          ]
+        },
+        "four_plus_cert_minus_four": {
+          "mean": 0.005050505050505049,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.0,
+            0.013888888888888885
+          ],
+          "improved": 2,
+          "unchanged": 31,
+          "worse": 0
+        },
+        "four_plus_cert_minus_recipe": {
+          "mean": 0.01407633760574937,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            -0.0005652126441974653,
+            0.03682670126874279
+          ]
+        }
+      },
+      "native_and_retimed7": {
+        "four": {
+          "mean": 0.16666666666666666,
+          "scenes": 1,
+          "drives": 1,
+          "ci95": [
+            0.16666666666666666,
+            0.16666666666666666
+          ]
+        },
+        "four_plus_cert": {
+          "mean": 0.16666666666666666,
+          "scenes": 1,
+          "drives": 1,
+          "ci95": [
+            0.16666666666666666,
+            0.16666666666666666
+          ]
+        },
+        "recipe_only": {
+          "mean": 0.5,
+          "scenes": 1,
+          "drives": 1,
+          "ci95": [
+            0.5,
+            0.5
+          ]
+        },
+        "four_plus_cert_minus_four": {
+          "mean": 0.0,
+          "scenes": 1,
+          "drives": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "unchanged": 1,
+          "worse": 0
+        },
+        "four_plus_cert_minus_recipe": {
+          "mean": -0.33333333333333337,
+          "scenes": 1,
+          "drives": 1,
+          "ci95": [
+            -0.33333333333333337,
+            -0.33333333333333337
+          ]
+        }
+      },
+      "mixed12": {
+        "four": {
+          "mean": 0.9871900826446282,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.9717868338557994,
+            0.9984375
+          ]
+        },
+        "four_plus_cert": {
+          "mean": 0.9954545454545455,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.9879310344827585,
+            1.0
+          ]
+        },
+        "recipe_only": {
+          "mean": 0.9684573002754822,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.9259735987696514,
+            0.9907419590643273
+          ]
+        },
+        "four_plus_cert_minus_four": {
+          "mean": 0.008264462809917356,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.0,
+            0.022727272727272724
+          ],
+          "improved": 2,
+          "unchanged": 31,
+          "worse": 0
+        },
+        "four_plus_cert_minus_recipe": {
+          "mean": 0.02699724517906337,
+          "scenes": 33,
+          "drives": 24,
+          "ci95": [
+            0.0017857142857142952,
+            0.06979364326375702
+          ]
+        }
+      }
+    }
+  },
+  "native_single_bit": {
+    "inferred_true_failures": 13,
+    "inferred": 13,
+    "inferred_by_action": {
+      "native_il": 6,
+      "retimed_alpha_065": 2,
+      "native_rl": 5
+    },
+    "reference_failures": 29,
+    "transcript_replay": {
+      "independent_fixed": 83,
+      "shared_fixed": 80,
+      "independent_safe_first": 114,
+      "shared_safe_first": 107
+    }
+  }
+}

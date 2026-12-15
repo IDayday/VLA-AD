@@ -1,0 +1,118 @@
+{
+  "arms": [
+    "primary",
+    "control",
+    "native",
+    "repeat_native"
+  ],
+  "complete_episodes": 3488,
+  "controllers": [
+    "strict_upstream",
+    "corrected_heading_v1"
+  ],
+  "mean_hd": [
+    [
+      0.0958423769498459,
+      0.12144557627490722,
+      0.093754606627541,
+      0.09247013994114571
+    ],
+    [
+      0.22493872802666084,
+      0.23074335719511427,
+      0.16740094019567944,
+      0.16439133464408284
+    ]
+  ],
+  "paired": {
+    "primary_minus_control": {
+      "corrected_heading_v1": {
+        "blocks": 81,
+        "ci95": [
+          -0.01682884938367024,
+          0.004701569266466017
+        ],
+        "mean": -0.005804629168453142
+      },
+      "corrected_minus_strict": {
+        "blocks": 81,
+        "ci95": [
+          0.0034719610463738795,
+          0.03540693818765106
+        ],
+        "mean": 0.019798570156608214
+      },
+      "strict_upstream": {
+        "blocks": 81,
+        "ci95": [
+          -0.03895260667083564,
+          -0.012296136187620122
+        ],
+        "mean": -0.025603199325061353
+      }
+    },
+    "primary_minus_native": {
+      "corrected_heading_v1": {
+        "blocks": 81,
+        "ci95": [
+          0.03275351206472994,
+          0.08485533290546213
+        ],
+        "mean": 0.0575377878309814
+      },
+      "corrected_minus_strict": {
+        "blocks": 81,
+        "ci95": [
+          0.024179368836410236,
+          0.08696619105370501
+        ],
+        "mean": 0.05545001750867646
+      },
+      "strict_upstream": {
+        "blocks": 81,
+        "ci95": [
+          -0.021132336745251452,
+          0.02466973332909458
+        ],
+        "mean": 0.0020877703223049437
+      }
+    },
+    "primary_minus_repeat_native": {
+      "corrected_heading_v1": {
+        "blocks": 81,
+        "ci95": [
+          0.03530379038185277,
+          0.08789982242305938
+        ],
+        "mean": 0.06054739338257797
+      },
+      "corrected_minus_strict": {
+        "blocks": 81,
+        "ci95": [
+          0.02474278590798257,
+          0.09046459502715552
+        ],
+        "mean": 0.05717515637387781
+      },
+      "strict_upstream": {
+        "blocks": 81,
+        "ci95": [
+          -0.02054110180883931,
+          0.026369309152055858
+        ],
+        "mean": 0.003372237008700157
+      }
+    }
+  },
+  "paired_sha256": "b53af545e6d60b51a21d926567077d24395dee763712bec9633b33f11b67e4c8",
+  "reconstructions": 81,
+  "same_first_observation_all_eight": true,
+  "scenes": 436,
+  "status": "COMPLETE_MATCHED_S0_CONTROLLER_SENSITIVITY",
+  "summary_sha256": {
+    "corrected_heading_v1/control": "394cec0b27b4d4c9b29cae94ac574a3f21d060883b39a8d0408f0399e93f5d62",
+    "corrected_heading_v1/primary": "81e4a8464e4a0dc6fbe66c7a8adc5c08adda05e7fd09b7e5ba3a02820a9d862b",
+    "strict_upstream/control": "d606bafd59f3401290752e07d169713bdd7eab3387c07367659aa974fe42358b",
+    "strict_upstream/primary": "effca253992a38051560097dc50253c23c9c3400981cb4e1d1abb41410ee3370"
+  }
+}

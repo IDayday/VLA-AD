@@ -1,0 +1,355 @@
+{
+  "HUGSIM": {
+    "arm_means": {
+      "control": {
+        "c": 0.9553626256678517,
+        "dac": 0.7651179662309734,
+        "hdscore": 0.12144557627490722,
+        "nc": 0.4003665955071103,
+        "pdms": 0.2918632477637796,
+        "rc": 0.2893190456746011,
+        "ttc": 0.32121026643999556
+      },
+      "native": {
+        "c": 0.4601318982602741,
+        "dac": 0.7102910214616832,
+        "hdscore": 0.093754606627541,
+        "nc": 0.411454773831502,
+        "pdms": 0.24537391157889862,
+        "rc": 0.2630958153048488,
+        "ttc": 0.3364894478322876
+      },
+      "primary": {
+        "c": 0.9472540264930368,
+        "dac": 0.7467972796755902,
+        "hdscore": 0.0958423769498459,
+        "nc": 0.3771173417942976,
+        "pdms": 0.2701177163825134,
+        "rc": 0.25874298416627534,
+        "ttc": 0.3033467026892386
+      },
+      "repeat_native": {
+        "c": 0.46521640114252105,
+        "dac": 0.7096368496461146,
+        "hdscore": 0.09247013994114571,
+        "nc": 0.41568202416878863,
+        "pdms": 0.24806236938945697,
+        "rc": 0.26103071684063,
+        "ttc": 0.3397819802169684
+      }
+    },
+    "native_run_sha256": [
+      "effca253992a38051560097dc50253c23c9c3400981cb4e1d1abb41410ee3370",
+      "d606bafd59f3401290752e07d169713bdd7eab3387c07367659aa974fe42358b"
+    ],
+    "per_episode_max_product_error": 0.0,
+    "primary_minus": {
+      "control": {
+        "pdms_contribution": {
+          "blocks": 81,
+          "ci95": [
+            -0.01817028480597236,
+            -0.004122625658660734
+          ],
+          "mean": -0.01118676792432266
+        },
+        "route_completion_contribution": {
+          "blocks": 81,
+          "ci95": [
+            -0.02249236009234828,
+            -0.006556508823649177
+          ],
+          "mean": -0.014416431400738691
+        },
+        "total_hd_difference": {
+          "blocks": 81,
+          "ci95": [
+            -0.03895260667083564,
+            -0.012296136187620122
+          ],
+          "mean": -0.025603199325061353
+        }
+      },
+      "native": {
+        "pdms_contribution": {
+          "blocks": 81,
+          "ci95": [
+            -0.009031402267738407,
+            0.016546645158044177
+          ],
+          "mean": 0.004009423337669356
+        },
+        "route_completion_contribution": {
+          "blocks": 81,
+          "ci95": [
+            -0.013789724981605484,
+            0.010232390489798057
+          ],
+          "mean": -0.0019216530153644124
+        },
+        "total_hd_difference": {
+          "blocks": 81,
+          "ci95": [
+            -0.021132336745251452,
+            0.02466973332909458
+          ],
+          "mean": 0.0020877703223049437
+        }
+      }
+    },
+    "reconstructions": 81,
+    "scenarios": 436
+  },
+  "NAVTEST": {
+    "v1": {
+      "arms": {
+        "control": "matched-control-s2",
+        "native": "public-il",
+        "primary": "primary-s2"
+      },
+      "official_sha256": "47c2d1b2e1fd194151d558c74df056fec09b552caae64d243a47fa4ad9845635",
+      "primary_minus": {
+        "control": {
+          "cells": {
+            "positive_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  -0.19314300638988188,
+                  -0.017748991476238894
+                ],
+                "mean": -0.09913998983826625
+              },
+              "scenes": 11353
+            },
+            "positive_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.4522207536828766,
+                  0.8709301690736958
+                ],
+                "mean": 0.669081157339638
+              },
+              "scenes": 90
+            },
+            "zero_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  -0.3542874943356112,
+                  -0.1858178808283804
+                ],
+                "mean": -0.26449352859286157
+              },
+              "scenes": 44
+            },
+            "zero_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "scenes": 659
+            }
+          },
+          "total_pp": {
+            "blocks": 44,
+            "ci95": [
+              0.03302116139224798,
+              0.5364714310030743
+            ],
+            "mean": 0.3054476389085102
+          }
+        },
+        "native": {
+          "cells": {
+            "positive_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.4783265032552639,
+                  0.9148284581688051
+                ],
+                "mean": 0.7144722072363834
+              },
+              "scenes": 10869
+            },
+            "positive_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  3.465448717094059,
+                  5.137132664883903
+                ],
+                "mean": 4.29839123745624
+              },
+              "scenes": 574
+            },
+            "zero_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  -3.679317106748231,
+                  -2.3150936241370705
+                ],
+                "mean": -2.954712963206702
+              },
+              "scenes": 408
+            },
+            "zero_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "scenes": 295
+            }
+          },
+          "total_pp": {
+            "blocks": 44,
+            "ci95": [
+              1.0881360697137288,
+              3.000420076089111
+            ],
+            "mean": 2.0581504814859217
+          }
+        }
+      },
+      "scenes": 12146
+    },
+    "v2": {
+      "arms": {
+        "control": "matched-control-s2",
+        "native": "public-il",
+        "primary": "primary-s2"
+      },
+      "official_sha256": "899332292f309c3b329703511aca47ad5b116210159a5286701e25c18f031f8c",
+      "primary_minus": {
+        "control": {
+          "cells": {
+            "positive_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  -0.08298090510977668,
+                  0.008667838428950171
+                ],
+                "mean": -0.03579765781786623
+              },
+              "scenes": 11294
+            },
+            "positive_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.4561923778733193,
+                  0.8646163323973771
+                ],
+                "mean": 0.6663008607671336
+              },
+              "scenes": 90
+            },
+            "zero_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  -0.4849778980384477,
+                  -0.26722106201284973
+                ],
+                "mean": -0.36687606517982263
+              },
+              "scenes": 50
+            },
+            "zero_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "scenes": 712
+            }
+          },
+          "total_pp": {
+            "blocks": 44,
+            "ci95": [
+              0.02707016209791656,
+              0.4675271937704615
+            ],
+            "mean": 0.2636271377694447
+          }
+        },
+        "native": {
+          "cells": {
+            "positive_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.5692856898818657,
+                  0.8546453127008088
+                ],
+                "mean": 0.7116729622953362
+              },
+              "scenes": 10794
+            },
+            "positive_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  3.6287547824433743,
+                  5.301754652322257
+                ],
+                "mean": 4.465953450036587
+              },
+              "scenes": 590
+            },
+            "zero_vs_positive": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  -4.021456890357289,
+                  -2.663356922924655
+                ],
+                "mean": -3.303168156668874
+              },
+              "scenes": 442
+            },
+            "zero_vs_zero": {
+              "full_denominator_contribution_pp": {
+                "blocks": 44,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "scenes": 320
+            }
+          },
+          "total_pp": {
+            "blocks": 44,
+            "ci95": [
+              0.9312240286694468,
+              2.785937529253997
+            ],
+            "mean": 1.874458255663049
+          }
+        }
+      },
+      "scenes": 12146
+    }
+  },
+  "bootstrap_draws": 5000,
+  "contract_sha256": "980a6bf5a53bd14863697c214bbab08005894009543fdfeee4b4305e5d2260dc",
+  "source_sha256": "f75d54bf54549dfad24527dbf6639f8dea27b1e9caf7ed64ecd975b32115574c",
+  "status": "accepted_frozen_official_score_accounting"
+}

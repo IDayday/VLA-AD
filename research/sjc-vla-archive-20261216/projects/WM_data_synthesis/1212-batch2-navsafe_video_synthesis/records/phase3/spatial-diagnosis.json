@@ -1,0 +1,80 @@
+{
+  "overall": {
+    "total": 280,
+    "valid": 273,
+    "status": {
+      "matched": 273,
+      "warmup_mismatch": 1,
+      "unmatched_progress": 6
+    },
+    "median_final_absolute_lateral_m": 1.4555745799535336,
+    "drift_08m_1s_before_end": 189,
+    "smaller_net_heading_change_gt15": 57
+  },
+  "by_reason": {
+    "contact_not_at_fault": {
+      "total": 16,
+      "valid": 16,
+      "status": {
+        "matched": 16
+      },
+      "median_final_absolute_lateral_m": 0.318160285465122,
+      "drift_08m_1s_before_end": 5,
+      "smaller_net_heading_change_gt15": 3
+    },
+    "budget_expired": {
+      "total": 2,
+      "valid": 0,
+      "status": {
+        "unmatched_progress": 2
+      },
+      "median_final_absolute_lateral_m": null,
+      "drift_08m_1s_before_end": 0,
+      "smaller_net_heading_change_gt15": 0
+    },
+    "off_drivable": {
+      "total": 106,
+      "valid": 104,
+      "status": {
+        "matched": 104,
+        "unmatched_progress": 2
+      },
+      "median_final_absolute_lateral_m": 2.017825968528902,
+      "drift_08m_1s_before_end": 77,
+      "smaller_net_heading_change_gt15": 39
+    },
+    "goal_reached": {
+      "total": 103,
+      "valid": 103,
+      "status": {
+        "matched": 103
+      },
+      "median_final_absolute_lateral_m": 1.145175651221292,
+      "drift_08m_1s_before_end": 74,
+      "smaller_net_heading_change_gt15": 1
+    },
+    "contact_at_fault": {
+      "total": 53,
+      "valid": 50,
+      "status": {
+        "matched": 50,
+        "warmup_mismatch": 1,
+        "unmatched_progress": 2
+      },
+      "median_final_absolute_lateral_m": 1.306470550386259,
+      "drift_08m_1s_before_end": 33,
+      "smaller_net_heading_change_gt15": 14
+    }
+  },
+  "c2": {
+    "total": 10,
+    "valid": 10,
+    "status": {
+      "matched": 10
+    },
+    "median_final_absolute_lateral_m": 1.492060395163563,
+    "drift_08m_1s_before_end": 7,
+    "smaller_net_heading_change_gt15": 6
+  },
+  "caveat": "Diagnostic only. Matched distance from handoff, not matched time or a required trajectory. Deviations can be intentional. Only grouped aggregate findings may guide data design."
+}

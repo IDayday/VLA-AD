@@ -1,0 +1,196 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-04T05:26:17.052236+00:00",
+  "benchmarks": {
+    "NAVTEST PDMS": {
+      "primary": true,
+      "threshold": 93.0,
+      "operator": ">=",
+      "fallback": 92.3,
+      "observed_max_by_input": {
+        "frozen current-observation policies": {
+          "score": 91.12653265519968,
+          "family": "scale-native-full-v1",
+          "policy": "scaled-v1-ensemble",
+          "source": "results/scale-native-full-v1/TEST/summary.json",
+          "information": "single observation"
+        },
+        "four raw sensor snapshots": {
+          "score": 90.64800454379251,
+          "family": "credit-history-v1",
+          "policy": "hcredit-slot-ensemble-b00050",
+          "source": "results/credit-history-v1/TEST/summary.json",
+          "information": "four raw sensor snapshots"
+        },
+        "persistent previous decisions": {
+          "score": 90.75288189335105,
+          "family": "augmented-memory-full-v1",
+          "policy": "am-noec-synthetic_both-online",
+          "source": "results/augmented-memory-full-v1/TEST/summary.json",
+          "information": "persistent branch-local decision memory"
+        },
+        "official independent requests": {
+          "score": 90.83605577385312,
+          "family": "augmented-memory-full-v1",
+          "policy": "am-noec-synthetic_both-none",
+          "source": "results/augmented-memory-full-v1/TEST/summary.json",
+          "information": "official AgentInput, independent request"
+        }
+      },
+      "protocols_reaching_preferred": [],
+      "score_units": "0 to 100 points",
+      "source": "f5f9404edc6a04150ca453207e9e3020bc4eae9ffeb13d4dcf60575325c7dda0"
+    },
+    "NAVTEST single-stage ePDMS": {
+      "primary": true,
+      "threshold": 90.7,
+      "operator": ">=",
+      "fallback": 90.1,
+      "observed_max_by_input": {
+        "frozen current-observation policies": {
+          "score": 90.25268047114747,
+          "family": "scale-native-full-v1",
+          "policy": "scaled-joint-ensemble",
+          "source": "results/scale-native-full-v1/TEST/summary.json",
+          "information": "single observation"
+        },
+        "four raw sensor snapshots": {
+          "score": 90.47881534978053,
+          "family": "credit-history-v1",
+          "policy": "hcredit-slot-s1204-b00100",
+          "source": "results/credit-history-v1/TEST/summary.json",
+          "information": "four raw sensor snapshots"
+        },
+        "persistent previous decisions": {
+          "score": 90.99986255786277,
+          "family": "metric-first-history-v1",
+          "policy": "online-metric-first",
+          "source": "results/metric-first-history-v1/TEST/summary.json",
+          "information": "persistent branch-local decision memory"
+        },
+        "official independent requests": {
+          "score": 90.56798007108127,
+          "family": "metric-first-history-v1",
+          "policy": "request-metric-first",
+          "source": "results/metric-first-history-v1/TEST/summary.json",
+          "information": "official AgentInput, independent request"
+        }
+      },
+      "protocols_reaching_preferred": [
+        "persistent previous decisions"
+      ],
+      "score_units": "0 to 100 points",
+      "source": "f5f9404edc6a04150ca453207e9e3020bc4eae9ffeb13d4dcf60575325c7dda0"
+    },
+    "NavHard two-stage ePDMS": {
+      "primary": true,
+      "threshold": 45.0,
+      "operator": ">=",
+      "fallback": null,
+      "observed_max_by_input": {
+        "frozen current-observation policies": {
+          "score": 44.352002536302074,
+          "family": "spatial-synthetic-full-v1",
+          "policy": "psyn-noec-synthetic_both-s1204",
+          "source": "results/spatial-synthetic-full-v1/NAVHARD/summary.json",
+          "information": "single observation"
+        },
+        "four raw sensor snapshots": {
+          "score": 42.10075505650763,
+          "family": "fixed inertial reranking",
+          "policy": "history-previous-vla",
+          "source": "evidence/credit_inertia/opened-NAVHARD.json",
+          "information": "four raw sensor snapshots"
+        },
+        "persistent previous decisions": {
+          "score": 47.28302296816615,
+          "family": "augmented-memory-full-v1",
+          "policy": "am-joint-synthetic_both-online",
+          "source": "results/augmented-memory-full-v1/NAVHARD/summary.json",
+          "information": "persistent branch-local decision memory"
+        },
+        "official independent requests": {
+          "score": 45.04147521499707,
+          "family": "augmented-memory-full-v1",
+          "policy": "am-joint-synthetic_both-request",
+          "source": "results/augmented-memory-full-v1/NAVHARD/summary.json",
+          "information": "official AgentInput, independent request"
+        }
+      },
+      "protocols_reaching_preferred": [
+        "persistent previous decisions",
+        "official independent requests"
+      ],
+      "score_units": "0 to 100 points",
+      "source": "f5f9404edc6a04150ca453207e9e3020bc4eae9ffeb13d4dcf60575325c7dda0"
+    },
+    "HUGSIM HD-Score": {
+      "primary": true,
+      "score_units": "0 to 1",
+      "threshold": 0.45,
+      "operator": ">",
+      "required_gain_over_own_baseline": 0.02,
+      "status": "FULL_NATIVE_RELEASE",
+      "method": "frozen executed-topk three-seed front head",
+      "score": 0.2817056919169696,
+      "baseline": 0.16842698058891312,
+      "difference": 0.11327871132805648,
+      "paired_ci95": [
+        0.08979494069915195,
+        0.13953739487590752
+      ],
+      "passes": false,
+      "source": "evidence/zero_wave/hug-opened.json",
+      "source_sha256": "1926e485a4a9271bd5c1abe44f7ce383608b477e274d3a3b6a11a213a28385e0",
+      "paired_episodes": 2180,
+      "configurations": 436,
+      "independent_reconstructions": 81,
+      "four_frame_spatial": {
+        "baseline": 0.2509879928361576,
+        "score": 0.24840154313106597,
+        "difference": -0.0025864497050922886,
+        "ci95": [
+          -0.010199398357531773,
+          0.005897152759843468
+        ],
+        "pairs": 2180,
+        "source": "evidence/resume-1204/transfer-audit/hug-spatial-release.json"
+      }
+    },
+    "NavSafe-∞ Driving Score": {
+      "primary": true,
+      "score_units": "benchmark points",
+      "threshold": 50.0,
+      "operator": ">",
+      "required_gain_over_own_baseline": 3.0,
+      "status": "NO_NATIVE_RENDERER_ACCEPTANCE",
+      "evidence": "notes/zero_navsafe-handoff.md"
+    },
+    "AlpaSim scene score": {
+      "primary": false,
+      "threshold_non_alpamayo": 0.6,
+      "threshold_alpamayo": 0.9,
+      "operator": ">=",
+      "scenarios": 875,
+      "original_episodes": 5250,
+      "status": "FULL_NATIVE_RELEASE",
+      "source": "evidence/resume-1204/transfer-audit/alpa-opened.json",
+      "method": "early frozen executed-topk K64",
+      "score": 0.2713080410348436,
+      "baseline": 0.3708695327098828,
+      "difference": -0.09956149167503857,
+      "paired_ci95": [
+        -0.1252111120079932,
+        -0.07424599593263395
+      ],
+      "passes": false,
+      "source_paired": "evidence/resume-1204/transfer-audit/alpa-paired.json",
+      "seeds": [
+        20261121,
+        20261122,
+        20261123
+      ]
+    }
+  },
+  "interpretation": "Maxima describe available runs and do not select a deployable model. Protocols and release times are retained. The fallback is conditional; receiving formal native scores does not by itself demonstrate a new academic contribution."
+}

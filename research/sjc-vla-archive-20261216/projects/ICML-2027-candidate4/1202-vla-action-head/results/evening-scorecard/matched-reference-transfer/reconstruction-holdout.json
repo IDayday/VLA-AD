@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "outside_both_explicit_panels": {
+      "by_source": {
+        "kitti360": 61,
+        "nuscenes": 30,
+        "pandaset": 23,
+        "waymo": 49
+      },
+      "ci95": [
+        0.009949079723587979,
+        0.11586435264095016
+      ],
+      "difference": 0.06543515250158631,
+      "episodes": 163,
+      "mixed": 0.40800451569823154,
+      "pure": 0.3425693631966452,
+      "reconstructions": 33,
+      "removed_reconstructions": 48
+    },
+    "outside_the_32_reference_reconstructions": {
+      "by_source": {
+        "kitti360": 78,
+        "nuscenes": 49,
+        "pandaset": 58,
+        "waymo": 68
+      },
+      "ci95": [
+        0.03695962423887278,
+        0.11047265955733343
+      ],
+      "difference": 0.07584702400108462,
+      "episodes": 253,
+      "mixed": 0.4206072655566752,
+      "pure": 0.34476024155559054,
+      "reconstructions": 49,
+      "removed_reconstructions": 32
+    }
+  },
+  "native_ledger_sha256": {
+    "anchor-bc-mean-joint-a33": "853d4566bccb1defae481209b68bc4ddccbec18b47028b0fba602251ec5757b6",
+    "anchor-bc-mean-pure-control": "f54aae9b84e41f2c74633d51b53003c1edb91cbf8559455964af367327cc5f2c"
+  },
+  "panels": {
+    "four_first_readouts": "ba114a115147017e7ce8a7a5a3023265c95d9171fb8363467df8dcef2e45490a",
+    "two_references": "2b5d15af339db8bba1376db00be5da5c8e7d0b7db035aeaa0d56b3fb100bff7a"
+  },
+  "scope": "Post-hoc removal of entire reconstructions from the two explicit HUGSIM search panels. Other earlier full-suite observations informed study development."
+}

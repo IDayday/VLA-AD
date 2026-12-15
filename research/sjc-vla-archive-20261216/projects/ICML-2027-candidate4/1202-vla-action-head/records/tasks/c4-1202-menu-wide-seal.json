@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "c4-1202-menu-wide-seal",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T18:15:29.291088+00:00",
+  "submitted_ns": 1796235329291104081,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/cross_menu_expand.py",
+    "seal",
+    "--root",
+    "runtime/cross-menu-expand2048"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 6,
+    "memory_gb": 48.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-menu-wide-part0",
+    "c4-1202-menu-wide-part1",
+    "c4-1202-menu-wide-part2",
+    "c4-1202-menu-wide-part3"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_expand.py": "373fbe4e4d38cecf97bd0df7626a2c8bbaa7d6787c10e904c8aea47d1f798baf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_solve.py": "35c86af793e0b052eab276d3f50e23f060ecd8641d7eac5181a8e667b5b7e99c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/cross-menu-expand2048/PLAN.json": "7e9d92ab2cd31b30ee5c5beebeaf2dba829010dba820559d62b9e9837879fc13",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/cross-menu-contract.md": "e5f6324a8b080be1450e297f113b9e9a40ed9433f31a4ef683fb0a7dd3b5da3e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_audit.py": "70d659a03ef4c4be77f925542f543dc3ad33a91f00b930111993f389e50d5280",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/cross_menu_data.py": "1d91594f32412f3b87659d7fbb7c4f5dc14378cbf112c82102a2d14f0124ea3e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

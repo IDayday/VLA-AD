@@ -1,0 +1,62 @@
+{
+  "as_of_utc": "2026-12-07T05:14:05.151565+00:00",
+  "groups": {
+    "1": {
+      "task": "loopvla-b1-train-g1-e002",
+      "node": "dlcxixhcbhkobgqd-master-0",
+      "optimizer_updates_logged": 74,
+      "last_training_log": "{'loss': '0.2688', 'grad_norm': '0.1117', 'learning_rate': '9.733e-06', 'expert_diffusion': '0.2688', 'epoch': '0.05622'}"
+    },
+    "2": {
+      "task": "loopvla-b1-train-g2-e002",
+      "node": "dlc11yqzgrwk2fdt-master-0",
+      "optimizer_updates_logged": 28,
+      "last_training_log": "{'loss': '0.5296', 'grad_norm': '2.287', 'learning_rate': '9e-07', 'expert_diffusion': '0.5296', 'epoch': '0.02127'}"
+    },
+    "3": {
+      "task": "loopvla-b1-train-g3-e002",
+      "node": "dlcjguzuzzb9f98u-master-0",
+      "optimizer_updates_logged": 0,
+      "last_training_log": null
+    },
+    "4": {
+      "task": "loopvla-b1-train-g4-e002",
+      "node": null,
+      "optimizer_updates_logged": 0,
+      "last_training_log": null
+    }
+  },
+  "evaluation_smoke": {
+    "identity": {
+      "sample_count": 512,
+      "group": 3,
+      "epoch": 0.0,
+      "optimizer_step": 5268,
+      "checkpoint": "/mnt/workspace/Alpamayo/1127-batch4-edge-navsim-posttraining/runs/g2-through-epoch-006/checkpoint-5268",
+      "split": "TUNE",
+      "seed": 20261121,
+      "candidates": 1,
+      "observation_sha": "1b44ae1719d0e093e57d330620f65c631d19368bc521d288759874088dc7da49"
+    },
+    "v1": {
+      "split": "TUNE",
+      "metric": "PDMS",
+      "coverage": 512,
+      "seed": 20261121,
+      "value": 89.50727335552291
+    },
+    "v2": {
+      "split": "TUNE",
+      "metric": "ePDMS",
+      "coverage": 512,
+      "seed": 20261121,
+      "value": 89.71640113470963
+    },
+    "seconds": 419.9093518257141,
+    "observed_scoring_overlap": false,
+    "gpu_processes_per_card": 4,
+    "cpu_scorers_total": 32
+  },
+  "old_queue_workers": "STOPPED",
+  "main_idle_fill_enabled": true
+}

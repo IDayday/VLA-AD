@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "c4-1202-heldout-action-blind",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T15:20:14.599472+00:00",
+  "submitted_ns": 1796224814599486510,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/heldout_action.py",
+    "predict",
+    "--geometry",
+    "runtime/heldout_action_full_geometry",
+    "--out",
+    "runtime/heldout_action_full_blind",
+    "--workers",
+    "8"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 12,
+    "memory_gb": 60.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-heldout-action-prepare"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/heldout_action.py": "f0dcb2686e15178959b803d97cd7d3a161db82b6d84687ba73efd761501c65ca",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_loss.py": "a405ff588256c7c8779801b4b2d7742bf116698df4814ab8abea70f9c3d2da2c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

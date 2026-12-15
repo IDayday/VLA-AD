@@ -1,0 +1,13 @@
+\section{Alternative realized policy histories}\label{app:attainable}
+Let $b_j$ be the base decision and $F_j$ the frozen transition. Over a given recorded chain the attainable commands after any legal start through $j$ are
+$R_j=\{b_j\}\cup F_j(R_{j-1})$ with $R_0=\{b_0\}$. Each element is realized by starting the planner at a real tick and following its ordinary policy. To exclude resets inside the latest three edges, propagate $R_{t-3}$ through $F_{t-2},F_{t-1},F_t$ without adding new starts. Strictly earlier starts additionally exclude a new start at $t-3$. We compared the recurrence with explicitly running every start through its suffix and reproduced the actual published online choices for the original starts. Distinct four-second trajectories differ in position or wrapped heading by more than $10^{-6}$ at a returned sample.
+
+\begin{table}[ht]\centering\small
+\caption{Windows with two different reachable trajectories and source recordings containing such windows. The second and third columns allow a start on the earliest visible tick. The last column gives the median maximum four-second separation among the resulting ambiguous windows.}\label{tab:attainable}
+\begin{tabular}{lrrrr}\toprule & Start at or before first frame & Recordings & Both starts strictly earlier & Median (m)\\\midrule
+\input{attainable-table-rows}
+\end{tabular}\end{table}
+
+On the public planner, 68/6,700 retrospectively matched windows have two physically distinct endpoints reachable from observed starts. A singleton obtained after all 64 initial actions were allowed is sufficient for any admissible start. Multiple hypothetical actions alone cannot establish that two histories occur. Nor does a unique endpoint among our admissible starts establish invariance to other commands, arbitrary memory corruption or different sensed scenes. The frequencies in Table~\ref{tab:attainable} are counts of windows admitting a pair. They do not assign probabilities to service restarts.
+
+For each VLA population and strength we chose the lower median of the per-window maximum separations, with the target token as a deterministic tie breaker. We executed both histories from the raw official requests. All 116 calls across 12 chronological paths agreed with their independently scored emissions, and both runs gave different final commands in all six comparisons. The two runs in Figure~\ref{fig:reachable} started 8 and 3 seconds before the final request.

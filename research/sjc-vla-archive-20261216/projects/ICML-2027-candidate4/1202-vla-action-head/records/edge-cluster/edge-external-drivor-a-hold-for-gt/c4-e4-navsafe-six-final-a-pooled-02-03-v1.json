@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "c4-e4-navsafe-six-final-a-pooled-02-03-v1",
+  "group": "c4-vla1202-edge",
+  "priority": -20,
+  "submitted": "2026-12-06T07:28:59.253173+00:00",
+  "submitted_ns": 1796542139253189146,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlch36bkb1sl1c3u",
+    "--",
+    "{python}",
+    "-B",
+    "src/edge_external/six_final_a_navsafe.py",
+    "balanced",
+    "balanced-shard-02-v1",
+    "--shard",
+    "2"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 420.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-navsafe-six-final-a-gate-v1"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/dsw-exact-complete.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/A-eligible.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/actor.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/freeze.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/schedule.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/shared-schedule.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/matched-gate/complete.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/start-full-after-no-alternate.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_scene.py": "4ed5990a9ba04ec9b8281ea6441380a5aa75452e9a00450e9d99b94cf2a97c72",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/local_c4_entry.py": "e08918324463db0da9ecb1a894926dc113afc4990132fcf512d5c2ecf63f61bf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/six_final_a_navsafe.py": "93d9d06c4f07a751496785c6f02c34db0dbef697f8fc4c75e9583db1603b9f19",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_runner.py": "83e73c0fcdd94a52f73506aab0240d1393e3cf424f94ae318f6103e87d20d99c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-six/predict.py": "976d7f6cbc583e6e3376c9583524a510357d367cc4a055ee8c22d99a0592c37c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/navhard_six_drivor_actor.py": "6edd7e15eaf262897fe13e885c5aa9e8e4defc268f5d83857fce45273efa061e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_balanced.py": "62d178dbcbd8924008181cad6a4dc36c5c64dfe9078d8aef5a588bcd434e66be",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/policy.py": "12ba335d7f03ae8b5ea190aaeaed2ecc11ca1da7f66512906b2db9704b63ed29",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/actor_extension.py": "bfb720ef1de42d5852b99ce70df3890c709e169bb6836c99085e138a095b5041",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_policy_server.py": "43dcc1863a9c71335e8c801b6fc08e939e591af6e0e0fcc7854011d1d7f5cfee",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/edge-external-six-final-a-navsafe.md": "313d092be580a2d17f38a20835582492cb6f1234d40108f8b232333a2cab8d82",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/six_final_a_navsafe_scene.py": "a4057c7ef4e0705407abca1c28fdb1a15ec17e4a46694fb2a6bd9995702c31b8",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_hard_reference.py": "4752ac074651ab73dd99194233b71256dd0e9c8b3016acd1cf8aa290a7fa5b25",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe.sh": "5a3d58c895e3fe957e7860c2a7a0e2546741fab3decb3a9fb6459cac95f1a309",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/gtrs_teacher_navsafe.py": "c7209d652e78d144d786ebf484f62c20fddea0c360a21f4cc9e6af7e245037c9",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_expert_comparison.py": "c1e50428268ea5989bbea834513ba55460b27280060d0d79d7002b5543cc2205",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/navhard-six-drivor/policies/v1-e25-a17.json": "a66141629fb62b4eb894ce76737a1f0ba70eab8603e6aec009d6641be0015cce",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_policy_python.sh": "af78da6b3e4f382d9b6963e795ed69621fa7520f25661b0de372605102b52cd3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/bc_final_navsafe.py": "2f6672c1ca0259fa99f6f4693facb50d8d70457312a4a858d4ee1a3abebc9863",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/six_final_a_navsafe.sh": "7f286fa2afd461b6b249e509232105b7beaa42c43e965d6bf7955d941dbde996",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/source_clearance_screen.py": "143cf6215381f46d576e206187539ce0ac8c27f2751cb2d7b8c37d6bc3c9efc2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-six/models.json": "28794a6313a12ab35e20457db076d019d7c3cb21eed5d941ea9b79125e4b80fd"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

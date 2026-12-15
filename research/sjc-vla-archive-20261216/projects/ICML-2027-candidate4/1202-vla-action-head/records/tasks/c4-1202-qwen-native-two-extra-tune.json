@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "c4-1202-qwen-native-two-extra-tune",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T19:49:57.223363+00:00",
+  "submitted_ns": 1796240997223379352,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "bash",
+    "-eu",
+    "-c",
+    "\"$1\" -B src/qwen_native_train16.py audit-extra && \"$1\" -B src/score_grid.py --grid config/qwen-native-tiles-extra-seeds.json --runs runtime/qwen_native_tiles_extra_seeds --output results/qwen-native-tune-extra-seeds --workers 30 && exec \"$1\" -B src/qwen_native_train16.py audit-extra-score",
+    "audit",
+    "{python}"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 66,
+    "memory_gb": 260.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-qwen-native-confirm-16n"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_grid.py": "8f59f3f15f60b942f22826ee73762ff75bfbf9e89db455f4267bb57f4c0d3715",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/qwen-native-tiles-extra-seeds.json": "b95fd1eeb38fefeddd238547c22a6c1fbb1e868d78d477f9d9ac169d2475bb16",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/qwen_native_extra_seeds.md": "111ef75a9f941f2325e1b67e16be7d665630a2cfe82f33db187c412d7791a818",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_grid.py": "668190cab7edebc41fccc50ea1c6dfd5136ccd0e82b7d6792c38f82d856faae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_native_train16.py": "73d48fa00265ed137de4cc48dea4014d560d3a960d763c9ee8fdb5a9bc7a70b5"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

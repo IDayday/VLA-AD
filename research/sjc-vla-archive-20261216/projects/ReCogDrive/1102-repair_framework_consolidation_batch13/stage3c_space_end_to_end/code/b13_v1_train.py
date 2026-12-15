@@ -1,0 +1,53 @@
+"""Matched DIRECT3 vs TWO_TO_THREE from native G; checkpoint/recovery inside batch13 only."""
+from b13_common import *
+import argparse,math
+def main(a):
+ cfg=read(a.config);environment('v1_train/'+cfg['name']+'/'+a.scope+'/'+str(a.rank));check_code()
+ import torch,numpy as np,torch.distributed as dist
+ from torch.nn.parallel import DistributedDataParallel as DDP
+ from concurrent.futures import ThreadPoolExecutor
+ from b13_v1_core import Data,make_model
+ run=Path(cfg.get('workflow_root',ROOT/'stage1_workflow'))/'runs'/cfg['name']/a.scope
+ if (run/'COMPLETE.json').exists():assert read(run/'COMPLETE.json')['status']=='COMPLETE_B13_CORE_COURSE';return
+ torch.cuda.set_device(0);torch.set_num_threads(1);torch.manual_seed(cfg['seed']);data=Data(cfg);model=make_model(cfg).cuda();run.mkdir(parents=True,exist_ok=True)
+ if a.world>1:dist.init_process_group('nccl',rank=a.rank,world_size=a.world)
+ ddp=DDP(model,device_ids=[0],broadcast_buffers=False) if a.world>1 else model;params=[p for p in model.bridge.parameters() if p.requires_grad];optimizer=None
+ def save(path,payload):
+  assert not path.exists();tmp=path.with_suffix('.tmp');torch.save(payload,tmp);os.link(tmp,path);tmp.unlink()
+ latest=max([0]+[n for n in range(1,5) if (run/f'epoch{n}/COMPLETE.json').exists()])
+ if latest:
+  saved=torch.load(run/f'epoch{latest}/weights.pt',map_location='cuda',weights_only=False);model.bridge.load_state_dict(saved['bridge'])
+ for epoch in range(1,5):
+  calls=3 if cfg['course']=='DIRECT3' or epoch>2 else 2;model.set_calls(calls);calls=model.calls
+  if epoch in (1,3):optimizer=torch.optim.AdamW(params,lr=cfg['learning_rate'],weight_decay=.0001)
+  if epoch<=latest:
+   if epoch==latest and latest not in (2,4):optimizer.load_state_dict(saved['optimizer'])
+   continue
+  folder=run/f'epoch{epoch}';folder.mkdir(parents=True,exist_ok=True);before=model.frozen_hash();order=np.random.default_rng(cfg['seed']+epoch).permutation(data.ids);batch=cfg['global_batch'];order=order[:a.steps*batch] if a.steps else order;chunks=[order[j:j+batch] for j in range(0,len(order),batch)];start=time.monotonic();trace=[]
+  def fetch(ids):
+   n=math.ceil(len(ids)/a.world)*a.world;local=np.r_[ids,np.repeat(ids[0],n-len(ids))][a.rank::a.world];valid=np.arange(len(local))*a.world+a.rank<len(ids);return local,valid,{k:v.pin_memory() for k,v in data.batch(local).items()}
+  with ThreadPoolExecutor(1) as pool:
+   pending=pool.submit(fetch,chunks[0])
+   for step,ids in enumerate(chunks):
+    local,valid,e=pending.result()
+    if step+1<len(chunks):pending=pool.submit(fetch,chunks[step+1])
+    e={k:v.cuda(non_blocking=True) for k,v in e.items()};optimizer.zero_grad(set_to_none=True);o=ddp(e);loss=16*(o['endpoints'][:,:,-1]-e['target']).square().mean((1,2,3));weight=torch.tensor(valid,device='cuda');(loss*weight*a.world/len(ids)).sum().backward();grad=torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=True)
+    position=((epoch-1)%2)*math.ceil(len(data.ids)/batch)+step;total=2*math.ceil(len(data.ids)/batch);lr=cfg['learning_rate']*(.1+.9*.5*(1+math.cos(math.pi*position/total)))
+    for group in optimizer.param_groups:group['lr']=lr
+    optimizer.step()
+    if step==0:atomic(folder/f'rank{a.rank:02d}_EXPOSURE.json',dict(indices=local.tolist(),valid=valid.tolist(),calls=calls,epoch=epoch),True)
+    if a.rank==0 and (step==0 or (step+1)%20==0):
+     v=dict(time=stamp(),epoch=epoch,calls=calls,step=step+1,total=len(chunks),loss=float(loss.mean()),gradient=float(grad),learning_rate=lr,seconds=time.monotonic()-start);trace.append(v);atomic(folder/'LIVE.json',v)
+  assert model.frozen_hash()==before
+  digest=hashlib.sha256()
+  for k,v in sorted(model.bridge.state_dict().items()):digest.update(k.encode());digest.update(v.detach().cpu().numpy().tobytes())
+  atomic(folder/f'rank{a.rank:02d}_FINAL.json',dict(status='COMPLETE_B13_CORE_RANK',time=stamp(),weights_sha256=digest.hexdigest(),frozen_hash=before,exposed=len(order)),True)
+  if a.world>1:dist.barrier()
+  if a.rank==0:
+   assert len({read(folder/f'rank{r:02d}_FINAL.json')['weights_sha256'] for r in range(a.world)})==1
+   save(folder/'weights.pt',dict(bridge={k:v.detach().cpu() for k,v in model.bridge.state_dict().items()},optimizer=optimizer.state_dict(),config=cfg,epoch=epoch));atomic(folder/'COMPLETE.json',dict(status='COMPLETE_B13_CORE_EPOCH',time=stamp(),epoch=epoch,calls=calls,exposed=len(order),trace=trace,weights=ref(folder/'weights.pt'),engineering_only=bool(a.steps)),True)
+  if a.world>1:dist.barrier()
+ if a.rank==0:atomic(run/'COMPLETE.json',dict(status='COMPLETE_B13_CORE_COURSE',time=stamp(),course=cfg['course'],epochs=4,engineering_only=bool(a.steps),no_historical_learned_init=True),True)
+ if a.world>1:dist.destroy_process_group()
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--scope',default='formal');p.add_argument('--rank',type=int,default=0);p.add_argument('--world',type=int,default=1);p.add_argument('--steps',type=int,default=0);main(p.parse_args())

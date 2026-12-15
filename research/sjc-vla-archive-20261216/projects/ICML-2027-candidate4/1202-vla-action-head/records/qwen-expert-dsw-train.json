@@ -1,0 +1,608 @@
+{
+  "contract_sha256": "11984a7390aa58b4b762dc4c3675fd1981c618b97497b6f6a73db526fc1950c2",
+  "formal_scores_read": false,
+  "initialization_seconds": 36.007651460007764,
+  "peak_gpu_allocated_bytes": 13719413248,
+  "peak_gpu_reserved_bytes": 15055454208,
+  "release": {
+    "backbone": {
+      "files": {
+        "config.json": {
+          "sha256": "91e765ca4a46e63b364b7e79f16bdb2b5d0e271684c566c03ae87d259c2d9ff8",
+          "size": 6091
+        },
+        "merges.txt": {
+          "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+          "size": 3353259
+        },
+        "model.safetensors": {
+          "sha256": "b9de4bf448f57485fdaa45c60b1eea8e41a4b6ae82ec0cee8855a1e0301caccc",
+          "size": 9078630512
+        },
+        "tokenizer.json": {
+          "sha256": "9825446f866dd1d1f6ab843f10af4014c168334d50d977f0afbd3ee304c4856a",
+          "size": 12807970
+        },
+        "tokenizer_config.json": {
+          "sha256": "28ed2feadb6891c10cd943b2b978f05ccca1f8b0093ec4e42809f43c7dc4a1a0",
+          "size": 13815
+        },
+        "vocab.json": {
+          "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+          "size": 6722759
+        }
+      },
+      "manifest_sha256": "2bd17748ad6f443e36acf77ca49d6cb83ac2ae0b19f5c3ad55a5ca58491bdc21",
+      "observed_width_from_config": 2560,
+      "processor_source": {
+        "configuration_qwen_drive.py": "106ab3cd0eec8adac209321df36f13ab33d1f99f67ecdfc461367cc2f658d961",
+        "scene.py": "653519b847f2c1561352752277618a5b3625f24d67434ca0845d2a66c372e8d6"
+      },
+      "repo": "Qwen/Qwen-Drive-1.0-4B",
+      "revision": "28484089a7cc8c335cf5089fb0745cf7c49b6eaa"
+    },
+    "expert": {
+      "bytes": 2079739550,
+      "config_sha256": "4dbfc812ac2f4b5e6995220be6330f97f8f1c5827a8d5dbf061c50cf5e66d798",
+      "head": "planner-sft",
+      "weights_sha256": "dcf5989ed292799e77f539b21e5d8b701566676c1c5d13038135e97f96e2d7b4"
+    },
+    "generation": {
+      "attention": "sdpa",
+      "dtype": "bfloat16",
+      "first_index": 4,
+      "mode": "direct_planning",
+      "native_hz": 10,
+      "release_environment": {
+        "min_one_minus_t": 0.1,
+        "noise_init_std": 1.0,
+        "num_future_points": 50,
+        "num_history_points": 16,
+        "num_inference_steps": 10,
+        "trajectory_hz": 10.0
+      },
+      "samples": 1,
+      "seed": 20261122,
+      "steps": 10,
+      "stop_index": 40,
+      "stride": 5,
+      "submitted_hz": 2,
+      "tf32": false
+    }
+  },
+  "rows": [
+    {
+      "final_camera_timestamps_us": [
+        1623696039359112,
+        1623696039858067,
+        1623696040357090,
+        1623696040855668
+      ],
+      "input_ids_sha256": "d72c5373383a89591e79019c2926350a3eb24d157e18271a3932fe0aaf55a94a",
+      "log": "2021.06.14.14.25.15_veh-26_00597_00827",
+      "native_gpu_seconds": 10.82080846701865,
+      "native_plan_sha256": "b2ef891dd418fe186a8789fee8f93f924ffb0e81d0cca9a17ddbcd2e2210baae",
+      "processor_seconds": 1.0451634159835521,
+      "query": "567faad880b3e1816c55f88d12f71ef9",
+      "raw_observation_seconds": 0.07420989201636985,
+      "same_native_student_processor_tensors_bitwise": true,
+      "same_original_generate_trajectory_bitwise": true,
+      "selected_history_tokens": [
+        "8f5ae99004cd54ae",
+        "ee5b374afca85fd9",
+        "692aa83047fd58ca",
+        "aae182a2cc7752bc"
+      ],
+      "submitted_plan_sha256": "39756de952dd225a82b3ecce81173b46bece4c3ac01c177f17c0c7be25c62b55",
+      "token": "aae182a2cc7752bc",
+      "visual_grid_thw": [
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ]
+      ]
+    },
+    {
+      "final_camera_timestamps_us": [
+        1623711189400522,
+        1623711189900625,
+        1623711190400824,
+        1623711190901092
+      ],
+      "input_ids_sha256": "a1d59f371c6fa21322a4883b18d125f422ee39f39ea7b646f58bf1e22a912c14",
+      "log": "2021.06.14.18.33.41_veh-35_00898_01182",
+      "native_gpu_seconds": 1.7993370539916214,
+      "native_plan_sha256": "dec7c1badf8f99b4652b1d365fa5bc9588ea01102722b43d087f4109fc88836b",
+      "processor_seconds": 0.4659387620049529,
+      "query": "78b97a53c12dd4bf5ad4830cb939808b",
+      "raw_observation_seconds": 0.05580608799937181,
+      "same_native_student_processor_tensors_bitwise": true,
+      "same_original_generate_trajectory_bitwise": true,
+      "selected_history_tokens": [
+        "8ff9518e33eb5384",
+        "78fa25cf4e1350e8",
+        "8939cc19b4d75473",
+        "20edfc7cfff95c12"
+      ],
+      "submitted_plan_sha256": "f34a3be0f99ec25156e3a9ed6ebf2d88990a9591808343953211ca2abd39f437",
+      "token": "20edfc7cfff95c12",
+      "visual_grid_thw": [
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ]
+      ]
+    },
+    {
+      "final_camera_timestamps_us": [
+        1623712502200057,
+        1623712502699937,
+        1623712503199776,
+        1623712503699642
+      ],
+      "input_ids_sha256": "a70d60591def9d926c3b0b88f8fabdc4d7e78c01f7a2da0dc115f62e652f8257",
+      "log": "2021.06.14.18.42.45_veh-12_01762_02072",
+      "native_gpu_seconds": 1.8828857750049792,
+      "native_plan_sha256": "bb4f185de4938b82dbf279782db8b48a526f13ba10d323c6b85c989548bd2525",
+      "processor_seconds": 0.4838862640026491,
+      "query": "ed4e5e15e9457ec0dbc68e829e40d250",
+      "raw_observation_seconds": 0.05493437999393791,
+      "same_native_student_processor_tensors_bitwise": true,
+      "same_original_generate_trajectory_bitwise": true,
+      "selected_history_tokens": [
+        "2dbc99b084bf5435",
+        "533df919340e5345",
+        "9e46c2329a935b6b",
+        "23c13827b6f65431"
+      ],
+      "submitted_plan_sha256": "35920ac178d1390da1ad45f8081dc278b298805ae7c7e53292d0a56e1b75c3b4",
+      "token": "23c13827b6f65431",
+      "visual_grid_thw": [
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ]
+      ]
+    },
+    {
+      "final_camera_timestamps_us": [
+        1626463805986635,
+        1626463806486593,
+        1626463806986575,
+        1626463807486540
+      ],
+      "input_ids_sha256": "2839c47b4e59b1a7e4ad008a3ceaefc35feb2d3cce353ec1dcbc6cd6f0b1afbb",
+      "log": "2021.07.16.18.49.56_veh-26_00833_03384",
+      "native_gpu_seconds": 1.716854466998484,
+      "native_plan_sha256": "5e0e44809184908191c5ba27d7cd5878c2b84ecd19849bdc8403d7f34f01a0a3",
+      "processor_seconds": 0.43004696900607087,
+      "query": "074543451d9dae436126cae35ed408dd",
+      "raw_observation_seconds": 0.4392421579977963,
+      "same_native_student_processor_tensors_bitwise": true,
+      "same_original_generate_trajectory_bitwise": true,
+      "selected_history_tokens": [
+        "f319660445d45153",
+        "d46681a0e3dd53db",
+        "71201751ca0c5c67",
+        "02ac7b0f44fc5b2c"
+      ],
+      "submitted_plan_sha256": "7c5ea2a7b935651786239a58bed0625c33dc1234cb0f19fe34a507839d26cee0",
+      "token": "02ac7b0f44fc5b2c",
+      "visual_grid_thw": [
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ]
+      ]
+    },
+    {
+      "final_camera_timestamps_us": [
+        1631717715999742,
+        1631717716500140,
+        1631717717000510,
+        1631717717500598
+      ],
+      "input_ids_sha256": "687626fc7e1b507d8904330cf8405402f2c000dc06e2ca52ba3f78332f031659",
+      "log": "2021.09.15.14.50.05_veh-28_00182_00253",
+      "native_gpu_seconds": 1.8243559800030198,
+      "native_plan_sha256": "9ec8508732970da5eedc6cb6f8f6aa38f9bec676f0072d5ba728a6458b70246f",
+      "processor_seconds": 0.506236348010134,
+      "query": "f2774c3a15c9044ce161fc33e8e277f3",
+      "raw_observation_seconds": 0.011156230990309268,
+      "same_native_student_processor_tensors_bitwise": true,
+      "same_original_generate_trajectory_bitwise": true,
+      "selected_history_tokens": [
+        "1dfb31390c845b32",
+        "0bd64040351e57d2",
+        "2e3bcca11f375f77",
+        "3ea25217f9c05d5a"
+      ],
+      "submitted_plan_sha256": "02ca1d9dbc9180805bcd61bd88bf99378f48cc34344488e15139c0daf5822121",
+      "token": "3ea25217f9c05d5a",
+      "visual_grid_thw": [
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ]
+      ]
+    },
+    {
+      "final_camera_timestamps_us": [
+        1633942375699462,
+        1633942376199594,
+        1633942376699761,
+        1633942377199982
+      ],
+      "input_ids_sha256": "2c3d3f056c9c2dd5ba2283ba7bf20f0f79064afcd8b2b2e6d0aee66a1e7d2bd6",
+      "log": "2021.10.11.08.31.07_veh-50_01184_01318",
+      "native_gpu_seconds": 1.7187687499972526,
+      "native_plan_sha256": "e80f60923cd5262a21eefff9a22e87a8385cd91ebf59f4e8268058dbd4ebe7ae",
+      "processor_seconds": 0.4432822150120046,
+      "query": "e86888a2c8ee677b85c8a0224ca4cd94",
+      "raw_observation_seconds": 0.012595228996360675,
+      "same_native_student_processor_tensors_bitwise": true,
+      "same_original_generate_trajectory_bitwise": true,
+      "selected_history_tokens": [
+        "48a11b618b055ce1",
+        "8e240b4dc0a45d7b",
+        "88ffb5c6124959d5",
+        "1a91e46115cc5687"
+      ],
+      "submitted_plan_sha256": "09cfb5968df6f081a424ef1ed8ba2d5203348b5377aec63353790ca8b0fe0185",
+      "token": "1a91e46115cc5687",
+      "visual_grid_thw": [
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          18,
+          34
+        ],
+        [
+          1,
+          44,
+          80
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "device": "PPU-ZW810E",
+    "torch": "2.11.0"
+  },
+  "source_sha256": "9f411160e460ba970d3e34c7ddde039e6cc727ea71c0ebb864641ba12a2c20c2",
+  "status": "ENGINEERING_REAL_TRAIN_ONLY",
+  "warm_p50_p90_seconds": [
+    2.341748559003463,
+    2.5203687240020374
+  ],
+  "warm_scenes_per_second": 0.4221073963843856
+}

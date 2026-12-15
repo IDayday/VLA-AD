@@ -1,0 +1,24 @@
+\section{The query cost of sharing a layout}
+\label{sec:cert-bounds}
+
+Suppose a complete reference rollout table $y$ is available to an \emph{offline auditor}. For either training target $g$ (the entire table or its winner), define $C_{\mathcal{Y}}(y;g)$ as the smallest number of entries whose values in $y$ exclude every $z\in\mathcal{Y}$ with $g(z)\ne g(y)$. Every always-correct online strategy spends at least this many queries on $y$: its observed entries at termination are one such certificate. The auditor can use $y$ to choose those entries. An online strategy must discover its path without that information.
+
+\paragraph{Computing a tight instance bound.}
+A set of queried positions must intersect the difference set of every rival $z$. This gives a minimum hitting-set problem, in the tradition of specifying sets in exact learning \citep{certGoldman1995}. The difficulty is that there can be exponentially many complete rivals across actions. For our product structure an exact separation test works one layout component at a time. Given proposed query positions, filter each local column set for agreement with $y$. For the whole-table target, a surviving component admits a rival whenever at least one surviving local column differs from $y$. For the decision target with reference winner $c$, a rival exists precisely when, for some surviving component and $b\ne c$,
+\begin{equation}
+   L_{hb}+1[\pi_b>\pi_c]\ \leq\ U_{hc}.
+   \label{eq:cert-rival}
+\end{equation}
+Choose these two extremal columns and any compatible columns for the remaining actions to obtain a complete rival. Adding its difference set as a constraint and re-solving the integer program yields a verifiable stopping condition. An optimal solution to the accumulated constraints gives a lower bound. A final unsuccessful rival search makes its query set a matching upper bound. Hitting-set optimization can still take exponential time.
+
+To interpret this number for continuous geometry, let $\mathcal{I}$ contain realizable foreground coordinates, let $\mathcal{P}$ describe the physical model, and let $\mathcal{O}$ be a conservative outer support. All three use the same admissible backgrounds. For $y\in\mathcal{I}\subseteq\mathcal{P}\subseteq\mathcal{O}$,
+\begin{equation}
+ C_{\mathcal{I}}(y;g)\le C_{\mathcal{P}}(y;g)
+                      \le C_{\mathcal{O}}(y;g).
+ \label{eq:cert-sandwich}
+\end{equation}
+Equality of the endpoints proves the continuous-model minimum. Otherwise the interval records the remaining geometric uncertainty.
+
+\input{sections/lead-depth}
+
+Even the optimal certificate for a \emph{given table} can shrink simply because the target changed. For unrestricted binary tables, if $c$ wins with $r$ failures and $k$ actions have higher public priority, its exact decision certificate is $W+(A-2)r+k$ for $A\ge2$. A clear, highest-priority action therefore needs just its $W$ passes, however many other actions remain untested. Shared geometry, the choice of training target, and prior-guided scheduling can each lower the observed bill. We compare them separately. Appendix~\ref{app:cert-theory} gives proofs, worst cases, and the exact decision-class masses used in our planning baselines.

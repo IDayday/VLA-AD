@@ -1,0 +1,2355 @@
+{
+  "snapshot_utc": "2026-12-01T23:06:14.611641+00:00",
+  "queue_project_group": "icml-drive-composition-1202",
+  "state_counts": {
+    "COMPLETE": 63
+  },
+  "rows": [
+    {
+      "id": "icml-drive-composition-1202-v1-qwen-tune-smoke",
+      "state": "COMPLETE",
+      "priority": 15,
+      "gpus": 0,
+      "cpus": 52,
+      "memory_gb": 48.0,
+      "submitted_utc": "2026-12-01T17:56:18.201059+00:00",
+      "claimed_utc": "2026-12-01T17:56:29.077321+00:00",
+      "started_utc": "2026-12-01T17:56:29.107745+00:00",
+      "ended_utc": "2026-12-01T17:56:59.980146+00:00",
+      "queue_seconds": 10.876262,
+      "run_seconds": 30.872401,
+      "allocation_seconds": 30.902825,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/dlc-smoke-qwen-tune/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 256
+          },
+          "sha256": "be99ec2218d5659d952433de358b4b9c65ddaae4b9f0ca76d4db67dbc742cac9"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T17:56:51.739221+00:00",
+        "advanced_at": "2026-12-01T17:56:51.739221+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 256,
+        "total": 256
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v1-qwen-tune-pilot",
+      "state": "COMPLETE",
+      "priority": 15,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 48.0,
+      "submitted_utc": "2026-12-01T17:56:43.285893+00:00",
+      "claimed_utc": "2026-12-01T17:57:01.514856+00:00",
+      "started_utc": "2026-12-01T17:57:01.553779+00:00",
+      "ended_utc": "2026-12-01T17:57:35.005273+00:00",
+      "queue_seconds": 18.228963,
+      "run_seconds": 33.451494,
+      "allocation_seconds": 33.490417,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/dlc-qwen-tune-2048-20261122/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 2048
+          },
+          "sha256": "4c9a80b908b671487a5caa97381925df68b7284e1351b3b65eac629ac8ede616"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T17:57:30.406893+00:00",
+        "advanced_at": "2026-12-01T17:57:30.406893+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 2048,
+        "total": 2048
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v1-qwen-test-seed22",
+      "state": "COMPLETE",
+      "priority": 15,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 48.0,
+      "submitted_utc": "2026-12-01T17:56:43.636316+00:00",
+      "claimed_utc": "2026-12-01T17:57:35.799046+00:00",
+      "started_utc": "2026-12-01T17:57:35.822212+00:00",
+      "ended_utc": "2026-12-01T17:59:48.936294+00:00",
+      "queue_seconds": 52.16273,
+      "run_seconds": 133.114082,
+      "allocation_seconds": 133.137248,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/dlc-qwen-test-20261122/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "65216c43aa76c747381db3b9bb676e14144e934ca67b64b3013c8aec2fc4a521"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T17:59:32.722429+00:00",
+        "advanced_at": "2026-12-01T17:59:32.722429+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-test-seed22",
+      "state": "COMPLETE",
+      "priority": 30,
+      "gpus": 0,
+      "cpus": 48,
+      "memory_gb": 72.0,
+      "submitted_utc": "2026-12-01T17:57:12.911838+00:00",
+      "claimed_utc": "2026-12-01T17:59:49.966194+00:00",
+      "started_utc": "2026-12-01T17:59:49.992716+00:00",
+      "ended_utc": "2026-12-01T18:02:52.213648+00:00",
+      "queue_seconds": 157.054356,
+      "run_seconds": 182.220932,
+      "allocation_seconds": 182.247454,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/dlc-qwen-test-20261122/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "d363bd887847d1dc5ec4e588a32e848183906d36b28f1e6d25669344ef5e163c"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v1-qwen-test-seed21",
+      "state": "COMPLETE",
+      "priority": 30,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 48.0,
+      "submitted_utc": "2026-12-01T17:58:49.015430+00:00",
+      "claimed_utc": "2026-12-01T18:02:55.849329+00:00",
+      "started_utc": "2026-12-01T18:02:55.861978+00:00",
+      "ended_utc": "2026-12-01T18:05:06.539513+00:00",
+      "queue_seconds": 246.833899,
+      "run_seconds": 130.677535,
+      "allocation_seconds": 130.690184,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/dlc-qwen-test-20261121/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "275d1d1d580eb4a1fdc378d3d6b0ee483f3f0337e8755fe77fd088d933c60bfc"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:04:57.797574+00:00",
+        "advanced_at": "2026-12-01T18:04:57.797574+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v1-qwen-test-seed23",
+      "state": "COMPLETE",
+      "priority": 30,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 48.0,
+      "submitted_utc": "2026-12-01T17:58:49.565243+00:00",
+      "claimed_utc": "2026-12-01T18:05:09.092095+00:00",
+      "started_utc": "2026-12-01T18:05:09.174853+00:00",
+      "ended_utc": "2026-12-01T18:07:20.059157+00:00",
+      "queue_seconds": 379.526852,
+      "run_seconds": 130.884304,
+      "allocation_seconds": 130.967062,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/dlc-qwen-test-20261123/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "59df27c74327a1bf93ff9fad22b491c2237c397a90987b067a478835dbee12c2"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:07:08.528094+00:00",
+        "advanced_at": "2026-12-01T18:07:08.528094+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-pace-seed22",
+      "state": "COMPLETE",
+      "priority": 30,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 84.0,
+      "submitted_utc": "2026-12-01T17:59:39.401305+00:00",
+      "claimed_utc": "2026-12-01T18:33:38.187146+00:00",
+      "started_utc": "2026-12-01T18:33:38.202347+00:00",
+      "ended_utc": "2026-12-01T18:36:24.127732+00:00",
+      "queue_seconds": 2038.785841,
+      "run_seconds": 165.925385,
+      "allocation_seconds": 165.940586,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/dlc-qwen-pace-20261122/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "d8a9839a922aee27ce31558d548e923537ae8eefffe2e89cad2c84432472ecbc"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-test-ec",
+      "state": "COMPLETE",
+      "priority": 24,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 32.0,
+      "submitted_utc": "2026-12-01T18:01:32.789713+00:00",
+      "claimed_utc": "2026-12-01T18:48:06.780486+00:00",
+      "started_utc": "2026-12-01T18:48:06.800459+00:00",
+      "ended_utc": "2026-12-01T18:48:56.822424+00:00",
+      "queue_seconds": 2793.990773,
+      "run_seconds": 50.021965,
+      "allocation_seconds": 50.041938,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/analysis-test/ec-audit.json",
+          "state": "accepted",
+          "counts": {
+            "pairs": 10040
+          },
+          "sha256": "bea84e375cb807b6e1e09b9d0039657c322e494b5ef6d6ab14a976a74d087536"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-navhard-seed22",
+      "state": "COMPLETE",
+      "priority": 61,
+      "gpus": 0,
+      "cpus": 72,
+      "memory_gb": 96.0,
+      "submitted_utc": "2026-12-01T18:02:50.688930+00:00",
+      "claimed_utc": "2026-12-01T21:45:39.499302+00:00",
+      "started_utc": "2026-12-01T21:45:39.524714+00:00",
+      "ended_utc": "2026-12-01T21:55:55.596595+00:00",
+      "queue_seconds": 13368.810372,
+      "run_seconds": 616.071881,
+      "allocation_seconds": 616.097293,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/dlc-qwen-navhard-20261122/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 5912,
+            "groups": 225
+          },
+          "sha256": "d11eb2521071d42edcebbbc837a0f5ca1902a605a119f62ab9f1bd23f027dc80"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-projection-v1-test",
+      "state": "COMPLETE",
+      "priority": 20,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 64.0,
+      "submitted_utc": "2026-12-01T18:04:18.268098+00:00",
+      "claimed_utc": "2026-12-01T18:36:25.159645+00:00",
+      "started_utc": "2026-12-01T18:36:25.175318+00:00",
+      "ended_utc": "2026-12-01T18:38:05.821083+00:00",
+      "queue_seconds": 1926.891547,
+      "run_seconds": 100.645765,
+      "allocation_seconds": 100.661438,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/projection-v1-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "d61e5472383cde6be4f2d70b7d580f61545b54dbab541b9ee1c7c2ac14eed7db"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:37:54.534480+00:00",
+        "advanced_at": "2026-12-01T18:37:54.534480+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-projection-v2-test",
+      "state": "COMPLETE",
+      "priority": 21,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 96.0,
+      "submitted_utc": "2026-12-01T18:04:18.891166+00:00",
+      "claimed_utc": "2026-12-01T18:38:09.206173+00:00",
+      "started_utc": "2026-12-01T18:38:09.219227+00:00",
+      "ended_utc": "2026-12-01T18:43:46.208458+00:00",
+      "queue_seconds": 2030.315007,
+      "run_seconds": 336.989231,
+      "allocation_seconds": 337.002285,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/projection-v2-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "0ce5c49e001a0fe8e4fe9aa98eca19d718c3df544e04fa734bd99ec1ec63cb04"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:43:10.534796+00:00",
+        "advanced_at": "2026-12-01T18:43:10.534796+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-projection-v2-navhard",
+      "state": "COMPLETE",
+      "priority": 44,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 110.0,
+      "submitted_utc": "2026-12-01T18:04:19.693021+00:00",
+      "claimed_utc": "2026-12-01T19:57:31.039814+00:00",
+      "started_utc": "2026-12-01T19:57:31.058931+00:00",
+      "ended_utc": "2026-12-01T20:19:19.031199+00:00",
+      "queue_seconds": 6791.346793,
+      "run_seconds": 1307.972268,
+      "allocation_seconds": 1307.991385,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/projection-v2-navhard/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 5912
+          },
+          "sha256": "34b05d8ddd685b4ace1c1fe35d81ceb4d3ac004f7d7d7ac1540aecceec5cc757"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T20:17:12.367086+00:00",
+        "advanced_at": "2026-12-01T20:17:12.367086+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 5912,
+        "total": 5912
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-projection-v1-tune",
+      "state": "COMPLETE",
+      "priority": 46,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 64.0,
+      "submitted_utc": "2026-12-01T18:04:20.369934+00:00",
+      "claimed_utc": "2026-12-01T20:19:21.712777+00:00",
+      "started_utc": "2026-12-01T20:19:21.729366+00:00",
+      "ended_utc": "2026-12-01T20:21:59.066632+00:00",
+      "queue_seconds": 8101.342843,
+      "run_seconds": 157.337266,
+      "allocation_seconds": 157.353855,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/projection-v1-tune/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 17475
+          },
+          "sha256": "4a35ea29ef627f6e2e569faec5cf567cd3ebb7ddd693ff1de77cbdec3368da49"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T20:21:51.308216+00:00",
+        "advanced_at": "2026-12-01T20:21:51.308216+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 17475,
+        "total": 17475
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-projection-v2-tune",
+      "state": "COMPLETE",
+      "priority": 47,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 96.0,
+      "submitted_utc": "2026-12-01T18:04:21.089472+00:00",
+      "claimed_utc": "2026-12-01T20:45:14.425869+00:00",
+      "started_utc": "2026-12-01T20:45:14.439600+00:00",
+      "ended_utc": "2026-12-01T20:54:38.733362+00:00",
+      "queue_seconds": 9653.336397,
+      "run_seconds": 564.293762,
+      "allocation_seconds": 564.307493,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/projection-v2-tune/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 17475
+          },
+          "sha256": "11f8170fa2adab21482583ef44428377761b30b97627bb5b4d608ce376143d68"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T20:53:20.635304+00:00",
+        "advanced_at": "2026-12-01T20:53:20.635304+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 17475,
+        "total": 17475
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-clock-v1-test",
+      "state": "COMPLETE",
+      "priority": 24,
+      "gpus": 0,
+      "cpus": 52,
+      "memory_gb": 188.0,
+      "submitted_utc": "2026-12-01T18:06:13.925554+00:00",
+      "claimed_utc": "2026-12-01T18:07:30.410828+00:00",
+      "started_utc": "2026-12-01T18:07:30.425560+00:00",
+      "ended_utc": "2026-12-01T18:09:41.174121+00:00",
+      "queue_seconds": 76.485274,
+      "run_seconds": 130.748561,
+      "allocation_seconds": 130.763293,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/clock-v1-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "2d6e448096e195098bda63370e73362ca3480074c5ff02ddb0db547e06ca05cc"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:09:27.420980+00:00",
+        "advanced_at": "2026-12-01T18:09:27.420980+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-clock-v2-test",
+      "state": "COMPLETE",
+      "priority": 24,
+      "gpus": 0,
+      "cpus": 52,
+      "memory_gb": 188.0,
+      "submitted_utc": "2026-12-01T18:06:14.466640+00:00",
+      "claimed_utc": "2026-12-01T18:09:45.179755+00:00",
+      "started_utc": "2026-12-01T18:09:45.202875+00:00",
+      "ended_utc": "2026-12-01T18:14:44.788897+00:00",
+      "queue_seconds": 210.713115,
+      "run_seconds": 299.586022,
+      "allocation_seconds": 299.609142,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/clock-v2-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "9eabc6d8c2b12daa06f9e01d3560c95565f31bdd3d1db54c241d5e93f74e434e"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:14:05.813146+00:00",
+        "advanced_at": "2026-12-01T18:14:05.813146+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-clock-v2-navhard",
+      "state": "COMPLETE",
+      "priority": 25,
+      "gpus": 0,
+      "cpus": 52,
+      "memory_gb": 188.0,
+      "submitted_utc": "2026-12-01T18:06:15.030549+00:00",
+      "claimed_utc": "2026-12-01T18:14:45.762300+00:00",
+      "started_utc": "2026-12-01T18:14:45.790023+00:00",
+      "ended_utc": "2026-12-01T18:33:01.658901+00:00",
+      "queue_seconds": 510.731751,
+      "run_seconds": 1095.868878,
+      "allocation_seconds": 1095.896601,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/projection/clock-v2-navhard/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 5912
+          },
+          "sha256": "60a28ce02a8cb6ac6398d2d5b4e6379e10aed1e615c00f41afd43bc6bffc5926"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:31:17.318927+00:00",
+        "advanced_at": "2026-12-01T18:31:17.318927+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 5912,
+        "total": 5912
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-edge-test-2048-gpu-v1",
+      "state": "COMPLETE",
+      "priority": 8,
+      "gpus": 16,
+      "cpus": 48,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T18:07:14.548173+00:00",
+      "claimed_utc": "2026-12-01T18:07:30.344369+00:00",
+      "started_utc": "2026-12-01T18:07:30.370720+00:00",
+      "ended_utc": "2026-12-01T18:11:07.930264+00:00",
+      "queue_seconds": 15.796196,
+      "run_seconds": 217.559544,
+      "allocation_seconds": 217.585895,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/edge/test-2048-paired/ACCEPTED.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 2048
+          },
+          "sha256": "299e27b177a3149461665d9777b5d0b403482b93bf08ece65945923e81cc58eb"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:10:55.269560+00:00",
+        "advanced_at": "2026-12-01T18:10:55.269560+00:00",
+        "phase": "paired_edge_ranks",
+        "completed": 32,
+        "total": 32
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug81-factorial-a1",
+      "state": "COMPLETE",
+      "priority": 15,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T18:07:26.551197+00:00",
+      "claimed_utc": "2026-12-01T18:11:09.030028+00:00",
+      "started_utc": "2026-12-01T18:11:09.050903+00:00",
+      "ended_utc": "2026-12-01T19:04:57.810620+00:00",
+      "queue_seconds": 222.478831,
+      "run_seconds": 3228.759717,
+      "allocation_seconds": 3228.780592,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/h81-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 324
+          },
+          "sha256": "7ae63a622c9cbcd4ecd05e998b522eb3d3b4c67e1c703dc18c4923260231495d"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-edge-test-2048-v1",
+      "state": "COMPLETE",
+      "priority": 38,
+      "gpus": 0,
+      "cpus": 36,
+      "memory_gb": 72.0,
+      "submitted_utc": "2026-12-01T18:07:55.399455+00:00",
+      "claimed_utc": "2026-12-01T18:53:32.501268+00:00",
+      "started_utc": "2026-12-01T18:53:32.701735+00:00",
+      "ended_utc": "2026-12-01T18:54:38.898184+00:00",
+      "queue_seconds": 2737.101813,
+      "run_seconds": 66.196449,
+      "allocation_seconds": 66.396916,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/edge/test-2048-score/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 2048
+          },
+          "sha256": "16257415aec2415d8638610cdda8c36565f46421ed7fdbd27dfee3af9cc2fa19"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:54:10.872938+00:00",
+        "advanced_at": "2026-12-01T18:54:10.872938+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 2048,
+        "total": 2048
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-recording",
+      "state": "COMPLETE",
+      "priority": 24,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 32.0,
+      "submitted_utc": "2026-12-01T18:08:15.070204+00:00",
+      "claimed_utc": "2026-12-01T18:48:57.585548+00:00",
+      "started_utc": "2026-12-01T18:48:57.600094+00:00",
+      "ended_utc": "2026-12-01T18:49:48.307016+00:00",
+      "queue_seconds": 2442.515344,
+      "run_seconds": 50.706922,
+      "allocation_seconds": 50.721468,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/recording-test/cluster-effects.json",
+          "state": "accepted",
+          "counts": {
+            "frames": 12146,
+            "analysis_units": 12146
+          },
+          "sha256": "e13377c10b0a696408105883af0954fe4285a198fc7531c21ef1f8b779cfbcc5"
+        },
+        {
+          "path": "results/v2/recording-test/ec-audit.json",
+          "state": "accepted",
+          "counts": {
+            "pairs": 10040
+          },
+          "sha256": "b33e5cb2eb828f2ffc180cad6d6aefd2ccf553b65e47e6a003e44d0fad1e76c8"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-test-seed21",
+      "state": "COMPLETE",
+      "priority": 60,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 90.0,
+      "submitted_utc": "2026-12-01T18:08:15.730622+00:00",
+      "claimed_utc": "2026-12-01T21:44:33.475863+00:00",
+      "started_utc": "2026-12-01T21:44:33.488710+00:00",
+      "ended_utc": "2026-12-01T21:45:04.187044+00:00",
+      "queue_seconds": 12977.745241,
+      "run_seconds": 30.698334,
+      "allocation_seconds": 30.711181,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/dlc-qwen-test-20261121/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "968134a888f9b44b3d7b12f276a5ab213eed6c134eb941a8bd86eab6a153e8ce"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-test-seed23",
+      "state": "COMPLETE",
+      "priority": 60,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 90.0,
+      "submitted_utc": "2026-12-01T18:08:16.200967+00:00",
+      "claimed_utc": "2026-12-01T21:45:06.109970+00:00",
+      "started_utc": "2026-12-01T21:45:06.131766+00:00",
+      "ended_utc": "2026-12-01T21:45:36.674945+00:00",
+      "queue_seconds": 13009.909003,
+      "run_seconds": 30.543179,
+      "allocation_seconds": 30.564975,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/dlc-qwen-test-20261123/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "7b7528f4c1d973172856917119d4307d5c6d967675548830a147edc000d44e8c"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-paired-gpu",
+      "state": "COMPLETE",
+      "priority": 43,
+      "gpus": 16,
+      "cpus": 56,
+      "memory_gb": 128.0,
+      "submitted_utc": "2026-12-01T18:10:15.987317+00:00",
+      "claimed_utc": "2026-12-01T19:04:59.627796+00:00",
+      "started_utc": "2026-12-01T19:04:59.653568+00:00",
+      "ended_utc": "2026-12-01T19:09:25.903308+00:00",
+      "queue_seconds": 3283.640479,
+      "run_seconds": 266.24974,
+      "allocation_seconds": 266.275512,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-public-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146,
+            "predictions": 24292
+          },
+          "sha256": "239d76d4c9083538a172bdd961351c7d39f56807f912df30ba12f8ab88f1870f"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-noise-coupling",
+      "state": "COMPLETE",
+      "priority": 63,
+      "gpus": 0,
+      "cpus": 8,
+      "memory_gb": 80.0,
+      "submitted_utc": "2026-12-01T18:11:04.812262+00:00",
+      "claimed_utc": "2026-12-01T21:56:13.231870+00:00",
+      "started_utc": "2026-12-01T21:56:13.250325+00:00",
+      "ended_utc": "2026-12-01T21:57:01.197783+00:00",
+      "queue_seconds": 13508.419608,
+      "run_seconds": 47.947458,
+      "allocation_seconds": 47.965913,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/mixed-seeds/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "n": 12146
+          },
+          "sha256": "4f2f7d59f45bbad80987ae449f7eb1a13123d98e8d876e883b4ebcd3835200be"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-v1",
+      "state": "COMPLETE",
+      "priority": 25,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 100.0,
+      "submitted_utc": "2026-12-01T18:11:13.130311+00:00",
+      "claimed_utc": "2026-12-01T19:29:07.269162+00:00",
+      "started_utc": "2026-12-01T19:29:07.290334+00:00",
+      "ended_utc": "2026-12-01T19:31:38.620884+00:00",
+      "queue_seconds": 4674.138851,
+      "run_seconds": 151.33055,
+      "allocation_seconds": 151.351722,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-score-v1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "17d29b67b0f80c751f6357009aacefe6af39d4f2886a3e23cab40996ab99d0b0"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-v2",
+      "state": "COMPLETE",
+      "priority": 25,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 100.0,
+      "submitted_utc": "2026-12-01T18:11:13.583819+00:00",
+      "claimed_utc": "2026-12-01T19:31:39.949323+00:00",
+      "started_utc": "2026-12-01T19:31:39.977875+00:00",
+      "ended_utc": "2026-12-01T19:38:38.238564+00:00",
+      "queue_seconds": 4826.365504,
+      "run_seconds": 418.260689,
+      "allocation_seconds": 418.289241,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-score-v2/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "10dada73286c7d32dc8001dec28f8de8186ea71d2352f1551d2ccb1cf88a3728"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-qwen-revision-power",
+      "state": "COMPLETE",
+      "priority": 25,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 18.0,
+      "submitted_utc": "2026-12-01T18:14:36.809194+00:00",
+      "claimed_utc": "2026-12-01T18:33:02.731242+00:00",
+      "started_utc": "2026-12-01T18:33:02.761075+00:00",
+      "ended_utc": "2026-12-01T18:33:34.351332+00:00",
+      "queue_seconds": 1105.922048,
+      "run_seconds": 31.590257,
+      "allocation_seconds": 31.62009,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/qwen-revision/revision-audit.json",
+          "state": "accepted",
+          "counts": {
+            "pairs": 10040
+          },
+          "sha256": "6e9b2db45021df7230a050cd11bb2642cad86dc54516acf734b3300a71551ca3"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-revision",
+      "state": "COMPLETE",
+      "priority": 25,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 18.0,
+      "submitted_utc": "2026-12-01T18:14:37.099582+00:00",
+      "claimed_utc": "2026-12-01T19:38:41.080252+00:00",
+      "started_utc": "2026-12-01T19:38:41.102013+00:00",
+      "ended_utc": "2026-12-01T19:39:12.671773+00:00",
+      "queue_seconds": 5043.98067,
+      "run_seconds": 31.56976,
+      "allocation_seconds": 31.591521,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/revision-test/revision-audit.json",
+          "state": "accepted",
+          "counts": {
+            "pairs": 10040
+          },
+          "sha256": "af5327735d87c63543c20dbd2880fcf48048700496192e44d2944ae1c8026f75"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-calibration-v1-test",
+      "state": "COMPLETE",
+      "priority": 39,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 128.0,
+      "submitted_utc": "2026-12-01T18:21:32.030527+00:00",
+      "claimed_utc": "2026-12-01T18:54:40.482849+00:00",
+      "started_utc": "2026-12-01T18:54:40.504139+00:00",
+      "ended_utc": "2026-12-01T18:56:53.922197+00:00",
+      "queue_seconds": 1988.452322,
+      "run_seconds": 133.418058,
+      "allocation_seconds": 133.439348,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/calibration/calibration-v1-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "82c7717497a7c5a189380625bcff4721fa4fbafa841bbe7b30602cfcdc6cb225"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:56:43.546234+00:00",
+        "advanced_at": "2026-12-01T18:56:43.546234+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-calibration-v2-test",
+      "state": "COMPLETE",
+      "priority": 40,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 128.0,
+      "submitted_utc": "2026-12-01T18:21:32.418435+00:00",
+      "claimed_utc": "2026-12-01T18:56:55.312392+00:00",
+      "started_utc": "2026-12-01T18:56:55.326656+00:00",
+      "ended_utc": "2026-12-01T19:03:33.628342+00:00",
+      "queue_seconds": 2122.893957,
+      "run_seconds": 398.301686,
+      "allocation_seconds": 398.31595,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/calibration/calibration-v2-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "02fd010b215c78140d7d86f3cf877f29fb34ae89e994f97c93c76b44693f6cda"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T19:02:46.457225+00:00",
+        "advanced_at": "2026-12-01T19:02:46.457225+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-calibration-v2-navhard",
+      "state": "COMPLETE",
+      "priority": 41,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 128.0,
+      "submitted_utc": "2026-12-01T18:21:32.727667+00:00",
+      "claimed_utc": "2026-12-01T19:03:35.049866+00:00",
+      "started_utc": "2026-12-01T19:03:35.090012+00:00",
+      "ended_utc": "2026-12-01T19:29:04.937169+00:00",
+      "queue_seconds": 2522.322199,
+      "run_seconds": 1529.847157,
+      "allocation_seconds": 1529.887303,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/calibration/calibration-v2-navhard/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 5912
+          },
+          "sha256": "caeabd61edc2696b0acf66f1cbcd54f11db4b87f73c9cad5270e9d3886ac6d39"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T19:26:34.091009+00:00",
+        "advanced_at": "2026-12-01T19:26:34.091009+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 5912,
+        "total": 5912
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-navhard-recording",
+      "state": "COMPLETE",
+      "priority": 59,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 8.0,
+      "submitted_utc": "2026-12-01T18:22:42.164036+00:00",
+      "claimed_utc": "2026-12-01T21:55:56.289515+00:00",
+      "started_utc": "2026-12-01T21:55:56.311292+00:00",
+      "ended_utc": "2026-12-01T21:56:11.342964+00:00",
+      "queue_seconds": 12794.125479,
+      "run_seconds": 15.031672,
+      "allocation_seconds": 15.053449,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/recording-navhard/cluster-effects.json",
+          "state": "accepted",
+          "counts": {
+            "frames": 5912,
+            "analysis_units": 225
+          },
+          "sha256": "c236822f2f8d0ee057928a05a7fad3607ab258794ab212df39209185251c7dbb"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug81-projection-a1",
+      "state": "COMPLETE",
+      "priority": 45,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T18:26:19.134751+00:00",
+      "claimed_utc": "2026-12-01T19:09:27.541427+00:00",
+      "started_utc": "2026-12-01T19:09:27.562283+00:00",
+      "ended_utc": "2026-12-01T20:06:39.912744+00:00",
+      "queue_seconds": 2588.406676,
+      "run_seconds": 3432.350461,
+      "allocation_seconds": 3432.371317,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/projection81-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 324
+          },
+          "sha256": "b69ed104b5416fed06912ef1fb0b12f24110f0a18a826f023c83acdfd58abf7b"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug81-clock-a1",
+      "state": "COMPLETE",
+      "priority": 46,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T18:26:25.101202+00:00",
+      "claimed_utc": "2026-12-01T20:06:41.348068+00:00",
+      "started_utc": "2026-12-01T20:06:41.373150+00:00",
+      "ended_utc": "2026-12-01T20:45:12.843521+00:00",
+      "queue_seconds": 6016.246866,
+      "run_seconds": 2311.470371,
+      "allocation_seconds": 2311.495453,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/clock81-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 243
+          },
+          "sha256": "8e503596b11e071d6f00216c97714f03418e7c4d192d2117b780cbb4bf1f4b98"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-temporal-v1-test",
+      "state": "COMPLETE",
+      "priority": 22,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 64.0,
+      "submitted_utc": "2026-12-01T18:28:02.050533+00:00",
+      "claimed_utc": "2026-12-01T18:43:48.870929+00:00",
+      "started_utc": "2026-12-01T18:43:48.895373+00:00",
+      "ended_utc": "2026-12-01T18:44:58.799097+00:00",
+      "queue_seconds": 946.820396,
+      "run_seconds": 69.903724,
+      "allocation_seconds": 69.928168,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/temporal/temporal-v1-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "307fcd4582799e9de44dcc60680a4d245882cce2c3a28694efcf31d32f3544f6"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:44:37.196350+00:00",
+        "advanced_at": "2026-12-01T18:44:37.196350+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-temporal-v2-test",
+      "state": "COMPLETE",
+      "priority": 23,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 96.0,
+      "submitted_utc": "2026-12-01T18:28:02.359859+00:00",
+      "claimed_utc": "2026-12-01T18:45:06.978116+00:00",
+      "started_utc": "2026-12-01T18:45:07.097952+00:00",
+      "ended_utc": "2026-12-01T18:48:03.863484+00:00",
+      "queue_seconds": 1024.618257,
+      "run_seconds": 176.765532,
+      "allocation_seconds": 176.885368,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/temporal/temporal-v2-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "f4a33ba32f07091af1ce0dbaa75215f325fd5c2402c359bd51821be8911eb25e"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:47:33.104772+00:00",
+        "advanced_at": "2026-12-01T18:47:33.104772+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug16-native-repeat-a1",
+      "state": "COMPLETE",
+      "priority": 49,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T18:28:27.369998+00:00",
+      "claimed_utc": "2026-12-01T21:04:54.098511+00:00",
+      "started_utc": "2026-12-01T21:04:54.233109+00:00",
+      "ended_utc": "2026-12-01T21:12:32.589565+00:00",
+      "queue_seconds": 9386.728513,
+      "run_seconds": 458.356456,
+      "allocation_seconds": 458.491054,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/replay16-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 16
+          },
+          "sha256": "8019d55fc04d1e0b3dda607a024cdf07edde1a32a9f516015f265bc2d396da26"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug81-calibrated-a1",
+      "state": "COMPLETE",
+      "priority": 47,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T18:30:00.532328+00:00",
+      "claimed_utc": "2026-12-01T20:45:14.348182+00:00",
+      "started_utc": "2026-12-01T20:45:14.369466+00:00",
+      "ended_utc": "2026-12-01T21:04:53.048769+00:00",
+      "queue_seconds": 8113.815854,
+      "run_seconds": 1178.679303,
+      "allocation_seconds": 1178.700587,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/calibrated81-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 81
+          },
+          "sha256": "3bf72a46c5c664099e166ca8c16f17f847e16819513c0c1bcb74a93a1c73e98f"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-dense-v1-test",
+      "state": "COMPLETE",
+      "priority": 36,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 64.0,
+      "submitted_utc": "2026-12-01T18:37:34.471097+00:00",
+      "claimed_utc": "2026-12-01T18:49:50.311423+00:00",
+      "started_utc": "2026-12-01T18:49:50.341668+00:00",
+      "ended_utc": "2026-12-01T18:50:57.386484+00:00",
+      "queue_seconds": 735.840326,
+      "run_seconds": 67.044816,
+      "allocation_seconds": 67.075061,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/dense/dense-v1-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "eae51009663c5505cbf08af54f1ed1ecff46273ea3d2fcb833508187e8a708a8"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:50:42.236717+00:00",
+        "advanced_at": "2026-12-01T18:50:42.236717+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-dense-v2-test",
+      "state": "COMPLETE",
+      "priority": 37,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 96.0,
+      "submitted_utc": "2026-12-01T18:37:34.769327+00:00",
+      "claimed_utc": "2026-12-01T18:50:58.905244+00:00",
+      "started_utc": "2026-12-01T18:50:58.927600+00:00",
+      "ended_utc": "2026-12-01T18:53:30.985830+00:00",
+      "queue_seconds": 804.135917,
+      "run_seconds": 152.05823,
+      "allocation_seconds": 152.080586,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/dense/dense-v2-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "08c9bcdde0aa676d94546a22eec0b950dbe4bc2b2cf6cd5e5ae7e343baab93e1"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T18:53:14.426939+00:00",
+        "advanced_at": "2026-12-01T18:53:14.426939+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug16-uncapped-a1",
+      "state": "COMPLETE",
+      "priority": 50,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T18:43:55.511634+00:00",
+      "claimed_utc": "2026-12-01T21:23:23.016703+00:00",
+      "started_utc": "2026-12-01T21:23:23.043951+00:00",
+      "ended_utc": "2026-12-01T21:35:38.771774+00:00",
+      "queue_seconds": 9567.505069,
+      "run_seconds": 735.727823,
+      "allocation_seconds": 735.755071,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/uncapped16-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 64
+          },
+          "sha256": "c0d4233f16e3aef3668506d21944f2479e7c219abc1429896dda2c8b344c4eef"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-raw-joint",
+      "state": "COMPLETE",
+      "priority": 49,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 192.0,
+      "submitted_utc": "2026-12-01T18:46:11.259175+00:00",
+      "claimed_utc": "2026-12-01T21:12:33.464569+00:00",
+      "started_utc": "2026-12-01T21:12:33.483795+00:00",
+      "ended_utc": "2026-12-01T21:23:20.013464+00:00",
+      "queue_seconds": 8782.205394,
+      "run_seconds": 646.529669,
+      "allocation_seconds": 646.548895,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/tune-calibration/dlc-joint/TUNE/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 4096,
+            "predictions": 4096
+          },
+          "sha256": "9d2432096a1eea3977063a86b75eb05c35cb3a38fc6b200876f432c51a59ad8c"
+        },
+        {
+          "path": "results/public_recog/tune-calibration/dlc-joint/TEST/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146,
+            "predictions": 24292
+          },
+          "sha256": "4d9e496c1d7b408c28af5166d7134b3e81ff780e07bb193eaad32e69a5e1af08"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-fit-tune",
+      "state": "COMPLETE",
+      "priority": 26,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 12.0,
+      "submitted_utc": "2026-12-01T18:46:11.601435+00:00",
+      "claimed_utc": "2026-12-01T21:15:53.988977+00:00",
+      "started_utc": "2026-12-01T21:15:54.001576+00:00",
+      "ended_utc": "2026-12-01T21:16:09.076207+00:00",
+      "queue_seconds": 8982.387542,
+      "run_seconds": 15.074631,
+      "allocation_seconds": 15.08723,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/tune-calibration/fit.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 4096,
+            "pairs": 3571
+          },
+          "sha256": "5d25fdedf0a1709cc42dbe8bedca508a99179027a9ed3e1efe5c9457e6db8283"
+        },
+        {
+          "path": "results/public_recog/tune-calibration/qwen-matched-fit.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 4096,
+            "pairs": 3571
+          },
+          "sha256": "cb8daa036ae7b8f8d176fe3b4bc7dca4fe120da363dbb56329cea8bdfafcc8fe"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-raw-v1",
+      "state": "COMPLETE",
+      "priority": 26,
+      "gpus": 0,
+      "cpus": 76,
+      "memory_gb": 120.0,
+      "submitted_utc": "2026-12-01T18:47:27.606439+00:00",
+      "claimed_utc": "2026-12-01T21:23:22.440069+00:00",
+      "started_utc": "2026-12-01T21:23:22.452291+00:00",
+      "ended_utc": "2026-12-01T21:27:18.245714+00:00",
+      "queue_seconds": 9354.83363,
+      "run_seconds": 235.793423,
+      "allocation_seconds": 235.805645,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-raw-score-v1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "99384dcd489bbc39b79918ed188af4eb8b65ea10f342c6b7b92a720626556ff1"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-recog-raw-v2",
+      "state": "COMPLETE",
+      "priority": 26,
+      "gpus": 0,
+      "cpus": 76,
+      "memory_gb": 120.0,
+      "submitted_utc": "2026-12-01T18:47:27.903795+00:00",
+      "claimed_utc": "2026-12-01T21:27:20.310319+00:00",
+      "started_utc": "2026-12-01T21:27:20.331699+00:00",
+      "ended_utc": "2026-12-01T21:38:42.447479+00:00",
+      "queue_seconds": 9592.406524,
+      "run_seconds": 682.11578,
+      "allocation_seconds": 682.13716,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-raw-score-v2/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "0b698665baac59106013e18204ecfec6a1b36eff62cd4e0b8a68681c62f0aa02"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-raw-revision",
+      "state": "COMPLETE",
+      "priority": 27,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 18.0,
+      "submitted_utc": "2026-12-01T18:47:28.227680+00:00",
+      "claimed_utc": "2026-12-01T21:38:42.927996+00:00",
+      "started_utc": "2026-12-01T21:38:42.946477+00:00",
+      "ended_utc": "2026-12-01T21:39:15.712680+00:00",
+      "queue_seconds": 10274.700316,
+      "run_seconds": 32.766203,
+      "allocation_seconds": 32.784684,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/raw-revision-test/revision-audit.json",
+          "state": "accepted",
+          "counts": {
+            "pairs": 10040
+          },
+          "sha256": "1e164783a0805224d8289d1c328632147301ff8efc05d8a2a04f054507ffdaff"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-frontend-sensitivity",
+      "state": "COMPLETE",
+      "priority": 29,
+      "gpus": 0,
+      "cpus": 4,
+      "memory_gb": 12.0,
+      "submitted_utc": "2026-12-01T18:56:10.620095+00:00",
+      "claimed_utc": "2026-12-01T21:44:15.850433+00:00",
+      "started_utc": "2026-12-01T21:44:15.863908+00:00",
+      "ended_utc": "2026-12-01T21:44:30.899794+00:00",
+      "queue_seconds": 10085.230338,
+      "run_seconds": 15.035886,
+      "allocation_seconds": 15.049361,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/pipeline-sensitivity/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "51562045c01ce3cc3e0f60c45de5747c9992de77738c4404ebbafc09a633d054"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-yield-v2-tune",
+      "state": "COMPLETE",
+      "priority": 42,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 105.0,
+      "submitted_utc": "2026-12-01T19:12:06.504471+00:00",
+      "claimed_utc": "2026-12-01T19:43:44.501972+00:00",
+      "started_utc": "2026-12-01T19:43:44.536213+00:00",
+      "ended_utc": "2026-12-01T19:48:12.365008+00:00",
+      "queue_seconds": 1897.997501,
+      "run_seconds": 267.828795,
+      "allocation_seconds": 267.863036,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/yield-clock/yield-v2-tune/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 17475
+          },
+          "sha256": "b77b723eef2f300dc33239e19671bb055d47c1456c49361a7dc0864a30b7a9ac"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T19:47:32.796893+00:00",
+        "advanced_at": "2026-12-01T19:47:32.796893+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 17475,
+        "total": 17475
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-yield-v2-navhard",
+      "state": "COMPLETE",
+      "priority": 43,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 110.0,
+      "submitted_utc": "2026-12-01T19:12:06.807593+00:00",
+      "claimed_utc": "2026-12-01T19:48:14.374057+00:00",
+      "started_utc": "2026-12-01T19:48:14.394260+00:00",
+      "ended_utc": "2026-12-01T19:57:29.419513+00:00",
+      "queue_seconds": 2167.566464,
+      "run_seconds": 555.025253,
+      "allocation_seconds": 555.045456,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/yield-clock/yield-v2-navhard/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 5912
+          },
+          "sha256": "3d7e1bdf3ab40a0fa004d3fed07e1adb5b6bb4b682a990aa634a5e499a44a302"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T19:55:53.382611+00:00",
+        "advanced_at": "2026-12-01T19:55:53.382611+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 5912,
+        "total": 5912
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-yield-v1-test",
+      "state": "COMPLETE",
+      "priority": 48,
+      "gpus": 0,
+      "cpus": 68,
+      "memory_gb": 72.0,
+      "submitted_utc": "2026-12-01T19:12:07.191383+00:00",
+      "claimed_utc": "2026-12-01T20:54:41.744018+00:00",
+      "started_utc": "2026-12-01T20:54:41.797192+00:00",
+      "ended_utc": "2026-12-01T20:56:16.191472+00:00",
+      "queue_seconds": 6154.552635,
+      "run_seconds": 94.39428,
+      "allocation_seconds": 94.447454,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/yield-clock/yield-v1-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "a7b097b0f4083e6c68f2d74ad7adfec712e08422ff32b4f3f3f6452d35dc094d"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T20:55:58.524136+00:00",
+        "advanced_at": "2026-12-01T20:55:58.524136+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-yield-v2-test",
+      "state": "COMPLETE",
+      "priority": 49,
+      "gpus": 0,
+      "cpus": 56,
+      "memory_gb": 96.0,
+      "submitted_utc": "2026-12-01T19:12:07.530448+00:00",
+      "claimed_utc": "2026-12-01T21:12:33.666430+00:00",
+      "started_utc": "2026-12-01T21:12:33.685042+00:00",
+      "ended_utc": "2026-12-01T21:15:20.178446+00:00",
+      "queue_seconds": 7226.135982,
+      "run_seconds": 166.493404,
+      "allocation_seconds": 166.512016,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/yield-clock/yield-v2-test/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "92b67bb458db400975f1629b4da667a8df6812fc21575abea0156ed2be79e065"
+        }
+      ],
+      "progress": {
+        "time": "2026-12-01T21:14:48.112630+00:00",
+        "advanced_at": "2026-12-01T21:14:48.112630+00:00",
+        "phase": "official_v1_scoring",
+        "completed": 12146,
+        "total": 12146
+      },
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-cached-native-pace-v1",
+      "state": "COMPLETE",
+      "priority": 28,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 80.0,
+      "submitted_utc": "2026-12-01T19:28:11.947754+00:00",
+      "claimed_utc": "2026-12-01T19:39:15.809985+00:00",
+      "started_utc": "2026-12-01T19:39:15.838890+00:00",
+      "ended_utc": "2026-12-01T19:40:38.260817+00:00",
+      "queue_seconds": 663.862231,
+      "run_seconds": 82.421927,
+      "allocation_seconds": 82.450832,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-cached-native-pace-v1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "fd4da64c58802c635fe832207aadd7128d9f2b3d1868eb0fac503bce51b2e76a"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-cached-native-pace-v2",
+      "state": "COMPLETE",
+      "priority": 28,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 80.0,
+      "submitted_utc": "2026-12-01T19:28:12.178964+00:00",
+      "claimed_utc": "2026-12-01T19:40:39.621526+00:00",
+      "started_utc": "2026-12-01T19:40:39.638155+00:00",
+      "ended_utc": "2026-12-01T19:43:42.595036+00:00",
+      "queue_seconds": 747.442562,
+      "run_seconds": 182.956881,
+      "allocation_seconds": 182.97351,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-cached-native-pace-v2/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "dce375b9baf170d45e306dcb72a2a06394c70bc94f9a47c77c63a99b950bf9e0"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-raw-native-pace-v1",
+      "state": "COMPLETE",
+      "priority": 28,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 80.0,
+      "submitted_utc": "2026-12-01T19:28:12.403007+00:00",
+      "claimed_utc": "2026-12-01T21:39:16.515266+00:00",
+      "started_utc": "2026-12-01T21:39:16.534435+00:00",
+      "ended_utc": "2026-12-01T21:40:38.326062+00:00",
+      "queue_seconds": 7864.112259,
+      "run_seconds": 81.791627,
+      "allocation_seconds": 81.810796,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-raw-native-pace-v1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "de6e3fdb1b2cdf28ae7727c6a6091bd758792ca97e19d220d97d67d13b24ed42"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-public-raw-native-pace-v2",
+      "state": "COMPLETE",
+      "priority": 28,
+      "gpus": 0,
+      "cpus": 64,
+      "memory_gb": 80.0,
+      "submitted_utc": "2026-12-01T19:28:12.656309+00:00",
+      "claimed_utc": "2026-12-01T21:40:40.296163+00:00",
+      "started_utc": "2026-12-01T21:40:40.321848+00:00",
+      "ended_utc": "2026-12-01T21:44:15.367292+00:00",
+      "queue_seconds": 7947.639854,
+      "run_seconds": 215.045444,
+      "allocation_seconds": 215.071129,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/public_recog/dlc-raw-native-pace-v2/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "14a4a223428bd3b3dd4066d32ae64d4ccc34c4d87a09419d6a9069bb6a705dbf"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug81-normalized-pace-a1",
+      "state": "COMPLETE",
+      "priority": 51,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T20:11:56.195048+00:00",
+      "claimed_utc": "2026-12-01T21:35:41.808005+00:00",
+      "started_utc": "2026-12-01T21:35:41.828970+00:00",
+      "ended_utc": "2026-12-01T22:07:55.283895+00:00",
+      "queue_seconds": 5025.612957,
+      "run_seconds": 1933.454925,
+      "allocation_seconds": 1933.47589,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/pace81-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 162
+          },
+          "sha256": "de3c3935f017be5626d665dc417c526b6c864e430933684201645ba94b00d333"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-v2-qwen-robust-backfill",
+      "state": "COMPLETE",
+      "priority": 60,
+      "gpus": 0,
+      "cpus": 32,
+      "memory_gb": 64.0,
+      "submitted_utc": "2026-12-01T20:28:07.049462+00:00",
+      "claimed_utc": "2026-12-01T20:28:25.916576+00:00",
+      "started_utc": "2026-12-01T20:28:25.937560+00:00",
+      "ended_utc": "2026-12-01T20:37:10.990188+00:00",
+      "queue_seconds": 18.867114,
+      "run_seconds": 525.052628,
+      "allocation_seconds": 525.073612,
+      "board_count": 0,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "results/v2/robustness-backfill/results/v2/dlc-qwen-test-20261121/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "8476188e718a7f1a7b02aa46d727ab47391b971a6e4f08f23ddeb5f244824e1e"
+        },
+        {
+          "path": "results/v2/robustness-backfill/results/v2/dlc-qwen-test-20261123/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "scenes": 12146
+          },
+          "sha256": "e7923871425eb4acecf11cc91af939da229c1d514ce23e81020c945075e4a786"
+        },
+        {
+          "path": "results/v2/robustness-backfill/results/v2/mixed-seeds/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "n": 12146
+          },
+          "sha256": "4f2f7d59f45bbad80987ae449f7eb1a13123d98e8d876e883b4ebcd3835200be"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug48-new-config-confirm-b1",
+      "state": "COMPLETE",
+      "priority": 60,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T20:56:30.346938+00:00",
+      "claimed_utc": "2026-12-01T22:07:57.196639+00:00",
+      "started_utc": "2026-12-01T22:07:57.221871+00:00",
+      "ended_utc": "2026-12-01T22:28:24.280494+00:00",
+      "queue_seconds": 4286.849701,
+      "run_seconds": 1227.058623,
+      "allocation_seconds": 1227.083855,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/confirm48-b1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 144
+          },
+          "sha256": "efdf6e201fb245223f38b28c0b1fcb2ea27ac33c405b0f76ba9a941ed3bc64a1"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug16-uncapped-ba-a1",
+      "state": "COMPLETE",
+      "priority": 65,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T21:33:42.964454+00:00",
+      "claimed_utc": "2026-12-01T22:28:27.019775+00:00",
+      "started_utc": "2026-12-01T22:28:27.033826+00:00",
+      "ended_utc": "2026-12-01T22:35:14.248843+00:00",
+      "queue_seconds": 3284.055321,
+      "run_seconds": 407.215017,
+      "allocation_seconds": 407.229068,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/uncapped-ba16-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 16
+          },
+          "sha256": "eb992c072fc68a961968c8d6858327fcb16d333f07e716f4fe54820682fe84a8"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug16-uncapped-bba-a1",
+      "state": "COMPLETE",
+      "priority": 66,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T22:19:22.783856+00:00",
+      "claimed_utc": "2026-12-01T22:35:14.946125+00:00",
+      "started_utc": "2026-12-01T22:35:14.958562+00:00",
+      "ended_utc": "2026-12-01T22:41:30.112818+00:00",
+      "queue_seconds": 952.162269,
+      "run_seconds": 375.154256,
+      "allocation_seconds": 375.166693,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/uncapped-bba16-a1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 16
+          },
+          "sha256": "ac3c90aebcf857192ede366de0897f3a31f173583bdc2885225a02d3f32f02f5"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug16-rankmatched-bb-v1",
+      "state": "COMPLETE",
+      "priority": 66,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T22:49:52.977655+00:00",
+      "claimed_utc": "2026-12-01T22:50:06.189071+00:00",
+      "started_utc": "2026-12-01T22:50:06.215678+00:00",
+      "ended_utc": "2026-12-01T22:56:50.537161+00:00",
+      "queue_seconds": 13.211416,
+      "run_seconds": 404.321483,
+      "allocation_seconds": 404.34809,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/rankmatched-bb16-v1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 16
+          },
+          "sha256": "740b278be23ba4f319054a8fe4b6fb4801bfa985927fa2ad815bfa948af94ae7"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    },
+    {
+      "id": "icml-drive-composition-1202-hug16-rankmatched-bab-v1",
+      "state": "COMPLETE",
+      "priority": 66,
+      "gpus": 16,
+      "cpus": 64,
+      "memory_gb": 640.0,
+      "submitted_utc": "2026-12-01T22:49:53.217109+00:00",
+      "claimed_utc": "2026-12-01T22:56:52.749021+00:00",
+      "started_utc": "2026-12-01T22:56:52.766729+00:00",
+      "ended_utc": "2026-12-01T23:04:08.438866+00:00",
+      "queue_seconds": 419.531912,
+      "run_seconds": 435.672137,
+      "allocation_seconds": 435.689845,
+      "board_count": 16,
+      "node": "dlcapsaa397jh5ti-master-0",
+      "job": "dlcapsaa397jh5ti",
+      "returncode": 0,
+      "reason": null,
+      "waiting_for_tasks": [],
+      "waiting_for_receipts": [],
+      "scientific_receipts": [
+        {
+          "path": "logs/hug/rankmatched-bab16-v1/acceptance.json",
+          "state": "accepted",
+          "counts": {
+            "episodes": 16
+          },
+          "sha256": "ef40de4aa3c68b816fefe22d80cac6bd44db8f28e3dd7157009112a8d1034431"
+        }
+      ],
+      "progress": null,
+      "scientific_state": "accepted"
+    }
+  ]
+}

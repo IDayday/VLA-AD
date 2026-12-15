@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "parameter_counts": {
+    "vlm.model.language_model.": 1686226944,
+    "vlm.lm_head.": 276824064,
+    "expert.": 198769666,
+    "vlm.model.visual.": 412649712,
+    "vlm.model.projector.": 76692992
+  },
+  "optimizer_tensors": 901,
+  "world_size": 16,
+  "train_projector": false,
+  "optimizer_step": 2,
+  "changed": [
+    "vlm.model.language_model.layers.0.input_layernorm.weight",
+    "vlm.lm_head.weight",
+    "expert.action_out_proj.weight",
+    "vlm.model.visual.embeddings.patch_embedding.weight"
+  ],
+  "isolated_expert_backward": null,
+  "frozen_gradients": 0
+}

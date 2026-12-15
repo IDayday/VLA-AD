@@ -1,0 +1,51 @@
+\paragraph{Does fitting the ranking actually exclude good decisions?}
+A single low-return command can conflict with two high-return commands, as in the one-dimensional example above. Such triples occur in only 19 v1 scenes and 15 v2 scenes among the 2,048 measured. Of the 424 and 385 scenes in which the entire set of high-versus-low comparisons is incompatible, 339 and 334 require comparisons involving several different low-return commands. The simple example establishes a mechanism. The full data chiefly exhibit joint conflicts across multiple sites (Appendix~\ref{app:smallwitness}).
+
+A contradiction involving two poor actions could be irrelevant to the best action. To measure its decision cost, let $f_j$ be the largest positive comparison violation incurred by placing the ideal point at the actual command $u_j$. For an adaptive metric we minimize this quantity over its admissible weights separately at each center. Define $H=\{j:q_j\ge\max_i q_i-0.05\}$. A strictly positive gap
+\begin{equation}
+  \min_{j\in H} f_j-\min_{j} f_j
+  \label{eq:decisiongap}
+\end{equation}
+means every optimal choice for the ranking objective lies outside $H$. We enumerate all 64 actual commands in each scene. A conservative lower bound above $10^{-5}$ certifies exclusion. This experiment tests the decisions made by a specified ranking objective on physical commands of known value. The continuous feasibility test above allows any point in a much larger box.
+
+Under a fixed metric, optimal ranking excludes $H$ in 1,466 of 2,048 scenes for v1 and 1,421 for v2. Allowing a separate weight per coordinate at each candidate still certifies exclusion in 1,413 and 1,338 scenes. The best true return among tied minimizers loses an average 36.49 and 33.60 points under the fixed metric. The effect extends to smoother objectives used in training (Table~\ref{tab:oracle}). Ordinary single-threshold and structured alternatives also select near-optimal sites. Further details on numerical certificates and ties appear in Appendix~\ref{app:decision}.
+
+\paragraph{Can a continuous compromise rescue the decision?}
+Let $F(z,w)$ denote the largest positive comparison violation and $F^*$ its minimum over the box and allowed metrics. For action $i$, let $V_i$ be its closed nearest-site cell, including ties, under the same weights. A high-return nearest site at tolerance $\epsilon$ is impossible if
+\begin{equation}
+ \min_{i\in H}\ \min_{(z,w)\in V_i} F(z,w) > F^*+\epsilon.
+ \label{eq:contchoice}
+\end{equation}
+At $\epsilon=10^{-5}$, this inequality has a positive certificate on 1,261 scenes (61.6\%) for v1 and 1,164 scenes (56.8\%) for v2 under the fixed metric. Even an arbitrary point in the outer box cannot achieve the best comparison fit and project to a good library command in these scenes. Freely adapting all 32 diagonal weights at each scene leaves 770 (37.6\%) and 672 (32.8\%) exclusions. The reference optimum here is that of the relaxed box. An executable decoder restricted to a smaller set may have a higher minimum violation. The outcome of a continuous command itself still requires execution.
+
+The same test applies to smooth losses. For the convex extension of our hard-pair regression term, near-optimality rules out all high-return nearest sites in at least 1,229 v1 and 1,212 v2 scenes in the box. To test whether the decoder can actually reach a high site, we vary only its final linear weights for each fixed observation and rerun the full action head. We find a readout reaching a high nearest site in all 2,048 scenes under both protocols. A second readout supplies an executable upper bound on the best comparison loss. Together the two witnesses prove that a good decision is reachable but every near-optimal executable output has a low nearest site in 126 v1 and 78 v2 scenes for the hard-pair regression. The corresponding counts for hard-pair softplus are 305 and 305. These statements address an individual scene's comparison term. The trained network uses one shared policy and also receives imitation and teacher losses (Appendix~\ref{app:smooth}, Table~\ref{tab:smoothbounds}).
+
+An independent certificate for the real-valued kinematic decoder uses its bounded acceleration and curvature to narrow the physically admissible region. With an optimization tolerance of $10^{-3}$ the comparison term excludes all high-nearest decisions in 384 v1 and 368 v2 scenes where the decoder can reach such a decision. Appendix~\ref{app:physicalcell} derives the constraints and states the scope of these counts.
+
+We executed the two stored regression witnesses in the original simulator. In the 384 certified v1 scenes the high-nearest witness earned 81.32 PDMS and the lower-loss witness 25.79. Their difference was $55.53$ points ($[50.57,60.33]$, recording bootstrap). In 368 v2 scenes the difference was $59.53$ ($[53.94,64.92]$) without cross-frame comfort. The high-nearest command won in 328 and 323 scenes, respectively. The remaining wins, ties and checks over the full cohort are in Appendix~\ref{app:witnessreplay}. Both outputs use a separate readout at each observation. The figures measure outcomes for these two witnesses; a lower-loss point elsewhere in the same cell can have another return.
+
+\paragraph{Where do trained policies operate?}
+We replayed the three shared hard-regression checkpoints on these same 2,048 scenes. At least 31, 30 and 31 of the 384 certified v1 cases have a trained comparison loss strictly below the verified lower bound for any high site. For v2 the counts are 14, 15 and 14 of 368. Every verified hit has a low nearest site under the deployed decoder. Most shared-policy outputs lie outside this sufficient certificate. Appendix~\ref{app:operating} gives the numerical check.
+
+\begin{table}[t]
+\centering
+\caption{Mean regret of the best tied minimizer, on the 64 measured commands at each of 2,048 TRAIN scenes. Units are native score points out of 100. Each objective has access to the scores of that scene. Policy generalization is evaluated separately.}
+\label{tab:oracle}
+\begin{tabular}{lrr}
+\toprule
+Selection criterion & v1 & v2 (no EC) \\
+\midrule
+Worst material comparison & 36.49 & 33.60 \\
+Mean material-pair softplus & 20.77 & 21.59 \\
+Regression on 16 hard pairs & 21.86 & 22.77 \\
+Soft expected return & 8.25 & 9.52 \\
+Cost-augmented structured loss & 0.81 & 0.96 \\
+Single level (0.10 band) & 1.52 & 1.64 \\
+Return-weighted levels & 0.99 & 1.23 \\
+Rank-weighted levels & 0.19 & 0.14 \\
+Winner-only level & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On two disjoint halves of the action library, the relative regret of score levels and minimax changes sign between random and geometrically separated commands ($-7.12$ versus $+4.03$ v2 points). Appendix~\ref{app:more_direct} gives the held-out-action experiment.

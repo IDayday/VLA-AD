@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "edge1210-s7-e07-three-seeds-navtest-s20261124",
+  "group": "edge1210-s7-e07-three-seeds",
+  "priority": 100,
+  "submitted": "2026-12-13T16:44:49.858811+00:00",
+  "submitted_ns": 1797180289858824212,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds/entry.sh",
+    "run",
+    "navtest",
+    "20261124"
+  ],
+  "cwd": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds",
+  "resources": {
+    "gpus": 16,
+    "cpus": 160,
+    "memory_gb": 1250
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/epoch-07.json",
+      "status": "PASS"
+    },
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds/records/dsw-navtest-s20261124.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095/model.safetensors"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/code/generation.py": "f0fa84eae3b8171eda10859af5ba005625b5d5e7ad5212b64b0d71014049d21c",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds/panel.py": "f66504234b675002824bfb77ecff13a520215241cc689dc694f17201a77e502a",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds/entry.sh": "177d7fd74f43036df3f4c3d90e4543ddf2ad9a59472e294ab8f0bf4653b9ec8c",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/evaluation.py": "c35f3638fc10916a6e3c5af6847cd04642bc380e2c75b6586efb5dec7bd2ed9f",
+    "{workspace}/Alpamayo/1127-batch4-edge-navsim-posttraining/selection/code/run_evaluation.py": "10a1e23f73bfd1739b027a188692091bf4cd294fe56f81220446dbd8908da470",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/code/score_stream.py": "8e81de7ef3b4a07c6f2e9bb4ce1fbab20bee8f3453e7219c88990e7a076f9c2d",
+    "{workspace}/Alpamayo/1127-batch4-edge-navsim-posttraining/selection/index/accepted.json": "02213d96eec21bd99a2bd1e171d89a801f00d112c2a6b5c0114b9198bbfeabf5"
+  },
+  "exclusive": true,
+  "stall_seconds": null,
+  "timeout_seconds": 5400,
+  "allow_idle_fill": true
+}

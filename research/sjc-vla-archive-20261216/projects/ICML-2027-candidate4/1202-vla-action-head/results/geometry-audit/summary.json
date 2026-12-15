@@ -1,0 +1,81 @@
+{
+  "num_pairs": 2048,
+  "disjoint_action_id_sets": true,
+  "observed_source": "TRAIN",
+  "seed": 270425,
+  "margin": 0.15,
+  "ridge": 0.15,
+  "source": "results/matches/TRAIN.npz",
+  "summary": {
+    "published_v1": {
+      "oracle": {
+        "material_cross": {
+          "comparisons": 233273,
+          "sign_accuracy": 0.7823108546638488,
+          "signed_alignment": 0.5646217093276976,
+          "mean_absolute_target": 0.7329338192939758,
+          "corr": 0.6237912914004958
+        },
+        "two_sided_reversal": {
+          "comparisons": 24770,
+          "sign_accuracy": 0.9193379087605975,
+          "signed_alignment": 0.838675817521195,
+          "mean_absolute_target": 1.260156273841858,
+          "corr": 0.784752402808638
+        }
+      },
+      "expert": {
+        "material_cross": {
+          "comparisons": 233273,
+          "sign_accuracy": 0.5641372983585756,
+          "signed_alignment": 0.1282745897769928,
+          "mean_absolute_target": 0.7329338192939758,
+          "corr": 0.142222061753273
+        },
+        "two_sided_reversal": {
+          "comparisons": 24770,
+          "sign_accuracy": 0.7187727089220831,
+          "signed_alignment": 0.43754541873931885,
+          "mean_absolute_target": 1.260156273841858,
+          "corr": 0.32620692253112793
+        }
+      },
+      "material_reversal_rate": 0.047245025634765625
+    },
+    "published_v2_components": {
+      "oracle": {
+        "material_cross": {
+          "comparisons": 202613,
+          "sign_accuracy": 0.7919087126689798,
+          "signed_alignment": 0.5838174253379596,
+          "mean_absolute_target": 0.8444002270698547,
+          "corr": 0.6219107091978507
+        },
+        "two_sided_reversal": {
+          "comparisons": 19877,
+          "sign_accuracy": 0.9264979624691855,
+          "signed_alignment": 0.852995924938371,
+          "mean_absolute_target": 1.3729205131530762,
+          "corr": 0.7854940264285343
+        }
+      },
+      "expert": {
+        "material_cross": {
+          "comparisons": 202613,
+          "sign_accuracy": 0.5642135499696466,
+          "signed_alignment": 0.12842710316181183,
+          "mean_absolute_target": 0.8444002270698547,
+          "corr": 0.13338065147399902
+        },
+        "two_sided_reversal": {
+          "comparisons": 19877,
+          "sign_accuracy": 0.7340644966544247,
+          "signed_alignment": 0.4681289792060852,
+          "mean_absolute_target": 1.3729205131530762,
+          "corr": 0.32502609491348267
+        }
+      },
+      "material_reversal_rate": 0.03791236877441406
+    }
+  }
+}

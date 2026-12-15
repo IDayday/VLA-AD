@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "c4-1202-navsafe-ppu-environment",
+  "group": "c4-vla1202",
+  "priority": 0,
+  "submitted": "2026-12-02T16:24:49.290946+00:00",
+  "submitted_ns": 1796228689290969331,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "bash",
+    "src/navsafe_dlc_mount_check.sh"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "memory_gb": 4.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/navsafe_dlc_mount_check.sh": "5d531b158528d496dde63d0e72f3d97880769830e2948178c9d56cec3317cf3c"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

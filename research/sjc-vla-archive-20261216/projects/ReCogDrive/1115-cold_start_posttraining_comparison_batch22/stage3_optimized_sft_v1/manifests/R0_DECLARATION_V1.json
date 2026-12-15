@@ -1,0 +1,39 @@
+{
+  "status": "FROZEN_R0_SCIENTIFIC_CONFIGURATION_BEFORE_ENGINEERING",
+  "time": "2026-11-16T10:53:30.363904+00:00",
+  "groups": [
+    {
+      "group": "B22-OPT-SFT-NAT",
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/configs/B22-SFT-NAT/FORMAL_V1.json",
+        "sha256": "488f73c2f8f9eae337e49a37ef1310affdadcfe3dba01b2ac801d78c640517a3"
+      },
+      "configuration": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage3_optimized_sft_v1/configs/B22-OPT-SFT-NAT/FORMAL_V1.json",
+      "original_training_entry": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/code/b22_train_v11.py",
+      "reuse_training_weights": false,
+      "independent_formal_initialization": "published original IL; fresh Adam/RNG",
+      "budget": {
+        "S0": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/BUDGET_REFERENCE_S0_V1.json",
+        "G1": 199.9400766488888
+      },
+      "DSW_only_preparation_before_stage2_delivery": true
+    },
+    {
+      "group": "B22-OPT-SFT-BAL",
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/configs/B22-SFT-BAL/FORMAL_V1.json",
+        "sha256": "ee2a374e011dd2a6dcc6db4c125d291713494c106afa2b6fec31eeb1cbdbef0b"
+      },
+      "configuration": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage3_optimized_sft_v1/configs/B22-OPT-SFT-BAL/FORMAL_V1.json",
+      "original_training_entry": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/code/b22_train_v11.py",
+      "reuse_training_weights": false,
+      "independent_formal_initialization": "published original IL; fresh Adam/RNG",
+      "budget": {
+        "S0": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/BUDGET_REFERENCE_S0_V1.json",
+        "G1": 199.9400766488888
+      },
+      "DSW_only_preparation_before_stage2_delivery": true
+    }
+  ],
+  "formal_training_not_started": true
+}

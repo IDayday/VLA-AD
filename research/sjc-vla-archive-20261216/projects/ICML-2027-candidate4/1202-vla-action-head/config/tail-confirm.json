@@ -1,0 +1,273 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "input_width": 1536,
+    "vocab": 8192,
+    "width": 192,
+    "depth": 2,
+    "steps": 7200,
+    "pairs": 40,
+    "lr": 0.00015,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.045,
+    "v1_weight": 0.5,
+    "aux_weight": 0.0,
+    "local_slots": 64,
+    "global_slots": 48,
+    "edges": 16,
+    "seed": 270511,
+    "margin": 0.25,
+    "top_band": 0.1,
+    "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+    "checkpoints": [],
+    "tail_source_sha256": "5fe39d838cc3906224cab43d318325d527cd0d875c247d76acf121556b1cb0cf"
+  },
+  "trials": [
+    {
+      "name": "rank_true-s1",
+      "mode": "rank_true",
+      "pref_weight": 0.111915,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "rank_orbit-s1",
+      "mode": "rank_orbit",
+      "pref_weight": 0.111915,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "rank_sample-s1",
+      "mode": "rank_sample",
+      "pref_weight": 0.111915,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "rank_censor-s1",
+      "mode": "rank_censor",
+      "pref_weight": 0.111915,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "rank_mean-s1",
+      "mode": "rank_mean",
+      "pref_weight": 0.111915,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "single-s1",
+      "mode": "single",
+      "pref_weight": 0.078379,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "minimax-s1",
+      "mode": "minimax",
+      "pref_weight": 0.2632544,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "distill-s1",
+      "mode": "distill",
+      "pref_weight": 0.0,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "orbit_scale-s1",
+      "mode": "rank_orbit",
+      "pref_weight": 0.1046767,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "mean_scale-s1",
+      "mode": "rank_mean",
+      "pref_weight": 0.1050684,
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+    },
+    {
+      "name": "rank_true-s2",
+      "mode": "rank_true",
+      "pref_weight": 0.111915,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "rank_orbit-s2",
+      "mode": "rank_orbit",
+      "pref_weight": 0.111915,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "rank_sample-s2",
+      "mode": "rank_sample",
+      "pref_weight": 0.111915,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "rank_censor-s2",
+      "mode": "rank_censor",
+      "pref_weight": 0.111915,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "rank_mean-s2",
+      "mode": "rank_mean",
+      "pref_weight": 0.111915,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "single-s2",
+      "mode": "single",
+      "pref_weight": 0.078379,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "minimax-s2",
+      "mode": "minimax",
+      "pref_weight": 0.2632544,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "distill-s2",
+      "mode": "distill",
+      "pref_weight": 0.0,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "orbit_scale-s2",
+      "mode": "rank_orbit",
+      "pref_weight": 0.1046767,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "mean_scale-s2",
+      "mode": "rank_mean",
+      "pref_weight": 0.1050684,
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt"
+    },
+    {
+      "name": "rank_true-s3",
+      "mode": "rank_true",
+      "pref_weight": 0.111915,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "rank_orbit-s3",
+      "mode": "rank_orbit",
+      "pref_weight": 0.111915,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "rank_sample-s3",
+      "mode": "rank_sample",
+      "pref_weight": 0.111915,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "rank_censor-s3",
+      "mode": "rank_censor",
+      "pref_weight": 0.111915,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "rank_mean-s3",
+      "mode": "rank_mean",
+      "pref_weight": 0.111915,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "single-s3",
+      "mode": "single",
+      "pref_weight": 0.078379,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "minimax-s3",
+      "mode": "minimax",
+      "pref_weight": 0.2632544,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "distill-s3",
+      "mode": "distill",
+      "pref_weight": 0.0,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "orbit_scale-s3",
+      "mode": "rank_orbit",
+      "pref_weight": 0.1046767,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    },
+    {
+      "name": "mean_scale-s3",
+      "mode": "rank_mean",
+      "pref_weight": 0.1050684,
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt"
+    }
+  ],
+  "calibration": {
+    "observations": 256,
+    "checkpoint_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5",
+    "tokens_sha256": "15547b275d84f0e4262f8154fa31c70ec4f4bfc6c8be2a4a5f25773b865d6eb3",
+    "ids_sha256": "ac08e3c17ee4206a15b5b532aa2aa994e5032a114b9aefde8dbf210bbd3202c8",
+    "duplicates": {
+      "rows": 256,
+      "duplicate_occurrences": 419,
+      "command_disagreements": 0,
+      "score_disagreements": 0,
+      "affected_rows": 0,
+      "nonfinite_actions": 0,
+      "nonfinite_scores": 0
+    },
+    "mean_plan_gradient": {
+      "rank_true": 0.28001266127830604,
+      "rank_orbit": 0.2993752186448546,
+      "rank_mean": 0.29825930501829134,
+      "minimax": 0.11903928132960573
+    },
+    "unclipped": {
+      "rank_true": 0.111915,
+      "rank_orbit": 0.10467672350708854,
+      "rank_mean": 0.10506836319839134,
+      "minimax": 0.263254420195897
+    },
+    "applied": {
+      "rank_true": 0.111915,
+      "rank_orbit": 0.1046767,
+      "rank_mean": 0.1050684,
+      "minimax": 0.2632544
+    },
+    "contract_sha256": "1e7c5a4b70d8d1880a453a2a2ce7588c1f4280856fe89af569c24b7127cb63b9",
+    "loss_source_sha256": "5fe39d838cc3906224cab43d318325d527cd0d875c247d76acf121556b1cb0cf",
+    "method_source_sha256": "0124b1ddc626fbd6464360706e661ffc5532737e16700c2bb5e32cd44c8e6a48"
+  }
+}

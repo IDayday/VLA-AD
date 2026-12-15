@@ -1,0 +1,95 @@
+{
+  "B": "human-v2-e40-a00",
+  "roster": {
+    "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-waymo/extensions/dlc/features-complete.json",
+    "sha256": "5868d3644020403c311337821ed3be2277bb40c3c9a775554a12e7930bbe172f"
+  },
+  "deployment": {
+    "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-human-v2hard/shared-models.json",
+    "sha256": "66c047d17fd22b6df4cbdbf4af7b574277577e2954c6b04eb0cf39ee7e16147a"
+  },
+  "native": {
+    "human-six-e10-a00": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-waymo/extensions/heads/human-six-e10-a00/dlc/accepted.json",
+      "sha256": "8837ff36de58f44afb1bbc1af3b60bf461934a02ff35c07ff3de7f1fbb673012"
+    },
+    "human-v2-e40-a00": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-waymo/extensions/heads/human-v2-e40-a00/dlc/accepted.json",
+      "sha256": "b2d82ee0959a3b953d8b2530dd2cab2ddbde53bfb39ff9ba77b502faaa38bf0a"
+    },
+    "anchor-bc-mean-pure-control": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-waymo/extensions/heads/anchor-bc-mean-pure-control/dlc/accepted.json",
+      "sha256": "c555eb174492b9f9806934e7228d174ae650d0f07b14bb7141ae6dcf742e17e9"
+    },
+    "proposal-ensemble-se2-mean": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/proposal-ensemble-exact-cpu/WOD/heads/proposal-ensemble-se2-mean/dlc/accepted.json",
+      "sha256": "73e0668927aef7552828792a381829cad1a34f7020b5d22667222df1c9b48d99"
+    }
+  },
+  "subsets": {
+    "paired": {
+      "size": 479,
+      "RFS": {
+        "human-six-e10-a00": 6.5246728544889745,
+        "human-v2-e40-a00": 6.622578698729096,
+        "anchor-bc-mean-pure-control": 7.261766162176113,
+        "proposal-ensemble-se2-mean": 6.951916639143418
+      },
+      "B_minus": {
+        "human-six-e10-a00": {
+          "difference": 0.09790584424012005,
+          "ci95": [
+            -0.04610203032193686,
+            0.24417934496065657
+          ]
+        },
+        "anchor-bc-mean-pure-control": {
+          "difference": -0.639187463447018,
+          "ci95": [
+            -0.8910534230641811,
+            -0.39028159900654963
+          ]
+        },
+        "proposal-ensemble-se2-mean": {
+          "difference": -0.32933794041432324,
+          "ci95": [
+            -0.4767344501161325,
+            -0.18501343552951627
+          ]
+        }
+      }
+    },
+    "complete_history_only": {
+      "size": 478,
+      "RFS": {
+        "human-six-e10-a00": 6.510437433971508,
+        "human-v2-e40-a00": 6.604720262057883,
+        "anchor-bc-mean-pure-control": 7.248112636241413,
+        "proposal-ensemble-se2-mean": 6.934950733117065
+      },
+      "B_minus": {
+        "human-six-e10-a00": {
+          "difference": 0.09428282808637398,
+          "ci95": [
+            -0.053838153778833366,
+            0.24546170270444975
+          ]
+        },
+        "anchor-bc-mean-pure-control": {
+          "difference": -0.6433923741835302,
+          "ci95": [
+            -0.897871587159498,
+            -0.38687028701530846
+          ]
+        },
+        "proposal-ensemble-se2-mean": {
+          "difference": -0.3302304710591808,
+          "ci95": [
+            -0.4736464433710865,
+            -0.19352533360887444
+          ]
+        }
+      }
+    }
+  }
+}

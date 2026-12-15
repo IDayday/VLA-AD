@@ -1,0 +1,110 @@
+{
+  "vocabulary_10hz_shape": [
+    8192,
+    40,
+    3
+  ],
+  "vocabulary_2hz_shape": [
+    8192,
+    8,
+    3
+  ],
+  "vocabulary_sha256": "cc44a31e75a53406db59f026f0358de97931e726f10254542f98d2a87a38ad35",
+  "component_names": [
+    "no_at_fault_collisions",
+    "drivable_area_compliance",
+    "time_to_collision_within_bound",
+    "ego_progress",
+    "driving_direction_compliance",
+    "lane_keeping",
+    "traffic_light_compliance",
+    "history_comfort"
+  ],
+  "token_overlap": {
+    "TRAIN": 85813,
+    "TUNE": 17475,
+    "TEST": 0,
+    "NAVHARD": 0
+  },
+  "TRAIN": {
+    "smoke_token": "0002267a294e52a7",
+    "sampled_ids": [
+      8191,
+      0,
+      174
+    ],
+    "metrics": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.466064453125,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "TUNE": {
+    "smoke_token": "0000be0b1dc65be3",
+    "sampled_ids": [
+      8191,
+      0,
+      174
+    ],
+    "metrics": [
+      [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "outside_train_rejected": true
+}

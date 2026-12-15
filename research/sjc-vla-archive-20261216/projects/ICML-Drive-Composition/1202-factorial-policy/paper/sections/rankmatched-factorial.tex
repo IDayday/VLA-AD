@@ -1,0 +1,16 @@
+\paragraph{A hardware-matched distance-by-pace experiment.}
+After observing the first panels, we fixed sixteen existing configurations and their seeds, removed the wall-time cutoff, and put all four policies on the \emph{same physical accelerator for each configuration}, in separate runs. Every policy uses its current reinforced path head. The two binary factors are the head supplying total distance and the head supplying normalized pace. The new fourth arm uses supervised distance and reinforced pace. For absolute requests beyond the reinforced four-second path, the final tangent continues the path. This occurred on 372/805 replans with supervised pace and 358/838 with reinforced pace when using the supervised distance. The sixteen configurations span thirteen known or nominal source groups. Their four initial observations, reasoning prefixes, noise seeds and solver parameters matched within configuration.
+
+\begin{table*}[t]\centering
+\caption{Complete distance-by-pace comparison on the reinforced path head, without a wall-clock solver cutoff. Each row gives a policy evaluated on the same sixteen configurations and physical devices. Jerk is mean episode-level P95 absolute longitudinal jerk (m/s$^3$). The common window in this table ends at the earliest termination of all four policies on that configuration.}\label{tab:control-cube}
+\small\begin{tabular}{llrrrrrr}\toprule
+Distance & Pace & Full jerk & Common-window jerk & Speed (m/s) & HD-score & Collision-free & Completed \\
+\midrule
+Supervised & Supervised & 1.996 & 1.905 & 3.885 & 0.349 & 5/16 & 5/16\\
+Supervised & Reinforced & 1.810 & 1.784 & 4.284 & 0.378 & 6/16 & 6/16\\
+Reinforced & Supervised & 2.405 & 2.290 & 3.962 & 0.265 & 4/16 & 3/16\\
+Reinforced & Reinforced & 2.225 & 2.062 & 4.053 & 0.344 & 5/16 & 5/16\\
+\bottomrule\end{tabular}
+\end{table*}
+
+Taking supervised minus reinforced distance gives full-episode jerk differences of $-0.409$ [$-0.787$,$-0.017$] at supervised pace and $-0.415$ [$-0.719$,$-0.117$] at reinforced pace. Their difference, the interaction, is $+0.006$ [$-0.404$,0.406]. Taking supervised minus reinforced pace gives $+0.186$ [$-0.082$,0.440] at supervised distance and $+0.180$ [$-0.122$,0.491] at reinforced distance. The mean distance effect over both paces is $-0.412$ [$-0.684$,$-0.126$], or [$-0.649$,$-0.068$] when resampling source groups. On the common four-policy time window it is $-0.331$ [$-0.595$,$-0.081$], with source-group interval [$-0.564$,$-0.029$]. The full-episode mean speed difference for the same distance substitution is $+0.077$ [$-0.289$,0.371] m/s, and the HD difference is $+0.059$ [$-0.015$,0.160]. The evidence for a jerk change with the choice of distance is stronger here than the evidence for an interaction or a change in overall task outcome. This is an exploratory comparison on these configurations under the specified continuation and controller.

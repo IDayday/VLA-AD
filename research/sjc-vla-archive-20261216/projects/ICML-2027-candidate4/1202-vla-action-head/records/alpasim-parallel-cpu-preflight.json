@@ -1,0 +1,39 @@
+{
+  "status": "CPU_STATIC_STACK_AND_SYNTHETIC_SCHEDULER_PASS",
+  "frozen_plan_sha256": "551965508fa9d5cd38ceede23187640ce231311ec58cbc7cc2df0d0c7af42d66",
+  "runtime_abi_cpu_only": {
+    "profile": "sdk22",
+    "sdk_root": "/usr/local/PPU_SDK/CUDA_SDK",
+    "sdk_cudart_majors": [
+      13
+    ],
+    "gsplat_core": "/mnt/workspace/Alpamayo/work/cache/gsplat-sdk22/install/gsplat/lib/libgsplat_core.so",
+    "driver_python": "/mnt/workspace/Alpamayo/1121-first-baselines/work/recogdrive/env/bin/python",
+    "torch": "2.11.0",
+    "torch_built_cuda": "13.0",
+    "torchvision": "0.26.0",
+    "policy_module": "continuous_policy",
+    "policy_feature_width": 1536
+  },
+  "static_frozen_real_configuration_equal": {
+    "serial:clipgt-cdd9448c-8808-46b1-85c1-883bcc5862ff:native": true,
+    "serial:clipgt-5d794411-c055-43a0-8f33-0118cbb902e5:native": true,
+    "serial:clipgt-cdd9448c-8808-46b1-85c1-883bcc5862ff:direct": true,
+    "serial:clipgt-5d794411-c055-43a0-8f33-0118cbb902e5:direct": true,
+    "parallel:clipgt-cdd9448c-8808-46b1-85c1-883bcc5862ff:native": true,
+    "parallel:clipgt-cdd9448c-8808-46b1-85c1-883bcc5862ff:direct": true,
+    "parallel:clipgt-5d794411-c055-43a0-8f33-0118cbb902e5:native": true,
+    "parallel:clipgt-5d794411-c055-43a0-8f33-0118cbb902e5:direct": true
+  },
+  "allocation_and_affinity_test": "mock rank subprocesses on CPU; fake telemetry used for both modes",
+  "mock_parallel_active_episode_overlap_verified": true,
+  "nonzero_exit_is_failure_verified": true,
+  "gpu_program_started": false,
+  "actual_outcome_or_metrics_values_opened": false,
+  "seconds": 10.593783219985198,
+  "code_sha256": {
+    "alpasim_parallel_gate.py": "0a12ee0037eb2ca476db7bacc265ddbf061ca75984ca3293b16de2e13e5ceb04",
+    "alpasim_parallel_gate.sh": "dae2ad986dab450dd106cd66f04dba887969d68412eb114f5e04e4132d28ccff",
+    "alpasim_parallel_trace.py": "4b18d596cc669ee119b133fb8b9254593dbe2c052724f0a0e63dcaaf490b100e"
+  }
+}

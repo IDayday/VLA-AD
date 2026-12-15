@@ -1,0 +1,49 @@
+{
+  "name": "IL_V1_EXT_K9_L1_S20261027",
+  "base_family": "IL_V1",
+  "workflow_root": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/workflow",
+  "data_manifest": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/DATA.json",
+  "K": 9,
+  "course": "DIRECT3",
+  "seed": 20261027,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 1e-05,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 1.0,
+  "view": "current front only",
+  "no_CEM": true,
+  "no_synthetic": true,
+  "native_head_source": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/behavior_teacher/COMPLETE.json",
+  "driver_conditions": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/input_cache/COMPLETE.json",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/library_batched_v1/K9/L1/merged/COMPLETE.json",
+  "teacher_count": 32768,
+  "probe_path": "/mnt/workspace/ReCogDrive/1031-latent_selection_bottleneck_batch10/shared_assets/probe_noise/formal/draws.npy",
+  "delta_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/library_batched_v1/K9/L1/merged/v1/DELTA.npy",
+  "trajectory_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/library_batched_v1/K9/L1/merged/v1/TRAJECTORIES.npy",
+  "components_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/library_batched_v1/K9/L1/merged/v1/COMPONENTS.npy",
+  "scene_path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/native_scene_v1/scene.npy",
+  "ego_path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/native_scene_v1/ego.npy",
+  "source_experts": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/library_batched_v1/K9/L1/BANK_SELECTION.json",
+    "sha256": "786131cdc8b12ed5f05436730920f8104f3c7b58a63df3da27c60d3cc3639b8c"
+  },
+  "template": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/WORKFLOW_SPEC.json",
+    "sha256": "f684bee4361798f1ab176dbf51f21f74c72ae270fb4fa93b365c665522460d09"
+  },
+  "criterion": "complete real TUNE PDMS; TEST excluded from selection",
+  "source_GT_all_current_IL_and_actual_PDMS": true,
+  "no_historical_repair_weight": true,
+  "extension_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/extension_K9_K10_v1/PLAN.md",
+    "sha256": "ee5ed9ecd3ee6668c58babc28f28535cab342ab7bd39f9c54e6f3f289594cfbf"
+  },
+  "same_training_template": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/IL_v1_clean/K8_L15_S20261026.json",
+    "sha256": "c1c587e94d93f6e6b73ccbb7dc1e63df29bee9d2e76bed102ebc0398d8d33ba3"
+  }
+}

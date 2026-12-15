@@ -1,0 +1,231 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "input_width": 1536,
+    "vocab": 8192,
+    "width": 192,
+    "depth": 2,
+    "steps": 7200,
+    "pairs": 40,
+    "lr": 0.00015,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.045,
+    "v1_weight": 0.5,
+    "local_slots": 64,
+    "global_slots": 48,
+    "edges": 16,
+    "margin": 0.25,
+    "top_band": 0.1,
+    "engineering": false,
+    "high_weight": 0.078379,
+    "low_weight": 0.111915,
+    "bce_weight": 0.3,
+    "gap_min": 0.15,
+    "binding": {
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/aux_preference_train.py": "b720cf16a728109fd89b9dbaf7bbba0c734f70bdd9aea9030463dbad8eb38bb5",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/continuous.py": "2aaf878170f53ace8d21c16d6d039f720497a23c5757b148ca01eab0df32733b",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/direct_actor.py": "1cce44d887bddece9bd9b600978bb4a3c763f5f42fab0e96f2663d99d2428593",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/action_head.py": "b7618ba6d9f6261f903fb10d2e336b641f4deb3852b97cfd63f43e64487e804e",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/tail_orbit.py": "5fe39d838cc3906224cab43d318325d527cd0d875c247d76acf121556b1cb0cf",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/train_data.py": "4e2594535603f191354598578225cf204de48f068dda9ed15ce3289d4dca3874",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/score_pack.py": "34c0e4cef42b65ea416b433a51e8e73fde5984b4e05736314fa532ef3922adb2",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/train_direct.py": "c65a6d5a41d46aff40e3378f5bc4797a6b557ec555d97735b4d2ec485d3fd305",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/drivesuprim-pack/protocol.json": "deaa88731a0da9760ac7b7bf2b316858c494332ed91681687595c0d6f01d128b",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/drivesuprim-pack/complete.json": "7dbfb32bbd6c9a5fe36b7d0e0394802c062041c59ca802e1ad2178b4381f0c5d",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/dawam-v1-pack/complete.json": "fe4b8f4367c1f99d908325c63801855541f1985cb4684ef868e8e55f50703847",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/corpus-raw/TRAIN/complete.json": "71bcc4eed6e5e732dfae81f9537e29bb2776649d5c71a9b78e984eaf6c3767f9",
+      "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/corpus-raw/TUNE/complete.json": "92a7d8fe70c96eaaa50b5c8a2188fe3fa12846820d0e30043350872bc3b133db"
+    }
+  },
+  "trials": [
+    {
+      "name": "high_only-s1",
+      "mode": "high_only",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "physical-s1",
+      "mode": "physical",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "residual_stop-s1",
+      "mode": "residual_stop",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "residual_joint-s1",
+      "mode": "residual_joint",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "residual_detached-s1",
+      "mode": "residual_detached",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "free_critic-s1",
+      "mode": "free_critic",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "shuffled_stop-s1",
+      "mode": "shuffled_stop",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "shuffled_joint-s1",
+      "mode": "shuffled_joint",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "component_bce-s1",
+      "mode": "component_bce",
+      "seed": 270691,
+      "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+      "warm_sha256": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+    },
+    {
+      "name": "high_only-s2",
+      "mode": "high_only",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "physical-s2",
+      "mode": "physical",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "residual_stop-s2",
+      "mode": "residual_stop",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "residual_joint-s2",
+      "mode": "residual_joint",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "residual_detached-s2",
+      "mode": "residual_detached",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "free_critic-s2",
+      "mode": "free_critic",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "shuffled_stop-s2",
+      "mode": "shuffled_stop",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "shuffled_joint-s2",
+      "mode": "shuffled_joint",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "component_bce-s2",
+      "mode": "component_bce",
+      "seed": 270692,
+      "init": "runs/raw-mechanism-v1/reversal-s2/weights.pt",
+      "warm_sha256": "6807aaab31e4646a3275e823fba26801c75f0fde6c424d2ecc7f690b4f380fca"
+    },
+    {
+      "name": "high_only-s3",
+      "mode": "high_only",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "physical-s3",
+      "mode": "physical",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "residual_stop-s3",
+      "mode": "residual_stop",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "residual_joint-s3",
+      "mode": "residual_joint",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "residual_detached-s3",
+      "mode": "residual_detached",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "free_critic-s3",
+      "mode": "free_critic",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "shuffled_stop-s3",
+      "mode": "shuffled_stop",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "shuffled_joint-s3",
+      "mode": "shuffled_joint",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    },
+    {
+      "name": "component_bce-s3",
+      "mode": "component_bce",
+      "seed": 270693,
+      "init": "runs/raw-mechanism-v1/reversal-s3/weights.pt",
+      "warm_sha256": "f86f9a3f5326c6b52d2dc41c735eb4c8fd029a484d06e57d04767e1ae479c99a"
+    }
+  ]
+}

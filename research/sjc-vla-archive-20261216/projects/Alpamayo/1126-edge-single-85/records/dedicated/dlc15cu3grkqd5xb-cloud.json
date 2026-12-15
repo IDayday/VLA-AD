@@ -1,0 +1,24 @@
+{
+  "JobId": "dlc15cu3grkqd5xb",
+  "Status": "Running",
+  "DisplayName": "WM_shijiachun_16gpu_Alpamayo_node02_clone1",
+  "WorkspaceId": "245760",
+  "JobType": "PyTorchJob",
+  "GmtCreateTime": "2026-11-24T07:09:10Z",
+  "Duration": 178994.060090474,
+  "ResourceId": "quotachw9oq5rg02",
+  "specs": [
+    {
+      "Type": "Worker",
+      "Image": "acr-df-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ppu/df-sjc:sjc-alpamayo",
+      "PodCount": 1,
+      "EcsSpec": ""
+    }
+  ],
+  "mounts": [
+    "/mnt/yehr_workspace",
+    "/mnt/data",
+    "/mnt/workspace",
+    "/mnt/LLM_weight/"
+  ]
+}

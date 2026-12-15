@@ -1,0 +1,29 @@
+\paragraph{Spatial deviation after resampling and tracking.}
+For the native RL curve and an intervention, let $G_1,G_2$ be their spatial polylines and $L_1,L_2$ their arc lengths. We measure
+\[
+ D=\max_{0\leq u\leq1}\left\|G_1(uL_1)-G_2(uL_2)\right\|_2.
+\]
+We include the current position, remove repeated arc knots, and treat a zero-length path as constant. The difference is affine between consecutive knots in the union of both normalized knot lists. Convexity of the norm makes checking these knots sufficient. The distance compares the same fraction of each ordered, directed traversal in a common coordinate frame. Differing terminal ranges can therefore contribute to it. A Hausdorff distance matches each point to its own nearest counterpart.
+
+\begin{table*}[ht]\centering
+\caption{Spatial deviation from the original reinforced policy. Entries are the median / 95th percentile of $D$ (m). Turn subsets use the same native-plan rule in each model family.}\label{tab:geometry-deviation}
+\begin{tabular}{llrr}
+\toprule
+Cohort & Path representation & Measured-speed cubic clock & Measured-twist pose cubic \\
+\midrule
+Qwen, all 12,146 & Submitted & 0.005 / 0.063 & 0.069 / 0.216 \\
+                 & 10 Hz tracking & 0.057 / 0.175 & 0.107 / 0.422 \\
+Qwen, 1,081 turns & Submitted & 0.047 / 0.091 & 0.158 / 0.304 \\
+                  & 10 Hz tracking & 0.061 / 0.122 & 0.351 / 0.604 \\
+ReCogDrive camera, all 12,146 & Submitted & 0.036 / 0.461 & 0.250 / 1.058 \\
+                              & 10 Hz tracking & 0.280 / 0.722 & 0.384 / 0.968 \\
+ReCogDrive camera, 1,089 turns & Submitted & 0.075 / 0.149 & 0.327 / 0.554 \\
+                               & 10 Hz tracking & 0.379 / 0.816 & 0.616 / 1.123 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The turn subset uses the native plan alone (15--45 m and absolute terminal heading above $45^\circ$). Both methods preserve the submitted destination to numerical precision. On Qwen turns, their tracked terminal deviations are 0.059 / 0.120 and 0.224 / 0.488 m, respectively. On turns from raw-camera ReCogDrive, the free-initial-speed clock achieves lower tracked deviation (0.076 / 0.265 m). Resampling changes the chords even when the clock uses the same reference arc.
+
+
+The initial-speed constraint can itself affect tracking. On the ReCogDrive turns, freeing that boundary gives a tracked $D$ of 0.076 / 0.265 m for the cubic clock and 0.132 / 0.277 m for the pose cubic. The measured-speed clock is closer to the original RL spatial curve than the corresponding measured-twist pose fit. It does not minimize spatial deviation among all interventions.

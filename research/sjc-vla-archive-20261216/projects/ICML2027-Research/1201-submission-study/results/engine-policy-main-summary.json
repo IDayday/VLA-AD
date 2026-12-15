@@ -1,0 +1,146 @@
+{
+  "cases": 24,
+  "valid_cases": 24,
+  "errors": {},
+  "cities": {
+    "us-pa-pittsburgh-hazelwood": 6,
+    "us-nv-las-vegas-strip": 6,
+    "us-ma-boston": 6,
+    "sg-one-north": 6
+  },
+  "proposal_errors": {},
+  "oracle": {
+    "total_cells": 1008,
+    "geometry_cells": 317,
+    "uncertain_cells": 691,
+    "unique_ordinary_exact_input_cells": 691,
+    "repeated_ordinary_input_cells": 0,
+    "oracle_min_within_action_sources": 324,
+    "oracle_min_across_action_sources": 277,
+    "oracle_extra_sources_possible_to_save": 47
+  },
+  "methods": {
+    "stock": {
+      "counts": {
+        "queried": 1008,
+        "guard_refusals": 0,
+        "cross_ego_certified": 0
+      },
+      "per_scene_wall_sum_s": 1870.6157862070004,
+      "parts_sum_s": {
+        "backend_preparation_s": 2.878400027839234e-05,
+        "envelope_s": 0.00015063999933317973,
+        "regular_rollout_s": 1863.6146228900004,
+        "scoring_s": 6.987084839998602
+      },
+      "work": {},
+      "hard_positive_without_native": 0
+    },
+    "memo": {
+      "counts": {
+        "queried": 691,
+        "geometry": 317,
+        "guard_refusals": 0,
+        "cross_ego_certified": 0
+      },
+      "per_scene_wall_sum_s": 855.0611664519995,
+      "parts_sum_s": {
+        "backend_preparation_s": 0.11723122300054456,
+        "envelope_s": 0.007813841999336546,
+        "known_background_once_s": 0.7108884940000735,
+        "foreground_geometry_s": 0.4988256749983293,
+        "regular_rollout_s": 849.0697111070009,
+        "scoring_s": 4.648251210999092
+      },
+      "work": {
+        "native_steps": 35191,
+        "snapshot_writes": 2623,
+        "memo_hits": 6269
+      },
+      "hard_positive_without_native": 0
+    },
+    "within": {
+      "counts": {
+        "queried": 341,
+        "certified": 350,
+        "geometry": 317,
+        "guard_refusals": 193,
+        "cross_ego_certified": 0
+      },
+      "per_scene_wall_sum_s": 652.3486723319998,
+      "parts_sum_s": {
+        "backend_preparation_s": 8.749000357965997e-06,
+        "envelope_s": 0.007296918998349611,
+        "known_background_once_s": 0.6849528189998182,
+        "foreground_geometry_s": 0.49559123799349436,
+        "rich_trace_build_s_included_in_rollout": 5.46572445391098,
+        "audited_rollout_s": 243.33536274799917,
+        "scoring_s": 2.363746968000214,
+        "rich_trace_read_and_guard_s": 30.611408881999864,
+        "fallback_rollout_s": 372.4011331130007,
+        "scoring_transferred_geometry_s": 2.3658265610007447
+      },
+      "work": {},
+      "hard_positive_without_native": 339
+    },
+    "across": {
+      "counts": {
+        "queried": 294,
+        "certified": 397,
+        "geometry": 317,
+        "guard_refusals": 270,
+        "cross_ego_certified": 122
+      },
+      "per_scene_wall_sum_s": 620.1297048499997,
+      "parts_sum_s": {
+        "backend_preparation_s": 1.1142999596813752e-05,
+        "envelope_s": 0.007884183999863126,
+        "known_background_once_s": 0.9246113170009949,
+        "foreground_geometry_s": 0.510621026999388,
+        "rich_trace_build_s_included_in_rollout": 4.882326019064976,
+        "audited_rollout_s": 41.28148611100016,
+        "scoring_s": 2.178064845000108,
+        "rich_trace_read_and_guard_s": 44.00132320300327,
+        "fallback_rollout_s": 528.6583009320001,
+        "scoring_transferred_geometry_s": 2.4859416110004986
+      },
+      "work": {},
+      "hard_positive_without_native": 386,
+      "native_sources_saved_vs_within": 47
+    }
+  },
+  "comparisons": {
+    "across_vs_within": {
+      "ratio_of_sum": 0.9506108177290765,
+      "bootstrap_95pct_recording": [
+        0.8628569904601752,
+        1.0082344006168973
+      ],
+      "median_paired_ratio": 1.006378291500733
+    },
+    "across_vs_memo": {
+      "ratio_of_sum": 0.7252460165196988,
+      "bootstrap_95pct_recording": [
+        0.4962193823256252,
+        0.9512790645746225
+      ],
+      "median_paired_ratio": 0.5412034194422639
+    },
+    "within_vs_memo": {
+      "ratio_of_sum": 0.7629263237843705,
+      "bootstrap_95pct_recording": [
+        0.5320557559774843,
+        0.9820119884812384
+      ],
+      "median_paired_ratio": 0.5566820373205984
+    },
+    "memo_vs_stock": {
+      "ratio_of_sum": 0.45710143833747124,
+      "bootstrap_95pct_recording": [
+        0.4143523428763006,
+        0.49451289794251807
+      ],
+      "median_paired_ratio": 0.4325491011221587
+    }
+  }
+}

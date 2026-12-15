@@ -1,0 +1,23 @@
+--- original-16gpu-runner
++++ task-local-8gpu-runner
+@@ -1,7 +1,7 @@
+ """One full, resident, single-node checkpoint evaluation, with two concurrent CPU scorer pools."""
+ import argparse,hashlib,json,os,signal,subprocess,sys,time
+ from pathlib import Path
+-TASK=Path(__file__).resolve().parents[2];SEL=TASK/'selection'
++TASK=Path(__file__).resolve().parents[3]/"1127-batch4-edge-navsim-posttraining";SEL=TASK/'selection'
+ def run(group,epoch,ckpt,split,out,workers_per_card=4,smoke=False,seed=20261121):
+     state=json.loads((ckpt/'trainer_state.json').read_text())
+     identity=dict(group=group,epoch=epoch,optimizer_step=state['global_step'],checkpoint=str(ckpt.resolve()),split=split,seed=seed,candidates=1,observation_sha=json.load((SEL/'index/accepted.json').open())[split]['sha256'])
+@@ -11,9 +11,9 @@
+     if not marker.exists():marker.write_text(json.dumps(identity,indent=2))
+     done=out/'accepted.json'
+     if done.exists():return json.loads(done.read_text())
+-    cpus=sorted(os.sched_getaffinity(0));raw=os.environ.get('CUDA_VISIBLE_DEVICES');devices=raw.split(',') if raw else [str(i) for i in range(16)]
++    cpus=sorted(os.sched_getaffinity(0));raw=os.environ.get('CUDA_VISIBLE_DEVICES');devices=raw.split(',') if raw else [str(i) for i in range(8)]
+     ngpu=len(devices);n=ngpu*workers_per_card
+-    if ngpu!=16 and not smoke:raise RuntimeError(f'Expected 16 cards, got {devices}')
++    if ngpu!=8 and not smoke:raise RuntimeError(f'Expected 8 cards, got {devices}')
+     score_cpus=2 if smoke else 32
+     if len(cpus)<score_cpus+n:raise ValueError('Not enough allocated CPUs')
+     children=[];start=time.time();last_read=0;overlap=False

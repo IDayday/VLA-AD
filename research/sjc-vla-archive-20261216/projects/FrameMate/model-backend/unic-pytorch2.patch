@@ -1,0 +1,19 @@
+diff --git a/models/attention.py b/models/attention.py
+index 6f7f718..83922a7 100644
+--- a/models/attention.py
++++ b/models/attention.py
+@@ -27,5 +27,6 @@ from typing import Tuple, Optional
+ import torch
+ from torch import Tensor
+-if float(torch.__version__.split('.')[0]) == 0 or (float(torch.__version__.split('.')[0]) == 1 and float(torch.__version__.split('.')[1])) < 9:
++torch_version = tuple(map(int, torch.__version__.split('.')[:2]))
++if torch_version < (1, 9):
+     from torch.nn.modules.linear import _LinearWithBias
+ else:
+@@ -48,5 +49,5 @@ from torch.nn import grad
+ from torch import _VF
+ from torch._jit_internal import boolean_dispatch, List, Optional, _overload, Tuple
+-if float(torch.__version__.split('.')[0]) == 0 or (float(torch.__version__.split('.')[0]) == 1 and float(torch.__version__.split('.')[1])) < 7:
++if torch_version < (1, 7):
+     from torch._overrides import has_torch_function, handle_torch_function
+ else:

@@ -1,0 +1,26 @@
+{
+  "sources_sha256": {
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/motion-dynamic-cert/v2/design.md": "27ee2a4906631e9d18da07beb4dc9c9bb6f4fa1f3a408805bdd410e40c26e336",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/motion-dynamic-cert/public-paths.npz": "2493b7d63bcc3272b9e1626c22f1fc96f44796ea5032f3d3bdd67bf8731f5aed",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/motion-dynamic-cert/blind-lock.json": "b1425c065739f1f321097b09cece48b0bb38220827be706075fce18a85bd75be",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/src/motion_dynamic_cert_io.py": "09e58dcdf471a8dbe8201befaa81c3697dac8b7c6101025f494152647b05f190",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/src/motion_dynamic_cert.py": "fddd690c3e68d2fb1602f308f6bd4add0a7aa18c698740eed6b53ff96b2c3f85",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/src/motion_dynamic_cert_oracle.py": "bf5e881f7a0259db8d5d4d0372341da85c8727504220f0898ab76e6b9e24d6ce",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/src/motion_dynamic_cert_priority.py": "ff23aed38fef4e3da2fac65005df83b4d1becdf0dc0a7eee40d9b11d70a5b34f",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/src/motion_dynamic_cert_v2_oracle.py": "6b3d51bae4142c823c27f7b710984527cb77cf08f445279f89721fc74e279e3a",
+    "/mnt/workspace/ICML2027-Research/1130-idea-pilot/src/motion_dynamic_cert_v2.py": "b09b59b78e79270ac1e2602320f4c8e5af33d9c636de4037ee30cdc3ef5fdd51"
+  },
+  "policies": [
+    "C_random",
+    "C_split",
+    "C_gain",
+    "A_prior_C_gain",
+    "B_prior_C_gain",
+    "A_optimistic",
+    "B_optimistic"
+  ],
+  "targets": "5 VLA candidates × 2 worlds",
+  "query_cap": 4,
+  "primary": "mean of shared and independent cases per id; B_prior_C_gain minus C_gain total full recovery calls",
+  "v2_feedback_generated_before_freeze": false
+}

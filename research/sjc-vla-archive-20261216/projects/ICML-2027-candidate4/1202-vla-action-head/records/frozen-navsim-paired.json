@@ -1,0 +1,332 @@
+{
+  "scope": "frozen primary study",
+  "selection_sha256": "77ca076429607cca4a5d2709c3d8555bde8880fddee3ef62d2358e93f481922b",
+  "common_TEST_NavHard_tokens": 367,
+  "protocols": {
+    "v1": {
+      "score_receipt_sha256": "47c2d1b2e1fd194151d558c74df056fec09b552caae64d243a47fa4ad9845635",
+      "scenes": 12146,
+      "groups": null,
+      "recording_count": 44,
+      "primary": "primary-s2",
+      "control": "matched-control-s2",
+      "all_scores": {
+        "matched-control-s1": 87.57310850781536,
+        "matched-control-s2": 87.781055014509,
+        "matched-control-s3": 87.47403780864018,
+        "ordinary-reference-1": 87.68942878791859,
+        "primary-s1": 87.77768168789002,
+        "primary-s2": 88.08650265341751,
+        "primary-s3": 87.49432730574364,
+        "public-il": 86.02835217193159
+      },
+      "primary_metrics": {
+        "comfort": 99.99176683681871,
+        "drivable_area_compliance": 96.278610242055,
+        "driving_direction_compliance": 97.74822986991603,
+        "ego_progress": 84.07530043812785,
+        "no_at_fault_collisions": 97.77704594105056,
+        "time_to_collision_within_bound": 93.06767660135023
+      },
+      "control_metrics": {
+        "comfort": 99.99176683681871,
+        "drivable_area_compliance": 95.79285361435865,
+        "driving_direction_compliance": 97.82644492013833,
+        "ego_progress": 83.60135987480281,
+        "no_at_fault_collisions": 97.87996048081673,
+        "time_to_collision_within_bound": 93.46286843405235
+      },
+      "public_metrics": {
+        "comfort": 99.95883418409352,
+        "drivable_area_compliance": 94.51671332125802,
+        "driving_direction_compliance": 98.1393051210275,
+        "ego_progress": 80.43621879983219,
+        "no_at_fault_collisions": 98.10225588671167,
+        "time_to_collision_within_bound": 94.00625720401779
+      },
+      "primary_seed_mean": 87.78617054901704,
+      "control_seed_mean": 87.60940044365483,
+      "paired": {
+        "point_minus_published": {
+          "recording": {
+            "mean": 2.0581504814859217,
+            "ci95": [
+              1.091323413267894,
+              2.9618846496650892
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        },
+        "point_minus_control": {
+          "recording": {
+            "mean": 0.3054476389085102,
+            "ci95": [
+              0.04224394417860434,
+              0.5469284401570358
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        },
+        "seed_mean_minus_control": {
+          "recording": {
+            "mean": 0.1767701053622102,
+            "ci95": [
+              -0.00552863328886216,
+              0.3444698180601233
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        },
+        "seed_mean_minus_published": {
+          "recording": {
+            "mean": 1.7578183770854696,
+            "ci95": [
+              0.7163813997754966,
+              2.725017977598878
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        }
+      }
+    },
+    "v2": {
+      "score_receipt_sha256": "899332292f309c3b329703511aca47ad5b116210159a5286701e25c18f031f8c",
+      "scenes": 12146,
+      "groups": null,
+      "recording_count": 44,
+      "primary": "primary-s2",
+      "control": "matched-control-s2",
+      "all_scores": {
+        "matched-control-s1": 87.65816697205108,
+        "matched-control-s2": 87.96683149098831,
+        "matched-control-s3": 87.57777502495757,
+        "ordinary-reference-1": 87.89031323703415,
+        "primary-s1": 87.8877920794731,
+        "primary-s2": 88.23045862875777,
+        "primary-s3": 87.76229964463923,
+        "public-il": 86.35600037309472
+      },
+      "primary_metrics": {
+        "drivable_area_compliance": 96.278610242055,
+        "driving_direction_compliance": 99.24254898732093,
+        "ego_progress": 89.70652881893962,
+        "history_comfort": 98.36160052692244,
+        "lane_keeping": 96.1221801416104,
+        "no_at_fault_collisions": 97.7811625226412,
+        "time_to_collision_within_bound": 97.39008727152972,
+        "traffic_light_compliance": 99.76123826774247,
+        "two_frame_extended_comfort": 85.87649402390439
+      },
+      "control_metrics": {
+        "drivable_area_compliance": 95.79285361435865,
+        "driving_direction_compliance": 99.29606454799934,
+        "ego_progress": 89.57397519145492,
+        "history_comfort": 98.35336736374116,
+        "lane_keeping": 96.32800922114276,
+        "no_at_fault_collisions": 97.88407706240739,
+        "time_to_collision_within_bound": 97.36538778198583,
+        "traffic_light_compliance": 99.78593775728635,
+        "two_frame_extended_comfort": 86.41434262948208
+      },
+      "public_metrics": {
+        "drivable_area_compliance": 94.51671332125802,
+        "driving_direction_compliance": 99.41956199571875,
+        "ego_progress": 87.19618655330346,
+        "history_comfort": 98.2875020582908,
+        "lane_keeping": 97.15955870245348,
+        "no_at_fault_collisions": 98.09402272353039,
+        "time_to_collision_within_bound": 97.36538778198583,
+        "traffic_light_compliance": 99.78593775728635,
+        "two_frame_extended_comfort": 86.00597609561753
+      },
+      "primary_seed_mean": 87.96018345095669,
+      "control_seed_mean": 87.73425782933235,
+      "paired": {
+        "point_minus_published": {
+          "recording": {
+            "mean": 1.874458255663049,
+            "ci95": [
+              0.9447243408352143,
+              2.7597535276154215
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        },
+        "point_minus_control": {
+          "recording": {
+            "mean": 0.2636271377694447,
+            "ci95": [
+              0.031901953780032216,
+              0.4708457914753916
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        },
+        "seed_mean_minus_control": {
+          "recording": {
+            "mean": 0.2259256216243789,
+            "ci95": [
+              0.06331129455273446,
+              0.3765655458591014
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        },
+        "seed_mean_minus_published": {
+          "recording": {
+            "mean": 1.6041830778619781,
+            "ci95": [
+              0.637272327673013,
+              2.5060488600238773
+            ],
+            "clusters": 44,
+            "n": 12146
+          }
+        }
+      }
+    },
+    "navhard": {
+      "score_receipt_sha256": "a51cd2c67c7005c603cf53f44cb50d353c219c5e62c1a8265612a8ace694b279",
+      "scenes": 5912,
+      "groups": 225,
+      "recording_count": 34,
+      "primary": "primary-s2",
+      "control": "matched-control-s2",
+      "all_scores": {
+        "matched-control-s1": 27.106510175398384,
+        "matched-control-s2": 27.592250720829764,
+        "matched-control-s3": 26.41672628202043,
+        "ordinary-reference-1": 28.527618261889742,
+        "primary-s1": 27.218452077989276,
+        "primary-s2": 28.112672373706353,
+        "primary-s3": 26.94448548692912,
+        "public-il": 26.419090147458572
+      },
+      "primary_metrics": {
+        "drivable_area_compliance": 62.631149104903315,
+        "driving_direction_compliance": 80.5988526809228,
+        "ego_progress": 75.05222227512839,
+        "history_comfort": 94.07096981720123,
+        "lane_keeping": 40.08390277701982,
+        "no_at_fault_collisions": 73.57306003580675,
+        "time_to_collision_within_bound": 70.89764250189833,
+        "traffic_light_compliance": 97.70229247655801,
+        "two_frame_extended_comfort": 55.08534093975096
+      },
+      "control_metrics": {
+        "drivable_area_compliance": 60.326030517063536,
+        "driving_direction_compliance": 80.61280203337535,
+        "ego_progress": 75.2617957910455,
+        "history_comfort": 94.2259655821795,
+        "lane_keeping": 41.115839751414214,
+        "no_at_fault_collisions": 73.95256935572934,
+        "time_to_collision_within_bound": 71.12167223672262,
+        "traffic_light_compliance": 97.83654128694594,
+        "two_frame_extended_comfort": 54.81728831581164
+      },
+      "public_metrics": {
+        "drivable_area_compliance": 58.422058341158554,
+        "driving_direction_compliance": 82.84924508688123,
+        "ego_progress": 72.63648832446383,
+        "history_comfort": 94.20062862045665,
+        "lane_keeping": 42.50571898467246,
+        "no_at_fault_collisions": 75.77815838211502,
+        "time_to_collision_within_bound": 70.99393999630142,
+        "traffic_light_compliance": 97.83884334374848,
+        "two_frame_extended_comfort": 55.38292326939066
+      },
+      "primary_seed_mean": 27.425203312874913,
+      "control_seed_mean": 27.038495726082857,
+      "paired": {
+        "point_minus_published": {
+          "recording": {
+            "mean": 1.6935822262477713,
+            "ci95": [
+              -1.5448231929300018,
+              5.2025801866676735
+            ],
+            "clusters": 34,
+            "n": 225
+          },
+          "evaluation_group": {
+            "mean": 1.6935822262477713,
+            "ci95": [
+              -2.003623766600248,
+              5.517161035137069
+            ],
+            "clusters": 225,
+            "n": 225
+          }
+        },
+        "point_minus_control": {
+          "recording": {
+            "mean": 0.5204216528765884,
+            "ci95": [
+              -0.7780578199456906,
+              2.103362031044889
+            ],
+            "clusters": 34,
+            "n": 225
+          },
+          "evaluation_group": {
+            "mean": 0.5204216528765884,
+            "ci95": [
+              -0.8487978133174828,
+              2.035515454664372
+            ],
+            "clusters": 225,
+            "n": 225
+          }
+        },
+        "seed_mean_minus_control": {
+          "recording": {
+            "mean": 0.38670758679205425,
+            "ci95": [
+              -0.35041010554669677,
+              1.3083365793964798
+            ],
+            "clusters": 34,
+            "n": 225
+          },
+          "evaluation_group": {
+            "mean": 0.38670758679205425,
+            "ci95": [
+              -0.46634750554668386,
+              1.231214715355913
+            ],
+            "clusters": 225,
+            "n": 225
+          }
+        },
+        "seed_mean_minus_published": {
+          "recording": {
+            "mean": 1.006113165416334,
+            "ci95": [
+              -2.0104174677720033,
+              4.359965237346283
+            ],
+            "clusters": 34,
+            "n": 225
+          },
+          "evaluation_group": {
+            "mean": 1.006113165416334,
+            "ci95": [
+              -2.10323720555321,
+              4.243423329129948
+            ],
+            "clusters": 225,
+            "n": 225
+          }
+        }
+      }
+    }
+  },
+  "uncertainty": "5000 recording-block bootstrap samples; groups additionally resampled on NavHard; training seeds paired before bootstrapping"
+}

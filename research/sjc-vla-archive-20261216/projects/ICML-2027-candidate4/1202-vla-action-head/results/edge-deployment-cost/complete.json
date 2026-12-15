@@ -1,0 +1,29 @@
+{
+  "batch": 1,
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "feature_binding": "bbae30bd985f04eaee5bac588ef66f098e8aec1e41afe86f5aa307653eca6f95",
+  "intraop_threads": 2,
+  "machine": "x86_64",
+  "measurements": {
+    "G2 1 proposal": {
+      "buffers": 24,
+      "max_pose_component_abs_vs_batch32": 5.4836273193359375e-06,
+      "median_ms": 1.8895355,
+      "p95_ms": 2.006325,
+      "trainable_elements": 1792450,
+      "weights_sha256": "d1b1ca076394938b3f5a7dc7b71c5895cd8c68144e86f2f5cff689a44810e28a"
+    },
+    "G2 64 proposals": {
+      "buffers": 47104,
+      "max_pose_component_abs_vs_batch32": 7.62939453125e-06,
+      "median_ms": 2.2570695,
+      "p95_ms": 2.83385825,
+      "trainable_elements": 1524514,
+      "weights_sha256": "d21df4f8697c9844213540f95c29c5b45250b77437fbc687f7c8574f79eef069"
+    }
+  },
+  "pytorch": "2.11.0",
+  "rows": 96,
+  "scope": "Head and selection on cached causal VLM tokens; excludes camera preprocessing, VLM and simulator.",
+  "warmup": 12
+}

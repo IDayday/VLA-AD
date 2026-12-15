@@ -1,0 +1,712 @@
+{
+  "scenes": 436,
+  "reconstructions": 81,
+  "contrast_population": "Same initial cameras, scenario seed, ego state and corrected-heading protocol. Rollouts then evolve independently.",
+  "same_ranked_physical_devices": [
+    "v2_hard",
+    "joint_hard"
+  ],
+  "other_physical_node": [
+    "joint_one_third"
+  ],
+  "actual_sources": {
+    "v2_hard": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-v2-e40-a00/full/complete.json",
+      "sha256": "70acf3c61a83e17c63ec68477844276af642d605103e594276edd0775fc8a90e"
+    },
+    "joint_hard": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/six-hard-mean/full/complete.json",
+      "sha256": "7f7f5ddeba33279eb6d2e05a4ca7678699ac56eb196f3e8a99d7d674a907b642"
+    },
+    "joint_one_third": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/proposal-ensemble-se2-mean/full/complete.json",
+      "sha256": "27da17f7c84c83930233f4c1a3ea463b086d8e97dd5fc23ee352ee84dcda67aa"
+    }
+  },
+  "distance_definition": "Sum of position increments between the first and last recorded post-control boxes. First four increments cover one second, carrying terminal positions forward if needed.",
+  "bootstrap_draws": 10000,
+  "seed": 271160,
+  "native_episode_rows_sha256": "9a134450f46d18f74f6d24df8e9bb67081bd17e1e390148403c0b742e76c3564",
+  "means": {
+    "v2_hard": {
+      "hdscore": 0.4020878373046019,
+      "rc": 0.48439674542805744,
+      "pdms": 0.6154226185755078,
+      "nc": 0.7101672313204536,
+      "ttc": 0.6342856311967169,
+      "completed_90p": 0.3761467889908257,
+      "terminal_collision": 0.43119266055045874,
+      "stopped_steps": 0.3092442457548816,
+      "backward_ego_steps": 0.03861094535406435,
+      "rearward_command_steps": 0.15148818205824768,
+      "terminal_speed_mps": 1.8802230034806757,
+      "decision_count": 144.12385321100916,
+      "initial_plan_arc_m": 11.102250968323148,
+      "initial_plan_first_waypoint_m": 0.48913817787181896,
+      "initial_applied_acc": 0.9251487609461375,
+      "initial_abs_steer_rate": 0.02200006059201319,
+      "observed_distance_m": 49.60889941708687,
+      "first_four_observed_intervals_m": 2.2459895576781093,
+      "ended_before_five_boxes": 0.0
+    },
+    "joint_hard": {
+      "hdscore": 0.414397913226687,
+      "rc": 0.49583483439669407,
+      "pdms": 0.615385656889444,
+      "nc": 0.710157177002709,
+      "ttc": 0.6340486886819485,
+      "completed_90p": 0.3967889908256881,
+      "terminal_collision": 0.43119266055045874,
+      "stopped_steps": 0.2911670386062712,
+      "backward_ego_steps": 0.03900950594986084,
+      "rearward_command_steps": 0.14174446148518588,
+      "terminal_speed_mps": 2.1729675809569886,
+      "decision_count": 133.31880733944953,
+      "initial_plan_arc_m": 11.016665768431942,
+      "initial_plan_first_waypoint_m": 0.48212999626904945,
+      "initial_applied_acc": 0.8826197098037146,
+      "initial_abs_steer_rate": 0.023221565403584533,
+      "observed_distance_m": 51.14352552036225,
+      "first_four_observed_intervals_m": 2.2617116858243214,
+      "ended_before_five_boxes": 0.0
+    },
+    "joint_one_third": {
+      "hdscore": 0.4519895495773265,
+      "rc": 0.5431472193250811,
+      "pdms": 0.6056478116887211,
+      "nc": 0.6753165958531145,
+      "ttc": 0.6068362348350911,
+      "completed_90p": 0.43577981651376146,
+      "terminal_collision": 0.5252293577981652,
+      "stopped_steps": 0.14367598262109177,
+      "backward_ego_steps": 0.0004071100917431193,
+      "rearward_command_steps": 0.022961149492058117,
+      "terminal_speed_mps": 2.7904788901086324,
+      "decision_count": 85.20183486238533,
+      "initial_plan_arc_m": 10.596884293619988,
+      "initial_plan_first_waypoint_m": 0.49898448541756685,
+      "initial_applied_acc": 0.8703083062143304,
+      "initial_abs_steer_rate": 0.026065306440356005,
+      "observed_distance_m": 55.59274547689491,
+      "first_four_observed_intervals_m": 2.281780887629234,
+      "ended_before_five_boxes": 0.0
+    }
+  },
+  "effects": {
+    "v2_hard minus joint_one_third": {
+      "hdscore": {
+        "delta": -0.049901712272724726,
+        "ci95": [
+          -0.075485840309825,
+          -0.024780324932605062
+        ]
+      },
+      "rc": {
+        "delta": -0.05875047389702373,
+        "ci95": [
+          -0.08527101615126627,
+          -0.03343899290036935
+        ]
+      },
+      "pdms": {
+        "delta": 0.009774806886786797,
+        "ci95": [
+          -0.009186190760614506,
+          0.0298074563255398
+        ]
+      },
+      "nc": {
+        "delta": 0.03485063546733906,
+        "ci95": [
+          0.018662276080047384,
+          0.05306334533155985
+        ]
+      },
+      "ttc": {
+        "delta": 0.02744939636162603,
+        "ci95": [
+          0.007652811307594677,
+          0.04826318152444738
+        ]
+      },
+      "completed_90p": {
+        "delta": -0.05963302752293578,
+        "ci95": [
+          -0.09722786156225831,
+          -0.02246814807383633
+        ]
+      },
+      "terminal_collision": {
+        "delta": -0.09403669724770643,
+        "ci95": [
+          -0.13073394495412843,
+          -0.059734513274336286
+        ]
+      },
+      "stopped_steps": {
+        "delta": 0.16556826313378978,
+        "ci95": [
+          0.1363427433948654,
+          0.19783463457111547
+        ]
+      },
+      "backward_ego_steps": {
+        "delta": 0.038203835262321226,
+        "ci95": [
+          0.021478403843651007,
+          0.05995990021626158
+        ]
+      },
+      "rearward_command_steps": {
+        "delta": 0.12852703256618958,
+        "ci95": [
+          0.10508724624024605,
+          0.1550208202946462
+        ]
+      },
+      "terminal_speed_mps": {
+        "delta": -0.9102558866279568,
+        "ci95": [
+          -1.1029626547315954,
+          -0.728795906723424
+        ]
+      },
+      "decision_count": {
+        "delta": 58.92201834862385,
+        "ci95": [
+          50.12984383090556,
+          68.72008755760369
+        ]
+      },
+      "initial_plan_arc_m": {
+        "delta": 0.5053666747031601,
+        "ci95": [
+          0.28820536862402696,
+          0.6996176657984308
+        ]
+      },
+      "initial_plan_first_waypoint_m": {
+        "delta": -0.009846307545747874,
+        "ci95": [
+          -0.012468220692817517,
+          -0.007407910230662048
+        ]
+      },
+      "initial_applied_acc": {
+        "delta": 0.05484045473180702,
+        "ci95": [
+          0.01879326248054497,
+          0.0875841720781742
+        ]
+      },
+      "initial_abs_steer_rate": {
+        "delta": -0.004065245848342815,
+        "ci95": [
+          -0.0068482864032288005,
+          -0.001742558177766699
+        ]
+      },
+      "observed_distance_m": {
+        "delta": -5.983846059808048,
+        "ci95": [
+          -9.061747434991116,
+          -3.06654140087229
+        ]
+      },
+      "first_four_observed_intervals_m": {
+        "delta": -0.035791329951124905,
+        "ci95": [
+          -0.08063968193091878,
+          0.0053938133806225525
+        ]
+      },
+      "ended_before_five_boxes": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_event_counts_and_additive_posthoc_contributions": {
+        "candidate_collision_0_reference_collision_0": {
+          "scenes": 198,
+          "contribution_to_total_HD_difference": {
+            "delta": -0.05601055509849016,
+            "ci95": [
+              -0.0764766698672559,
+              -0.03741197706304945
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": -0.05447159250891693,
+            "ci95": [
+              -0.07719673409381574,
+              -0.034445221219415484
+            ]
+          }
+        },
+        "candidate_collision_1_reference_collision_0": {
+          "scenes": 9,
+          "contribution_to_total_HD_difference": {
+            "delta": -0.011770459443465466,
+            "ci95": [
+              -0.020700607703609108,
+              -0.004346978893873144
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": -0.013140405197065186,
+            "ci95": [
+              -0.023046323146940478,
+              -0.004801328701121916
+            ]
+          }
+        },
+        "candidate_collision_0_reference_collision_1": {
+          "scenes": 50,
+          "contribution_to_total_HD_difference": {
+            "delta": 0.02017314319864972,
+            "ci95": [
+              0.009286414571120154,
+              0.03344099604822501
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": 0.01581348981146507,
+            "ci95": [
+              0.005728287198277493,
+              0.028054300288298337
+            ]
+          }
+        },
+        "candidate_collision_1_reference_collision_1": {
+          "scenes": 179,
+          "contribution_to_total_HD_difference": {
+            "delta": -0.0022938409294188116,
+            "ci95": [
+              -0.005627500743602362,
+              0.00037896693114686383
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": -0.006951966002506669,
+            "ci95": [
+              -0.010123393911464945,
+              -0.004445871681050241
+            ]
+          }
+        }
+      }
+    },
+    "v2_hard minus joint_hard": {
+      "hdscore": {
+        "delta": -0.012310075922085113,
+        "ci95": [
+          -0.030411288038971727,
+          0.0042611804307679186
+        ]
+      },
+      "rc": {
+        "delta": -0.011438088968636554,
+        "ci95": [
+          -0.030683635130230508,
+          0.006710602492861446
+        ]
+      },
+      "pdms": {
+        "delta": 3.696168606376414e-05,
+        "ci95": [
+          -0.008664157870617329,
+          0.008541516642368756
+        ]
+      },
+      "nc": {
+        "delta": 1.0054317744614935e-05,
+        "ci95": [
+          -0.007624306016336835,
+          0.007450958626194608
+        ]
+      },
+      "ttc": {
+        "delta": 0.00023694251476866316,
+        "ci95": [
+          -0.009961635525369711,
+          0.010169775002861819
+        ]
+      },
+      "completed_90p": {
+        "delta": -0.020642201834862386,
+        "ci95": [
+          -0.04587356714110774,
+          0.004357536318748748
+        ]
+      },
+      "terminal_collision": {
+        "delta": 0.0,
+        "ci95": [
+          -0.015730337078651686,
+          0.015945330296127564
+        ]
+      },
+      "stopped_steps": {
+        "delta": 0.01807720714861033,
+        "ci95": [
+          0.0037560419559227493,
+          0.03185310999978482
+        ]
+      },
+      "backward_ego_steps": {
+        "delta": -0.0003985605957964931,
+        "ci95": [
+          -0.005940868404649111,
+          0.0052503705834238395
+        ]
+      },
+      "rearward_command_steps": {
+        "delta": 0.009743720573061807,
+        "ci95": [
+          4.63097793799546e-05,
+          0.019240585381051535
+        ]
+      },
+      "terminal_speed_mps": {
+        "delta": -0.2927445774763128,
+        "ci95": [
+          -0.43914844672743364,
+          -0.15718927137531274
+        ]
+      },
+      "decision_count": {
+        "delta": 10.805045871559633,
+        "ci95": [
+          6.252149833002156,
+          15.566452086326052
+        ]
+      },
+      "initial_plan_arc_m": {
+        "delta": 0.08558519989120596,
+        "ci95": [
+          0.01563120138444364,
+          0.14728769482876605
+        ]
+      },
+      "initial_plan_first_waypoint_m": {
+        "delta": 0.00700818160276956,
+        "ci95": [
+          0.004923100690337678,
+          0.009089742732236483
+        ]
+      },
+      "initial_applied_acc": {
+        "delta": 0.042529051142422905,
+        "ci95": [
+          0.02640292372733176,
+          0.058238086914329176
+        ]
+      },
+      "initial_abs_steer_rate": {
+        "delta": -0.0012215048115713427,
+        "ci95": [
+          -0.002551164414095099,
+          -0.00024686211553168365
+        ]
+      },
+      "observed_distance_m": {
+        "delta": -1.5346261032753834,
+        "ci95": [
+          -4.057363183442451,
+          0.8739216632416655
+        ]
+      },
+      "first_four_observed_intervals_m": {
+        "delta": -0.015722128146212003,
+        "ci95": [
+          -0.03401573117790661,
+          0.0005098063466800872
+        ]
+      },
+      "ended_before_five_boxes": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_event_counts_and_additive_posthoc_contributions": {
+        "candidate_collision_0_reference_collision_0": {
+          "scenes": 238,
+          "contribution_to_total_HD_difference": {
+            "delta": -0.008238761941504668,
+            "ci95": [
+              -0.02183183863813599,
+              0.005154078658704105
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": -0.0063275366625618855,
+            "ci95": [
+              -0.020593974898534984,
+              0.008076962335890737
+            ]
+          }
+        },
+        "candidate_collision_1_reference_collision_0": {
+          "scenes": 10,
+          "contribution_to_total_HD_difference": {
+            "delta": -0.009703222757878313,
+            "ci95": [
+              -0.01752446896630589,
+              -0.003121455227852372
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": -0.01002218197148628,
+            "ci95": [
+              -0.018188567851666972,
+              -0.0031578400877778135
+            ]
+          }
+        },
+        "candidate_collision_0_reference_collision_1": {
+          "scenes": 10,
+          "contribution_to_total_HD_difference": {
+            "delta": 0.005385978857197264,
+            "ci95": [
+              0.0013779594025609954,
+              0.010846106270607723
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": 0.006015500288827147,
+            "ci95": [
+              0.0015480131888987916,
+              0.012105654740752786
+            ]
+          }
+        },
+        "candidate_collision_1_reference_collision_1": {
+          "scenes": 178,
+          "contribution_to_total_HD_difference": {
+            "delta": 0.00024592992010060387,
+            "ci95": [
+              -0.0004551125721419546,
+              0.0009385256117479368
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": -0.0011038706234155328,
+            "ci95": [
+              -0.001785112069643783,
+              -0.00034031074674152406
+            ]
+          }
+        }
+      }
+    },
+    "joint_one_third minus joint_hard": {
+      "hdscore": {
+        "delta": 0.037591636350639605,
+        "ci95": [
+          0.008878174107633148,
+          0.06602676122270774
+        ]
+      },
+      "rc": {
+        "delta": 0.047312384928387165,
+        "ci95": [
+          0.01784657487577339,
+          0.07762193918745601
+        ]
+      },
+      "pdms": {
+        "delta": -0.009737845200723032,
+        "ci95": [
+          -0.029452890432689883,
+          0.009866358192771386
+        ]
+      },
+      "nc": {
+        "delta": -0.034840581149594436,
+        "ci95": [
+          -0.05273998480369117,
+          -0.01842103498968999
+        ]
+      },
+      "ttc": {
+        "delta": -0.02721245384685737,
+        "ci95": [
+          -0.047727235774340335,
+          -0.007584358624845491
+        ]
+      },
+      "completed_90p": {
+        "delta": 0.0389908256880734,
+        "ci95": [
+          0.0,
+          0.07674418604651163
+        ]
+      },
+      "terminal_collision": {
+        "delta": 0.09403669724770643,
+        "ci95": [
+          0.061926059414591526,
+          0.1287883223334043
+        ]
+      },
+      "stopped_steps": {
+        "delta": -0.14749105598517942,
+        "ci95": [
+          -0.17979331737559456,
+          -0.11881432257871205
+        ]
+      },
+      "backward_ego_steps": {
+        "delta": -0.03860239585811772,
+        "ci95": [
+          -0.061433480548233756,
+          -0.02090837384051055
+        ]
+      },
+      "rearward_command_steps": {
+        "delta": -0.11878331199312778,
+        "ci95": [
+          -0.14620960810394404,
+          -0.09434666303451894
+        ]
+      },
+      "terminal_speed_mps": {
+        "delta": 0.617511309151644,
+        "ci95": [
+          0.40700458573019876,
+          0.8334194272069477
+        ]
+      },
+      "decision_count": {
+        "delta": -48.11697247706422,
+        "ci95": [
+          -57.05499087463148,
+          -39.903378378378385
+        ]
+      },
+      "initial_plan_arc_m": {
+        "delta": -0.419781474811954,
+        "ci95": [
+          -0.572791642915405,
+          -0.25208796177865855
+        ]
+      },
+      "initial_plan_first_waypoint_m": {
+        "delta": 0.01685448914851743,
+        "ci95": [
+          0.014754914070441215,
+          0.01894173467347154
+        ]
+      },
+      "initial_applied_acc": {
+        "delta": -0.012311403589384116,
+        "ci95": [
+          -0.03485655837733566,
+          0.011968928484999435
+        ]
+      },
+      "initial_abs_steer_rate": {
+        "delta": 0.002843741036771472,
+        "ci95": [
+          0.0012948002784337837,
+          0.0045837107351431915
+        ]
+      },
+      "observed_distance_m": {
+        "delta": 4.449219956532663,
+        "ci95": [
+          0.9133554032873332,
+          8.105743772449522
+        ]
+      },
+      "first_four_observed_intervals_m": {
+        "delta": 0.020069201804912888,
+        "ci95": [
+          -0.009557556166959661,
+          0.05153279144118464
+        ]
+      },
+      "ended_before_five_boxes": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_event_counts_and_additive_posthoc_contributions": {
+        "candidate_collision_0_reference_collision_0": {
+          "scenes": 200,
+          "contribution_to_total_HD_difference": {
+            "delta": 0.05272480599113749,
+            "ci95": [
+              0.033807374459208804,
+              0.07416838132950442
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": 0.05350612584903133,
+            "ci95": [
+              0.032842342553747045,
+              0.07701786611745047
+            ]
+          }
+        },
+        "candidate_collision_1_reference_collision_0": {
+          "scenes": 48,
+          "contribution_to_total_HD_difference": {
+            "delta": -0.025721993335943154,
+            "ci95": [
+              -0.04346921277175197,
+              -0.011524463609452905
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": -0.021409071472273975,
+            "ci95": [
+              -0.03861374970533332,
+              -0.008008770128232041
+            ]
+          }
+        },
+        "candidate_collision_0_reference_collision_1": {
+          "scenes": 7,
+          "contribution_to_total_HD_difference": {
+            "delta": 0.008835456762449553,
+            "ci95": [
+              0.002415332563341752,
+              0.016949907057256134
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": 0.010369658531261042,
+            "ci95": [
+              0.0027793198932891585,
+              0.019660933732438723
+            ]
+          }
+        },
+        "candidate_collision_1_reference_collision_1": {
+          "scenes": 181,
+          "contribution_to_total_HD_difference": {
+            "delta": 0.0017533669329957101,
+            "ci95": [
+              -0.0009408381690354444,
+              0.004946995869723942
+            ]
+          },
+          "contribution_to_total_RC_difference": {
+            "delta": 0.004845672020368755,
+            "ci95": [
+              0.001997646696250032,
+              0.008148257169417757
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\icmltitlerunning{When Do Four Driving Frames Determine a Recurrent Planner's Action?}
+\begin{document}
+\twocolumn[
+\icmltitle{When Do Four Driving Frames Determine a Recurrent Planner's Action?}
+\begin{icmlauthorlist}\icmlauthor{Anonymous Authors}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{autonomous driving, planning, partial observability, vision-language-action models}
+\vskip 0.3in]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+A car approaching a crossing can have two individually reasonable trajectories: one begins braking now and another keeps speed for one more planning tick. Switching between them can require uncomfortable acceleration changes even if each trajectory is smooth. A planner that remembers the command it sent can evaluate that switch directly. A model that receives four camera and vehicle snapshots for an independent request faces a different inference problem. The previous command is an output of a policy, not one of the supplied sensor measurements.
+
+This matters when reporting gains in driving benchmarks. NAVSIM evaluates four-second trajectories from a short observation history \citep{navsim,navsimtwo}. Its second version explicitly compares the tracked motions from consecutive plans. World4Scorer showed that reranking with the previously selected trajectory can materially improve this metric \citep{world4scorer}. A streaming application can store such a trajectory cheaply. Offline, requests may be shuffled, executed on different workers, or drawn from separate simulated continuations. An evaluation should make clear which earlier decision its agent could have accessed.
+
+We train a spatial trajectory head and change the information available to its decision rule. The current image, route, candidates and their visual scores stay fixed. A four-frame planner reconstructs the preceding base action from the visible observations. A diagnostic planner receives the complete observation that produced that base action. An online planner remembers the command its recurrent policy actually issued. These interventions distinguish the cost of a missing observation from the cost of a missing decision. We also test a student that predicts how an unavailable preceding command would affect each current candidate.
+
+How long can an earlier decision matter? We construct a second policy for which each tick's proposed actions and scores are functions of one snapshot. This design allows an independent request to reproduce several past decision maps exactly. Propagating all possible initial commands through those maps identifies windows whose final action is fixed. This is an application of classical finite-state synchronization \citep{travers}. We verify the dependence on the emission model and compare it with a much cheaper single initialization. A synchronization certificate alone gives no improvement in driving because any legal initialization agrees on a certified window.
+
+Several controllers retain earlier planning outputs. ACT combines overlapping action chunks \citep{act}, bidirectional decoding guides a new chunk with earlier predictions \citep{bid}, and BridgeSim retains part of a verified plan \citep{bridgesim}. MomAD and its successors filter past planning queries by geometry, command or motion \citep{momad,momadv2,stabledrive}. Location-based retrieval can also supply information from prior drives \citep{drivingonmemory}. World4Scorer directly penalizes disagreement with the previously selected plan and reports 91.4 versus 93.0 ePDMS on NAVTEST \citep{world4scorer}. We hold the current scene and scoring rule fixed and vary the within-drive information available from the preceding call.
+
+The two missing quantities have different measured costs. We also replay the same planner from different observed start times on the same sensor sequence. If the trajectories diverge after four identical frames, that request admits two realized actions even with an exact visual estimator. Restoring the issued command produces the larger gain on long NAVTEST sequences. On the short branches in NavHard, the first command is fixed, so its exact base and recurrent versions coincide. We test how this distinction changes across trained action heads, evaluate replay directly on released World4Scorer weights, and report the associated progress, collision and runtime measurements. Figure~\ref{fig:recoverhistory} relates the driving effects to the number of windows on which a previous decision is identifiable.
+
+\section{Planning with a previous command}
+
+\paragraph{Current visual action head.}
+The frozen 2B driving VLM from ReCogDrive \citep{recogdrive} processes a front image, a four-pose ego history and a route command. We pool its final hidden states into an $8\times 8$ image lattice and three global tokens. A trainable head reads these tokens, the observed ego state, and a $16\times32$ lattice from the same vision tower. A coarse head scores a published dictionary of 8,192 four-second commands \citep{suprim}. We retain 64 physically diverse candidates. For each, we embed the commanded path and a longitudinal-state-conditioned prediction of its tracked motion. The fine head additionally reads 24 calibrated locations on the image lattice, at the center and two lateral offsets of eight tracked positions. The vehicle receives the selected original command, sampled every 0.1 seconds. We train three independent heads, combine their coarse scores into a common menu, and average their fine scores. A decision always exports one trajectory.
+
+The local reads are a controlled component of the base rather than the source of every gain we report. Related existing approaches already sample camera or spatial features along plans \citep{ggdriver,gmppi}. We compare four equally sized heads reading the tracked path, the command, a horizontally mirrored path, or fixed image coordinates. The historical simulator labels used for this initial head are training surrogates. The outcome data for subsequent readouts and all reported evaluation scores are generated separately by the native simulator.
+
+\paragraph{One-step and two-step utility.}
+Let $A_t$ be the ordered menu and $q_t(b)$ its visual score. For adjacent observations, let $C_t(a,b)\in\{0,1\}$ denote the extended comfort of the overlapping tracked states when the previous command is $a$ and the current command is $b$. Let $u_t(b)$ denote the native score with this term omitted and $g_t(b)$ the product of the post-filter safety gates. The official single-stage return for an eligible incoming edge is
+\begin{equation}
+ r_t(a,b)=\tfrac78 u_t(b)+\tfrac18 g_t(b)C_t(a,b).
+ \label{eq:reward}
+\end{equation}
+At a boundary the evaluator uses $u_t(b)$. The reactive two-stage score separately aggregates first- and second-stage outcomes using the published branch weights. Our evaluation recomputes this procedure for the commands the policy submits.
+
+Following the historical reranking rule of \citet{world4scorer}, define
+\begin{equation}
+ F_t(a)=\underset{b\in A_t}{\arg\max}\;
+ q_t(b)+\beta\log\!\left(0.01+0.99C_t(a,b)\right).
+ \label{eq:inertia}
+\end{equation}
+The first element of the ordered menu breaks a tie. This rule expresses a preference applied to a learned score. Equation~\ref{eq:reward} is the independent evaluator. A gain in one does not imply a gain in every component of the other.
+
+\paragraph{Computing the same action with fewer tracks.}
+The discrete compatibility preference permits an exact early termination. Let $m$ be the best visual candidate, with ties broken by menu index. Its worst possible utility is $L=q_t(m)+\beta\log(0.01)$. Candidates whose best possible score cannot beat $(L,-m)$ in lexicographic score/index order cannot win. Evaluate remaining candidates in decreasing visual-score order, testing up to four tracks at a time. The first compatible candidate outranks every later candidate and every incompatible one that could have won. If every queried candidate is incompatible, return $m$. When only $m$ can win, an independent request can also skip the earlier visual inference. A streaming implementation retains the tracked winning command for its next call. This bounded search preserves the objective and handles exact ties in the original order.
+
+\paragraph{Three input protocols.}
+The memory-free base selects $\arg\max q_t$. The online policy computes $F_t$ at its own previous choice, resetting when a new recording or independent simulated branch starts. The reconstruction policy has one independent request. It encodes the preceding front image and reconstructs the previous state's four-slot VLM prompt from the three earlier ego states now available. In the planar implementation, the oldest missing position is extrapolated by the displacement between the first two visible points. The missing yaw uses their wrapped heading increment. The image, velocity, acceleration and route at the previous tick remain observed. The reconstructed reference and each current candidate pass through a common bicycle-model tracker. A missing prior camera yields a neutral penalty on every candidate.
+
+We distinguish two implementations. The raw-window prototype uses the four recorded poses and their acquisition timestamps to form the prompt and check adjacency. A strict implementation receives only the official \texttt{AgentInput}, which provides request-local planar poses, ego dynamics, navigation, images and calibration. It uses the fixed 2 Hz observation schedule and a preregistered vehicle-rig constant. File paths, raw log identity and world-frame pose do not enter that policy. The online comparator additionally uses the chronological sequence of issued actions. We evaluate each protocol under a separately recorded identity.
+
+A stateful service can also lose the previous command on an individual call. For these calls we compare restarting at the visual base with reconstructing a reference from the available frames. Both policies store the action they subsequently issue. The evaluator retains its usual incoming edge, including on the interrupted call (Appendix~\ref{app:outages}).
+
+\section{When are four snapshots sufficient?}
+
+Suppose each candidate menu, score vector and compatibility map can be recomputed from the indicated visible snapshots. Set $s=t-3$ and $S_s=A_s$. For the three observed transitions define
+\begin{equation}
+ S_j=\{F_j(a):a\in S_{j-1}\},\qquad s<j\le t.
+ \label{eq:set}
+\end{equation}
+If an online policy starts the window at any allowable $a_s$, its action at $j$ lies in $S_j$: the assertion holds initially and each update applies the same deterministic map. A singleton $S_t$ therefore determines the online action independently of the unobserved starting plan. A nonsingleton is an upper bound on ambiguity because some enumerated initial actions may be unreachable. We do not assume uniformly distributed initial actions. Since the maximum penalty spread in Equation~\ref{eq:inertia} is $\beta\log 100$, a sufficient one-step condition is that the largest visual score exceed the runner-up by more than that amount. Longer windows can coalesce even when this one-step condition fails.
+
+The ordinary four-pose VLA does not satisfy the premise at every historical tick inside a new request. Some older poses originally used to produce its earlier scores are missing. We use two experiments to separate this effect. First we supply the exact historical menus on intact recorded segments as a diagnostic. Second we construct a snapshot-local emitter. Its image is the genuine per-tick camera observation, its speed, acceleration and route are measured, and its four relative pose slots are set to zero. Every repeated snapshot uses an identical head batch shape and tie order. For a fully local version the physical transition starts each candidate from a canonical planar origin and uses measured dynamics; the independent official evaluator still tracks and scores the submitted command in its own frame. We separately verify physical compatibility and action equality on overlapping requests. The snapshot policy and the full-history teacher are different planners with separately measured quality.
+
+\paragraph{A one-encoding alternative.}
+A frame-local student can learn to predict $\Pr(C_t(I,b)=1\mid x_t,b)$ for a latent previous plan $I$. Distillation of privileged per-action values under partial observation is well established \citep{choudhury}. Here the distribution of $I$ depends on which policy generated the preceding commands. We generate a row of comfort labels from a frozen online teacher or from the student's own fixed decisions at the end of the preceding training epoch. We compare full-row binary supervision with same-slot labels, averaging rows under a fixed soft previous policy, distilling the teacher's current action distribution, and optimizing the student's expected native return. At evaluation, every student's current and preceding actions come from its own predictions on the corresponding observations.
+
+\section{Experiments}
+
+We fit the action head on 85,813 real observations from 130 recordings. Development uses 1,577 observations from six other recordings. Confirmation uses 15,859 observations from 26 further recordings. NAVTEST contains 12,146 observations from 44 recordings. NavHard contains 5,912 requests, including 5,462 simulated second-stage requests in 225 evaluation groups. All 34 NavHard source recordings also occur in NAVTEST, with 367 shared first-stage tokens. The action-head training recordings are disjoint from these targets. We use the original v1.1 and v2.2 evaluators. Single-stage intervals resample source recordings. We report both official-group and recording-cluster intervals on NavHard.
+
+Operating points for the ordinary history penalty were fixed on development. The main comparison maximizes ePDMS while allowing at most a 0.10-point loss in PDMS and in the v2 score with two-frame comfort excluded. The unconstrained ePDMS optimum is a separately declared performance operating point. The same $K$, model weights and penalty are used across confirmation and the official targets. We retain the original protocol and first-access times for follow-up experiments after an earlier benchmark release.
+
+\input{measured}
+
+\section{Discussion}
+A running planner can retain its previous decision cheaply. An independent request must recover its consequences from the observed frames. An incorrect previous action can still yield the correct current command, while a single incorrect comfort bit can separate the two leading trajectories. Action agreement, native driving scores and decision latency capture these different effects.
+
+The benchmark uses a simulated tracker, a traffic policy and a finite set of reactive continuations. A binary comfort preference can suppress a justified change after a newly visible hazard. We therefore measured collision, time-to-collision, progress and observed braking. The independent history policy improved NAVTEST ePDMS and had a near-zero paired HD-Score change in zero-shot HUGSIM. For World4Scorer, deeper replay raised ePDMS while the v1 score of the same trajectories fell relative to its base. These outcomes delimit the claim to the driving policy, its available history and the evaluator that grades it.
+
+\section*{Impact statement}
+This work concerns simulated trajectory selection and methods for evaluating a driving policy's dependence on historical information. An incorrect assessment of data access or of control stability could misrepresent the capabilities of a safety-critical system. The experiments support simulator-specific conclusions. They do not establish suitability for public-road deployment.
+
+\section*{AI Disclosure Statement}
+Generative AI assistants conducted the literature search, proposed the study design and mathematical analysis, implemented the training and evaluation code, ran the experiments, interpreted the simulator results, generated figures and drafted the manuscript. The reported scores come from the benchmark simulators applied to recorded policy predictions. Human author verification and approval are pending.
+\bibliography{references}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{appendix}
+\end{document}

@@ -1,0 +1,1435 @@
+{
+  "checked_at": "2026-12-04T03:36:59.699036+00:00",
+  "group": "c4-vla1202",
+  "counts": {
+    "COMPLETE": 231,
+    "FAILED": 6,
+    "UNRESOLVED": 24
+  },
+  "unresolved": [
+    {
+      "task": "c4-1202-fact-freeze",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial_eval.py",
+        "freeze"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 48.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-train",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-extra-students",
+          "defined": true,
+          "status": "COMPLETE"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-train"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-infer-navhard",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial_eval.py",
+        "infer",
+        "--split",
+        "NAVHARD",
+        "--devices",
+        "16"
+      ],
+      "resources": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 160.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-freeze",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-qwen-native-test-corpus",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-freeze",
+        "dependency:c4-1202-qwen-native-test-corpus"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-infer-test",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial_eval.py",
+        "infer",
+        "--split",
+        "TEST",
+        "--devices",
+        "16"
+      ],
+      "resources": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 160.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-freeze",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-qwen-native-test-corpus",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-freeze",
+        "dependency:c4-1202-qwen-native-test-corpus"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-inputs",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial.py",
+        "prepare"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 10,
+        "memory_gb": 72.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-extra-corpus",
+          "defined": true,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "c4-1202-qwen-native-train-corpus",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-train-corpus"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-report",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial_eval.py",
+        "report"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 12,
+        "memory_gb": 64.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-score-v1",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-fact-score-v2",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-fact-score-navhard",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-isolated-extra-report",
+          "defined": true,
+          "status": "COMPLETE"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-score-v1",
+        "dependency:c4-1202-fact-score-v2",
+        "dependency:c4-1202-fact-score-navhard"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-score-navhard",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial_eval.py",
+        "score",
+        "--protocol",
+        "navhard",
+        "--workers",
+        "38"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-infer-navhard",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-infer-navhard"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-score-v1",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial_eval.py",
+        "score",
+        "--protocol",
+        "v1",
+        "--workers",
+        "38"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-infer-test",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-infer-test"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-score-v2",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial_eval.py",
+        "score",
+        "--protocol",
+        "v2",
+        "--workers",
+        "38"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-infer-test",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-infer-test"
+      ]
+    },
+    {
+      "task": "c4-1202-fact-train",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/teacher_factorial.py",
+        "grid",
+        "--devices",
+        "16"
+      ],
+      "resources": {
+        "gpus": 16,
+        "cpus": 96,
+        "memory_gb": 1160.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-fact-16gate",
+          "defined": true,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "c4-1202-fact-inputs",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-fact-inputs"
+      ]
+    },
+    {
+      "task": "c4-1202-isolated-native-freeze-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_isolated_final.py",
+        "freeze",
+        "--family",
+        "native"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 70.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-tune-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-tune-16n"
+      ]
+    },
+    {
+      "task": "c4-1202-isolated-native-infer-navhard-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_isolated_final.py",
+        "infer",
+        "--family",
+        "native",
+        "--split",
+        "NAVHARD",
+        "--devices",
+        "16"
+      ],
+      "resources": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 165.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-isolated-native-freeze-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-qwen-native-test-corpus",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-isolated-native-freeze-16n",
+        "dependency:c4-1202-qwen-native-test-corpus"
+      ]
+    },
+    {
+      "task": "c4-1202-isolated-native-infer-test-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_isolated_final.py",
+        "infer",
+        "--family",
+        "native",
+        "--split",
+        "TEST",
+        "--devices",
+        "16"
+      ],
+      "resources": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 165.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-isolated-native-freeze-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-qwen-native-test-corpus",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-isolated-native-freeze-16n",
+        "dependency:c4-1202-qwen-native-test-corpus"
+      ]
+    },
+    {
+      "task": "c4-1202-isolated-native-report-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_isolated_final_report.py",
+        "--family",
+        "native"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 60.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-isolated-native-score-v1-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-isolated-native-score-v2-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        },
+        {
+          "id": "c4-1202-isolated-native-score-navhard-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-isolated-native-score-v1-16n",
+        "dependency:c4-1202-isolated-native-score-v2-16n",
+        "dependency:c4-1202-isolated-native-score-navhard-16n"
+      ]
+    },
+    {
+      "task": "c4-1202-isolated-native-score-navhard-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_isolated_final.py",
+        "score",
+        "--family",
+        "native",
+        "--protocol",
+        "navhard",
+        "--workers",
+        "32"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-isolated-native-infer-navhard-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-isolated-native-infer-navhard-16n"
+      ]
+    },
+    {
+      "task": "c4-1202-isolated-native-score-v1-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_isolated_final.py",
+        "score",
+        "--family",
+        "native",
+        "--protocol",
+        "v1",
+        "--workers",
+        "32"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-isolated-native-infer-test-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-isolated-native-infer-test-16n"
+      ]
+    },
+    {
+      "task": "c4-1202-isolated-native-score-v2-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_isolated_final.py",
+        "score",
+        "--family",
+        "native",
+        "--protocol",
+        "v2",
+        "--workers",
+        "32"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-isolated-native-infer-test-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-isolated-native-infer-test-16n"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-expert-pair-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-B",
+        "src/qwen_expert_score.py",
+        "pair"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 64.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-expert-score-v1",
+          "defined": true,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "c4-1202-qwen-expert-score-v2",
+          "defined": true,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "c4-1202-qwen-expert-score-navhard",
+          "defined": true,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "c4-1202-isolated-native-report-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-isolated-native-report-16n"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-native-confirm-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_native_train16.py",
+        "launch"
+      ],
+      "resources": {
+        "gpus": 16,
+        "cpus": 112,
+        "memory_gb": 910.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-training-corpus",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-training-corpus"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-native-test-corpus",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_native_corpus.py",
+        "--plan",
+        "runtime/qwen_native_tiles_full_plan",
+        "--features",
+        "runtime/qwen_native_tiles_features",
+        "--out",
+        "runtime/qwen_native_tiles_corpus",
+        "--split",
+        "TEST",
+        "NAVHARD"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 160.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-test-observations",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-test-observations"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-native-test-observations",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_native_production.py",
+        "--split",
+        "TEST",
+        "NAVHARD"
+      ],
+      "resources": {
+        "gpus": 16,
+        "cpus": 96,
+        "memory_gb": 480.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-train-observations",
+          "defined": true,
+          "status": "FAILED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-train-observations"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-native-train-corpus",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-B",
+        "src/native_train_receipt.py"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "memory_gb": 5.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-training-corpus",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-training-corpus"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-native-training-corpus",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/qwen_native_corpus.py",
+        "--plan",
+        "runtime/qwen_native_tiles_full_plan",
+        "--features",
+        "runtime/qwen_native_tiles_features",
+        "--out",
+        "runtime/qwen_native_tiles_corpus",
+        "--reference",
+        "runtime/corpus-raw",
+        "--split",
+        "TRAIN",
+        "TUNE"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 170.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-train-observations",
+          "defined": true,
+          "status": "FAILED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-train-observations"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-native-tune-16n",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "{python}",
+        "-u",
+        "-B",
+        "src/score_grid.py",
+        "--grid",
+        "config/qwen-native-tiles-scratch.json",
+        "--runs",
+        "runtime/qwen_native_tiles_scratch",
+        "--output",
+        "results/qwen-native-tune",
+        "--workers",
+        "30"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 260.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-confirm-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-confirm-16n"
+      ]
+    },
+    {
+      "task": "c4-1202-qwen-native-two-extra-tune",
+      "argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+        "run",
+        "bash",
+        "-eu",
+        "-c",
+        "\"$1\" -B src/qwen_native_train16.py audit-extra && \"$1\" -B src/score_grid.py --grid config/qwen-native-tiles-extra-seeds.json --runs runtime/qwen_native_tiles_extra_seeds --output results/qwen-native-tune-extra-seeds --workers 30 && exec \"$1\" -B src/qwen_native_train16.py audit-extra-score",
+        "audit",
+        "{python}"
+      ],
+      "resources": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 260.0
+      },
+      "state": "UNRESOLVED",
+      "requires_status": [],
+      "required_paths": [
+        "/dev/shm/icml-candidate4-1202-action-head"
+      ],
+      "dependencies": [
+        {
+          "id": "c4-1202-qwen-native-confirm-16n",
+          "defined": true,
+          "status": "UNRESOLVED"
+        }
+      ],
+      "unmet": [
+        "dependency:c4-1202-qwen-native-confirm-16n"
+      ]
+    }
+  ],
+  "blocked_roots": [
+    "c4-1202-qwen-native-train-observations"
+  ],
+  "terminal_failures": {
+    "c4-1202-alpasim875-paired": {
+      "status": "FAILED",
+      "time": "2026-12-03T00:18:38.629496+00:00",
+      "task": "c4-1202-alpasim875-paired",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "returncode": 1,
+      "allocation": {
+        "task": "c4-1202-alpasim875-paired",
+        "cpu_ids": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "devices": [],
+        "memory_gb": 16.0,
+        "exclusive": false
+      },
+      "task_digest": "ab54b42e23880b5afa710676037f73f78589b25e2cbbe5521721d0e7144a6e4e",
+      "process_exit_only_not_scientific_acceptance": true
+    },
+    "c4-1202-continuous-choice-3": {
+      "status": "FAILED",
+      "time": "2026-12-02T16:12:53.094187+00:00",
+      "task": "c4-1202-continuous-choice-3",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "returncode": 1,
+      "allocation": {
+        "task": "c4-1202-continuous-choice-3",
+        "cpu_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "devices": [],
+        "memory_gb": 75.0,
+        "exclusive": false
+      },
+      "task_digest": "7e7866d0abff8e57ea2ad00b8a7bab740b430ab7871d3e34f11cad8bed2387ec",
+      "process_exit_only_not_scientific_acceptance": true
+    },
+    "c4-1202-first24-report": {
+      "status": "FAILED",
+      "time": "2026-12-02T20:48:26.949709+00:00",
+      "task": "c4-1202-first24-report",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "returncode": 1,
+      "allocation": {
+        "task": "c4-1202-first24-report",
+        "cpu_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "devices": [],
+        "memory_gb": 30.0,
+        "exclusive": false
+      },
+      "task_digest": "70f4ff304948b5fed9aab6175da6f6f69b802c512c3afe256b190a75f3b45109",
+      "process_exit_only_not_scientific_acceptance": true
+    },
+    "c4-1202-formal-score-navhard": {
+      "status": "FAILED",
+      "time": "2026-12-02T14:14:18.177552+00:00",
+      "task": "c4-1202-formal-score-navhard",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "returncode": 1,
+      "allocation": {
+        "task": "c4-1202-formal-score-navhard",
+        "cpu_ids": [
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155
+        ],
+        "devices": [],
+        "memory_gb": 180.0,
+        "exclusive": false
+      },
+      "task_digest": "b680b3c4362ada501014bcb96338684b1c31bc64aadd5502a2e04d87e8ae07d1",
+      "process_exit_only_not_scientific_acceptance": true
+    },
+    "c4-1202-native-il-tune": {
+      "status": "FAILED",
+      "time": "2026-12-02T11:54:23.001862+00:00",
+      "task": "c4-1202-native-il-tune",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "returncode": 2,
+      "allocation": {
+        "task": "c4-1202-native-il-tune",
+        "cpu_ids": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ],
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "memory_gb": 385.0,
+        "exclusive": false
+      },
+      "task_digest": "587614242b8e58beeb01d1d673844ea8c1438c4aa2dfc37b82e7d2176d3bb804",
+      "process_exit_only_not_scientific_acceptance": true
+    },
+    "c4-1202-qwen-native-train-observations": {
+      "status": "FAILED",
+      "time": "2026-12-03T03:55:49.819594+00:00",
+      "task": "c4-1202-qwen-native-train-observations",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "returncode": 1,
+      "allocation": {
+        "task": "c4-1202-qwen-native-train-observations",
+        "cpu_ids": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "memory_gb": 480.0,
+        "exclusive": false
+      },
+      "task_digest": "26fe4a54f6236e8d77e68b75ba5b8d44b5073c30a151ad69a4273257699cd176",
+      "process_exit_only_not_scientific_acceptance": true
+    }
+  }
+}

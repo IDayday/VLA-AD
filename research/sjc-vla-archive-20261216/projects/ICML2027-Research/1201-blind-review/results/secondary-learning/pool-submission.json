@@ -1,0 +1,48 @@
+{
+  "after": [],
+  "allow_idle_fill": false,
+  "argv": [
+    "{python}",
+    "-B",
+    "src/secondary_learning/run_dlc.py"
+  ],
+  "code_files": {
+    "{workspace}/ICML2027-Research/1201-blind-review/results/learning/ACCEPTED.json": "3256626444cca915f7ea207011ae5f7c6ae9ea4d9c2d9529cd339357b64a6079",
+    "{workspace}/ICML2027-Research/1201-blind-review/results/learning/anonymous-reproduction.zip": "05b5afddb3d0f8dba43ea1e6524b957b5eef3018bfb6cc4d1a2246f482816f8b",
+    "{workspace}/ICML2027-Research/1201-blind-review/results/secondary-learning/PROTOCOL.md": "9cd5916852d044ec6376d39f7068b52d3b01e7820beaa03fef597900d5b2838a",
+    "{workspace}/ICML2027-Research/1201-blind-review/src/secondary_learning/analyze.py": "0e6404c7dbcb25db22f406ed25da5a7f8306b2a7ed0f6fdd9a002c3b4c532cc3",
+    "{workspace}/ICML2027-Research/1201-blind-review/src/secondary_learning/run_dlc.py": "07fbaf4ea34747cbf173c6c481df6bfbefd5588e10ba131babb0c0a3fb247dd9"
+  },
+  "cwd": "{workspace}/ICML2027-Research/1201-blind-review",
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "exclusive": false,
+  "group": "icml27-driving",
+  "id": "icml27-driving-1201-author-secondary-learning-v1",
+  "labels": {},
+  "priority": 17,
+  "required_paths": [
+    "/dev/shm/icml2027-sparse-feedback-1201-admitted"
+  ],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/ICML2027-Research/1201-blind-review/results/learning/ACCEPTED.json",
+      "status": "accepted"
+    }
+  ],
+  "resources": {
+    "cpus": 6,
+    "gpus": 0,
+    "memory_gb": 24.0
+  },
+  "schema": 1,
+  "stall_seconds": null,
+  "submitted": "2026-12-01T13:58:49.706696+00:00",
+  "submitted_ns": 1796133529706712144,
+  "timeout_seconds": 900.0
+}

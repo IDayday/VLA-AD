@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "c4-1202-conditional-features",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T17:24:46.620514+00:00",
+  "submitted_ns": 1796232286620530772,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-B",
+    "src/conditional_supervision_features.py",
+    "--mode",
+    "full",
+    "--threads",
+    "4",
+    "--batch-size",
+    "64"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 8,
+    "memory_gb": 24.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_loss.py": "a405ff588256c7c8779801b4b2d7742bf116698df4814ab8abea70f9c3d2da2c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/conditional_supervision_features.py": "251c51fc5de88ea753a89e3291d11f57f1b382cccaf15137a00e02a654d53883",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/conditional-supervision-contract.md": "181acc638277fd58f3fc4e03cb393268e47a7b15916664bbb25ac814ad8501ee",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/records/conditional-supervision-lock.json": "8dd0a7989b465fd9ce5769230395ee4b3db90cc1626be8f1e98c1b70151c8a66"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

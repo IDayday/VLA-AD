@@ -1,0 +1,62 @@
+{
+  "status": "AUDITED_B13_CORE_LOGICAL_COST_AND_REUSE_BOUNDARIES",
+  "time": "2026-11-04T00:33:19.966345+00:00",
+  "records": [
+    {
+      "stage": "existing pretrained assets",
+      "scope": "official RL Base; original DrivoR/DINO scorer assets",
+      "new_compute": "not newly trained in this batch",
+      "boundary": "pretraining cost is not zero and not included in incremental adaptation"
+    },
+    {
+      "stage": "GT paired optimization",
+      "scope": "1807 qualified TRAIN endpoints and original attempts",
+      "new_compute": "existing verified assets reused; exact historical GPU-active cost not fully recorded",
+      "boundary": "do not fabricate a retrospective GPU-hour estimate"
+    },
+    {
+      "stage": "expert fitting",
+      "scope": "D48/K8 shared native operator bank",
+      "new_compute": "existing verified fixed bank reused in core; all source and runtime formulas independently rebuilt",
+      "boundary": "ablation/refit sweeps are research overhead, not each deployment rebuild"
+    },
+    {
+      "stage": "native G feedback",
+      "scope": "85813 TRAIN x9 candidates x5 noises",
+      "logical_training_trajectories": 3861585,
+      "complete_TUNE_trajectories": 786375,
+      "complete_TEST_trajectories": 546570,
+      "new_compute": "Base/source-equivalent columns reused; L1.5 modified columns actually generated/scored",
+      "boundary": "count all logical required labels, not only newly-paid labels; TUNE/TEST feedback not training"
+    },
+    {
+      "stage": "auxiliary model",
+      "scope": "32768 TRAIN x9 candidates x4 epochs",
+      "teacher_endpoints": 294912,
+      "training_candidate_exposures": 1179648,
+      "optimizer_updates_per_seed": 4096,
+      "online_native_auxiliary_calls": 3,
+      "boundary": "three independent seeds are experimental repetition, not a three-model deployed ensemble"
+    },
+    {
+      "stage": "score adaptation",
+      "scope": "85813 TRAIN x9 candidates x4 epochs",
+      "training_candidate_exposures": 3089268,
+      "frozen_visual": true,
+      "boundary": "same frozen native visual features reused; only scorer interaction/heads train"
+    },
+    {
+      "stage": "online",
+      "scope": "raw current front and vehicle state",
+      "native_G_final_branches": 1,
+      "native_G_steps": 5,
+      "candidate_auxiliary_G_calls": 3,
+      "boundary": "all nine proxy candidates jointly scored; proxy outputs never reused as native G prefix"
+    }
+  ],
+  "main": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/MAIN_METHOD_SELECTION.json",
+    "sha256": "617175c1256924b80d45932131f48779302fc3a2d833dab1930662fc5c65c0c5"
+  },
+  "not_a_complete_measured_training_GPU_hour_total": true
+}

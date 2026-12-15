@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "c4-1202-corpus-pilot",
+  "group": "c4-vla1202",
+  "priority": 5,
+  "submitted": "2026-12-02T10:39:55.169191+00:00",
+  "submitted_ns": 1796207995169209529,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "/bin/bash",
+    "src/pilot_corpus.sh"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 6,
+    "memory_gb": 36.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_pack.py": "34c0e4cef42b65ea416b433a51e8e73fde5984b4e05736314fa532ef3922adb2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_targets.py": "8f94e7b2b37947c95825ae1a1b99da4171ffcef32466eedaed84190b414e8254",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/corpus.py": "1336b4d4a3c946b3589cfcb21078153b9f4ffdfe474359fd03218cbf3c8d884b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/pilot_corpus.sh": "cac71cbee9075cf05538e7c78479d4f0257d5200e72bab2b2d97cfc4f54bd338",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/matched_data.py": "e67d115a8b9853ab9cc55759ade8dec3676aff3ffefb7cdcf4b6ccd35cfc510f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_data.py": "7ac91795a55663b90359634a19e943d90266ed76f42cf2d7788d3c7ef159f723"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

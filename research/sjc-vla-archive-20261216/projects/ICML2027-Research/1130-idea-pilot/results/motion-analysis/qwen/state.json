@@ -1,0 +1,165 @@
+{
+  "stage": "qwen",
+  "started": "2026-11-30T17:53:10.457717+00:00",
+  "expected": 268,
+  "complete": true,
+  "jobs": [
+    {
+      "script": "motion_runtime_policy.py",
+      "args": [
+        "train",
+        "--expert",
+        "learned"
+      ],
+      "start": "2026-11-30T18:16:42.953927+00:00",
+      "log": "00-motion_runtime_policy.log",
+      "end": "2026-11-30T18:16:47.433672+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:16:47.453115+00:00",
+      "log": "01-motion_price.log",
+      "end": "2026-11-30T18:17:03.175772+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:17:03.190801+00:00",
+      "log": "02-motion_expert_audit.log",
+      "end": "2026-11-30T18:17:08.474736+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_prior.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:17:08.486910+00:00",
+      "log": "03-motion_prior.log",
+      "end": "2026-11-30T18:17:18.370338+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_label_budget.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:17:18.393542+00:00",
+      "log": "04-motion_label_budget.log",
+      "end": "2026-11-30T18:17:36.235826+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "vla",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:17:36.277666+00:00",
+      "log": "05-motion_expert_audit.log",
+      "end": "2026-11-30T18:17:42.373083+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:17:42.433611+00:00",
+      "log": "06-motion_price.log",
+      "end": "2026-11-30T18:17:58.291368+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:17:58.331352+00:00",
+      "log": "07-motion_expert_audit.log",
+      "end": "2026-11-30T18:18:05.855122+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_prior.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:18:05.866408+00:00",
+      "log": "08-motion_prior.log",
+      "end": "2026-11-30T18:18:15.900987+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_label_budget.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:18:15.912361+00:00",
+      "log": "09-motion_label_budget.log",
+      "end": "2026-11-30T18:18:31.516715+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "vla",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:18:31.529585+00:00",
+      "log": "10-motion_expert_audit.log",
+      "end": "2026-11-30T18:18:37.479376+00:00",
+      "returncode": 0
+    }
+  ],
+  "available": 268,
+  "checked_utc": "2026-11-30T18:16:42.941239+00:00",
+  "finished": "2026-11-30T18:18:37.493351+00:00"
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "edge85-stock-v018-stock-wide-nativefull-i14",
+  "group": "edge85-stock",
+  "priority": 10,
+  "submitted": "2026-11-26T10:01:16.652064+00:00",
+  "submitted_ns": 1795687276652079919,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py",
+    "infer",
+    "v018-stock-wide",
+    "nativefull",
+    "14"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 512.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v018-stock-wide/smoke.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py": "2ba11e302b70db905bd6a3f5ba672dead6d017bc929708fc2b512b302ac00dab",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v018-stock-wide/CHECKPOINT.json": "c3b32c045e6954f752b63d5ce50fd17e02088680255371391e30699c2db1b9ba",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/loc-14.json": "c0356c9781ee7f219e1bf27499fe88cfd561e4beffbb2be1f754895a96cdd3d7",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_cohorts.py": "d9ded5361d85667bca56087ccae06b4f9ae160b795dbde742f5cd43c721ab6cd",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/SELECTION.json": "670ef4282268a47191ddea314e63cec473e1ec384bc0fdaa5f5ac0d47b2ed5ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/part-14.json": "3ebeff1ebc987ad88c9897faaf21486c069ea8d68499e70ab5269fd152aa5b22",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/MANIFEST.json": "f4cfd8f57a6566a9bd9ecb484abf2ab3931dae8b87643201b3abe025e5952a19"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

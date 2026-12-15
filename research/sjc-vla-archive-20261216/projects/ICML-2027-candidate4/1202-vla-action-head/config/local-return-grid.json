@@ -1,0 +1,199 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "pack": "runtime/onpolicy-main-16384-packed",
+    "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+    "steps": 3200,
+    "batch": 96,
+    "lr": 9e-05,
+    "weight_decay": 0.015,
+    "seed": 270725,
+    "bc_weight": 0.24,
+    "anchor_weight": 0.2,
+    "half_probability": 0.0,
+    "v1_weight": 0.5,
+    "es_scale": 1.0,
+    "pref_weight": 0.0,
+    "weight_temperature": 0.13,
+    "margin": 0.15,
+    "band": 0.1
+  },
+  "trials": [
+    {
+      "name": "endpoint-s1",
+      "seed": 270726,
+      "method": "endpoint"
+    },
+    {
+      "name": "all_best-s1",
+      "seed": 270726,
+      "method": "all_best"
+    },
+    {
+      "name": "partial-s1",
+      "seed": 270726,
+      "method": "partial",
+      "half_probability": 0.5
+    },
+    {
+      "name": "partial_p25-s1",
+      "seed": 270726,
+      "method": "partial",
+      "half_probability": 0.25
+    },
+    {
+      "name": "partial_p75-s1",
+      "seed": 270726,
+      "method": "partial",
+      "half_probability": 0.75
+    },
+    {
+      "name": "wrong_half-s1",
+      "seed": 270726,
+      "method": "wrong_half",
+      "half_probability": 0.5
+    },
+    {
+      "name": "min_half-s1",
+      "seed": 270726,
+      "method": "min_half"
+    },
+    {
+      "name": "half_target-s1",
+      "seed": 270726,
+      "method": "half_target"
+    },
+    {
+      "name": "weighted-s1",
+      "seed": 270726,
+      "method": "weighted"
+    },
+    {
+      "name": "weighted_cold-s1",
+      "seed": 270726,
+      "method": "weighted",
+      "weight_temperature": 0.04
+    },
+    {
+      "name": "es-s1",
+      "seed": 270726,
+      "method": "es"
+    },
+    {
+      "name": "es_small-s1",
+      "seed": 270726,
+      "method": "es",
+      "es_scale": 0.5
+    },
+    {
+      "name": "native_levels-s1",
+      "seed": 270726,
+      "method": "native_levels",
+      "pref_weight": 0.1
+    },
+    {
+      "name": "native_single-s1",
+      "seed": 270726,
+      "method": "native_single",
+      "pref_weight": 0.1
+    },
+    {
+      "name": "bc-s1",
+      "seed": 270726,
+      "method": "bc"
+    },
+    {
+      "name": "anchor-s1",
+      "seed": 270726,
+      "method": "anchor"
+    },
+    {
+      "name": "endpoint-s2",
+      "seed": 270727,
+      "method": "endpoint"
+    },
+    {
+      "name": "all_best-s2",
+      "seed": 270727,
+      "method": "all_best"
+    },
+    {
+      "name": "partial-s2",
+      "seed": 270727,
+      "method": "partial",
+      "half_probability": 0.5
+    },
+    {
+      "name": "partial_p25-s2",
+      "seed": 270727,
+      "method": "partial",
+      "half_probability": 0.25
+    },
+    {
+      "name": "partial_p75-s2",
+      "seed": 270727,
+      "method": "partial",
+      "half_probability": 0.75
+    },
+    {
+      "name": "wrong_half-s2",
+      "seed": 270727,
+      "method": "wrong_half",
+      "half_probability": 0.5
+    },
+    {
+      "name": "min_half-s2",
+      "seed": 270727,
+      "method": "min_half"
+    },
+    {
+      "name": "half_target-s2",
+      "seed": 270727,
+      "method": "half_target"
+    },
+    {
+      "name": "weighted-s2",
+      "seed": 270727,
+      "method": "weighted"
+    },
+    {
+      "name": "weighted_cold-s2",
+      "seed": 270727,
+      "method": "weighted",
+      "weight_temperature": 0.04
+    },
+    {
+      "name": "es-s2",
+      "seed": 270727,
+      "method": "es"
+    },
+    {
+      "name": "es_small-s2",
+      "seed": 270727,
+      "method": "es",
+      "es_scale": 0.5
+    },
+    {
+      "name": "native_levels-s2",
+      "seed": 270727,
+      "method": "native_levels",
+      "pref_weight": 0.1
+    },
+    {
+      "name": "native_single-s2",
+      "seed": 270727,
+      "method": "native_single",
+      "pref_weight": 0.1
+    },
+    {
+      "name": "bc-s2",
+      "seed": 270727,
+      "method": "bc"
+    },
+    {
+      "name": "anchor-s2",
+      "seed": 270727,
+      "method": "anchor"
+    }
+  ]
+}

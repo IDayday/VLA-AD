@@ -1,0 +1,610 @@
+{
+  "status": "PASS",
+  "selected_epoch": 7,
+  "primary": [
+    {
+      "status": "PASS",
+      "epoch": 6,
+      "step": 9510,
+      "pdms": 86.7057265087757,
+      "epdms": 86.6368786433644,
+      "coverage": 12146,
+      "seed": 20261121,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "seconds": 364.6795678138733,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/navtest/epoch-06/accepted.json",
+      "zeros": {
+        "pdms": 903,
+        "epdms": 931
+      },
+      "drivable_area_compliance": 93.78396179812285,
+      "no_at_fault_collisions": 98.61271200395191,
+      "ego_progress": 89.3602999043459,
+      "test_loss": {
+        "future_traj_ce": 1.4822408152721336,
+        "expert_diffusion": 0.26133274861858996,
+        "joint": 1.7435735638907235
+      }
+    },
+    {
+      "status": "PASS",
+      "epoch": 7,
+      "seed": 20261121,
+      "coverage": 12146,
+      "pdms": 86.9430937414536,
+      "epdms": 86.86128430487648,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e07-s20261121/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+      "seconds": 654.7391512393951,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "test_loss": {
+        "coverage": 11989,
+        "future_traj_ce": 1.4803966097188797,
+        "expert_diffusion": 0.26075900099930444,
+        "source": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e07-s20261121/losses.json"
+      },
+      "zeros": {
+        "pdms": 873,
+        "epdms": 902
+      },
+      "drivable_area_compliance": 94.03918985674295,
+      "no_at_fault_collisions": 98.61682858554258,
+      "ego_progress": 89.38152193564531,
+      "loss_change_from_6": {
+        "future_traj_ce": {
+          "delta": -0.0018442055532538332,
+          "ci95": [
+            -0.002036772379216687,
+            -0.0016738027292338227
+          ],
+          "sessions_lower": 43
+        },
+        "expert_diffusion": {
+          "delta": -0.0005737476192855369,
+          "ci95": [
+            -0.0007619648652543172,
+            -0.0003977274675464374
+          ],
+          "sessions_lower": 38
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "epoch": 8,
+      "seed": 20261121,
+      "coverage": 12146,
+      "pdms": 86.50427986474091,
+      "epdms": 86.48594032758136,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e08-s20261121/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-12680",
+      "seconds": 654.7051985263824,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-12680",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "test_loss": {
+        "coverage": 11989,
+        "future_traj_ce": 1.479292079370069,
+        "expert_diffusion": 0.2603475985777005,
+        "source": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e08-s20261121/losses.json"
+      },
+      "zeros": {
+        "pdms": 925,
+        "epdms": 954
+      },
+      "drivable_area_compliance": 93.61929853449695,
+      "no_at_fault_collisions": 98.60036225917997,
+      "ego_progress": 89.41843428354818,
+      "loss_change_from_6": {
+        "future_traj_ce": {
+          "delta": -0.002948735902064616,
+          "ci95": [
+            -0.003138818525640404,
+            -0.0027638011002514497
+          ],
+          "sessions_lower": 44
+        },
+        "expert_diffusion": {
+          "delta": -0.0009851500408894695,
+          "ci95": [
+            -0.0011378153361778641,
+            -0.0008432668546139494
+          ],
+          "sessions_lower": 44
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "epoch": 4,
+      "seeds": [
+        20261121,
+        20261122,
+        20261123
+      ],
+      "scores": [
+        {
+          "status": "PASS",
+          "epoch": 4,
+          "step": 5268,
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+          "eval_node": "dlc1eyurd7t0qa1g-master-0",
+          "coverage": 12146,
+          "seed": 20261121,
+          "pdms": 86.93368943247293,
+          "epdms": 86.78713593310582,
+          "eval_seconds": 367.06370067596436,
+          "observed_scoring_overlap": true,
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/navtest/epoch-04/accepted.json",
+          "zeros": {
+            "pdms": 833,
+            "epdms": 864
+          },
+          "drivable_area_compliance": 94.20385312036885,
+          "no_at_fault_collisions": 98.7856084307591,
+          "ego_progress": 88.40596324829055
+        },
+        {
+          "status": "PASS",
+          "variant": "plain",
+          "epoch": 4,
+          "seed": 20261122,
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+          "node": "dlc1jonuvfsbuhmc-master-0",
+          "pdms": 88.14563950972213,
+          "epdms": 88.08390652366246,
+          "accepted_at": "2026-12-11T04:39:14.989062+00:00",
+          "protocol": "nav_anchored",
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/runs/navtest/plain/20261122/accepted.json",
+          "coverage": 12146,
+          "zeros": {
+            "pdms": 419,
+            "epdms": 428
+          },
+          "drivable_area_compliance": 96.94549645973983,
+          "no_at_fault_collisions": 99.56775893298206,
+          "ego_progress": 81.08415734260501
+        },
+        {
+          "status": "PASS",
+          "variant": "plain",
+          "epoch": 4,
+          "seed": 20261123,
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+          "node": "dlc1jonuvfsbuhmc-master-0",
+          "pdms": 87.62681891505386,
+          "epdms": 87.48433424754047,
+          "accepted_at": "2026-12-11T04:45:28.582041+00:00",
+          "protocol": "nav_anchored",
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/runs/navtest/plain/20261123/accepted.json",
+          "coverage": 12146,
+          "zeros": {
+            "pdms": 662,
+            "epdms": 682
+          },
+          "drivable_area_compliance": 95.28239749711838,
+          "no_at_fault_collisions": 99.19726658982381,
+          "ego_progress": 84.77231704069567
+        }
+      ],
+      "pdms": 87.56871595241631,
+      "epdms": 87.45179223476958
+    },
+    {
+      "epoch": 6,
+      "seeds": [
+        20261121,
+        20261122,
+        20261123
+      ],
+      "scores": [
+        {
+          "status": "PASS",
+          "epoch": 6,
+          "step": 9510,
+          "pdms": 86.7057265087757,
+          "epdms": 86.6368786433644,
+          "coverage": 12146,
+          "seed": 20261121,
+          "frozen": {
+            "status": "PASS",
+            "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+            "frozen_tensors": {
+              "vlm.model.projector.": 6,
+              "vlm.model.visual.": 437
+            }
+          },
+          "seconds": 364.6795678138733,
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/navtest/epoch-06/accepted.json",
+          "zeros": {
+            "pdms": 903,
+            "epdms": 931
+          },
+          "drivable_area_compliance": 93.78396179812285,
+          "no_at_fault_collisions": 98.61271200395191,
+          "ego_progress": 89.3602999043459
+        },
+        {
+          "status": "PASS",
+          "epoch": 6,
+          "seed": 20261122,
+          "coverage": 12146,
+          "pdms": 88.65838672230146,
+          "epdms": 88.60098645234793,
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e06-s20261122/accepted.json",
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+          "seconds": 373.1232328414917,
+          "frozen": {
+            "status": "PASS",
+            "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+            "frozen_tensors": {
+              "vlm.model.projector.": 6,
+              "vlm.model.visual.": 437
+            }
+          },
+          "zeros": {
+            "pdms": 415,
+            "epdms": 420
+          },
+          "drivable_area_compliance": 96.96196278610242,
+          "no_at_fault_collisions": 99.59245842252594,
+          "ego_progress": 82.13126107223806
+        },
+        {
+          "status": "PASS",
+          "epoch": 6,
+          "seed": 20261123,
+          "coverage": 12146,
+          "pdms": 88.44289887044306,
+          "epdms": 88.35478717051869,
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e06-s20261123/accepted.json",
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+          "seconds": 350.9603579044342,
+          "frozen": {
+            "status": "PASS",
+            "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+            "frozen_tensors": {
+              "vlm.model.projector.": 6,
+              "vlm.model.visual.": 437
+            }
+          },
+          "zeros": {
+            "pdms": 616,
+            "epdms": 634
+          },
+          "drivable_area_compliance": 95.59525769800757,
+          "no_at_fault_collisions": 99.28783138481805,
+          "ego_progress": 85.89105010355046
+        }
+      ],
+      "pdms": 87.93567070050675,
+      "epdms": 87.864217422077
+    },
+    {
+      "epoch": 7,
+      "seeds": [
+        20261121,
+        20261122,
+        20261123
+      ],
+      "scores": [
+        {
+          "status": "PASS",
+          "epoch": 7,
+          "seed": 20261121,
+          "coverage": 12146,
+          "pdms": 86.9430937414536,
+          "epdms": 86.86128430487648,
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e07-s20261121/accepted.json",
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+          "seconds": 654.7391512393951,
+          "frozen": {
+            "status": "PASS",
+            "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+            "frozen_tensors": {
+              "vlm.model.projector.": 6,
+              "vlm.model.visual.": 437
+            }
+          },
+          "test_loss": {
+            "coverage": 11989,
+            "future_traj_ce": 1.4803966097188797,
+            "expert_diffusion": 0.26075900099930444,
+            "source": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e07-s20261121/losses.json"
+          },
+          "zeros": {
+            "pdms": 873,
+            "epdms": 902
+          },
+          "drivable_area_compliance": 94.03918985674295,
+          "no_at_fault_collisions": 98.61682858554258,
+          "ego_progress": 89.38152193564531
+        },
+        {
+          "status": "PASS",
+          "epoch": 7,
+          "seed": 20261122,
+          "coverage": 12146,
+          "pdms": 88.8298909396111,
+          "epdms": 88.72389892595992,
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e07-s20261122/accepted.json",
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+          "seconds": 349.52465772628784,
+          "frozen": {
+            "status": "PASS",
+            "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+            "frozen_tensors": {
+              "vlm.model.projector.": 6,
+              "vlm.model.visual.": 437
+            }
+          },
+          "zeros": {
+            "pdms": 401,
+            "epdms": 407
+          },
+          "drivable_area_compliance": 97.05252758109665,
+          "no_at_fault_collisions": 99.61715791206981,
+          "ego_progress": 82.24469829752115
+        },
+        {
+          "status": "PASS",
+          "epoch": 7,
+          "seed": 20261123,
+          "coverage": 12146,
+          "pdms": 88.52791492837949,
+          "epdms": 88.42059363054142,
+          "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e07-s20261123/accepted.json",
+          "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+          "seconds": 346.7713234424591,
+          "frozen": {
+            "status": "PASS",
+            "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+            "frozen_tensors": {
+              "vlm.model.projector.": 6,
+              "vlm.model.visual.": 437
+            }
+          },
+          "zeros": {
+            "pdms": 608,
+            "epdms": 628
+          },
+          "drivable_area_compliance": 95.6775893298205,
+          "no_at_fault_collisions": 99.27548164004611,
+          "ego_progress": 85.9330842084429
+        }
+      ],
+      "pdms": 88.10029986981472,
+      "epdms": 88.00192562045926
+    }
+  ],
+  "second_seed": [
+    {
+      "status": "PASS",
+      "epoch": 1,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 87.0620882945623,
+      "epdms": 86.91761031651806,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e01-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-1585",
+      "seconds": 370.8945813179016,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-1585",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 547,
+        "epdms": 558
+      },
+      "drivable_area_compliance": 95.95751687798452,
+      "no_at_fault_collisions": 99.46484439321588,
+      "ego_progress": 81.21735085538742
+    },
+    {
+      "status": "PASS",
+      "epoch": 2,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 87.50160821315811,
+      "epdms": 87.36820329806055,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e02-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-3170",
+      "seconds": 362.95295667648315,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-3170",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 501,
+        "epdms": 509
+      },
+      "drivable_area_compliance": 96.32800922114276,
+      "no_at_fault_collisions": 99.49777704594105,
+      "ego_progress": 81.10539244976309
+    },
+    {
+      "status": "PASS",
+      "epoch": 3,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 88.18456420033294,
+      "epdms": 88.07086422077637,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e03-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-4755",
+      "seconds": 363.17072010040283,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-4755",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 445,
+        "epdms": 449
+      },
+      "drivable_area_compliance": 96.7149678906636,
+      "no_at_fault_collisions": 99.59657500411659,
+      "ego_progress": 81.55947650275543
+    },
+    {
+      "status": "PASS",
+      "epoch": 4,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 88.81343260884887,
+      "epdms": 88.70546165250249,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e04-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-6340",
+      "seconds": 367.3379771709442,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-6340",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 406,
+        "epdms": 413
+      },
+      "drivable_area_compliance": 97.05252758109665,
+      "no_at_fault_collisions": 99.580108677754,
+      "ego_progress": 82.34615213551464
+    },
+    {
+      "status": "PASS",
+      "epoch": 5,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 88.60234403729112,
+      "epdms": 88.58474483940039,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e05-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-7925",
+      "seconds": 362.85090827941895,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-7925",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 417,
+        "epdms": 423
+      },
+      "drivable_area_compliance": 96.94549645973983,
+      "no_at_fault_collisions": 99.60069158570722,
+      "ego_progress": 82.0901103108771
+    },
+    {
+      "status": "PASS",
+      "epoch": 6,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 88.65838672230146,
+      "epdms": 88.60098645234793,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e06-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+      "seconds": 373.1232328414917,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/train/checkpoint-9510",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 415,
+        "epdms": 420
+      },
+      "drivable_area_compliance": 96.96196278610242,
+      "no_at_fault_collisions": 99.59245842252594,
+      "ego_progress": 82.13126107223806
+    },
+    {
+      "status": "PASS",
+      "epoch": 7,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 88.8298909396111,
+      "epdms": 88.72389892595992,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e07-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+      "seconds": 349.52465772628784,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 401,
+        "epdms": 407
+      },
+      "drivable_area_compliance": 97.05252758109665,
+      "no_at_fault_collisions": 99.61715791206981,
+      "ego_progress": 82.24469829752115
+    },
+    {
+      "status": "PASS",
+      "epoch": 8,
+      "seed": 20261122,
+      "coverage": 12146,
+      "pdms": 88.67466095704829,
+      "epdms": 88.63584769055042,
+      "acceptance": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/eval/navtest-e08-s20261122/accepted.json",
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-12680",
+      "seconds": 359.1963768005371,
+      "frozen": {
+        "status": "PASS",
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-12680",
+        "frozen_tensors": {
+          "vlm.model.projector.": 6,
+          "vlm.model.visual.": 437
+        }
+      },
+      "zeros": {
+        "pdms": 420,
+        "epdms": 426
+      },
+      "drivable_area_compliance": 96.91256380701465,
+      "no_at_fault_collisions": 99.60069158570722,
+      "ego_progress": 82.26441556597902
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-smoke",
+    "steps": 5,
+    "pairs": 4,
+    "vocab": 256,
+    "width": 64,
+    "depth": 1,
+    "lr": 0.0005,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.1,
+    "pair_weight": 0.2,
+    "projection_scale": 0.75,
+    "v1_weight": 0.5,
+    "local_slots": 16,
+    "global_slots": 8,
+    "eval_interval": 0
+  },
+  "trials": [
+    {
+      "name": "distill-s1",
+      "seed": 270404,
+      "mode": "distill"
+    },
+    {
+      "name": "within-s1",
+      "seed": 270404,
+      "mode": "within"
+    },
+    {
+      "name": "matched-s1",
+      "seed": 270404,
+      "mode": "matched"
+    },
+    {
+      "name": "ridge-s1",
+      "seed": 270404,
+      "mode": "ridge"
+    },
+    {
+      "name": "distill-s2",
+      "seed": 270405,
+      "mode": "distill"
+    },
+    {
+      "name": "within-s2",
+      "seed": 270405,
+      "mode": "within"
+    },
+    {
+      "name": "matched-s2",
+      "seed": 270405,
+      "mode": "matched"
+    },
+    {
+      "name": "ridge-s2",
+      "seed": 270405,
+      "mode": "ridge"
+    },
+    {
+      "name": "distill-s3",
+      "seed": 270406,
+      "mode": "distill"
+    },
+    {
+      "name": "within-s3",
+      "seed": 270406,
+      "mode": "within"
+    },
+    {
+      "name": "matched-s3",
+      "seed": 270406,
+      "mode": "matched"
+    },
+    {
+      "name": "ridge-s3",
+      "seed": 270406,
+      "mode": "ridge"
+    },
+    {
+      "name": "bc-s1",
+      "seed": 270404,
+      "mode": "bc"
+    },
+    {
+      "name": "ego_distill-s1",
+      "seed": 270404,
+      "mode": "ego_distill"
+    },
+    {
+      "name": "unmatched_vision-s1",
+      "seed": 270404,
+      "mode": "unmatched_vision"
+    },
+    {
+      "name": "factual_cross-s1",
+      "seed": 270404,
+      "mode": "factual_cross"
+    }
+  ]
+}

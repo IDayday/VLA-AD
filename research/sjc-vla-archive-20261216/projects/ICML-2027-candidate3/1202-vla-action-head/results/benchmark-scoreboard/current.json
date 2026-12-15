@@ -1,0 +1,119 @@
+{
+  "updated_utc": "2026-12-04T08:33:14.454034+00:00",
+  "definitions": "user-specified preferred thresholds",
+  "primary_goals_attained": 2,
+  "same_streaming_policy_attains_two": true,
+  "weakened_thresholds_used": false,
+  "benchmarks": {
+    "NAVSIM v1 PDMS": {
+      "threshold": 93,
+      "units": "benchmark points",
+      "same_stream_model": 89.93570684907351,
+      "best_project_score": 91.12653265519968,
+      "best_policy": "scaled-v1-ensemble",
+      "meets_requested_target": false,
+      "population": 12146
+    },
+    "NAVSIM v2 single-stage ePDMS": {
+      "threshold": 90.7,
+      "units": "benchmark points",
+      "score": 90.99947224076017,
+      "model": "frozen 2B driving VLM, three spatial heads, carried issued action, beta 0.04",
+      "meets_requested_target": true,
+      "population": 12146
+    },
+    "NavHard two-stage ePDMS": {
+      "threshold": 45,
+      "units": "benchmark points",
+      "score": 45.80113216767019,
+      "model": "frozen 2B driving VLM, three spatial heads, carried issued action, beta 0.04",
+      "independent_four_frame_perturbation_head": 45.0410771966908,
+      "meets_requested_target": true,
+      "requests": 5912,
+      "groups": 225
+    },
+    "HUGSIM HD-Score": {
+      "threshold_exclusive": 0.45,
+      "minimum_self_baseline_gain": 0.02,
+      "units": "0 to 1",
+      "early_head": {
+        "score": 0.2817056919169696,
+        "baseline": 0.16842698058891312,
+        "difference": 0.11327871132805648,
+        "paired_ci95": [
+          0.08979494069915195,
+          0.13953739487590752
+        ]
+      },
+      "spatial_reconstructed": {
+        "baseline": 0.2509879928361576,
+        "score": 0.24840154313106597,
+        "difference": -0.0025864497050922886,
+        "ci95": [
+          -0.010199398357531773,
+          0.005897152759843468
+        ],
+        "pairs": 2180,
+        "source": "evidence/resume-1204/transfer-audit/hug-spatial-release.json"
+      },
+      "zero_shot": true,
+      "meets_requested_target": false,
+      "streaming": {
+        "coverage": 2180,
+        "episodes": 6540,
+        "spatial_base": 0.25390897380262495,
+        "online_arms": {
+          "online-001": {
+            "score": 0.2579853944990451,
+            "difference": 0.004076420696419438,
+            "ci95": [
+              -0.005580256567140431,
+              0.014808069703880058
+            ]
+          },
+          "online-004": {
+            "score": 0.2582526425808596,
+            "difference": 0.004343668778233731,
+            "ci95": [
+              -0.010104342959106354,
+              0.019664655110922857
+            ]
+          }
+        }
+      }
+    },
+    "AlpaSim scene score": {
+      "threshold": 0.6,
+      "units": "0 to 1",
+      "same_vlm_self_baseline": 0.3708695327098828,
+      "early_head": 0.2713080410348436,
+      "paired_ci95": [
+        -0.1252111120079932,
+        -0.07424599593263395
+      ],
+      "original_episodes": 5250,
+      "scenarios": 875,
+      "zero_shot": true,
+      "meets_requested_target": false,
+      "expanded_spatial_evaluation": "GATE_AND_SELF_CONTINUATION_QUEUED"
+    },
+    "NavSafe-infinity Driving Score": {
+      "threshold_exclusive": 50,
+      "minimum_self_baseline_gain": 3,
+      "zero_shot": true,
+      "official_score": null,
+      "status": "NO_NATIVE_RENDERER_ACCEPTANCE",
+      "meets_requested_target": null,
+      "surrogate_pilots_excluded": true
+    }
+  },
+  "source_sha256": {
+    "results/benchmark-scoreboard/all-benchmarks.json": "7577db8b59b09d5ab41f4ad196280c480bb45417e51f1567f5b70e5a6570cc32",
+    "evidence/resume-1204/stream-agent/TEST/opened.json": "ab24db0ff2095efc28baaaa6feb7d1d1b1b7744c602cef5bebf7648039f6be8e",
+    "evidence/resume-1204/stream-agent/NAVHARD/opened.json": "b483d164e9d240df0a70f609cca837d538d9041da1f61e4a6cfc9ab4ebd29da6",
+    "evidence/resume-1204/augmented-api/full/opened.json": "880282374ff613d354838f583940fd80abf0910f166c955abe9b96923e5b441c",
+    "evidence/resume-1204/hug-online/full/RELEASE.json": "0ee3c795e7074c8c07d15e6b34af8cf2caa4b4cad769e2f3e171178997489808",
+    "evidence/resume-1204/hug-online/full/COVERAGE.json": "2b8897a8b9bc74b7ef99826f9a8f3b6bb780951bb5eb31f0c59273273965dd41",
+    "evidence/resume-1204/alpa-online-observed/QUEUE-VERIFIED.json": "5b0a512f72a90f45ed50e61285ec20a2f45fa01619b7349b377993a887faf390"
+  }
+}

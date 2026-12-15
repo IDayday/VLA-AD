@@ -1,0 +1,38 @@
+\subsection{Known dimensions and a single unknown gap}
+\label{app:gap-experiment}
+
+\paragraph{Public inputs and geometry.}
+We give both the shared and within-action testers the exact length and width of the prescribed lead vehicle, in addition to the fixed ego paths, the six relative displacement programs, and the route guard. The initial center gap \(g\in[0,100]\)\,m and each action's background failure bit remain private. The programs include two acceleration profiles with a sign change. At each of the 16 evaluation times the lead center is \(g+d_{wt}\) along the common longitudinal axis. For ego center \((x,y)\), each of the four separating axes \(u\) gives a closed constraint
+\[
+ \bigl|u_x(g+d_{wt}-x)-u_y y\bigr|\le R_u,
+\]
+where \(R_u\) is the sum of the projected half-widths. Their intersection in \(g\) yields one closed interval or the empty set. We union over time and represent interval endpoints separately from open spans. This preserves isolated contacts and permits exact inference in the real-valued model even when an action has several disjoint contact intervals.
+
+\paragraph{When the prefix condition holds.}
+Every world--action contact set was a closed prefix on the 57 confirmation reconstructions (2,736 cells from 38 recordings), and all 456 actions passed the route guard. At the true gap, used only in the offline audit, the predicate matched all 38,080 executed native frame flags for lead contact, and the model admitted every native outcome table. A constructed ego path with contacts possible on \([1.5,8.5]\cup[11.5,18.5]\)\,m illustrates why prefix structure must be checked. With eight actions and six worlds, the shared threshold policy is bounded by 14 queries where the prefix check succeeds. The stronger bound of 11 requires the same six distinct \emph{numerical} thresholds in every column. In 47 reconstructions the thresholds shared a strict world order, and in zero reconstructions did they share an identical numerical set. The 11-query guarantee and the one-versus-eight winner separation in Appendix~\ref{app:singlelead} describe the specified construction.
+
+\paragraph{Oracle replay.}
+Table~\ref{tab:gap-replay} uses the same archived native labels for every method. The Bayesian baseline solves each column's query tree exactly. Shared GBS uses the same initial geometry and prior, with a uniform gap density, positive scheduling mass at endpoints and independent background failure probability \(1/2\). Neither uses a fitted prior. The direct local rank search is a matched worst-case baseline. All methods recovered all 2,736 labels. Dedicated shared bisection reduced calls by \(39.2\%\) versus local rank search (recording bootstrap 95\% interval \(35.9\)--\(42.3\%\)). GBS reduced calls by \(49.1\%\) versus local Bayes (\(45.0\)--\(52.4\%\)), with fewer calls on average and a higher observed maximum than dedicated bisection. The sums of exact retrospective certificates were 478 shared versus 607 local for full tables and 160 versus 244 for winners.
+
+\begin{table}[t]
+\centering
+\caption{Complete-table oracle accesses per reconstruction with known lead dimensions. All methods share the same numerical inputs.}
+\label{tab:gap-replay}
+\small
+\begin{tabular}{lrr}
+\toprule
+Method & Mean & Max \\
+\midrule
+Local rank search & 21.02 & 24 \\
+Local Bayes & 20.60 & 40 \\
+Dedicated shared bisection & 12.77 & 14 \\
+Shared GBS & 10.49 & 16 \\
+\midrule
+Local Bayes, guarded & 20.74 & 40 \\
+Shared GBS, guarded & 10.68 & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Numerical guard.}
+Adding and subtracting 1\,mm on each projection yields outer and inner contact sets. The interval between them admits either bit. Every guarded reconstruction had such unresolved regions, so we use general interval GBS there. It saves \(48.5\%\) versus guarded local Bayes (\(44.3\)--\(51.9\%\)). Independent corner-based SAT produced 290 endpoint rounding disagreements over 831,744 time-step comparisons, all within \(2\times10^{-12}\)\,m in projection distance. The closed-interval bounds apply to the nominal real-number predicate. The anonymous replay script includes both numerical modes and uses the archived oracle receipts.

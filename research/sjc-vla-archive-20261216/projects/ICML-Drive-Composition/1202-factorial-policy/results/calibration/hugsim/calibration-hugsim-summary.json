@@ -1,0 +1,2292 @@
+{
+  "status": "accepted",
+  "scenarios": 81,
+  "reconstructions": 81,
+  "dataset_counts": {
+    "kitti360": 26,
+    "nuscenes": 18,
+    "pandaset": 15,
+    "waymo": 22
+  },
+  "first_observation_equal": 81,
+  "first_expert_noise_equal": 81,
+  "native_source": {
+    "path": "logs/hug/h81-a1/acceptance.json",
+    "sha256": "7ae63a622c9cbcd4ecd05e998b522eb3d3b4c67e1c703dc18c4923260231495d",
+    "protocol_sha256": "505bdc78e06c87eda5399c8ae3641bd5a4979e64a9ca04d52dbf8e1a15faae71"
+  },
+  "calibrated_source": {
+    "path": "logs/hug/calibrated81-a1/acceptance.json",
+    "sha256": "3bf72a46c5c664099e166ca8c16f17f847e16819513c0c1bcb74a93a1c73e98f",
+    "protocol_sha256": "af639a6fcd27f02d943d65000e3e35a0977262b0e105701c297f01aff2bc442a"
+  },
+  "bootstrap": "5000 paired reconstruction-cluster resamples, scenario-weighted",
+  "metrics": {
+    "hdscore": {
+      "native": 0.39701085105246514,
+      "calibrated": 0.3817635452061587,
+      "change": {
+        "mean": -0.015247305846306453,
+        "lo": -0.05581919162927875,
+        "hi": 0.023146781459034524
+      },
+      "improved": 48,
+      "degraded": 25
+    },
+    "pdms": {
+      "native": 0.5133905984422475,
+      "calibrated": 0.5072795919739087,
+      "change": {
+        "mean": -0.0061110064683389505,
+        "lo": -0.03754092187772146,
+        "hi": 0.021527085281742634
+      },
+      "improved": 49,
+      "degraded": 22
+    },
+    "nc": {
+      "native": 0.6437672689175586,
+      "calibrated": 0.6246164080375429,
+      "change": {
+        "mean": -0.019150860880015694,
+        "lo": -0.04466719848542661,
+        "hi": 0.002829582129009458
+      },
+      "improved": 34,
+      "degraded": 28
+    },
+    "dac": {
+      "native": 0.9336619070173275,
+      "calibrated": 0.919819510694955,
+      "change": {
+        "mean": -0.013842396322372323,
+        "lo": -0.03508020208051441,
+        "hi": 0.0010231971005550023
+      },
+      "improved": 12,
+      "degraded": 14
+    },
+    "ttc": {
+      "native": 0.5830444651708333,
+      "calibrated": 0.5573709483920194,
+      "change": {
+        "mean": -0.02567351677881396,
+        "lo": -0.05618915294580381,
+        "hi": -0.000790358718137971
+      },
+      "improved": 33,
+      "degraded": 30
+    },
+    "c": {
+      "native": 0.7070811141028945,
+      "calibrated": 0.8802962704245104,
+      "change": {
+        "mean": 0.17321515632161563,
+        "lo": 0.1377830183778516,
+        "hi": 0.20940197656187168
+      },
+      "improved": 63,
+      "degraded": 3
+    },
+    "rc": {
+      "native": 0.5654320012234029,
+      "calibrated": 0.5372623005472379,
+      "change": {
+        "mean": -0.028169700676164935,
+        "lo": -0.06767882326614837,
+        "hi": 0.00719628046563494
+      },
+      "improved": 31,
+      "degraded": 26
+    }
+  },
+  "cases": [
+    {
+      "scenario": "kitti360/scene-10320_10520-easy-00",
+      "reconstruction": "kitti360/0000_10320_10520",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.9057142857142854,
+        "pdms": 0.9057142857142854,
+        "nc": 0.9866666666666667,
+        "dac": 1.0,
+        "ttc": 0.9666666666666667,
+        "c": 0.76,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9428571428571426,
+        "pdms": 0.9428571428571426,
+        "nc": 0.9851851851851852,
+        "dac": 1.0,
+        "ttc": 0.9703703703703703,
+        "c": 0.8888888888888888,
+        "rc": 1.0
+      },
+      "decisions_native": 150,
+      "decisions_calibrated": 135
+    },
+    {
+      "scenario": "kitti360/scene-10520_10720-easy-00",
+      "reconstruction": "kitti360/0000_10520_10720",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7908571428571431,
+        "pdms": 0.7908571428571431,
+        "nc": 0.872,
+        "dac": 0.952,
+        "ttc": 0.856,
+        "c": 0.944,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.8214285714285714,
+        "pdms": 0.8214285714285714,
+        "nc": 0.8928571428571429,
+        "dac": 0.9508928571428571,
+        "ttc": 0.875,
+        "c": 1.0,
+        "rc": 1.0
+      },
+      "decisions_native": 250,
+      "decisions_calibrated": 224
+    },
+    {
+      "scenario": "kitti360/scene-10720_10920-extreme-00",
+      "reconstruction": "kitti360/0000_10720_10920",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 0.14285714285714285,
+        "ttc": 0.07142857142857142,
+        "c": 1.0,
+        "rc": 0.022486190546023365
+      },
+      "calibrated": {
+        "hdscore": 0.0019879095989962683,
+        "pdms": 0.06666666666666667,
+        "nc": 0.06666666666666667,
+        "dac": 0.26666666666666666,
+        "ttc": 0.13333333333333333,
+        "c": 1.0,
+        "rc": 0.029818643984944028
+      },
+      "decisions_native": 14,
+      "decisions_calibrated": 15
+    },
+    {
+      "scenario": "kitti360/scene-1126_1326-medium-00",
+      "reconstruction": "kitti360/0000_1126_1326",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.4712746335630165,
+        "pdms": 0.673992673992674,
+        "nc": 0.9615384615384616,
+        "dac": 0.8974358974358975,
+        "ttc": 0.7948717948717948,
+        "c": 0.7435897435897436,
+        "rc": 0.6992281247973017
+      },
+      "calibrated": {
+        "hdscore": 0.7325227963525837,
+        "pdms": 0.7325227963525837,
+        "nc": 0.925531914893617,
+        "dac": 0.925531914893617,
+        "ttc": 0.7978723404255319,
+        "c": 0.9574468085106383,
+        "rc": 1.0
+      },
+      "decisions_native": 78,
+      "decisions_calibrated": 94
+    },
+    {
+      "scenario": "kitti360/scene-1290_1490-easy-00",
+      "reconstruction": "kitti360/0000_1290_1490",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.40112796998941447,
+        "pdms": 0.7102615694164989,
+        "nc": 0.9436619718309859,
+        "dac": 0.971830985915493,
+        "ttc": 0.7183098591549296,
+        "c": 0.7746478873239436,
+        "rc": 0.5647609095884958
+      },
+      "calibrated": {
+        "hdscore": 0.4184745998712964,
+        "pdms": 0.7563025210084032,
+        "nc": 0.9705882352941176,
+        "dac": 0.9705882352941176,
+        "ttc": 0.7352941176470589,
+        "c": 0.9411764705882353,
+        "rc": 0.5533164153853809
+      },
+      "decisions_native": 71,
+      "decisions_calibrated": 68
+    },
+    {
+      "scenario": "kitti360/scene-1560_1760-medium-00",
+      "reconstruction": "kitti360/0000_1560_1760",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7806841046277666,
+        "pdms": 0.7806841046277666,
+        "nc": 0.8591549295774648,
+        "dac": 1.0,
+        "ttc": 0.8098591549295775,
+        "c": 0.823943661971831,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.816326530612245,
+        "pdms": 0.816326530612245,
+        "nc": 0.8785714285714286,
+        "dac": 1.0,
+        "ttc": 0.8142857142857143,
+        "c": 0.9642857142857143,
+        "rc": 1.0
+      },
+      "decisions_native": 142,
+      "decisions_calibrated": 140
+    },
+    {
+      "scenario": "kitti360/scene-1820_2020-medium-01",
+      "reconstruction": "kitti360/0000_1820_2020",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.2755651225038979,
+        "pdms": 0.5127551020408162,
+        "nc": 0.7321428571428571,
+        "dac": 0.9821428571428571,
+        "ttc": 0.5535714285714286,
+        "c": 0.5714285714285714,
+        "rc": 0.5374205374205374
+      },
+      "calibrated": {
+        "hdscore": 0.32035645022658,
+        "pdms": 0.5948051948051946,
+        "nc": 0.7636363636363637,
+        "dac": 1.0,
+        "ttc": 0.5454545454545454,
+        "c": 0.9090909090909091,
+        "rc": 0.5385905385905386
+      },
+      "decisions_native": 56,
+      "decisions_calibrated": 55
+    },
+    {
+      "scenario": "kitti360/scene-250_450-easy-00",
+      "reconstruction": "kitti360/0000_250_450",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.6504761904761901,
+        "pdms": 0.6504761904761901,
+        "nc": 0.7866666666666666,
+        "dac": 0.9666666666666667,
+        "ttc": 0.6933333333333334,
+        "c": 0.68,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.7634815515610222,
+        "pdms": 0.7634815515610222,
+        "nc": 0.847682119205298,
+        "dac": 0.9668874172185431,
+        "ttc": 0.7682119205298014,
+        "c": 0.9470198675496688,
+        "rc": 1.0
+      },
+      "decisions_native": 150,
+      "decisions_calibrated": 151
+    },
+    {
+      "scenario": "kitti360/scene-2510_2710-hard-00",
+      "reconstruction": "kitti360/0000_2510_2710",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0007934028552585253,
+        "pdms": 0.012987012987012986,
+        "nc": 0.045454545454545456,
+        "dac": 0.8636363636363636,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.06109201985490645
+      },
+      "calibrated": {
+        "hdscore": 0.002633105725889231,
+        "pdms": 0.04285714285714286,
+        "nc": 0.15,
+        "dac": 0.85,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.061439133604082055
+      },
+      "decisions_native": 22,
+      "decisions_calibrated": 20
+    },
+    {
+      "scenario": "kitti360/scene-2800_3000-extreme-00",
+      "reconstruction": "kitti360/0000_2800_3000",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.15384615384615385,
+        "dac": 0.5384615384615384,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.05905264480462369
+      },
+      "calibrated": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.15384615384615385,
+        "dac": 0.5384615384615384,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.057377392469740746
+      },
+      "decisions_native": 13,
+      "decisions_calibrated": 13
+    },
+    {
+      "scenario": "kitti360/scene-3000_3200-medium-00",
+      "reconstruction": "kitti360/0000_3000_3200",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.07478474784747847,
+        "pdms": 0.24,
+        "nc": 0.6,
+        "dac": 0.76,
+        "ttc": 0.52,
+        "c": 0.8,
+        "rc": 0.3116031160311603
+      },
+      "calibrated": {
+        "hdscore": 0.07451364309561463,
+        "pdms": 0.23428571428571426,
+        "nc": 0.6,
+        "dac": 0.76,
+        "ttc": 0.48,
+        "c": 0.96,
+        "rc": 0.3180460376032332
+      },
+      "decisions_native": 25,
+      "decisions_calibrated": 25
+    },
+    {
+      "scenario": "kitti360/scene-3200_3400-hard-00",
+      "reconstruction": "kitti360/0000_3200_3400",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 0.631578947368421,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.06793416313317831
+      },
+      "calibrated": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 0.631578947368421,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.06747822915241873
+      },
+      "decisions_native": 19,
+      "decisions_calibrated": 19
+    },
+    {
+      "scenario": "kitti360/scene-3400_3600-hard-00",
+      "reconstruction": "kitti360/0000_3400_3600",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.5751674246732819,
+        "pdms": 0.7328767123287672,
+        "nc": 0.8972602739726028,
+        "dac": 0.910958904109589,
+        "ttc": 0.815068493150685,
+        "c": 0.958904109589041,
+        "rc": 0.7848078878719547
+      },
+      "calibrated": {
+        "hdscore": 0.0865827368015987,
+        "pdms": 0.5439560439560439,
+        "nc": 0.7884615384615384,
+        "dac": 0.7692307692307693,
+        "ttc": 0.7692307692307693,
+        "c": 0.9807692307692307,
+        "rc": 0.15917230401910065
+      },
+      "decisions_native": 146,
+      "decisions_calibrated": 52
+    },
+    {
+      "scenario": "kitti360/scene-3600_3800-easy-00",
+      "reconstruction": "kitti360/0000_3600_3800",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.30002773365605195,
+        "pdms": 0.6410256410256404,
+        "nc": 0.9145299145299145,
+        "dac": 0.8205128205128205,
+        "ttc": 0.8974358974358975,
+        "c": 0.5641025641025641,
+        "rc": 0.46804326450344147
+      },
+      "calibrated": {
+        "hdscore": 0.3156797393132634,
+        "pdms": 0.6967150496562258,
+        "nc": 1.0,
+        "dac": 0.7486631016042781,
+        "ttc": 1.0,
+        "c": 0.6577540106951871,
+        "rc": 0.45309734513274336
+      },
+      "decisions_native": 117,
+      "decisions_calibrated": 187
+    },
+    {
+      "scenario": "kitti360/scene-4480_4680-medium-01",
+      "reconstruction": "kitti360/0000_4480_4680",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.008659414407100718,
+        "pdms": 0.057142857142857134,
+        "nc": 0.23333333333333334,
+        "dac": 0.8333333333333334,
+        "ttc": 0.0,
+        "c": 0.9333333333333333,
+        "rc": 0.1515397521242626
+      },
+      "calibrated": {
+        "hdscore": 0.008990007814268357,
+        "pdms": 0.05911330049261083,
+        "nc": 0.2413793103448276,
+        "dac": 0.8275862068965517,
+        "ttc": 0.0,
+        "c": 0.9310344827586207,
+        "rc": 0.1520809655247064
+      },
+      "decisions_native": 30,
+      "decisions_calibrated": 29
+    },
+    {
+      "scenario": "kitti360/scene-5240_5440-hard-00",
+      "reconstruction": "kitti360/0000_5240_5440",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.014059234634862314,
+        "pdms": 0.18285714285714286,
+        "nc": 0.4,
+        "dac": 0.84,
+        "ttc": 0.32,
+        "c": 1.0,
+        "rc": 0.07688643940940328
+      },
+      "calibrated": {
+        "hdscore": 0.014805742668571816,
+        "pdms": 0.18285714285714286,
+        "nc": 0.4,
+        "dac": 0.84,
+        "ttc": 0.32,
+        "c": 1.0,
+        "rc": 0.08096890521875212
+      },
+      "decisions_native": 25,
+      "decisions_calibrated": 25
+    },
+    {
+      "scenario": "kitti360/scene-570_770-extreme-00",
+      "reconstruction": "kitti360/0000_570_770",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.2857142857142857,
+        "dac": 0.6666666666666666,
+        "ttc": 0.23809523809523808,
+        "c": 0.42857142857142855,
+        "rc": 0.19590307056769304
+      },
+      "calibrated": {
+        "hdscore": 0.002792821059261403,
+        "pdms": 0.013605442176870748,
+        "nc": 0.3333333333333333,
+        "dac": 0.6666666666666666,
+        "ttc": 0.19047619047619047,
+        "c": 0.9047619047619048,
+        "rc": 0.20527234785571313
+      },
+      "decisions_native": 21,
+      "decisions_calibrated": 21
+    },
+    {
+      "scenario": "kitti360/scene-5980_6180-medium-01",
+      "reconstruction": "kitti360/0000_5980_6180",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.01761216786597497,
+        "pdms": 0.13714285714285712,
+        "nc": 0.44,
+        "dac": 0.84,
+        "ttc": 0.24,
+        "c": 1.0,
+        "rc": 0.12842205735606751
+      },
+      "calibrated": {
+        "hdscore": 0.023522665323592266,
+        "pdms": 0.18012422360248445,
+        "nc": 0.5217391304347826,
+        "dac": 0.8260869565217391,
+        "ttc": 0.30434782608695654,
+        "c": 0.9130434782608695,
+        "rc": 0.13059134886546053
+      },
+      "decisions_native": 25,
+      "decisions_calibrated": 23
+    },
+    {
+      "scenario": "kitti360/scene-6180_6380-medium-00",
+      "reconstruction": "kitti360/0000_6180_6380",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.3018242243614122,
+        "pdms": 0.819109461966605,
+        "nc": 0.9025974025974026,
+        "dac": 0.8961038961038961,
+        "ttc": 0.8311688311688312,
+        "c": 0.9545454545454546,
+        "rc": 0.36847849814450995
+      },
+      "calibrated": {
+        "hdscore": 0.3083987612474842,
+        "pdms": 0.831043956043956,
+        "nc": 0.8990384615384616,
+        "dac": 0.9182692307692307,
+        "ttc": 0.8557692307692307,
+        "c": 0.9278846153846154,
+        "rc": 0.37109801353416283
+      },
+      "decisions_native": 154,
+      "decisions_calibrated": 208
+    },
+    {
+      "scenario": "kitti360/scene-6380_6580-medium-01",
+      "reconstruction": "kitti360/0000_6380_6580",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 0.0,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.014376668720476484
+      },
+      "calibrated": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 0.0,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.014787430683918669
+      },
+      "decisions_native": 6,
+      "decisions_calibrated": 6
+    },
+    {
+      "scenario": "kitti360/scene-6580_6780-hard-00",
+      "reconstruction": "kitti360/0000_6580_6780",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 1.0,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.04241435562805873
+      },
+      "calibrated": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 1.0,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.04241435562805873
+      },
+      "decisions_native": 18,
+      "decisions_calibrated": 17
+    },
+    {
+      "scenario": "kitti360/scene-770_970-medium-01",
+      "reconstruction": "kitti360/0000_770_970",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.29101817139209424,
+        "pdms": 0.40273556231003044,
+        "nc": 0.7127659574468085,
+        "dac": 0.9893617021276596,
+        "ttc": 0.32978723404255317,
+        "c": 0.8936170212765957,
+        "rc": 0.7226036104754641
+      },
+      "calibrated": {
+        "hdscore": 0.45087318625264794,
+        "pdms": 0.6200294550810015,
+        "nc": 0.8041237113402062,
+        "dac": 0.979381443298969,
+        "ttc": 0.5670103092783505,
+        "c": 0.9896907216494846,
+        "rc": 0.7271802695143657
+      },
+      "decisions_native": 94,
+      "decisions_calibrated": 97
+    },
+    {
+      "scenario": "kitti360/scene-8240_8440-easy-00",
+      "reconstruction": "kitti360/0000_8240_8440",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7938877043354657,
+        "pdms": 0.7938877043354657,
+        "nc": 0.8109452736318408,
+        "dac": 1.0,
+        "ttc": 0.8208955223880597,
+        "c": 0.9402985074626866,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.8364174685418209,
+        "pdms": 0.8364174685418209,
+        "nc": 0.8393782383419689,
+        "dac": 1.0,
+        "ttc": 0.844559585492228,
+        "c": 0.9896373056994818,
+        "rc": 1.0
+      },
+      "decisions_native": 201,
+      "decisions_calibrated": 193
+    },
+    {
+      "scenario": "kitti360/scene-8440_8640-extreme-00",
+      "reconstruction": "kitti360/0000_8440_8640",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.3333333333333333,
+        "dac": 0.5,
+        "ttc": 0.16666666666666666,
+        "c": 1.0,
+        "rc": 0.08062777562195489
+      },
+      "calibrated": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.35294117647058826,
+        "dac": 0.5294117647058824,
+        "ttc": 0.17647058823529413,
+        "c": 1.0,
+        "rc": 0.0875264088302505
+      },
+      "decisions_native": 18,
+      "decisions_calibrated": 17
+    },
+    {
+      "scenario": "kitti360/scene-8880_9072-medium-00",
+      "reconstruction": "kitti360/0000_8880_9072",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.03425076015109441,
+        "pdms": 0.7788018433179733,
+        "nc": 0.8673835125448028,
+        "dac": 0.9605734767025089,
+        "ttc": 0.8422939068100358,
+        "c": 0.7311827956989247,
+        "rc": 0.043978786702884486
+      },
+      "calibrated": {
+        "hdscore": 0.0043699112383629255,
+        "pdms": 0.09652509652509651,
+        "nc": 0.24324324324324326,
+        "dac": 0.7027027027027027,
+        "ttc": 0.08108108108108109,
+        "c": 0.972972972972973,
+        "rc": 0.04527228042943991
+      },
+      "decisions_native": 279,
+      "decisions_calibrated": 37
+    },
+    {
+      "scenario": "kitti360/scene-9540_9720-extreme-00",
+      "reconstruction": "kitti360/0000_9540_9720",
+      "dataset": "kitti360",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 1.0,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.0460104128829156
+      },
+      "calibrated": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 1.0,
+        "ttc": 0.0,
+        "c": 1.0,
+        "rc": 0.04560681276990757
+      },
+      "decisions_native": 11,
+      "decisions_calibrated": 10
+    },
+    {
+      "scenario": "nuscenes/scene-0013-hard-00",
+      "reconstruction": "nuscenes/scene-0013",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.016633703534662002,
+        "pdms": 0.11428571428571428,
+        "nc": 0.15,
+        "dac": 1.0,
+        "ttc": 0.1,
+        "c": 1.0,
+        "rc": 0.14554490592829253
+      },
+      "calibrated": {
+        "hdscore": 0.019697806817362898,
+        "pdms": 0.13533834586466165,
+        "nc": 0.21052631578947367,
+        "dac": 1.0,
+        "ttc": 0.10526315789473684,
+        "c": 1.0,
+        "rc": 0.14554490592829253
+      },
+      "decisions_native": 20,
+      "decisions_calibrated": 19
+    },
+    {
+      "scenario": "nuscenes/scene-0038-extreme-00",
+      "reconstruction": "nuscenes/scene-0038",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.8427128427128429,
+        "pdms": 0.8427128427128429,
+        "nc": 0.98989898989899,
+        "dac": 1.0,
+        "ttc": 0.8888888888888888,
+        "c": 0.7373737373737373,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.18927152930602642,
+        "pdms": 0.5946843853820598,
+        "nc": 0.7209302325581395,
+        "dac": 1.0,
+        "ttc": 0.6046511627906976,
+        "c": 0.9069767441860465,
+        "rc": 0.3182722364308042
+      },
+      "decisions_native": 99,
+      "decisions_calibrated": 43
+    },
+    {
+      "scenario": "nuscenes/scene-0041-medium-01",
+      "reconstruction": "nuscenes/scene-0041",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.15310749533208853,
+        "pdms": 0.5093167701863354,
+        "nc": 0.6521739130434783,
+        "dac": 0.9565217391304348,
+        "ttc": 0.6521739130434783,
+        "c": 0.30434782608695654,
+        "rc": 0.3006134969325153
+      },
+      "calibrated": {
+        "hdscore": 0.16537743398239532,
+        "pdms": 0.5217391304347827,
+        "nc": 0.6086956521739131,
+        "dac": 0.8260869565217391,
+        "ttc": 0.5652173913043478,
+        "c": 0.782608695652174,
+        "rc": 0.3169734151329243
+      },
+      "decisions_native": 23,
+      "decisions_calibrated": 23
+    },
+    {
+      "scenario": "nuscenes/scene-0051-hard-00",
+      "reconstruction": "nuscenes/scene-0051",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.05468308388016417,
+        "pdms": 0.22727272727272727,
+        "nc": 0.22727272727272727,
+        "dac": 1.0,
+        "ttc": 0.22727272727272727,
+        "c": 0.7727272727272727,
+        "rc": 0.24060556907272235
+      },
+      "calibrated": {
+        "hdscore": 0.061751383440643084,
+        "pdms": 0.25170068027210885,
+        "nc": 0.2857142857142857,
+        "dac": 1.0,
+        "ttc": 0.23809523809523808,
+        "c": 0.9523809523809523,
+        "rc": 0.24533657745336576
+      },
+      "decisions_native": 22,
+      "decisions_calibrated": 21
+    },
+    {
+      "scenario": "nuscenes/scene-0062-hard-00",
+      "reconstruction": "nuscenes/scene-0062",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.768472906403941,
+        "pdms": 0.768472906403941,
+        "nc": 0.9770114942528736,
+        "dac": 0.9885057471264368,
+        "ttc": 0.8850574712643678,
+        "c": 0.5172413793103449,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.8722943722943725,
+        "pdms": 0.8722943722943725,
+        "nc": 0.9696969696969697,
+        "dac": 1.0,
+        "ttc": 0.8939393939393939,
+        "c": 0.8484848484848485,
+        "rc": 1.0
+      },
+      "decisions_native": 87,
+      "decisions_calibrated": 66
+    },
+    {
+      "scenario": "nuscenes/scene-0064-medium-01",
+      "reconstruction": "nuscenes/scene-0064",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.5517024991814908,
+        "pdms": 0.711038961038961,
+        "nc": 0.8409090909090909,
+        "dac": 1.0,
+        "ttc": 0.7727272727272727,
+        "c": 0.7272727272727273,
+        "rc": 0.7759103641456583
+      },
+      "calibrated": {
+        "hdscore": 0.5435535916494257,
+        "pdms": 0.7082066869300911,
+        "nc": 0.8297872340425532,
+        "dac": 1.0,
+        "ttc": 0.6595744680851063,
+        "c": 0.9787234042553191,
+        "rc": 0.7675070028011205
+      },
+      "decisions_native": 44,
+      "decisions_calibrated": 47
+    },
+    {
+      "scenario": "nuscenes/scene-0071-extreme-00",
+      "reconstruction": "nuscenes/scene-0071",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.11108021915119798,
+        "pdms": 0.30857142857142855,
+        "nc": 0.4,
+        "dac": 1.0,
+        "ttc": 0.32,
+        "c": 0.48,
+        "rc": 0.35998219169369716
+      },
+      "calibrated": {
+        "hdscore": 0.11775288249243603,
+        "pdms": 0.32142857142857145,
+        "nc": 0.375,
+        "dac": 1.0,
+        "ttc": 0.3333333333333333,
+        "c": 0.9166666666666666,
+        "rc": 0.3663423010875787
+      },
+      "decisions_native": 25,
+      "decisions_calibrated": 24
+    },
+    {
+      "scenario": "nuscenes/scene-0138-extreme-00",
+      "reconstruction": "nuscenes/scene-0138",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.03210043814667407,
+        "pdms": 0.18253968253968253,
+        "nc": 0.2777777777777778,
+        "dac": 1.0,
+        "ttc": 0.16666666666666666,
+        "c": 0.7777777777777778,
+        "rc": 0.17585457419482317
+      },
+      "calibrated": {
+        "hdscore": 0.037220974143460976,
+        "pdms": 0.21008403361344535,
+        "nc": 0.29411764705882354,
+        "dac": 1.0,
+        "ttc": 0.17647058823529413,
+        "c": 1.0,
+        "rc": 0.17717183692287428
+      },
+      "decisions_native": 18,
+      "decisions_calibrated": 17
+    },
+    {
+      "scenario": "nuscenes/scene-0166-medium-01",
+      "reconstruction": "nuscenes/scene-0166",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7211703958691912,
+        "pdms": 0.7211703958691912,
+        "nc": 0.8674698795180723,
+        "dac": 1.0,
+        "ttc": 0.7590361445783133,
+        "c": 0.6506024096385542,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.12071871444304497,
+        "pdms": 0.2962962962962963,
+        "nc": 0.4074074074074074,
+        "dac": 1.0,
+        "ttc": 0.2962962962962963,
+        "c": 0.8888888888888888,
+        "rc": 0.4074256612452768
+      },
+      "decisions_native": 83,
+      "decisions_calibrated": 27
+    },
+    {
+      "scenario": "nuscenes/scene-0167-hard-00",
+      "reconstruction": "nuscenes/scene-0167",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7651888341543517,
+        "pdms": 0.7651888341543517,
+        "nc": 0.9310344827586207,
+        "dac": 1.0,
+        "ttc": 0.9080459770114943,
+        "c": 0.45977011494252873,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.18203937248838314,
+        "pdms": 0.6243386243386243,
+        "nc": 0.8148148148148148,
+        "dac": 1.0,
+        "ttc": 0.6296296296296297,
+        "c": 0.8518518518518519,
+        "rc": 0.2915715372907154
+      },
+      "decisions_native": 87,
+      "decisions_calibrated": 27
+    },
+    {
+      "scenario": "nuscenes/scene-0254-extreme-00",
+      "reconstruction": "nuscenes/scene-0254",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.03405381064955533,
+        "pdms": 0.3273809523809524,
+        "nc": 0.4166666666666667,
+        "dac": 1.0,
+        "ttc": 0.2916666666666667,
+        "c": 0.9166666666666666,
+        "rc": 0.10401891252955082
+      },
+      "calibrated": {
+        "hdscore": 0.033263595573625966,
+        "pdms": 0.3116883116883117,
+        "nc": 0.4090909090909091,
+        "dac": 1.0,
+        "ttc": 0.2727272727272727,
+        "c": 1.0,
+        "rc": 0.10672070246538332
+      },
+      "decisions_native": 24,
+      "decisions_calibrated": 22
+    },
+    {
+      "scenario": "nuscenes/scene-0383-hard-00",
+      "reconstruction": "nuscenes/scene-0383",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.5634920634920637,
+        "pdms": 0.5634920634920637,
+        "nc": 0.7083333333333334,
+        "dac": 1.0,
+        "ttc": 0.5833333333333334,
+        "c": 0.7777777777777778,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.22267435288798457,
+        "pdms": 0.3350340136054421,
+        "nc": 0.4880952380952381,
+        "dac": 0.9642857142857143,
+        "ttc": 0.32142857142857145,
+        "c": 0.8452380952380952,
+        "rc": 0.6646320786707358
+      },
+      "decisions_native": 72,
+      "decisions_calibrated": 84
+    },
+    {
+      "scenario": "nuscenes/scene-0411-easy-00",
+      "reconstruction": "nuscenes/scene-0411",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.8345864661654137,
+        "pdms": 0.8345864661654137,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 0.9736842105263158,
+        "c": 0.4868421052631579,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.693423779913322,
+        "pdms": 0.8618266978922717,
+        "nc": 0.9344262295081968,
+        "dac": 1.0,
+        "ttc": 0.8852459016393442,
+        "c": 0.8032786885245902,
+        "rc": 0.8045977011494252
+      },
+      "decisions_native": 76,
+      "decisions_calibrated": 61
+    },
+    {
+      "scenario": "nuscenes/scene-0418-medium-01",
+      "reconstruction": "nuscenes/scene-0418",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 1.0,
+        "ttc": 0.0,
+        "c": 0.8181818181818182,
+        "rc": 0.07538067239559776
+      },
+      "calibrated": {
+        "hdscore": 0.0,
+        "pdms": 0.0,
+        "nc": 0.0,
+        "dac": 1.0,
+        "ttc": 0.0,
+        "c": 0.9090909090909091,
+        "rc": 0.07914970601537764
+      },
+      "decisions_native": 11,
+      "decisions_calibrated": 11
+    },
+    {
+      "scenario": "nuscenes/scene-0528-extreme-00",
+      "reconstruction": "nuscenes/scene-0528",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.08484520263561693,
+        "pdms": 0.2857142857142857,
+        "nc": 0.3333333333333333,
+        "dac": 1.0,
+        "ttc": 0.26666666666666666,
+        "c": 0.4666666666666667,
+        "rc": 0.29695820922465926
+      },
+      "calibrated": {
+        "hdscore": 0.06722284545192748,
+        "pdms": 0.21904761904761905,
+        "nc": 0.26666666666666666,
+        "dac": 1.0,
+        "ttc": 0.26666666666666666,
+        "c": 0.4666666666666667,
+        "rc": 0.30688690315010375
+      },
+      "decisions_native": 15,
+      "decisions_calibrated": 15
+    },
+    {
+      "scenario": "nuscenes/scene-0661-medium-00",
+      "reconstruction": "nuscenes/scene-0661",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.9432234432234434,
+        "pdms": 0.9432234432234434,
+        "nc": 0.9615384615384616,
+        "dac": 1.0,
+        "ttc": 0.9615384615384616,
+        "c": 0.8974358974358975,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9413919413919414,
+        "pdms": 0.9413919413919414,
+        "nc": 0.9743589743589743,
+        "dac": 1.0,
+        "ttc": 0.9487179487179487,
+        "c": 0.9230769230769231,
+        "rc": 1.0
+      },
+      "decisions_native": 78,
+      "decisions_calibrated": 78
+    },
+    {
+      "scenario": "nuscenes/scene-0920-medium-00",
+      "reconstruction": "nuscenes/scene-0920",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.07786681734901799,
+        "pdms": 0.30357142857142855,
+        "nc": 0.3333333333333333,
+        "dac": 1.0,
+        "ttc": 0.2916666666666667,
+        "c": 1.0,
+        "rc": 0.2565024571497063
+      },
+      "calibrated": {
+        "hdscore": 0.08246583032005854,
+        "pdms": 0.32919254658385094,
+        "nc": 0.391304347826087,
+        "dac": 1.0,
+        "ttc": 0.30434782608695654,
+        "c": 1.0,
+        "rc": 0.2505094090854608
+      },
+      "decisions_native": 24,
+      "decisions_calibrated": 23
+    },
+    {
+      "scenario": "nuscenes/scene-0930-easy-00",
+      "reconstruction": "nuscenes/scene-0930",
+      "dataset": "nuscenes",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.9032967032967035,
+        "pdms": 0.9032967032967035,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.6615384615384615,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9539170506912444,
+        "pdms": 0.9539170506912444,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.8387096774193549,
+        "rc": 1.0
+      },
+      "decisions_native": 65,
+      "decisions_calibrated": 62
+    },
+    {
+      "scenario": "pandaset/scene-021-medium-02",
+      "reconstruction": "pandaset/021",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.6275510204081635,
+        "pdms": 0.6275510204081635,
+        "nc": 0.8928571428571429,
+        "dac": 1.0,
+        "ttc": 0.8035714285714286,
+        "c": 0.2857142857142857,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.7845433255269322,
+        "pdms": 0.7845433255269322,
+        "nc": 0.9508196721311475,
+        "dac": 1.0,
+        "ttc": 0.8032786885245902,
+        "c": 0.7704918032786885,
+        "rc": 1.0
+      },
+      "decisions_native": 56,
+      "decisions_calibrated": 61
+    },
+    {
+      "scenario": "pandaset/scene-027-medium-01",
+      "reconstruction": "pandaset/027",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.9209726443769,
+        "pdms": 0.9209726443769,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.723404255319149,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.95,
+        "pdms": 0.95,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.825,
+        "rc": 1.0
+      },
+      "decisions_native": 47,
+      "decisions_calibrated": 40
+    },
+    {
+      "scenario": "pandaset/scene-028-medium-01",
+      "reconstruction": "pandaset/028",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.6175319105022481,
+        "pdms": 0.7263017356475304,
+        "nc": 0.7850467289719626,
+        "dac": 1.0,
+        "ttc": 0.7102803738317757,
+        "c": 0.9719626168224299,
+        "rc": 0.8502415458937198
+      },
+      "calibrated": {
+        "hdscore": 0.8532555879494664,
+        "pdms": 0.8532555879494664,
+        "nc": 0.9931972789115646,
+        "dac": 1.0,
+        "ttc": 0.8027210884353742,
+        "c": 0.9863945578231292,
+        "rc": 1.0
+      },
+      "decisions_native": 107,
+      "decisions_calibrated": 147
+    },
+    {
+      "scenario": "pandaset/scene-032-extreme-01",
+      "reconstruction": "pandaset/032",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.3846263824841166,
+        "pdms": 0.5902255639097745,
+        "nc": 0.7368421052631579,
+        "dac": 1.0,
+        "ttc": 0.6842105263157895,
+        "c": 0.7368421052631579,
+        "rc": 0.6516599856100319
+      },
+      "calibrated": {
+        "hdscore": 0.45450892108470375,
+        "pdms": 0.7030075187969925,
+        "nc": 0.8157894736842105,
+        "dac": 1.0,
+        "ttc": 0.7368421052631579,
+        "c": 1.0,
+        "rc": 0.6465207112755679
+      },
+      "decisions_native": 38,
+      "decisions_calibrated": 38
+    },
+    {
+      "scenario": "pandaset/scene-033-medium-02",
+      "reconstruction": "pandaset/033",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.6625615763546799,
+        "pdms": 0.6625615763546799,
+        "nc": 0.896551724137931,
+        "dac": 1.0,
+        "ttc": 0.7241379310344828,
+        "c": 0.5689655172413793,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.36464203353388935,
+        "pdms": 0.5510204081632653,
+        "nc": 0.6190476190476191,
+        "dac": 1.0,
+        "ttc": 0.5238095238095238,
+        "c": 1.0,
+        "rc": 0.6617577645615029
+      },
+      "decisions_native": 58,
+      "decisions_calibrated": 42
+    },
+    {
+      "scenario": "pandaset/scene-034-extreme-01",
+      "reconstruction": "pandaset/034",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.0809753853232114,
+        "pdms": 0.38095238095238093,
+        "nc": 0.5555555555555556,
+        "dac": 1.0,
+        "ttc": 0.3333333333333333,
+        "c": 0.7777777777777778,
+        "rc": 0.21256038647342995
+      },
+      "calibrated": {
+        "hdscore": 0.05806860879324647,
+        "pdms": 0.2698412698412698,
+        "nc": 0.3888888888888889,
+        "dac": 1.0,
+        "ttc": 0.2222222222222222,
+        "c": 1.0,
+        "rc": 0.21519543258673693
+      },
+      "decisions_native": 18,
+      "decisions_calibrated": 18
+    },
+    {
+      "scenario": "pandaset/scene-038-medium-02",
+      "reconstruction": "pandaset/038",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.28311060919756564,
+        "pdms": 0.6785714285714284,
+        "nc": 0.9166666666666666,
+        "dac": 1.0,
+        "ttc": 0.7916666666666666,
+        "c": 0.5,
+        "rc": 0.41721563460693895
+      },
+      "calibrated": {
+        "hdscore": 0.877232142857143,
+        "pdms": 0.877232142857143,
+        "nc": 0.953125,
+        "dac": 1.0,
+        "ttc": 0.90625,
+        "c": 0.96875,
+        "rc": 1.0
+      },
+      "decisions_native": 24,
+      "decisions_calibrated": 64
+    },
+    {
+      "scenario": "pandaset/scene-039-easy-00",
+      "reconstruction": "pandaset/039",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7865971157896623,
+        "pdms": 0.8010204081632653,
+        "nc": 0.9821428571428571,
+        "dac": 1.0,
+        "ttc": 0.9285714285714286,
+        "c": 0.5,
+        "rc": 0.9819938515590689
+      },
+      "calibrated": {
+        "hdscore": 0.7472527472527474,
+        "pdms": 0.7472527472527474,
+        "nc": 0.8717948717948718,
+        "dac": 1.0,
+        "ttc": 0.8205128205128205,
+        "c": 0.6153846153846154,
+        "rc": 1.0
+      },
+      "decisions_native": 56,
+      "decisions_calibrated": 39
+    },
+    {
+      "scenario": "pandaset/scene-040-hard-00",
+      "reconstruction": "pandaset/040",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.04093998198640793,
+        "pdms": 0.15527950310559005,
+        "nc": 0.21739130434782608,
+        "dac": 1.0,
+        "ttc": 0.13043478260869565,
+        "c": 1.0,
+        "rc": 0.2636534839924671
+      },
+      "calibrated": {
+        "hdscore": 0.042171259640134476,
+        "pdms": 0.15527950310559005,
+        "nc": 0.21739130434782608,
+        "dac": 1.0,
+        "ttc": 0.13043478260869565,
+        "c": 1.0,
+        "rc": 0.27158291208246604
+      },
+      "decisions_native": 23,
+      "decisions_calibrated": 23
+    },
+    {
+      "scenario": "pandaset/scene-044-easy-00",
+      "reconstruction": "pandaset/044",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.8423645320197045,
+        "pdms": 0.8423645320197045,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.4482758620689655,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.8847539015606233,
+        "pdms": 0.8847539015606233,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.5966386554621849,
+        "rc": 1.0
+      },
+      "decisions_native": 58,
+      "decisions_calibrated": 119
+    },
+    {
+      "scenario": "pandaset/scene-053-extreme-00",
+      "reconstruction": "pandaset/053",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.06985455578805963,
+        "pdms": 0.2184873949579832,
+        "nc": 0.29411764705882354,
+        "dac": 1.0,
+        "ttc": 0.23529411764705882,
+        "c": 0.17647058823529413,
+        "rc": 0.3197189284145806
+      },
+      "calibrated": {
+        "hdscore": 0.05859102534294351,
+        "pdms": 0.17647058823529413,
+        "nc": 0.29411764705882354,
+        "dac": 1.0,
+        "ttc": 0.17647058823529413,
+        "c": 0.7647058823529411,
+        "rc": 0.33201581027667987
+      },
+      "decisions_native": 17,
+      "decisions_calibrated": 17
+    },
+    {
+      "scenario": "pandaset/scene-090-easy-00",
+      "reconstruction": "pandaset/090",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7521008403361337,
+        "pdms": 0.7521008403361337,
+        "nc": 0.9803921568627451,
+        "dac": 0.9901960784313726,
+        "ttc": 0.9705882352941176,
+        "c": 0.20588235294117646,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.8198757763975157,
+        "pdms": 0.8198757763975157,
+        "nc": 1.0,
+        "dac": 0.9855072463768116,
+        "ttc": 0.9710144927536232,
+        "c": 0.4927536231884058,
+        "rc": 1.0
+      },
+      "decisions_native": 102,
+      "decisions_calibrated": 69
+    },
+    {
+      "scenario": "pandaset/scene-095-easy-00",
+      "reconstruction": "pandaset/095",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7740863787375415,
+        "pdms": 0.7740863787375415,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.20930232558139536,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.7603129121753763,
+        "pdms": 0.7789115646258503,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 0.9761904761904762,
+        "c": 0.2857142857142857,
+        "rc": 0.9761222540592168
+      },
+      "decisions_native": 43,
+      "decisions_calibrated": 42
+    },
+    {
+      "scenario": "pandaset/scene-113-hard-00",
+      "reconstruction": "pandaset/113",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.7289915966386556,
+        "pdms": 0.7289915966386556,
+        "nc": 0.9558823529411765,
+        "dac": 0.9705882352941176,
+        "ttc": 0.8676470588235294,
+        "c": 0.38235294117647056,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.8185328185328186,
+        "pdms": 0.8185328185328186,
+        "nc": 0.9594594594594594,
+        "dac": 1.0,
+        "ttc": 0.8648648648648649,
+        "c": 0.7432432432432432,
+        "rc": 1.0
+      },
+      "decisions_native": 68,
+      "decisions_calibrated": 74
+    },
+    {
+      "scenario": "pandaset/scene-124-extreme-01",
+      "reconstruction": "pandaset/124",
+      "dataset": "pandaset",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.04015308363134451,
+        "pdms": 0.28571428571428575,
+        "nc": 0.6363636363636364,
+        "dac": 1.0,
+        "ttc": 0.7272727272727273,
+        "c": 0.09090909090909091,
+        "rc": 0.14053579270970576
+      },
+      "calibrated": {
+        "hdscore": 0.0529290647867723,
+        "pdms": 0.37662337662337664,
+        "nc": 0.5454545454545454,
+        "dac": 1.0,
+        "ttc": 0.9090909090909091,
+        "c": 0.18181818181818182,
+        "rc": 0.14053579270970576
+      },
+      "decisions_native": 11,
+      "decisions_calibrated": 11
+    },
+    {
+      "scenario": "waymo/scene-100613054308-easy-00",
+      "reconstruction": "waymo/100613054308_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.8780096308186197,
+        "pdms": 0.8780096308186197,
+        "nc": 0.9662921348314607,
+        "dac": 1.0,
+        "ttc": 0.9438202247191011,
+        "c": 0.8089887640449438,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.8322259136212626,
+        "pdms": 0.8322259136212626,
+        "nc": 0.9302325581395349,
+        "dac": 1.0,
+        "ttc": 0.872093023255814,
+        "c": 0.8372093023255814,
+        "rc": 1.0
+      },
+      "decisions_native": 89,
+      "decisions_calibrated": 86
+    },
+    {
+      "scenario": "waymo/scene-102751446607-easy-00",
+      "reconstruction": "waymo/102751446607_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.774775266315823,
+        "pdms": 0.8320105820105825,
+        "nc": 0.9444444444444444,
+        "dac": 0.9120370370370371,
+        "ttc": 0.9120370370370371,
+        "c": 0.7407407407407407,
+        "rc": 0.9312084281951699
+      },
+      "calibrated": {
+        "hdscore": 0.9306458622018515,
+        "pdms": 0.9528061224489797,
+        "nc": 0.9732142857142857,
+        "dac": 1.0,
+        "ttc": 0.9642857142857143,
+        "c": 0.9642857142857143,
+        "rc": 0.9767421097272444
+      },
+      "decisions_native": 216,
+      "decisions_calibrated": 112
+    },
+    {
+      "scenario": "waymo/scene-106762673266-medium-01",
+      "reconstruction": "waymo/106762673266_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.16605095226275693,
+        "pdms": 0.705539358600583,
+        "nc": 0.7346938775510204,
+        "dac": 1.0,
+        "ttc": 0.6938775510204082,
+        "c": 0.7551020408163265,
+        "rc": 0.23535320919886626
+      },
+      "calibrated": {
+        "hdscore": 0.11745295568350135,
+        "pdms": 0.593073593073593,
+        "nc": 0.6666666666666666,
+        "dac": 1.0,
+        "ttc": 0.6060606060606061,
+        "c": 0.8484848484848485,
+        "rc": 0.1980411150575826
+      },
+      "decisions_native": 49,
+      "decisions_calibrated": 33
+    },
+    {
+      "scenario": "waymo/scene-113792265837-medium-00",
+      "reconstruction": "waymo/113792265837_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.8736842105263155,
+        "pdms": 0.8736842105263155,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.5578947368421052,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.7812500000000003,
+        "pdms": 0.7812500000000003,
+        "nc": 0.9895833333333334,
+        "dac": 0.8854166666666666,
+        "ttc": 0.96875,
+        "c": 0.59375,
+        "rc": 1.0
+      },
+      "decisions_native": 95,
+      "decisions_calibrated": 96
+    },
+    {
+      "scenario": "waymo/scene-130854534658-hard-00",
+      "reconstruction": "waymo/130854534658_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.3194458842546198,
+        "pdms": 0.7441860465116278,
+        "nc": 0.8604651162790697,
+        "dac": 1.0,
+        "ttc": 0.7209302325581395,
+        "c": 1.0,
+        "rc": 0.4292554069671454
+      },
+      "calibrated": {
+        "hdscore": 0.24936845144868908,
+        "pdms": 0.6293436293436291,
+        "nc": 0.7837837837837838,
+        "dac": 1.0,
+        "ttc": 0.5675675675675675,
+        "c": 1.0,
+        "rc": 0.396235760277365
+      },
+      "decisions_native": 43,
+      "decisions_calibrated": 37
+    },
+    {
+      "scenario": "waymo/scene-131421903137-easy-00",
+      "reconstruction": "waymo/131421903137_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.9082462253193951,
+        "pdms": 0.9082462253193951,
+        "nc": 1.0,
+        "dac": 0.991869918699187,
+        "ttc": 1.0,
+        "c": 0.6991869918699187,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.2490563014876901,
+        "pdms": 0.2619988706945229,
+        "nc": 0.9683794466403162,
+        "dac": 0.31225296442687744,
+        "ttc": 0.9604743083003953,
+        "c": 0.8774703557312253,
+        "rc": 0.9506006679627137
+      },
+      "decisions_native": 123,
+      "decisions_calibrated": 253
+    },
+    {
+      "scenario": "waymo/scene-132384196576-hard-00",
+      "reconstruction": "waymo/132384196576_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.027671617241546122,
+        "pdms": 0.1714285714285714,
+        "nc": 0.26666666666666666,
+        "dac": 1.0,
+        "ttc": 0.13333333333333333,
+        "c": 0.5333333333333333,
+        "rc": 0.1614177672423524
+      },
+      "calibrated": {
+        "hdscore": 0.035935117547037626,
+        "pdms": 0.21904761904761905,
+        "nc": 0.26666666666666666,
+        "dac": 1.0,
+        "ttc": 0.2,
+        "c": 1.0,
+        "rc": 0.1640516235843022
+      },
+      "decisions_native": 15,
+      "decisions_calibrated": 15
+    },
+    {
+      "scenario": "waymo/scene-140045460035-hard-00",
+      "reconstruction": "waymo/140045460035_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.02749679131588679,
+        "pdms": 0.1714285714285714,
+        "nc": 0.26666666666666666,
+        "dac": 1.0,
+        "ttc": 0.13333333333333333,
+        "c": 0.7333333333333333,
+        "rc": 0.16039794934267296
+      },
+      "calibrated": {
+        "hdscore": 0.03360960647392808,
+        "pdms": 0.21428571428571427,
+        "nc": 0.21428571428571427,
+        "dac": 1.0,
+        "ttc": 0.21428571428571427,
+        "c": 1.0,
+        "rc": 0.15684483021166437
+      },
+      "decisions_native": 15,
+      "decisions_calibrated": 14
+    },
+    {
+      "scenario": "waymo/scene-144248042870-medium-00",
+      "reconstruction": "waymo/144248042870_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.5148972062062581,
+        "pdms": 0.6467181467181472,
+        "nc": 0.9594594594594594,
+        "dac": 0.8783783783783784,
+        "ttc": 0.918918918918919,
+        "c": 0.36486486486486486,
+        "rc": 0.7961694113875866
+      },
+      "calibrated": {
+        "hdscore": 0.7564102564102566,
+        "pdms": 0.7564102564102566,
+        "nc": 0.9615384615384616,
+        "dac": 0.8846153846153846,
+        "ttc": 0.9230769230769231,
+        "c": 0.7435897435897436,
+        "rc": 1.0
+      },
+      "decisions_native": 74,
+      "decisions_calibrated": 78
+    },
+    {
+      "scenario": "waymo/scene-148697329729-medium-00",
+      "reconstruction": "waymo/148697329729_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.8669275929549904,
+        "pdms": 0.8669275929549904,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 0.9726027397260274,
+        "c": 0.6027397260273972,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9242424242424241,
+        "pdms": 0.9242424242424241,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 0.9242424242424242,
+        "c": 0.9242424242424242,
+        "rc": 1.0
+      },
+      "decisions_native": 73,
+      "decisions_calibrated": 66
+    },
+    {
+      "scenario": "waymo/scene-150623512729-medium-01",
+      "reconstruction": "waymo/150623512729_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.26177140152368933,
+        "pdms": 0.7276785714285715,
+        "nc": 0.78125,
+        "dac": 1.0,
+        "ttc": 0.75,
+        "c": 0.71875,
+        "rc": 0.35973493215525404
+      },
+      "calibrated": {
+        "hdscore": 0.2802168048828404,
+        "pdms": 0.7936507936507936,
+        "nc": 0.7936507936507936,
+        "dac": 1.0,
+        "ttc": 0.7936507936507936,
+        "c": 1.0,
+        "rc": 0.35307317415237893
+      },
+      "decisions_native": 64,
+      "decisions_calibrated": 63
+    },
+    {
+      "scenario": "waymo/scene-152217047339-medium-01",
+      "reconstruction": "waymo/152217047339_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.11288731004539175,
+        "pdms": 0.3142857142857143,
+        "nc": 0.35,
+        "dac": 1.0,
+        "ttc": 0.3,
+        "c": 0.85,
+        "rc": 0.35918689559897377
+      },
+      "calibrated": {
+        "hdscore": 0.10746003552397868,
+        "pdms": 0.3,
+        "nc": 0.35,
+        "dac": 1.0,
+        "ttc": 0.3,
+        "c": 0.95,
+        "rc": 0.35820011841326227
+      },
+      "decisions_native": 20,
+      "decisions_calibrated": 20
+    },
+    {
+      "scenario": "waymo/scene-153658214717-extreme-00",
+      "reconstruction": "waymo/153658214717_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.05151680462987121,
+        "pdms": 0.20300751879699247,
+        "nc": 0.3157894736842105,
+        "dac": 1.0,
+        "ttc": 0.15789473684210525,
+        "c": 1.0,
+        "rc": 0.25376796354714337
+      },
+      "calibrated": {
+        "hdscore": 0.06918266780950023,
+        "pdms": 0.2689075630252101,
+        "nc": 0.35294117647058826,
+        "dac": 1.0,
+        "ttc": 0.23529411764705882,
+        "c": 1.0,
+        "rc": 0.257273045916579
+      },
+      "decisions_native": 19,
+      "decisions_calibrated": 17
+    },
+    {
+      "scenario": "waymo/scene-163453191685-hard-00",
+      "reconstruction": "waymo/163453191685_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.9441391941391936,
+        "pdms": 0.9441391941391936,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 0.9935897435897436,
+        "c": 0.8205128205128205,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9052333804809051,
+        "pdms": 0.9052333804809051,
+        "nc": 0.9504950495049505,
+        "dac": 1.0,
+        "ttc": 0.8910891089108911,
+        "c": 0.9900990099009901,
+        "rc": 1.0
+      },
+      "decisions_native": 156,
+      "decisions_calibrated": 101
+    },
+    {
+      "scenario": "waymo/scene-164701907483-extreme-00",
+      "reconstruction": "waymo/164701907483_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.04238299904489016,
+        "pdms": 0.1875,
+        "nc": 0.25,
+        "dac": 1.0,
+        "ttc": 0.1875,
+        "c": 0.8125,
+        "rc": 0.22604266157274752
+      },
+      "calibrated": {
+        "hdscore": 0.047979866891041674,
+        "pdms": 0.21904761904761905,
+        "nc": 0.26666666666666666,
+        "dac": 1.0,
+        "ttc": 0.2,
+        "c": 1.0,
+        "rc": 0.21903852276345112
+      },
+      "decisions_native": 16,
+      "decisions_calibrated": 15
+    },
+    {
+      "scenario": "waymo/scene-166085257829-hard-00",
+      "reconstruction": "waymo/166085257829_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.9545787545787544,
+        "pdms": 0.9545787545787544,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.841025641025641,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9801242236024845,
+        "pdms": 0.9801242236024845,
+        "nc": 1.0,
+        "dac": 1.0,
+        "ttc": 1.0,
+        "c": 0.9304347826086956,
+        "rc": 1.0
+      },
+      "decisions_native": 195,
+      "decisions_calibrated": 115
+    },
+    {
+      "scenario": "waymo/scene-177619591943-extreme-00",
+      "reconstruction": "waymo/177619591943_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.033993998233390485,
+        "pdms": 0.19387755102040818,
+        "nc": 0.2857142857142857,
+        "dac": 1.0,
+        "ttc": 0.5714285714285714,
+        "c": 0.21428571428571427,
+        "rc": 0.1753374645722246
+      },
+      "calibrated": {
+        "hdscore": 0.04092514653937666,
+        "pdms": 0.2346938775510204,
+        "nc": 0.35714285714285715,
+        "dac": 1.0,
+        "ttc": 0.5714285714285714,
+        "c": 0.7142857142857143,
+        "rc": 0.17437671134169186
+      },
+      "decisions_native": 14,
+      "decisions_calibrated": 14
+    },
+    {
+      "scenario": "waymo/scene-322492347634-easy-00",
+      "reconstruction": "waymo/322492347634_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.868757259001161,
+        "pdms": 0.868757259001161,
+        "nc": 0.9349593495934959,
+        "dac": 1.0,
+        "ttc": 0.9512195121951219,
+        "c": 0.7479674796747967,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9371428571428573,
+        "pdms": 0.9371428571428573,
+        "nc": 0.94,
+        "dac": 1.0,
+        "ttc": 0.97,
+        "c": 0.98,
+        "rc": 1.0
+      },
+      "decisions_native": 123,
+      "decisions_calibrated": 100
+    },
+    {
+      "scenario": "waymo/scene-342571611546-medium-01",
+      "reconstruction": "waymo/342571611546_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.8716356107660458,
+        "pdms": 0.8716356107660458,
+        "nc": 0.9565217391304348,
+        "dac": 0.9855072463768116,
+        "ttc": 0.9855072463768116,
+        "c": 0.6956521739130435,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.9285714285714284,
+        "pdms": 0.9285714285714284,
+        "nc": 0.9893617021276596,
+        "dac": 0.9893617021276596,
+        "ttc": 0.9574468085106383,
+        "c": 0.8829787234042553,
+        "rc": 1.0
+      },
+      "decisions_native": 69,
+      "decisions_calibrated": 94
+    },
+    {
+      "scenario": "waymo/scene-398895700423-hard-00",
+      "reconstruction": "waymo/398895700423_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.04418262150220913,
+        "pdms": 0.1875,
+        "nc": 0.25,
+        "dac": 1.0,
+        "ttc": 0.1875,
+        "c": 0.25,
+        "rc": 0.23564064801178203
+      },
+      "calibrated": {
+        "hdscore": 0.044182621502209134,
+        "pdms": 0.2,
+        "nc": 0.26666666666666666,
+        "dac": 1.0,
+        "ttc": 0.2,
+        "c": 0.7333333333333333,
+        "rc": 0.22091310751104565
+      },
+      "decisions_native": 16,
+      "decisions_calibrated": 15
+    },
+    {
+      "scenario": "waymo/scene-881121006469-medium-00",
+      "reconstruction": "waymo/881121006469_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.1675197410153772,
+        "pdms": 0.36428571428571427,
+        "nc": 0.4,
+        "dac": 1.0,
+        "ttc": 0.35,
+        "c": 0.85,
+        "rc": 0.45985811259123155
+      },
+      "calibrated": {
+        "hdscore": 0.16733381455476082,
+        "pdms": 0.36428571428571427,
+        "nc": 0.4,
+        "dac": 1.0,
+        "ttc": 0.35,
+        "c": 1.0,
+        "rc": 0.4593477262287552
+      },
+      "decisions_native": 20,
+      "decisions_calibrated": 20
+    },
+    {
+      "scenario": "waymo/scene-938501362409-easy-00",
+      "reconstruction": "waymo/938501362409_0_200",
+      "dataset": "waymo",
+      "first_observation_equal": true,
+      "first_expert_noise_equal": true,
+      "native": {
+        "hdscore": 0.6888888888888893,
+        "pdms": 0.6888888888888893,
+        "nc": 0.9666666666666667,
+        "dac": 0.9888888888888889,
+        "ttc": 0.9222222222222223,
+        "c": 0.14444444444444443,
+        "rc": 1.0
+      },
+      "calibrated": {
+        "hdscore": 0.7265745007680496,
+        "pdms": 0.7265745007680496,
+        "nc": 0.9247311827956989,
+        "dac": 0.989247311827957,
+        "ttc": 0.9032258064516129,
+        "c": 0.3548387096774194,
+        "rc": 1.0
+      },
+      "decisions_native": 90,
+      "decisions_calibrated": 93
+    }
+  ]
+}

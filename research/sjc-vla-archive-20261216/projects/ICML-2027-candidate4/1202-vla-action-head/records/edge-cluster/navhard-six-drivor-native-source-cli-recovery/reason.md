@@ -1,0 +1,1 @@
+Source TRAIN panels use the established native candidate scorer. The full official deployment CLI accepts explicit panels for TUNE only. Buffered real commands and both role rosters stay identical. Two real TRAIN observations now have singleton/batch native v1 parity across all components.

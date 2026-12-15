@@ -1,0 +1,119 @@
+\section{Certificates, ties, and physical coordinates}
+\label{app:cert}
+For each time step $t$, taken here in seconds from the current pose, $|x_t|,|y_t|\le 38t$ bounds the magnitude of displacement by the length of a path traveling at the speed ceiling. The third and fourth coordinates before the common $1/\sqrt{8}$ factor lie in $[-1.5,1.5]$ and $[-3,0]$. We enforce these bounds independently. For $w=H^\top\lambda$, the box support is $\sum_d w_d U_d$ over nonnegative components and $\sum_d w_d L_d$ over negative components. To verify Eq.~\ref{eq:cert}, a maximum of residuals bounds their nonnegative weighted mean for every $z$. Minimizing this mean over the box gives the right-hand side. Each certificate stores its support, weights, and scene/action identities, sufficient to recompute all the inequalities from raw scores and commands.
+
+For the 64-command v1 experiment we independently reconstructed every saved positive certificate in float64. All 1,822 bounds stayed positive. The smallest was $9.267\times 10^{-4}$ and the median was $1.021$. Replacing the embedding by the actual float32 training implementation and expanding each coordinate bound by $2\times10^{-5}$ preserved every positive result. A positive control uses the highest-scoring command as an explicit candidate point and tests only its comparisons with lower-scoring commands. All 2,048 points passed. We separately sampled synthetic scores decreasing quadratically with distance to a known feasible point. Its 8,192 checks across four menu sizes all passed.
+
+\paragraph{How local are the incompatible comparisons?}
+\label{app:smallwitness}
+We keep each near-best-versus-lower edge of gap at least 0.15. Fixing its lower site gives a star of inequalities. A single primal point in the box satisfying this star also satisfies every two-edge subset. For a pair with normalized edge normals $h_1,h_2$ and offsets $b_1,b_2$, the minimax lower bound is the maximum over $0\leq\lambda\leq1$ of
+\[
+ \lambda b_1+(1-\lambda)b_2-
+ \sigma_{\cal B}(\lambda h_1+(1-\lambda)h_2).
+\]
+Here $\sigma_{\cal B}$ is the box support function. The expression is piecewise linear, so only points where a coordinate of its normal changes sign and the two endpoints need checking. A separate verifier reconstructed the edges, replayed the primal or dual witnesses using extended precision, and rounded the bounds outward by $10^{-8}$ before comparison with $10^{-5}$.
+
+All 2,048 scenes were resolved for both protocols. The original full set of high-versus-low comparisons was incompatible in 424 v1 and 385 v2 scenes. In 19 and 15 scenes, respectively, two edges sharing a lower command were sufficient. In another 66 and 36, a single lower command sufficed but each such contradiction required at least three higher commands. In the remaining 339 and 334, every single-lower-command star was feasible and the joint set was incompatible. Across the two protocols this accounts for all 5,104,292 and 6,070,385 same-lower-site pairs, including pairs certified feasible by a common star witness. No one-edge case was infeasible. This partition does not search for the shortest explanation among constraints with different lower sites. Feasibility of an ordering and the identity of a nearest high-return command are distinct: for example, with high commands at $-1,1,5$ and a low command at $0$, the comparisons involving $-1$ and $1$ conflict, yet at $z=5$ the nearest command has high return.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.92\linewidth]{figures/high-low-real-example.pdf}
+\caption{The median v1 two-edge witness among 19 positive scenes, selected by the strongest lower bound within each scene. Two commands score 100 PDMS. A third scores zero. Their two normalized inequalities cannot both be met across the full 32-dimensional box. Their nonnegative mixture lower-bounds the largest violation by 0.5284. The front image and the three commands use the same measured TRAIN frame. The two-dimensional paths illustrate position only.}
+\end{figure}
+
+\paragraph{Proof of the level identity.}
+For $q_{j(z)}=v_r$, the indicators in Eq.~\ref{eq:layer} are one precisely for $r<k\le m$. Their weighted sum is $v_m-v_r$. A chosen low nearest site implies that its distance is at most that of every good site, so the corresponding $e_k$ is nonnegative. All other soft penalties are nonnegative. This argument holds separately for every fixed observation, output, and measured menu. A constant-score menu has zero jumps.
+
+\paragraph{A finite-library radius.}
+For an absolute threshold $\tau$ let $G$ and $B$ be the nonempty sets of good and bad sites. At a center $z$ with good nearest label, define
+\begin{equation}
+ C_{gb}(z)=\frac{\|z-u_b\|^2-\|z-u_g\|^2}
+ {2\|u_b-u_g\|},\qquad
+ r(z)=\left[\min_{b\in B}\max_{g\in G} C_{gb}(z)\right]_+ .
+\end{equation}
+A coincident good site cannot strictly exclude a bad site at the same position. We omit that witness from the corresponding maximum. The function $C_{gb}$ of $z$ is affine with unit gradient when the sites differ. For every $b$, choose a witness $g$ attaining its maximum. All these inequalities stay positive at a point at distance strictly less than $r(z)$. No bad site can then be a nearest site. This lower bound concerns a finite nearest-site classifier. In one dimension take a good site at $1$, bad sites at $1.1,-1.2$, and center $0$. The bisector of the nearest good and nearest bad lies at $1.05$. The negative bad site wins for points to the left of $-0.1$. This supplies a direct check on confusing a selected two-site margin with a class radius.
+
+
+\paragraph{Adapting the metric at each labeled scene.}
+We allow a different positive diagonal metric for every scene, including decisions made after seeing all its scores. Denote its weights by $w_{g(d)}$, with the index $g(d)$ permitting a common weight across several coordinates. Normalize $\sum_g n_g w_g=32$ where $n_g$ is the number of coordinates in group $g$. Setting $v_d=w_{g(d)}z_d$ produces linear inequalities in $v$ and $w$. Their box constraints are $L_dw_{g(d)}\le v_d\le U_dw_{g(d)}$. To check a certificate, let $M_{ed}=(u_{i,d}^2-u_{j,d}^2)/(2\|u_i-u_j\|)$ and $h_e=(u_i-u_j)/\|u_i-u_j\|$. Given nonnegative unit-sum edge weights, compute $c_g$ by summing $(M^\top\lambda)_d-\sup_{z_d\in[L_d,U_d]}(H^\top\lambda)_d z_d$ within each group. A sound lower bound on the unavoidable residual is $\min_w\sum_g c_gw_g$. To evaluate this bound, begin at all lower bounds and assign the remaining normalization mass in ascending order of $c_g/n_g$, up to each upper bound. The check requires no linear-programming solver.
+
+The three-group model shares one weight across time for $x$, one for $y$, and one for both orientation coordinates. With weights in $[1/4,4]$, 1,530 and 1,321 of 2,048 scenes still have positive certificates in v1 and v2. Freeing all 32 weights within the same bounds leaves 1,231 and 1,043 positive certificates. With the broader range $[1/16,16]$ the 32-dimensional counts are 667 and 469. Boundary cases that lack a strict primal or dual witness are retained as unresolved. A second implementation verified all 32,256 archived computations across menu sizes and protocols, with zero recorded differences in the certified bounds. General, rotated positive-definite metrics fall outside this experiment.
+
+\paragraph{Certificates with a required nearest-site decision.}
+A cell inequality $D_i^w(z)-D_j^w(z)\leq 0$ has the same linear form in $w$ and $w\odot z$ as a comparison. We require it for every other site, with a favorable tie allowed at $i$. To lower-bound the minimum of $F$ inside the cell, choose nonnegative preference multipliers of total mass at most one and add an arbitrary nonnegative combination of the cell residuals. Inside the cell the added term is nonpositive, and the preference term is bounded above by $F$ because $F\geq0$. Minimizing this sum over the box and the normalized weight budget therefore gives a lower bound. A feasible point supplies an upper bound by evaluating the original signed distance differences. Consequently, if every high cell has a lower bound above the unrestricted upper bound plus $\epsilon$, Eq.~\ref{eq:contchoice} holds. One high-cell feasible point within $\epsilon$ of the unrestricted lower bound certifies compatibility and allows early stopping on the other high cells. The low cells receive the same test. Separate compatible witnesses may be different points. Coincident sites share their closed cell.
+
+We checked the stored bounds for all 12,288 scene--protocol--metric combinations using an independent evaluator with no LP calls. The fixed-metric 95\% recording intervals for excluding all high cells are $[59.22,64.13]\%$ for v1 and $[54.20,59.61]\%$ for v2. With three weight groups the rates are 45.70\% and 41.46\%. With 32 independent weights, a high and a low cell both have a near-optimal witness in 30.81\% and 40.77\% of scenes. Our primary computation invoked about 563,000 LPs. Two numerical failures of the default solver were recovered with dual simplex and presolve disabled. Their certificates passed the same independent verifier. All numerical verdicts concern the nearest scored site in the relaxed domain.
+\subsection{Smooth comparison objectives and executable upper bounds}
+\label{app:smooth}
+The difference between two squared distances is affine in $z$. Hold the geometry, the return labels and the compared edge indices fixed. The mean gap-weighted softplus over material edges is then convex. The mean softplus over the 16 highest-pressure pairs is also convex, where pressure is the absolute score gap divided by the distance (floored at 0.03) plus 0.22. The training implementation's hard-pair regression combines a Huber loss on the same affine deficit with binary cross entropy against a fixed soft preference. It too is convex. For the last two objectives we choose edges from every pair, including small or zero score gaps. A zero-gap pair can contribute a nonconstant regression term. For the all-material objective an empty set of edges has loss zero.
+
+Let $F$ be one of these functions and let $C_j=\{z:b_{jk}-h_{jk}^{\top}z\leq0\ \forall k\}$ be the closed Voronoi cell of command $j$. Identical sites induce tautological constraints. At any point $y$, write $g=\nabla F(y)$. Every nonnegative vector $\gamma$ gives
+\begin{align}
+\min_{z\in{\cal B}\cap C_j} F(z)
+&\ge F(y)-g^\top y+\gamma^\top b_j+
+  \min_{z\in{\cal B}}(g-H_j^\top\gamma)^\top z. \label{eq:smoothcert}
+\end{align}
+Indeed, the first-order convex lower bound holds at every $z$. Adding $\gamma^\top(b_j-H_jz)$ can only decrease it on the cell. Taking the minimum over the larger box gives the displayed bound. The final minimum is a sum over coordinates, each evaluated at the appropriate endpoint of its box interval. A verifier can reconstruct the objective, tangent and domain from the measured commands independently of the optimizer. For an upper bound it checks a stored primal point against the original inequalities. A rational fallback resolves nearly equal squared distances using their serialized coordinates.
+
+Write $L_H$ for the smallest accepted lower bound across \emph{all} near-best sites, allowing the tie assignment most favorable to that set. Any feasible $p$ supplies the upper bound $U=F(\phi(p))$ on the minimum in a class that contains it. If $L_H>U+\epsilon$, no $\epsilon$-optimal point in that class can have a near-best nearest site. We apply this twice. A point anywhere in the outer box gives a conclusion relative to the box optimum. For the second test we take the smallest loss of 32 outputs realizable by the physical decoder at that observation. Seven come from the already frozen direct heads. Another 25 are implemented by zeroing the final linear weights and assigning constant acceleration and curvature logits from $\{-1,-0.35,0,0.35,1\}^2$. We verified the constant-bias forward against the actual integrator. An upper bound from these outputs can prove exclusion for the smaller executable class. Failure to separate the bounds leaves that class undecided. This conclusion is scene-specific. The return in the certificate is the return of a measured library command.
+
+The softplus, Huber and cross-entropy calculations use their real-valued stable extensions after the original floating-point hard-pair choice has been fixed. The inequalities are statements about those functions. Training uses finite-precision arithmetic. We report additive loss tolerances $10^{-5}$, $10^{-3}$ and $10^{-2}$ and check the objective numerically against the actual training code.
+
+\begin{table}[h]
+\centering
+\caption{Continuous smooth-loss decision certificates at $\epsilon=10^{-5}$. Each row uses 2,048 TRAIN scenes. The three box columns give exclusions, compatibility, and unresolved cases. The next column uses 32 registered executable outputs for the upper bound. The final column counts scenes with both an actual high-nearest output and a certificate excluding any such output near the best comparison loss, using the stronger individual readouts.}
+\label{tab:smoothbounds}
+\begin{tabular}{llrrrrr}
+\toprule
+Version & Comparison loss & Box excl. & Compat. & Unresolved & 32 heads excl. & Reachable and excl. \\
+\midrule
+v1 & All material, softplus & 1,117 & 926 & 5 & 39 & 132 \\
+v1 & Hard 16, softplus & 1,185 & 829 & 34 & 132 & 305 \\
+v1 & Hard 16, regression & 1,229 & 787 & 32 & 34 & 126 \\
+v2 (no EC) & All material, softplus & 1,126 & 915 & 7 & 21 & 116 \\
+v2 (no EC) & Hard 16, softplus & 1,264 & 742 & 42 & 134 & 305 \\
+v2 (no EC) & Hard 16, regression & 1,212 & 812 & 24 & 21 & 78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest discrepancy in independently replaying the stored bound values was $1.57\times10^{-13}$. Objective evaluations on the sampled float32 Torch checks differed by up to $4.08\times10^{-5}$ from the real-valued extension. At the coarser tolerance 0.01, the all-material softplus still excludes good decisions on 606 and 600 scenes in the box, and on 36 and 20 scenes using the original 32 executable upper witnesses. All reported returns are those of nearest measured commands.
+
+\paragraph{High decisions attainable by actual readouts.}
+At a fixed scene we held the complete policy constant up to its last linear layer. Let $H$ be its eight pre-linear feature vectors augmented with ones, one per time step. In real arithmetic, $H$ with full row rank can realize any eight two-dimensional finite control logits $Y$ using a solution of $HW=Y$. We used a right inverse to propose a readout and then wrote its actual float32 weights and bias into the original head. Only its physical forward output inside the box was eligible as a witness. A search optimized the original comparison loss through the kinematic integrator from six registered starts. A separate search tracked up to five high-return sites from two starts to find an output whose nearest known site was good. The searches never requested a simulator label for their outputs. A second implementation loaded the original scene observation and repeated all 160,750 actual parameterized forward passes. Every output trajectory matched bitwise. We evaluated closed-cell membership including favorable ties and recomputed an outward-guarded loss independently. The full evaluation was registered conditional on finding at least five additional reachable-yet-excluded hard-regression scenes on a 512-scene panel. We found 22 in v1 and 15 in v2 there.
+
+The same high-nearest readout need not be optimal for the comparison loss. A different executable readout with upper bound below $L_H-\epsilon$ certifies this separation. Conversely, a high-nearest readout of loss at most $\epsilon$ above the box lower bound certifies executable near-optimal compatibility. At the primary tolerance the latter test certifies 5/6 scenes in v1/v2 for all-material softplus, 8/8 for hard softplus and 0/0 for hard regression. Other scenes are unresolved. At $\epsilon=0.01$, the stronger readout still proves reachable-yet-excluded hard-regression cases in 117 and 72 scenes, respectively. All calculations are per observation. They make no claim that a common parameter vector simultaneously attains the per-scene optimum.
+
+
+\subsection{A tighter certificate from the vehicle decoder}
+\label{app:physicalcell}
+We revisited the hard-pair regression loss using the real-valued extension of the published decoder, with the eight archived pre-linear features at each scene held fixed. A nonzero eight-row minor of the augmented feature matrix over an odd prime field certifies full row rank over the dyadic rationals. Consequently a finite real linear readout can realize each archived sequence of finite controls. We integrate those controls in interval arithmetic to certify attainable loss upper bounds and the existence of a high-nearest decision, including ties at the closed cell boundary.
+
+Let $v_0$ be the observed initial speed clipped to $[0,35]$. At step $t$ the terminal speed is bounded by $\max(0,v_0-3t)$ and $\min(38,v_0+3t)$. The trapezoidal half-second distance $d_t$ is bounded by $[\ell_t,u_t]$ from the two endpoint speed intervals. The heading increment has magnitude at most $a_t=\min(0.8,0.44u_t)$. For each of 12 rational unit directions $e$ we add linear constraints on position increments, unit heading vectors $o_t$, and heading-vector increments. In particular $e^\top (\Delta x_t-c_t o_t)\leq r_t+c_t a_t/2$, where $c_t=(u_t+\ell_t)/2$ and $r_t=(u_t-\ell_t)/2$. This follows from midpoint-heading integration and the fact that chord length is bounded by angle. Additional lateral and longitudinal displacement bounds use the cumulative turning limit. All constraints are relaxed outwards, so minimizing over their intersection with a high-action cell gives a lower bound on its best physical loss.
+
+At tolerance $10^{-3}$ we independently verify a high-nearest witness in all 2,048 scenes. Among these, the original coordinate box and the new real-kinematic witnesses jointly certify 125 v1 and 78 v2 exclusions. The physical relaxation increases those counts to 384 and 368. In all 259 and 290 additions the finite loss lower bound suffices without an empty-cell argument. At tolerance $10^{-2}$ the physical counts are 337 and 310. Each instance allows its own last-layer weights. This certificate concerns the measured reference library and the stated real extension of the decoder. It supplies no lower bound on the native return of a shared policy.
+
+
+\subsection{Native execution of the two physical witnesses}
+\label{app:witnessreplay}
+For each protocol and scene we recovered the FP32 forward output of the reachability witness $R$ and the executable loss upper-bound witness $U$ chosen before these simulator calls. We verified the trajectory bytes against the archived readout forward hash. For both commands we computed the exact nearest cells of the 64 serialized sites, comparing ambiguous distances in rational arithmetic, and broke ties by the smallest original command ID. We then replayed each witness and each selected site in the same scene. For all 8,192 protocol-specific site replays the maximum absolute difference from the archived site score was zero. The physical proof uses the real extension of the decoder, while the native measurement uses the actual stored FP32 command.
+
+\begin{table*}[h]
+\centering\small
+\caption{Frozen witness replays. $R-U$ is the average paired native difference in points. Intervals resample complete source recordings 10,000 times. Win/tie/loss counts compare $R$ with $U$ for the executed commands. The certified subsets were fixed before replay at $\epsilon=10^{-3}$.}
+\begin{tabular}{llrrrrl}
+\toprule
+Protocol & Scenes (recordings) & Native $R$ & Native $U$ & Nearest-site $R-U$ & Native $R-U$ [95\% CI] & Win/tie/loss \\
+\midrule
+v1, all & 2,048 (130) & 72.78 & 32.05 & 27.82 & 40.72 [38.36,43.05] & 1,484/338/226 \\
+v1, certified & 384 (109) & 81.32 & 25.79 & 31.93 & 55.53 [50.57,60.33] & 328/21/35 \\
+v2, all & 2,048 (130) & 70.21 & 32.61 & 27.92 & 37.60 [35.02,40.22] & 1,437/362/249 \\
+v2, certified & 368 (116) & 83.77 & 24.24 & 41.14 & 59.53 [53.94,64.92] & 323/20/25 \\
+\bottomrule
+\end{tabular}
+\label{tab:witnessreplay}
+\end{table*}
+On both complete cohorts the deterministic nearest action of $R$ is high in all 2,048 scenes. The nearest action of $U$ is high in 693 and 754, respectively, and in none of the certified scenes. In every certified case the measured neighbor of $R$ outscores that of $U$. The native commands reverse that ordering in 35 v1 cases and 25 v2 cases. This is a measurement of the observed trajectories. No per-scene native ordering follows from the certificate alone.
+
+
+\paragraph{Reproducing the physical certificate.} The supplementary verifier reads the scored menus, the ordered hard comparisons, the complete pre-linear matrices, the control logits, and one sparse dual certificate per high cell. It recomputes the finite-field rank witnesses, integrates each command with 55-decimal interval arithmetic, and evaluates the lower bounds from the stored tangents and nonnegative multipliers. It requires NumPy and mpmath. Replay of native scores from raw scenes additionally requires the two released simulators. The packet includes the FP32 command arrays and the corresponding measured returns for checking the paired statistics.

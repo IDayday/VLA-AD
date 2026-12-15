@@ -1,0 +1,132 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\icmltitlerunning{Where Should a Driving Action Head Look?}
+\begin{document}
+\twocolumn[
+\icmltitle{Where Should a Driving Action Head Look?\\
+Commanded and Tracked Trajectories as Image Queries}
+\begin{icmlauthorlist}\icmlauthor{Anonymous Authors}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous institution}
+\icmlkeywords{autonomous driving, vision-language-action models, trajectory selection}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+A trajectory selector can inspect the camera pixels underneath each proposed path. A tracking controller then drives a different path, particularly when the vehicle cannot turn or slow down as requested. Which of these two paths should define the image query? We train action heads on a common driving vision--language model and control the two uses of geometry separately. Every head encodes both paths as an action descriptor. Its additional local image reads follow the command, the tracked motion, a mirrored path, or a fixed grid. On a development panel of 1,577 scenes, tracking improves PDMS over command-based reads by 0.49 points. On 15,859 scenes from 26 other recordings, the paired effect reverses to $-0.20$ points. On the complete 12,146-scene benchmark, the difference between the two trained families is $-0.14$ points with a 95\% recording interval of $[-0.31,0.05]$. A fixed three-seed tracked-path ensemble scores 90.24 PDMS, 89.79 single-stage ePDMS and 41.00 reactive two-stage ePDMS. Its substantial gains over the original imitation planner coexist with much smaller gains over matched action heads. These results quantify how much of a planning improvement can be attributed to the geometric reference used for reading a single camera.
+\end{abstract}
+
+\section{Introduction}
+
+A camera-based planner sees the road once and must choose between actions that visit different portions of it. Projecting a hypothetical path into the image gives a candidate-specific way to read the scene. Driving architectures already use this idea to attend to high-resolution patches along proposed trajectories \citep{ggdriver}. In a system with a tracking controller, the planner has two natural geometric references. A command describes its desired motion. A rollout gives the path the vehicle is predicted to follow from its present speed and acceleration. At a junction, a late turn can place the two projections on different sides of a lane marking.
+
+Using the rollout for geometric collision checking is well established. For example, \citet{gmppi} project feedback-controlled vehicle footprints to sensor images during model-predictive control. A learned action head faces a further question. The most informative image region can include a bend or road marking beyond the immediate reachable footprint. The fixed visual encoder also supplies a global representation before any local read. A physically accurate projection has to improve the final choice given this information, even when a commanded path can point farther ahead.
+
+We study four heads with the same input, model capacity, control model, candidate pool, number of fine evaluations and optimization procedure. We vary which coordinates the local sampler uses while keeping both commanded and tracked geometry in the action embedding. We also interchange the two samplers in a fixed checkpoint. These comparisons distinguish a change in the visual readout from supplying additional vehicle state to the action descriptor. A content-preserving intervention can still change a learned positional code or the visible-point mask. We therefore keep claims about the content of the affected pixels separate from effects on the chosen physical command.
+
+We report effects at three training scales, a separate recording-level confirmation, and the original one- and two-stage evaluations. The selection of a tracker-based reference from the smallest development panel fails to replicate on the larger confirmation set. This matters for autonomy benchmarks in which many frames come from the same recording. The precision of a comparison of neighboring model designs depends on how many independent recordings contribute to that difference.
+
+\section{A common action head}
+
+\paragraph{Observations and candidate motions.}
+At a planning tick the learned component observes a front image, four past and current ego poses, the current velocity and acceleration, and a navigation command. A released ReCogDrive-2B visual--language backbone processes the original driving prompt \citep{recogdrive}. We retain 64 spatial summaries of its normalized language hidden states, a visual-token mean, a text-token mean and the last text state. The original diffusion action head is replaced. Training changes the parameters of the new decoder. All experiments in this comparison use the same frozen backbone.
+
+The decoder considers $8{,}192$ commands from the public DriveSuprim vocabulary \citep{suprim}. Each command contains 40 ego-relative poses at 10 Hz. For a command $a$, let $X(a,t)$ be its commanded position, and let $E(a,s,t)$ be the position obtained from an LQR tracker and bicycle dynamics initialized with the observed state $s$. We compile the native tracking response over a grid of longitudinal speeds and accelerations. The head interpolates this table to obtain an estimate $\widehat E$ for each query. The official evaluator independently executes the selected original command.
+
+\paragraph{Global and local image processing.}
+The original visual tower supplies a $16{\times}32$ grid of 1,024-dimensional image features. Learned positional embeddings are added after a channel projection. A pooled version of the grid is available to all 16 scene slots through attention. A coarse scorer estimates an imitation prior and two utility surrogates for every command. Commands are grouped by their tracked geometry at the current speed. The highest-valued member of each of the leading 64 groups enters fine scoring. A three-model ensemble averages coarse priorities before selecting its common 64 candidates.
+
+The fine head embeds eight half-second samples of $X$ and $\widehat E$ jointly. Each point supplies normalized forward and lateral displacement, sine and cosine of heading, and a normalized lateral offset. A candidate query attends to the global scene slots. Its additional local read samples the image lattice at projected ground locations
+\begin{equation}
+u_{t,d}=\mathcal P(P_t+d\,n_t),\qquad
+d\in\{-0.75,0,0.75\}\ {\rm m}.
+\end{equation}
+Here $n_t=(-\sin\psi_t,\cos\psi_t)$ is the lateral unit vector and $\mathcal P$ includes the vehicle extrinsic calibration, camera intrinsics and Brown distortion. Two heads use $P=X$ and $P=\widehat E$, respectively. A third mirrors the tracked sampling locations horizontally. A fourth uses a fixed $4{\times}6$ grid. The projected heads mask points outside the camera field. Bilinear sampling and query--key attention aggregate the visible readings. Each variant has 11,964,618 learned parameters. The extra cost here is 24 local \emph{reads} per candidate. The full image feature grid has already been computed.
+
+\paragraph{Training and choice.}
+The coarse ranker learns a distance-based distribution around the human trajectory and two dense utility targets. Fine supervision covers the 64 policy-selected proposals, 96 uniformly sampled commands and 32 near the expert. The fine head predicts eight simulator components and two aggregate utilities. All targets in this base comparison are training-set surrogates derived from the released component tables. The deployment readout averages the two fine utilities with weight 0.75, applies weight 0.25 to the coarse estimate, and adds 0.025 times the command log prior. No map, tracked object, future frame, or metric cache is an input to this decision.
+
+\section{Evaluation}
+
+The recording-disjoint real training population contains 85,813 observations from 130 source recordings. The $4{,}000$- and $20{,}000$-scene studies use nested subsets and three matched seeds. A development panel contains 1,577 scenes from six recordings. A separate confirmation panel preserves complete log segments and contains 15,859 scenes from 26 further recordings. Thirty-nine other tuning observations from development recordings are outside both panels. We use the same global checkpoint epoch across all full-data arms. Its selection criterion is the mean of the two development proxies across arms and seeds.
+
+NAVSIM v1.1 evaluates the submitted command after tracking in log replay \citep{navsim}. NAVSIM v2.2 adds updated rules, human penalty filtering and extended comfort between consecutive plans. We use the official single-stage computation on all 12,146 NAVTEST scenes \citep{navsimtwo}. NavHard evaluates a first stage and a distribution of second-stage continuations under a reactive IDM traffic policy. We use its 5,912 inputs and all 225 official aggregation groups. Each policy produces one physical trajectory per observation. Every published result in our tables uses the original evaluator for that protocol.
+
+We report differences between policies on identical scenes. Our main sampling unit is the source recording on NAVTEST and the tuning panels. We resample full units with replacement 4,000 times. A single-model comparison averages the within-observation difference over three fixed training seeds before resampling. For ensembles we score the ensemble's decisions. On NavHard the primary bootstrap resamples complete weighted two-stage groups. Six clusters give limited information about population variation, even when a percentile interval excludes zero.
+
+\section{Results}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.85\textwidth]{../results/figures/geometry-generalization.pdf}
+\caption{Differences in the selected command's native score. Horizontal intervals resample source recordings and average over the same three training seeds. The models are identical across the development, confirmation and test evaluations. The size and sign of the executed-versus-commanded effect vary across recording sets.}
+\label{fig:split}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Trained families with the full 85,813-scene training set. Entries are mean native score over three separate policies; each cell gives PDMS / single-stage ePDMS.}
+\centering\small
+\begin{tabular}{lrr}\toprule
+Local read & Development & Confirmation\\\midrule
+Tracked path & 90.85 / 89.08 & 92.19 / 91.62\\
+Commanded path & 90.35 / 88.43 & 92.39 / 91.70\\
+Fixed grid & 90.34 / 87.93 & 92.14 / 91.39\\
+Mirrored path & 89.94 / 88.08 & 92.05 / 91.49\\\bottomrule
+\end{tabular}\label{tab:panels}
+\end{table}
+
+\paragraph{The choice of geometric reference.}
+At $20{,}000$ training scenes, the tracked-path head scores 88.58 PDMS and 86.15 ePDMS on development. Its paired gains over the fixed grid are 0.99 $[0.29,2.03]$ and 1.18 $[0.42,2.09]$ points. The tracked-minus-mirrored differences are 0.68 and 0.99 points. The three seeds have the same direction on both metrics. Figure~\ref{fig:scales} gives the smaller-scale study.
+
+With all 85,813 training scenes, the tracked-minus-commanded development differences are 0.49 $[0.16,0.82]$ PDMS and 0.65 $[0.25,1.05]$ ePDMS. Swapping only the sampler in a tracked-path checkpoint gives a 0.73-point PDMS and 0.45-point ePDMS advantage for its trained geometry. In a checkpoint trained on commands the same substitution reduces the scores by 0.20 and 0.66 points. This difference between checkpoints matters when interpreting a test-time geometric intervention.
+
+The independent confirmation changes the interpretation. Its mean tracked-minus-commanded PDMS is $-0.20$ $[-0.35,-0.02]$. The ePDMS difference is $-0.08$ $[-0.21,0.06]$. The tracked read retains a positive 0.23-point ePDMS difference over the fixed grid in confirmation. On the full test population the corresponding difference is 0.16 $[-0.15,0.50]$. Figure~\ref{fig:split} separates the uncertainty across recordings from the consistent sign of a small number of training seeds.
+
+\begin{table*}[t]
+\caption{Native performance of frozen policies. The first row averages five fixed original imitation-policy noise streams. Other rows report the score of a single deployable three-checkpoint ensemble using one common shortlist. The published VLM and underlying observations are shared. The replacement heads also change the action vocabulary, training signal, and readout.}
+\centering\small
+\begin{tabular}{lrrr}\toprule
+Policy & NAVTEST PDMS & NAVTEST ePDMS & NavHard two-stage ePDMS\\\midrule
+Original ReCogDrive-2B imitation planner & 86.06 & 86.30 & 26.35\\
+Replacement head with compressed vision & 89.83 & 89.53 & 39.44\\
+High-resolution fixed grid & 90.21 & 89.52 & 40.44\\
+High-resolution mirrored path & 90.08 & 89.65 & 39.07\\
+High-resolution commanded path & 90.21 & 89.73 & 40.89\\
+High-resolution tracked path & 90.24 & 89.79 & 41.00\\\bottomrule
+\end{tabular}\label{tab:formal}
+\end{table*}
+
+\paragraph{How much of the gain belongs to local sampling?}
+Against the original imitation policy, the tracked-path ensemble gains 4.19 $[2.99,5.33]$ PDMS, 3.49 $[2.55,4.39]$ ePDMS and 14.65 $[11.19,18.10]$ NavHard points. Against the corresponding compressed-vision replacement ensemble its gains are 0.41 $[-0.11,0.97]$, 0.26 $[-0.21,0.78]$, and 1.56 $[-1.66,4.84]$. The uncertainty of the latter comparisons permits ties. Across the individual families the tracked-minus-commanded NavHard difference is 0.16 points, with an interval of $[-1.48,1.73]$. This experiment assigns the large improvement over the published imitation policy to the replacement system as a whole.
+
+
+\paragraph{What did the sampler read?}
+With the tracked-path checkpoint fixed, we retained the learned coordinate embedding and each point's visibility indicator. Replacing the local image vector with its scene mean reduced the tracked-versus-commanded difference by 0.60 PDMS points $[0.20,1.07]$ and 0.30 ePDMS points $[-0.04,0.75]$ on development. The preregistered average across the two metrics was 0.45 $[0.10,0.90]$. Under a visibility mask shared by the two geometries, the corresponding differences fell to 0.42 and 0.11 points. Moving the image content by half an image width yielded intervals spanning zero. Local appearance contributes to the observed development contrast under the original mask. The magnitude remains sensitive to the image intervention.
+
+\paragraph{An independently reproduced driving VLA.}
+We ran the public 85k checkpoint of ChainFlow-VLA \citep{chainflow}, including its additional four-view visual pathway and original 12-step sampler. The author's action-training list contains 13,034 of our 17,475 tuning frames. On the common confirmation subset from 11 source recordings that neither action-training pipeline used, the tracked-path ensemble scores 89.30 PDMS and 87.96 ePDMS on 3,241 scenes. ChainFlow scores 92.40 and 86.51 on exactly these scenes. Its paired PDMS advantage is 3.11 $[2.30,3.96]$ points. Our ensemble's paired ePDMS advantage is 1.45 $[0.44,2.32]$. The comparison includes differences in sensors, proposal generation and training data.
+
+\section{Related work and scope}
+
+GGDriver uses global information to propose candidates and aligned high-resolution patches to refine and rank them \citep{ggdriver}. It compares several scene representations and tests random and global reads. Geometric MPPI simulates a feedback controller and evaluates projected footprints in depth imagery \citep{gmppi}. These methods establish both action-conditioned image reading and the use of controller rollouts for projected collision evidence. Our experiment fixes a driving VLM and makes the choice between command and actual-motion image coordinates a separately controlled variable. We evaluate an RGB feature sampler, whose local values are learned jointly with a ranking policy.
+
+DriveSuprim supplies vocabulary-level supervision for learned selection \citep{suprim}. ReCogDrive couples a driving VLM to an imitation or reinforcement-trained diffusion planner \citep{recogdrive}. ChainFlow-VLA uses causal candidate generation and residual flow refinement \citep{chainflow}. Its public 85k checkpoint lists 93.8 PDMS and uses a different training split and additional visual inputs. Published rankings answer a system-level question. Our matched comparisons answer whether one geometric intervention changes choices given the same information and budget.
+
+\section{Discussion}
+
+A static projection into the current camera cannot by itself locate a moving traffic participant at an earlier position. Visibility masking, a positional embedding, and the global visual pathway also provide alternative explanations for changes in the fine score. The strongest result here is the replication test. A statistically positive development effect of replacing commanded coordinates by tracked coordinates does not establish a stable population advantage for either choice. The official stage-two experiment evaluates reactive traffic through a finite set of simulated continuations. It does not measure open-road safety. Differences among fixed training seeds and sampling uncertainty over road recordings address distinct questions.
+
+\section*{Impact statement}
+This study concerns simulated decisions for autonomous driving. Its controlled measurements can guide the design of validation protocols and evaluation of proposed perception changes. The measured endpoints cover the released simulators and their assumptions. Road deployment would require separate evidence on perception, control, interactions, and the consequences of planner failures.
+
+\section*{AI Disclosure Statement}
+An AI research assistant designed and executed the experiments, performed the analyses and drafted this working manuscript. Human verification and approval are pending for any submission.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+\appendix
+\input{appendix}
+\end{document}

@@ -1,0 +1,70 @@
+{
+  "status": "SCORED",
+  "scope": "smoke",
+  "planned": 1,
+  "seed": 20261122,
+  "commit": "d282f972fb9f85f13e945fdbefe340f68507104c",
+  "model": "alpamayo2_edge",
+  "checkpoint": "/mnt/LLM_weight/nvidia/Alpamayo2-Edge",
+  "renderer": "team-ppu-nurec-26.10",
+  "overall": {
+    "cells": 1,
+    "scored": 1,
+    "excluded": 0,
+    "excluded_tokens": {},
+    "driving_score_mean": 6.987,
+    "success_rate": 0.0,
+    "efficiency_pct_mean": 305.92,
+    "efficiency_cells": 1,
+    "comfort_mean": 0.5,
+    "terminations": {
+      "contact_at_fault": 1
+    }
+  },
+  "categories": {
+    "TI": {
+      "ability": 0.0,
+      "covered_event_types": 1
+    }
+  },
+  "by_event_type": {
+    "I-3": {
+      "cells": 1,
+      "scored": 1,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 6.987,
+      "success_rate": 0.0,
+      "efficiency_pct_mean": 305.92,
+      "efficiency_cells": 1,
+      "comfort_mean": 0.5,
+      "terminations": {
+        "contact_at_fault": 1
+      }
+    }
+  },
+  "by_recipe": {
+    "edited": {
+      "cells": 1,
+      "scored": 1,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 6.987,
+      "success_rate": 0.0,
+      "efficiency_pct_mean": 305.92,
+      "efficiency_cells": 1,
+      "comfort_mean": 0.5,
+      "terminations": {
+        "contact_at_fault": 1
+      }
+    }
+  },
+  "edge_inference": {
+    "queries": 9,
+    "with_camera_padding": 3,
+    "with_ego_padding": 3,
+    "median_seconds": 1.0156166390515864
+  },
+  "source": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/original-edge-s20261122-navsafe/dsw/ACCEPTANCE.json",
+  "node": "dsw-1180307-58669ff47c-z2nvl"
+}

@@ -1,0 +1,109 @@
+{
+  "file": "/mnt/workspace/ICML2027-Research/1201-submission-study/delivery/manuscript.pdf",
+  "sha256": "ed0990ac203133cee4d4b30ac9b3bb42530a8e7d3cd401b3b46d70ba201808f9",
+  "pages": 14,
+  "metadata": {
+    "format": "PDF 1.7",
+    "title": "When Can One Driving Simulation Supervise Another Action?",
+    "author": "Anonymous Authors",
+    "subject": "Proceedings of the International Conference on Machine Learning 2027",
+    "keywords": "active learning, autonomous driving, counterfactual supervision, decision identification",
+    "creator": "LaTeX with hyperref",
+    "producer": "pdfTeX-1.40.29",
+    "creationDate": "D:20261201190540+08'00'",
+    "modDate": "D:20261201190540+08'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "page_sizes_pt": [
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ]
+  ],
+  "text_characters_per_page": [
+    4567,
+    5768,
+    5704,
+    5996,
+    4788,
+    4775,
+    5604,
+    4608,
+    5734,
+    5504,
+    5834,
+    6012,
+    4965,
+    2382
+  ],
+  "first_page_text": "000\n001\n002\n003\n004\n005\n006\n007\n008\n009\n010\n011\n012\n013\n014\n015\n016\n017\n018\n019\n020\n021\n022\n023\n024\n025\n026\n027\n028\n029\n030\n031\n032\n033\n034\n035\n036\n037\n038\n039\n040\n041\n042\n043\n044\n045\n046\n047\n048\n049\n050\n051\n052\n053\n054\nWhen Can One Driving Simulation Supervise Another Action?\nAnonymous Authors1\nAbstract\nEvaluating several trajectories from a driving\nvision–language–action model under several traf-\nfic interventions requires a table of simulator out-\ncomes. How many entries must a teacher query\nto certify the table, or just its best action? We\nmodel shared traffic geometry and action-specific\nhazards, derive exact instance certificates, and\nconstruct a family where sharing reduces the min-\nimum winner proof from 1+W(A−1) tests to one\nfor W interventions and A actions. For reactive\ntraffic we give a sufficient condition for reusing\nan agent response across ego actions and demon-\nstrate the failure of unguarded reuse.\nAcross\n57 reconstructed driving scenes, a generic active\ntester with a shared layout required 1,000 calls\nto recover 2,736 native outcomes, compared with\n1,442 using optimal within-action testing (30.7%\nfewer, 95% recording interval 26.1–35.2%). A\nmatched winner-search policy used exactly 1,004\ncalls under either model. In 28 real-camera record-\nings paired with reactive traffic, sharing reduced\ncomplete traffic executions from 84 to 57. All 27\nsavings occurred on a menu where every action\nfailed. The only menu where the original choice\ncould be improved required one execution under\neither strategy. Across these interfaces, savings in\ncertifying feedback and improvements in driving\ndecisions occur under different conditions.\n1. Introduction\nA vehicle approaching a slowing lead car may have several\nplausible plans. A simulator can tell a learner whether each\nplan succeeds if the lead car brakes, cruises or accelerates.\nSuppose that the first query reports a collision. The lead ve-\nhicle could explain the result. The ego vehicle might instead\nhave left the drivable corridor, in which case changing the\n1Anonymous Institution, Anonymous City, Anonymous Region,\nAnonymous Country. Correspondence to: Anonymous Author\n<anon.email@domain.com>.\nPreliminary work. Under review by the International Conference\non Machine Learning (ICML). Do not distribute.\nlead vehicle’s speed may have little effect. Now suppose\nthat the same plan passes under another intervention. If the\ncorridor and the ego controls really are shared, this second\nobservation rules out a world-independent failure for that\nplan. It changes what the learner can infer about the lead\nvehicle and, through it, about other plans.\nThis example raises two questions for simulator supervi-\nsion. Which additional labels are identifiable given the\ninterface the learner actually has? Which of those labels\naffect the choice among trajectories that a driving model\nactually proposes? Current driving models expose both\nnatural-language and action sampling, and can have distinct\nimitation- and reinforcement-trained action heads (Qwen\nTeam, 2026; NVIDIA, 2026). Methods that score a candi-\ndate, select a policy or train from simulation use the same\nmotion data in different ways. A complete table of failure\noutcomes is a possible training target. The action that min-\nimizes failure across a fixed set of stress tests is a much\nsmaller target. Several candidates can fail in exactly the\nsame worlds even when their paths and predicted scores\ndiffer.\nThree mechanisms can reduce supervision cost. A tester\ncan reuse identical controls, reason across interventions\nfor one action, or infer a layout shared by several actions.\nOur within-action control receives the same public motion,\nphysics and marginal prior as the joint tester and queries\nadaptively. For richer interfaces, we time direct geometry\nand native response caching. Uncertainty intervals resample\ncomplete reconstructions or recordings.\nThe distinction matters on driving-model proposals. Joint\ninference recovered all 2,736 labels of the controlled test\nwith 442 fewer native queries than the optimal per-action\ntester. Nevertheless, in 44 of its 57 reconstructions, all\neight proposed actions had the same failure count. A sec-\nond experiment with a learned trajectory scorer found that\nan improvement in training-label accuracy did not estab-\nlish an improvement over a fixed generator on independent\nevaluation data. We use minimum certificates, alternative\ncandidate families and actual response computations to ex-\nplain where fewer tests can change the supervision available\nfor a decision.\n1\n",
+  "rendered_pages": [
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-001.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-002.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-003.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-004.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-005.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-006.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-007.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-008.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-009.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-010.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-011.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-012.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-013.png",
+    "/mnt/workspace/ICML2027-Research/1201-submission-study/tmp/pdf-submission/page-014.png"
+  ]
+}

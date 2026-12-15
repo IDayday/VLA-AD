@@ -1,0 +1,302 @@
+{
+  "status": "PASS",
+  "baseline": 57.493185714285715,
+  "selected": "baseline",
+  "best_epoch": "e3",
+  "seed": 20261122,
+  "exposure": {
+    "replay": 12000,
+    "real": 24804,
+    "wm": 7708,
+    "relabel": 3448
+  },
+  "protocol": {
+    "mode": "fast",
+    "code": "3ff667e1f34e547a001cc0ff3fb77cfefd19a75f",
+    "data": "8d2a1d3ff401b8ec93fea8ec019110db3a285146",
+    "seed": 20261122,
+    "frames": 1200,
+    "harmonizer": true,
+    "lanes": 2,
+    "renderers": 2,
+    "drivers": 1,
+    "driver_sha256": "713db5c987ddcd8ee26c095554f3eca4d255f903b14a0669e7695f4028db538a"
+  },
+  "models": {
+    "baseline": {
+      "ds": 57.493185714285715,
+      "delta": 0.0,
+      "success": 0.4,
+      "termination": {
+        "contact_at_fault": 51,
+        "off_drivable": 108,
+        "goal_reached": 108,
+        "contact_not_at_fault": 13
+      },
+      "gains": 0,
+      "losses": 0,
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+      "result": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/navsafe/baseline/v2/evaluation/result.json"
+    },
+    "e1": {
+      "ds": 56.57282142857142,
+      "delta": -0.9203642857142924,
+      "success": 0.38571428571428573,
+      "termination": {
+        "contact_at_fault": 48,
+        "off_drivable": 118,
+        "goal_reached": 101,
+        "deadlock": 1,
+        "contact_not_at_fault": 12
+      },
+      "gains": 7,
+      "losses": 11,
+      "checkpoint": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/train/epoch-01/native",
+      "result": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/navsafe/e1/v1/evaluation/result.json"
+    },
+    "e2": {
+      "ds": 56.74538571428572,
+      "delta": -0.747799999999998,
+      "success": 0.3821428571428571,
+      "termination": {
+        "contact_at_fault": 46,
+        "off_drivable": 122,
+        "goal_reached": 101,
+        "contact_not_at_fault": 11
+      },
+      "gains": 12,
+      "losses": 17,
+      "checkpoint": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/train/epoch-02/native",
+      "result": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/navsafe/e2/v1/evaluation/result.json"
+    },
+    "e3": {
+      "ds": 57.33286428571429,
+      "delta": -0.16032142857142873,
+      "success": 0.3964285714285714,
+      "termination": {
+        "contact_at_fault": 53,
+        "off_drivable": 110,
+        "goal_reached": 107,
+        "contact_not_at_fault": 9,
+        "hold_satisfied": 1
+      },
+      "gains": 11,
+      "losses": 12,
+      "checkpoint": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/train/epoch-03/native",
+      "result": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/navsafe/e3/v1/evaluation/result.json"
+    },
+    "e4": {
+      "ds": 57.09400357142857,
+      "delta": -0.3991821428571427,
+      "success": 0.3892857142857143,
+      "termination": {
+        "contact_at_fault": 51,
+        "off_drivable": 113,
+        "goal_reached": 105,
+        "contact_not_at_fault": 11
+      },
+      "gains": 9,
+      "losses": 12,
+      "checkpoint": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/train/epoch-04/native",
+      "result": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/navsafe/e4/v1/evaluation/result.json"
+    }
+  },
+  "categories": {
+    "C-1": {
+      "baseline": 79.4571,
+      "e1": 74.51219999999999,
+      "e2": 68.8755,
+      "e3": 76.0988,
+      "e4": 78.104
+    },
+    "C-10": {
+      "baseline": 28.891099999999998,
+      "e1": 32.311,
+      "e2": 32.9219,
+      "e3": 37.8939,
+      "e4": 36.3781
+    },
+    "C-2": {
+      "baseline": 25.2848,
+      "e1": 21.1082,
+      "e2": 21.3586,
+      "e3": 23.8793,
+      "e4": 24.7015
+    },
+    "C-3": {
+      "baseline": 81.1973,
+      "e1": 74.6341,
+      "e2": 75.4006,
+      "e3": 70.7978,
+      "e4": 69.6715
+    },
+    "C-4": {
+      "baseline": 70.3595,
+      "e1": 69.0144,
+      "e2": 61.600899999999996,
+      "e3": 63.6752,
+      "e4": 69.9228
+    },
+    "C-5": {
+      "baseline": 51.147800000000004,
+      "e1": 50.6641,
+      "e2": 64.3061,
+      "e3": 64.6012,
+      "e4": 55.2341
+    },
+    "C-6": {
+      "baseline": 58.3564,
+      "e1": 50.2891,
+      "e2": 58.2945,
+      "e3": 49.634299999999996,
+      "e4": 59.3485
+    },
+    "C-7": {
+      "baseline": 37.4908,
+      "e1": 39.4552,
+      "e2": 40.7821,
+      "e3": 41.1528,
+      "e4": 40.7488
+    },
+    "C-8": {
+      "baseline": 68.3028,
+      "e1": 62.2268,
+      "e2": 79.6934,
+      "e3": 66.174,
+      "e4": 58.6942
+    },
+    "C-9": {
+      "baseline": 52.9417,
+      "e1": 52.6352,
+      "e2": 45.257600000000004,
+      "e3": 45.521300000000004,
+      "e4": 52.7366
+    },
+    "I-1": {
+      "baseline": 89.1587,
+      "e1": 89.1514,
+      "e2": 77.5481,
+      "e3": 89.1506,
+      "e4": 84.7871
+    },
+    "I-2": {
+      "baseline": 80.3451,
+      "e1": 80.669,
+      "e2": 81.7106,
+      "e3": 74.9139,
+      "e4": 79.2546
+    },
+    "I-3": {
+      "baseline": 20.0034,
+      "e1": 13.2303,
+      "e2": 13.798,
+      "e3": 13.8565,
+      "e4": 13.7892
+    },
+    "R-1": {
+      "baseline": 51.2017,
+      "e1": 52.4696,
+      "e2": 51.9911,
+      "e3": 51.1896,
+      "e4": 51.5247
+    },
+    "R-2": {
+      "baseline": 50.8423,
+      "e1": 47.1381,
+      "e2": 48.6686,
+      "e3": 55.8147,
+      "e4": 48.6036
+    },
+    "R-3": {
+      "baseline": 50.9019,
+      "e1": 51.2221,
+      "e2": 41.9396,
+      "e3": 50.8261,
+      "e4": 51.5269
+    },
+    "R-4": {
+      "baseline": 48.4159,
+      "e1": 47.4949,
+      "e2": 47.8718,
+      "e3": 46.3764,
+      "e4": 46.8213
+    },
+    "V-1": {
+      "baseline": 52.1792,
+      "e1": 51.2887,
+      "e2": 51.6503,
+      "e3": 59.2054,
+      "e4": 59.4305
+    },
+    "V-10": {
+      "baseline": 37.798,
+      "e1": 38.0668,
+      "e2": 38.6376,
+      "e3": 36.8986,
+      "e4": 38.1588
+    },
+    "V-11": {
+      "baseline": 33.765,
+      "e1": 37.103,
+      "e2": 36.4445,
+      "e3": 36.3822,
+      "e4": 36.4881
+    },
+    "V-2": {
+      "baseline": 18.746199999999998,
+      "e1": 26.2675,
+      "e2": 27.1658,
+      "e3": 25.8798,
+      "e4": 27.0482
+    },
+    "V-3": {
+      "baseline": 94.2849,
+      "e1": 81.8955,
+      "e2": 85.5086,
+      "e3": 82.5845,
+      "e4": 78.9339
+    },
+    "V-4": {
+      "baseline": 64.6765,
+      "e1": 62.2925,
+      "e2": 62.195100000000004,
+      "e3": 67.2306,
+      "e4": 69.9956
+    },
+    "V-5": {
+      "baseline": 78.8417,
+      "e1": 78.6217,
+      "e2": 78.747,
+      "e3": 82.0862,
+      "e4": 78.0139
+    },
+    "V-6": {
+      "baseline": 70.8497,
+      "e1": 73.9772,
+      "e2": 73.866,
+      "e3": 70.4494,
+      "e4": 73.71340000000001
+    },
+    "V-7": {
+      "baseline": 82.5228,
+      "e1": 78.8287,
+      "e2": 82.0601,
+      "e3": 83.8481,
+      "e4": 81.9833
+    },
+    "V-8": {
+      "baseline": 54.3067,
+      "e1": 70.9016,
+      "e2": 62.6283,
+      "e3": 54.3872,
+      "e4": 54.3706
+    },
+    "V-9": {
+      "baseline": 77.5402,
+      "e1": 76.5701,
+      "e2": 77.9485,
+      "e3": 84.8118,
+      "e4": 78.6483
+    }
+  }
+}

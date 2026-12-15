@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "edge1210-s7-navtrain-b64-v2-train-a1",
+  "group": "edge1210-s7-navtrain-b64-v2",
+  "priority": -1200,
+  "submitted": "2026-12-12T23:15:17.552435+00:00",
+  "submitted_ns": 1797117317552447426,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/entry_v2.sh",
+    "train",
+    "1"
+  ],
+  "cwd": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7",
+  "resources": {
+    "gpus": 16,
+    "cpus": 160,
+    "memory_gb": 1250
+  },
+  "environment": {},
+  "after": [
+    "edge1210-s7-navtrain-b64-v2-smoke16"
+  ],
+  "requires_status": [
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/records/smoke16-v2.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/mnt/workspace/Alpamayo/public/models/Alpamayo2-Edge/config.json",
+    "/mnt/workspace/Alpamayo/1127-batch4-edge-navsim-posttraining/work/ppu-venv/bin/python"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/campaign_stage7_v2.py": "8fc0f51feb827549780994d0a4da7c0c2eb226d798fe002dbf61ce09762bcdb0",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/audit_stage7.py": "5250abb7f5a5942029c5c35c16595939f507680d125213307ba48b92a0657711",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/code/joint.py": "9ee6404f2e243465f301622502874fe814def416fe3ecaec4b5868507cdcd37c",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/entry_v2.sh": "6c03a96bfb86137a2dbf13a20b8e47d26e2baf2e91707adfa034c1dd5604f843",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/config.yaml": "f75c948a7a19d1eb9ca929990865378fc4bcfccb28ad7d4a478766182edae0e0",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/environment.sh": "a5a1b55de910b54fb368559490e0a05f123689b1c2178c31eee99ae5f08f852a"
+  },
+  "exclusive": true,
+  "stall_seconds": 1200,
+  "timeout_seconds": 72000,
+  "allow_idle_fill": true
+}

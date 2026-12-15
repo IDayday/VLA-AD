@@ -1,0 +1,90 @@
+\section{Action generation, calibration and tracking}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.92\textwidth]{../../results/figures/previous-plan-case.pdf}
+\caption{A genuine TRAIN request. The current visual scores of two actual candidates differ by 0.00046. Their tracks are close in the camera image and in the ground plane, yet the RMS change of the derivative of acceleration magnitude relative to the previous plan is 1.41 times the comfort threshold for the unmodified winner and 0.88 times for the reconstructed-reference winner. We selected the median tracked path separation among the twelve decisions changed in a fixed 128-request audit. No benchmark outcome was used to select the example.}
+\label{fig:example}
+\end{figure}
+
+The base uses the published ReCogDrive-2B VLM and an 8,192-command vocabulary with 40 samples at 0.1 s. We retain the pretrained VLM weights. Action features include desired and tracked positions, headings and normalized displacements at eight half-second ticks. A physical lookup is indexed by observed longitudinal speed and acceleration. On an audited v2.2 sample its 95th-percentile positional error was 5.52 mm. A 3.83 m maximum occurred near a low-speed controller discontinuity. The lookup is an input to the learned base. The full native tracker scores the selected command. Independent history reranking simulates the previous reference and each current candidate through the bicycle-model tracker.
+
+Camera sampling uses the native Brown distortion model and treats the road surface locally as a plane. A candidate's center and two lateral offsets at each of eight times give 24 read locations. The head always retains global visual features. In each of four geometry comparisons, the training set, width, parameter count, candidate budget, optimizer and three seeds are fixed. Learning uses historical simulator components for the base and separate exact native outcomes for subsequent readouts.
+
+\begin{table}[h]
+\caption{Difference between the tracked-path and commanded-path visual reads, averaged over three trained policies.}
+\centering\small
+\begin{tabular}{lrr}\toprule
+Panel & PDMS difference & ePDMS difference\\\midrule
+Development & $+0.49$ & $+0.65$\\
+Confirmation & $-0.20$ & $-0.08$\\
+NAVTEST & $-0.14$ & $-0.14$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The sign of the development comparison does not replicate as a general advantage for the tracked visual read. On NAVTEST its between-family ePDMS interval is $[-0.33,0.07]$. At fixed tracked-trained weights on development, switching only the local reads to the commanded path costs 0.73 PDMS and 0.45 ePDMS points. Replacing local image content with the scene mean while retaining learned positions and visibility reduces the tracked-versus-commanded difference by 0.45 points $[0.10,0.90]$ across the two metrics. This result concerns a fixed-checkpoint intervention. The base spatial ensemble's NAVTEST scores in its original model export were 90.244 PDMS and 89.791 ePDMS. Different inference minibatch arrangements can change the ordering of near-tied proposals. We rerun the corresponding baseline within each experiment.
+
+\paragraph{Fitting the initial driving head.}
+We used AdamW, learning rate $4\times10^{-4}$, weight decay $0.04$, global batch size 64 and gradient clipping at norm 2. Training lasted 16 epochs. The schedule increased linearly for at most 350 updates and then followed a cosine curve to 8\% of the peak rate. All four visual-read controls used seeds 1202, 1203 and 1204. The mean of the two development training-surrogate scores across the four controls and all three seeds selected a common epoch from 1, 4, 8, 12 and 16. Epoch 16 won. The coarse loss sums a soft expert-target cross entropy (coefficient $0.5$) and binary cross entropy for two continuous utility targets across the vocabulary. The expert-target distribution is proportional to $\exp(-d/0.6)$, with $d$ the mean displacement error in meters. Fine supervision covers the proposed 64 commands, 96 uniform draws and the 32 closest to the demonstration. Two further binary cross entropy terms fit eight component labels and the two utilities, each with coefficient one.
+
+\section{Learning targets and operating points}
+
+The current coarse scorer outputs an expert log prior and two utility scores per command. The final base score averages fine utilities with weight 0.75, uses the coarse estimate with weight 0.25, and adds 0.025 times the mean log prior. Its parameters and training data are common to its history rerankers. The VLM returns an $8\times8$ pool of the final image-token states, the global image mean, the mean non-image language state and the final prompt token. Sensor data include a front RGB camera, navigation, longitudinal and lateral velocity and acceleration, and four ego poses expressed relative to the current tick.
+
+For the classical inertia comparison, the development grid contained 0, 0.001, 0.0025, 0.005, 0.01, 0.02, 0.04, 0.08, 0.15 and 1. The selected constrained values were 0.001 for a constant-turn-rate-and-acceleration reference, 0.005 for a reconstructed VLA reference and 0.01 for a carried decision. With ePDMS as the sole criterion, the same frozen development grid selected 0.001, 0.01 and 0.04. Each policy retains its own K64 shortlist.
+
+The single-encoding student has a width-128 readout of frozen VLA candidate features, body-frame command geometry and the four observed ego states. It predicts a compatibility probability per action. Prediction adds $c=0.01\log100$ times this probability to the common visual score before validation scaling. Each of eight objectives used 32 epochs, AdamW with learning rate $4\cdot10^{-4}$ and weight decay 0.03, and the same sampled edges and training seeds. Three common seeds enter the registered comparisons and a fourth seed checks stability. Scales 0, 0.5, 1 and 2 were selected on the validation recordings for ePDMS subject to v1 and no-EC losses of at most 0.20 points. For student-conditioned supervision, the hard preceding decisions are recomputed before each epoch using the last snapshot, then held fixed while optimizing binary cross entropy. The deployed student reads no previous image, previous action, future observation, or privileged label.
+
+\section{Conditional decision loss and ties}
+
+An optimal decision under a missing previous action minimizes the expected downstream decision loss conditional on its visible inputs. Recovering the previous trajectory ID is sufficient but can be unnecessary. We measured an upper-information diagnostic by granting all policies the exact current native unary utilities and safety gates and varying only their estimate of the previous action's compatibility. At $\beta=0.01$, ignoring the prior gave 2.99 points of mean conditional regret on the held incoming edges if proxy ties used the first menu index. Breaking those ties with the visual score gave 2.87 points. Even an oracle choosing the most favorable true return within every proxy tie lost 1.67 points. Providing the preceding frame's true unpenalized base command reduced the respective losses to 0.38, 0.39 and 0.28 points. The favorable tie selector has privileged information. These are conditional one-transition losses rather than gains achieved by a deployed head.
+
+\section{Strong comparators and uncertainty}
+
+\input{external-controls}
+
+\begin{table}[ht]
+\centering\small
+\caption{Native scores from the same frozen spatial VLA under different history assumptions. Each row exports one trajectory per request. The online policy carries only its branch's earlier decision. The four-frame prototype has access to recorded poses and acquisition metadata.}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Confirm. ePDMS & Test PDMS & Test ePDMS & NavHard two-stage\\\midrule
+Current spatial VLA & 92.153 & 90.247 & 89.793 & 40.995\\
+Four-frame kinematic reference & 92.229 & 90.319 & 89.934 & 41.122\\
+Four-frame previous-VLA reference & 92.696 & 90.326 & 90.455 & 42.101\\
+Persistent previous decision & 93.084 & 90.238 & 90.842 & 44.331\\
+\bottomrule
+\end{tabular}\label{tab:memory}
+\end{table}
+
+
+On NAVTEST, the published ReCogDrive imitation planner averaged 86.06 PDMS and 86.30 ePDMS over five fixed diffusion streams. Its mean NavHard two-stage score was 26.35. Replacing its action head, vocabulary, supervision and readout changes all these factors. The spatial ensemble's 14.65-point advantage on NavHard has a recording-cluster interval of $[11.28,17.73]$. Against a matched replacement head using only compressed visual features its advantage is 1.56 points $[-2.19,4.61]$.
+
+The public ChainFlow-VLA 85k checkpoint \citep{chainflow} uses additional cameras and visual pathways. We reproduced its original sampler and both official scoring versions. Of the 17,475 tuning frames, 13,034 fall within the author's action-training split. On the common 3,241-scene confirmation subset from eleven recordings that neither action-training set used, ChainFlow scores 92.40 PDMS and 86.51 ePDMS. Our spatial base scores 89.30 and 87.96. The respective advantages of ChainFlow and the spatial base are 3.11 PDMS points $[2.30,3.96]$ and 1.45 ePDMS points $[0.44,2.32]$.
+
+All benchmark numbers come from native predictions for a complete declared population or an explicitly named source-restricted comparison. Source-recording bootstraps retain the original number of scenes or groups in each sampled recording. Bootstraps over 225 reactive groups and their 34 parent recordings give different intervals. Duplicate use of a historical picture inside multiple requests never increases the number of independent recordings.
+
+\section{Replacing one command at a time}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.92\textwidth]{../../results/figures/history-mechanism-latency.pdf}
+\caption{Native score changes from replacing each command alone and both together on NAVTEST. The right panel shows decision latency in a separate paired hardware experiment. The dotted line marks the observation period.}\label{fig:timingandoutcome}
+\end{figure}
+
+For a fixed request and incoming edge write $R_{ij}$ for the native return with the preceding command from policy $i$ and the current command from policy $j$. Here $0$ denotes the spatial base and $1$ the reranker. We recompute the official binary comfort function on the two stored bicycle-model state sequences over their exact observed overlap. At boundaries $R_{ij}$ is the unary score for the current command. The simulator's own selected-action scores $R_{00}$ and $R_{11}$ match the published rows to $2\times10^{-12}$ and their comfort bits match exactly. This provides a direct check on time offsets, human-filtered safety gates and population order.
+
+The difference $R_{11}-R_{00}$ is the sum of the current-only change $R_{01}-R_{00}$, the previous-only change $R_{10}-R_{00}$ and the additional joint change $R_{11}-R_{01}-R_{10}+R_{00}$. The same units and recording resamples are used for all terms. The mixed assignments are diagnostic interventions on a known evaluator. A realized policy issues both commands. On the full raw-window NAVTEST run, out of 10,040 official incoming edges, both commands changed relative to the original base on 131 edges under the independent reconstructed policy and 225 under the persistent policy. These counts help explain why sub-point aggregate differences can be detectable on a large set of requests.
+
+\section{A distribution over the preceding command}
+
+An ambiguous set of commands can be given a probability distribution. In a further training-domain screen, we restricted the hypotheses two steps back to the highest visual score minus the maximum possible compatibility penalty. Inside this band, we assigned softmax probabilities at half the penalty magnitude, propagated each action through the intervening decision map, and averaged its log compatibility with each current candidate. The comparison supplied the exact historical score menus. It evaluated the plans actually emitted by each method along the held segments.
+
+At $\beta=0.005$, 743 of 2,691 eligible two-step windows retained more than one preceding action with positive mass. Averaging these states improved held ePDMS over a one-step point reference by 0.072 points $[0.032,0.113]$. Against a point propagated through the same two steps the difference was $-0.014$ $[-0.035,0.010]$. At $\beta=0.01$ the corresponding differences were 0.102 $[0.016,0.176]$ and $-0.018$ $[-0.095,0.051]$. This exploratory treatment of the uncertainty did not meet the prespecified 0.20-point improvement over all three point or soft-history controls for expansion to independent sensor requests.
+
+\section{Zero-shot closed-loop test of the initial action-head replacement}
+
+An earlier frozen three-seed, top-$K$ head using tracked command geometry and the compressed front-view VLM features was evaluated in HUGSIM \citep{hugsim}. We fixed this transfer configuration before opening any HUGSIM scores. The four-frame and persistent history rerankers are separate policies. The two arms here are the replacement head and the original ReCogDrive diffusion imitation head on the same VLM, both run in the same evaluation. Their input history, traffic seed, camera, controller, route mapping and initial scene were paired. Each of 436 scenario configurations was repeated for five fixed diffusion noise streams in the imitation head, giving 2,180 paired runs or 4,360 episodes. Traffic was fixed within each configuration. We resampled the 81 underlying reconstructions jointly across their configurations and seeds.
+
+The original head scored 0.1684 HD-Score and the replacement scored 0.2817, a difference of 0.1133 $[0.0898,0.1395]$. On KITTI-360 the scores were 0.0636 and 0.1793, on nuScenes 0.2751 and 0.3969, on PandaSet 0.1937 and 0.2773, and on Waymo 0.1615 and 0.3002. Averaged over the complete registered population, the no-collision component rose from 0.3710 to 0.5107 and the route-completion component from 0.3723 to 0.4265. This experiment demonstrates transfer of the earlier action-head replacement. It does not isolate the effect of planning memory.
+
+\input{history-diagnostics}
+\input{interruptions}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "c4-1202-alpasim875-official",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T14:12:38.037448+00:00",
+  "submitted_ns": 1796220758037463035,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "bash",
+    "src/alpasim_final_accept.sh"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 8,
+    "memory_gb": 70.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-alpasim875-part0",
+    "c4-1202-alpasim875-part1",
+    "c4-1202-alpasim875-part2",
+    "c4-1202-alpasim875-part3"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/alpasim_final_accept.sh": "5ddf96e173a4ca350fdea2d5055991c9b51597058cf22db94de9bfc9fa5a0599",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/alpasim_audit.py": "ae29e999d4320cc4b0f1f96f9704c9bf58ffdd29c9d41511823fd92993409b4c"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

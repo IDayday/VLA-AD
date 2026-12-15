@@ -1,0 +1,974 @@
+{
+  "status": "PASS_B13_MATCHED_MAIN_BEHAVIOR_DECOMPOSITION",
+  "time": "2026-11-02T16:03:52.026846+00:00",
+  "acceptance": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/ACCEPTANCE.json",
+    "sha256": "98f282fc60d22c9aac0377e5b27979a5059767024be75bfc6a66e9b118dd813e"
+  },
+  "rows": [
+    {
+      "dose": "L1",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "sessions": 130,
+      "Base_PDMS": 94.91631551485219,
+      "fixed_scene_five_noise_Oracle": 96.8983128628043,
+      "Oracle_gain": 1.9819973479521058,
+      "no_candidate_above90_fraction": 0.07050213837064315,
+      "positive_expert_count_distribution": [
+        36368,
+        3350,
+        9938,
+        17582,
+        12645,
+        4671,
+        1035,
+        191,
+        33
+      ],
+      "near_best_and_above90_count_distribution": [
+        6050,
+        8224,
+        8816,
+        7745,
+        5363,
+        5737,
+        5297,
+        4904,
+        6658,
+        27019
+      ],
+      "seed_mean_delta": 1.0336565473677584,
+      "session_bootstrap_95": [
+        0.857557057795848,
+        1.2417186641614328
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 95.93890465069308,
+          "delta": 1.022589135840892,
+          "positive_contribution": 1.3664789624728988,
+          "negative_contribution": -0.34388982663200673,
+          "intervention_fraction": 0.9343689184622377,
+          "selection_regret": 0.9594082121112143,
+          "choice_frequency": [
+            5632,
+            3389,
+            6851,
+            6585,
+            9991,
+            5903,
+            18703,
+            16660,
+            12099
+          ],
+          "proxy_xy_error_mean": 0.041757307946681976,
+          "proxy_heading_error_rad": 0.001302588265389204
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 95.95478151612035,
+          "delta": 1.0384660012681661,
+          "positive_contribution": 1.3711164203314994,
+          "negative_contribution": -0.3326504190633332,
+          "intervention_fraction": 0.9344038782002727,
+          "selection_regret": 0.9435313466839399,
+          "choice_frequency": [
+            5629,
+            3277,
+            6757,
+            6574,
+            9929,
+            5902,
+            19133,
+            16740,
+            11872
+          ],
+          "proxy_xy_error_mean": 0.04157844930887222,
+          "proxy_heading_error_rad": 0.0013078521005809307
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 95.95623001984642,
+          "delta": 1.0399145049942176,
+          "positive_contribution": 1.3752379254543885,
+          "negative_contribution": -0.3353234204601711,
+          "intervention_fraction": 0.9348583547947281,
+          "selection_regret": 0.9420828429578885,
+          "choice_frequency": [
+            5590,
+            3208,
+            6798,
+            6472,
+            9970,
+            5921,
+            19168,
+            16720,
+            11966
+          ],
+          "proxy_xy_error_mean": 0.043708644807338715,
+          "proxy_heading_error_rad": 0.001330066123045981
+        }
+      ]
+    },
+    {
+      "dose": "L1",
+      "population": "TUNE",
+      "scenes": 17475,
+      "sessions": 32,
+      "Base_PDMS": 94.69546521116564,
+      "fixed_scene_five_noise_Oracle": 96.86936979642648,
+      "Oracle_gain": 2.1739045852608436,
+      "no_candidate_above90_fraction": 0.07216022889842633,
+      "positive_expert_count_distribution": [
+        7906,
+        633,
+        1916,
+        3436,
+        2332,
+        976,
+        223,
+        46,
+        7
+      ],
+      "near_best_and_above90_count_distribution": [
+        1261,
+        1629,
+        1714,
+        1466,
+        982,
+        1076,
+        1061,
+        986,
+        1475,
+        5825
+      ],
+      "seed_mean_delta": 1.013277128573079,
+      "session_bootstrap_95": [
+        0.5593511213308776,
+        1.6939253639123735
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 95.71363556841386,
+          "delta": 1.0181703572482073,
+          "positive_contribution": 1.4756977345057876,
+          "negative_contribution": -0.4575273772575803,
+          "intervention_fraction": 0.9363090128755365,
+          "selection_regret": 1.1557342280126368,
+          "choice_frequency": [
+            1113,
+            715,
+            1406,
+            1395,
+            1976,
+            1241,
+            3848,
+            3311,
+            2470
+          ],
+          "proxy_xy_error_mean": 0.04464014992117882,
+          "proxy_heading_error_rad": 0.001466579269617796
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 95.69773146164835,
+          "delta": 1.0022662504827078,
+          "positive_contribution": 1.4651204553547543,
+          "negative_contribution": -0.4628542048720463,
+          "intervention_fraction": 0.9363090128755365,
+          "selection_regret": 1.1716383347781365,
+          "choice_frequency": [
+            1113,
+            702,
+            1399,
+            1402,
+            1934,
+            1237,
+            3941,
+            3328,
+            2419
+          ],
+          "proxy_xy_error_mean": 0.04454348608851433,
+          "proxy_heading_error_rad": 0.0014783099759370089
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 95.71485998915396,
+          "delta": 1.0193947779883223,
+          "positive_contribution": 1.4647103905520262,
+          "negative_contribution": -0.4453156125637041,
+          "intervention_fraction": 0.9385407725321888,
+          "selection_regret": 1.154509807272522,
+          "choice_frequency": [
+            1074,
+            693,
+            1426,
+            1386,
+            1967,
+            1244,
+            3916,
+            3337,
+            2432
+          ],
+          "proxy_xy_error_mean": 0.04636622592806816,
+          "proxy_heading_error_rad": 0.0015025223838165402
+        }
+      ]
+    },
+    {
+      "dose": "L1",
+      "population": "TEST",
+      "scenes": 12146,
+      "sessions": 44,
+      "Base_PDMS": 90.4793124745457,
+      "fixed_scene_five_noise_Oracle": 95.27888180417517,
+      "Oracle_gain": 4.799569329629469,
+      "no_candidate_above90_fraction": 0.11691091717437839,
+      "positive_expert_count_distribution": [
+        4149,
+        619,
+        1581,
+        2662,
+        1984,
+        903,
+        206,
+        36,
+        6
+      ],
+      "near_best_and_above90_count_distribution": [
+        1420,
+        1303,
+        1442,
+        1200,
+        872,
+        853,
+        789,
+        702,
+        767,
+        2798
+      ],
+      "seed_mean_delta": 1.830125779134337,
+      "session_bootstrap_95": [
+        1.376337641450317,
+        2.2753533779702497
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 92.31297549711395,
+          "delta": 1.8336630225682626,
+          "positive_contribution": 2.707210702595867,
+          "negative_contribution": -0.8735476800276043,
+          "intervention_fraction": 0.9288654701136176,
+          "selection_regret": 2.965906307061206,
+          "choice_frequency": [
+            864,
+            664,
+            1144,
+            1072,
+            1301,
+            865,
+            2081,
+            2514,
+            1641
+          ],
+          "proxy_xy_error_mean": 0.04641511291265488,
+          "proxy_heading_error_rad": 0.0014867766294628382
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 92.30635537619452,
+          "delta": 1.827042901648802,
+          "positive_contribution": 2.680715147356718,
+          "negative_contribution": -0.8536722457079159,
+          "intervention_fraction": 0.9294417915363082,
+          "selection_regret": 2.972526427980666,
+          "choice_frequency": [
+            857,
+            653,
+            1119,
+            1071,
+            1307,
+            879,
+            2134,
+            2516,
+            1610
+          ],
+          "proxy_xy_error_mean": 0.046450719237327576,
+          "proxy_heading_error_rad": 0.0015011924551799893
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 92.30898388773163,
+          "delta": 1.8296714131859462,
+          "positive_contribution": 2.6935392145133474,
+          "negative_contribution": -0.8638678013274013,
+          "intervention_fraction": 0.9307590976453153,
+          "selection_regret": 2.9698979164435224,
+          "choice_frequency": [
+            841,
+            653,
+            1147,
+            1059,
+            1310,
+            879,
+            2129,
+            2532,
+            1596
+          ],
+          "proxy_xy_error_mean": 0.04845364764332771,
+          "proxy_heading_error_rad": 0.001524645951576531
+        }
+      ]
+    },
+    {
+      "dose": "L15",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "sessions": 130,
+      "Base_PDMS": 94.91631551485219,
+      "fixed_scene_five_noise_Oracle": 97.18881832143009,
+      "Oracle_gain": 2.2725028065778914,
+      "no_candidate_above90_fraction": 0.0603871208325079,
+      "positive_expert_count_distribution": [
+        37557,
+        6811,
+        13093,
+        15135,
+        8282,
+        3507,
+        1142,
+        250,
+        36
+      ],
+      "near_best_and_above90_count_distribution": [
+        5182,
+        13168,
+        11927,
+        7398,
+        5686,
+        4783,
+        4199,
+        4598,
+        8567,
+        20305
+      ],
+      "seed_mean_delta": 1.0504821820312644,
+      "session_bootstrap_95": [
+        0.862858215734157,
+        1.2798321438216287
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 95.96920667577722,
+          "delta": 1.0528911609250071,
+          "positive_contribution": 1.468983854979374,
+          "negative_contribution": -0.4160926940543668,
+          "intervention_fraction": 0.855383216995094,
+          "selection_regret": 1.2196116456528843,
+          "choice_frequency": [
+            12410,
+            2311,
+            7444,
+            7352,
+            8721,
+            4708,
+            15252,
+            16910,
+            10705
+          ],
+          "proxy_xy_error_mean": 0.04313492402434349,
+          "proxy_heading_error_rad": 0.0013964703539386392
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 95.96048343546296,
+          "delta": 1.0441679206107837,
+          "positive_contribution": 1.4634468836042804,
+          "negative_contribution": -0.41927896299349704,
+          "intervention_fraction": 0.8547772482024868,
+          "selection_regret": 1.2283348859671075,
+          "choice_frequency": [
+            12462,
+            2324,
+            7373,
+            7330,
+            8704,
+            4646,
+            15391,
+            16954,
+            10629
+          ],
+          "proxy_xy_error_mean": 0.043031245470047,
+          "proxy_heading_error_rad": 0.0014068582095205784
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 95.97070297941019,
+          "delta": 1.054387464558003,
+          "positive_contribution": 1.4759696230847148,
+          "negative_contribution": -0.4215821585267124,
+          "intervention_fraction": 0.8555114027012224,
+          "selection_regret": 1.2181153420198882,
+          "choice_frequency": [
+            12399,
+            2259,
+            7438,
+            7232,
+            8892,
+            4728,
+            15180,
+            17064,
+            10621
+          ],
+          "proxy_xy_error_mean": 0.04535358399152756,
+          "proxy_heading_error_rad": 0.0014169708592817187
+        }
+      ]
+    },
+    {
+      "dose": "L15",
+      "population": "TUNE",
+      "scenes": 17475,
+      "sessions": 32,
+      "Base_PDMS": 94.69546521116564,
+      "fixed_scene_five_noise_Oracle": 97.25912252554403,
+      "Oracle_gain": 2.563657314378379,
+      "no_candidate_above90_fraction": 0.05985693848354792,
+      "positive_expert_count_distribution": [
+        8141,
+        1255,
+        2567,
+        2958,
+        1522,
+        731,
+        235,
+        56,
+        10
+      ],
+      "near_best_and_above90_count_distribution": [
+        1046,
+        2614,
+        2242,
+        1465,
+        1049,
+        863,
+        892,
+        975,
+        1929,
+        4400
+      ],
+      "seed_mean_delta": 1.0917609954412177,
+      "session_bootstrap_95": [
+        0.5691172375190712,
+        1.8108163549550755
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 95.78768506460467,
+          "delta": 1.0922198534390266,
+          "positive_contribution": 1.626463102536976,
+          "negative_contribution": -0.5342432490979494,
+          "intervention_fraction": 0.8650071530758227,
+          "selection_regret": 1.4714374609393521,
+          "choice_frequency": [
+            2359,
+            484,
+            1553,
+            1571,
+            1737,
+            1049,
+            3109,
+            3416,
+            2197
+          ],
+          "proxy_xy_error_mean": 0.045617904514074326,
+          "proxy_heading_error_rad": 0.0015456955879926682
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 95.7823574538592,
+          "delta": 1.0868922426935648,
+          "positive_contribution": 1.6288870593851015,
+          "negative_contribution": -0.5419948166915367,
+          "intervention_fraction": 0.8626609442060086,
+          "selection_regret": 1.4767650716848137,
+          "choice_frequency": [
+            2400,
+            478,
+            1536,
+            1518,
+            1742,
+            1044,
+            3148,
+            3431,
+            2178
+          ],
+          "proxy_xy_error_mean": 0.0455864779651165,
+          "proxy_heading_error_rad": 0.0015631015412509441
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 95.7916361013567,
+          "delta": 1.096170890191062,
+          "positive_contribution": 1.6247424980368688,
+          "negative_contribution": -0.5285716078458066,
+          "intervention_fraction": 0.8646638054363376,
+          "selection_regret": 1.4674864241873165,
+          "choice_frequency": [
+            2365,
+            478,
+            1565,
+            1526,
+            1794,
+            1042,
+            3088,
+            3452,
+            2165
+          ],
+          "proxy_xy_error_mean": 0.047708261758089066,
+          "proxy_heading_error_rad": 0.0015771050238981843
+        }
+      ]
+    },
+    {
+      "dose": "L15",
+      "population": "TEST",
+      "scenes": 12146,
+      "sessions": 44,
+      "Base_PDMS": 90.4793124745457,
+      "fixed_scene_five_noise_Oracle": 95.92920537129062,
+      "Oracle_gain": 5.449892896744902,
+      "no_candidate_above90_fraction": 0.10003293265272517,
+      "positive_expert_count_distribution": [
+        4357,
+        1147,
+        2128,
+        2192,
+        1298,
+        695,
+        257,
+        64,
+        8
+      ],
+      "near_best_and_above90_count_distribution": [
+        1215,
+        2211,
+        1860,
+        1158,
+        849,
+        703,
+        567,
+        554,
+        909,
+        2120
+      ],
+      "seed_mean_delta": 1.9280793721007954,
+      "session_bootstrap_95": [
+        1.4559710648436717,
+        2.3937065422101056
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 92.40481686341236,
+          "delta": 1.925504388866673,
+          "positive_contribution": 2.952823572351174,
+          "negative_contribution": -1.0273191834845008,
+          "intervention_fraction": 0.8536143586365882,
+          "selection_regret": 3.524388507878229,
+          "choice_frequency": [
+            1778,
+            492,
+            1254,
+            1173,
+            1106,
+            709,
+            1715,
+            2451,
+            1468
+          ],
+          "proxy_xy_error_mean": 0.04743547365069389,
+          "proxy_heading_error_rad": 0.0015665253158658743
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 92.41471624391909,
+          "delta": 1.935403769373379,
+          "positive_contribution": 2.957073706965597,
+          "negative_contribution": -1.0216699375922182,
+          "intervention_fraction": 0.8532850321093364,
+          "selection_regret": 3.5144891273715224,
+          "choice_frequency": [
+            1782,
+            493,
+            1231,
+            1157,
+            1100,
+            719,
+            1752,
+            2466,
+            1446
+          ],
+          "proxy_xy_error_mean": 0.04748264700174332,
+          "proxy_heading_error_rad": 0.0015837328974157572
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 92.40264243260805,
+          "delta": 1.9233299580623344,
+          "positive_contribution": 2.9657589449026696,
+          "negative_contribution": -1.0424289868403351,
+          "intervention_fraction": 0.8536966902684011,
+          "selection_regret": 3.526562938682567,
+          "choice_frequency": [
+            1777,
+            482,
+            1234,
+            1159,
+            1092,
+            720,
+            1712,
+            2500,
+            1470
+          ],
+          "proxy_xy_error_mean": 0.04973996803164482,
+          "proxy_heading_error_rad": 0.0016050254926085472
+        }
+      ]
+    },
+    {
+      "dose": "L2",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "sessions": 130,
+      "Base_PDMS": 94.91631551485219,
+      "fixed_scene_five_noise_Oracle": 97.30531453457056,
+      "Oracle_gain": 2.38899901971838,
+      "no_candidate_above90_fraction": 0.05623856525235104,
+      "positive_expert_count_distribution": [
+        40154,
+        10866,
+        14467,
+        10778,
+        5313,
+        2736,
+        1162,
+        289,
+        48
+      ],
+      "near_best_and_above90_count_distribution": [
+        4826,
+        16947,
+        12842,
+        7858,
+        5453,
+        4249,
+        4144,
+        5514,
+        9350,
+        14630
+      ],
+      "seed_mean_delta": 0.9215073717050922,
+      "session_bootstrap_95": [
+        0.7305659629953748,
+        1.1565215462105765
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 95.84084625672656,
+          "delta": 0.9245307418743722,
+          "positive_contribution": 1.454966724211538,
+          "negative_contribution": -0.5304359823371658,
+          "intervention_fraction": 0.7587894608043071,
+          "selection_regret": 1.4644682778440075,
+          "choice_frequency": [
+            20699,
+            1883,
+            7753,
+            7943,
+            7308,
+            4353,
+            11561,
+            15403,
+            8910
+          ],
+          "proxy_xy_error_mean": 0.045224979519844055,
+          "proxy_heading_error_rad": 0.0015303556574508548
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 95.82900634007903,
+          "delta": 0.9126908252268351,
+          "positive_contribution": 1.4511743974118276,
+          "negative_contribution": -0.5384835721849922,
+          "intervention_fraction": 0.7576590959411744,
+          "selection_regret": 1.4763081944915446,
+          "choice_frequency": [
+            20796,
+            1875,
+            7763,
+            8001,
+            7302,
+            4316,
+            11580,
+            15332,
+            8848
+          ],
+          "proxy_xy_error_mean": 0.04553729295730591,
+          "proxy_heading_error_rad": 0.0015176779124885798
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 95.84361606286626,
+          "delta": 0.9273005480140699,
+          "positive_contribution": 1.4553175754800056,
+          "negative_contribution": -0.5280170274659357,
+          "intervention_fraction": 0.7581368790276531,
+          "selection_regret": 1.4616984717043096,
+          "choice_frequency": [
+            20755,
+            1851,
+            7702,
+            7813,
+            7445,
+            4341,
+            11486,
+            15525,
+            8895
+          ],
+          "proxy_xy_error_mean": 0.04733601212501526,
+          "proxy_heading_error_rad": 0.001604330027475953
+        }
+      ]
+    },
+    {
+      "dose": "L2",
+      "population": "TUNE",
+      "scenes": 17475,
+      "sessions": 32,
+      "Base_PDMS": 94.69546521116564,
+      "fixed_scene_five_noise_Oracle": 97.4270904371512,
+      "Oracle_gain": 2.731625225985567,
+      "no_candidate_above90_fraction": 0.05573676680972818,
+      "positive_expert_count_distribution": [
+        8612,
+        1990,
+        2792,
+        2200,
+        1009,
+        558,
+        236,
+        65,
+        13
+      ],
+      "near_best_and_above90_count_distribution": [
+        974,
+        3340,
+        2403,
+        1491,
+        1076,
+        862,
+        867,
+        1196,
+        2078,
+        3188
+      ],
+      "seed_mean_delta": 1.0462319006192824,
+      "session_bootstrap_95": [
+        0.507232989044837,
+        1.783565204576826
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 95.74321669945465,
+          "delta": 1.0477514882890084,
+          "positive_contribution": 1.6745579596916338,
+          "negative_contribution": -0.6268064714026252,
+          "intervention_fraction": 0.769098712446352,
+          "selection_regret": 1.6838737376965582,
+          "choice_frequency": [
+            4035,
+            398,
+            1563,
+            1692,
+            1474,
+            945,
+            2347,
+            3191,
+            1830
+          ],
+          "proxy_xy_error_mean": 0.04732035472989082,
+          "proxy_heading_error_rad": 0.001667661126703024
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 95.72753381637126,
+          "delta": 1.032068605205608,
+          "positive_contribution": 1.6634440125727954,
+          "negative_contribution": -0.6313754073671874,
+          "intervention_fraction": 0.7686981402002862,
+          "selection_regret": 1.699556620779959,
+          "choice_frequency": [
+            4042,
+            403,
+            1569,
+            1712,
+            1470,
+            946,
+            2328,
+            3163,
+            1842
+          ],
+          "proxy_xy_error_mean": 0.047733124345541,
+          "proxy_heading_error_rad": 0.0016665756702423096
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 95.75434081952886,
+          "delta": 1.05887560836323,
+          "positive_contribution": 1.6820522780909468,
+          "negative_contribution": -0.6231766697277168,
+          "intervention_fraction": 0.7678397711015736,
+          "selection_regret": 1.6727496176223369,
+          "choice_frequency": [
+            4057,
+            391,
+            1559,
+            1669,
+            1494,
+            950,
+            2326,
+            3195,
+            1834
+          ],
+          "proxy_xy_error_mean": 0.049310214817523956,
+          "proxy_heading_error_rad": 0.0017482987605035305
+        }
+      ]
+    },
+    {
+      "dose": "L2",
+      "population": "TEST",
+      "scenes": 12146,
+      "sessions": 44,
+      "Base_PDMS": 90.4793124745457,
+      "fixed_scene_five_noise_Oracle": 96.23890091256438,
+      "Oracle_gain": 5.759588438018667,
+      "no_candidate_above90_fraction": 0.09114111641692739,
+      "positive_expert_count_distribution": [
+        4809,
+        1734,
+        2236,
+        1559,
+        843,
+        590,
+        275,
+        87,
+        13
+      ],
+      "near_best_and_above90_count_distribution": [
+        1107,
+        2806,
+        2016,
+        1229,
+        783,
+        603,
+        480,
+        546,
+        989,
+        1587
+      ],
+      "seed_mean_delta": 1.751992523582462,
+      "session_bootstrap_95": [
+        1.3429870727904156,
+        2.1488324616555685
+      ],
+      "bootstrap_interpretation": "resample sessions for the mean of three frozen policies; not independent training repeats or a correction for historical TEST use",
+      "models": [
+        {
+          "seed": 20261026,
+          "PDMS": 92.24836360786009,
+          "delta": 1.7690511333143935,
+          "positive_contribution": 3.0695813188354135,
+          "negative_contribution": -1.3005301855210203,
+          "intervention_fraction": 0.7633788901696031,
+          "selection_regret": 3.990537304704272,
+          "choice_frequency": [
+            2874,
+            432,
+            1291,
+            1220,
+            905,
+            679,
+            1308,
+            2236,
+            1201
+          ],
+          "proxy_xy_error_mean": 0.04927622154355049,
+          "proxy_heading_error_rad": 0.0016962019726634026
+        },
+        {
+          "seed": 20261027,
+          "PDMS": 92.22623338563311,
+          "delta": 1.7469209110874009,
+          "positive_contribution": 3.0598117946925494,
+          "negative_contribution": -1.3128908836051485,
+          "intervention_fraction": 0.7638728799604808,
+          "selection_regret": 4.012667526931264,
+          "choice_frequency": [
+            2868,
+            439,
+            1294,
+            1227,
+            907,
+            682,
+            1298,
+            2236,
+            1195
+          ],
+          "proxy_xy_error_mean": 0.049514029175043106,
+          "proxy_heading_error_rad": 0.0016862736083567142
+        },
+        {
+          "seed": 20261028,
+          "PDMS": 92.2193180008913,
+          "delta": 1.7400055263455922,
+          "positive_contribution": 3.0782143502041026,
+          "negative_contribution": -1.3382088238585106,
+          "intervention_fraction": 0.7662604972830561,
+          "selection_regret": 4.019582911673073,
+          "choice_frequency": [
+            2839,
+            427,
+            1285,
+            1210,
+            944,
+            694,
+            1308,
+            2248,
+            1191
+          ],
+          "proxy_xy_error_mean": 0.051459044218063354,
+          "proxy_heading_error_rad": 0.0017844007816165686
+        }
+      ]
+    }
+  ],
+  "Oracle_is_privileged": true
+}

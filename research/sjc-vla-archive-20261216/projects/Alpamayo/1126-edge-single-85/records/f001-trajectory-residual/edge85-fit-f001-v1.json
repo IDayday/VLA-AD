@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "edge85-fit-f001-v1",
+  "group": "edge85-fit",
+  "priority": 9,
+  "submitted": "2026-11-26T07:44:29.410765+00:00",
+  "submitted_ns": 1795679069410782876,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/train.py"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 12,
+    "memory_gb": 48.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "8"
+  },
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/f001-smoke/ACCEPTED.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/confirm.json": "6d77f3e431ab20b0e1265b8460586c77403731aa893f5db9fd14a0079187eedf",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/train.json": "18743816216d00c71d0ba8bc6e35124705e051c3e7be7352150e5092ed67774a",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/validation.json": "6481101fe7810ccfbe37b7f013d3fe0d0ab09ca3a7ee18d736908ef7e25cb8ec",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/split.json": "7afbb0b326caa0d3ebf026a977d0fa07e94a28053be4ab48682a5f2443ae1356",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/prepare.py": "512e22fd93a9be74939825a19691c217f22c0e2d7b9de61289de26019a8cca29",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/recipe.json": "711fbf81c35d2ab397c2e6cfd72dc31110d8c03774a5425c8891f1738e15b7aa",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/calibrate.py": "f5c0f442eb0a011472c6e8c34ff3f17b9b968993da4d33c881772fdb52ab3be9",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f001-trajectory-residual/train.py": "a75d6d1bb2ecf99a33a52a27563eb59b6fa55f021ac6c485a5ecb741ac3f25fa"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

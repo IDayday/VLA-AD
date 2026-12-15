@@ -1,0 +1,99 @@
+{
+  "alerts": {
+    "comfort": "==0",
+    "dac": "<1",
+    "nc": "==0",
+    "nc_or_ttc": "(nc==0)|(ttc==0)",
+    "ttc": "==0"
+  },
+  "bootstrap": {
+    "replicates": 4000,
+    "seed": 20261201,
+    "unit": "base reconstruction"
+  },
+  "complete_event": [
+    "full horizon",
+    "physical contact",
+    "noncontact goal terminal"
+  ],
+  "complete_window_s": 4,
+  "deviation_threshold_m": [
+    1.0,
+    2.0
+  ],
+  "evaluation_code": {
+    "path": "/mnt/workspace/ICML2027-Research/1130-idea-pilot/src/hugsim_replanning.py",
+    "sha256": "e65e45f40e29fcce324dfcd19b99e86c89d8320048f7233512951c58ff149984"
+  },
+  "event_anchor_offset_in_steps": {
+    "input": 0,
+    "input_minus_step": -1,
+    "score_post_step": 1
+  },
+  "event_s": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "event_starts_after_anchor": true,
+  "known_negative_goal_terminal": "absorbing within the observed episode",
+  "native_plan_s": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0
+  ],
+  "next_plan_alignment": "same absolute timestamps",
+  "official_references": [
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/utils/score_calculator.py",
+      "sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/utils/sim_utils.py",
+      "sha256": "36c2ba6a7dee38555f84dde95851ec00be5a699969d53de8906b3e67676792bc"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/hugsim_env/envs/hug_sim.py",
+      "sha256": "c42ef368852754bdec76c81254b72dcda45eccef058dce015ea549c0b17c7d12"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1121-first-baselines/code/hugsim/simulator.py",
+      "sha256": "3769a81ab1649b11f8f06d6f4a167ab1f2e65efc6e68ae199d98c1496342537c"
+    }
+  ],
+  "official_score_s": [
+    0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5
+  ],
+  "prefix_comparison_s": 0.25,
+  "primary_deviation": "input-anchored local trajectory",
+  "primary_frame_set": "4 seconds of input-anchored follow-up or an observed contact/goal",
+  "right_censor": [
+    "noncontact off-route terminal",
+    "truncation",
+    "400-decision cap"
+  ],
+  "score_actor_window_s": 3.5,
+  "source_bank": {
+    "path": "/mnt/workspace/ICML2027-Research/1130-idea-pilot/results/hugsim-contrast/first_inputs.npz",
+    "sha256": "95ec2a0cec7207f9545a47f9156d75498b6d660be104efb774faa4099ed775f7"
+  },
+  "source_index": {
+    "path": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/accepted/hugsim/attempt-000/rollout-index.json",
+    "sha256": "e94d6ed6c954d8917db5d8c10272eb6f1479b7971caa8e2e1f2df0469a792ac6"
+  },
+  "step_s": 0.25,
+  "zero_lead": "input action transitions into physical contact at score timestamp"
+}

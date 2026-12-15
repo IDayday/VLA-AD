@@ -1,0 +1,15 @@
+{
+  "name": "REAL50_LONG",
+  "real_fraction": 0.5,
+  "data": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage5_synthetic_rl/resources/LONG_DATA.json",
+  "minimum_total_updates": 3072,
+  "global_batch": 32,
+  "equivalent_natural_exposure_epochs": 3,
+  "maximum_parallel_RL_nodes": 1,
+  "initialization": "originalRL Base; optimizer fresh at E0; PURE_SYN reuses exactly matching existing first256 updates",
+  "reference": "fixed originalRL",
+  "sampling": "source-level natural; mixed batch fractions exact; no quality balancing",
+  "all256update_checkpoints_full_TUNE": true,
+  "no_TEST_selection": true,
+  "short_pilot_not_a_negative_conclusion": true
+}

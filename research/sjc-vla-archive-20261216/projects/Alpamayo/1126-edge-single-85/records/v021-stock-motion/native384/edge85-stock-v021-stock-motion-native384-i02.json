@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "edge85-stock-v021-stock-motion-native384-i02",
+  "group": "edge85-stock",
+  "priority": 8,
+  "submitted": "2026-11-26T10:01:11.353225+00:00",
+  "submitted_ns": 1795687271353241431,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py",
+    "infer",
+    "v021-stock-motion",
+    "native384",
+    "2"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 512.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v021-stock-motion/smoke.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/native384/loc-02.json": "d45c617a3b20b85b54610e38bcb4566a7b6788aa3af97d5d78a588bb2ad451ae",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_cohorts.py": "d9ded5361d85667bca56087ccae06b4f9ae160b795dbde742f5cd43c721ab6cd",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py": "2ba11e302b70db905bd6a3f5ba672dead6d017bc929708fc2b512b302ac00dab",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/native384/part-02.json": "832b293f717e6394f77e78451fda0644329dd53b61a1bc91f3fde6d5924b2e06",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/native384/MANIFEST.json": "4990aad7b2e29c7b67f72d13d2474db9d726bbe02e79e3f84d92ae7db39f452c",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v021-stock-motion/CHECKPOINT.json": "f2b6204c652dcbe2cd0b66aeb333b0a9cfa4581099991ab2572119800ec9d418",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/SELECTION.json": "670ef4282268a47191ddea314e63cec473e1ec384bc0fdaa5f5ac0d47b2ed5ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

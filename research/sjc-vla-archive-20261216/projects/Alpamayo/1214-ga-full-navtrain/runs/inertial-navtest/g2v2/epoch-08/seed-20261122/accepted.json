@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "group": "g2v2",
+  "epoch": 8,
+  "seed": 20261122,
+  "checkpoint_sha256": "63d5e0a173aa6d807bde4c372934d3804755016466bd5016ddef8954bffa67b2",
+  "coverage": 12146,
+  "base": {
+    "pdms": 93.8125320329115,
+    "epdms": 94.16352017267923
+  },
+  "reranked": {
+    "pdms": 93.64823946860862,
+    "epdms": 94.91945441018677
+  },
+  "delta": {
+    "pdms": -0.1642925643028832,
+    "epdms": 0.755934237507546
+  },
+  "pairs": 10040,
+  "changed": 896,
+  "cpu_rounding_ties": 0,
+  "compatibility": {
+    "base": 0.8403386454183267,
+    "reranked": 0.9306772908366534
+  },
+  "metrics": {
+    "v1": {
+      "status": "PASS",
+      "coverage": 12146,
+      "seed": 20261122,
+      "version": 1,
+      "baseline": {
+        "value": 93.8125320329115,
+        "metric_values": {
+          "no_at_fault_collisions": 99.60069158570722,
+          "drivable_area_compliance": 99.09435205005764,
+          "ego_progress": 91.47643946749413,
+          "time_to_collision_within_bound": 95.1259673966738,
+          "comfort": 100.0,
+          "driving_direction_compliance": 98.67034414622098
+        },
+        "metric_counts": {
+          "no_at_fault_collisions": 12146,
+          "drivable_area_compliance": 12146,
+          "ego_progress": 12146,
+          "time_to_collision_within_bound": 12146,
+          "comfort": 12146,
+          "driving_direction_compliance": 12146
+        }
+      },
+      "reranked": {
+        "value": 93.64823946860862,
+        "metric_values": {
+          "no_at_fault_collisions": 99.57599209616335,
+          "drivable_area_compliance": 98.98732092870081,
+          "ego_progress": 91.19246169979651,
+          "time_to_collision_within_bound": 95.16713321258027,
+          "comfort": 100.0,
+          "driving_direction_compliance": 98.67446072781163
+        },
+        "metric_counts": {
+          "no_at_fault_collisions": 12146,
+          "drivable_area_compliance": 12146,
+          "ego_progress": 12146,
+          "time_to_collision_within_bound": 12146,
+          "comfort": 12146,
+          "driving_direction_compliance": 12146
+        }
+      },
+      "csv": "/mnt/workspace/Alpamayo/1214-ga-full-navtrain/runs/inertial-navtest/g2v2/epoch-08/seed-20261122/navsim-v1/g2v2.csv"
+    },
+    "v2": {
+      "status": "PASS",
+      "coverage": 12146,
+      "seed": 20261122,
+      "version": 2,
+      "baseline": {
+        "value": 94.16352017267923,
+        "metric_values": {
+          "no_at_fault_collisions": 99.60069158570722,
+          "drivable_area_compliance": 99.09435205005764,
+          "driving_direction_compliance": 99.83945331796477,
+          "traffic_light_compliance": 99.94236785773094,
+          "ego_progress": 93.04617436963461,
+          "time_to_collision_within_bound": 99.36604643504035,
+          "lane_keeping": 98.21340358965914,
+          "history_comfort": 98.36160052692244,
+          "two_frame_extended_comfort": 84.03386454183267
+        },
+        "metric_counts": {
+          "no_at_fault_collisions": 12146,
+          "drivable_area_compliance": 12146,
+          "driving_direction_compliance": 12146,
+          "traffic_light_compliance": 12146,
+          "ego_progress": 12146,
+          "time_to_collision_within_bound": 12146,
+          "lane_keeping": 12146,
+          "history_comfort": 12146,
+          "two_frame_extended_comfort": 10040
+        }
+      },
+      "reranked": {
+        "value": 94.91945441018677,
+        "metric_values": {
+          "no_at_fault_collisions": 99.57599209616335,
+          "drivable_area_compliance": 98.98732092870081,
+          "driving_direction_compliance": 99.83945331796477,
+          "traffic_light_compliance": 99.94236785773094,
+          "ego_progress": 92.88028620884585,
+          "time_to_collision_within_bound": 99.35781327185906,
+          "lane_keeping": 98.29573522147209,
+          "history_comfort": 98.36160052692244,
+          "two_frame_extended_comfort": 93.06772908366534
+        },
+        "metric_counts": {
+          "no_at_fault_collisions": 12146,
+          "drivable_area_compliance": 12146,
+          "driving_direction_compliance": 12146,
+          "traffic_light_compliance": 12146,
+          "ego_progress": 12146,
+          "time_to_collision_within_bound": 12146,
+          "lane_keeping": 12146,
+          "history_comfort": 12146,
+          "two_frame_extended_comfort": 10040
+        }
+      },
+      "csv": "/mnt/workspace/Alpamayo/1214-ga-full-navtrain/runs/inertial-navtest/g2v2/epoch-08/seed-20261122/navsim-v2/g2v2.csv"
+    }
+  },
+  "parity": {},
+  "source": "/mnt/workspace/Alpamayo/1214-ga-full-navtrain/runs/navtest-g2v2/epoch-08/seed-20261122/accepted.json",
+  "selections": "/mnt/workspace/Alpamayo/1214-ga-full-navtrain/runs/inertial-navtest/g2v2/epoch-08/seed-20261122/selected.npz",
+  "seconds": 94.23949648501002
+}

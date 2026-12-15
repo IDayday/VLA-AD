@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NavSafe 合成视频抽检 · 第二批</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}
+body{background:#f5f6f3;color:#172c32;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{width:min(1120px,calc(100% - 265px));margin:40px 40px 100px max(220px,calc(50% - 480px))}
+nav{position:fixed;top:55px;left:28px;display:grid;gap:10px;font-size:14px}
+nav b{letter-spacing:.08em;margin-bottom:10px}a{color:#006861;text-underline-offset:4px}
+header{background:#143644;color:white;padding:30px 34px;border-radius:12px}
+header p{color:#e0efea;margin-bottom:0}header small{color:#8addcc;letter-spacing:.1em}
+h1{font-size:clamp(24px,3.2vw,38px);line-height:1.3;margin:10px 0}h2{font-size:24px;margin:44px 0 14px}
+h3,p{margin:10px 0}small,figcaption{color:#536972;font-size:14px;overflow-wrap:anywhere}
+article,figure,details{background:white;padding:16px 20px;margin:14px 0;border:1px solid #dde4e1;border-radius:10px}
+summary,select{cursor:pointer}summary{color:#07695f;font-weight:bold}
+table{background:white;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;margin:18px 0}
+th,td{padding:8px 12px;text-align:center;border-bottom:1px solid #dfe6e5}
+th{background:#deece9}td:first-child,th:first-child,.text{text-align:left}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;padding:10px}
+img,video{width:100%;display:block;margin:8px 0}video{margin-top:0;aspect-ratio:832/480;background:#122833}
+select{padding:8px;border-radius:6px;border:1px solid #b2c4c1;background:white;font-size:15px;margin-right:6px}
+.RETAIN{color:#006860}.CHECK{color:#8b5600}.ISOLATE{color:#a53a25}
+.bar{background:#f5f6f3;position:sticky;top:0;padding:10px 0;z-index:1}article{scroll-margin-top:56px}
+li{margin:9px 0}code{overflow-wrap:anywhere}.scroll{overflow-x:auto}
+@media(max-width:920px){nav{position:static;display:flex;flex-wrap:wrap;padding:12px 4vw;gap:12px}nav b{display:none}main{width:92%;margin:12px auto}header{padding:20px}.examples{grid-template-columns:1fr}td,th{padding:6px}article{padding:10px}select{font-size:13px;padding:5px;margin:3px 0}.bar{position:static}}
+</style>
+<nav><b>NavSafe · 第二批</b><a href="#findings">抽检结论</a><a href="#films">成片对照</a>
+<a href="#triage">告警处理</a><a href="#motion">骑行朝向</a><a href="#review">逐条证据</a><a href="#method">复核方法</a></nav>
+<main>
+<header id="findings"><small>ALPAMAYO 2 EDGE　/　NAVSAFE　/　2026.12.15</small>
+<h1>合成画面能否解释专家的驾驶动作？</h1>
+<p>在 32 条告警抽样中，10 条仍值得保留。同期 16 条无告警抽样中，2 条同向跟骑画成了迎面骑行，1 条横向来车出现在人行道上。训练前需要一起核对目标、方向和实际占道。</p></header>
+<h2>56 条视频样本，覆盖全部 21 个合成类别</h2>
+<p>先按告警状态各抽 16 条，再补看 6 个未覆盖类别的 8 条无告警样本，其中禁令标志占 3 条。共检查两分片、四座城市的 77 路编辑视频。另抽 12 条未重复的同向骑行样本，单独核对训练帧。</p>
+@@STATUS@@
+<small>强告警与识别不确定样本在抽检中占比较高。表内比例仅描述本次抽样。保留候选表示画面支持预期驾驶任务，仍需通过训练前的复核。待核对和建议隔离样本均暂缓训练。</small>
+<h2 id="films">六路成片看三个问题</h2>
+<p>依次对照跨视角一致性、误报与漏报、目标画错与落点错误。视频包含预热，播放至约 5.5 秒进入最后四个训练采样时刻。点击样本编号可查看原片与训练画面对照。</p>
+@@EXAMPLES@@
+<h2 id="triage">1,107 条告警该如何处理</h2>
+<p>4,074 条中，装配排除了 8 条，其中 3 条同时有语义告警。剩余 4,066 条中有 1,104 条告警，按以下四种情况安排复核。原始自动判定和成片均保留。</p>
+<ul>
+<li><b>221 条类别正确但得分未提高。</b>先核对原片与训练画面的新增目标。要求至少两个训练时刻能辨认目标，位置和动作能解释专家反应。</li>
+<li><b>235 条唯一错分类别是护栏被认成锥桶。</b>含 161 条强告警和 74 条识别不确定。比较整段施工占道、通道宽度、工人和设施，保留作用相符的编辑。设施融成一团、边界消失或压住工人时暂缓。</li>
+<li><b>288 条其余识别不确定。</b>并排核对原片、四帧目标和相邻镜头。重点检查遮挡、接地和轮廓，避免原片中的同类物体被当作新增目标。</li>
+<li><b>360 条其余强告警。</b>优先隔离。复核后仅回收有明确画面证据且行为相符的样本。目标画错、消失或与轨迹方向相反时先剔出训练候选，按模板定位后再决定是否重做。</li>
+</ul>
+<p>另有 2,962 条已装配且无告警。其中 246 条同向骑行应先核对骑手朝向。路口横穿和倒车场景优先检查运动方向、路缘和相邻视角。其他模板也需做事件核查。</p>
+<details><summary>按告警触发原因查看首轮 48 条抽检结果</summary>@@STRATA@@</details>
+<details><summary>查看 4,074 条的逐类分布</summary>
+<p>装配排除列与语义列有交集。告警率以该类全部生成样本为分母。</p>
+<div class="scroll"><table><tr><th>类别</th><th>总数</th><th>无告警</th><th>识别不确定</th><th>强告警</th><th>告警率</th><th>装配排除</th></tr>@@CAT_ROWS@@</table></div></details>
+<h2 id="motion">类别对了，骑手仍可能朝错方向</h2>
+<p>从 R-2 无告警同向跟骑样本中再选 12 条，三种参考外观各 4 条。按轨迹，骑手应背向相机前行。逐帧观察发现 4 条有明显迎面特征，4 条背影清楚，4 条姿态或方向存疑。</p>
+<p>用 CLIP 对比正面和背面两组描述，每组 3 种说法。四帧中至少 3 帧偏向正面时报警。该规则只抓到 D03 和 D10，漏掉 D01 和 D12，适合安排复核顺序。D12 四帧均偏向背面，训练图里却能看见身前的车把和面部。</p>
+<details><summary>检查 12 条骑行样本的训练帧和逐帧投票</summary>
+<img src="@@RIDERS@@" alt="12 条无告警骑行样本的四个训练时刻">
+<table><tr><th>编号</th><th>目视判断</th><th>正面票数</th><th class="text">画面证据</th></tr>@@RIDER_ROWS@@</table></details>
+<h2 id="review">逐条复核原片、训练输入和视频</h2>
+<p>每个镜头左侧上排是原片，下排是模型实际读取的同位置裁图，按 −1.5、−1、−0.5、0 秒排列。右侧前两排是 12 个时刻的 MP4 局部，下排是 3 个全景。深色空格表示投影框在该时刻未进入此镜头。裁图跟随目标，运动方向还需结合全景和轨迹。</p>
+<div class="bar"><select id="status" aria-label="筛查状态"><option value="">全部状态</option><option value="NO_ALERT">无告警</option><option value="REVIEW">识别不确定</option><option value="HOLD">强告警</option></select>
+<select id="result" aria-label="抽检意见"><option value="">全部意见</option><option value="RETAIN">保留候选</option><option value="CHECK">待核对</option><option value="ISOLATE">建议隔离</option></select>
+<select id="cat" aria-label="类别"><option value="">全部类别</option>@@OPTIONS@@</select> <output id="count">56 条</output></div>
+@@CARDS@@
+<h2 id="method">复核口径与记录</h2>
+<p>以通过 nCoC 解码的样本为抽样框，按种子 20261122 与样本 ID 的 SHA-256 排序分层选取，打乱展示顺序。逐相机完整解码 57 帧，观察其中 12 个时刻，并独立读取第 44、48、52、56 帧的训练 PNG 与原片。多镜头中有些仅在预热阶段看到目标。抽检覆盖实际编辑的物理相机，前长焦由前广角裁切。</p>
+<p>原筛查器对每个目标、每个训练时刻选投影面积最大的一个视角，并对比原片和生成图。其他类别平均分领先至少 1.5 且获得两帧以上支持时标为强告警。其他类别领先较少或目标分数未提高时进入不确定组。多目标取最严重的状态。该过程无法判断车头朝向、禁令含义、真实可通行空间或专家轨迹的训练收益。</p>
+<p>本页内嵌六路编辑成片及所有抽检图。其他成片与下列记录通过工作区相对路径读取。全量清单中的 stratum 记录初筛分组，route 优先记录已看样本的意见，其次记录待查方向。56 条视频样本中 24 条保留候选、17 条待核对、15 条建议隔离。另 12 条仅核对了骑行方向，其中 4 条建议隔离，其余 8 条仍需完整检查。</p>
+<p><a href="summary.json">统计与校验值</a> · <a href="routing.jsonl">全量复核清单</a> · <a href="sample.json">抽样明细</a> · <a href="observations.json">逐条意见</a> · <a href="inspection.json">成片来源</a> · <a href="rider-scores.json">朝向试验</a> · <a href="../../../code/phase3/video_audit.py">抽检脚本</a></p>
+</main>
+<script>
+const filters = [...document.querySelectorAll('select')];
+const cards = [...document.querySelectorAll('article')];
+function refresh() {
+  let visible = 0;
+  for (const card of cards) {
+    card.hidden = filters.some(f => f.value && f.value !== card.dataset[f.id]);
+    if (!card.hidden) visible++;
+  }
+  document.querySelector('#count').value = visible + ' 条';
+}
+for (const filter of filters) filter.addEventListener('change', refresh);
+for (const a of document.querySelectorAll('figure a')) {
+  a.addEventListener('click', () => {
+    for (const filter of filters) filter.value = '';
+    refresh();
+  });
+}
+refresh();
+</script>
+</html>

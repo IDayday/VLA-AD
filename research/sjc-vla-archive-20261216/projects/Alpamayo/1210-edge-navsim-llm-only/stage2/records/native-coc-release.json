@@ -1,0 +1,458 @@
+{
+  "status": "PASS",
+  "seed": 20261121,
+  "checkpoint": "/mnt/workspace/Alpamayo/public/models/Alpamayo2-Edge",
+  "training_labels": null,
+  "holdout_count": 28,
+  "valid_coc_and_trajectory": 28,
+  "rows": [
+    {
+      "token": "40b36d9f0dc45b29",
+      "generated": "<NOMINAL>",
+      "reference": "The expert trajectory executes a gradual left lane change while maintaining speed, influenced by nearby vehicles and a conflicting vehicle ahead in the same lane. Traffic elements, including signals and signage, are present but do not require stopping or yielding. The maneuver avoids potential conflict with the forward vehicle while staying within lane boundaries, ensuring safe progression along the road without abrupt speed changes.",
+      "behavior": {
+        "speed": "keep",
+        "command": "lane_change_left"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        58.25019073486328,
+        -1.4291300773620605,
+        0.0
+      ]
+    },
+    {
+      "token": "3d60c89009d851ae",
+      "generated": "<NOMINAL>",
+      "reference": "The expert trajectory accelerates and initiates a right lane change, influenced by nearby vehicles and a conflicting vehicle ahead in the adjacent lane. Traffic elements, including signage and lane markings, guide the maneuver. The ego-vehicle adjusts its path to safely merge right while maintaining speed, avoiding potential conflict with the vehicle ahead that is also moving rightward. No pedestrians, cyclists, or hazards require intervention.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "lane_change_right"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        62.080692291259766,
+        9.938111305236816,
+        0.0
+      ]
+    },
+    {
+      "token": "6e280363982955f7",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The ego vehicle accelerates and initiates a right lane change to avoid the large truck on the left and align with the white sedan ahead. Traffic lights are green, permitting forward motion. The nearby and conflicting vehicles necessitate careful lateral movement to maintain safe spacing while progressing straight through the intersection. No pedestrians, cyclists, or hazards require immediate intervention, allowing focus on vehicle positioning and speed adjustment for smooth merging.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "lane_change_right"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        23.727558135986328,
+        -0.11839252710342407,
+        0.0
+      ]
+    },
+    {
+      "token": "c59175106e2f5b26",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The ego vehicle accelerates while lane-following due to clear traffic ahead and green traffic lights. Nearby vehicles, including a conflicting one in the adjacent lane, are moving forward without obstruction. Traffic elements such as illuminated green signals permit continuous motion. No pedestrians, hazards, or construction impede progress. The trajectory maintains alignment with the lane center, reflecting steady acceleration under favorable urban flow conditions without lateral maneuvers or stops.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "lane_follow"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        22.424602508544922,
+        -0.045807912945747375,
+        0.0
+      ]
+    },
+    {
+      "token": "5170c41411905efc",
+      "generated": "<NOMINAL>",
+      "reference": "The ego vehicle follows its lane while decelerating due to nearby vehicles ahead, including a conflicting vehicle in the same lane. Traffic elements such as signals or signs ahead likely necessitate reduced speed. No pedestrians, cyclists, or hazards are present. The trajectory maintains alignment with the lane, avoiding abrupt maneuvers, ensuring safe following distance under moderate urban traffic conditions.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "lane_follow"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        24.06971549987793,
+        0.055669352412223816,
+        0.0
+      ]
+    },
+    {
+      "token": "8c092e4cc00550ec",
+      "generated": "<NOMINAL>",
+      "reference": "The ego vehicle decelerates slightly while lane-following due to nearby and conflicting vehicles ahead, requiring speed adjustment to maintain safe distance. Traffic elements, including distant signals and signage, influence the steady, cautious forward motion. No pedestrians, cyclists, or hazards are present. The trajectory remains straight within the current lane, avoiding turns or lane changes despite surrounding traffic density.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "lane_follow"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        23.134445190429688,
+        0.05757314711809158,
+        0.0
+      ]
+    },
+    {
+      "token": "435f2d256b665354",
+      "generated": "<NOMINAL>",
+      "reference": "The expert trajectory decelerates while lane-following due to nearby and conflicting vehicles ahead, requiring reduced speed for safe following. Traffic elements, including distant signals and signage, influence the need to moderate speed despite the straight intent. No pedestrians, cyclists, or hazards are present to alter the path. The trajectory maintains lane position and avoids abrupt maneuvers, prioritizing smooth, controlled progress amid moderate urban traffic density.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "lane_follow"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        22.277667999267578,
+        -0.01646953821182251,
+        0.0
+      ]
+    },
+    {
+      "token": "73c5b3dfb54251d4",
+      "generated": "<NOMINAL>",
+      "reference": "The ego vehicle follows its lane while decelerating due to nearby vehicles ahead maintaining moderate speeds. Traffic elements such as distant signals and signage influence the cautious speed adjustment, ensuring safe following distance. No pedestrians, cyclists, or hazards are present to alter the path. The trajectory remains straight within the lane, responding to the flow of surrounding traffic and regulatory cues without requiring lane changes or turns.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "lane_follow"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        20.49695587158203,
+        0.06462681293487549,
+        0.0
+      ]
+    },
+    {
+      "token": "e4fda5ede9c657f1",
+      "generated": "Accelerate forward along the driveway to follow our route, as the lead vehicle has pulled ahead.",
+      "reference": "The ego vehicle executes a left turn under guidance from a visible 'Drop Off / Thru Traffic' sign, indicating permitted maneuver. A nearby white SUV is present ahead and slightly to the left, requiring cautious path planning to avoid conflict. The SUV’s position suggests it may be a special vehicle (e.g., hotel shuttle or valet), necessitating yielding or coordination. No pedestrians, cyclists, or hazards are present. Speed is maintained to ensure smooth, continuous turning without abrupt braking or acceleration, aligning with the trajectory’s gentle curvature and steady progression.",
+      "behavior": {
+        "speed": "keep",
+        "command": "left_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 21,
+      "endpoint": [
+        11.292753219604492,
+        3.0233864784240723,
+        0.0
+      ]
+    },
+    {
+      "token": "b1977cfb83515b01",
+      "generated": "Decelerate to a stop behind the lead vehicle as it has stopped ahead in our path.",
+      "reference": "The ego vehicle decelerates to execute a left turn, influenced by a nearby white SUV ahead and two pedestrians standing near the curb, which necessitate cautious maneuvering. A traffic sign is visible, likely regulating the turn or entry, further shaping the trajectory. The expert path gently curves left while slowing, ensuring safe clearance from both the vehicle and pedestrians. No other hazards or dynamic objects require trajectory adjustment.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "left_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 20,
+      "endpoint": [
+        4.896466255187988,
+        0.26521041989326477,
+        0.0
+      ]
+    },
+    {
+      "token": "712d6e7fc2f95399",
+      "generated": "Decelerate to a stop behind the lead vehicle as it has stopped ahead in our path.",
+      "reference": "The ego vehicle decelerates to execute a left turn while yielding to a nearby white SUV and two pedestrians standing near the curb. These objects are critical as they occupy the turning path and require the ego to slow down for safety. No other hazards or traffic elements influence the trajectory. The turn is executed smoothly after ensuring clearance from the nearby vehicle and pedestrians, aligning with the high-level intent to turn left.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "left_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 20,
+      "endpoint": [
+        3.8056640625,
+        0.06942597776651382,
+        0.0
+      ]
+    },
+    {
+      "token": "b4ac159ef6c154e7",
+      "generated": "Accelerate forward along the driveway to follow the lead vehicle as it departs.",
+      "reference": "The ego vehicle is executing a left turn, influenced by the presence of a nearby vehicle ahead and a conflicting vehicle near the entrance, requiring cautious path planning. A traffic element (likely a sign or signal near the archway) guides the maneuver. The trajectory accelerates gently to complete the turn smoothly while maintaining clearance from the conflicting vehicle and adhering to the turn’s curvature. No pedestrians, hazards, or weather disruptions are present to alter the plan.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "left_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 18,
+      "endpoint": [
+        13.616456031799316,
+        5.042716026306152,
+        0.0
+      ]
+    },
+    {
+      "token": "75443dc80ca95832",
+      "generated": "Accelerate to follow the lead vehicle forward along the driveway, as it moves ahead and leaves room to follow.",
+      "reference": "The ego vehicle executes a left turn, accelerating gradually to navigate the curved path. A nearby white SUV and a conflicting vehicle near the entrance influence the trajectory, requiring careful path planning. A traffic element, likely a sign or signal near the archway, dictates the turn. The expert trajectory avoids these objects while maintaining safe clearance, prioritizing smooth acceleration through the turn under clear weather and no road hazards.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "left_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 24,
+      "endpoint": [
+        13.725947380065918,
+        9.569092750549316,
+        0.0
+      ]
+    },
+    {
+      "token": "70e3121f797f532d",
+      "generated": "Decelerate to maintain a safe following distance as the lead vehicle ahead brakes.",
+      "reference": "The expert trajectory decelerates and initiates a right turn due to nearby and conflicting vehicles ahead, requiring careful speed adjustment. Traffic elements, including signs and signals, guide the maneuver. The trajectory avoids encroaching on adjacent lanes while responding to the presence of surrounding traffic, ensuring safe navigation through a congested urban corridor. No pedestrians, cyclists, or hazards directly influence the path. The turn aligns with lane geometry and traffic control cues.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "right_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 17,
+      "endpoint": [
+        39.30339813232422,
+        0.8221219778060913,
+        0.0
+      ]
+    },
+    {
+      "token": "d15af7e03ab25ae1",
+      "generated": "Decelerate to maintain a safe following distance as the lead vehicle ahead brakes.",
+      "reference": "The expert trajectory decelerates and prepares for a right turn due to nearby vehicles ahead and pedestrians along the sidewalk. Traffic elements, such as signage and signals, likely dictate the right-turn maneuver. The presence of pedestrians necessitates cautious speed reduction to ensure safety. No conflicting vehicles or road hazards are directly in the path, but the combination of nearby traffic and pedestrian activity prompts the controlled deceleration and directional change to the right.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "right_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 17,
+      "endpoint": [
+        35.98999786376953,
+        0.8134905099868774,
+        0.0
+      ]
+    },
+    {
+      "token": "f3770e34bb175205",
+      "generated": "Turn right into the hotel entrance to follow our route, as the crossing vehicle clears our path.",
+      "reference": "The expert trajectory turns right, decelerating to navigate the intersection safely. Nearby and conflicting vehicles require cautious speed reduction. Traffic elements, including signals and signage, dictate right-of-way and turning permissions. Construction zones near the curb necessitate wider clearance and reduced speed. The trajectory avoids conflict with cross-traffic and aligns with the designated right-turn path, ensuring compliance with traffic control and surrounding vehicle positioning.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "right_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 21,
+      "endpoint": [
+        7.307436466217041,
+        -17.941286087036133,
+        0.0
+      ]
+    },
+    {
+      "token": "8f164707f5875510",
+      "generated": "Turn right into the hotel entrance to follow our route, as the crossing vehicle has cleared our path.",
+      "reference": "The expert trajectory executes a right turn, decelerating to safely navigate the intersection. A nearby vehicle and a conflicting vehicle are present, requiring careful speed management. Traffic elements, including traffic lights and signage, dictate the turning maneuver. The turn is executed to align with the designated right-turn path while yielding to potential cross-traffic, ensuring compliance with signal control and avoiding conflict with adjacent vehicles.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "right_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 21,
+      "endpoint": [
+        9.832822799682617,
+        -18.259248733520508,
+        0.0
+      ]
+    },
+    {
+      "token": "b05ddc62f66c54fa",
+      "generated": "Turn right into the hotel entrance to follow our route, as the crossing vehicle has cleared our path.",
+      "reference": "The expert trajectory executes a smooth right turn with consistent speed, as no critical objects such as nearby vehicles, pedestrians, or hazards are present to necessitate deviation. The absence of traffic elements or obstructions allows uninterrupted execution of the turn. The curvature of the trajectory aligns with the road geometry and the high-level intent to turn right, indicating a clear, unobstructed path. No deceleration or avoidance maneuvers are required, confirming the environment is permissive for steady-state turning behavior.",
+      "behavior": {
+        "speed": "keep",
+        "command": "right_turn"
+      },
+      "status": "OK",
+      "generated_token_count": 21,
+      "endpoint": [
+        11.890071868896484,
+        -19.641456604003906,
+        0.0
+      ]
+    },
+    {
+      "token": "1aa44d46e4ab5bc7",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The ego vehicle accelerates straight due to clear traffic signals and open lane ahead. Nearby vehicles are present but not obstructing, while conflicting pedestrians on the right sidewalk require cautious monitoring. Conflicting vehicles ahead are moving in the same direction, allowing safe acceleration. Traffic elements, including green lights, permit forward motion without stopping. No road hazards or weather issues interfere. The trajectory prioritizes steady forward progress while remaining aware of surrounding road users.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "straight"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        20.816089630126953,
+        -0.06884181499481201,
+        0.0
+      ]
+    },
+    {
+      "token": "2570fbfdf1835706",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The expert trajectory accelerates straight ahead, influenced by nearby and conflicting vehicles maintaining lane positions and traffic lights showing green, permitting forward motion. Pedestrians on the right sidewalk are present but not encroaching, thus not forcing a stop or turn. No road hazards or construction interfere. The trajectory respects the current lane and traffic flow, with no need for lane changes or turns, confirming a straightforward, accelerating path under clear traffic signal guidance.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "straight"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        20.94966697692871,
+        -0.04332548379898071,
+        0.0
+      ]
+    },
+    {
+      "token": "cbd71d1b6d825894",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The ego vehicle accelerates straight ahead, influenced by nearby vehicles maintaining lane discipline and traffic lights showing green, permitting forward motion. Pedestrians on the right sidewalk are present but not crossing, posing no immediate conflict. No lane change or turn is required; trajectory remains aligned with the current lane. Traffic elements and surrounding vehicles guide smooth, uninterrupted forward progress without deceleration or deviation.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "straight"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        24.71434211730957,
+        -0.07703468203544617,
+        0.0
+      ]
+    },
+    {
+      "token": "153c6b07f09d53d1",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The ego vehicle accelerates straight ahead, influenced by nearby and conflicting vehicles ahead maintaining lane position. Traffic elements, including green signals, permit forward motion without interruption. No pedestrians, cyclists, or hazards require deviation. The trajectory reflects smooth acceleration to match flow, avoiding conflict while adhering to traffic control signals and surrounding vehicle behavior.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "straight"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        23.686012268066406,
+        0.10042596608400345,
+        0.0
+      ]
+    },
+    {
+      "token": "0a678d2136b35b56",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The expert trajectory accelerates straight ahead, influenced by nearby vehicles maintaining lane position and active traffic signals permitting forward motion. No pedestrians, cyclists, or hazards are present to alter the path. Traffic elements, particularly green lights, enable uninterrupted acceleration. Nearby vehicles are not conflicting but require maintaining safe following distance, justifying steady acceleration within the lane. No turns or lane changes are indicated by the trajectory or environment.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "straight"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        28.08486557006836,
+        0.34039047360420227,
+        0.0
+      ]
+    },
+    {
+      "token": "6540354015965607",
+      "generated": "Decelerate to a stop behind the lead vehicle as it has stopped ahead in our path.",
+      "reference": "The ego vehicle decelerates and yields due to a nearby white SUV and pedestrians crossing its path. A conflicting vehicle is present ahead, requiring caution. A traffic element, likely a sign or signal near the archway, mandates yielding before proceeding. The trajectory reflects a controlled stop to ensure safety around pedestrians and the adjacent vehicle, aligning with the intent to turn left after clearing the conflict zone.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "yield"
+      },
+      "status": "OK",
+      "generated_token_count": 20,
+      "endpoint": [
+        3.766650915145874,
+        0.09089739620685577,
+        0.0
+      ]
+    },
+    {
+      "token": "a52e5754fcda5615",
+      "generated": "Decelerate to a stop behind the stopped lead pickup truck in the driveway.",
+      "reference": "The expert trajectory decelerates and yields due to conflicting pedestrians crossing ahead and a nearby white pickup truck with its door open, indicating potential occupant egress. A traffic sign near the curb also requires compliance. These elements necessitate slowing down to ensure safety while maintaining forward motion. No lane change or turn is executed, but cautious speed reduction is critical to avoid conflict with the pedestrian and the stationary vehicle.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "yield"
+      },
+      "status": "OK",
+      "generated_token_count": 17,
+      "endpoint": [
+        4.825728416442871,
+        0.056212086230516434,
+        0.0
+      ]
+    },
+    {
+      "token": "b739ab3518c65ba7",
+      "generated": "Decelerate to a stop behind the lead vehicle as it has stopped ahead in our path.",
+      "reference": "The ego vehicle decelerates and yields due to nearby vehicles ahead and pedestrians crossing its path. A white pickup truck directly ahead and a white SUV to the left create potential conflicts, requiring cautious speed reduction. Pedestrians on the right sidewalk are stepping toward the road, necessitating yielding behavior. A traffic sign indicating ride-sharing pickup/drop-off further constrains movement, reinforcing the need to slow and yield rather than proceed at constant speed or turn left as initially intended.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "yield"
+      },
+      "status": "OK",
+      "generated_token_count": 20,
+      "endpoint": [
+        4.6016340255737305,
+        0.03434695303440094,
+        0.0
+      ]
+    },
+    {
+      "token": "9ae31bfcaaf85099",
+      "generated": "Decelerate to stop behind the queued lead vehicle for the red traffic light ahead.",
+      "reference": "The ego vehicle decelerates and yields due to pedestrians crossing ahead and a conflicting vehicle in the adjacent lane. Traffic lights are red, requiring a stop. Nearby vehicles are present, necessitating cautious speed management. The trajectory prioritizes safety by slowing to allow pedestrians to clear the crosswalk and to avoid potential conflict with the adjacent vehicle while obeying traffic signals.",
+      "behavior": {
+        "speed": "decelerate",
+        "command": "yield"
+      },
+      "status": "OK",
+      "generated_token_count": 19,
+      "endpoint": [
+        2.961500883102417,
+        0.06945514678955078,
+        0.0
+      ]
+    },
+    {
+      "token": "8cd91d7b14d951c1",
+      "generated": "<NOMINAL>",
+      "reference": "The ego vehicle yields while turning left due to nearby vehicles and conflicting pedestrians near the Aria entrance. Traffic elements like 'No Staging' signs constrain movement, requiring cautious navigation. The trajectory maintains steady speed to safely accommodate pedestrians crossing and vehicles approaching from the left, ensuring compliance with traffic rules and avoiding conflict in the high-traffic drop-off zone.",
+      "behavior": {
+        "speed": "keep",
+        "command": "yield"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        16.472782135009766,
+        10.33375358581543,
+        0.0
+      ]
+    }
+  ]
+}

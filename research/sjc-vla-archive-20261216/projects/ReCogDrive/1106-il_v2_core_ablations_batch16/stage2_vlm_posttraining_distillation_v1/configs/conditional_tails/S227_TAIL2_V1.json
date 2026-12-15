@@ -1,0 +1,19 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_SECOND_FINITE_CONTINUATION",
+  "experiment": "S227",
+  "start_segment": 9,
+  "segments": 3,
+  "start_factor": 0.01,
+  "end_factor": 0.001,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S227/formal/segment08/weights.pt",
+    "sha256": "a72027dbeb9cb0815911c36c3fd0fd95b54881f024241553b84de8967a30451a"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S227/REVIEW_tail_s08.json",
+    "sha256": "de6b1be021547fe8cd76e4b53576aca60e7d36ca3e6e41f3234e6618848a3c6e"
+  },
+  "decision_basis": "Nine fullTUNE values remain at consecutive new highs: last3=91.66787254,91.72168828,91.73151007. Latest increment0.00982179 is small and diminishing, but confirmation tail improved0.12428640 over initial6 best and has not turned down. One finite4023-update lower-rate confirmation (factor.01→.001) with unchanged optimizer/RNG/data/GT objective; no TEST read and no assumption of unlimited extension. All extra cost and exposure retained.",
+  "TEST_not_read": true,
+  "time": "2026-11-11T19:50:41.895896+00:00"
+}

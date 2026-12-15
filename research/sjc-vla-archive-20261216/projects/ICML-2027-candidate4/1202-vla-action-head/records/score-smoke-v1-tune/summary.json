@@ -1,0 +1,45 @@
+{
+  "status": "smoke",
+  "evaluator": "NAVSIM v1.1",
+  "split": "TUNE",
+  "protocol": "v1",
+  "summary_unit": "percentage_points",
+  "per_scene_unit": "0_to_1",
+  "predictions": 2,
+  "expected_full_split": 17475,
+  "missing_from_full_split": 17473,
+  "groups": null,
+  "value": 58.333333333333336,
+  "metric_values": {
+    "no_at_fault_collisions": 100.0,
+    "drivable_area_compliance": 100.0,
+    "ego_progress": 0.0,
+    "time_to_collision_within_bound": 100.0,
+    "comfort": 100.0,
+    "driving_direction_compliance": 100.0
+  },
+  "metric_counts": {
+    "no_at_fault_collisions": 2,
+    "drivable_area_compliance": 2,
+    "ego_progress": 2,
+    "time_to_collision_within_bound": 2,
+    "comfort": 2,
+    "driving_direction_compliance": 2
+  },
+  "input_sha256": "edc96804ffe1b11b05f7fb9da6cee0d41e9e229d5e3ab81f47a9426bff9f96a0",
+  "binding_sha256": "f87653365dc6910e0014c8f2e83701776e2f798260a40aaad6b5091e15780c50",
+  "hard_mapping_sha256": null,
+  "evaluator_files_sha256": {
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/score_navsim.py": "46f53375d93adf1f9298678aef90174a45a14e6349de661fbfa358575e2202de",
+    "/mnt/workspace/Alpamayo/1121-first-baselines/code/navsim_r2/contract.py": "34e5b534ecacf1d71bb5d06185f488e6e515cef58fec44f68550c8e42b2e72d2",
+    "/mnt/workspace/Alpamayo/1121-first-baselines/code/navsim_r2/score.py": "1c9f3a6f3e233783b6b98df8655f0033455318898d062f80eae0abcec34a7db2",
+    "/mnt/workspace/Alpamayo/1121-first-baselines/code/navsim_r2/aggregate.py": "7da36b9c6627f546542075f7e25f2228997365bc2e5380fd62fcc9d3f21ade8d",
+    "/mnt/workspace/ReCogDrive/1015-query_fp32_baseline/inputs/binding.json": "33ffb1d42b6f1434c8639707cf708175cdef9fa544f9f6814db616d2e420c153",
+    "/mnt/workspace/ReCogDrive/1015-query_fp32_baseline/runtime/navsim/evaluate/pdm_score.py": "07c3fdf737388f4ee219bba4de5187a2140d8e6411151d686302666be5f063c8",
+    "/mnt/workspace/ReCogDrive/1015-query_fp32_baseline/runtime/navsim/planning/simulation/planner/pdm_planner/simulation/pdm_simulator.py": "6908be76ade1831ad8386a9927c879477ab83f5629a4013d71125f1ab013bec7",
+    "/mnt/workspace/ReCogDrive/1015-query_fp32_baseline/runtime/navsim/planning/simulation/planner/pdm_planner/scoring/pdm_scorer.py": "02ab075017d4edb1c8bba6476ef1674b84d43dbca0f599df87cfe052b2dd5211"
+  },
+  "workers": 2,
+  "elapsed_s": 10.545306316984352,
+  "scene_scores_sha256": "acd23f1af38c3b47d7060521381c6932fee81cc1fc1bee7679d23ac581d82aef"
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "c4-1202-hug-primary-repeats",
+  "group": "c4-vla1202",
+  "priority": 8,
+  "submitted": "2026-12-02T15:06:54.801686+00:00",
+  "submitted_ns": 1796224014801714780,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/hug_repeat.py",
+    "--arm",
+    "primary"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 89,
+    "memory_gb": 500.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-freeze-primary"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/transferraw_hugsim.py": "2ed95e44889c9f417b5b9f75508a5328b71f0ce0e303433cf7dd61c3aad9a27d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/hug_repeat.py": "17766782bb63e8177146cf4a49c0cff084f47981eed40e58b9f7923ebd35c91d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/transferraw_actor.py": "d0670429dd6db27b8c6f7b32c3cdfb918cf180be33e6e81beebb478abf31e156",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/transfer_hugsim.py": "d19efe5ec13f2d125707d0701de39e029b0c1a08e8b01a0c8c544f4c47231012",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

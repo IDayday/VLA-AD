@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "wm2-p6-video-repair-pilot-render-r3",
+  "group": "wm2-p6-video-repair",
+  "priority": 100,
+  "submitted": "2026-12-15T16:17:14.059792+00:00",
+  "submitted_ns": 1797351434059811319,
+  "argv": [
+    "bash",
+    "code/run.sh",
+    "phase3/render_job",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase6/pilot/queued-cameras.jsonl",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase6/pilot/run",
+    "--expected-sha256",
+    "cc276f57aa0719f086daef21c324c23c13067f527e2325058b9123d554402687"
+  ],
+  "cwd": "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis",
+  "resources": {
+    "gpus": 16,
+    "cpus": 80,
+    "memory_gb": 1024
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase6/pilot/ready.json",
+      "status": "PASS"
+    },
+    {
+      "path": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase6/pilot/dsw.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/wm2-p3-navsafe-no-h51-20261214",
+    "/usr/local/PPU_SDK/envsetup.sh"
+  ],
+  "code_files": {
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/render_node.py": "0667f65a72943872919794f11da6ecae0a198e753436987849954cc3bd757f2d",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/run.sh": "70c72bafd24cca742b6c6bf1284d7f1516e6c61acb7b7f26b9a5b4c2adcbe0d1",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase3/render_job.py": "508d93c1254de86fa2dfa1d8d072e84344ac84e69437daf12d167bd1b27606e1",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/render_shard.py": "32d5111e177b06c1fa86eb7fb7c06d22c92de35fc09d60426ec2d58ef3ce8008"
+  },
+  "exclusive": false,
+  "stall_seconds": 3600,
+  "timeout_seconds": 28800,
+  "allow_idle_fill": true
+}

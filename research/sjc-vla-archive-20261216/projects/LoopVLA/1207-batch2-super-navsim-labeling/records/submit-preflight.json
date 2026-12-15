@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "loopvla-b2-super-preflight",
+  "group": "loopvla-b2-super",
+  "priority": 5,
+  "submitted": "2026-12-07T09:34:09.327656+00:00",
+  "submitted_ns": 1796636049327674110,
+  "argv": [
+    "/bin/bash",
+    "-c",
+    "printf \"%s\\n\" \"$HOSTNAME\"; for p in /mnt/LLM_weight/alpamayo2/config.json /mnt/LLM_weight/alpamayo2/model-00001-of-00015.safetensors /mnt/data/navsim/trainval_navsim_logs/trainval /mnt/data/nuplan-full/full_root/splits/trainval; do if test -r \"$p\"; then printf \"READABLE %s\\n\" \"$p\"; else printf \"UNREADABLE %s\\n\" \"$p\"; fi; done"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 1,
+    "memory_gb": 2.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/loopvla-1207-batch1"
+  ],
+  "code_files": {},
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

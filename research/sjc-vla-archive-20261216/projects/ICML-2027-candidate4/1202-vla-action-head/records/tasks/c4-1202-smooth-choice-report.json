@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "c4-1202-smooth-choice-report",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T17:15:42.033975+00:00",
+  "submitted_ns": 1796231742033991781,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-B",
+    "src/smooth_choice_verify.py",
+    "aggregate",
+    "--root",
+    "runtime/smooth-choice-full2048",
+    "--panel-scenes",
+    "2048"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 8,
+    "memory_gb": 32.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-smooth-choice-group0",
+    "c4-1202-smooth-choice-group1",
+    "c4-1202-smooth-choice-group2",
+    "c4-1202-smooth-choice-group3"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_ranking_cell_data.py": "63db07f891ddf2fe5f8831f25a433fa5798d027ed0aeaa8caee255be58e9ecdc",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/adaptive_metric_data.py": "ec46350a017aed3352ed9de713b45f016f0530a29e19fc8f679fe2fb8a07b115",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_physical.py": "86b99d32aed20f31a80c40c726a096a26f9a5988fdc91ec8a760ec6acad13087",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/records/smooth-decision-lock.json": "cc6949cd865b90352ad6e7c000da2e83f0deabf9d7dc9519a8417b5e05e58f83",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/smooth-decision-contract.md": "e2a93277e3e93ff10dda751a0976d24e83d5b7828101f7bdd9ba835d3b78fd7a",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_solve.py": "aaaf8ed7ccb284979b2879dd2501d35b5d792e13b7f0a014a23a02217e3617da",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_verify.py": "88825165b8e555060b2399649d6e46cb663f0cdade2577cf019579df576e6fef",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_gate.py": "a49deed3582bd30d3c11d688d7f594a65e1e882bf1aaaf6a159cd089fd978ad8",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_dlc.py": "9298b9e06a6460e8fb0f93ae1684a47088d6f401ab95446c6ed7b3b841e5e072",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

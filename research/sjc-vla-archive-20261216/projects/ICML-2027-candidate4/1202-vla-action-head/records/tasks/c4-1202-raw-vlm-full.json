@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "c4-1202-raw-vlm-full",
+  "group": "c4-vla1202",
+  "priority": 7,
+  "submitted": "2026-12-02T11:11:30.271701+00:00",
+  "submitted_ns": 1796209890271723756,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "/bin/bash",
+    "src/raw_full.sh"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 106,
+    "memory_gb": 360.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-raw-vlm-smoke"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/raw_vlm_pack.py": "a0af4ec72d3fb1698f8dbc38a605605d2fed9034010ad60d0b2561aa85ca3162",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/raw_full.sh": "51acd3b76c654df7ac467a402401e91d4a46164d20f14d8675bdb76662766ca4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/raw_vlm.py": "aaba397b173b8316daaf444feb3ec43c0239b3442bdf71494a50aeb9bbd665aa",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_online.py": "99be98c25129f822852df0e4cbc84d09d2257474bee508e7b760f0fbefa6b5e3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_pack.py": "b75ac125282caa9d695aa3e9335d0f394869e706c77b72cd29eec8004f6d40b9",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_data.py": "7ac91795a55663b90359634a19e943d90266ed76f42cf2d7788d3c7ef159f723",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/check_raw_smoke.py": "4cb1fad31c8ec1f6042cb00ba6401efde25e5d8a6b3cc8facb1fcb8014373f89"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

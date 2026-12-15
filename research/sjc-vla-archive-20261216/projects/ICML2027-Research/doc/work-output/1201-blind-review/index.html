@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次驾驶仿真究竟能监督哪些动作？｜独立审稿与修订</title>
+<style>
+:root{color-scheme:light;--text:#1a302d;--dim:#425a54;--ink:#164f45;--edge:#cddbd5;--paper:#f8f8f3;--light:#eaf1eb;--accent:#974827}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.74 "Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}a:hover{color:#943e25}header{background:#163e37;color:#f5f7ef;border-bottom:5px solid #c3875f;padding:44px max(5vw,calc((100% - 1180px)/2)) 35px}
+h1,h2,h3{line-height:1.26;font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}h1{font-size:clamp(32px,4.2vw,57px);letter-spacing:-.055em;margin:8px 0 12px}header p{max-width:890px;margin:.35em 0;color:#dcebe1}header .k{font-size:13px;letter-spacing:.08em;color:#f0d2af}header a{color:#fff4db}header a:hover{color:white}.layout{max-width:1210px;margin:auto;display:grid;grid-template-columns:185px minmax(0,1fr);gap:48px;padding:33px 20px 60px}aside{position:sticky;align-self:start;top:24px;max-height:95vh;overflow:auto}nav a{display:block;border-left:2px solid var(--edge);padding:.32rem .7rem;text-decoration:none;font-size:.91rem}nav a:focus,nav a:hover{border-color:#984826;background:var(--light)}main{min-width:0}section{margin:0 0 38px;scroll-margin-top:15px}h2{font-size:clamp(25px,3vw,34px);margin:0 0 .7rem;border-top:1px solid var(--edge);padding-top:18px}h3{font-size:21px;margin:1.05em 0 .3em}p{margin:.55em 0}.lead{font-size:1.12rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.card{padding:15px;background:var(--light);border-top:3px solid #34776a}.card strong{display:block;font-size:clamp(19px,2.4vw,29px);letter-spacing:-.04em}.card small{color:var(--dim)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0 9px;font-variant-numeric:tabular-nums;line-height:1.48;background:#fff}th,td{padding:8px 10px;text-align:center;border-bottom:1px solid #e1e6df;vertical-align:middle}th{color:#204b42;background:#e6eee9;font-weight:650}td:first-child,th:first-child{text-align:left}td.desc,th.desc{text-align:left}tr:last-child td{border-bottom:1px solid #b4c6bc}figure{padding:13px 14px 8px;background:#fff;border:1px solid var(--edge);margin:17px 0}figure img{max-width:100%;height:auto;display:block;margin:auto}figcaption{font-size:.9rem;color:var(--dim);margin-top:7px}.case{display:grid;grid-template-columns:minmax(230px,40%) 1fr;gap:23px;align-items:center}.case figure{margin:4px 0}.note{background:#f4eee3;border-left:3px solid #ba7d50;padding:9px 13px}.small{font-size:.9rem;color:var(--dim)}details{margin:.55em 0;border:1px solid var(--edge);background:#fdfef9;padding:6px 12px}summary{cursor:pointer;color:var(--ink);font-weight:600}code{font-size:.88em;overflow-wrap:anywhere}ul{padding-left:1.45em}li{margin:.3em 0}.links{font-weight:600}.tag{color:#496457;font-size:.88rem}footer{font-size:.84rem;color:#65776d;margin-top:25px;border-top:1px solid var(--edge);padding:12px 0}@media(max-width:780px){.layout{display:block;padding:16px}aside{position:static;max-height:none;margin-bottom:18px}nav{display:flex;flex-wrap:wrap}nav a{padding:.22rem .55rem}.cards{gap:5px}.card{padding:8px}.case{display:block}th,td{padding:7px 5px}header{padding:26px 16px}}@media print{aside{display:none}.layout{display:block;padding:0}header{color:#132b25;background:white;border-bottom:2px solid #333;padding:0}header p,header .k,header a{color:#264239}figure,table{break-inside:avoid}details{display:block}a{color:inherit}}
+</style></head><body>
+<header><p class="k">面向自动驾驶的视觉–语言–动作模型决策优化研究 · ICML 2027</p>
+<h1>一次驾驶仿真究竟能监督哪些动作？</h1><p>用一次观测排除其他候选的错误解释，分别计算取得整张标签表、确认最佳动作和训练选择器的代价。</p>
+<p class="links"><a href="../../../1201-blind-review/delivery/manuscript.pdf">匿名英文定稿</a>　·　<a href="../../../1201-blind-review/delivery/supplement.zip">匿名复现补件</a>　·　<a href="../../../1201-blind-review/delivery/manuscript-source.zip">LaTeX 源码</a></p></header>
+<div class="layout"><aside><nav aria-label="目录">
+<a href="#reading">审稿结论</a><a href="#idea">动机与方法</a><a href="#order">442 次调用的来源</a><a href="#example">一个真实候选被排除</a><a href="#decision">有无决策收益</a><a href="#learning">固定预算下的选择器</a><a href="#followup">定稿后补核</a><a href="#review">原始审稿与隔离</a><a href="#reproduce">材料与复核</a>
+</nav></aside><main>
+<section id="reading"><h2>同一份定稿的两次独立判断</h2>
+<p class="lead">达到了约定的双审条件。第一位定稿复审给出 Accept，第二位第一次阅读同一份定稿给出 Weak Accept。</p>
+<div class="cards"><div class="card"><small>第一位 · 定稿复审</small><strong>Accept</strong><small>置信度 4/5</small></div><div class="card"><small>第二位 · 首次阅读定稿</small><strong>Weak Accept</strong><small>置信度 4/5</small></div><div class="card"><small>正式版论文</small><strong>8 页正文</strong><small>含参考文献与技术附录共 19 页</small></div></div>
+<p>最扎实的证据来自监督成本。57 个重建场景的 2,736 个原生成败标签，用共享推断查 1,000 次便可全部恢复，逐动作查询需要 1,442 次。换成另一个训练目标，两种匹配的搜索器都用了 1,004 次才能确认每张表的赢家。固定训练预算的前瞻实验也没有检出稳定的驾驶决策增益。在定稿后核验的公开几何基线上，完全不买训练标签的规则仅比知道真值的最优动作多失败 1/402 次。</p>
+<p class="small">评审对象的 SHA-256 为 <code>5a702e22b34eee1358203907460b070b1d0715375dceacf87c293287a842edf4</code>。这里列出独立模型审稿的原始结论。正式会议结果须由 ICML 评审流程决定。</p></section>
+<section id="idea"><h2>动机与方法</h2>
+<p>一段相机历史可以让驾驶 VLA 提出几条轨迹。实验把同一批候选分别放进前车急刹、缓刹、巡航、加速等六种交通条件。直接在每种条件下跑每条轨迹，会得到一张“世界 × 候选”的通过或失败表。训练逐轨迹打分器可能需要全表；训练动作选择器时，许多格子尚未确定就已经足以判断赢家。</p>
+<p>对可核实的外生前车脚本，作者把每个失败写为“公共前车布局会造成接触，或该动作有自身的背景失败”。只观察失败时，两种解释都能成立。一旦某个动作通过，就能排除它的背景失败解释，之前的反馈也开始约束公共布局。算法每次删掉与已见回执矛盾的布局，只在所有剩余解释一致时发出硬标签。候选风险按六个世界失败数排序，平手再看四秒前向进度和原槽序。</p>
+<p>已知前车尺寸、只隐藏起始间距时，还可以把每个候选与世界的碰撞条件写成间距阈值，前提是已检查碰撞集合确实是一个前缀。先查询每条轨迹最容易通过的世界，再在仍可能的公共间距上二分。8 条轨迹、6 个世界的一般上界为 14 次；真实 57 张表的 2,736 格全部通过名义前缀检查，专用策略最多恰用 14 次。</p>
+<details><summary>11 对 24 的严格条件及数值护栏</summary><p>存在一组单车道轨迹，使各动作在同一世界共享相同的六个数值阈值。在前景运动可物理构造、各动作私有失败位可自由组合的模型里，共享最坏查询深度为 11，逐动作是 24；独立程序穷举了 1,531 张可行表。57 张实测表中有 47 张具有相同的世界难度排序，但没有一张满足数值阈值完全相同的条件。加入 ±1 毫米几何不确定性后，使用通用 GBS 的完整表查询为 609 次，逐动作 Bayes 为 1,182 次。38,080 个实际执行帧的前车接触位与独立几何核对一致。</p><p><a href="../../../1201-blind-review/results/gap-axis/REPORT.md">已知尺寸实验与复现</a> · <a href="../../../1201-blind-review/results/single-lead-theorem.json">严格构造的穷举结果</a></p></details></section>
+<section id="order"><h2>442 次调用的来源</h2>
+<p>原生测试中，共享 GBS 比逐动作最优策略少查 30.7%，按 38 条原始录制重采样的 95% 区间为 26.1%–35.2%。为了拆开“用同样反馈能证明更多”和“更会挑下一格”，修订稿在同一批原生标签上交叉回放查询顺序与证明规则。</p>
+<div class="scroll"><table><thead><tr><th>查询顺序</th><th>逐动作证明</th><th>公共布局证明</th></tr></thead><tbody>
+<tr><td>逐动作最优树的原查询顺序</td><td>1,442</td><td>1,253</td></tr><tr><td>共享 GBS，必要时补付本地验证</td><td>1,117</td><td>1,000</td></tr><tr><td>固定按动作顺序，跳过已确定格</td><td>1,499</td><td>1,208</td></tr><tr><td>固定按动作顺序，已知格也付费至停止</td><td>2,630</td><td>2,607</td></tr>
+</tbody></table></div><p>从原本的逐动作策略出发，先换证明规则省 189 次，再换顺序省 253 次。反过来先换顺序省 325 次，再换证明规则省 117 次。两种改变会互相影响，442 次没有唯一的加法分摊。若开放全部场景状态，建好空间索引后，全表直接几何评分的中位数是 12.4 毫秒。实际系统能向外提供什么信息，会直接改变最划算的评估方式。</p><p><a href="../../../1201-blind-review/results/matched_order.json">逐场景顺序、成本和聚类区间</a></p></section>
+<section id="example"><h2>一次“通过”怎样排除另一条轨迹</h2><div class="case"><figure><img src="../../../1201-blind-review/release/figures/case-041.png" alt="反例布局和真实结果的六世界八轨迹图，两者在第六次查询对Q3给出不同结果"><figcaption>数字 1–6 是实发查询顺序；绿色表示通过，浅橙色表示失败。</figcaption></figure>
+<div><p>第 041 个匿名场景中，前五次回执仍允许一种具体解释：前车长 4.5 米、宽 1.75 米、起始中心间距 18.75 米，轨迹自身的背景失败位全为零。在这个布局中，Q5、Q7、Q8 各通过一种加速条件，Q5 走得最远，所以可以胜出。</p><p>第六次真实查询测得 Q3 在相同加速条件下通过，这一布局却预言 Q3 会撞。删去不相容的解释后，在剩余六类布局中，Q3 的失败数都不高于 Q5，而且走得更远。此时无需再查 Q5 就可排除它，逐动作推断仍允许 Q5 胜出。最终真实赢家是 Q4。按同一标准扫描全组，57 条实发查询轨迹中有 5 条能找到这种带具体坐标的跨动作反例。</p></div></div><p><a href="../../../1201-blind-review/results/witness-display.json">具体坐标、每格反例与逐布局压制关系</a></p></section>
+<section id="decision"><h2>有更好的动作时，能省多少</h2><p>在八条 Qwen 候选之外增加两条 Alpamayo 原生轨迹后，57 个重建中有 32 个出现不同失败数；仅用 Qwen 时为 13 个。按场景事后最优动作选择，六世界总失败数为 30/342，开发集选定的固定 Alpamayo 槽为 63/342。限定候选必须达到最快轨迹前向进度的 80% 后，最优风险为 28.36%，最快轨迹风险为 36.55%。这些数衡量候选集提供的改善空间。</p>
+<p>7 条录制至少有一个锚点能改善开发固定动作，另 31 条完全达到了各自菜单的最低风险。开发选定的两种赢家查询策略在前一组花费 257 对 206 次，在后一组为 254 对 223 次。若两边都用匹配的 Lazy 搜索，对应节省只有 7 次和 2 次。分组属于开封后的解释，区间较宽。另一个真实相机与反应式交通对齐的 28 录制实验把原生交通执行从 84 次减至 57 次，省下的全部 27 次都来自同一个所有动作都失败的菜单。唯一可以改善原始动作的录制，两种策略均只需一次执行。</p><p><a href="../../../1201-blind-review/results/headroom.json">两种分组及成对区间</a> · <a href="../1201-submission-study/index.html">28 个反应式录制与历史原生实验证据</a></p></section>
+<section id="learning"><h2>768 次训练反馈能否改善决策</h2>
+<p>实验用 90 个训练锚点、13 条原始录制，测试另取 67 个新菜单、33 条与训练完全分开的录制。这 33 条录制在本研究较早阶段均出现过其他锚点。每个菜单含 8 条 Qwen 和 2 条 Alpamayo 候选；每条候选测试 6 种干预。模型权重冻结，新训练的是同容量的逻辑回归轨迹选择器。16 种按录制平衡的购买顺序都用相同预算。所有预测和进度限制下的选择先封存，再启动 4,020 格目标原生评分。</p>
+<div class="scroll"><table><thead><tr><th>训练或选择方法</th><th>不限制进度<br>失败率</th><th>至少 80% 进度<br>失败率</th></tr></thead><tbody>
+<tr><td>共享布局 GBS，付费加证书</td><td>21.75%</td><td>51.71%</td></tr>
+<tr><td>逐动作 Bayes，付费加证书</td><td>22.39%</td><td>52.19%</td></tr>
+<tr><td>逐个菜单穷举</td><td>22.37%</td><td>51.68%</td></tr>
+<tr><td>全源菜单分散购买，只用实测</td><td>21.10%</td><td>51.41%</td></tr>
+<tr><td>与 GBS 同一购买路径，只用实测</td><td>22.71%</td><td>51.93%</td></tr>
+<tr><td>开发集固定槽位顺序</td><td>24.88%</td><td>51.99%</td></tr>
+<tr><td>同容量学习器用完整训练标签</td><td>21.64%</td><td>50.75%</td></tr>
+<tr><td>零付费的同容量学习器</td><td>57.21%</td><td>57.21%</td></tr>
+</tbody></table></div>
+<p>共享 GBS 每个训练流平均得到 2,054.44 个硬标签，逐动作 Bayes 是 1,480.94 个，证书错误均为零。两者平均买到 34.75 和 25.19 个训练锚点的反馈；分散购买覆盖全部 90 个。共享 GBS 比分散购买高 0.65 个百分点，95% 区间为 −0.29 至 +1.71。相同购买轨迹保留证书比丢弃证书低 0.96 个百分点，区间为 −3.00 至 +0.74。</p>
+<figure><img src="../../../1201-blind-review/release/figures/paired-failure.png" alt="共享推断与四个对照在无约束和80%进度约束下的失败率配对差及置信区间，均跨过零"><figcaption>点表示共享 GBS 减各对照的失败率，负值有利于共享 GBS。横线按 33 条原始录制整簇重采样；每个锚点内先平均 16 个训练流。</figcaption></figure>
+<p>进度约束会改变问题难度。无约束时只有 29.94% 的 GBS 选择达到最快前向进度的 80%，平均走 19.76 米；先剔除过慢候选再选时平均走 28.59 米，有真实风险差异可供选择的菜单也从 52/67 降至 21/67。</p>
+<p><a href="../../../1201-blind-review/results/learning/REPORT.md">训练覆盖、全部预算和配对区间</a> · <a href="../../../1201-blind-review/inputs/learning/PROTOCOL.md">开封前实验协议</a> · <a href="../../../1201-blind-review/results/fresh-menus/FORMAL_ACCEPTANCE.json">原生验收与时间证明</a></p></section>
+<section id="followup"><h2>定稿后的补核</h2><p>复审提出了两项可直接在同板复核的问题。作者在已经看过测试结果后执行，复用全部 67 个测试锚点的原生回执，增加的原生查询为零。这份诊断独立于两位审稿人看到的 PDF。</p>
+<div class="scroll"><table><thead><tr><th>选择方法</th><th>无约束失败率</th><th>80% 进度内失败率</th></tr></thead><tbody>
+<tr><td>相同分散购买格，加共享硬标签</td><td>20.99%</td><td>51.17%</td></tr>
+<tr><td>相同分散购买格，只用实测标签</td><td>21.10%</td><td>51.41%</td></tr>
+<tr><td>直接按公开几何边际概率排序</td><td>18.66%</td><td>49.00%</td></tr>
+<tr><td>可行集合中最慢候选</td><td>18.91%</td><td>49.25%</td></tr>
+<tr><td>知道原生真值的最优候选</td><td>18.41%</td><td>48.76%</td></tr></tbody></table></div>
+<p>每流仍买完全相同的 768 格，分散购买覆盖全部 90 个训练菜单。补上这些回执可证明的标签后，平均共有 2,592.25/5,400 个正确硬标签，覆盖率从 14.22% 增至 48.00%。无约束选择失败率的配对差为 −0.11 个百分点（95% 区间 −0.51 至 +0.21），进度受限差为 −0.25（−0.58 至 +0.05）。</p>
+<p class="note">直接使用公开几何先验，无需任何训练购买，失败数为 75/402 和 197/402；两个可行集合里的真值最优分别为 74/402 和 196/402。无约束时该规则平均走 19.06 米，进度受限时为 28.26 米。这些纵向脚本给低风险选择留下的额外空间很小，实证支持共享硬标签能省仿真，在同一批候选上没有建立学习器的驾驶性能优势。</p><p><a href="../../../1201-blind-review/delivery/posthoc-note.pdf">一页英文补核说明</a> · <a href="../../../1201-blind-review/results/secondary-learning/REPORT.md">逐对照区间与前向进度</a> · <a href="../../../1201-blind-review/src/secondary_learning/analyze.py">匿名数据复核脚本</a></p>
+</section>
+<section id="review"><h2>审稿原文与隔离边界</h2>
+<div class="scroll"><table><thead><tr><th>审稿轮次</th><th>推荐</th><th>置信度</th><th>阅读材料</th></tr></thead><tbody>
+<tr><td><a href="../../../1201-blind-review/reviews/first-01.md">第一位 · 初稿</a></td><td>Weak Accept</td><td>4/5</td><td>14 页匿名稿</td></tr>
+<tr><td><a href="../../../1201-blind-review/reviews/first-02.md">第一位 · 修订稿</a></td><td>Accept</td><td>4/5</td><td>19 页定稿</td></tr>
+<tr><td><a href="../../../1201-blind-review/reviews/second-01.md">第二位 · 一次性审稿</a></td><td>Weak Accept</td><td>4/5</td><td>同一份 19 页定稿</td></tr></tbody></table></div>
+<p>第一位初审要求把理论放回单前车场景、拆分 442 次查询，并直接检验硬标签当训练数据的价值。修订稿补上了可构造的单车道分离、真实 Q3/Q5 反例、四组交叉顺序回放和预测先锁的下游实验。复审认可理论及实证设计，并提出分散购买后再取得硬标签、直接按几何先验选择、限定私有失败掩码含义三项进一步意见。</p>
+<p>第二位一次性审稿认可证书证明、442 次调用的顺序分解，以及对“省在何处”的如实报告。其四点保留意见涉及分散购买与硬推断的组合、数值阈值与私有失败掩码的前提、接口和反应式检查器的实际代价，以及附录第 19 页两种平均口径。作者补做了分散购买和直接几何对照，并核对了最后一项：进度受限时共享 GBS 减分散购买，锚点等权为 +0.30 个百分点，录制等权为 +0.7155 个百分点。两者都按整条录制重采样。</p><p><a href="../../../1201-blind-review/delivery/technical-clarifications.md">统计口径、11 次查询的条件及反应式检查器伪代码</a></p>
+<details><summary>干净会话、输入材料与审计记录</summary><p>两名审稿人均使用 gpt-6.2-astra、max，启动参数为不继承父会话。第二位与第一位分时运行，只进行一轮。各自的匿名只读目录仅含 PDF 和由其直接生成的页面文本、图像；原始调用记录可核对实际访问。运行平台自动提供工作区通用规则及关于其他旧项目的摘要，未包含本次研究的实验结果、稿件或评审判断。两位都没有访问工作区研究文件、补件或网页。阅读范围由匿名材料、指令及实际访问日志核查；审稿进程使用平台默认文件权限。硬件、账户与系统指令由同一平台提供，两次判断出自同一模型配置。</p>
+<p><a href="../../../1201-blind-review/reviews/first-01-audit.json">初审访问记录</a> · <a href="../../../1201-blind-review/reviews/first-02-audit.json">定稿复审访问记录</a> · <a href="../../../1201-blind-review/reviews/second-01-audit.json">第二位访问记录</a> · <a href="../../../1201-blind-review/results/dual-review.json">会话、哈希和最终验收</a></p></details></section>
+<section id="reproduce"><h2>材料与复核</h2>
+<p><a href="../../../1201-blind-review/delivery/manuscript.pdf">定稿 PDF</a> · <a href="../../../1201-blind-review/delivery/manuscript-source.zip">可编译源码</a> · <a href="../../../1201-blind-review/delivery/supplement.zip">匿名数值材料与程序</a> · <a href="../../../1201-blind-review/delivery/manifest.json">逐包哈希</a></p>
+<p>在独立目录中解压实际交付的源码包，重新编译的 19 页 PDF 与定稿逐页文本和 100 DPI 像素一致。补件可重算四个查询顺序对照、1,531 张理论表、原生接触回执和所有 242 次学习器拟合。有权使用源数据及模型的读者可依补件说明重跑原生阶段。</p>
+<p><a href="../../../1201-blind-review/results/archive-source.json">源码编译验收</a> · <a href="../../../1201-blind-review/results/archive-science.json">数值复算与完整性验收</a> · <a href="../../../1201-blind-review/delivery/README.md">使用说明</a> · <a href="../../研究导航.md">项目历史导航</a></p>
+<details><summary>计算资源及实验适用范围</summary><p>正式新增计算使用同一台 16 卡 DLC。55 个新增训练菜单含 1 个同协议 DSW 单卡样本；其余 54 个新增训练菜单及全部 67 个前瞻测试菜单由该 DLC 实际执行。新 122 个菜单共完成 7,320 格原生评分及 488 个额外重置/渲染检查。获准使用的第二台节点状态另查公共监控，项目保留云作业。</p>
+<p>受控实验只保证指定碰撞时钟、允许的前车布局、固定候选和六种干预之下的标签。反应式交通还需验证背景车辆每次状态更新所依赖的输入。只有一个训练决策器、33 个留出测试录制；结论不能外推成一般道路事故率、整车闭环部署性能或对任意训练器的优势。</p></details></section>
+<footer>研究材料保存在 ICML2027-Research 独立项目中。最新定稿与两位审稿人所读 PDF 的字节哈希一致。</footer></main></div></body></html>

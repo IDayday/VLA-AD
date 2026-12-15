@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpamayo 能在 Waymo WOD-E2E 上评吗？</title>
+<style>
+:root{--ink:#182e36;--accent:#146c64;--rule:#cfdddb;--soft:#edf5f2}*{box-sizing:border-box}
+body{margin:0;background:#fbfcfa;color:var(--ink);font:16px/1.75 "Source Sans 3","Noto Sans CJK SC",system-ui,sans-serif}
+.layout{max-width:1150px;margin:auto;display:grid;grid-template-columns:160px minmax(0,1fr);gap:50px;padding:46px 30px 70px}
+nav{position:sticky;top:35px;align-self:start;border-left:2px solid var(--rule);padding-left:16px}
+nav a{display:block;margin:7px 0;text-decoration:none}a{color:var(--accent);text-underline-offset:3px}a:hover,nav a:focus{text-decoration:underline}
+header{border-top:5px solid var(--accent);padding-top:18px}h1,h2{line-height:1.3}h1{font-size:clamp(30px,4vw,46px);margin:8px 0 18px;letter-spacing:-.03em}
+h2{margin:36px 0 12px;font-size:25px}time{color:#52676b}.lead{font-size:20px}.note{background:var(--soft);padding:15px 19px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--rule)}
+th{background:var(--soft)}th:first-child,td:first-child{text-align:center;width:19%}li{margin:10px 0}ol{padding-left:24px}details{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:650}code{font-size:.9em;overflow-wrap:anywhere}section{scroll-margin-top:18px}
+@media(max-width:780px){.layout{display:block;padding:16px}nav{position:static;display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:15px}nav a{margin:0}td,th{padding:6px}}
+@media print{.layout{display:block;padding:0}nav{display:none}th,td{break-inside:avoid}}
+</style></head><body><div class="layout">
+<nav aria-label="报告目录"><a href="#answer">结论</a><a href="#inventory">手上有什么</a><a href="#download">下载量与依赖</a><a href="#published">已有论文怎么做</a><a href="#adapt">还要接什么</a><a href="#score">怎样拿到分数</a><a href="#evidence">复核材料</a></nav>
+<main><header id="answer"><time datetime="2026-11-27">2026 年 11 月 27 日</time><h1>Alpamayo 能在 Waymo WOD-E2E 上评吗？</h1>
+<p class="lead"><strong>可以做适配。现在有 4 段带人工评分的真实样例；在已查的团队和个人挂载里，还没找到完整的 479 段验证集。</strong></p>
+<p>两款 Alpamayo 在现有环境都有实际运行记录，原始预测都覆盖未来 6.4 秒。要拿到 Waymo 的分数，需要取得原始验证视频，把不同车辆的摄像头和行驶历史对齐，再接 Waymo 的评分程序。本次核实了资产和接口，尚无模型在 WOD-E2E 上的实测分数。</p></header>
+<section id="inventory"><h2>手上有什么</h2>
+<table><thead><tr><th>材料</th><th>现场看到的内容</th><th>能用来做什么</th></tr></thead><tbody>
+<tr><td>WOD-E2E 样例</td><td>Qwen-Drive 随附 4 段验证样例。每段前、左前、右前三路，各有 4 个时刻，每秒 2 帧。48 张 JPEG 均已解码。每段都有 3 条人工打过分的参考轨迹。</td><td>检查读数、导航方向、输出格式和评分输入。正式输入还需要更密的相机历史，Edge 也需要后侧视角。</td></tr>
+<tr><td>共享 Waymo 数据</td><td><code>/mnt/data/waymo/training/camera_image</code> 下查到 798 个 Parquet 文件。相邻目录存放激光雷达、检测框和标定。另有 DriveStudio 和 HUGSIM 重建场景。</td><td>可用于感知、重建和仿真。WOD-E2E 的指定时刻与人工驾驶偏好由 Waymo 另行发布。</td></tr>
+<tr><td>模型和机器</td><td>1.5-10B 清单的 5 个权重分片、2 Edge 的 2 个分片均在。驾驶环境的 PyTorch 能看到一张 PPU-ZW810E。两款模型在 NAVSIM 都有实际运行记录。</td><td>复用原有推理环境和权重。当前驾驶环境查不到 Waymo 软件包和 TensorFlow，建议用独立 CPU 环境读原始数据和算分。</td></tr>
+</tbody></table>
+<p><a href="../../../1127-wod-e2e-feasibility/asset-check.json">样例编号、逐条评分和设备记录</a> · <a href="../../../../团队已有资产索引.md">团队资产索引</a> · <a href="../../../../Qwen-Drive/1125-qwen_drive_integration/vendor/Qwen-Drive-1.0/docs/data.md">随附样例说明</a></p></section>
+<section id="download"><h2>下载量与依赖</h2>
+<p>本地正式验证只需 93 个 <code>val_202504211843.tfrecord-*</code> 分片，共 241,840,198,007 字节（241.84 GB），外加 36 KB 的 <code>val_sequence_name_to_scenario_cluster.json</code>。先调试可取一个验证分片，约 2.38–2.78 GB。提交测试榜时再取 266 个测试分片（464.16 GB）和测试帧清单。两套模型共用同一份数据。大小按公开镜像固定版本的文件清单逐项相加，已核验分片编号连续；官方存储桶的匿名元数据请求返回 HTTP 401。<a href="https://waymo.com/intl/en-ca/open/download/">Waymo 发布入口</a> · <a href="https://huggingface.co/api/datasets/syp115/waymo_e2e/tree/67cf7b76f557cf497e6f5e7e3dabc775771a941a?limit=1000">逐文件字节数</a></p>
+<p>可保留现有 PPU 驾驶环境。另用 CPU 进程读取 TFRecord 和 Waymo 的数据结构，由官方 NumPy 评分函数算 RFS。采用官方教程读数据时，将 TensorFlow 与 Waymo 工具包放在独立环境即可。<a href="https://github.com/waymo-research/waymo-open-dataset/blob/master/tutorial/tutorial_vision_based_e2e_driving.ipynb">官方读数示例</a> · <a href="https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/metrics/python/rater_feedback_utils.py">评分依赖</a></p></section>
+<section id="published"><h2>已有论文怎么做</h2>
+<p><strong>冻结原模型。</strong> Seo 与 Joa 在 arXiv 预印本 <i>How Much Should a VLA Trust Its Reasoning?</i> 第 5.2 节评了 1.5-10B。他们把 Waymo 图像换到 Alpamayo 的相机几何，再把模型轨迹换到 Waymo 车上，保持视觉语言模型和轨迹生成器的权重冻结。正文未详细说明镜头对应关系、图像变换参数或车辆换算公式。作者使用 478 个可评分验证帧，120 帧训练独立的小控制器，358 帧作对照。在这 358 帧，已做相同转换的默认模型是 8.2363 RFS；让控制器逐步调整推理文字对轨迹的影响是 8.3032。后者在隐藏测试集为 8.135159。<a href="https://arxiv.org/html/2610.40002v1#S5.SS2">论文第 5.2 节、表 3 和表 4</a></p>
+<p><strong>先微调，再选路线。</strong> <i>Greedy Decoding Hides Good Plans</i> 使用经过微调的 Alpamayo 1.5。左前、正前、右前三张当前图像横向拼接，配以过去 4 秒的自车运动，让模型用文本输出未来 5 秒的路线。对同一套微调权重，单次贪心解码的测试 RFS 为 7.74；额外采样 16 条，由小模型判断是否替换原路线后为 7.81。作者公开了推理、选轨迹和评分代码；仓库明确说明未包含规划器的微调流程。本次检索未找到 2 Edge 在 WOD-E2E 上可核验的正式 RFS。<a href="https://arxiv.org/html/2611.33621v1">论文及表 4</a> · <a href="https://github.com/hzxbzp/sample-and-verify">作者代码</a> · <a href="https://huggingface.co/nvidia/Alpamayo2-Edge">Edge 模型卡</a></p></section>
+<section id="adapt"><h2>还要接什么</h2><ol>
+<li><strong>取原始验证数据。</strong> 从 Waymo 取 WOD-E2E v1.0.0 的验证分片和场景分类。先取一个有标注的原始片段，确认能读出八路视频、相机标定、导航和评分标签，再取全验证集。首轮用现有权重评价，用不到 2,037 段训练数据。本次匿名列出官方存储桶文件时收到 HTTP 401，团队账号的访问权限仍待确认。<a href="https://waymo.com/intl/en-ca/open/download/">官方数据入口</a></li>
+<li><strong>让模型看到正确的画面。</strong> Waymo 提供每秒 10 帧的八路视频。1.5 默认用四路，Edge 用六路，都要看前方广角和长焦。根据相机标定核对视野与朝向，必要时从前摄裁出长焦或用相邻相机合成广角，并记录哪些画面是近似的。按各模型需要的时间取真实历史帧。NAVSIM 的投影、裁图和时间对齐代码可以借用。<a href="../../../1126-navsim-adaptation/README.md">现有跨相机适配</a> · <a href="../../../public/tools/alpamayo2-edge/README.md#dataset-input-profile">Edge 各路相机取帧时间</a></li>
+<li><strong>把车刚才怎么走告诉模型。</strong> 将 Waymo 的左、直、右指令转成模型可读的导航。用截至评分时刻的位置、速度与加速度，按模型需要的时间整理历史。Waymo 历史状态每秒 4 个点，轨迹字段未提供逐点车身朝向；需核对真实片段可用的朝向信息，必要时估算，专门检查停车与低速转弯。轨迹以当前车的后轴中心为原点，前为正 x、左为正 y，单位为米。<a href="https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/protos/end_to_end_driving_data.proto">Waymo 轨迹字段定义</a></li>
+<li><strong>直接从原始预测取 5 秒。</strong> 每款模型每个时刻只出一条轨迹。从原始 6.4 秒预测按时间插值，取 0.25、0.50 秒直到 5.00 秒，共 20 个平面位置。现有 NAVSIM 导出只保存到第 4 秒，新接口应在裁短之前取数据。先画出直行、停车和转弯样例，检查前后左右、米数与时间起点。<a href="../../../1121-first-baselines/code/navsim/infer.py">已有轨迹导出代码</a> · <a href="https://waymo.com/open/challenges/2025/e2e-driving/">Waymo 提交格式</a></li>
+</ol></section>
+<section id="score"><h2>怎样拿到分数</h2>
+<p class="note">这项评测把录像停在一个指定时刻，让模型画出接下来 5 秒的路线。它回答的是：遇到突然切入、施工绕行这类情况，模型规划的路线和人认可的开法有多接近？录像不会根据模型的选择继续演下去。</p>
+<p><strong>本地验证。</strong> 479 段验证录像，每段一个时刻有人工评分。Waymo 把预测在第 3 和第 5 秒的位置与人工打过分的参考路线作比较，得到 RFS，分数越高越好，按 11 类场景汇总。辅助指标 ADE 是到人工评分最高的参考路线的平均距离误差，单位为米，越小越好。两款模型都应报告成功生成了多少条，保留缺失样本清单。<a href="https://waymo.com/open/challenges/2025/e2e-driving/">官方计分说明</a> · <a href="https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/metrics/python/rater_feedback_utils.py">公开评分代码</a></p>
+<p><strong>测试榜。</strong> 1,505 段测试录像隐藏答案。按官方的帧编号清单，每个时刻交一条预测，打包提交后由 Waymo 返回分数。只要比较两款模型或验证改动，先在完整验证集算分就能得到结果。<a href="https://waymo.com/intl/en-ca/open/data/e2e/">官方数据切分</a> · <a href="https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/protos/end_to_end_driving_submission.proto">提交文件定义</a></p></section>
+<section id="evidence"><h2>复核材料</h2>
+<details><summary>现场查过哪些文件</summary>
+<p>检查范围包括团队和师兄资产索引、各挂载的顶层及常见数据目录、索引指向的 Waymo、HUGSIM、Street Gaussians 目录，以及 Alpamayo 和 Qwen-Drive 的代码与随附数据。其他账号的私有盘、未挂载存储或未登记且改名的深层目录，仍可能另有副本。<a href="../../../1127-wod-e2e-feasibility/PLAN.md">核查范围与步骤</a> · <a href="../../../../师兄已有资产索引.md">师兄资产索引</a></p>
+<p>在项目根目录运行 <code>public/envs/alpamayo-drivers-ppu22/bin/python -B 1127-wod-e2e-feasibility/inspect_assets.py</code> 可复核分片、可见设备和四条样例。脚本只读文件并将结果打印到终端。<a href="../../../1127-wod-e2e-feasibility/inspect_assets.py">复核脚本</a> · <a href="../../../1127-wod-e2e-feasibility/asset-check.json">执行记录</a> · <a href="../../../../Qwen-Drive/1125-qwen_drive_integration/vendor/Qwen-Drive-1.0/data/demo/planning_scenes.jsonl">逐条输入清单</a></p></details>
+<details><summary>哪些现有代码可以借用</summary>
+<p>两款模型的历史长度、镜头和输出形状可以在本地 SDK 查到。Qwen-Drive 带有时间插值和调用评分器的例子。它默认的重采样时间和官方绝对时间有差别，多候选路径还会用人工标签挑最接近的轨迹。复用时应显式使用官方时间点，每个模型预先确定一条预测，人工评分仅用于事后比较。<a href="../../../public/tools/alpamayo1-5/src/alpamayo1_5/load_physical_aiavdataset.py">1.5 输入与时间</a> · <a href="../../../public/tools/alpamayo2-edge/README.md">Edge 输入与时间</a> · <a href="../../../../Qwen-Drive/1125-qwen_drive_integration/vendor/Qwen-Drive-1.0/scripts/eval_waymo.py">Qwen-Drive 评分入口</a> · <a href="https://github.com/waymo-research/waymo-open-dataset/blob/master/tutorial/tutorial_vision_based_e2e_driving.ipynb">Waymo 读数和评分示例</a></p></details>
+</section></main></div></body></html>

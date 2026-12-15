@@ -1,0 +1,199 @@
+{
+  "IL": [
+    {
+      "acceptance": {
+        "path": "/mnt/workspace/ReCogDrive/1010-il_baseline/evidence/full_baseline_acceptance.json",
+        "sha256": "bb661ff2af289797d96cea443526f92638f22a936bd7319676050d76d7be1255"
+      },
+      "expected": {
+        "score": 0.9094839336240587
+      },
+      "expected_rows": 103288,
+      "historical_v1_cohort": "navtrain",
+      "name": "IL-original-root20261008-S0",
+      "path": "/mnt/workspace/ReCogDrive/1010-il_baseline/results/scores.csv",
+      "seed_index": 0,
+      "sha256": "74adeac0c7ea17a625fe3f452a63418a7725dde2a72c4124da8741230c22ad4d"
+    }
+  ],
+  "arm": [
+    {
+      "expected": {
+        "csv_sha256": "095edeb29df9db31d6fc4597751c1b2031c2a648274d429f7f9f1a231b12800f",
+        "metric_counts": {
+          "comfort": 15859,
+          "drivable_area_compliance": 15859,
+          "driving_direction_compliance": 15859,
+          "ego_progress": 15859,
+          "no_at_fault_collisions": 15859,
+          "score": 15859,
+          "time_to_collision_within_bound": 15859
+        },
+        "metrics": {
+          "comfort": 0.9998108329655085,
+          "drivable_area_compliance": 0.9934422094709628,
+          "driving_direction_compliance": 0.9868528911028438,
+          "ego_progress": 0.8863595353317976,
+          "no_at_fault_collisions": 0.9892490068730689,
+          "score": 0.9265332822240445,
+          "time_to_collision_within_bound": 0.9508796267103853
+        },
+        "observation_count": 15859,
+        "score": 0.9265332822240445
+      },
+      "expected_rows": 15859,
+      "name": "front--executed-topk-ensemble--direct-k64",
+      "path": "1202-vla-action-head/evidence/native/confirmation-controls-v1/v1.1/front--executed-topk-ensemble--direct-k64.csv",
+      "result_summary": {
+        "path": "1202-vla-action-head/evidence/native/confirmation-controls-v1/v1.1/summary.json",
+        "sha256": "87541b78847e910c4c73a1d4611b689bde66a7f6eb8dbb2f1f10576d6c0e7aa4"
+      },
+      "seal": {
+        "path": "1202-vla-action-head/evidence/native/confirmation-controls-v1/v1.1/seal.json",
+        "sha256": "4f8a4f27e7d341ca5038f9fd0dbe685b09202b2e3caaa8edf67bd0e5a1cefb54"
+      },
+      "sha256": "095edeb29df9db31d6fc4597751c1b2031c2a648274d429f7f9f1a231b12800f"
+    }
+  ],
+  "draws": 4000,
+  "estimand": "shared observations; fixed streams averaged within each side independently; paired percentile bootstrap",
+  "metrics": {
+    "comfort": {
+      "IL": 0.9994324988965256,
+      "IL_each_stream": [
+        0.9994324988965256
+      ],
+      "arm": 0.9998108329655085,
+      "arm_each_stream": [
+        0.9998108329655085
+      ],
+      "ci95": [
+        -0.00045000965204447356,
+        0.0017261238768150873
+      ],
+      "difference": 0.0003783340689829119,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "drivable_area_compliance": {
+      "IL": 0.9706160539756605,
+      "IL_each_stream": [
+        0.9706160539756605
+      ],
+      "arm": 0.9934422094709628,
+      "arm_each_stream": [
+        0.9934422094709628
+      ],
+      "ci95": [
+        0.012484531549317134,
+        0.0369548270033445
+      ],
+      "difference": 0.022826155495302352,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "driving_direction_compliance": {
+      "IL": 0.9885869222523488,
+      "IL_each_stream": [
+        0.9885869222523488
+      ],
+      "arm": 0.9868528911028438,
+      "arm_each_stream": [
+        0.9868528911028438
+      ],
+      "ci95": [
+        -0.004956995772111338,
+        0.0009915820450063432
+      ],
+      "difference": -0.001734031149505013,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "ego_progress": {
+      "IL": 0.8519460298995484,
+      "IL_each_stream": [
+        0.8519460298995484
+      ],
+      "arm": 0.8863595353317977,
+      "arm_each_stream": [
+        0.8863595353317977
+      ],
+      "ci95": [
+        0.023027289481552762,
+        0.04379143821484409
+      ],
+      "difference": 0.03441350543224927,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "no_at_fault_collisions": {
+      "IL": 0.9937259600227001,
+      "IL_each_stream": [
+        0.9937259600227001
+      ],
+      "arm": 0.9892490068730689,
+      "arm_each_stream": [
+        0.9892490068730689
+      ],
+      "ci95": [
+        -0.009119807005702345,
+        0.0005541263432635757
+      ],
+      "difference": -0.004476953149631124,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "score": {
+      "IL": 0.9081455996220422,
+      "IL_each_stream": [
+        0.9081455996220422
+      ],
+      "arm": 0.9265332822240445,
+      "arm_each_stream": [
+        0.9265332822240445
+      ],
+      "ci95": [
+        0.0076573565144162576,
+        0.032107557606237576
+      ],
+      "difference": 0.018387682602002284,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "time_to_collision_within_bound": {
+      "IL": 0.9697963301595308,
+      "IL_each_stream": [
+        0.9697963301595308
+      ],
+      "arm": 0.9508796267103853,
+      "arm_each_stream": [
+        0.9508796267103853
+      ],
+      "ci95": [
+        -0.024815950813979637,
+        -0.011202032479242608
+      ],
+      "difference": -0.018916703449145596,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    }
+  },
+  "observations": 15859,
+  "scope": "tune-confirmation",
+  "seed": 20261202,
+  "sources": {
+    "panel": {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/evidence/native/tune-panels/confirmation.json",
+      "sha256": "f919af66cce70862da49b4688e23201882fff88c8340a705ce58c8f05174030d"
+    },
+    "population": {
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/resources/DATA.json",
+      "sha256": "11121d17514faf862f2098acc04c8d3d4adeef6d943e9a340bc322c213a0bb54"
+    }
+  },
+  "status": "PASS",
+  "unit_type": "source recording (cluster bootstrap)",
+  "units": "fraction",
+  "units_count": 26,
+  "version": "v1.1"
+}

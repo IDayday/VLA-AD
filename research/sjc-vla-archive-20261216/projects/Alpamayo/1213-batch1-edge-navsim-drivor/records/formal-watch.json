@@ -1,0 +1,212 @@
+{
+  "time": "2026-12-13T18:56:39.161544+00:00",
+  "training": {
+    "g5": {
+      "id": "edge1213-drivor-b1-formal-g5",
+      "group": "edge1213-drivor-b1",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384.0
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g5",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.9719829070090782,
+        "phases": {
+          "input": 0.00029586401069536805,
+          "forward": 0.29323779699916486,
+          "online_wait": 1.200144795991946,
+          "backward": 0.17979170300532132
+        },
+        "loss": 0.42104193568229675,
+        "generation": 0.16740411520004272,
+        "peak_gib": 51.070690631866455
+      },
+      "step_age_seconds": 20885.498599529266,
+      "mean_seconds": 3.7467806035411195,
+      "means": {
+        "input": 0.4936831708304817,
+        "forward": 1.1960547343100187,
+        "online_wait": 0.5797787740574859,
+        "backward": 0.7526228298504429
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    },
+    "g34": {
+      "id": "edge1213-drivor-b1-formal-g34",
+      "group": "edge1213-drivor-b1",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384.0
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g34",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.2978091319964733,
+        "phases": {
+          "input": 0.0002976039977511391,
+          "forward": 0.31954590800160076,
+          "online_wait": 0.7101379339947016,
+          "backward": 0.25087860300118336
+        },
+        "loss": 2.3326001167297363,
+        "generation": 0.19003072381019592,
+        "peak_gib": 60.80066776275635
+      },
+      "step_age_seconds": 31664.43776869774,
+      "mean_seconds": 2.912590746759888,
+      "means": {
+        "input": 0.32868644203022995,
+        "forward": 1.3090516651088546,
+        "online_wait": 0.010071613950494794,
+        "backward": 1.031272733811129
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    },
+    "g1": {
+      "id": "edge1213-drivor-b1-formal-g1-resume-e08-tdy",
+      "group": "edge1213-drivor-b1",
+      "priority": 0,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g1",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.0858783689909615,
+        "phases": {
+          "input": 0.0002994169917656109,
+          "forward": 0.29323340000701137,
+          "online_wait": 0.5147529300011229,
+          "backward": 0.18022622300486546
+        },
+        "loss": 0.3552296757698059,
+        "generation": 0.13526153564453125,
+        "peak_gib": 51.10872173309326
+      },
+      "step_age_seconds": 829.5768187046051,
+      "mean_seconds": 2.736795751759637,
+      "means": {
+        "input": 0.37240797618971555,
+        "forward": 1.1800745736212412,
+        "online_wait": 0.11855075005849358,
+        "backward": 0.7446988891893125
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    },
+    "g2": {
+      "id": "edge1213-drivor-b1-formal-g2",
+      "group": "edge1213-drivor-b1",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384.0
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g2",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.1832492389949039,
+        "phases": {
+          "input": 0.000453633998404257,
+          "forward": 0.2889967650116887,
+          "online_wait": 0.6796623330010334,
+          "backward": 0.17607005299942102
+        },
+        "loss": 0.434472918510437,
+        "generation": 0.1260928213596344,
+        "peak_gib": 51.07142353057861
+      },
+      "step_age_seconds": 1722.7136328220367,
+      "mean_seconds": 2.7109302299101548,
+      "means": {
+        "input": 0.4814192766501219,
+        "forward": 1.1609778125192678,
+        "online_wait": 0.11714453867898555,
+        "backward": 0.7200514896708774
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    }
+  },
+  "evaluation": {
+    "COMPLETE": 40
+  },
+  "evaluation_validation": {
+    "edge1213-drivor-b1-navtest-paired-smoke16": "COMPLETE"
+  },
+  "accepted_seed_evaluations": {
+    "g5": 10,
+    "g34": 10,
+    "g1": 10,
+    "g2": 10
+  },
+  "navhard": {
+    "g5": {
+      "evaluation": "COMPLETE",
+      "selector": null,
+      "criteria": [
+        "固定 E10"
+      ],
+      "accepted": "/mnt/workspace/Alpamayo/1213-batch1-edge-navsim-drivor/runs/navhard-g5/seed-20261122/accepted.json"
+    },
+    "g1": {
+      "evaluation": "COMPLETE",
+      "selector": "COMPLETE",
+      "criteria": [
+        "PDMS v1",
+        "ePDMS v2"
+      ],
+      "accepted": "/mnt/workspace/Alpamayo/1213-batch1-edge-navsim-drivor/runs/navhard-g1/seed-20261122/accepted.json",
+      "dual_selector": "COMPLETE"
+    },
+    "g2": {
+      "evaluation": "COMPLETE",
+      "selector": "COMPLETE",
+      "criteria": [
+        "ePDMS v2"
+      ],
+      "accepted": "/mnt/workspace/Alpamayo/1213-batch1-edge-navsim-drivor/runs/navhard-g2/seed-20261122/accepted.json",
+      "dual_selector": "COMPLETE"
+    },
+    "g2-pdms": {
+      "evaluation": "COMPLETE",
+      "selector": "COMPLETE",
+      "criteria": [
+        "PDMS v1"
+      ],
+      "accepted": "/mnt/workspace/Alpamayo/1213-batch1-edge-navsim-drivor/runs/navhard-g2-pdms/epoch-08/seed-20261122/accepted.json"
+    }
+  },
+  "alerts": [],
+  "complete": true
+}

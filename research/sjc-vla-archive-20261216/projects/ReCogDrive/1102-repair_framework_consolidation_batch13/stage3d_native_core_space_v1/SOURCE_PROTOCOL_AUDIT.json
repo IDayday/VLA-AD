@@ -1,0 +1,52 @@
+{
+  "status": "PASS_B13_NATIVE_CORE_SOURCE_PROTOCOL_AUDIT",
+  "time": "2026-11-04T07:00:11.067242+00:00",
+  "program": {
+    "path": "/mnt/workspace/ReCogDrive/1024-representation_distillation_diagnosis_batch5/stage2/offline_library/full_six_evaluation/preparation/v2/programs/D_C8_original.json",
+    "sha256": "f667651eda092b2bba4aa0ecdf586b91eb9364e5cd5fafba4ff8067b813687e5"
+  },
+  "native_bank": {
+    "path": "/mnt/workspace/ReCogDrive/1024-representation_distillation_diagnosis_batch5/stage2/offline_library/preparation/stage_a_final_factory_v1/ACTUAL/ALLTRAIN/BANKS/stageA__72fed05876ef2f0d5890/RESULT.json",
+    "sha256": "aa07ec98302505021f7a816f138575f7564cc9eadafd83540101b412d9fd582e"
+  },
+  "source_assets": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3d_native_core_space_v1/sources/NATIVE_SOURCES.pkl",
+    "sha256": "e458206a2eac93cd855c5d84e54d2e834470a4f65eaf509089de7ce1aab485ab"
+  },
+  "formal_main": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/MAIN_METHOD_SELECTION.json",
+    "sha256": "617175c1256924b80d45932131f48779302fc3a2d833dab1930662fc5c65c0c5"
+  },
+  "reference_TEST_three_seed": 92.40739184664649,
+  "all_pairs": 1807,
+  "inner_pairs": 1452,
+  "inner_sessions": 104,
+  "calibration_scenes": 2021,
+  "calibration_sessions": 26,
+  "source_index_token_identity": true,
+  "no_TUNE_TEST_pairs": true,
+  "D0": 0.2488457220196017,
+  "normalization": "actual full-Token teacher RMS; uncentered normalized difference SVD",
+  "original_selection": "INNER fit -> 2021 session-held CAL/S012/conditional natural weights -> two starts and two strict coordinate passes -> all1807 refit",
+  "intentional_restrictions": "only centroid_D0 and mlp; alpha2 and cap2D0 fixed at formal settings; no historical 11-family or dose search",
+  "no_new_E1_fivefold_recipe": true,
+  "original_inner_and_full_cluster_members_reused": true,
+  "MLP_hidden": {
+    "48": 96,
+    "64": 128,
+    "384": 256
+  },
+  "MLP_updates": 2000,
+  "MLP_recipe": "unchanged native weighted equal-role paired MSE; tanh; AdamW1e-3; weight_decay.01; batch128; clip1",
+  "random_reference_fixed_slots": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8
+  ],
+  "random_reference_physical_RMS_before_lambda": 0.49769144435762036,
+  "independent_random_directions_never_read_native_coefficients": true,
+  "previous_E1_study": "stage3c_space_end_to_end: different pooled-RMS and fivefold selection recipe; retained as auxiliary, never main baseline"
+}

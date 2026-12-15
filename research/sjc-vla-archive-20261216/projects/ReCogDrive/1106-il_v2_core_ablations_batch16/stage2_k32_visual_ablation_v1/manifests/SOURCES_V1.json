@@ -1,0 +1,84 @@
+{
+  "status": "PASS_DECLARED_K32_F_ONLY_VISUAL_SOURCE_MANIFEST",
+  "time": "2026-11-13T22:01:54.590893+00:00",
+  "baseline": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/resources/NEW_BASELINE.json",
+    "sha256": "9f751829ad085bbd0506e844b2cbaa8928b40da75d99dcc66b66ca75119dbbaa"
+  },
+  "baseline_F_initialization": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/workflow/scorers/K32_MAIN_L1_S20261027_R2/formal/INITIALIZATION.json",
+    "sha256": "d9caa292533f9fe3606ec658bcb569adf3ca5f48a63b43cfca0b61cef3803633"
+  },
+  "original_A_E4": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/workflow/runs/K32_MAIN_L1_S20261027/formal/epoch4/weights.pt",
+    "sha256": "115ea14a646636ce8109b7c2887582edf3c65609182ca44f16470fa3e452ac88"
+  },
+  "behavior_prediction": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/workflow/predictions/K32_MAIN_L1_S20261027/formal/COMPLETE.json",
+    "sha256": "84d969acee5419a337c36a29410b80d108ce9a72bcde38e9f8b8d315de493f1b"
+  },
+  "feedback": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/K32/merged/v1/L0/COMPLETE.json",
+    "sha256": "f19ef803b1df6733bf81f092a6c324635cbdad390cbb227377cf23e600ea64da"
+  },
+  "native_F": {
+    "path": "/mnt/yehr_workspace/DrivoR/model_weight/drivor_Nav1_25epochs.pth",
+    "sha256": "e1a678f201e4f1ab93d117caad42782cd7ead293bdced2b5f80212bc92426ae3"
+  },
+  "native_position_ego_hashes": {
+    "position": "8c8cfcb86913ba2d5d2eaa8acb7c1c4def2bbdcee486fd392cfd2237e1358b1d",
+    "ego": "6b5c291f341a601de0b6c231d93ddaaf2f57310fa4dac2ad0f66e8ac27a2c64d"
+  },
+  "metadata": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/resources/DATA.json",
+    "sha256": "11121d17514faf862f2098acc04c8d3d4adeef6d943e9a340bc322c213a0bb54"
+  },
+  "raw_visual": {
+    "path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/visual_raw_v1/full/COMPLETE.json",
+    "sha256": "f94c496e637f1c18a31e91bb55ea8f36278e61500a836658ae851ca2abe763dd"
+  },
+  "raw_export": {
+    "path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/frozen_visual_v1/COMPLETE.json",
+    "sha256": "93b86de046c16a4a23053107b10285918b09cf5ba81bcef5aa5c0dd46d8fed9c"
+  },
+  "raw_samples": [
+    {
+      "path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/visual_raw_v1/full/cases/0002267a294e52a7/COMPLETE.json",
+      "sha256": "68ab40e59313f37f01f021feb2d2d03c4a1ccb299a9058c0f2152ac910252904"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/visual_raw_v1/full/cases/00022b6fc91d554a/COMPLETE.json",
+      "sha256": "960e01770f1b6498755ee549d8096e191e32246bdaa18d8cfbc7d548d0c599dc"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/visual_raw_v1/full/cases/0002317e1f755ca1/COMPLETE.json",
+      "sha256": "609476da222aa8b3a5b03662a1d74f752bc87e8152e77ae85836a13cfa797f46"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/stage2/cache/visual_raw_v1/full/cases/0002d40d9c7753d8/COMPLETE.json",
+      "sha256": "e356a6458bf10a345c5cf994f384a4f87600f9b2294757fbb421b9900f7206ff"
+    }
+  ],
+  "original_VLM": "/mnt/yehr_workspace/ReCogDrive/ReCogDrive/recogdrive/ReCogDrive-VLM-2B",
+  "raw_layer": "Final frozen InternViT patch output, before pixel shuffle and visual-language MLP; CLS excluded",
+  "original_shape": [
+    9,
+    1024,
+    1024
+  ],
+  "spatial_grid_per_tile": [
+    32,
+    32
+  ],
+  "packed_rule": "Fixed nonlearned 4x4 cell mean: 32x32 -> 8x8 per tile, float32 reduction then BF16",
+  "packed_shape": [
+    576,
+    1024
+  ],
+  "cache_dtype": "uint16 bit representation of BF16",
+  "adapter": "LN1024, Linear1024->256; learned tile/grid positions; 16 shared query tokens; one 8-head cross-attention and 256->512->256 FFN",
+  "raw_current_IL_function_replay_still_required": true,
+  "no_bridge_or_language_representation_substitution": true,
+  "ordinary_current_front_only": true,
+  "no_new_training_labels": true
+}

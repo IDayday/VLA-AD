@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "edge85-perf-16ppus-1x2x4-v1",
+  "group": "edge85-stream",
+  "priority": 1,
+  "submitted": "2026-11-26T10:30:50.079261+00:00",
+  "submitted_ns": 1795689050079277038,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_bench.py",
+    "bench"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 152,
+    "memory_gb": 1140.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/native-contract/execution/DSW.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/execution/performance-locators.json": "e88a9eb38e39bf306439c59f91a1960ae9d8162e3767df5459841f44dcdd8f37",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_bench.py": "32dfe28bfeb25074a389f482718151634f8146b242b32014cf404d51aed68b9b",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_infer.py": "962fe177398ad079f16bee51d40655e8a21758d4891a80f81ebfc451dc05d60c",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_launch.py": "627dff473cde0ec2f0ca9016283e3e9b00efc8b15355d12955715b9a1472ed1f",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v023-stock-rig-motion/CHECKPOINT.json": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

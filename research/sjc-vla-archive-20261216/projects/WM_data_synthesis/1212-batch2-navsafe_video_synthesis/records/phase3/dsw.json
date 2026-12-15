@@ -1,0 +1,135 @@
+{
+  "status": "REJECTED_CONTENT",
+  "visual": {
+    "sample_id": "I-2-3b934bf535775848s3462561c225",
+    "status": "REJECTED_CONTENT",
+    "reason": "训练的四帧前广角中均可看到一辆橙色轿车，未能辨认目标护栏和锥桶。保留作错误检出测试，禁止训练。",
+    "montage_sha256": "2567082ad05f1f16742eaa59b5d9092d6dbf20972ff18c375326a31c77af9bab",
+    "frames": [
+      44,
+      48,
+      52,
+      56
+    ]
+  },
+  "training_update": false,
+  "in_formal_selection": false,
+  "sample_id": "I-2-3b934bf535775848s3462561c225",
+  "edited": [
+    "CAM_F0"
+  ],
+  "streams": {
+    "front_tele": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "e9fb8899c8db0c20b4356e685833fcb2734dd5baf5978c6c680e24075dad42a5"
+    },
+    "front_wide": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "1cd34299012bb18064d6e4b0a6f37b8e985d7aefc9d519be27731aeb782cced9"
+    },
+    "left_front": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "71fbcbc5f2063d0b1399fde5022f0ec22e58830e178ba1c67e524f3d6bd37fe4"
+    },
+    "left_rear": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "efe179e012c5d5f7871030fd599906dec299efd4e6c046389e53ee7a8e0de3c7"
+    },
+    "right_front": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "f175c4d0bc4291642e30316b1976a14fe16c7d4dcaf3ea1b71f3f2c358c7b4f8"
+    },
+    "right_rear": {
+      "width": 832,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "duration": "7.125000",
+      "nb_read_frames": "57",
+      "sha256": "bf8bed0e5061a4b47e7f83ad8fab0bad272fcf3e129f7eb5b2871d13f6792437"
+    }
+  },
+  "comparison": {
+    "width": 1664,
+    "height": 480,
+    "r_frame_rate": "8/1",
+    "duration": "7.125000",
+    "nb_read_frames": "57",
+    "sha256": "3cbc4157c2c08697370939b8167ee56adc74c1c5371a3e5cbb786e5e152cd613"
+  },
+  "expert": {
+    "progress_m": 37.285776959518195,
+    "peak_accel_mps2": 1.983430897517002,
+    "peak_jerk_mps3": 6.402168695091102,
+    "peak_yaw_rate_rps": 0.33047554713468597,
+    "rms_accel_mps2": 1.1141293015841862,
+    "end_mps": 5.45456828334069,
+    "turn_deg": 10.076228358752468,
+    "family": "return",
+    "name": "return_-1.45_0.74_0.0",
+    "maneuver": {
+      "offset_m": -1.45,
+      "rejoined": true,
+      "start_s": 0.0,
+      "shared_boundary": "47915",
+      "start_lane": "52309",
+      "target_lane": "52465",
+      "lane_group": "39023",
+      "boundary_type": 0
+    },
+    "min_edit_margin_m": 0.6189452424394971,
+    "native_metrics": {
+      "no_at_fault_collisions": 1.0,
+      "drivable_area_compliance": 1.0,
+      "driving_direction_compliance": 1.0,
+      "traffic_light_compliance": 1.0,
+      "ego_progress": 0.6287055141348075,
+      "time_to_collision_within_bound": 1.0,
+      "lane_keeping": 0.0,
+      "history_comfort": 1.0,
+      "multiplicative_metrics_prod": 1.0,
+      "pdm_score": 0.7245376836195742
+    },
+    "ordering_value": 8.781369305663654
+  },
+  "steps": 18,
+  "feature": "I-2 lateral avoidance and return",
+  "original_margin_m": 0.0,
+  "technical": "SIX_STREAMS_DECODER_PASS",
+  "training": {
+    "sample_id": "I-2-3b934bf535775848s3462561c225",
+    "token": "3b934bf535775848",
+    "loss": 4.517911911010742,
+    "gradient_norms": {
+      "vlm.model.language_model.layers.0.input_layernorm.weight": 0.1576707512140274,
+      "vlm.lm_head.weight": 4.920827865600586,
+      "expert.action_out_proj.weight": 0.6174032688140869
+    },
+    "sample_count": 22,
+    "history_count": 20,
+    "future_count": 64,
+    "seconds": 4.2230559079907835
+  },
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+  "frozen_parameter_tensors": 443,
+  "review": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase3/demo/review/I-2-3b934bf535775848s3462561c225.jpg"
+}

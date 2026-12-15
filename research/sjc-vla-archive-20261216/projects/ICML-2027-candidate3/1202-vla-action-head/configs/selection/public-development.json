@@ -1,0 +1,728 @@
+{
+  "policies": [
+    {
+      "name": "f16-exec-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1202/epoch-016.pt",
+          "sha256": "0e7655a6b7467d05ece44ce0ea7847155af542e13dceace3f8bc4f15e8c10259"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1203/epoch-016.pt",
+          "sha256": "a3d519392b2f74af32aafadd4d678981ca71d7c586da4038995d8d7284e86748"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1204/epoch-016.pt",
+          "sha256": "dc724510ac18d40c1da2cff80427b04827f8200f599fb0974a06c4525aa04c30"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-exec-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1202/epoch-016.pt",
+          "sha256": "0e7655a6b7467d05ece44ce0ea7847155af542e13dceace3f8bc4f15e8c10259"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-exec-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1203/epoch-016.pt",
+          "sha256": "a3d519392b2f74af32aafadd4d678981ca71d7c586da4038995d8d7284e86748"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-exec-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1204/epoch-016.pt",
+          "sha256": "dc724510ac18d40c1da2cff80427b04827f8200f599fb0974a06c4525aa04c30"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-fill-ensemble",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1202/epoch-016.pt",
+          "sha256": "0e7655a6b7467d05ece44ce0ea7847155af542e13dceace3f8bc4f15e8c10259",
+          "readout": "1202-vla-action-head/runs/dev-v1/executed-executed-s1202/transport-executed.pt",
+          "readout_sha256": "cb30bd8d5b9b83ccc2250b444b6c096b54c1738d8837f46c84a99f5b586b6a59"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1203/epoch-016.pt",
+          "sha256": "a3d519392b2f74af32aafadd4d678981ca71d7c586da4038995d8d7284e86748",
+          "readout": "1202-vla-action-head/runs/dev-v1/executed-executed-s1203/transport-executed.pt",
+          "readout_sha256": "8b4c45f515cc2ac46b777f76ace236b0ecd4510c96a4ec402968d93d9d070b06"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1204/epoch-016.pt",
+          "sha256": "dc724510ac18d40c1da2cff80427b04827f8200f599fb0974a06c4525aa04c30",
+          "readout": "1202-vla-action-head/runs/dev-v1/executed-executed-s1204/transport-executed.pt",
+          "readout_sha256": "e38c72a7a67689538149d60d1c2419126c6fdb637141f0e17c09fe96d576cfc8"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-fill-s1202",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1202/epoch-016.pt",
+          "sha256": "0e7655a6b7467d05ece44ce0ea7847155af542e13dceace3f8bc4f15e8c10259",
+          "readout": "1202-vla-action-head/runs/dev-v1/executed-executed-s1202/transport-executed.pt",
+          "readout_sha256": "cb30bd8d5b9b83ccc2250b444b6c096b54c1738d8837f46c84a99f5b586b6a59"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-fill-s1203",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1203/epoch-016.pt",
+          "sha256": "a3d519392b2f74af32aafadd4d678981ca71d7c586da4038995d8d7284e86748",
+          "readout": "1202-vla-action-head/runs/dev-v1/executed-executed-s1203/transport-executed.pt",
+          "readout_sha256": "8b4c45f515cc2ac46b777f76ace236b0ecd4510c96a4ec402968d93d9d070b06"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-fill-s1204",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1204/epoch-016.pt",
+          "sha256": "dc724510ac18d40c1da2cff80427b04827f8200f599fb0974a06c4525aa04c30",
+          "readout": "1202-vla-action-head/runs/dev-v1/executed-executed-s1204/transport-executed.pt",
+          "readout_sha256": "e38c72a7a67689538149d60d1c2419126c6fdb637141f0e17c09fe96d576cfc8"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nominal-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1202/epoch-016.pt",
+          "sha256": "e838ab9be0d5e2a6a5b4269e56bd69b3fbf974b294a3255c6b7e3539ef645921"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1203/epoch-016.pt",
+          "sha256": "fa9495a30ebb665bd39d5a52f3bd4ac20bc2615e682810e3c2798440d184f024"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1204/epoch-016.pt",
+          "sha256": "9e9a7019a2ed6427f7ed8f76317cf8b07429b541e76f13983af73fa2cf342f9f"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nominal-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1202/epoch-016.pt",
+          "sha256": "e838ab9be0d5e2a6a5b4269e56bd69b3fbf974b294a3255c6b7e3539ef645921"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nominal-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1203/epoch-016.pt",
+          "sha256": "fa9495a30ebb665bd39d5a52f3bd4ac20bc2615e682810e3c2798440d184f024"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nominal-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1204/epoch-016.pt",
+          "sha256": "9e9a7019a2ed6427f7ed8f76317cf8b07429b541e76f13983af73fa2cf342f9f"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-et-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1202/epoch-016.pt",
+          "sha256": "8f77c383aad42f96985fcb613c6618aa8e94eef2ad0f1174bad37b8726109439"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1203/epoch-016.pt",
+          "sha256": "39cd98418b04443b53d4352460b7ebe2e01cdd5179b52d5ccbf05db0e9946b51"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1204/epoch-016.pt",
+          "sha256": "b3026febac99cb9e88079edaf105f3ed2f376eabbcca90e6d883a74c8088d6b5"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-et-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1202/epoch-016.pt",
+          "sha256": "8f77c383aad42f96985fcb613c6618aa8e94eef2ad0f1174bad37b8726109439"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-et-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1203/epoch-016.pt",
+          "sha256": "39cd98418b04443b53d4352460b7ebe2e01cdd5179b52d5ccbf05db0e9946b51"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-et-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1204/epoch-016.pt",
+          "sha256": "b3026febac99cb9e88079edaf105f3ed2f376eabbcca90e6d883a74c8088d6b5"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nn-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-nominal-s1202/epoch-016.pt",
+          "sha256": "a7e78d8d99c8a022ec8fc4433cd3299d8532878b4a5b2f4a6332be23988573ba"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-nominal-s1203/epoch-016.pt",
+          "sha256": "a136300c74daf2c8025839e7391d9aa4e6803b33805db541bf4f2223c0dfebb8"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-nominal-s1204/epoch-016.pt",
+          "sha256": "809ad9d540cd1a2045d358ea43034911dee608e8b19b88532c3bf22eb74a1fa2"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nn-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-nominal-s1202/epoch-016.pt",
+          "sha256": "a7e78d8d99c8a022ec8fc4433cd3299d8532878b4a5b2f4a6332be23988573ba"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nn-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-nominal-s1203/epoch-016.pt",
+          "sha256": "a136300c74daf2c8025839e7391d9aa4e6803b33805db541bf4f2223c0dfebb8"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f16-nn-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-nominal-s1204/epoch-016.pt",
+          "sha256": "809ad9d540cd1a2045d358ea43034911dee608e8b19b88532c3bf22eb74a1fa2"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-exec-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.05,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1202/epoch-056.pt",
+          "sha256": "defcc9c0337ffe901a522de18792080bed9b4537f81c7e75c5a15cff0988a8f4"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1203/epoch-056.pt",
+          "sha256": "55e49d32da2436e4dd15e9ecfe3a1022bc14dea934e3ba6b51441737a059cdf4"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1204/epoch-056.pt",
+          "sha256": "091d63abb21d50b22987d668a4c550775ea32b817da5f83ea688451f9572517d"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-exec-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.05,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1202/epoch-056.pt",
+          "sha256": "defcc9c0337ffe901a522de18792080bed9b4537f81c7e75c5a15cff0988a8f4"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-exec-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.05,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1203/epoch-056.pt",
+          "sha256": "55e49d32da2436e4dd15e9ecfe3a1022bc14dea934e3ba6b51441737a059cdf4"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-exec-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.05,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1204/epoch-056.pt",
+          "sha256": "091d63abb21d50b22987d668a4c550775ea32b817da5f83ea688451f9572517d"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-fill-ensemble",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1202/epoch-056.pt",
+          "sha256": "defcc9c0337ffe901a522de18792080bed9b4537f81c7e75c5a15cff0988a8f4",
+          "readout": "runs/dev-scale-v1/executed-executed-s1202/transport-executed.pt",
+          "readout_sha256": "6c8acd84d5cc1d7d1bf9e51712311e6784fdeef67e71ee425609cf82df5eb735"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1203/epoch-056.pt",
+          "sha256": "55e49d32da2436e4dd15e9ecfe3a1022bc14dea934e3ba6b51441737a059cdf4",
+          "readout": "runs/dev-scale-v1/executed-executed-s1203/transport-executed.pt",
+          "readout_sha256": "933ab27d5e01d780ba77b9365994201e281083c0d8e5bd5e40bb60d84a89e259"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1204/epoch-056.pt",
+          "sha256": "091d63abb21d50b22987d668a4c550775ea32b817da5f83ea688451f9572517d",
+          "readout": "runs/dev-scale-v1/executed-executed-s1204/transport-executed.pt",
+          "readout_sha256": "c0b946627c56035a50cc3426ea182223eb50bdd1d5ceb9658ab9db88b14ea1a4"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-fill-s1202",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1202/epoch-056.pt",
+          "sha256": "defcc9c0337ffe901a522de18792080bed9b4537f81c7e75c5a15cff0988a8f4",
+          "readout": "runs/dev-scale-v1/executed-executed-s1202/transport-executed.pt",
+          "readout_sha256": "6c8acd84d5cc1d7d1bf9e51712311e6784fdeef67e71ee425609cf82df5eb735"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-fill-s1203",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1203/epoch-056.pt",
+          "sha256": "55e49d32da2436e4dd15e9ecfe3a1022bc14dea934e3ba6b51441737a059cdf4",
+          "readout": "runs/dev-scale-v1/executed-executed-s1203/transport-executed.pt",
+          "readout_sha256": "933ab27d5e01d780ba77b9365994201e281083c0d8e5bd5e40bb60d84a89e259"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-fill-s1204",
+      "kind": "transport",
+      "budget": 16,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-executed-s1204/epoch-056.pt",
+          "sha256": "091d63abb21d50b22987d668a4c550775ea32b817da5f83ea688451f9572517d",
+          "readout": "runs/dev-scale-v1/executed-executed-s1204/transport-executed.pt",
+          "readout_sha256": "c0b946627c56035a50cc3426ea182223eb50bdd1d5ceb9658ab9db88b14ea1a4"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nominal-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-topk-s1202/epoch-048.pt",
+          "sha256": "5e14ab36ee62dd355c906f88cf424f6f0404eadeff6c7f95e1f844dd7bf11762"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-topk-s1203/epoch-048.pt",
+          "sha256": "581fe9e65e7eba895cfafc2126c5d0580d44273116afd1cd4b79bff442075032"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-topk-s1204/epoch-048.pt",
+          "sha256": "8700edbad548548612ff47007819239990c53a439922cd52ac727bd7bf990b0b"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nominal-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-topk-s1202/epoch-048.pt",
+          "sha256": "5e14ab36ee62dd355c906f88cf424f6f0404eadeff6c7f95e1f844dd7bf11762"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nominal-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-topk-s1203/epoch-048.pt",
+          "sha256": "581fe9e65e7eba895cfafc2126c5d0580d44273116afd1cd4b79bff442075032"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nominal-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-topk-s1204/epoch-048.pt",
+          "sha256": "8700edbad548548612ff47007819239990c53a439922cd52ac727bd7bf990b0b"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-et-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1202/epoch-056.pt",
+          "sha256": "9b9420e34d90c1b0748c86574160653b3975ca1ce1a3964ba84ea8b46e66c8df"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1203/epoch-056.pt",
+          "sha256": "32fd2671e6456f99ef5544f94251499b444ae00d50a7a2ac79b5622084fc66c3"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1204/epoch-056.pt",
+          "sha256": "1588773edba99de81224671efb46894224d7bad34b9e57caf1ce90c92437d8dc"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-et-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1202/epoch-056.pt",
+          "sha256": "9b9420e34d90c1b0748c86574160653b3975ca1ce1a3964ba84ea8b46e66c8df"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-et-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1203/epoch-056.pt",
+          "sha256": "32fd2671e6456f99ef5544f94251499b444ae00d50a7a2ac79b5622084fc66c3"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-et-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1204/epoch-056.pt",
+          "sha256": "1588773edba99de81224671efb46894224d7bad34b9e57caf1ce90c92437d8dc"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nn-ensemble",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-nominal-s1202/epoch-048.pt",
+          "sha256": "1522bf0c1d6dcd54892fb0c1b2c76d13d83bfea95de4c148e8d4b4f193f76b16"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-nominal-s1203/epoch-048.pt",
+          "sha256": "cf60bf4a25dc3735846431c323c2f464a4ae41f99fe5267fee898a6fda76e9a3"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-nominal-s1204/epoch-048.pt",
+          "sha256": "925cedd113bb08d605f8943688ba2cccf5f7246e3044740e2f946c22973d4ebf"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nn-s1202",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-nominal-s1202/epoch-048.pt",
+          "sha256": "1522bf0c1d6dcd54892fb0c1b2c76d13d83bfea95de4c148e8d4b4f193f76b16"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nn-s1203",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-nominal-s1203/epoch-048.pt",
+          "sha256": "cf60bf4a25dc3735846431c323c2f464a4ae41f99fe5267fee898a6fda76e9a3"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "f64-nn-s1204",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/nominal-nominal-s1204/epoch-048.pt",
+          "sha256": "925cedd113bb08d605f8943688ba2cccf5f7246e3044740e2f946c22973d4ebf"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    }
+  ]
+}

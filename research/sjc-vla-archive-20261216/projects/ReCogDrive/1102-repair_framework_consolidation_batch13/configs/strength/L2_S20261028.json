@@ -1,0 +1,26 @@
+{
+  "name": "MAIN_L2_S20261028",
+  "course": "DIRECT3",
+  "seed": 20261028,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 1e-05,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 2.0,
+  "view": "front",
+  "no_synthetic": true,
+  "no_CEM": true,
+  "initialization": "declared original RL action head only; fresh zero noise adapter",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/preparation/L2/COMPLETE.json",
+  "main_priority_restored": true,
+  "stage": "S2",
+  "trajectory_path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/cache/candidates/D_C8_double/TRAJECTORIES.npy",
+  "components_path": "/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/analysis/true_feedback/D_C8_double/COMPONENTS.npy",
+  "frozen_course_decision": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/COURSE_SELECTION.json",
+    "sha256": "55ae656c5e38755f02719139526dfee467cd078718f32a7715c9920531aa15e8"
+  }
+}

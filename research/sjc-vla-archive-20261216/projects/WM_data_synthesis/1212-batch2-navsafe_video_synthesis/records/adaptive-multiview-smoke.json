@@ -1,0 +1,42 @@
+{
+  "sample_id": "C-4-745da3e0ca615a5ba98f08d373d",
+  "token": "745da3e0ca615a5b",
+  "status": "REJECTED",
+  "physical_edit_count": 2,
+  "reference_fallbacks": 0,
+  "original_pilot_technical_checks": {
+    "render": "PASS",
+    "loader": "PASS",
+    "backward": "PASS"
+  },
+  "first_review": "work/adaptive/paired-pilot/visual-review.json",
+  "retest_front_only": "work/adaptive/paired-pilot/revised/review.jpg",
+  "same_scene_front_receipts": [
+    {
+      "sample_id": "C-4-745da3e0ca615a5ba98f08d373d--CAM_F0",
+      "steps": 18,
+      "seed": 1212,
+      "seconds": 542.27,
+      "video_sha256": "ea2d3dfd76dcf916c43c9aa900ccdd878e261dba2f222d569bbf67cfdd06655d",
+      "edited_frames": 45
+    },
+    {
+      "sample_id": "C-4-745da3e0ca615a5ba98f08d373d--CAM_F0",
+      "steps": 18,
+      "seed": 1212,
+      "seconds": 539.92,
+      "video_sha256": "381b903bccee4240916ac94b361251b58749f77f6580deeeba4b79188b7e0bd9",
+      "edited_frames": 45
+    }
+  ],
+  "changes": [
+    "限制皮卡参考图顶部范围，排除黄色标牌。",
+    "为两车分别补充外观描述。"
+  ],
+  "findings": [
+    "前广角复测中，车顶的黄色文字消失，远处的轿车仍偏红。",
+    "两版均触发两车持续串色检查，拒绝进入训练。"
+  ],
+  "guard": "work/adaptive/paired-pilot/color-guard.json",
+  "limitation": "同一条样本的两次前广角生成，仅作故障检查。不能据此推算整批通过率。"
+}

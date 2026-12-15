@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>NAVSIM 原始轨迹 · 团队盘发布验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#183047;font:16px/1.75 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(940px,calc(100% - 310px));margin-left:max(270px,calc(50vw - 360px));padding:44px 0 90px}
+nav{position:fixed;left:max(32px,calc(50vw - 605px));top:56px;width:201px;border-left:2px solid #c5d7dc;padding-left:20px}
+nav strong{display:block;letter-spacing:.12em;color:#166965;font-size:13px;margin-bottom:24px}nav a{display:block;margin:14px 0;color:#395567}
+header,section{border-radius:16px;padding:28px 34px;margin-bottom:22px;background:white;box-shadow:0 3px 14px #193c5007}
+header{background:#10374a;color:#f4fcff;border-top:6px solid #39c4ae}header span{color:#9af2d9;font-weight:600;font-size:14px;letter-spacing:.07em}
+h1{font-size:clamp(24px,4vw,36px);margin:18px 0 8px;line-height:1.35}h2{font-size:22px;margin:0 0 14px;line-height:1.45}h3{font-size:17px}
+a{text-decoration:none;color:#00736a;border-bottom:1px solid #b8d6d1}a:hover{border-color:#00625c}nav a{border:0}
+code{font: .92em/1.6 ui-monospace,monospace;overflow-wrap:anywhere}header code{display:block;padding:10px 14px;background:#072c3b;border-radius:6px;color:#b1eee2}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:10px;border-bottom:1px solid #e3eaeb}th:first-child,td:first-child{text-align:left}th{background:#eff5f6;color:#50636c}
+#scope tr:last-child td{font-weight:700;color:#006a60}small,footer{color:#516975}details{margin-top:16px}summary{cursor:pointer;color:#006a60;font-weight:600}
+aside{padding:10px 16px;background:#eef8f7;border-left:3px solid #16a18b;margin-top:18px}p{margin:10px 0}li{margin:6px 0}
+@media(max-width:900px){main{width:auto;margin:0;padding:10px}nav{position:static;width:auto;padding:10px 16px;border:0}nav strong{margin:0}nav a{display:inline-block;margin:8px 14px 0 0}section,header{padding:20px}}
+@media print{nav{display:none}main{width:auto;margin:0;padding:0}header,section{box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<nav><strong>TRACE · 资产验收</strong><a href="#summary">01　发布结果</a><a href="#scope">02　文件与容量</a><a href="#read">03　原始数据入口</a><a href="#verify">04　完整性核验</a><a href="#audit">05　复核资料</a></nav>
+<main><header id="summary"><span>团队共享数据　/　2026-12-15　/　验收通过</span>
+<h1>NAVSIM 原始轨迹</h1>
+<p>CLOVER 和 DriveSTA 已在团队盘发布。按上游清单从正式路径逐文件回读，723,746 份数据及清单的大小和 SHA-256 均一致。</p>
+<code>/mnt/data/navsim/trajectories/</code></header>
+<section id="scope"><h2>文件与容量</h2>
+<div class="scroll"><table><thead><tr><th>内容</th><th>下载文件数</th><th>下载 GB</th><th>发布 GB</th><th>发布文件数</th></tr></thead><tbody><tr><td>CLOVER · 原始 PKL</td><td>1</td><td>3.965</td><td>3.965</td><td>1</td></tr><tr><td>DriveSTA · Navtrainval</td><td>16</td><td>34.664</td><td>59.775</td><td>723,656</td></tr><tr><td>DriveSTA · 公共元数据</td><td>1</td><td>0.289</td><td>3.502</td><td>48</td></tr><tr><td>DriveSTA · 索引和校验清单</td><td>24</td><td>0.081</td><td>0.081</td><td>24</td></tr><tr><td>DriveSTA · 包内自带清单</td><td>随包</td><td>—</td><td>0.128</td><td>17</td></tr><tr><td>合计</td><td>42</td><td>38.999</td><td>67.451</td><td>723,746</td></tr></tbody></table></div>
+<small>按十进制 GB 计算，合计基于原始字节。发布量为文件逻辑大小，未计目录、文件系统开销及本地 README。</small>
+<p>保留原始文件名、数据结构、评分与划分。DriveSTA 的 17 个压缩包按原路径展开，团队盘只保留解压内容。未下载模型权重、传感器和 SimScale 轨迹分片。</p></section>
+<section id="read"><h2>如何定位数据</h2>
+<p>从<a href="/mnt/data/navsim/trajectories/README.md">团队盘说明</a>查看数据来源、读取方式和适用条款。</p>
+<h3>CLOVER</h3><code>CLOVER/dataset_decoupled_v2_clean.pkl</code>
+<p>单个原始 PKL，3,964,573,635 字节。验收仅核对字节与哈希，未反序列化，未统计其内部场景覆盖。</p>
+<h3>DriveSTA</h3><code>DriveSTA/data/trajectories/navtrainval/scenes/</code>
+<p>在 <code>DriveSTA/manifests/scene_to_shard.csv</code> 中按 navtrainval 和 token 查找 <code>scene_path</code>。原始索引与逐文件清单对应 103,288 个唯一场景，其中 train 85,109，val 18,179。公共索引中保留了其他数据集的引用。</p>
+<aside>作者的 25 个 SHORTFALL 标记表示高分候选不足。所有关联文件均按上游清单核验并原样保留。</aside></section>
+<section id="verify"><h2>完整性核验</h2>
+<p>CLOVER 比对 Google Drive 给出的文件大小、MD5 和 SHA-256。DriveSTA 比对固定版本的压缩包哈希、gzip 完整性及每个解包成员的路径、大小和 SHA-256。每份包内清单也与仓库外部清单逐项比对，记录其原始字节哈希。发布后从正式路径重新核验全部文件。</p>
+<p><small>CLOVER SHA-256</small><br><code>9fefd20ea85b19d3fbfbeaa599d96aac951543fe4f4644b8bb359819a4fbd04a</code></p>
+<p><small>DriveSTA · Hugging Face revision</small><br><code>792e1a4c6f4be3beb1cdf40bd34342207b16782a</code></p>
+<details><summary>逐包解压内容及回读统计（另列的包内清单除外）</summary><div class="scroll"><table><thead><tr><th>来源包</th><th>场景数</th><th>文件数</th><th>字节数</th></tr></thead><tbody><tr><td>drivetraj_metadata.tar.gz</td><td>—</td><td>48</td><td>3,501,664,635</td></tr><tr><td>drivetraj_navtrainval_001-of-016.tar.gz</td><td>6,455</td><td>45,215</td><td>3,728,687,752</td></tr><tr><td>drivetraj_navtrainval_002-of-016.tar.gz</td><td>6,456</td><td>45,221</td><td>3,733,648,270</td></tr><tr><td>drivetraj_navtrainval_003-of-016.tar.gz</td><td>6,455</td><td>45,217</td><td>3,730,512,699</td></tr><tr><td>drivetraj_navtrainval_004-of-016.tar.gz</td><td>6,456</td><td>45,227</td><td>3,730,608,018</td></tr><tr><td>drivetraj_navtrainval_005-of-016.tar.gz</td><td>6,455</td><td>45,212</td><td>3,727,691,328</td></tr><tr><td>drivetraj_navtrainval_006-of-016.tar.gz</td><td>6,456</td><td>45,220</td><td>3,731,277,787</td></tr><tr><td>drivetraj_navtrainval_007-of-016.tar.gz</td><td>6,455</td><td>45,233</td><td>3,738,699,573</td></tr><tr><td>drivetraj_navtrainval_008-of-016.tar.gz</td><td>6,456</td><td>45,215</td><td>3,727,783,873</td></tr><tr><td>drivetraj_navtrainval_009-of-016.tar.gz</td><td>6,455</td><td>45,214</td><td>3,730,058,486</td></tr><tr><td>drivetraj_navtrainval_010-of-016.tar.gz</td><td>6,456</td><td>45,205</td><td>3,722,498,396</td></tr><tr><td>drivetraj_navtrainval_011-of-016.tar.gz</td><td>6,455</td><td>45,218</td><td>3,729,805,945</td></tr><tr><td>drivetraj_navtrainval_012-of-016.tar.gz</td><td>6,456</td><td>45,222</td><td>3,732,256,277</td></tr><tr><td>drivetraj_navtrainval_013-of-016.tar.gz</td><td>6,455</td><td>45,208</td><td>3,727,249,072</td></tr><tr><td>drivetraj_navtrainval_014-of-016.tar.gz</td><td>6,456</td><td>45,262</td><td>3,752,356,282</td></tr><tr><td>drivetraj_navtrainval_015-of-016.tar.gz</td><td>6,455</td><td>45,285</td><td>3,769,488,010</td></tr><tr><td>drivetraj_navtrainval_016-of-016.tar.gz</td><td>6,456</td><td>45,282</td><td>3,762,098,784</td></tr></tbody></table></div></details></section>
+<section id="audit"><h2>复核资料</h2>
+<ul><li>来源　<a href="https://github.com/WilliamXuanYu/CLOVER#releases">CLOVER 发布页</a> · <a href="https://drive.google.com/file/d/1JUKc9hQ2YH7Ck7ghjZm65OCavWVg6Po_/view?usp=drivesdk">Google Drive 原件</a> · <a href="https://huggingface.co/Rtwotwo/DriveSTA/tree/792e1a4c6f4be3beb1cdf40bd34342207b16782a">DriveSTA 固定版本</a></li>
+<li>依据　<a href="../../../1215-navsim_trajectories/PLAN.md">任务范围</a> · <a href="../../../1215-navsim_trajectories/receipts/expected.json">下载清单</a> · <a href="../../../1215-navsim_trajectories/receipts/inventory.json">场景与分片统计</a></li>
+<li>记录　<a href="../../../1215-navsim_trajectories/NOTES.md">传输与异常恢复</a> · <a href="../../../1215-navsim_trajectories/logs/resume.log">断点续传</a> · <a href="../../../1215-navsim_trajectories/logs/stage.log">解压及校验</a> · <a href="../../../1215-navsim_trajectories/receipts/published.json">发布回执</a> · <a href="../../../1215-navsim_trajectories/receipts/ACCEPTANCE.json">正式路径验收</a></li></ul>
+<details><summary>只读复核方法</summary><p>在任务包中运行 <code>python -B code/publish.py verify</code>。工具只读团队盘，重算文件哈希，更新任务包内的验收记录。全量核对约需读取 67.451 GB。</p>
+<p><a href="../../../1215-navsim_trajectories/code/download.py">下载</a> · <a href="../../../1215-navsim_trajectories/code/inventory.py">核对清单</a> · <a href="../../../1215-navsim_trajectories/code/stage.py">解包</a> · <a href="../../../1215-navsim_trajectories/code/publish.py">发布与回读</a></p></details>
+</section><footer>核验完成于 2026-12-15T03:42:04+08:00　·　只核对数据完整性，未评价轨迹质量。</footer></main></body></html>

@@ -1,0 +1,49 @@
+{
+  "common": {
+    "corpus": "runtime/qwen_backbone_dsw_corpus",
+    "vocab": 256,
+    "width": 64,
+    "depth": 1,
+    "steps": 2,
+    "pairs": 2,
+    "lr": 0.00045,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.1,
+    "v1_weight": 0.5,
+    "pref_weight": 0.2,
+    "projection_scale": 0.75,
+    "extra_weight": 0.5,
+    "aux_weight": 0.3,
+    "local_slots": 16,
+    "global_slots": 8,
+    "edges": 4,
+    "tie_state": true,
+    "sampler": "reversal",
+    "constraint": "within",
+    "checkpoints": [],
+    "seed": 270404,
+    "stage": "warm",
+    "engineering": true,
+    "init": null
+  },
+  "trials": [
+    {
+      "name": "reversal-s1",
+      "sampler": "reversal",
+      "constraint": "within",
+      "seed": 270404
+    },
+    {
+      "name": "reversal-s2",
+      "sampler": "reversal",
+      "constraint": "within",
+      "seed": 270405
+    },
+    {
+      "name": "reversal-s3",
+      "sampler": "reversal",
+      "constraint": "within",
+      "seed": 270406
+    }
+  ]
+}

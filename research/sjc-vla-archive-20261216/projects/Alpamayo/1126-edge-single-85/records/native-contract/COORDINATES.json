@@ -1,0 +1,86 @@
+{
+  "status": "verified",
+  "utc": "2026-11-26T10:19:23.135777+00:00",
+  "model_config_sha256": "784fc20f67294d7a4805e860033a88339cd81b7c0f9bd99d1dc95564fe159dc7",
+  "action_source_sha256": "6756a1d69afdebe3f4f0d961d8ddc926d74f2334a998e89d9e4d544464c571de",
+  "model_origin": "rear-axle centre",
+  "evaluator_origin": "rear axle of initial ego state",
+  "source_sampling_s": 0.1,
+  "scoring_waypoints_s": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0
+  ],
+  "xy_translation_applied_m": 0,
+  "protocols": {
+    "1": {
+      "status": "verified",
+      "protocol": 1,
+      "frames": [
+        {
+          "token": "4c188096aeb950bc",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 0.0,
+          "timestamp_difference_us": 0
+        },
+        {
+          "token": "c2754f705e7d5bf3",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 0.0,
+          "timestamp_difference_us": 0
+        },
+        {
+          "token": "82a8d661ae8d59c9",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 2.220446049250313e-16,
+          "timestamp_difference_us": 0
+        },
+        {
+          "token": "b96d57d57b7c5c5c",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 2.220446049250313e-16,
+          "timestamp_difference_us": 0
+        }
+      ],
+      "scorer": "/mnt/workspace/ReCogDrive/1015-query_fp32_baseline/runtime/navsim/evaluate/pdm_score.py",
+      "scorer_sha256": "07c3fdf737388f4ee219bba4de5187a2140d8e6411151d686302666be5f063c8"
+    },
+    "2": {
+      "status": "verified",
+      "protocol": 2,
+      "frames": [
+        {
+          "token": "4c188096aeb950bc",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 0.0,
+          "timestamp_difference_us": 0
+        },
+        {
+          "token": "c2754f705e7d5bf3",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 0.0,
+          "timestamp_difference_us": 0
+        },
+        {
+          "token": "82a8d661ae8d59c9",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 0.0,
+          "timestamp_difference_us": 0
+        },
+        {
+          "token": "b96d57d57b7c5c5c",
+          "position_difference_m": 0.0,
+          "heading_difference_rad": 0.0,
+          "timestamp_difference_us": 0
+        }
+      ],
+      "scorer": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/evaluate/pdm_score.py",
+      "scorer_sha256": "066ff166f8cd9de69499f522d78b9d82207c1ce0daf36bd4d0870ad9439e4b1a"
+    }
+  }
+}

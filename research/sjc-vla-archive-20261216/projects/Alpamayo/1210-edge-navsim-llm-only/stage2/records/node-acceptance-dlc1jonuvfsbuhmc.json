@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "node": "dlc1jonuvfsbuhmc",
+  "device_count": 16,
+  "num_scenes": 3,
+  "checked_at": "2026-12-10T14:12:54.936653+00:00",
+  "scores": {
+    "identity": {
+      "group": "edge-frozen-vision",
+      "epoch": 0,
+      "optimizer_step": 2,
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage2/runs/dsw-smoke-a1/checkpoint-2",
+      "split": "TEST",
+      "seed": 20261121,
+      "candidates": 1,
+      "observation_sha": "c288ad6acf9a03807472ac993a4e4ab80de031c5b674d5d0165ee95b2fe5e42a"
+    },
+    "v1": {
+      "split": "TEST",
+      "metric": "PDMS",
+      "coverage": 3,
+      "seed": 20261121,
+      "value": 95.54991783330684
+    },
+    "v2": {
+      "split": "TEST",
+      "metric": "ePDMS",
+      "coverage": 3,
+      "seed": 20261121,
+      "value": 96.4884749011101
+    },
+    "seconds": 86.76206755638123,
+    "observed_scoring_overlap": false,
+    "gpu_processes_per_card": 1,
+    "cpu_scorers_total": 2
+  }
+}

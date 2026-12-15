@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "icmldrive-1202-il-retiming-navtest-v2",
+  "group": "icmldrive-1202-il-retiming",
+  "priority": 85,
+  "submitted": "2026-12-02T06:54:35.721295+00:00",
+  "submitted_ns": 1796194475721310591,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-Drive-Composition/1202-factorial-policy/src/infra/run_on_node.py",
+    "0",
+    "/bin/bash",
+    "{workspace}/ICML-Drive-Composition/1202-il-retiming/src/run.sh",
+    "--output",
+    "{workspace}/ICML-Drive-Composition/1202-il-retiming/results/formal",
+    "--workers",
+    "80"
+  ],
+  "cwd": "{workspace}/ICML-Drive-Composition/1202-il-retiming",
+  "resources": {
+    "gpus": 0,
+    "cpus": 80,
+    "memory_gb": 96.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml2027-sparse-feedback-1201-admitted"
+  ],
+  "code_files": {
+    "{workspace}/ICML-Drive-Composition/1202-factorial-policy/delivery/replication/operators.py": "4106c0c1cb539d165598f2f91732d1336f567e0492716a62bfbdc2c2171ad65c",
+    "{workspace}/ICML-Drive-Composition/1202-factorial-policy/delivery/replication/clock_policy.py": "d3c107c66eb8a67a8371cbda603a25e0528a821ad1fa9715607e37a5aa73aa76",
+    "{workspace}/ICML-Drive-Composition/1202-il-retiming/src/score_il.py": "dba32310a2e0756c5865335d439caf6c04b099e1fbed21a3cf1e14469809b1d6",
+    "{workspace}/ICML-Drive-Composition/1202-factorial-policy/src/infra/run_on_node.py": "c77208cfee5e2df8afd326e31c59b1f3c44016b9a1d336755df209eb97d0aa4b",
+    "{workspace}/ICML-Drive-Composition/1202-il-retiming/src/run.sh": "1a805c28bb0f8e941315bcb34fbab4e408de63cae55dee4ab7d1979950561b60",
+    "{workspace}/ICML-Drive-Composition/1202-factorial-policy/delivery/replication/comparators.py": "1862d4ccad00c275d664ae06c9f68a49e436bf23c8939edefec237358f68667d",
+    "{workspace}/ICML-Drive-Composition/1202-factorial-policy/delivery/replication/single_head.py": "72e430e2d76577fc861fd3c0ff5358eb292171a571ed9525b8b6fa9c9a085e83"
+  },
+  "exclusive": false,
+  "stall_seconds": 900.0,
+  "timeout_seconds": 3500.0,
+  "allow_idle_fill": true
+}

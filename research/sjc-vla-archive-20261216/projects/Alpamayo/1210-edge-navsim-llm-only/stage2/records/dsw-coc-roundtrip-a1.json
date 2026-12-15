@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "seed": 20261121,
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage2/runs/dsw-smoke-a1/checkpoint-2",
+  "training_labels": [
+    {
+      "token": "0002267a294e52a7",
+      "sequence_tokens": 3474,
+      "trajectory_supervised": 131,
+      "text_supervised": 88,
+      "same_input_and_trajectory": true
+    },
+    {
+      "token": "00022b6fc91d554a",
+      "sequence_tokens": 3493,
+      "trajectory_supervised": 131,
+      "text_supervised": 107,
+      "same_input_and_trajectory": true
+    },
+    {
+      "token": "0002317e1f755ca1",
+      "sequence_tokens": 3479,
+      "trajectory_supervised": 131,
+      "text_supervised": 93,
+      "same_input_and_trajectory": true
+    },
+    {
+      "token": "0002d40d9c7753d8",
+      "sequence_tokens": 3474,
+      "trajectory_supervised": 131,
+      "text_supervised": 88,
+      "same_input_and_trajectory": true
+    }
+  ],
+  "holdout_count": 3,
+  "valid_coc_and_trajectory": 3,
+  "rows": [
+    {
+      "token": "40b36d9f0dc45b29",
+      "generated": "<NOMINAL>",
+      "reference": "The expert trajectory executes a gradual left lane change while maintaining speed, influenced by nearby vehicles and a conflicting vehicle ahead in the same lane. Traffic elements, including signals and signage, are present but do not require stopping or yielding. The maneuver avoids potential conflict with the forward vehicle while staying within lane boundaries, ensuring safe progression along the road without abrupt speed changes.",
+      "behavior": {
+        "speed": "keep",
+        "command": "lane_change_left"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        58.257083892822266,
+        -1.3965617418289185,
+        0.0
+      ]
+    },
+    {
+      "token": "3d60c89009d851ae",
+      "generated": "<NOMINAL>",
+      "reference": "The expert trajectory accelerates and initiates a right lane change, influenced by nearby vehicles and a conflicting vehicle ahead in the adjacent lane. Traffic elements, including signage and lane markings, guide the maneuver. The ego-vehicle adjusts its path to safely merge right while maintaining speed, avoiding potential conflict with the vehicle ahead that is also moving rightward. No pedestrians, cyclists, or hazards require intervention.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "lane_change_right"
+      },
+      "status": "OK",
+      "generated_token_count": 6,
+      "endpoint": [
+        62.10028839111328,
+        10.00372314453125,
+        0.0
+      ]
+    },
+    {
+      "token": "6e280363982955f7",
+      "generated": "Proceed straight through the intersection to follow our route, as the traffic signal is green and the lead vehicle ahead is moving forward.",
+      "reference": "The ego vehicle accelerates and initiates a right lane change to avoid the large truck on the left and align with the white sedan ahead. Traffic lights are green, permitting forward motion. The nearby and conflicting vehicles necessitate careful lateral movement to maintain safe spacing while progressing straight through the intersection. No pedestrians, cyclists, or hazards require immediate intervention, allowing focus on vehicle positioning and speed adjustment for smooth merging.",
+      "behavior": {
+        "speed": "accelerate",
+        "command": "lane_change_right"
+      },
+      "status": "OK",
+      "generated_token_count": 27,
+      "endpoint": [
+        23.746044158935547,
+        -0.11517603695392609,
+        0.0
+      ]
+    }
+  ]
+}

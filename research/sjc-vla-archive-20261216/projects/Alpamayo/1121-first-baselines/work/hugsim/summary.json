@@ -1,0 +1,1134 @@
+{
+  "status": "accepted",
+  "cases": 7848,
+  "scenario_count": 436,
+  "reconstruction_count": 81,
+  "domains": {
+    "pandaset": 127,
+    "kitti360": 113,
+    "nuscenes": 88,
+    "waymo": 108
+  },
+  "results": {
+    "edge": {
+      "strict_upstream": {
+        "scenario_mean": {
+          "hdscore": 0.25465475978272173,
+          "nc": 0.7724105580874129,
+          "dac": 0.8943171256805974,
+          "ttc": 0.7235504080688243,
+          "c": 0.8319393555860393,
+          "rc": 0.34283517651373785,
+          "pdms": 0.6344860798205219
+        },
+        "domain_macro": {
+          "hdscore": 0.25863471685925526,
+          "nc": 0.7700430180931692,
+          "dac": 0.8950306125658403,
+          "ttc": 0.7204185977224955,
+          "c": 0.8341402739112388,
+          "rc": 0.34936691447806506,
+          "pdms": 0.6333574761208691
+        },
+        "by_domain": {
+          "kitti360": {
+            "hdscore": 0.07641903771434524,
+            "nc": 0.7204159585558508,
+            "dac": 0.7064123852144867,
+            "ttc": 0.6597923171615304,
+            "c": 0.8190852238851359,
+            "rc": 0.12743264988074665,
+            "pdms": 0.45283222071409474
+          },
+          "nuscenes": {
+            "hdscore": 0.38563163093170855,
+            "nc": 0.7511910320284965,
+            "dac": 0.9489069095767377,
+            "ttc": 0.6909394883583918,
+            "c": 0.9017568063531862,
+            "rc": 0.5221596007014628,
+            "pdms": 0.6650110939727434
+          },
+          "pandaset": {
+            "hdscore": 0.3489376322174128,
+            "nc": 0.8175873872449274,
+            "dac": 0.9850062333557753,
+            "ttc": 0.7772090464868167,
+            "c": 0.8587721428155796,
+            "rc": 0.43977150895216355,
+            "pdms": 0.7400822049166532
+          },
+          "waymo": {
+            "hdscore": 0.22355056657355452,
+            "nc": 0.7909776945434024,
+            "dac": 0.9397969221163615,
+            "ttc": 0.7537335388832433,
+            "c": 0.7569469225910536,
+            "rc": 0.30810389837788726,
+            "pdms": 0.6755043848799852
+          }
+        },
+        "by_seed": {
+          "20261121": {
+            "hdscore": 0.2557448234510399,
+            "nc": 0.7742006047070012,
+            "dac": 0.8935313535677428,
+            "ttc": 0.728932714003794,
+            "c": 0.8374738789654131,
+            "rc": 0.34175209463170225,
+            "pdms": 0.6382243346550251
+          },
+          "20261122": {
+            "hdscore": 0.25749622016049667,
+            "nc": 0.7798282972920141,
+            "dac": 0.8938126889822962,
+            "ttc": 0.727681311416145,
+            "c": 0.8275166056079347,
+            "rc": 0.3466375739331559,
+            "pdms": 0.6352573045814183
+          },
+          "20261123": {
+            "hdscore": 0.25072323573662875,
+            "nc": 0.7632027722632237,
+            "dac": 0.8956073344917528,
+            "ttc": 0.714037198786534,
+            "c": 0.8308275821847703,
+            "rc": 0.3401158609763554,
+            "pdms": 0.6299766002251221
+          }
+        },
+        "reasoning": {
+          "frames": 113581,
+          "forced_steps": 108,
+          "forced_candidates": 121,
+          "selected_forced_steps": 30,
+          "forced_episodes": 66
+        }
+      },
+      "corrected_heading_v1": {
+        "scenario_mean": {
+          "hdscore": 0.4640795857071135,
+          "nc": 0.7369275973903743,
+          "dac": 0.9527359658485943,
+          "ttc": 0.7025313531678787,
+          "c": 0.9739739340039253,
+          "rc": 0.5446221935773413,
+          "pdms": 0.6821144559571491
+        },
+        "domain_macro": {
+          "hdscore": 0.4676408323726209,
+          "nc": 0.7396957365560177,
+          "dac": 0.953153987535384,
+          "ttc": 0.7056711495848879,
+          "c": 0.9748223012925206,
+          "rc": 0.5483500743053066,
+          "pdms": 0.6857848986857081
+        },
+        "by_domain": {
+          "kitti360": {
+            "hdscore": 0.3162120920890076,
+            "nc": 0.6293888429538944,
+            "dac": 0.8480578796059458,
+            "ttc": 0.5943974844028512,
+            "c": 0.9848062155158995,
+            "rc": 0.4030798095330666,
+            "pdms": 0.5321787696069292
+          },
+          "nuscenes": {
+            "hdscore": 0.5206007657908145,
+            "nc": 0.7952300752180189,
+            "dac": 0.9804520194821348,
+            "ttc": 0.7700704576273558,
+            "c": 0.9818147630287282,
+            "rc": 0.5998459890094995,
+            "pdms": 0.7625227717267461
+          },
+          "pandaset": {
+            "hdscore": 0.48151655993160697,
+            "nc": 0.7636595557681265,
+            "dac": 0.9999531308586427,
+            "ttc": 0.7306923732134986,
+            "c": 0.9600876447546124,
+            "rc": 0.5552402648606856,
+            "pdms": 0.7227572711363867
+          },
+          "waymo": {
+            "hdscore": 0.5522339116790544,
+            "nc": 0.7705044722840312,
+            "dac": 0.9841529201948126,
+            "ttc": 0.7275242830958456,
+            "c": 0.9725805818708418,
+            "rc": 0.6352342338179745,
+            "pdms": 0.7256807822727706
+          }
+        },
+        "by_seed": {
+          "20261121": {
+            "hdscore": 0.46944956726283316,
+            "nc": 0.7381370175950198,
+            "dac": 0.9525533819493015,
+            "ttc": 0.6998457915006646,
+            "c": 0.9743489879354411,
+            "rc": 0.5506378337773215,
+            "pdms": 0.6800574895248542
+          },
+          "20261122": {
+            "hdscore": 0.45739503326722586,
+            "nc": 0.737875978569402,
+            "dac": 0.9532032028713702,
+            "ttc": 0.70683100538564,
+            "c": 0.9744055675639898,
+            "rc": 0.5381205502593188,
+            "pdms": 0.6859113172590826
+          },
+          "20261123": {
+            "hdscore": 0.4653941565912814,
+            "nc": 0.734769796006701,
+            "dac": 0.9524513127251111,
+            "ttc": 0.7009172626173316,
+            "c": 0.9731672465123451,
+            "rc": 0.5451081966953836,
+            "pdms": 0.6803745610875105
+          }
+        },
+        "reasoning": {
+          "frames": 105927,
+          "forced_steps": 0,
+          "forced_candidates": 0,
+          "selected_forced_steps": 0,
+          "forced_episodes": 0
+        }
+      }
+    },
+    "1.5": {
+      "strict_upstream": {
+        "scenario_mean": {
+          "hdscore": 0.2734516302515192,
+          "nc": 0.6549834064895799,
+          "dac": 0.8967875831993752,
+          "ttc": 0.5789756266713119,
+          "c": 0.7556055694708266,
+          "rc": 0.4417170160246518,
+          "pdms": 0.5105540420013633
+        },
+        "domain_macro": {
+          "hdscore": 0.2687973253065442,
+          "nc": 0.6533164928268309,
+          "dac": 0.8981436695882885,
+          "ttc": 0.5766802457119373,
+          "c": 0.7564254441345739,
+          "rc": 0.43622895999445854,
+          "pdms": 0.5094565442619762
+        },
+        "by_domain": {
+          "kitti360": {
+            "hdscore": 0.10770964800455428,
+            "nc": 0.49117232922481346,
+            "dac": 0.7579779278792961,
+            "ttc": 0.39129851973170277,
+            "c": 0.8642201793072555,
+            "rc": 0.24724619216336063,
+            "pdms": 0.29946307952723616
+          },
+          "nuscenes": {
+            "hdscore": 0.22123426576158292,
+            "nc": 0.6514929761846004,
+            "dac": 0.9557777040838928,
+            "ttc": 0.5669417342678247,
+            "c": 0.7308123970266532,
+            "rc": 0.3863724527855284,
+            "pdms": 0.5246639265465531
+          },
+          "pandaset": {
+            "hdscore": 0.3679264911812717,
+            "nc": 0.7323178003070415,
+            "dac": 0.9645781818456969,
+            "ttc": 0.6678867983069999,
+            "c": 0.6822833403758566,
+            "rc": 0.559417177054518,
+            "pdms": 0.6059104381429288
+          },
+          "waymo": {
+            "hdscore": 0.378318896278768,
+            "nc": 0.7382828655908684,
+            "dac": 0.9142408645442687,
+            "ttc": 0.6805939305412216,
+            "c": 0.7483858598285301,
+            "rc": 0.5518800179744273,
+            "pdms": 0.6077887328311866
+          }
+        },
+        "by_seed": {
+          "20261121": {
+            "hdscore": 0.2828916043167605,
+            "nc": 0.6693352601433875,
+            "dac": 0.8923813642668054,
+            "ttc": 0.5949347777860525,
+            "c": 0.7582177100049684,
+            "rc": 0.44913507917762624,
+            "pdms": 0.5218550806289368
+          },
+          "20261122": {
+            "hdscore": 0.2721704993826594,
+            "nc": 0.657633808046535,
+            "dac": 0.9046692701735678,
+            "ttc": 0.5830770841464357,
+            "c": 0.7554021334838762,
+            "rc": 0.4371134684898165,
+            "pdms": 0.5171946256243406
+          },
+          "20261123": {
+            "hdscore": 0.26529278705513776,
+            "nc": 0.6379811512788172,
+            "dac": 0.8933121151577522,
+            "ttc": 0.5589150180814471,
+            "c": 0.7531968649236352,
+            "rc": 0.43890250040651274,
+            "pdms": 0.4926124197508128
+          }
+        },
+        "reasoning": {
+          "frames": 67032,
+          "forced_steps": 0,
+          "forced_candidates": 0,
+          "selected_forced_steps": 0,
+          "forced_episodes": 0
+        }
+      },
+      "corrected_heading_v1": {
+        "scenario_mean": {
+          "hdscore": 0.4220367202761229,
+          "nc": 0.732618160512304,
+          "dac": 0.9396769225396949,
+          "ttc": 0.6775679599921528,
+          "c": 0.8257910185611175,
+          "rc": 0.5541818722336902,
+          "pdms": 0.6250207783198918
+        },
+        "domain_macro": {
+          "hdscore": 0.42352040671263624,
+          "nc": 0.7363729903103478,
+          "dac": 0.9403393587431093,
+          "ttc": 0.6811848231300532,
+          "c": 0.8289412723759544,
+          "rc": 0.5546750305312703,
+          "pdms": 0.6295916827562141
+        },
+        "by_domain": {
+          "kitti360": {
+            "hdscore": 0.35063560829854584,
+            "nc": 0.6268681356785852,
+            "dac": 0.8337017105994409,
+            "ttc": 0.5633165049311878,
+            "c": 0.9169714184383808,
+            "rc": 0.4711288460819344,
+            "pdms": 0.484429051135704
+          },
+          "nuscenes": {
+            "hdscore": 0.4574727375012918,
+            "nc": 0.796820841946709,
+            "dac": 0.9751790635861255,
+            "ttc": 0.7430355750207366,
+            "c": 0.8248106085723588,
+            "rc": 0.5890959278241849,
+            "pdms": 0.7043047823679739
+          },
+          "pandaset": {
+            "hdscore": 0.4443932131086229,
+            "nc": 0.7426559120966097,
+            "dac": 0.9898741036320622,
+            "ttc": 0.6943113652712851,
+            "c": 0.7291373423942229,
+            "rc": 0.6015767068660103,
+            "pdms": 0.6415475151825959
+          },
+          "waymo": {
+            "hdscore": 0.44158006794208443,
+            "nc": 0.779147071519487,
+            "dac": 0.9626025571548084,
+            "ttc": 0.7240758472970031,
+            "c": 0.8448457200988551,
+            "rc": 0.5568986413529518,
+            "pdms": 0.6880853823385827
+          }
+        },
+        "by_seed": {
+          "20261121": {
+            "hdscore": 0.41890247551675647,
+            "nc": 0.7286616657229061,
+            "dac": 0.9416223793310977,
+            "ttc": 0.673156512321061,
+            "c": 0.8238469690777166,
+            "rc": 0.5508960888416489,
+            "pdms": 0.623004506022538
+          },
+          "20261122": {
+            "hdscore": 0.43697463608926457,
+            "nc": 0.7421616823355233,
+            "dac": 0.9419118587208801,
+            "ttc": 0.692392700463639,
+            "c": 0.8267209185772623,
+            "rc": 0.5690683757860645,
+            "pdms": 0.637737648736243
+          },
+          "20261123": {
+            "hdscore": 0.4102330492223476,
+            "nc": 0.7270311334784825,
+            "dac": 0.9354965295671075,
+            "ttc": 0.6671546671917581,
+            "c": 0.8268051680283739,
+            "rc": 0.5425811520733573,
+            "pdms": 0.6143201802008947
+          }
+        },
+        "reasoning": {
+          "frames": 93897,
+          "forced_steps": 0,
+          "forced_candidates": 0,
+          "selected_forced_steps": 0,
+          "forced_episodes": 0
+        }
+      }
+    },
+    "edge-single": {
+      "strict_upstream": {
+        "scenario_mean": {
+          "hdscore": 0.19366496604750488,
+          "nc": 0.7153739115747572,
+          "dac": 0.8326713723723386,
+          "ttc": 0.6558721288927535,
+          "c": 0.800020992360111,
+          "rc": 0.2912010410743737,
+          "pdms": 0.5519151417519298
+        },
+        "domain_macro": {
+          "hdscore": 0.19711524778280912,
+          "nc": 0.7117009459619252,
+          "dac": 0.8342777918012729,
+          "ttc": 0.6506537462456132,
+          "c": 0.8030224307634606,
+          "rc": 0.29798429542490423,
+          "pdms": 0.5493491129502558
+        },
+        "by_domain": {
+          "kitti360": {
+            "hdscore": 0.039708837519873204,
+            "nc": 0.6328690219298315,
+            "dac": 0.6049694369629955,
+            "ttc": 0.5620650763716643,
+            "c": 0.7741534552885916,
+            "rc": 0.09089980815994492,
+            "pdms": 0.3328894948888013
+          },
+          "nuscenes": {
+            "hdscore": 0.2982432983862303,
+            "nc": 0.697296568099584,
+            "dac": 0.924752069684859,
+            "ttc": 0.617419006669651,
+            "c": 0.89114371842367,
+            "rc": 0.445870089222165,
+            "pdms": 0.5895669996019876
+          },
+          "pandaset": {
+            "hdscore": 0.26581368077178186,
+            "nc": 0.80156858123079,
+            "dac": 0.9529950792143126,
+            "ttc": 0.7587307668773826,
+            "c": 0.8345036669065231,
+            "rc": 0.3524916330795726,
+            "pdms": 0.7075303961540349
+          },
+          "waymo": {
+            "hdscore": 0.18469517445335104,
+            "nc": 0.7150696125874951,
+            "dac": 0.8543945813429247,
+            "ttc": 0.664400135063755,
+            "c": 0.7122888824350573,
+            "rc": 0.3026756512379346,
+            "pdms": 0.5674095611561992
+          }
+        },
+        "by_seed": {
+          "20261121": {
+            "hdscore": 0.19619126583401666,
+            "nc": 0.7263516896251226,
+            "dac": 0.8278435038132846,
+            "ttc": 0.6695778164122761,
+            "c": 0.8027090078592787,
+            "rc": 0.29255898449430195,
+            "pdms": 0.5649253949922948
+          },
+          "20261122": {
+            "hdscore": 0.18175164292428952,
+            "nc": 0.7089355709009189,
+            "dac": 0.8395663015340619,
+            "ttc": 0.6481791681168365,
+            "c": 0.7986029709454203,
+            "rc": 0.2731066634355822,
+            "pdms": 0.5451777009295247
+          },
+          "20261123": {
+            "hdscore": 0.20305198938420843,
+            "nc": 0.7108344741982304,
+            "dac": 0.8306043117696693,
+            "ttc": 0.6498594021491477,
+            "c": 0.7987509982756342,
+            "rc": 0.3079374752932371,
+            "pdms": 0.5456423293339699
+          }
+        },
+        "reasoning": {
+          "frames": 84447,
+          "forced_steps": 12,
+          "forced_candidates": 12,
+          "selected_forced_steps": 12,
+          "forced_episodes": 12
+        }
+      },
+      "corrected_heading_v1": {
+        "scenario_mean": {
+          "hdscore": 0.4607309038065938,
+          "nc": 0.7334260237932424,
+          "dac": 0.9468454611117434,
+          "ttc": 0.6947167458720864,
+          "c": 0.94315626682619,
+          "rc": 0.5571201930851415,
+          "pdms": 0.6644765658953363
+        },
+        "domain_macro": {
+          "hdscore": 0.46335109891789494,
+          "nc": 0.7362276241683314,
+          "dac": 0.9469650785373823,
+          "ttc": 0.6967623368599506,
+          "c": 0.9446540378008513,
+          "rc": 0.5603520188005894,
+          "pdms": 0.6675453956441258
+        },
+        "by_domain": {
+          "kitti360": {
+            "hdscore": 0.32501956308711716,
+            "nc": 0.6368714407091346,
+            "dac": 0.8397084617789272,
+            "ttc": 0.5933946188246235,
+            "c": 0.9676366733392144,
+            "rc": 0.4294096736666489,
+            "pdms": 0.5229091308799781
+          },
+          "nuscenes": {
+            "hdscore": 0.5051004298479123,
+            "nc": 0.7866279882191481,
+            "dac": 0.9715133597473781,
+            "ttc": 0.7447263996191384,
+            "c": 0.9535406764999241,
+            "rc": 0.6083149003963154,
+            "pdms": 0.7325127842563777
+          },
+          "pandaset": {
+            "hdscore": 0.4835742162456274,
+            "nc": 0.7511376470511452,
+            "dac": 0.9982858948749409,
+            "ttc": 0.7275119249995118,
+            "c": 0.9135904299764995,
+            "rc": 0.5711358790979029,
+            "pdms": 0.7035727285701031
+          },
+          "waymo": {
+            "hdscore": 0.539710186490923,
+            "nc": 0.7702734206938978,
+            "dac": 0.9783525977482831,
+            "ttc": 0.7214164039965287,
+            "c": 0.9438483713877672,
+            "rc": 0.6325476220414904,
+            "pdms": 0.7111869388700444
+          }
+        },
+        "by_seed": {
+          "20261121": {
+            "hdscore": 0.45820640187155826,
+            "nc": 0.7333643785435346,
+            "dac": 0.9452148976498422,
+            "ttc": 0.6932313175966526,
+            "c": 0.9429411177032366,
+            "rc": 0.5543515976206278,
+            "pdms": 0.6626227420886869
+          },
+          "20261122": {
+            "hdscore": 0.4629975020439848,
+            "nc": 0.733414736801186,
+            "dac": 0.9475673805555344,
+            "ttc": 0.696899650532029,
+            "c": 0.9430657976241562,
+            "rc": 0.5605591665064282,
+            "pdms": 0.6671534979814839
+          },
+          "20261123": {
+            "hdscore": 0.46098880750423826,
+            "nc": 0.733498956035006,
+            "dac": 0.9477541051298536,
+            "ttc": 0.694019269487578,
+            "c": 0.9434618851511775,
+            "rc": 0.5564498151283683,
+            "pdms": 0.6636534576158383
+          }
+        },
+        "reasoning": {
+          "frames": 84372,
+          "forced_steps": 0,
+          "forced_candidates": 0,
+          "selected_forced_steps": 0,
+          "forced_episodes": 0
+        }
+      }
+    }
+  },
+  "paired_hdscore_deltas": {
+    "corrected_minus_strict/edge": {
+      "mean_delta": 0.20942482592439174,
+      "ci95": [
+        0.1637284029571117,
+        0.2576873078200841
+      ],
+      "reconstructions": 81,
+      "replicates": 10000,
+      "seed": 20261123
+    },
+    "corrected_minus_strict/1.5": {
+      "mean_delta": 0.14858509002460366,
+      "ci95": [
+        0.11303077428748473,
+        0.18503685754638557
+      ],
+      "reconstructions": 81,
+      "replicates": 10000,
+      "seed": 20261123
+    },
+    "corrected_minus_strict/edge-single": {
+      "mean_delta": 0.2670659377590889,
+      "ci95": [
+        0.23193481811195454,
+        0.30347363552859674
+      ],
+      "reconstructions": 81,
+      "replicates": 10000,
+      "seed": 20261123
+    },
+    "edge_single_minus_1.5/strict_upstream": {
+      "mean_delta": -0.07978666420401435,
+      "ci95": [
+        -0.11854086575293178,
+        -0.041671039195746794
+      ],
+      "reconstructions": 81,
+      "replicates": 10000,
+      "seed": 20261123
+    },
+    "edge_six_minus_single/strict_upstream": {
+      "mean_delta": 0.06098979373521687,
+      "ci95": [
+        0.040753687353512806,
+        0.08123906133244327
+      ],
+      "reconstructions": 81,
+      "replicates": 10000,
+      "seed": 20261123
+    },
+    "edge_single_minus_1.5/corrected_heading_v1": {
+      "mean_delta": 0.03869418353047089,
+      "ci95": [
+        0.011140867046878965,
+        0.06757329057579856
+      ],
+      "reconstructions": 81,
+      "replicates": 10000,
+      "seed": 20261123
+    },
+    "edge_six_minus_single/corrected_heading_v1": {
+      "mean_delta": 0.003348681900519719,
+      "ci95": [
+        -0.016306578983551544,
+        0.024036450117740634
+      ],
+      "reconstructions": 81,
+      "replicates": 10000,
+      "seed": 20261123
+    }
+  },
+  "jobs": [
+    {
+      "task": "alpa1121-hugsim-1.5-00-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-01-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-02-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-03-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-04-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-05-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-06-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-07-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-08-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-09-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-10-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-11-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-12-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-13-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "FAILED",
+      "phase": "formal",
+      "episodes": 122
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-14-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-15-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-16-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "FAILED",
+      "phase": "formal",
+      "episodes": 120
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-17-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-18-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-19-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "FAILED",
+      "phase": "formal",
+      "episodes": 127
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-20-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "FAILED",
+      "phase": "formal",
+      "episodes": 20
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-gate-v3",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "gate",
+      "episodes": 32
+    },
+    {
+      "task": "alpa1121-hugsim-1.5-repair-23441efc1c",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "repair",
+      "episodes": 19
+    },
+    {
+      "task": "alpa1121-hugsim-edge-00-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-01-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-02-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-03-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-04-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "FAILED",
+      "phase": "formal",
+      "episodes": 121
+    },
+    {
+      "task": "alpa1121-hugsim-edge-05-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-06-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-07-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-08-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-09-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-10-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-11-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-12-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-13-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "FAILED",
+      "phase": "formal",
+      "episodes": 116
+    },
+    {
+      "task": "alpa1121-hugsim-edge-14-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-15-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-16-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-17-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-18-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-19-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-20-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "FAILED",
+      "phase": "formal",
+      "episodes": 20
+    },
+    {
+      "task": "alpa1121-hugsim-edge-gate-v3",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "gate",
+      "episodes": 32
+    },
+    {
+      "task": "alpa1121-hugsim-edge-repair-e4f36c8917",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "repair",
+      "episodes": 23
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-00-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-01-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-02-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-03-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-04-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-05-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-06-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-07-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-08-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-09-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-10-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-11-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-12-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-13-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-14-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-15-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-16-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-17-v1",
+      "node": "dlc1pk3lzf988kgb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-18-v1",
+      "node": "dlck7tiiz5wwidro-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-19-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 128
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-20-v1",
+      "node": "dlcee21hnmtvm4gb-master-0",
+      "status": "COMPLETE",
+      "phase": "formal",
+      "episodes": 24
+    },
+    {
+      "task": "alpa1121-hugsim-edge-single-gate-v1",
+      "node": "dlc1jgcjkbbibjpw-master-0",
+      "status": "COMPLETE",
+      "phase": "gate",
+      "episodes": 32
+    }
+  ]
+}

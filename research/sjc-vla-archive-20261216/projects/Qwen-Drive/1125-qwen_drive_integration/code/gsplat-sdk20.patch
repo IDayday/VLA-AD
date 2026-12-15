@@ -1,0 +1,53 @@
+--- a/cmake/GSplatCudaArch.cmake
++++ b/cmake/GSplatCudaArch.cmake
+@@ -30,8 +30,12 @@
+         )
+     endif()
+ 
++    execute_process(COMMAND "${cuda_compiler}" --list-gpu-arch
++        OUTPUT_VARIABLE _virtual_output
++        COMMAND_ERROR_IS_FATAL ANY
++    )
+     execute_process(
+-        COMMAND "${cuda_compiler}" --list-gpu-code --list-gpu-arch
++        COMMAND "${cuda_compiler}" --list-gpu-code
+         OUTPUT_VARIABLE _output
+         ERROR_VARIABLE _error
+         RESULT_VARIABLE _result
+@@ -45,12 +49,12 @@
+         )
+     endif()
+ 
+-    string(REGEX MATCHALL "code=sm_[0-9]+[a-z]?" _real_arches "${_output}")
+-    list(TRANSFORM _real_arches REPLACE "^code=sm_" "")
++    string(REGEX MATCHALL "sm_[0-9]+[a-z]?" _real_arches "${_output}")
++    list(TRANSFORM _real_arches REPLACE "^sm_" "")
+     list(REMOVE_DUPLICATES _real_arches)
+ 
+-    string(REGEX MATCHALL "arch=compute_[0-9]+[a-z]?" _virtual_arches "${_output}")
+-    list(TRANSFORM _virtual_arches REPLACE "^arch=compute_" "")
++    string(REGEX MATCHALL "compute_[0-9]+[a-z]?" _virtual_arches "${_virtual_output}")
++    list(TRANSFORM _virtual_arches REPLACE "^compute_" "")
+     list(REMOVE_DUPLICATES _virtual_arches)
+ 
+     if(NOT _real_arches OR NOT _virtual_arches)
+--- a/gsplat/cuda/csrc/include/Lidars.cuh
++++ b/gsplat/cuda/csrc/include/Lidars.cuh
+@@ -135,7 +135,7 @@
+ 
+         // Convert image point (in scaled pixel space) back to angles
+         // image_point = [x, y] = [azimuth, elevation]
+-        constexpr float kToAngle = 1.f / lidar.ANGLE_TO_PIXEL_SCALING_FACTOR;
++        constexpr float kToAngle = 1.f / RowOffsetStructuredSpinningLidarModelParametersExtDevice::ANGLE_TO_PIXEL_SCALING_FACTOR;
+         const float azimuth      = image_point.x * kToAngle;
+         const float elevation    = image_point.y * kToAngle;
+ 
+@@ -248,7 +248,7 @@
+             return false;
+         }
+ 
+-        constexpr float kToAngle = 1.f / lidar.ANGLE_TO_PIXEL_SCALING_FACTOR;
++        constexpr float kToAngle = 1.f / RowOffsetStructuredSpinningLidarModelParametersExtDevice::ANGLE_TO_PIXEL_SCALING_FACTOR;
+         const float azimuth      = image_point.x * kToAngle;
+         const float elevation    = image_point.y * kToAngle;
+ 

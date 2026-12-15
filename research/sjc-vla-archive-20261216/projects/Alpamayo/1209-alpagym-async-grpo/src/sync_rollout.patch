@@ -1,0 +1,175 @@
+--- orchestrate.py
++++ orchestrate.py
+@@ -24,6 +24,8 @@
+ from owner import coordinator, scoring_worker_started
+ from scoring import evaluate, warm_worker
+ from performance import window_metrics
++from rollout_layout import configure_driver, driver_replicas, inference_window
++from rollout_dispatch import collect_sync_round, prefetch_sync_round
+ 
+ 
+ def devices(s):
+@@ -267,6 +269,9 @@
+                 policy_distribution=a.policy_distribution, start_version=start_version,
+                 start_signature=initial.get("signature"), trainer_residency=a.trainer_residency,
+                 trainers_per_node=len(trainers) if cluster.layout == "all" else None,
++                rollout_batch_size=a.rollout_batch_size, rollout_driver_replicas=a.rollout_driver_replicas,
++                shared_rollout_queue=a.shared_rollout_queue, rollout_prefetch=a.rollout_prefetch,
++                rollout_warmup_passes=a.rollout_warmup_passes,
+                 **renderer_source,
+             ), check,
+         )
+@@ -283,6 +288,13 @@
+             wait([train / "ready.json"], 1300)
+         all_queues = schedules
+         active_lanes = [i for i in range(len(actor_devices)) if any(q[i] for q in all_queues)]
++        full_possible = sorted({(t["clip"], t["policy_start_us"]) for q in all_queues for lane_queue in q for t in lane_queue}, key=str)
++        active = set(active_lanes)
++        card_pairs = {
++            (actor_devices[i], tuple(member for member in lane_slots[i][1] if member in active))
++            for i in active_lanes
++        }
++        driver_leaders = driver_replicas(sorted(card_pairs), a.rollout_driver_replicas)
+         for i in active_lanes:
+             gpu = actor_devices[i]
+             lane = root / f"lane-{i:02}"
+@@ -292,6 +304,8 @@
+             owner_lane = slot[0] if a.share_scene else i
+             sibling_ids = [j for j in slot if j in active_lanes]
+             possible = sorted({(t["clip"], t["policy_start_us"]) for q in all_queues for j in sibling_ids for t in q[j]}, key=str)
++            if a.shared_rollout_queue:
++                possible = full_possible
+             lane_clips = {c for c, start in possible}
+             lane_plan = dict(plan, cases=[r for r in plan["cases"] if r["clip_id"] in lane_clips])
+             cfg = dict(
+@@ -307,6 +321,9 @@
+                 scope=a.scope,
+                 control=str(ctrl),
+             )
++            if a.rollout_batch_size:
++                configure_driver(cfg, root, driver_leaders[i], a.port, a.rollout_batch_size)
++            cfg["prefetch"] = a.rollout_prefetch
+             cf = root / f"lane-{i}.json"
+             write_json(cf, cfg)
+             env = dict(cpu, CUDA_VISIBLE_DEVICES=str(gpu))
+@@ -329,36 +346,53 @@
+             pending_imports = [
+                 scorers.submit(warm_worker) for _ in range(min(score_workers, len(lanes)))
+             ]
++            warm_start = None
++            warmed_slots, prefetched = {}, {}
++            warmup_groups = len(cases) * a.rollout_warmup_passes
+             for index, version in enumerate(versions):
+                 offset, round_groups = spans[index]
+                 monitor.begin()
+                 roundstart = time.monotonic()
+                 round_wall = time.time()
++                if warm_start is None and offset >= warmup_groups:
++                    warm_start = round_wall
+                 queues = [all_queues[index][idx] for idx in active_lanes]
+-                tasks = [task for queue in queues for task in queue]
+-                active = {}
+-                futures = []
+-                remaining = len(tasks)
+-                while remaining or active:
+-                    check()
+-                    if time.monotonic() - roundstart > 1800:
+-                        raise TimeoutError("Collection stalled")
+-                    for i, lane in enumerate(lanes):
+-                        if i in active and (lane / f"done-{seq[i]}.json").is_file():
+-                            row = json.loads((lane / f"done-{seq[i]}.json").read_text())
+-                            if row["seed"] != active[i]["seed"]:
+-                                raise ValueError("Stale receipt")
+-                            row["scoring_enqueued_epoch_s"] = time.time()
+-                            futures.append(scorers.submit(evaluate, row))
+-                            del active[i]
+-                            seq[i] += 1
+-                        if i not in active and queues[i]:
+-                            task = queues[i].popleft()
+-                            remaining -= 1
+-                            active[i] = task
+-                            write_json(lane / f"cmd-{seq[i]}.json", task)
+-                    time.sleep(0.08)
++                if a.shared_rollout_queue:
++                    futures = collect_sync_round(
++                        queues, lanes, active_lanes, lane_slots, seq, warmed_slots, offset >= warmup_groups,
++                        prefetched, a.rollout_prefetch, write_json, check, scorers, evaluate,
++                    )
++                else:
++                    tasks = [task for queue in queues for task in queue]
++                    active = {}
++                    futures = []
++                    remaining = len(tasks)
++                    while remaining or active:
++                        check()
++                        if time.monotonic() - roundstart > 1800:
++                            raise TimeoutError("Collection stalled")
++                        for i, lane in enumerate(lanes):
++                            if i in active and (lane / f"done-{seq[i]}.json").is_file():
++                                row = json.loads((lane / f"done-{seq[i]}.json").read_text())
++                                if row["seed"] != active[i]["seed"]:
++                                    raise ValueError("Stale receipt")
++                                row["scoring_enqueued_epoch_s"] = time.time()
++                                futures.append(scorers.submit(evaluate, row))
++                                del active[i]
++                                seq[i] += 1
++                            if i not in active and queues[i]:
++                                task = queues[i].popleft()
++                                remaining -= 1
++                                active[i] = task
++                                write_json(lane / f"cmd-{seq[i]}.json", task)
++                        time.sleep(0.08)
+                 collection = time.monotonic() - roundstart
++                if a.rollout_prefetch and index + 1 < len(versions):
++                    next_queues = [all_queues[index + 1][idx] for idx in active_lanes]
++                    prefetched = prefetch_sync_round(
++                        next_queues, lanes, active_lanes, lane_slots, seq, warmed_slots,
++                        spans[index + 1][0] >= warmup_groups, write_json,
++                    )
+ 
+                 for imported in pending_imports:
+                     imported.result()
+@@ -509,6 +543,14 @@
+                     steps=a.steps,
+                     groups=a.groups, group_size=a.group_size, share_scene=a.share_scene, frame_cache=a.share_scene and a.frame_cache,
+                     rounds=summary, hot_performance=window_metrics(summary),
++                    rollout_batch_size=a.rollout_batch_size,
++                    rollout_driver_replicas=a.rollout_driver_replicas,
++                    shared_rollout_queue=a.shared_rollout_queue, rollout_prefetch=a.rollout_prefetch,
++                    rollout_warmup_groups=warmup_groups if a.shared_rollout_queue else None,
++                    rollout_inference=(
++                        inference_window(root, warm_start, time.time())
++                        if (a.rollout_batch_size or a.rollout_prefetch) and warm_start is not None else None
++                    ),
+                     complete=len(summary) == a.rounds,
+                     **renderer_source,
+                 )
+@@ -586,6 +628,11 @@
+     parser.add_argument("--trainer-residency", choices=("resident","host"), help="Keep trainer on PPU or park it on the host during sampling")
+     parser.add_argument("--node-layout", choices=("all", "central", "separate"))
+     parser.add_argument("--group-size", type=int, default=2)
++    parser.add_argument("--rollout-batch-size", type=int, choices=range(9), default=0)
++    parser.add_argument("--rollout-driver-replicas", type=int, choices=range(1, 5), default=1)
++    parser.add_argument("--shared-rollout-queue", action="store_true")
++    parser.add_argument("--rollout-prefetch", action="store_true")
++    parser.add_argument("--rollout-warmup-passes", type=int, default=1)
+     parser.add_argument("--share-scene", action=argparse.BooleanOptionalAction, default=None)
+     parser.add_argument("--frame-cache", action=argparse.BooleanOptionalAction, default=True, help="Cache identical complete render requests in a shared renderer")
+     parser.add_argument("--scenario-file", type=Path, help="JSON list of clip IDs or {clip, policy_start_us} entries")
+@@ -688,6 +735,16 @@
+         parser.error("Select a shared working directory outside the team release")
+     if a.cluster_dir and a.cluster_dir.resolve() == a.output.resolve():
+         parser.error("Use different directories for local outputs and shared rendezvous")
++    if a.rollout_batch_size and (a.model != "edge" or a.scope != "expert"):
++        parser.error("Shared batched driving supports the Edge expert route")
++    if a.rollout_driver_replicas > 1 and (not a.rollout_batch_size or a.rollout_driver_replicas > a.lanes_per_driver // a.group_size):
++        parser.error("Multiple rollout Driver replicas require batched driving and a complete pair per replica")
++    if a.rollout_prefetch and not a.shared_rollout_queue:
++        parser.error("Synchronous prefetch uses the shared paired rollout queue")
++    if a.shared_rollout_queue and (not a.share_scene or a.group_size != 2):
++        parser.error("Shared rollout dispatch requires pairs and shared renderers")
++    if a.rollout_warmup_passes < 1:
++        parser.error("Rollout warm-up passes must be positive")
+     cluster = Cluster(a)
+     try:
+         run(a, cluster)

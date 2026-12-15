@@ -1,0 +1,48 @@
+{
+  "status": "FROZEN_NATIVE_INITIAL_OBSERVATION_COURSE",
+  "experiment": "S221_S10",
+  "kind": "SFT",
+  "strategy": "REAL_SIM",
+  "seed": 20261027,
+  "world": 16,
+  "global_batch": 64,
+  "local_batch": 4,
+  "segments": 6,
+  "segment_steps": 1341,
+  "total_updates": 8046,
+  "initial_sampling_epochs": 6,
+  "initial_updates": 8046,
+  "not_an_automatic_stopping_budget": true,
+  "full_TUNE_every_segment": true,
+  "TUNE_noise_count": 5,
+  "learning_rate": 1e-05,
+  "minimum_lr": 1e-06,
+  "weight_decay": 0.0001,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "gradient_clip": 1.0,
+  "precision": "16-mixed",
+  "scheduler": "Continuous update cosine1e-5to1e-6 over initial6 segments, resumable state; explicit new tail if rising",
+  "hard_replay_ratio": 0.0,
+  "synthetic_ratio": 0.1,
+  "same_original_IL": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+    "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+  },
+  "data": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/manifests/DATA_V1.json",
+    "sha256": "769732d59b06e1b94439db97de78745fb956939e41069afa7df185dfbcd2809d"
+  },
+  "no_best_of_N_at_inference": true,
+  "ordinary_native5steps": true,
+  "meaningful_TUNE_improvement": 0.03,
+  "plateau_rule": "At least3 well-spaced fullTUNE checks plus valid learning and decay tail; differences below0.03 treated as small; extend if trend still upward",
+  "test_not_for_selection": true,
+  "no_automatic_extra_seed": true,
+  "logical_family": "S221",
+  "calibration_from_initial_IL_not_parent_weights": true,
+  "one_predeclared_conservative_data_ratio_correction_only": true,
+  "trigger_before_TEST": "analysis/TUNE_DATA_RECIPE_DIAGNOSIS_V1.json"
+}

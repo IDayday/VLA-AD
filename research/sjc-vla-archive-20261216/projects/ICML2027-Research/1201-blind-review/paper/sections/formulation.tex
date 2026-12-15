@@ -1,0 +1,31 @@
+\section{What can one simulator test establish?}
+\label{sec:cert-model}
+
+A vision--language--action model proposes $A$ trajectories from the same driving history. We freeze their controls and evaluate each under $W$ specified traffic interventions, called worlds. One test runs a single action $a$ in a single world $w$ and returns a deterministic failure bit $Y_{wa}$. The resulting table supports two different training targets. A candidate evaluator can consume every entry. A selector needs only the identity of the best action. We define its risk as its failure count $r_a=\sum_w Y_{wa}$. Among actions with equal risk we prefer greater forward displacement over the fixed horizon, then the smaller original action index. Let $\pi_a$ be this public rank, with smaller ranks preferred. The selector's target is the lexicographic minimizer of $(r_a,\pi_a)$ over the frozen menu. The risk refers to these $W$ interventions.
+
+\paragraph{Information available before a test.}
+In the bit interface the teacher sees the controls, ego motion, intervention programs and a support for the foreground layout. For example, the motion of a lead vehicle can be specified while its initial gap and dimensions remain unknown. A query reveals one binary outcome. When the foreground follows its prescribed motion and other failure mechanisms are invariant across the compared worlds for a fixed control, the table satisfies
+\begin{equation}
+  Y_{wa}=F_{wa}(\theta)\lor B_a .
+  \label{eq:cert-or}
+\end{equation}
+Here $\theta$ is a single layout shared by all actions, $F_{wa}$ indicates foreground contact, and $B_a$ is the action's failure from other causes. Each $B_a$ can take either value. This product support is an assumption about possible failures. A probability distribution is needed only to plan tests. If invariance is established within subsets of worlds, each action receives a separate background bit for each such subset.
+
+A failure can be attributed entirely to $B_a=1$. Even a sequence of failures on an action therefore leaves every layout possible until that action yields a pass. A pass fixes $B_a=0$, at which point \emph{all} its observations, including earlier failures, constrain the layout. Those constraints can change what is possible for other actions. To compute the inference, index the layout support by $h$ and write $S_{ha}$ for the set of possible $W$-bit columns for action $a$ in layout component $h$. It contains the all-failure column and the permitted foreground columns. After each observation, remove inconsistent columns and components with an empty action support. The remaining tables form
+\begin{equation}
+   \mathcal{Y}=\bigcup_h \prod_{a=1}^A S_{ha}.
+   \label{eq:cert-product}
+\end{equation}
+A bit receives a hard label when all remaining tables agree on it. With a conservative geometric enclosure, two opposite completions certify ambiguity \emph{in the enclosure}. A claim about two physical foregrounds additionally requires explicit coordinates with the indicated contacts.
+
+\paragraph{Stopping for a decision.}
+Let $L_{ha}$ and $U_{ha}$ be the smallest and largest failure counts among the surviving columns in $S_{ha}$. Write $\delta_{ba}=1$ if $\pi_b<\pi_a$ and zero otherwise. Action $a$ can win precisely when some surviving $h$ satisfies
+\begin{equation}
+   L_{ha}+\delta_{ba}\ \leq\ U_{hb}
+   \quad\text{for every }b\ne a.
+   \label{eq:cert-winner}
+\end{equation}
+Within one component the product in Eq.~\eqref{eq:cert-product} permits simultaneously taking the best count for $a$ and the worst for every competitor. This proves sufficiency. The same extrema bound each comparison in any feasible table, giving necessity. A single remaining winner certifies the training target even when many individual outcomes remain unknown.
+
+\paragraph{Choosing the next test.}
+At each step the teacher filters column words against the observed bits, drops inconsistent components, and tests only unresolved coordinates. It stops when every word is fixed, or when Eq.~\eqref{eq:cert-winner} leaves one action, depending on the requested target. Generalized binary search (GBS) \citep{certNowak2011} queries the coordinate with largest $p(1-p)$ for its posterior failure probability $p$. Decision-class edge cutting uses the joint probabilities of each candidate winner and each possible reply (Appendix~\ref{app:cert-theory}). The independent full-table control solves the Bayesian decision tree exactly for each action's marginal column distribution. Its cost is additive because an observation cannot update any other column in the independent model. In the empirical prior, compatible complete tables from development receive $90\%$ of the probability mass when any are present. The remaining mass preserves the geometric support. Matching each column's marginal in the control includes the information those examples give about the column. No frequency threshold eliminates a logical possibility.

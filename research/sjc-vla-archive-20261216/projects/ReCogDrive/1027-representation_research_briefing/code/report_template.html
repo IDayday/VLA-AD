@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="表征修复路线阶段汇报：同场景GT辅助配对、少量接口专家库，以及推理时ROUTE选择与参数化蒸馏两条路线。">
+<title>表征修复研究进展｜配对专家库与 ROUTE Token</title>
+<style>
+:root{--ink:#203544;--muted:#627786;--line:#dce5e9;--teal:#167d80;--blue:#32679e;--green:#267657;--amber:#a7712e;--negative:#965441;--paper:#fff;--wash:#f3f6f7;--soft:#eff7f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.92 system-ui,-apple-system,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}a{color:var(--teal);text-underline-offset:4px}strong{font-weight:700}p{margin:13px 0}h1{font-size:39px;line-height:1.4;letter-spacing:-1px;margin:15px 0 18px}h2{font-size:25px;line-height:1.55;margin:0 0 20px;letter-spacing:-.4px}h3{font-size:18px;line-height:1.65;margin:24px 0 10px}ul,ol{padding-left:24px}li{margin:8px 0}.layout{max-width:1530px;margin:0 auto;padding:32px 32px 78px 270px}.paper{background:var(--paper);border:1px solid #e1e8ec;border-radius:10px;box-shadow:0 8px 30px #20354406;overflow:hidden}.hero{padding:43px 43px 33px;border-top:5px solid var(--teal);background:linear-gradient(125deg,#fff 55%,#f2f8f8)}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:1.7px;font-weight:750}.subtitle{font-size:19px;color:#4b6576;max-width:880px;line-height:1.8}.meta{font-size:12px;color:var(--muted);margin:18px 0 0}.tag{display:inline-block;margin-right:7px;padding:3px 10px;font-size:12px;line-height:1.6;border-radius:20px;background:#e8f2f2;color:#246c70}.tag.pending{background:#fff3e1;color:#906025}.stats{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin:27px 0 14px}.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:6px;padding:16px 18px}.stat.blue{border-top-color:var(--blue)}.stat.gray{border-top-color:#9aaeb8}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:29px;line-height:1.5;font-weight:750;letter-spacing:-.5px;white-space:nowrap}.stat-note{font-size:12px;line-height:1.7;color:var(--muted)}section{padding:31px 43px 34px;border-top:1px solid var(--line);scroll-margin-top:20px}.section-head{display:flex;align-items:center;gap:13px}.section-head .index{width:34px;height:34px;flex:0 0 34px;background:#eaf3f4;border:1px solid #d4e7e6;color:var(--teal);display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px;font-weight:750}.section-head h2{margin:0}.section-intro{font-size:17px;color:#39586a;margin:18px 0}.callout{border-left:3px solid var(--teal);background:#f0f8f6;padding:14px 19px;margin:19px 0}.callout p{margin:4px 0}.callout.blue{border-color:var(--blue);background:#f0f5fb}.callout.amber{border-color:var(--amber);background:#fcf7ed}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);border-radius:7px;padding:17px 21px;background:#fcfefe}.card h3{margin:0 0 8px}.card p{font-size:14px;margin:8px 0}.card.primary{border-top:3px solid var(--blue)}.card.secondary{border-top:3px solid #87aa95}.small,.note,figcaption{font-size:13px;line-height:1.85;color:var(--muted)}.note{margin:9px 0 13px}.table-wrap{overflow-x:auto;max-width:100%;margin:18px 0 12px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.8;font-variant-numeric:tabular-nums}th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f6;font-size:13px;font-weight:700;color:#355366;border-top:1px solid var(--line)}td{background:#fff}tbody tr:nth-child(even) td{background:#fafcfd}.left{text-align:left;overflow-wrap:anywhere}.center{text-align:center}th.center,td.center{white-space:normal}.positive{color:#267657;font-weight:650;white-space:nowrap}.negative{color:#965441;font-weight:650;white-space:nowrap}.neutral{color:#657b88}.pill{display:inline-block;background:#eef4f8;color:#3d617c;border:1px solid #dce8ef;border-radius:4px;padding:0 7px;font-size:12px;line-height:1.8;white-space:nowrap}.status-ongoing{background:#fff3df;color:#916123;border-color:#eddfc8}.source{font-size:12px;color:var(--muted);margin:12px 0}.source a{font-weight:600}figure{margin:23px 0 17px}figure img{width:100%;height:auto;display:block;border:1px solid #e4ecef;border-radius:5px;background:#fff}figcaption{margin-top:9px}details{border:1px solid #dce5eb;background:#f8fafb;border-radius:6px;padding:12px 16px;margin:17px 0}details[open]{background:#fff}summary{font-size:14px;font-weight:650;line-height:1.8;cursor:pointer;color:#426176}summary:hover{color:var(--teal)}details p,details li{font-size:14px}details h3{font-size:16px}details table{font-size:13px}details figure{margin:18px 0}code{font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.formula{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.9;background:#f2f6f8;border-left:3px solid #91aab7;padding:13px 17px;overflow-wrap:anywhere}.bottom-line{padding:18px 20px;border:1px solid #cfe1dd;border-radius:6px;background:#f4f9f7;font-size:17px}.footer{padding:23px 43px 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.toc-toggle{position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.side-toc{position:fixed;z-index:40;top:32px;left:max(18px,calc(50vw - 747px));width:216px;padding:18px 13px 15px;max-height:calc(100vh - 64px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 5px 20px #20354408}.toc-title{font-size:14px;font-weight:750;margin:0 10px 4px}.toc-subtitle{font-size:11px;color:var(--muted);margin:0 10px 13px}.side-toc nav{display:flex;flex-direction:column;gap:3px}.side-toc nav a{font-size:13px;line-height:1.65;text-decoration:none;color:#617888;padding:8px 10px;border-radius:5px;border-left:2px solid transparent}.side-toc nav a.sub{font-size:12px;padding:5px 8px 5px 24px}.side-toc nav a:hover,.side-toc nav a.active{color:var(--teal);background:var(--soft);border-left-color:var(--teal)}.side-toc .toc-foot{font-size:11px;color:var(--muted);margin:13px 10px 0;padding-top:12px;border-top:1px solid var(--line)}.toc-button,.toc-backdrop,.toc-close{display:none}a:focus-visible,summary:focus-visible,label:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:1100px){.layout{padding:18px 24px 50px 244px}.side-toc{left:14px;width:206px;top:18px}.hero,section{padding-left:28px;padding-right:28px}h1{font-size:33px}.stats{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.stat-label{grid-column:1}.stat-value{grid-column:2;grid-row:1/3;font-size:26px;text-align:right}.stat-note{grid-column:1}.cols{grid-template-columns:1fr}.table-wrap table{min-width:620px}}
+@media(max-width:800px){.layout{padding:0 0 35px}.paper{border:0;border-radius:0}.hero{padding:31px 23px 24px}section{padding:27px 23px}.footer{padding:20px 23px}h1{font-size:29px}h2{font-size:22px}.subtitle{font-size:16px}.stat-value{font-size:25px}.side-toc{top:20px;left:12px;width:246px;max-height:calc(100vh - 40px);visibility:hidden;transform:translateX(-280px);transition:transform .18s ease,visibility .18s}.toc-button{display:block;position:fixed;z-index:43;left:0;top:38vh;writing-mode:vertical-rl;padding:10px 6px;border:1px solid #cbdcdf;border-radius:0 6px 6px 0;background:#fff;color:var(--teal);font-size:13px;cursor:pointer}.toc-toggle:checked~.side-toc{visibility:visible;transform:translateX(0)}.toc-toggle:checked~.toc-backdrop{display:block;position:fixed;inset:0;background:#223d4a33;z-index:39}.toc-close{display:block;float:right;font-size:20px;cursor:pointer;line-height:1}.section-head{gap:10px}.section-head .index{width:30px;height:30px;flex-basis:30px}figure{overflow-x:auto}figure img{min-width:580px}.table-wrap{margin-right:-7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side-toc{transition:none}}
+@media print{body{background:#fff}.layout{padding:0;max-width:none}.paper{border:0;box-shadow:none}.side-toc,.toc-button,.toc-toggle,.toc-backdrop{display:none!important}.hero,section{padding:20px 0}.stats{grid-template-columns:repeat(3,1fr)}h1{font-size:29px}h2{font-size:22px}h2,h3,summary{break-after:avoid}.table-wrap{overflow:visible}table{font-size:11px}th,td{padding:7px 8px}figure,.card,.callout{break-inside:avoid}figure img{min-width:0}.footer{padding:15px 0}a{color:inherit}}
+</style>
+</head>
+<body id="top">
+<input class="toc-toggle" id="toc-toggle" type="checkbox" aria-label="展开目录">
+<label for="toc-toggle" class="toc-button">目录</label>
+<label for="toc-toggle" class="toc-backdrop" aria-label="关闭目录"></label>
+<aside class="side-toc" aria-label="报告浮动目录">
+<label for="toc-toggle" class="toc-close" aria-label="关闭目录">×</label>
+<div class="toc-title">表征修复研究进展</div>
+<div class="toc-subtitle">面向导师与研究合作者 · 三阶段完成版</div>
+<nav>
+<a href="#framework">01　一个基础，两条路线</a>
+<a href="#transition">02　为什么重建专家库</a>
+<a href="#paired">03　更干净的配对与空间</a>
+<a href="#library">04　少量专家有多强</a>
+<a href="#route">05　ROUTE 如何做选择</a>
+<a href="#experiments">06　三阶段路由实验</a>
+<a class="sub" href="#route-stage1">阶段一：先验证基本方案</a>
+<a class="sub" href="#route-stage2">阶段二：拆开检查瓶颈</a>
+<a class="sub" href="#route-stage3">阶段三：组合与重复验证</a>
+<a href="#diagnosis">07　上限为何难兑现</a>
+<a href="#distillation">08　参数化路线与旧诊断</a>
+<a href="#judgment">09　当前判断与下一步</a>
+<a href="#evidence">附录　口径、细节与来源</a>
+<a href="#top">↑ 返回概览</a>
+</nav>
+<div class="toc-foot">总体 PDMS 是主指标。<br>实测路由、事后上限与学生结果分开报告。</div>
+</aside>
+<div class="layout"><main class="paper">
+<header class="hero">
+<div class="eyebrow">RECOGDRIVE / NAVSIM · REPRESENTATION REPAIR</div>
+<h1>从有效内部状态，<br>到可选择的表征修复</h1>
+<p class="subtitle">以同场景 GT 辅助配对重建少量专家库，分别探索<strong>推理时干预</strong>与<strong>参数化蒸馏</strong>。当前重心：让 ROUTE Token 把专家库的事后潜力转化为普通输入下的真实收益。</p>
+<div><span class="tag">导师汇报版</span><span class="tag">第五批＋第六批综合</span><span class="tag">路由第三阶段已完成</span></div>
+<div class="stats">
+<div class="stat"><div class="stat-label">当前普通路由 · 完整测试最高观察</div><div class="stat-value">{{best_score}}</div><div class="stat-note">相对 RL Base {{best_gain}}；单配置最高观察，非稳定冠军</div></div>
+<div class="stat blue"><div class="stat-label">同一 D48／8专家库 · 事后选择上限</div><div class="stat-value">95.28 / 96.24</div><div class="stat-note">原力度／增强力度；知道真实评分后选择</div></div>
+<div class="stat gray"><div class="stat-label">当前研究目标 · 普通模型测试</div><div class="stat-value">92.00</div><div class="stat-note">RL Base 90.4793；距最高观察仍差 {{gap}}</div></div>
+</div>
+<p class="meta">证据读取：北京时间 {{captured_bj}}（{{captured_utc}}）。第三阶段32组正式训练及补充诊断均已完成；本稿依据保存并独立验收的最终结果更新，只整理现有工作。</p>
+</header>
+
+<section id="framework">
+<div class="section-head"><span class="index">01</span><h2>研究问题：修复在哪里发生，能力最终以什么形式保留？</h2></div>
+<p class="section-intro">从经过预训练、模仿学习与强化学习的 RL Base 出发，我们希望利用其内部仍然存在的行为潜力，改善长尾失败，并提高新场景的总体 PDMS。</p>
+<p>这里的<strong>表征</strong>是模型计算过程中的中间特征。表征干预是在一次前向中改动这些特征，再让原网络继续生成轨迹。关键进展是：现在已经有少量可复用的修复专家，能够产生明显优于 Base 的分支；尚未解决的是，这些分支怎样成为可靠、可部署的能力。</p>
+{{workflow}}
+<div class="table-wrap"><table><thead><tr><th class="left">路线</th><th class="left">部署时怎样产生改进</th><th class="center">原驾驶参数是否更新</th><th class="left">核心问题</th></tr></thead><tbody>
+<tr><td class="left"><strong>A．推理时干预</strong><br><span class="pill">当前汇报重心</span></td><td class="left">辅助路由读取场景，选 Base 或一个修复专家，再执行获选干预</td><td class="center">保持冻结</td><td class="left">能否从可见输入判断<strong>用不用、用哪个</strong>？</td></tr>
+<tr><td class="left"><strong>B．参数化蒸馏</strong><br><span class="pill">合作推进</span></td><td class="left">把离线选定的高质量轨迹与内部状态学进学生</td><td class="center">更新学生驾驶参数</td><td class="left">能否用同一套参数吸收修复，并保持总体能力？</td></tr>
+</tbody></table></div>
+<p class="note">“驾驶参数冻结”不等于没有训练：路线 A 会训练新增 ROUTE、评分头，以及隔离辅助路径上的 LoRA 或记忆映射；这些更新不改变原驾驶分支的权重与函数。路线 B 则通过改变学生的驾驶参数固化能力。</p>
+</section>
+
+<section id="transition">
+<div class="section-head"><span class="index">02</span><h2>为什么从旧42候选教师，转向同场景配对的新专家库？</h2></div>
+<p>早期 R2 教师由多处干预候选事后选出，同一场景固定一条执行路径。它证明了内部修复能产生高质量行为，但其候选多、干预位置分散：不同位置的改动经过不同长度的网络传播，最终汇聚为结构复杂的表征目标。这使“怎样构造教师”本身成为值得检验的问题。</p>
+<p>最直接的转向依据来自一个<strong>保持学生函数、输入和求解方式不变，只更换教师目标</strong>的诊断。在相同受限函数下，GT辅助优化状态比 R2 更容易拟合：</p>
+<div class="table-wrap"><table><thead><tr><th class="left">同一解析拟合对照 · 32个修复场景</th><th class="center">旧 R2 目标</th><th class="center">GT优化后目标</th><th class="left">含义</th></tr></thead><tbody>
+<tr><td class="left">仅拟合修复例：表征 MSE 吸收</td><td class="center">4.581%</td><td class="center"><strong>53.466%</strong></td><td class="left">更换目标构造，显著改变训练内可拟合部分</td></tr>
+<tr><td class="left">同时加入保持例：表征 MSE 吸收</td><td class="center">3.432%</td><td class="center"><strong>41.120%</strong></td><td class="left">保持约束下仍有明显差异</td></tr>
+</tbody></table></div>
+<p class="note">这是相同受限函数下的<strong>表征误差吸收率</strong>，不是 PDMS 收益吸收率。它支持重新设计目标，不证明 GT 优化状态对任意学生都容易学习，也不证明新场景迁移更好。该小规模对照的留出结果并未自然改善。</p>
+<div class="table-wrap"><table><thead><tr><th class="left">转向理由</th><th class="left">为什么值得重建</th><th class="left">证据身份</th></tr></thead><tbody>
+<tr><td class="left">位置与候选过多</td><td class="left">旧库42条目含Base、涉及多处；希望统一干预位置、减少选择与监督复杂度</td><td class="left">已知设计事实</td></tr>
+<tr><td class="left">多位置传播后的目标难拟合</td><td class="left">GT与R2的同函数对照存在显著拟合差异；传播与目标结构值得重新处理</td><td class="left">拟合差异已实测；具体根因仍需区分</td></tr>
+<tr><td class="left">跨场景成功／失败存在混杂</td><td class="left">不同图像、导航、状态和场景类型一起变化；改用同输入的失败—高质量反事实对照</td><td class="left">实验设计上的控制改进</td></tr>
+<tr><td class="left">GT相关目标可能更有亲和性</td><td class="left">Base已有GT模仿学习经历，GT引导的内部目标可能更容易吸收</td><td class="left"><strong>研究假设</strong>，未被单独因果验证</td></tr>
+</tbody></table></div>
+<div class="callout"><p><strong>因此，我们重建的是共同的专家基础。</strong>先用同场景 GT 辅助优化获得有效参考状态，再从配对差异中拟合少量、同位置的修复专家；这些专家既可以由在线路由调用，也可以为学生提供离线教师执行。</p></div>
+<p class="source">关键证据：第五批诊断报告“解析函数族诊断／同函数更换R2与GT目标”。完整来源见<a href="#evidence">附录</a>。</p>
+<details><summary>旧 R2 的历史价值，以及上述对照的具体边界</summary>
+<p>旧42候选库包含原Base、第一批11条修复方法与第二批30个专家；完整测试场景固定R2为93.3659左右，相对配对Base约+2.8866。它是有价值的内部教师原型，但已不作为本稿的主要专家方案。位置受限的四处库仍保留约98%的旧库事后增益，这解释了此前局部蒸馏设计的来源。</p>
+<p>解析对照固定Base隐藏输入、最终线性接口的函数族、中心、尺度和求解器。GT目标在训练内更好拟合，但12例留出修复面板没有同时显示更好的误差迁移。逐场景有效token共享偏移在GT-post目标能量中的中位占比约100%，R2约0.198%；GT跨场景一个共同偏置又只能解释约2.18%的能量。GT结构更规整，并不等于所有场景使用一个固定平移就足够。</p>
+<p>多层传播复杂、历史GT训练亲和性和参数冲突是解释候选，不能由这一个对照单独确认。后续专家库的行为改善也不构成对旧蒸馏困难的唯一归因。</p>
+</details>
+</section>
+
+<section id="paired">
+<div class="section-head"><span class="index">03</span><h2>共同基础：同一输入，比较失败状态与有效高质量状态</h2></div>
+<p>动作采样之前，同一输入在冻结 VLM 中通常只有一份确定表征。因此，不能直接取得“同一输入自然成功”和“同一输入自然失败”的两套 VLM 状态。我们的做法是：以 GT 轨迹作为优化引导，反向寻找一个能被原动作头使用的内部状态，再实际生成轨迹、重新评分。</p>
+<div class="formula">同一观测／导航／状态：Base失败状态 h₀ → GT辅助优化状态 h*<br>配对筛选：Base实际输出 PDMS &lt; 70；h*实际生成的输出 PDMS &gt; 90</div>
+<p>这比跨场景群体比较控制了更多变量。<strong>高质量端由优化状态的真实输出确认，GT轨迹自身质量另行记录。</strong>优化状态是一种有效反事实，并非唯一正确表征；GT拟合改善也不自动等于PDMS改善。</p>
+<div class="table-wrap"><table><thead><tr><th class="left">关键选择</th><th class="left">当前采用／已验证</th><th class="left">作用</th></tr></thead><tbody>
+<tr><td class="left">配对资产</td><td class="left">拟合侧1850个失败，1807对满足高质量端条件</td><td class="left">同场景、相同观测与导航，减少输入差异混杂</td></tr>
+<tr><td class="left">统一干预接口</td><td class="left">VLM→动作头投影后，逐token宽度384；不编辑padding</td><td class="left">固定修复位置与执行路径，便于比较和复用</td></tr>
+<tr><td class="left">差分空间 D</td><td class="left">分析各场景 h*−h₀ 的共同方向，最终使用D48</td><td class="left">直接研究“同场景需要改变什么”</td></tr>
+<tr><td class="left">残差空间 R</td><td class="left">两端分别SVD，再取残差并整理方向，最终使用R48</td><td class="left">保留原有分布差异路线作为平行比较</td></tr>
+<tr><td class="left">汇聚是否抹掉能力</td><td class="left">旧1045对表达对照：共享均值广播保留约97.93%的教师PDMS增量</td><td class="left">先验证表达装得下，再研究共享修复与选择</td></tr>
+</tbody></table></div>
+<h3>子空间干预具体怎样改动特征？</h3>
+{{subspace_figure}}
+<h3>中等维度，能否保留主要教师增益？</h3>
+<p>先在同一批<strong>40个训练侧会话留出场景</strong>上，检验已知教师差分投影后还能保留多少行为效果。每个场景的完整教师方向与子空间方向都匹配到<strong>相同实际扰动大小</strong>，在S0／S1重新生成轨迹并评分；因此比较的是方向与空间的表达能力，而不是修得更多带来的收益。</p>
+{{dimension_retention_table}}
+{{dimension_retention_figure}}
+<p><strong>差分D的32／48／64维分别保留约94%／96%／98%的同剂量教师增益</strong>，形成相邻的有效区域，并非只有一个孤立维数有效。同维残差空间也优于随机对照，但这批已知教师方向在其中损失更多。这支持把中等维空间用于后续专家拟合，不证明普通模型已经能够预测正确方向。</p>
+<p class="note">保留率分母是同面板、同实际剂量的完整教师方向，相对Base的总体PDMS增量；表中取S0／S1两个保留率的较小值，不是逐例百分比平均。双SVD列是该维大范围搜索中的最佳，不等同于最终固定R48；其筛选效应不作为新的独立确认。随机列保留三个预定种子的完整范围。</p>
+<h3>在最终48维空间中，两端状态如何分布？</h3>
+{{scatter}}
+<p><strong>几何观察与行为能力分开验收。</strong>两端在二维图中大量重叠，却仍能通过实际干预产生高质量行为。这提示我们：不能把“看起来分得开”作为专家有效的充分条件，也不能用二维重叠否定高维中的可用信息。</p>
+<details><summary>空间搜索与跨噪声真实性的补充口径</summary>
+<p>已比较两种汇聚视图、中心化／加权／归一化变体，形成12,928个完整五折逻辑空间配置；这是几何分析覆盖，不是12,928种都已证明有效的修复。普通算子、实际接口扰动大小、空间维数、方向分组与力度另以真实评分筛选。32／48／64维形成已研究的候选区域，当前最终小库使用48维。</p>
+<p>1807个合格状态在S0／S1／S2均分约97.45／86.52／86.12，1312例三次均高于90。S0参与优化选择，换噪声后有真实退化，不能将它称为任意采样都正确的状态。另在旧315例DEV交集的未参与优化噪声S5–S9上，固定GT-post状态均分87.5073，Base41.5548、旧R2为65.6777；它验证固定反事实的功能迁移，不证明共享状态生成器已能处理未优化场景。</p>
+<p>D48与R48散点各包含1807对，合并两类共同拟合PCA，两类使用同一映射；前两轴合计解释18.70%和17.89%。这些配对参与最终库拟合，图是训练侧描述，不是独立留出确认。图像字节与原报告完全复用，本稿没有重采集表征或重算修复。</p>
+</details>
+</section>
+
+<section id="library">
+<div class="section-head"><span class="index">04</span><h2>少量专家库：统一位置、较少候选，更高的事后上限</h2></div>
+<p>依据配对差分方向形成分工，再在各组内拟合修复算子。最终重点采用<strong>D48、先全维方向聚类再投影、8个非零专家</strong>的库；加上 Base 为九选一。八专家由6个定标簇中心修复和2个MLP修复组成，全部作用于同一接口。</p>
+<div class="table-wrap"><table><thead><tr><th class="left">主专家库</th><th class="center">非零专家</th><th class="center">请求量／限幅整体倍率</th><th class="center">完整训练 PDMS</th><th class="center">完整测试 PDMS</th><th class="center">测试增益</th></tr></thead><tbody>
+<tr><td class="left">RL Base</td><td class="center">0</td><td class="center">零干预</td><td class="center">94.9163</td><td class="center">90.4793</td><td class="center">—</td></tr>
+<tr><td class="left"><strong>D48／先聚类／原力度</strong></td><td class="center">8</td><td class="center">×1／×1</td><td class="center">96.8983</td><td class="center"><strong>95.2789</strong></td><td class="center positive">+4.7996</td></tr>
+<tr><td class="left"><strong>同一库／增强力度</strong></td><td class="center">同一8专家</td><td class="center">×2／×2</td><td class="center">97.3053</td><td class="center"><strong>96.2389</strong></td><td class="center positive">+5.7596</td></tr>
+</tbody></table></div>
+<p class="note">训练85,813例，测试12,146例。上表全部为<strong>每场景根据S0–S4平均分事后选一次</strong>Base或某个专家，五噪声沿用同一选项；所有质量层均允许修复。它衡量库的离线潜力，尚非路由或学生部署成绩。</p>
+<p>增强力度扩大了候选能力，也加大了误选代价：测试集均匀选一个非Base专家时，原力度平均<strong>−1.667</strong>分，增强力度<strong>−6.943</strong>分。每个固定专家强制用于全部测试场景也都不如Base。<strong>因此，专家有用与专家能被准确使用，是接下来的两个问题。</strong></p>
+<details><summary>六套完整专家库、算子选择与力度定义</summary>
+{{six_libraries}}
+<p>四套D方案共用实际D48，两套R方案共用另一实际R48；先投影／先聚类改变组归属与修复算子，增强版改变请求与限幅倍率。其余四库作为已完成对照保留，本轮ROUTE主比较先固定D/C8原力度与增强力度。</p>
+<p>“原力度×1”指整体倍率为1，不能把它误写成专家原生α都为1：本库各专家已冻结的原生α与上限为2D₀量级，再按整体倍率执行。MLP保留逐场景输出幅度，不强制归一成固定方向／固定范数。完整菜单除簇中心外还比较了均值移动、收缩、OT、失败方向消减、soft clip、近邻、线性／MLP、配对回归与方向／力度分解等。</p>
+<p>库的空间、聚类与算子仅用训练侧拟合，并做会话留出比较；最终全部130个训练侧会话重拟。完整训练成绩包含库拟合会话；测试算子冻结，但上表专家分配仍使用真实测试分数，故只作离线上限。</p>
+</details>
+</section>
+
+<section id="route">
+<div class="section-head"><span class="index">05</span><h2>推理式干预：用 ROUTE Token 学一份专门的选择表征</h2></div>
+<p>原384维接口主要服务于动作生成。我们另加一个专门用于选择修复的可学习查询，让它沿语言骨干各层读取场景，学习“这个专家相对Base会更好还是更差”。</p>
+<p>可以把ROUTE理解为一张<strong>专门为修复选择整理的场景笔记</strong>：模型处理原图像、导航等输入时，它逐层读取前面的材料；最后用这份笔记，给八种修复各打一个分。训练让这份笔记越来越适合选择专家，而原来的驾驶分支继续按原样计算。</p>
+{{route_diagram}}
+<div class="table-wrap"><table><thead><tr><th class="left">首版固定设计</th><th class="left">具体做法</th><th class="left">目的</th></tr></thead><tbody>
+<tr><td class="left">末尾可学习查询</td><td class="left">从输入嵌入层参与，序列位置在所有原始有效token之后；默认1枚</td><td class="left">读取完整前缀，原驾驶token不读取新增查询</td></tr>
+<tr><td class="left">专门读出</td><td class="left">语言骨干最终1536维ROUTE输出＋24维历史／状态／导航，接小型MLP</td><td class="left">不强迫判断依据落在动作接口或D48修复空间内</td></tr>
+<tr><td class="left">严格零专家</td><td class="left">八专家输出与常数Base=0一起比较；最高者执行</td><td class="left">允许不修复，不需要先做失败二分类</td></tr>
+<tr><td class="left">真实相对收益监督</td><td class="left">标签为各专家五噪声平均PDMS减Base；比较MSE回归与分差加权排序</td><td class="left">保留收益与损伤幅度，不追逐唯一赢家ID</td></tr>
+<tr><td class="left">原驾驶路径隔离</td><td class="left">持久保存原前缀K/V；查询单独读取，不进入原接口汇聚或动作头</td><td class="left">保持已验收Base与专家函数，便于做因素对照</td></tr>
+</tbody></table></div>
+<p>ROUTE不增加新的外部事实，增加的是<strong>针对修复选择的读取与信息组织方式</strong>。如果原场景线索存在但分散，它可能帮助学习；如果关键事实本来不可见，它也无法凭空补全。</p>
+<p><strong>“末尾”指序列位置，不是只在网络最后才加入。</strong>ROUTE从语言骨干第一层开始处理，放在所有原始输入token之后，因而可以往前读取；原驾驶token在因果注意力下不能往后读取它。实际实现复用原场景逐层存下的特征，单独计算这条查询路径，并检查原驾驶结果保持一致。</p>
+<details><summary>监督公式、缓存等价性与计算代价</summary>
+<div class="formula">μ(i,k) = meanₛ PDMS(i,k,s)<br>Δ(i,k) = μ(i,k) − μ(i,Base)，Δ(i,Base)=0<br>回归：拟合各专家Δ／100。排序：比较含Base的九选项，真实分差越大，排错权重越高。</div>
+<p>排序分数是偏好，不自动具有PDMS单位或置信度含义；收益回归在理想平方误差解下预测给定输入的平均收益。部署用argmax硬选择，所有非Base分数不足时保留Base。后续共同门槛仅在调参集选择，测试前冻结，始终报告原生零门槛对照。</p>
+<p>原生驾驶前缀与动作头保持已验证数值路径；缓存保存28层原始K/V、token身份／位置／有效掩码及辅助信息，并对比过原生输出。冻结权重不等于no_grad：训练查询仍保留经过冻结骨干回到ROUTE的梯度通路。辅助LoRA仅作用ROUTE计算，记忆变换作用辅助副本，均不写回原驾驶缓存。</p>
+<p>纯前置路由选定后只生成获选动作分支；候选轨迹辅助方案需要先生成S0下九条真实计划，再根据场景固定专家用于五噪声。两者的可见后果信息与计算代价不同；本研究不以推理成本作为优先淘汰依据，但仍明确计算结构。</p>
+</details>
+</section>
+
+<section id="experiments">
+<div class="section-head"><span class="index">06</span><h2>三阶段实验：从可行性，走向设计组合与重复验证</h2></div>
+<div class="table-wrap"><table><thead><tr><th class="center">阶段</th><th class="left">主要研究问题</th><th class="left">已有进展</th></tr></thead><tbody>
+<tr><td class="center">第一阶段</td><td class="left">原力度／增强力度 × 收益回归／分差排序；学习ROUTE是否有效？</td><td class="left">四组＋固定查询参照完成。排序有小幅均值收益，增强库未自然兑现更高上限。</td></tr>
+<tr><td class="center">第二阶段</td><td class="left">信息从哪读、怎样读、目标与数据配比是否合适？</td><td class="left">139个候选／检查点完成全TEST，含多种控制。非线性记忆读出与辅助LoRA有较积极信号。</td></tr>
+<tr><td class="center">第三阶段</td><td class="left"><strong>有效设计能否联合？</strong>重点比较读取能力×候选信息、Token数、旁路表征及模块组合。</td><td class="left">{{phase3_done}}／{{phase3_total}}项正式训练、{{phase3_views}}个TEST视图及完整TRAIN验收完成；完整Token、6组专家比较和输入诊断均已收口。未超过第二阶段最高观察。</td></tr>
+</tbody></table></div>
+<h3 id="route-stage1">第一阶段：固定简单结构，先比较“怎么教”和“用多强的专家”</h3>
+<p>第一步不同时改变网络深度、Token数量和数据比例，而是用<strong>一个可学习ROUTE＋最终1536维读出＋小型评分头</strong>，做四项配对实验。只训练查询初始向量和评分头，原驾驶模型、接口和八专家均冻结；四组使用相同训练场景、初始状态和曝光顺序，各训练三轮并保存途中权重。</p>
+<div class="cols">
+<div class="card"><h3>变量一：怎样教它判断？</h3><p><strong>收益回归：</strong>要求预测每个专家相对Base会加减多少分。</p><p><strong>分差排序：</strong>要求分清谁更好，真实分差越大，排错惩罚越大；不强求精确报出分数。</p></div>
+<div class="card"><h3>变量二：专家修得多重？</h3><p><strong>原力度：</strong>使用已经冻结的八个专家。</p><p><strong>增强力度：</strong>同一八专家，请求修复量和限幅整体都加倍。检验更高的库上限是否也更容易被路由兑现。</p></div>
+</div>
+<p>例如，某场景Base为90分，专家甲96分、乙95分、丙20分，监督提供的是<strong>+6、+5、−70</strong>，Base始终为0。回归学习这些收益数值；加权排序会较轻地看待甲乙间1分的排错，更重地看待把丙排到前面的错误。<span class="small">此处仅举例解释监督，不是实验数据。</span></p>
+{{phase1_table}}
+<p>结果是：<strong>排序在这一首版配方中更有竞争力，但增强库没有自动转化为更大收益。</strong>另外固定ROUTE、不让它学习，只训练同样评分头的对照为90.4822；可学习ROUTE的原力度排序组为90.5233。差异还很小，因此第一阶段只能确认方案能运行并读到部分选择信号，不能据此宣称它已经解决精准修复。</p>
+<p class="note">表中是各组按当时DEV选出的检查点，再完整CONF／TEST；不全是第三轮。全部三轮权重和固定查询参照保留，后续同预算比较另列。</p>
+<h3 id="route-stage2">第二阶段：拆开诊断——读得不够、读法受限，还是缺少计划信息？</h3>
+<p>首版收益很小，可能有多种原因。第二阶段围绕这些原因分别做对照，避免把一次负结果直接解释成ROUTE没有潜力。</p>
+<p><strong>先看“读多少、从哪里读”。</strong>把ROUTE数量从1枚扩到2、4、8、16枚，比较最后一枚、多个查询的均值，以及专家专用查询；再从语言骨干第7、14、21、28层导出，比较投影前1536维、投影后384维和D48坐标。如果问题只是单个查询容量不足，或最后一层丢掉了线索，这些对照应当提供改善。实际没有出现随数量或维度增加而持续变好的规律。</p>
+<p><strong>再看“读取规则和被读取的材料是否太固定”。</strong>原版只有查询的初始向量可学，但之后加工查询的网络仍是冻结的。于是增加两类辅助变体：</p>
+<div class="table-wrap"><table><thead><tr><th class="left">读取机制</th><th class="left">实际改了什么</th><th class="left">检验的直觉</th></tr></thead><tbody>
+<tr><td class="left">普通ROUTE</td><td class="left">学习起始查询与最终评分头；中间读取过程沿用冻结网络</td><td class="left">只学习怎样发问、怎样使用答案，是否已经足够？</td></tr>
+<tr><td class="left">辅助LoRA</td><td class="left">在ROUTE经过的部分语言层加入少量可训练修正矩阵；只对辅助查询生效</td><td class="left">让查询在读取途中也能学习加工规则，会不会更好？</td></tr>
+<tr><td class="left">辅助记忆变换（Memory）</td><td class="left">对ROUTE要读的场景内容特征副本，逐token做小型线性或非线性变换</td><td class="left">把现有材料整理成更便于判断修复收益的形式，会不会更好？</td></tr>
+</tbody></table></div>
+<p class="note">三种机制都保持原驾驶分支不变。辅助记忆变换不等于重新处理图像或重编码整个场景；非线性V16指用一个宽度16的小型中间层整理已有内容特征，并非把全部场景只压成16个数字。</p>
+<p><strong>第三个问题是“只看场景，是否缺少模型准备怎样开车的信息”。</strong>为此先补一条Base计划，再补同一S0噪声下Base与八专家实际生成的九条计划。比较在最后评分头拼接轨迹，和让不同查询带着各自候选的变化去读取场景。输入只有可生成的轨迹，不含真实评分；最终仍按场景固定一个专家用于五组噪声。</p>
+<details><summary>第二阶段的其他诊断与完整变量范围</summary>
+<div class="table-wrap"><table><thead><tr><th class="left">变量</th><th class="left">实际覆盖</th><th class="left">对当前判断的帮助</th></tr></thead><tbody>
+<tr><td class="left">查询数量与导出位置</td><td class="left">1／2／4／8／16枚；均值与专用查询；第7／14／21／28层；1536／384／D48</td><td class="left">没有随数量或维度单调改善的规律</td></tr>
+<tr><td class="left">辅助读取能力</td><td class="left">前／中／后部及全层LoRA；线性K/V映射；参数匹配的非线性V映射</td><td class="left">部分变体出现更强测试收益，值得作为组合基础</td></tr>
+<tr><td class="left">计划与候选后果</td><td class="left">Base计划、九候选计划、候选条件查询及输入尺度对照</td><td class="left">信息有时有增量，单独加入仍未兑现主要上限</td></tr>
+<tr><td class="left">监督与数据分布</td><td class="left">回归、多种排序、赢家分类、直接收益、分项辅助；多种重采样与校正</td><td class="left">不能用唯一赢家分类替代收益决策；粗暴平衡常导致退化</td></tr>
+<tr><td class="left">容量、预算与校准</td><td class="left">多头宽度、3→9轮、树读出、19组权重衰减、多种校准／组合</td><td class="left">训练改善可与留出退化并存；门槛不能替代更准确的选择</td></tr>
+</tbody></table></div>
+<p>还比较不同训练目标、难例曝光与分布校正、头部容量、延长训练、辅助分项预测、评分校准及多读出组合。这些对照分别回答“怎样教”“看哪些数据”“是否只是没训够”“是否只是门槛位置不合适”，不把它们混成一次更复杂的大改版。</p>
+</details>
+<p>在有积极信号的读取机制中，完整第三轮的代表结果如下：</p>
+{{phase2_table}}
+<p>第二阶段因此缩小了范围：<strong>值得继续的是增强读取，而非单纯堆更多查询或更大的头。</strong>非线性记忆与部分辅助LoRA更有竞争力；候选计划有时带来增量，但没有形成可靠突破。它们是否能互相补足，需要在下一阶段成对检验。</p>
+<p class="note">上表统一第三轮、零门槛、完整TEST。语义初始化方案另有同数量随机查询对照；不能仅因文字初始化某个点较高，就宣称收益来自语义。所有最高观察与预选主权重身份分开保留。</p>
+<h3 id="route-stage3">第三阶段：围绕有效设计做组合，检查互补、冲突与可重复性</h3>
+<p class="note">完成范围：32组正式三轮训练，{{phase3_views}}个完整TEST策略视图、{{phase3_train_views}}个主权重完整TRAIN视图；另完成6组只续一轮的专家比较、侧输入置换和共同末轮拟合补充。视图含同权重的不同门槛与检查点，不等于独立训练次数。</p>
+<p>新的问题是：<strong>更好的读取能力，能否让模型真正用好候选信息？</strong>例如，普通查询可能读不懂计划变化与道路的关系，加入候选也无用；如果读取方式可调整，候选信息才可能变得有价值。反过来，两项设计也可能学习相似内容，或互相干扰。</p>
+<p>先将普通ROUTE、辅助LoRA、非线性Memory三种读取方式，各自做“不给候选／给九条真实候选”的对照，得到六格矩阵。六组保持同一八专家库、初始化、自然样本顺序、三轮预算和排序监督。先看同预算的最终点，再保留按调参集选择主权重的另一套结果，避免只挑某次测试最高点。</p>
+{{core_table}}
+<p>中部LoRA加入候选在主种子上多拿约0.1086分；非线性记忆分支加入候选却下降约0.1506分。说明“一个有效读取组件＋一个有效信息来源”并不保证相加变好。全部正式配置与补充对照完成后，最高观察仍是无候选Memory的{{best_score}}；它复现了第二阶段的同轮结果，没有出现新的更高点。</p>
+<p>在六格基础上，继续做有限组合，而不是把所有选项无差别相乘：</p>
+<div class="table-wrap"><table><thead><tr><th class="left">组合设计</th><th class="left">怎么做</th><th class="left">要区分什么</th></tr></thead><tbody>
+<tr><td class="left">查询数量 × 读取方式 × 候选</td><td class="left">Memory分支比较1／2／4枚查询，并分别保留有、无候选</td><td class="left">单项中不突出的多查询，是否只有在更强读取或候选条件下才有效？</td></tr>
+<tr><td class="left">辅助LoRA ＋ Memory</td><td class="left">同时改变查询的加工规则与它读取的内容副本，再比较有、无候选</td><td class="left">“读法”和“材料整理”能互补，还是重复甚至冲突？</td></tr>
+<tr><td class="left">当前驾驶表征 × 候选</td><td class="left">中部LoRA额外读取Base的384维接口均值；同样做有、无候选对照</td><td class="left">知道场景之外，直接看到待修复对象的状态，是否更容易判断？</td></tr>
+<tr><td class="left">读取深度 × 候选</td><td class="left">把辅助LoRA从中部八层换到后部八层，其他设置配对</td><td class="left">候选信息的价值，是否依赖在哪些阶段调整读取？</td></tr>
+<tr><td class="left">监督形式 × 强结构</td><td class="left">在LoRA的有、无候选两臂，用收益回归替换排序监督</td><td class="left">首版回归较弱，是否只是受原读取结构限制？</td></tr>
+</tbody></table></div>
+<p>另补一组此前缺少的评分结构对照：<strong>MLP</strong>把整理后的材料交给小网络；<strong>自注意力</strong>让九个候选互相比较；<strong>交叉注意力</strong>让某条候选带着自己的变化去读取场景材料。再用相近参数量的MLP控制网络容量。注意力是帮助解释组合效果的一个对照，研究重心仍是上述设计怎样联合。</p>
+<p><strong>为了排除一次训练的偶然性，LoRA有／无候选这一对又完整重做了两遍。</strong>每次都换查询、评分头与辅助模块的初始随机状态，也换训练顺序；同一次的两臂仍共享这些条件，保证候选的差异是配对比较：</p>
+{{seed_table}}
+<p><strong>共同第三轮的候选增量均值只有{{seed_mean}}，三次中一次为正。</strong>按各路线TUNE主权重比较时，零门槛增量三次均为正、均值+0.0407，但幅度仍小。初始查询／头／适配器及训练顺序都按种子改变，同种子两臂又保持配对；这比只报告一个组合的最好点更能约束结论。</p>
+<details><summary>更多联合配置、注意力对照及完整测试主权重</summary>
+<h3>围绕有效组件的进一步组合</h3>
+{{further_combinations}}
+<p>这些是同一主种子第三轮零门槛结果。后部LoRA的无候选路径与既有同预算权重已做重放核验，属于历史参照复现，不算新的独立训练种子证据。Memory＋LoRA、Token数量、Base384及候选信息的联合尚未形成接近92的结果。</p>
+<h3>注意力是补齐结构控制，不是本阶段主重心</h3>
+{{head_controls}}
+<p>自注意力与交叉注意力没有形成明显突破。交叉V相对等参MLP第三轮均值约+0.0965，但配对会话区间约[−0.1002,+0.2714]；不能将点估计归为已确立的结构优势。它读取已有场景记忆，并不等于已实现道路几何核验。</p>
+<h3>核心交互：联合增量是否超出简单相加？</h3>
+{{interaction_table}}
+<p>交互计算为“联合−读取单项−候选单项＋基础”。Memory×候选在该种子有冲突迹象，但多重比较校正后不足以确认为一般机制。LoRA交互区间跨零；联合有正增量不等于已证明协同。</p>
+<h3>每条路线在TUNE预选的主权重，RAW0与CAL均保留</h3>
+{{main_weights}}
+<p>RAW0为原生零门槛；CAL为调参集选出的共同Base门槛。两者复用同一权重和预测，不能当成两次独立训练。上文共同第三轮用于因素比较，本表主权重用于说明实际选模，不按TEST反换主权重。</p>
+<h3>实际启用模块与专家比较模块的交叉</h3>
+{{crossed_table}}
+<p>交叉的是两个普通预测模块，不使用真实标签决定某例属于哪个模块。存在部分互补点，但配对区间均跨零，尚未构成稳定突破。</p>
+</details>
+<h3>完整驾驶Token已经补齐：材料更多，是否就更容易选对？</h3>
+<p>在LoRA＋候选的基础上，让选择器进一步读取原驾驶最后一层完整的1536维Token，比较四种加工方法。四组从相同的初始选择函数出发，原驾驶分支冻结，均完整训练三轮并完成测试；不再只用查询读出的摘要判断。</p>
+{{full_token_table}}
+<p><strong>完整Token没有自动带来突破，Transformer也没有超过本轮MLP点估计。</strong>保留逐Token的线性读取低于先取均值；非线性MLP较好，但仍弱于无候选Memory。这里还同时改变了材料来源与读取结构，因此不能概括为高维信息无用，或证明任何完整Token方法都学不会。</p>
+<h3>补充诊断：有用信息是否被用上？直接优化真实收益是否足够？</h3>
+<p>针对“中部LoRA＋驾驶384摘要＋九候选”的同一联合权重，打乱场景与侧输入的对应关系：原始TEST增益为+0.3399，打乱驾驶摘要降至+0.2228，打乱候选计划降至+0.1051。这说明网络确实使用了两种材料，而非完全忽略新增输入；但不能仅凭这种打乱就认定它已理解道路几何。</p>
+<p>随后将原路由的启用范围完全固定，只研究<strong>已经决定修时，选哪个专家</strong>。六组从同一第二轮权重与优化器出发，只续一轮；分别比较原排序、专家间排序、只在原启用区域训练，以及直接最大化真实PDMS收益。最好的短程对照仅比匹配排序多+0.0444，区间仍跨零；直接收益某温度在TRAIN达到+0.9620，TEST却为−0.0039。<strong>目标更直接，也没有自动解决新场景专家选择。</strong></p>
+<details><summary>输入置换、六组专家比较，以及匹配恢复的完整证据</summary>
+<h3>冻结联合模型的侧输入置换</h3>
+{{joint_permutation_table}}
+<p>全部为同一末轮联合权重、原生零门槛、完整TEST。打乱的是场景对应关系，不修改专家与真实反馈；完整三人群还检查了固定原启用、仅改变专家排序的版本，仍有下降。输入错配可能产生分布外效应，因此这是网络使用这些信息的功能证据，不是信息充分性或道路语义的因果证明。</p>
+<h3>同一启用范围下，改变专家学习目标</h3>
+{{short_expert_table}}
+<p>表中均为同一原路由的零门槛启用范围，六组只替换启用后的专家排序；各自又保留原CAL范围的另一套结果。每组增加85,813次自然曝光，最终点事先固定，不根据本轮TEST另挑epoch或阈值。</p>
+<p>“仅在原启用区学专家比较”相对匹配恢复排序，TEST差值+0.0444，会话95%区间[−0.0083,+0.1030]。直接收益温度0.03／0.1／0.3作用于网络的原始偏好分数，真实相对PDMS标签除以100；温度不是PDMS门槛。这些结果只限制本次有限续训配方，不能否定所有直接收益训练。</p>
+<p>历史不中断训练与恢复训练的短程重放未逐位一致，因而另跑使用相同恢复流程的排序控制；不把历史模型冒充精确配对对照。原差异和失败检查保留，没有擅自归因。</p>
+</details>
+<div class="callout blue"><p><strong>第三阶段收口：</strong>多设计联合、丰富Token、注意力及真实收益续训，都没有把最高测试分推过{{best_score}}。现有方案能获得小幅净收益，但远未兑现专家库的潜力；继续堆同类模块的收益预期降低，关键问题转向哪些专家收益能被新场景可靠预测。</p></div>
+<p class="source">第三阶段完整TEST验收：{{phase3_audit_time}}；六组短程及补充诊断也已完成独立验收。数据与结果固定在本稿最终证据快照，不自动追随后续实验。</p>
+</section>
+
+<section id="diagnosis">
+<div class="section-head"><span class="index">07</span><h2>为什么库很强，普通路由仍然困难？</h2></div>
+<p>目前的最高路由为{{best_score}}，兑现原力度库事后增益的<strong>{{oracle_fraction}}</strong>。正收益对总体贡献+0.9904，负收益抵消−0.6272；因此问题同时包括误修、漏修和选到次优专家。只把当前所有负收益决定退回Base、其他选择不变，约可到91.4697，仍不足92。</p>
+<p>最新特权诊断把“是否启用”和“选哪个专家”分别纠正，对同一最高配置得到：</p>
+{{decision_table}}
+<p class="note">后面三行均使用真实评分，是诊断上限。完美启用保留每场景原首选专家，即使原先选Base，也可启用它；完美专家则保留原启用场景，且不能在启用场景偷偷改选Base。两项纠正的收益不能直接相加。</p>
+<div class="callout blue"><p><strong>当前证据不支持“主要只差一个是否修复的门控”。</strong>该配置即使完美纠正启用也约91.93；保持启用场景、完美选择专家可到93.43。两类判断都重要，专家比较的未兑现空间更大。这个结论针对当前固定路由及专家库，不是所有未来结构的能力上限。</p></div>
+<h3>完整训练集补齐后，瓶颈可以分成两类</h3>
+<p>以前只看开发面板，容易混淆“模型根本没学到”与“训练中学到了，但迁移不好”。现在同一权重在完整TRAIN、TUNE和TEST上均已评价：</p>
+{{full_fit_table}}
+<p class="note">三行均为第三轮、零门槛；其中后部LoRA＋候选的第三轮也是该路线TUNE预选主权重。前两行特意补算同一第三轮的完整TRAIN，避免拿第二轮训练成绩解释第三轮测试表现。TUNE与TEST任务构成不同，增益无需按TRAIN→TUNE→TEST单调递减。</p>
+<p><strong>一类是训练收益明显、留出迁移变弱。</strong>后部LoRA＋候选的TRAIN提高+0.8947，TEST只有+0.1732；失败组平均收益从训练的+29.5470降到测试的+9.2296，高分组从+0.1921转为−0.6100。这不是仅用失败比例变化就能解释的，组内也发生了变化。</p>
+<p><strong>另一类是训练侧本来就只学到有限收益。</strong>最高观察的Memory在TRAIN为+0.4053，相对训练侧库上限+1.9820只兑现约20.4%；TEST兑现约7.6%。因此不能把所有问题都归为过拟合，也不能只靠增加曝光或参数量期待解决。受限读取、目标优化与跨会话决策仍需分别研究。</p>
+<details><summary>后部LoRA＋候选：同一主权重的训练／测试分组</summary>
+{{full_fit_groups}}
+<p>分组按各场景Base的S0质量划分，收益仍为同场景固定专家、S0–S4均分相对Base的变化。各列是组内平均改善，不是对总体的贡献。它揭示组内收益迁移变化，不是将两个不同场景分布当成严格因果配对。</p>
+</details>
+<div class="table-wrap"><table><thead><tr><th class="left">诊断认识</th><th class="left">已有证据</th><th class="left">目前能说到哪里</th></tr></thead><tbody>
+<tr><td class="left">候选覆盖与选择可预测性不同</td><td class="left">专家固定用于全部场景都退化，事后逐场景选择却很强；DEV会话固定专家上限只有+0.0923</td><td class="left">需要细粒度条件判断，八专家不等于八个天然清楚的场景类别</td></tr>
+<tr><td class="left">随机噪声解释不了主要差距</td><td class="left">DEV知道S0真实分数后固定选专家，仍保留五噪声Oracle约84%的增益</td><td class="left">存在可重复机会；但不证明普通输入能预测其收益</td></tr>
+<tr><td class="left">“再多训一点”不足以解决迁移</td><td class="left">1024宽头3→9轮：TRAIN增益+0.3924→+0.6288，DEV +0.1044→+0.0441</td><td class="left">拟合与泛化同时受限，容量增长不等于新场景选择变好</td></tr>
+<tr><td class="left">读取能力有信号，组合未兑现大幅收益</td><td class="left">辅助LoRA／记忆变换有增量；联合、完整Token、注意力均已完成，未超过最高观察</td><td class="left">排除了若干简单堆叠捷径；尚不能断言可用信息根本不存在</td></tr>
+<tr><td class="left">开发与测试构成不同</td><td class="left">旧DEV Base94.2047、S0失败2.66%；TEST Base90.4793、失败6.92%</td><td class="left">门槛与配置排名迁移困难，扩大调参覆盖有必要</td></tr>
+</tbody></table></div>
+<p>从研究问题上说，事后选优是在知道每种干预后果之后挑答案；路由必须在评分未知时，预测哪种后果更值得。<strong>修复空间低维、专家数量少，降低了输出选择的复杂度，却没有自动消除“什么场景适合什么修复”的判断难度。</strong>当前更值得关注的，是可见场景证据与具体候选之间是否存在可迁移的收益规律。</p>
+<details><summary>误差账本、收益机会分布与目标函数的进一步边界</summary>
+<p>当前最高路由的完整事后缺口约4.4364：未启用场景的错失机会1.8507、当前负收益0.6272、已启用场景中剩余选优缺口1.9585。该精确账本与两项“完美纠正”不同，后者还有交互，不可混加。</p>
+<p>原力度库训练85,813例中，有任意正收益专家的场景49,445例；存在&gt;1分收益的28,477例，存在&gt;5分收益的3,440例。机会并非只有原失败样本才有，但大幅收益集中在较少场景中。失败组与正常主体的变化只用于分解总体PDMS，不另设安全事件否决。</p>
+<p>相对收益回归在理想条件下与最大化平均PDMS一致，但有限数据和受限函数未必学得准；分差排序也不保证有限模型的argmax最优。已有直接收益、分项辅助、校准与不同排序的对照，因此不能把全部差距归为“从未用真实PDMS”。完整候选收益表也已提供九个选择的反馈，随机抽其中一个做RL不会自动增加监督信息。</p>
+<p>关于信息不足，需要区分三层：原始观测中没有必要事实；冻结场景编码没有保留／组织好线索；路由没有学会读取与利用。当前负结果还不能把三者唯一定位。二维点云重叠、回归误差、训练—留出差距均不是信息不存在的证明。</p>
+<p>最终分离诊断覆盖32路线的预选主权重RAW／CAL及最高观察点，共132个TUNE／TEST视图。该范围的测试侧完美启用最高值为91.9541；它只针对列明的排序与主权重，不能推广为所有检查点、所有未来模型仅调启用的绝对上限。实际交叉两个模型的启用与排序模块也没有超过90.8425。</p>
+</details>
+</section>
+
+<section id="distillation">
+<div class="section-head"><span class="index">08</span><h2>参数化路线：历史蒸馏与第五批诊断留下了什么？</h2></div>
+<p>另一条路线把有效专家执行作为教师，更新学生驾驶参数。此前两版使用旧R2系列目标：首版在最终接口监督，第二版改为三个局部模块全参更新与沿途监督。<strong>两版都未建立表征联合监督的稳定优势，局部对齐也未自然解决最终接口拟合与总体收益。</strong></p>
+<p>第五批进一步证明，修复行为并非完全不可学习：一个末个动作block的失败专训学生，训练教师行为增量吸收约72.52%，留出失败也明显改善；但完整验证总体下降0.6626分。它把问题缩小到<strong>目标可表达性、优化、修复吸收、条件化使用与能力保持</strong>的共同取舍，而非笼统的“教师完全学不进去”。</p>
+<p class="note">以上是旧教师／旧学生的历史证据，不能代替当前D48少量专家库的参数吸收结果。新专家库可为合作推进的参数化路线提供更统一的位置、候选与监督来源；本稿不代报尚未提供的合作实验结果。</p>
+<details><summary>两版蒸馏的简表、局部微调结构图与第五批诊断结论</summary>
+<h3>历史两版：分别在完整验证选主权重</h3>
+<div class="table-wrap"><table><thead><tr><th class="left">版本／更新范围</th><th class="center">H</th><th class="center">T</th><th class="center">HT</th><th class="center">仅最终接口</th></tr></thead><tbody>
+<tr><td class="left">首版：全层LoRA＋两投影，5轮<br>TEST S0–S4 PDMS</td><td class="center">90.6502</td><td class="center">90.6566</td><td class="center">90.4979</td><td class="center">H本身即最终接口</td></tr>
+<tr><td class="left">二版：视觉24／语言1／语言5全参，10轮<br>各自主权重TEST S0–S4 PDMS</td><td class="center">90.466</td><td class="center">90.529</td><td class="center">90.537</td><td class="center">90.612</td></tr>
+</tbody></table></div>
+<p>H为表征监督、T为轨迹监督、HT为联合。首版主权重均第5轮；二版H／T／HT／H_interface主权重分别为6／9／6／2轮，不能用测试末轮更高就反换主权重。二版H_interface实际是主权重中最高者，不能概括成每一版都由T胜出；更可靠的共同结论是额外局部表征约束没有显示预期稳定优势。</p>
+{{local_distillation}}
+<h3>第五批诊断：关键结论压缩</h3>
+<div class="table-wrap"><table><thead><tr><th class="left">问题</th><th class="left">已测结论</th><th class="left">解释边界</th></tr></thead><tbody>
+<tr><td class="left">接口MSE为什么上升</td><td class="left">H_interface接口误差增量0.071970中，保持池贡献0.069004；prefix不是全部解释</td><td class="left">误差账本不等于梯度冲突的因果证明</td></tr>
+<tr><td class="left">监督目标能否由学生表达</td><td class="left">因果prefix对部分场景相关目标不可达；线性解析对照发现R2难拟合</td><td class="left">不能据有限函数族否定所有非线性或参数更新</td></tr>
+<tr><td class="left">数值与优化是否有问题</td><td class="left">已知教师正控制定位过精度／尺度问题；修正后部分轨迹误差能明显吸收</td><td class="left">工程正控制通过不保证真实教师迁移</td></tr>
+<tr><td class="left">低维输出是否自然容易预测</td><td class="left">早期8维能量压缩只保留6.10%行为增量，归一化再拟合与剂量匹配明显改善</td><td class="left">输出低维不自动降低逐场景决策困难</td></tr>
+<tr><td class="left">强学生是否能学到真实修复</td><td class="left">末个完整block失败专训吸收72.52%训练教师行为增量；留出失败有迁移</td><td class="left">正常主体损失使完整验证−0.6626；修复吸收与总体收益分开</td></tr>
+</tbody></table></div>
+<p>完整验证17,475例中，失败组改善贡献+0.3841，中间组−0.2174、高分组−0.8293，总计−0.6626。这里总体下降由PDMS本身决定，并非额外设置碰撞或越界否决。旧教师学习、更强学生吸收与普通路由不是同一实验身份，不把相近百分比拼成一个结论。</p>
+{{historical_workflow}}
+</details>
+</section>
+
+<section id="judgment">
+<div class="section-head"><span class="index">09</span><h2>当前判断：修复潜力已建立，可靠使用仍是研究中心</h2></div>
+<div class="table-wrap"><table><thead><tr><th class="left">已经支持</th><th class="left">尚未支持</th></tr></thead><tbody>
+<tr><td class="left">同场景反事实让分析更聚焦；GT目标在受限函数中更容易训练拟合</td><td class="left">GT相关目标天然更容易跨场景迁移，或是唯一正确内部状态</td></tr>
+<tr><td class="left">统一接口的7—8专家库能提供明显高于Base的事后分支</td><td class="left">事后上限直接等于普通路由／学生可达到的上限</td></tr>
+<tr><td class="left">ROUTE及辅助读取有可观察的正收益，组合可改变选择表现</td><td class="left">增加Token、增加候选、叠加有效模块就会持续提分</td></tr>
+<tr><td class="left">部分修复行为可被模型学习；启用与专家比较都有实质缺口</td><td class="left">只靠一个启用门槛或继续原配方长训即可解决</td></tr>
+</tbody></table></div>
+<p>第三阶段完成后，<strong>继续增加同类查询数量、堆叠已有模块或直接换成收益损失，均缺少足够的提分依据。</strong>这不是否定表征干预：库的有效分支已被真实评分证明，普通路由也有小幅净收益；受限的是当前读取、学习与选择配方把这些分支用于新场景的能力。</p>
+<p>若继续推理路线，优先研究<strong>具体专家的收益为什么在新场景中可预测或不可预测</strong>：区分线索未读到、关系未学好与教师选择本身不稳定；或者改变决策时可见的实际后果信息，以及构造更容易正确使用的专家分工。单纯调启用阈值不足以达到92。对参数化路线，则关注统一接口目标是否更可表达、能否在共享驾驶参数中吸收行为并提高总体分数。</p>
+<div class="bottom-line"><strong>当前尚未达到92。</strong>已有专家能力足以提供研究空间，当前最好的普通选择只取得{{best_score}}。下一阶段需要证明的，是这些有效分支能否被新场景中的可见信息可靠识别，或被共享驾驶参数稳定吸收。</div>
+</section>
+
+<section id="evidence">
+<div class="section-head"><span class="index">附</span><h2>评价口径、完成范围与复核入口</h2></div>
+<details><summary>评价协议与数据身份</summary>
+<div class="table-wrap"><table><thead><tr><th class="left">项目</th><th class="left">本稿采用口径</th></tr></thead><tbody>
+<tr><td class="left">模型与任务</td><td class="left">ReCogDrive RL Base；NAVSIM当前开环PDMS，0–100，越高越好。闭环结果不在本稿已完成证据中。</td></tr>
+<tr><td class="left">配对筛选</td><td class="left">Base输出&lt;70；优化状态实际输出&gt;90。GT轨迹质量单列，不用GT轨迹高分替代优化状态重评分。</td></tr>
+<tr><td class="left">前两阶段划分</td><td class="left">TRAIN85,813／130会话；DEV10,026／16会话；CONF7,449／另16会话。完整TEST12,146／44会话。</td></tr>
+<tr><td class="left">第三阶段划分</td><td class="left">原DEV与CONF合并为TUNE17,475／32会话反复选型，不再称独立确认。各路线主权重／门槛在本轮TEST前冻结，竞争代表和关键控制也测试。</td></tr>
+<tr><td class="left">噪声与固定选择</td><td class="left">主成绩均S0–S4五噪声平均，同场景固定一个专家；不逐噪声换专家。噪声根seed20261008，按token与索引哈希；训练主seed20261026，第三阶段另做27／28独立配对训练。</td></tr>
+<tr><td class="left">原力度与增强力度</td><td class="left">同一八专家银行；请求修复量与限幅整体同时×1或×2。测试不再为每个专家搜索新的力度。</td></tr>
+<tr><td class="left">上限与部署</td><td class="left">专家库／完美纠正使用真实评分，属特权诊断；普通ROUTE先保存选择，再查询已实际生成的固定分支反馈，不把评分当输入。</td></tr>
+<tr><td class="left">统计与选择范围</td><td class="left">按采集会话重采样给区间，保留多重比较与独立训练种子边界。历史TEST已参与研究假设形成，本稿不称它从未被研究过；当前测试前冻结不等于整个自适应研究拥有全新基准。</td></tr>
+<tr><td class="left">唯一主目标</td><td class="left">总体平均PDMS；正常损伤、碰撞、越界、零分只作分解解释，不另设安全硬否决，也不限制只修原失败。</td></tr>
+</tbody></table></div>
+<p>“会话”指一次驾驶采集记录，避免把相邻场景或同场景五个噪声当成独立样本。当前最高配置的逐项会话区间为正，但在广泛比较后校正证据尚不足；三训练种子只覆盖特定LoRA＋候选配对，不代表所有路线均已重训验证。</p>
+</details>
+<details><summary>第三阶段逐研究问题的最终完成范围</summary>
+{{stage3_scope}}
+<p>32组正式三轮训练全部完成；{{phase3_views}}个完整TEST视图、{{phase3_train_views}}个主权重完整TRAIN视图均独立验收。主权重训练侧评价不代表每个检查点都全量重评：另对A20／A11第三轮各补一次完整TRAIN，保证上文同权重比较成立。</p>
+<p>6组一轮专家比较完成36个人群／门槛视图；侧输入置换完成48个诊断视图；132个分离特权诊断视图覆盖主权重及最高观察点。训练数、检查点数、门槛视图数及特权诊断数是不同口径，不能相加作为独立模型数量。六组续训不计入上述32组三轮训练。</p>
+</details>
+<details><summary>正式报告与结构化结果来源</summary>
+{{sources}}
+<p>前版证据保留于<code>1027-representation_research_briefing/sources/MANIFEST.json</code>；本次第三阶段完成版增量快照为<code>sources/phase3_final_v1/MANIFEST.json</code>，不覆盖原始截点。主数字见<code>analysis/REPORT_DATA.json</code>，198个正式测试视图见<code>analysis/phase3_completed_test.csv</code>。完整SHA256、原路径、截取时间及图像复用关系可据此复查。</p>
+<p>新的工作流与ROUTE图为本稿重新组织；原子空间图、局部蒸馏图和历史教师工作流复用旧综合报告。D48／R48散点保留原图字节，来源与人数、方差和配对条件未改变。原HTML、实验配置、运行器、共享队列和历史结果没有被本稿改写。</p>
+</details>
+</section>
+<footer class="footer">阶段性研究汇报 · 路由三阶段完成版 · 整理时间 {{captured_bj}}（北京时间）<br>正文优先呈现研究动机、方案、主要结果与判断；繁杂实验与复核口径置于折叠附录。所有数字来自已完成并验收的证据，本次仅更新综合报告。</footer>
+</main></div>
+<script>
+(()=>{const links=[...document.querySelectorAll('.side-toc nav a[href^="#"]')];const toggle=document.getElementById('toc-toggle');links.forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=800)toggle.checked=false;}));if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(visible.length){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+visible[0].target.id));}},{rootMargin:'-5% 0px -65% 0px',threshold:0});document.querySelectorAll('section[id]').forEach(s=>observer.observe(s));}})();
+</script>
+</body></html>

@@ -1,0 +1,67 @@
+{
+  "model": {
+    "label": "edge",
+    "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095"
+  },
+  "steps": 32,
+  "seed": 20261122,
+  "candidates": 1,
+  "scenes": [
+    {
+      "clip": "clipgt-01d503d4-449b-46fc-8d78-9085e70d3554",
+      "policy_start_us": null
+    }
+  ],
+  "driver_factory": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/alpa_factory.py",
+  "factory_sha": "9c7e1117f63d084a2a9d0a53ae02726ac1138584ceaab25eb363d6a0731345d9",
+  "weights": {
+    "model.safetensors": [
+      10604768600,
+      1797159764152717767
+    ]
+  },
+  "config_sha": "e6195b126ee5a7f7a471c6b02165958569b95bd3280c8bc9ce6a99fec13d527e",
+  "hood_banks": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/dsw/alpasim-00/cache/hood-banks",
+  "campaign": {
+    "model": "edge",
+    "ranks": 1,
+    "navigation": "recorded",
+    "configs": {
+      "controller-config.yaml": "c0a2b260700d5640e8743cc69635c6a76d1abdacf03e5569aaf2a33b7da1e8fb",
+      "driver-config.yaml": "8df4f971ce59903a92876749dbba8f47cd06244decfd865a45139043fbf07acb",
+      "eval-config.yaml": "5a0e258029dc93d1990f16f4dc9c08f3e57f30668b151ab11032cddb6d2d3f75",
+      "generated-network-config.yaml": "375e0bac6f2339494d624cd1e145459b58389524c0b38f37cf1a4761b85a7ce3",
+      "generated-user-config-0.yaml": "56c673b29581775b723cea779ea038d9a4d336a5356e90c4709ca6cbd44ec963"
+    },
+    "scenes": {
+      "clipgt-01d503d4-449b-46fc-8d78-9085e70d3554": {
+        "clip_id": "clipgt-01d503d4-449b-46fc-8d78-9085e70d3554",
+        "uuid": "4f6bf6bb-9696-43b9-a1bf-04e12ccad5cc",
+        "event_t0_us": "AUTO",
+        "revision": "ebbb8d5b433bcf072451a55e3d8b86c5ed7a9396",
+        "path": "sample_set/26.01_release/01d503d4-449b-46fc-8d78-9085e70d3554/01d503d4-449b-46fc-8d78-9085e70d3554.usdz",
+        "bytes": "2004837747",
+        "pointer_blob": "825f623699607bb4af055c738ddc6847238d1a53"
+      }
+    },
+    "hoods": {
+      "clipgt-01d503d4-449b-46fc-8d78-9085e70d3554": {
+        "rig_config_id": "transformed_carline_015_01d503d4-449b-46fc-8d78-9085e70d3554_dae974129388",
+        "camera_logical_ids": [
+          "camera_front_wide_120fov",
+          "camera_rear_left_70fov",
+          "camera_rear_right_70fov"
+        ]
+      }
+    },
+    "cases": [
+      {
+        "clip_id": "clipgt-01d503d4-449b-46fc-8d78-9085e70d3554",
+        "seed": 20261122
+      }
+    ],
+    "smoke_steps": 32
+  },
+  "scene_dir": "/mnt/data/alpasim/datasets/NuRec-26.01/all-usdzs",
+  "scene_list_sha": "70cc5ced32f8f143b0c485bd951b84265529d345af90ca6b2e712313a2082549"
+}

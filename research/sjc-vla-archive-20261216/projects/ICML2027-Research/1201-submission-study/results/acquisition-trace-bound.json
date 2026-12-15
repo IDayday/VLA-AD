@@ -1,0 +1,119 @@
+{
+  "source_receipt_sha256": "ec8ee41ba5200e64a608580b6c8ac94704ac3b52b33aefdae30fb6d05f1db4d0",
+  "scope": "single opened development scene, after the named static pruning; requires each remaining target receive a single full equal background rollout",
+  "distinct_required_backgrounds": 4,
+  "incompatibility_clique": [
+    {
+      "targets": [
+        [
+          "keep",
+          "hold"
+        ],
+        [
+          "accelerate",
+          "hold"
+        ]
+      ],
+      "maximum_center_difference_m": 7.168057644492907,
+      "first_sup_cm_step": 9
+    },
+    {
+      "targets": [
+        [
+          "keep",
+          "hold"
+        ],
+        [
+          "nuplan_log_future",
+          "hold"
+        ]
+      ],
+      "maximum_center_difference_m": 5.479052723490052,
+      "first_sup_cm_step": 10
+    },
+    {
+      "targets": [
+        [
+          "keep",
+          "hold"
+        ],
+        [
+          "nuplan_idm_initial",
+          "hold"
+        ]
+      ],
+      "maximum_center_difference_m": 5.094375740913656,
+      "first_sup_cm_step": 13
+    },
+    {
+      "targets": [
+        [
+          "accelerate",
+          "hold"
+        ],
+        [
+          "nuplan_log_future",
+          "hold"
+        ]
+      ],
+      "maximum_center_difference_m": 1.6890051325061832,
+      "first_sup_cm_step": 13
+    },
+    {
+      "targets": [
+        [
+          "accelerate",
+          "hold"
+        ],
+        [
+          "nuplan_idm_initial",
+          "hold"
+        ]
+      ],
+      "maximum_center_difference_m": 12.262433121646616,
+      "first_sup_cm_step": 10
+    },
+    {
+      "targets": [
+        [
+          "nuplan_log_future",
+          "hold"
+        ],
+        [
+          "nuplan_idm_initial",
+          "hold"
+        ]
+      ],
+      "maximum_center_difference_m": 10.57342835643361,
+      "first_sup_cm_step": 11
+    }
+  ],
+  "paid_anchors_across_action": 4,
+  "unsafe_cross_action_pairs": 12,
+  "unsafe_wrong_pairs": [
+    {
+      "source": [
+        "accelerate",
+        "hold"
+      ],
+      "target": [
+        "nuplan_idm_initial",
+        "hold"
+      ],
+      "native_pass_bit": 1,
+      "copied_background_pass_bit": 0
+    },
+    {
+      "source": [
+        "nuplan_log_future",
+        "hold"
+      ],
+      "target": [
+        "nuplan_idm_initial",
+        "hold"
+      ],
+      "native_pass_bit": 1,
+      "copied_background_pass_bit": 0
+    }
+  ]
+}

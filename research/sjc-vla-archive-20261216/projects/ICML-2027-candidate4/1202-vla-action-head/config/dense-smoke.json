@@ -1,0 +1,129 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "pack": "runtime/dense-pack-smoke",
+    "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt",
+    "steps": 4,
+    "batch": 8,
+    "lr": 0.00015,
+    "weight_decay": 0.015,
+    "seed": 270699,
+    "teacher_weight": 0.45,
+    "teacher_reg": 0.045,
+    "teacher_column": 2,
+    "pref_weight": 0.0,
+    "margin": 0.25,
+    "radius": 0.0,
+    "top_band": 0.1,
+    "tune_limit": 32
+  },
+  "trials": [
+    {
+      "name": "levels-m12-s1",
+      "objective": "levels",
+      "margin": 0.12,
+      "radius": 0.0,
+      "pref_weight": 0.059721034479684
+    },
+    {
+      "name": "levels-m25-s1",
+      "objective": "levels",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.09126501046634683
+    },
+    {
+      "name": "rank-levels-s1",
+      "objective": "rank_levels",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.09265886697623278
+    },
+    {
+      "name": "single-s1",
+      "objective": "single",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.07121535670322302
+    },
+    {
+      "name": "structured-s1",
+      "objective": "structured",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.07020634364837368
+    },
+    {
+      "name": "soft-reward-m4-s1",
+      "objective": "soft_reward",
+      "margin": 0.04,
+      "radius": 0.0,
+      "pref_weight": 0.27753737277494245
+    },
+    {
+      "name": "soft-reward-m25-s1",
+      "objective": "soft_reward",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.7618827354271093
+    },
+    {
+      "name": "soft-set-s1",
+      "objective": "soft_set",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.2494496667862329
+    },
+    {
+      "name": "winner-s1",
+      "objective": "winner",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.37484551277803285
+    },
+    {
+      "name": "closest-high-s1",
+      "objective": "closest_high",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.6441020568513579
+    },
+    {
+      "name": "center-s1",
+      "objective": "center",
+      "margin": 0.25,
+      "radius": 0.0,
+      "pref_weight": 0.3455189701906549
+    },
+    {
+      "name": "ball-r0-s1",
+      "objective": "ball",
+      "margin": 0.08,
+      "radius": 0.0,
+      "pref_weight": 0.06306392495536024
+    },
+    {
+      "name": "ball-r4-s1",
+      "objective": "ball",
+      "margin": 0.08,
+      "radius": 0.04,
+      "pref_weight": 0.046654342250165876
+    },
+    {
+      "name": "ball-r14-s1",
+      "objective": "ball",
+      "margin": 0.08,
+      "radius": 0.14,
+      "pref_weight": 0.0265493221440281
+    },
+    {
+      "name": "pure-distill-s1",
+      "objective": "distill",
+      "teacher_weight": 1.0
+    },
+    {
+      "name": "combined-distill-s1",
+      "objective": "distill"
+    }
+  ]
+}

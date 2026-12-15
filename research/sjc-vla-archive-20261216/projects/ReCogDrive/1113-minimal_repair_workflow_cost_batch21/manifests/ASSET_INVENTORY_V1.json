@@ -1,0 +1,360 @@
+{
+  "status": "PASS_B21_SOURCE_IDENTITIES_AND_DATA_COHORT_INVENTORY",
+  "time": "2026-11-13T12:27:01.950834+00:00",
+  "protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/PLAN.md",
+    "sha256": "9e3df22a9775f9015f84839248fe3019bbc127622a00822a6580fa3868443f26"
+  },
+  "baseline": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/resources/NEW_BASELINE.json",
+    "sha256": "9f751829ad085bbd0506e844b2cbaa8928b40da75d99dcc66b66ca75119dbbaa"
+  },
+  "method_spec": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/METHOD_SPEC.json",
+    "sha256": "8a6a3feed34c77ac61d4f04f4b862c55328c4f75ff86496227923e690a24bc16"
+  },
+  "data": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/resources/DATA.json",
+    "sha256": "11121d17514faf862f2098acc04c8d3d4adeef6d943e9a340bc322c213a0bb54"
+  },
+  "population_counts": {
+    "TRAIN": 85813,
+    "TUNE": 17475,
+    "TEST": 12146
+  },
+  "sessions_disjoint": true,
+  "declared_source_artifacts": {
+    "final_model": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/resources/FINAL_MODEL_V3.json",
+      "exists": true,
+      "declared_sha256": "6e45e7ffb282c130a23363aa4ae5c5ae0d9803949de35619a9cfd9a106dc9fa8"
+    },
+    "eight_models_acceptance": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/resources/WORKFLOW_ACCEPTANCE_V3.json",
+      "exists": true,
+      "declared_sha256": "b0dae505b9463048992840020152b7200ab73f99357bf0158871871386931af4"
+    },
+    "all_IL_scope": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/resources/ALL_IL_V2_ROUTE_SCOPE_AUDIT.json",
+      "exists": true,
+      "declared_sha256": "23779da687bcfe52981b9f9bac252582f009197d6a91f63f9b192df8d7724b5e"
+    },
+    "base_IL": {
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+      "exists": true,
+      "declared_sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+    },
+    "data_manifest": {
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/resources/DATA.json",
+      "exists": true,
+      "declared_sha256": "11121d17514faf862f2098acc04c8d3d4adeef6d943e9a340bc322c213a0bb54"
+    },
+    "GT_failure_cases": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/pairs/CASES.json",
+      "exists": true,
+      "declared_sha256": "e948b20ab38cea51b62c1a2bc0c0fcfccaf2070c36532aa2f87e16187187d9f4"
+    },
+    "GT_initial_acceptance": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/pairs/FULL_ACCEPTANCE.json",
+      "exists": true,
+      "declared_sha256": "a5aae3addccc1c8e9fd1d0a52eabfb02065840a881f0f02b7dafa37707d26ae8"
+    },
+    "GT_A64_acceptance": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/pair_strengthening/A64_WARM/ACCEPTANCE.json",
+      "exists": true,
+      "declared_sha256": "fd38b96ac27e77c9e67ff8921257e38ab67ff97715b9c6572c2ac743d3f02330"
+    },
+    "paired_data_manifest": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/expert_fitting/PAIRS.json",
+      "exists": true,
+      "declared_sha256": "241bebf2c3717079a65797967193f16b16e798feff5fb8873fdb9a935cb40408"
+    },
+    "paired_arrays": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/expert_fitting/v2/PAIRS.npz",
+      "exists": true,
+      "declared_sha256": "2715604320aa18ad5b8307033ac44acbfd3d06a2c547aa438e81c623e8e87f28"
+    },
+    "bank_fit_receipt": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/expert_fitting/K32/fold-1/COMPLETE.json",
+      "exists": true,
+      "declared_sha256": "6811c2f1d9508b49af6141fe5741630b60b38d28e4c16ccc322726d21d091a6f"
+    },
+    "bank_fit_pickle": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/expert_fitting/K32/fold-1/PROPOSALS.pkl",
+      "exists": true,
+      "declared_sha256": "01758039aa738e033391979f5d75cdd0311625f1b147dd523fb5417f89cbed26"
+    },
+    "bank_selection": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/library_search/v1/K32/BANK_SELECTION_CANONICAL.json",
+      "exists": true,
+      "declared_sha256": "31e203467d0998a827b3a027737ec9ce7d90b788ac7ed8668bb3b7bb8bc9dfaf"
+    },
+    "OOF_cases": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/library_search/v1/CASES.json",
+      "exists": true,
+      "declared_sha256": "880cb70641d0fea182859dd78ab81690eee3bf07ea80e4b595f69294718d5b6e"
+    },
+    "input_manifest": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/input_cache/COMPLETE.json",
+      "exists": true,
+      "declared_sha256": "6127bb8e2345c2c9479b8841e3727d1939ec87ba0ce85e160627b3ba8a5e7c4d"
+    },
+    "head_manifest": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/behavior_teacher/COMPLETE.json",
+      "exists": true,
+      "declared_sha256": "d32ea749acec43885ae633c883756ff6975e52dd3e6f3ef354abcbda79b90238"
+    },
+    "physical_case_manifest": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/CASES.json",
+      "exists": true,
+      "declared_sha256": "cf9d96c3da266ae2617eda30b4f8160ad580c48752e2854ba355a07ff2f6eb0e"
+    },
+    "actual_candidate_feedback": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/K32/merged/v1/L0/COMPLETE.json",
+      "exists": true,
+      "declared_sha256": "f19ef803b1df6733bf81f092a6c324635cbdad390cbb227377cf23e600ea64da"
+    },
+    "actual_A_teacher": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/K32/merged/v1/L0/TEACHER32.npz",
+      "exists": true,
+      "declared_sha256": "85312507b550881981d9885e061feffc05c78938765aa3dd76aa90f38f4d32b9"
+    },
+    "final_A_weights": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/workflow/runs/K32_MAIN_L1_S20261027/formal/epoch4/weights.pt",
+      "exists": true,
+      "declared_sha256": "115ea14a646636ce8109b7c2887582edf3c65609182ca44f16470fa3e452ac88"
+    },
+    "final_F_weights": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/workflow/scorers/K32_MAIN_L1_S20261027_R2/formal/epoch4/weights.pt",
+      "exists": true,
+      "declared_sha256": "10275c316fc7a4e522a661524988112c7eb1970b111585d7d0bbc415888eb41d"
+    },
+    "native_DrivoR": {
+      "path": "/mnt/yehr_workspace/DrivoR/model_weight/drivor_Nav1_25epochs.pth",
+      "exists": true,
+      "declared_sha256": "e1a678f201e4f1ab93d117caad42782cd7ead293bdced2b5f80212bc92426ae3"
+    },
+    "bank_numeric": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/FROZEN_BANK_NUMERIC.npz",
+      "exists": true,
+      "declared_sha256": "ae1f5c2d5cd8a7f4a20cd1a8dbdcdfd19cc0f0a4bb053c86ddb35e46df710129"
+    }
+  },
+  "paired_arrays": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/expert_fitting/v2/PAIRS.npz",
+    "sha256": "2715604320aa18ad5b8307033ac44acbfd3d06a2c547aa438e81c623e8e87f28"
+  },
+  "pair_numeric": {
+    "base": {
+      "shape": [
+        2386,
+        384
+      ],
+      "dtype": "float64",
+      "content_sha256": "f8866460c0e004bddae164afc7ab6b4a4378602075a45faa911dc0dfb0b3a402"
+    },
+    "teacher": {
+      "shape": [
+        2386,
+        384
+      ],
+      "dtype": "float64",
+      "content_sha256": "46c208edb87cb0060b1a8b425945aeae291ec9edf45666ebdaba357fbbfbe802"
+    },
+    "delta": {
+      "shape": [
+        2386,
+        384
+      ],
+      "dtype": "float64",
+      "content_sha256": "2edaf68dc0c885e03d77e3f704c413f0fd6d2e56e53b52844f1698bac7088c86"
+    },
+    "indices": {
+      "shape": [
+        2386
+      ],
+      "dtype": "int64",
+      "content_sha256": "06e46ef3d47a634db495913235cec4e4605a7812952261eed160b0d5b1f4761a"
+    }
+  },
+  "original_cluster_fit_identity": "79cc269387bb21ded5ccc6c786b65c31be76ad8f60241c3ffbaf222c8d9b1efb",
+  "original_seed_artifact_identity": "2715604320aa18ad5b8307033ac44acbfd3d06a2c547aa438e81c623e8e87f28",
+  "initial_pair_acceptance": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/pairs/FULL_ACCEPTANCE.json",
+    "sha256": "a5aae3addccc1c8e9fd1d0a52eabfb02065840a881f0f02b7dafa37707d26ae8"
+  },
+  "initial_acceptance_keys": [
+    "status",
+    "time",
+    "scenes",
+    "high_quality_S0",
+    "rows",
+    "all_TRAIN_only",
+    "all_caps_and_five_noise_transfer_scored",
+    "conditional_independent_replacements_not_joint_Oracle"
+  ],
+  "strengthening_acceptance": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/pair_strengthening/A64_WARM/ACCEPTANCE.json",
+    "sha256": "fd38b96ac27e77c9e67ff8921257e38ab67ff97715b9c6572c2ac743d3f02330"
+  },
+  "strengthening_keys": [
+    "status",
+    "time",
+    "attempted",
+    "new_qualified",
+    "initial_qualified_reused",
+    "total_qualified",
+    "approx_GPU_worker_hours",
+    "rows",
+    "selector_curriculum_waits_for_v1",
+    "conditional_counterfactual_not_deployable"
+  ],
+  "archived_sources": [
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/00_b13_pair_worker.py",
+      "sha256": "e4c369c9956ecba063d712ebb5ad9d49e6c57222d59c5561db9eda6121a2de61"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/01_b13_pool.py",
+      "sha256": "2eda65071f7e58b94930124b8244186a30f350e85688bde650dc2176ea0adf1d"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/02_b13_pair_strengthen.py",
+      "sha256": "04ac4b8238072b309890ce7040dda9c859f8a820380f91f6af2cbe9fb73dbb92"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/03_b13_pair_worker.py",
+      "sha256": "5e50a4d018d927cebc4624fb37bb597d1ac5a67721ffab19225c203795175090"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/04_b13_il_model.py",
+      "sha256": "9cd1075c9ca876d02042205195c4c4bce6ebc543e06119945828c3adf8d91ed6"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/05_b13_pair_prepare.py",
+      "sha256": "fe291e6323b61723f07d9cf55cc579c5ae5feb16d4633b82d71417b281f4cb86"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/06_b13_il_post_cache.py",
+      "sha256": "94c86425725532645d9fcc88fc4bb232b01b99c49f11e0dea719b06ee4aa6a26"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/07_b13_v2_metric.py",
+      "sha256": "7a66e878129000412175296d58c307dd6088c085d54af42e9d9d821b44d42152"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/08_b13_multiexpert.py",
+      "sha256": "8a10a910ca8b851ddcf0ab9a782d335cae6d2b30c65787782a7e3ecfc296b60c"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/09_b13_multi_bank.py",
+      "sha256": "9344465cadeb07be08843ac4cb57d6d399b1f8682c578635e5fb242a33b3d09b"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/10_b13_il_feedback.py",
+      "sha256": "7987119e7a68338211351e7853e4ab501e99a9906a2b8eb343de615311aab885"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/11_b13_il_feedback_merge.py",
+      "sha256": "3f8a52e68ee82910c67de23b2f063c7f5071c312c4b8287fea160cc1d7fd7da6"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/12_ol_l1_geometry_v1.py",
+      "sha256": "926d6a65d2006cb0ab266bece5e0cfa5c3baa380a92ac1bcb325d89091aa2b23"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/13_p2_u1_direction_experts_math_v2.py",
+      "sha256": "6e69dcf4604a8eb1b30940b613ecc6b73a6cf4fbe18d1b13f120f3f6475d2fa0"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/14_r2_counterfactual.py",
+      "sha256": "fd1319b120f441cd665a665daaa9c37e5837f2c46336ee585170d19494c645db"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/15_b10_driver_teacher.py",
+      "sha256": "22c7488dad23281c6721fd9a032fec2fdabc637d22c10b42d0c8887b9615cb54"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/16_b10_process_model.py",
+      "sha256": "11d11a75e8ee65c7a1942737ba0f7c5842f9f36f1407007815e556d074960593"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/17_b11_three_span_model.py",
+      "sha256": "2ef72afbde55a33cea3e5e3f4f39f8f43ab9091a5579f581ae5ce0a549ac215b"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/18_b8s2_model_v1.py",
+      "sha256": "6ead8c3ed2b1eede7b4c54cabe6d951fc130ec0f13cc7ed004f1d916987122cf"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/19_b13_common.py",
+      "sha256": "d8bbe108e80996b4c5212e2264c857542fa437559fa6fca20fb8a60fa2822701"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/20_b13_v1_core.py",
+      "sha256": "0702320b6f08ab32f6f7057808265a3631ee7e6ead65992843edb6bc7bc44d7b"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/21_b13_il_core.py",
+      "sha256": "0709d11ecb6d5c91264720f5784f116b81e6546b44d7d88969ef3599381060e7"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/22_b13_v1_train.py",
+      "sha256": "dda376dfd605d556e3bffe0a6088b41e2af757fcccd116e1fc9a182cf2e5a23f"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/23_b13_v1_prediction.py",
+      "sha256": "7d7f7c3e7530ba3e262a855a93dff87352abd6967d1e11f8cfbded86cff48f2a"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/24_b13_v2_policy_math.py",
+      "sha256": "0495ec920b4bad3734a566b14e79ffcb4e701dce23c9b1af67d8470584d0bdd3"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/25_b13_il_accept.py",
+      "sha256": "4852f1e34ba2386b6f67d308c3d4d1657d8211d91e3e69ccb846c891a3c14e0b"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/26_train_job.py",
+      "sha256": "05c8cb052d8e641300482f4474fdf38bc33be5ea5c7db1f391ee15e63dd81f98"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/27_score_ddp.py",
+      "sha256": "24dc9467f4c275186f0bfd4c5a482bf6c02fb9c6dad32ae8a01dd3595d1f971c"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/28_score_launch_v2.py",
+      "sha256": "eecefd3b39ddf61a0228c0d987c9ace2582f0a890b35a6701ebc8bbebee3ac35"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/29_runtime_perf.py",
+      "sha256": "3f7f19f7969fc719d2d1ddde9520b448231cda84e0bdfdf8cb105c983e2906af"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/30_affine_kv.py",
+      "sha256": "6ad538d1dc52438b6a87609c7fe05c6174c72bd161d32ce4ed4c295db0e112c2"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/31_performance_job.py",
+      "sha256": "3d7fb090d8fac82c7c92d337f3e1d5516c5a2f3c90828c6d5a6b3ebacce9e1f5"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/32_performance_parity.py",
+      "sha256": "9bb55e1abf21f5538d4916ad25b7685b074ec071b954c7db0d1fdfbf4ff42228"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/source/33_prepare_final_transfer.py",
+      "sha256": "e4270a0c85622fb1a0fa390a72542975876a7a98a85dc3391865fa071e8c56d7"
+    }
+  ],
+  "B19_all_seven_already_complete": {
+    "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/acceptance/STAGE2_COMPLETE.json",
+    "sha256": "4e1c36b532b10e87099af6c52a09de41f29729db3cde05eb5a7eeada2084162c"
+  },
+  "no_training_or_historical_A_F_reuse": true,
+  "no_new_GPU_computation": true,
+  "asset_audit_wall_seconds": 0.7647162960001879,
+  "asset_audit_CPU_seconds": 0.600068378,
+  "peak_RSS_KiB": 359900,
+  "not_a_completed_cost_or_model_reproduction": true
+}

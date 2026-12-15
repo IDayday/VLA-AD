@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "c4-e4-ensemble-hug-exploratory-full",
+  "group": "c4-vla1202-ensemble-hug-exploratory-full",
+  "priority": 5,
+  "submitted": "2026-12-05T20:20:54.501844+00:00",
+  "submitted_ns": 1796502054501858920,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlc1y655hnd6ohva",
+    "--",
+    "{python}",
+    "-Bu",
+    "src/edge_target_explore/ensemble_hug_exploratory_full.py",
+    "full"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 80,
+    "memory_gb": 345.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-bc-less-pull-hug-panel-pair",
+    "c4-e4-bc-score-permutation-hug-pair-full",
+    "c4-e4-bc-paired-offset-v1",
+    "c4-e4-bc-paired-offset-v2"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/ensemble-hug-exploratory-full/release.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_evening/hug.py": "8e2c8b653a31cc305f10b4fcbf5394c5eb9161b4219c38594bcd93a70bcdbb75",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/ensemble_hug_exploratory_full.py": "f79f41dde994b233034777eeffe4f71331bf92d18a30257e58fa3154ae327d6a",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/proposal_ensemble_actor.py": "d3993bcc5122ac1f32248e05b3374c8b2a6469af41d46da40053303c263b2caf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/ensemble_hug.py": "fcada4ff4bbdd98f2f46eb76f02ff32cdaf3a9789579f26c236edba0460c86d4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/anchor_hug.py": "aded885649ac09f4809e4be0730c8e50e1384a151f408d367ebe322e596e6a03",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_hugsim/actor.py": "3608f3fd0984f9e3dedd1115e5a941c89083549648b9ff35f2f4cb0465c41a8f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_hugsim/run.py": "692e2bc0bb8b7d156625548ab82e2ab9f7a0fd16cd863f6f931cd9e333985ef5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/edge-six-proposal-hug-exploratory-full.md": "e9c48747b5fee56727318d96e0d46650277dcfbf08174d00fb660ef885967762"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

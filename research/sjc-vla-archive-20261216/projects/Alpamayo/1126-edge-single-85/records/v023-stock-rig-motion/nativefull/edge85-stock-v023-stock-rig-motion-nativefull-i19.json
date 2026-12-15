@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "edge85-stock-v023-stock-rig-motion-nativefull-i19",
+  "group": "edge85-stock",
+  "priority": 10,
+  "submitted": "2026-11-26T10:26:14.712088+00:00",
+  "submitted_ns": 1795688774712102929,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_extension.py",
+    "infer",
+    "v023-stock-rig-motion",
+    "nativefull",
+    "19"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 512.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v023-stock-rig-motion/smoke.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_extension.py": "26c78977b123edfedc8f636ed2856e28e036d6a14de428d3a969bc51ad54689f",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_cohorts.py": "d9ded5361d85667bca56087ccae06b4f9ae160b795dbde742f5cd43c721ab6cd",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/MANIFEST.json": "f4cfd8f57a6566a9bd9ecb484abf2ab3931dae8b87643201b3abe025e5952a19",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/SELECTION-2.json": "86a85d2e436d9698bf5fc11a863809b41e7651e487c7693628c157d9d8acaee5",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v023-stock-rig-motion/CHECKPOINT.json": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py": "2ba11e302b70db905bd6a3f5ba672dead6d017bc929708fc2b512b302ac00dab",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_optics_branches.py": "71aea4cc8138898a94a9a1ba9ca77a11b06c14559f02d938e8cb2f92d74262f0",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/loc-19.json": "6fb8c57bda3e61cab935ca01598fdcd176bcfb96963c9a5ecf52b18a0db3d359",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/part-19.json": "18a333fd63118b38b033c8dfd018bc807a7c94c5b8ed730f2a638aef6aa0db9e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

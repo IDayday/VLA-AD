@@ -1,0 +1,28 @@
+{
+  "cases": {
+    "R-3": {
+      "status": "PASS",
+      "observations": "青白色配送机器人从右侧绿标路段横穿。接管附近前广角、前长焦和右侧可辨认同一车身，随后 Edge 左侧和左后拍到目标退出。晚刹在 1.7 秒进入外框接触时，右侧镜头看到目标贴近画面下边缘。Edge 与目标接触。早刹避开目标，但录制后车接触自车。晚刹接触后冲出原行驶线，部分路灯和路旁背景出现重建变形。",
+      "matched_original_edited": "work/phase2-nurec/dlc-validated/R-3/matched-original-edited.jpg",
+      "event_comparison": "work/phase2-nurec/dlc-validated/R-3/event-review.jpg",
+      "event_time_after_handover_s": 1.7,
+      "review_scope": "核对前后对照和三组六路回放中的目标、可见区、交会与跨视角。"
+    },
+    "R-4": {
+      "status": "PASS",
+      "observations": "浅色狗在斑马线上从右向左步行，前广角、前长焦的可见位置一致。Edge 后段由左侧接力看见，晚刹后左后看见目标离开。晚刹首次接触时，目标已进入前相机近场盲区，评分由同一个狗的对象外框与世界位姿计算。五相位在共同时刻没有跨镜头差异。早刹和 Edge 未接触狗，原生评分仍记录与原录制车辆的碰撞，后车过近时出现重建模糊。",
+      "matched_original_edited": "work/phase2-nurec/dlc-validated/R-4/matched-original-edited.jpg",
+      "event_comparison": "work/phase2-nurec/dlc-validated/R-4/event-review.jpg",
+      "event_time_after_handover_s": 3.1,
+      "review_scope": "核对前后对照和三组六路回放中的目标、可见区、交会与跨视角。"
+    },
+    "I-3": {
+      "status": "PASS",
+      "observations": "前广角和前长焦可见两辆三维事故车斜停，较近车遮住部分较远车，两车在各回合保持固定世界位姿。晚刹 2.2 秒首先接触较近车，前长焦近景与右侧边缘共同显示自车接近，后续接触第二辆车。早刹和 Edge 都停留在目标前方，近车仍留在前视。极近距离和晚刹越过事故点后，个别周车和侧景有重建拖影。",
+      "matched_original_edited": "work/phase2-nurec/dlc-validated/I-3/matched-original-edited.jpg",
+      "event_comparison": "work/phase2-nurec/dlc-validated/I-3/event-review.jpg",
+      "event_time_after_handover_s": 2.2,
+      "review_scope": "核对前后对照和三组六路回放中的目标、可见区、交会与跨视角。"
+    }
+  }
+}

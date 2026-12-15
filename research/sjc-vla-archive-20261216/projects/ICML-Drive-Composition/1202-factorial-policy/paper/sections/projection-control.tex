@@ -1,0 +1,9 @@
+\paragraph{Alter the checkpoint difference in pose space.}
+Let $d(u)=B(u)-A(u)$ in the current ego frame, after unwrapping heading. Since the checkpoints start at the same physical state, consider a correction with zero initial displacement and derivative that preserves the change in destination. Its cubic projection has the form
+\begin{equation}
+ (P d)(u) = u^2d(1)+u^2(1-u)\gamma,
+ \label{eq:proj}
+\end{equation}
+with $\gamma$ fitted to the interior waypoints by ordinary least squares separately for each coordinate. The resulting test policies are $A+Pd$ and $A+(I-P)d$. The former retains the terminal pose of $B$ and the latter that of $A$. $P$ is an idempotent linear map on the unwrapped coordinates. Its complement can include initial-speed discrepancies and structured curvature in addition to oscillations.
+
+We compare directly smoothing $B$ with the same degree, the true current body velocity and a backward-difference yaw rate, fitting $B$ with free initial twist, keeping just $u^2d(1)$, and averaging the two predictions. We also use fixed-endpoint three-point positional averaging and smoothing the interior segment speeds on the original arc, following the interventions described by \citet{zhu}. Appendix~\ref{app:details} gives their precise implementation. Direct smoothers can execute from $B$ alone. The mixed heads share a visual-language pass but require two action-head evaluations; none selects a trajectory using a simulator at decision time.

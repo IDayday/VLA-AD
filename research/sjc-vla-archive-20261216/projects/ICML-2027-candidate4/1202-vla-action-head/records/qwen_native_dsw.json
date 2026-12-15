@@ -1,0 +1,1911 @@
+{
+  "binding": {
+    "files": {
+      "config.json": {
+        "sha256": "91e765ca4a46e63b364b7e79f16bdb2b5d0e271684c566c03ae87d259c2d9ff8",
+        "size": 6091
+      },
+      "merges.txt": {
+        "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "size": 3353259
+      },
+      "model.safetensors": {
+        "sha256": "b9de4bf448f57485fdaa45c60b1eea8e41a4b6ae82ec0cee8855a1e0301caccc",
+        "size": 9078630512
+      },
+      "tokenizer.json": {
+        "sha256": "9825446f866dd1d1f6ab843f10af4014c168334d50d977f0afbd3ee304c4856a",
+        "size": 12807970
+      },
+      "tokenizer_config.json": {
+        "sha256": "28ed2feadb6891c10cd943b2b978f05ccca1f8b0093ec4e42809f43c7dc4a1a0",
+        "size": 13815
+      },
+      "vocab.json": {
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "size": 6722759
+      }
+    },
+    "manifest_sha256": "2bd17748ad6f443e36acf77ca49d6cb83ac2ae0b19f5c3ad55a5ca58491bdc21",
+    "observed_width_from_config": 2560,
+    "processor_source": {
+      "configuration_qwen_drive.py": "106ab3cd0eec8adac209321df36f13ab33d1f99f67ecdfc461367cc2f658d961",
+      "scene.py": "653519b847f2c1561352752277618a5b3625f24d67434ca0845d2a66c372e8d6"
+    },
+    "repo": "Qwen/Qwen-Drive-1.0-4B",
+    "revision": "28484089a7cc8c335cf5089fb0745cf7c49b6eaa"
+  },
+  "device": "PPU-ZW810E",
+  "full_attention_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "mode": "train-gpu",
+  "model_load_seconds": 5.951423852995504,
+  "released_mode": "direct_planning",
+  "rows": {
+    "TRAIN": [
+      {
+        "cache_payload_bytes": 142442496,
+        "cache_shape": [
+          1,
+          4347,
+          4,
+          256
+        ],
+        "camera_clock_source": "nuplan_log_database_absent",
+        "camera_optical_axis_yaw_deg": {
+          "CAM_F0": [
+            -0.1741472887735235,
+            -0.1741472887735235,
+            -0.1741472887735235,
+            -0.1741472887735235
+          ],
+          "CAM_L0": [
+            54.701305312759644,
+            54.701305312759644,
+            54.701305312759644,
+            54.701305312759644
+          ],
+          "CAM_R0": [
+            -54.89722857978957,
+            -54.89722857978957,
+            -54.89722857978957,
+            -54.89722857978957
+          ]
+        },
+        "capture_minus_anchor_us": null,
+        "capture_minus_slot_us": null,
+        "current_navigation": "right",
+        "decoded_dimensions": {
+          "CAM_F0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_L0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_R0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ]
+        },
+        "ego_history_max_offset_us": 0,
+        "ego_history_min_offset_us": -1500000,
+        "exact_anchor": true,
+        "exact_key_value_by_full_attention_layer": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "expert_anchor": [
+          602,
+          602,
+          602
+        ],
+        "gpu_prefill_and_transfer_seconds": 2.241982815990923,
+        "gpu_visual_seconds": 1.1838275146484376,
+        "history_recipe": "navsim_public_2hz",
+        "image_grid_thw": [
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ]
+        ],
+        "image_paths": {
+          "CAM_F0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_F0/7696242062565b03.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_F0/6925e2626afc57f2.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_F0/ca47664aac775e41.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_F0/8d443001870c5c69.jpg"
+          ],
+          "CAM_L0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_L0/68a6bfae91945b57.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_L0/9c7d0c400d6751e9.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_L0/b90a0ade085950f6.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_L0/bb6b5c379d665b99.jpg"
+          ],
+          "CAM_R0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_R0/89f4fc096cfd5144.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_R0/819bd8ba08a852d6.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_R0/da987ee944ae59e9.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.09.15.14.50.05_veh-28_00182_00253/CAM_R0/87aa76891dce5a23.jpg"
+          ]
+        },
+        "image_tokens": 4017,
+        "image_tokens_in_view_time_order": [
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880
+        ],
+        "input_close_assistant_tail": "assistant\n<|im_end|>\n",
+        "input_processor_seconds": 0.429384093004046,
+        "log": "2021.09.15.14.50.05_veh-28_00182_00253",
+        "observation_seconds": 0.007722428999841213,
+        "peak_allocated_bytes": 10443734016,
+        "peak_reserved_bytes": 10733223936,
+        "query": "f2774c3a15c9044ce161fc33e8e277f3",
+        "regular": true,
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_timestamp_offsets_us": [
+          -1500856,
+          -1000458,
+          -500088,
+          0
+        ],
+        "synthetic": false,
+        "text_and_control_tokens": 330,
+        "timestamp_offsets_us": [
+          -1500856,
+          -1000458,
+          -500088,
+          0
+        ],
+        "token": "3ea25217f9c05d5a",
+        "token_ids_sha256": "687626fc7e1b507d8904330cf8405402f2c000dc06e2ca52ba3f78332f031659",
+        "total_tokens": 4347
+      },
+      {
+        "cache_payload_bytes": 142475264,
+        "cache_shape": [
+          1,
+          4348,
+          4,
+          256
+        ],
+        "camera_clock_source": "/mnt/data/nuplan-full/full_root/splits/trainval/2021.06.14.14.25.15_veh-26_00597_00827.db",
+        "camera_optical_axis_yaw_deg": {
+          "CAM_F0": [
+            -0.3279975421950533,
+            -0.3279975421950533,
+            -0.3279975421950533,
+            -0.3279975421950533
+          ],
+          "CAM_L0": [
+            54.904703060921506,
+            54.904703060921506,
+            54.904703060921506,
+            54.904703060921506
+          ],
+          "CAM_R0": [
+            -54.2065755909601,
+            -54.2065755909601,
+            -54.2065755909601,
+            -54.2065755909601
+          ]
+        },
+        "capture_minus_anchor_us": {
+          "CAM_F0": [
+            -1468148,
+            -968135,
+            -468239,
+            31774
+          ],
+          "CAM_L0": [
+            -1475842,
+            -975858,
+            -475933,
+            24051
+          ],
+          "CAM_R0": [
+            -1460092,
+            -960108,
+            -460183,
+            39801
+          ]
+        },
+        "capture_minus_slot_us": {
+          "CAM_F0": [
+            28408,
+            29466,
+            30339,
+            31774
+          ],
+          "CAM_L0": [
+            20714,
+            21743,
+            22645,
+            24051
+          ],
+          "CAM_R0": [
+            36464,
+            37493,
+            38395,
+            39801
+          ]
+        },
+        "current_navigation": "straight",
+        "decoded_dimensions": {
+          "CAM_F0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_L0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_R0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ]
+        },
+        "ego_history_max_offset_us": 0,
+        "ego_history_min_offset_us": -1500000,
+        "exact_anchor": true,
+        "exact_key_value_by_full_attention_layer": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "expert_anchor": [
+          603,
+          603,
+          603
+        ],
+        "gpu_prefill_and_transfer_seconds": 0.8924012370116543,
+        "gpu_visual_seconds": 0.19321603393554687,
+        "history_recipe": "navsim_public_2hz",
+        "image_grid_thw": [
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ]
+        ],
+        "image_paths": {
+          "CAM_F0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_F0/55fc6e8c45a65571.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_F0/ae0a57a958af5f88.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_F0/489ec5612c765701.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_F0/bcf34c8701575267.jpg"
+          ],
+          "CAM_L0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_L0/da0b62e84cf25d90.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_L0/e4369125f8a258c9.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_L0/28cfa4c02bef51ec.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_L0/5a9f30e0c8a25dd9.jpg"
+          ],
+          "CAM_R0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_R0/fa530f6335b552cd.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_R0/cd8ae6b4b0455be7.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_R0/3a5b0dd6dae55b15.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.14.25.15_veh-26_00597_00827/CAM_R0/8f8027bef4a55022.jpg"
+          ]
+        },
+        "image_tokens": 4017,
+        "image_tokens_in_view_time_order": [
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880
+        ],
+        "input_close_assistant_tail": "assistant\n<|im_end|>\n",
+        "input_processor_seconds": 0.39413968299049884,
+        "log": "2021.06.14.14.25.15_veh-26_00597_00827",
+        "observation_seconds": 0.028185086994199082,
+        "peak_allocated_bytes": 10443810816,
+        "peak_reserved_bytes": 10997465088,
+        "query": "567faad880b3e1816c55f88d12f71ef9",
+        "regular": true,
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_timestamp_offsets_us": [
+          -1496556,
+          -997601,
+          -498578,
+          0
+        ],
+        "synthetic": false,
+        "text_and_control_tokens": 331,
+        "timestamp_offsets_us": [
+          -1496556,
+          -997601,
+          -498578,
+          0
+        ],
+        "token": "aae182a2cc7752bc",
+        "token_ids_sha256": "d72c5373383a89591e79019c2926350a3eb24d157e18271a3932fe0aaf55a94a",
+        "total_tokens": 4348
+      },
+      {
+        "cache_payload_bytes": 142409728,
+        "cache_shape": [
+          1,
+          4346,
+          4,
+          256
+        ],
+        "camera_clock_source": "/mnt/data/nuplan-full/full_root/splits/trainval/2021.07.16.18.49.56_veh-26_00833_03384.db",
+        "camera_optical_axis_yaw_deg": {
+          "CAM_F0": [
+            -0.3279975421950533,
+            -0.3279975421950533,
+            -0.3279975421950533,
+            -0.3279975421950533
+          ],
+          "CAM_L0": [
+            54.904703060921506,
+            54.904703060921506,
+            54.904703060921506,
+            54.904703060921506
+          ],
+          "CAM_R0": [
+            -54.2065755909601,
+            -54.2065755909601,
+            -54.2065755909601,
+            -54.2065755909601
+          ]
+        },
+        "capture_minus_anchor_us": {
+          "CAM_F0": [
+            -1499132,
+            -999236,
+            -499252,
+            673
+          ],
+          "CAM_L0": [
+            -1506881,
+            -1006957,
+            -506943,
+            -7048
+          ],
+          "CAM_R0": [
+            -1491128,
+            -991203,
+            -491219,
+            8706
+          ]
+        },
+        "capture_minus_slot_us": {
+          "CAM_F0": [
+            773,
+            711,
+            713,
+            673
+          ],
+          "CAM_L0": [
+            -6976,
+            -7010,
+            -6978,
+            -7048
+          ],
+          "CAM_R0": [
+            8777,
+            8744,
+            8746,
+            8706
+          ]
+        },
+        "current_navigation": "left",
+        "decoded_dimensions": {
+          "CAM_F0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_L0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_R0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ]
+        },
+        "ego_history_max_offset_us": 0,
+        "ego_history_min_offset_us": -1500000,
+        "exact_anchor": true,
+        "exact_key_value_by_full_attention_layer": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "expert_anchor": [
+          601,
+          601,
+          601
+        ],
+        "gpu_prefill_and_transfer_seconds": 0.8837905679829419,
+        "gpu_visual_seconds": 0.19306468200683594,
+        "history_recipe": "navsim_public_2hz",
+        "image_grid_thw": [
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ]
+        ],
+        "image_paths": {
+          "CAM_F0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_F0/b60a4e9fe9d350b4.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_F0/079f5ede174a5b35.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_F0/c4d7b966daf85660.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_F0/382642e117ee54cb.jpg"
+          ],
+          "CAM_L0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_L0/9063cff29489593e.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_L0/79ed4d8c1a135955.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_L0/f834ad7eef4c5945.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_L0/b8f72ee8c50258a4.jpg"
+          ],
+          "CAM_R0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_R0/a760f0a375f15222.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_R0/6c777e999ead568f.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_R0/569cc1d9143752f7.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.07.16.18.49.56_veh-26_00833_03384/CAM_R0/b298c959c95b5a00.jpg"
+          ]
+        },
+        "image_tokens": 4017,
+        "image_tokens_in_view_time_order": [
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880
+        ],
+        "input_close_assistant_tail": "assistant\n<|im_end|>\n",
+        "input_processor_seconds": 0.41049152199411765,
+        "log": "2021.07.16.18.49.56_veh-26_00833_03384",
+        "observation_seconds": 0.4356166349898558,
+        "peak_allocated_bytes": 10443657216,
+        "peak_reserved_bytes": 10997465088,
+        "query": "074543451d9dae436126cae35ed408dd",
+        "regular": true,
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_timestamp_offsets_us": [
+          -1499905,
+          -999947,
+          -499965,
+          0
+        ],
+        "synthetic": false,
+        "text_and_control_tokens": 329,
+        "timestamp_offsets_us": [
+          -1499905,
+          -999947,
+          -499965,
+          0
+        ],
+        "token": "02ac7b0f44fc5b2c",
+        "token_ids_sha256": "2839c47b4e59b1a7e4ad008a3ceaefc35feb2d3cce353ec1dcbc6cd6f0b1afbb",
+        "total_tokens": 4346
+      },
+      {
+        "cache_payload_bytes": 142442496,
+        "cache_shape": [
+          1,
+          4347,
+          4,
+          256
+        ],
+        "camera_clock_source": "/mnt/data/nuplan-full/full_root/splits/trainval/2021.06.14.18.33.41_veh-35_00898_01182.db",
+        "camera_optical_axis_yaw_deg": {
+          "CAM_F0": [
+            0.16468328712011313,
+            0.16468328712011313,
+            0.16468328712011313,
+            0.16468328712011313
+          ],
+          "CAM_L0": [
+            55.1745378751555,
+            55.1745378751555,
+            55.1745378751555,
+            55.1745378751555
+          ],
+          "CAM_R0": [
+            -55.45826614152975,
+            -55.45826614152975,
+            -55.45826614152975,
+            -55.45826614152975
+          ]
+        },
+        "capture_minus_anchor_us": {
+          "CAM_F0": [
+            -1513941,
+            -1013928,
+            -513564,
+            -13552
+          ],
+          "CAM_L0": [
+            -1521616,
+            -1021635,
+            -521244,
+            -21263
+          ],
+          "CAM_R0": [
+            -1505867,
+            -1005886,
+            -505495,
+            -5514
+          ]
+        },
+        "capture_minus_slot_us": {
+          "CAM_F0": [
+            -13371,
+            -13461,
+            -13296,
+            -13552
+          ],
+          "CAM_L0": [
+            -21046,
+            -21168,
+            -20976,
+            -21263
+          ],
+          "CAM_R0": [
+            -5297,
+            -5419,
+            -5227,
+            -5514
+          ]
+        },
+        "current_navigation": "left",
+        "decoded_dimensions": {
+          "CAM_F0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_L0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_R0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ]
+        },
+        "ego_history_max_offset_us": 0,
+        "ego_history_min_offset_us": -1500000,
+        "exact_anchor": true,
+        "exact_key_value_by_full_attention_layer": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "expert_anchor": [
+          602,
+          602,
+          602
+        ],
+        "gpu_prefill_and_transfer_seconds": 0.8630945780023467,
+        "gpu_visual_seconds": 0.1939815216064453,
+        "history_recipe": "navsim_public_2hz",
+        "image_grid_thw": [
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ]
+        ],
+        "image_paths": {
+          "CAM_F0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_F0/d2fcd69919a2572b.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_F0/57ee07d751e651a9.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_F0/04a0d57d6e2a573d.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_F0/d59e10e92366544f.jpg"
+          ],
+          "CAM_L0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_L0/f05ee310c939576a.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_L0/aaab4d97b5b25847.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_L0/670e037b5d015e80.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_L0/612c06486b2b52d3.jpg"
+          ],
+          "CAM_R0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_R0/2499a194df075970.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_R0/2bd5e6967be25d3b.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_R0/788afa2314ae549e.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.33.41_veh-35_00898_01182/CAM_R0/3b43f4d9c21f5b18.jpg"
+          ]
+        },
+        "image_tokens": 4017,
+        "image_tokens_in_view_time_order": [
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880
+        ],
+        "input_close_assistant_tail": "assistant\n<|im_end|>\n",
+        "input_processor_seconds": 0.4533382800000254,
+        "log": "2021.06.14.18.33.41_veh-35_00898_01182",
+        "observation_seconds": 0.036603827989893034,
+        "peak_allocated_bytes": 10443734016,
+        "peak_reserved_bytes": 10997465088,
+        "query": "78b97a53c12dd4bf5ad4830cb939808b",
+        "regular": true,
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_timestamp_offsets_us": [
+          -1500570,
+          -1000467,
+          -500268,
+          0
+        ],
+        "synthetic": false,
+        "text_and_control_tokens": 330,
+        "timestamp_offsets_us": [
+          -1500570,
+          -1000467,
+          -500268,
+          0
+        ],
+        "token": "20edfc7cfff95c12",
+        "token_ids_sha256": "a1d59f371c6fa21322a4883b18d125f422ee39f39ea7b646f58bf1e22a912c14",
+        "total_tokens": 4347
+      },
+      {
+        "cache_payload_bytes": 142475264,
+        "cache_shape": [
+          1,
+          4348,
+          4,
+          256
+        ],
+        "camera_clock_source": "/mnt/data/nuplan-full/full_root/splits/trainval/2021.06.14.18.42.45_veh-12_01762_02072.db",
+        "camera_optical_axis_yaw_deg": {
+          "CAM_F0": [
+            -0.27646085056717196,
+            -0.27646085056717196,
+            -0.27646085056717196,
+            -0.27646085056717196
+          ],
+          "CAM_L0": [
+            54.73996641201152,
+            54.73996641201152,
+            54.73996641201152,
+            54.73996641201152
+          ],
+          "CAM_R0": [
+            -55.24994066719294,
+            -55.24994066719294,
+            -55.24994066719294,
+            -55.24994066719294
+          ]
+        },
+        "capture_minus_anchor_us": {
+          "CAM_F0": [
+            -1512269,
+            -1012282,
+            -512353,
+            -12336
+          ],
+          "CAM_L0": [
+            -1519967,
+            -1019981,
+            -520084,
+            -20068
+          ],
+          "CAM_R0": [
+            -1504217,
+            -1004231,
+            -504334,
+            -4318
+          ]
+        },
+        "capture_minus_slot_us": {
+          "CAM_F0": [
+            -12684,
+            -12577,
+            -12487,
+            -12336
+          ],
+          "CAM_L0": [
+            -20382,
+            -20276,
+            -20218,
+            -20068
+          ],
+          "CAM_R0": [
+            -4632,
+            -4526,
+            -4468,
+            -4318
+          ]
+        },
+        "current_navigation": "straight",
+        "decoded_dimensions": {
+          "CAM_F0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_L0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_R0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ]
+        },
+        "ego_history_max_offset_us": 0,
+        "ego_history_min_offset_us": -1500000,
+        "exact_anchor": true,
+        "exact_key_value_by_full_attention_layer": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "expert_anchor": [
+          603,
+          603,
+          603
+        ],
+        "gpu_prefill_and_transfer_seconds": 0.8726835199922789,
+        "gpu_visual_seconds": 0.19180619812011718,
+        "history_recipe": "navsim_public_2hz",
+        "image_grid_thw": [
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ]
+        ],
+        "image_paths": {
+          "CAM_F0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_F0/1b44d68f332c5bc7.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_F0/addfa17300c553ea.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_F0/4bdee445186451a4.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_F0/e4ead7fd5fe35228.jpg"
+          ],
+          "CAM_L0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_L0/067b7f2646d65047.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_L0/9a70a1598fc25d3f.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_L0/42fbae79ffe15f12.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_L0/8a3a237042e75085.jpg"
+          ],
+          "CAM_R0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_R0/c5857f0f9b535a2a.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_R0/492485bec93c58e7.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_R0/01175c52da015772.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.06.14.18.42.45_veh-12_01762_02072/CAM_R0/d3d37a58685b5b51.jpg"
+          ]
+        },
+        "image_tokens": 4017,
+        "image_tokens_in_view_time_order": [
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880
+        ],
+        "input_close_assistant_tail": "assistant\n<|im_end|>\n",
+        "input_processor_seconds": 0.4108208499965258,
+        "log": "2021.06.14.18.42.45_veh-12_01762_02072",
+        "observation_seconds": 0.037277227005688474,
+        "peak_allocated_bytes": 10443810816,
+        "peak_reserved_bytes": 10997465088,
+        "query": "ed4e5e15e9457ec0dbc68e829e40d250",
+        "regular": true,
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_timestamp_offsets_us": [
+          -1499585,
+          -999705,
+          -499866,
+          0
+        ],
+        "synthetic": false,
+        "text_and_control_tokens": 331,
+        "timestamp_offsets_us": [
+          -1499585,
+          -999705,
+          -499866,
+          0
+        ],
+        "token": "23c13827b6f65431",
+        "token_ids_sha256": "a70d60591def9d926c3b0b88f8fabdc4d7e78c01f7a2da0dc115f62e652f8257",
+        "total_tokens": 4348
+      },
+      {
+        "cache_payload_bytes": 142508032,
+        "cache_shape": [
+          1,
+          4349,
+          4,
+          256
+        ],
+        "camera_clock_source": "/mnt/data/nuplan-full/full_root/splits/trainval/2021.10.11.08.31.07_veh-50_01184_01318.db",
+        "camera_optical_axis_yaw_deg": {
+          "CAM_F0": [
+            0.18993765726193673,
+            0.18993765726193673,
+            0.18993765726193673,
+            0.18993765726193673
+          ],
+          "CAM_L0": [
+            55.256411034698026,
+            55.256411034698026,
+            55.256411034698026,
+            55.256411034698026
+          ],
+          "CAM_R0": [
+            -55.30695993945943,
+            -55.30695993945943,
+            -55.30695993945943,
+            -55.30695993945943
+          ]
+        },
+        "capture_minus_anchor_us": {
+          "CAM_F0": [
+            -1512534,
+            -1012632,
+            -512642,
+            -12710
+          ],
+          "CAM_L0": [
+            -1520276,
+            -1020353,
+            -520372,
+            -20449
+          ],
+          "CAM_R0": [
+            -1504533,
+            -1004610,
+            -504629,
+            -4706
+          ]
+        },
+        "capture_minus_slot_us": {
+          "CAM_F0": [
+            -12014,
+            -12244,
+            -12421,
+            -12710
+          ],
+          "CAM_L0": [
+            -19756,
+            -19965,
+            -20151,
+            -20449
+          ],
+          "CAM_R0": [
+            -4013,
+            -4222,
+            -4408,
+            -4706
+          ]
+        },
+        "current_navigation": "straight",
+        "decoded_dimensions": {
+          "CAM_F0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_L0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "CAM_R0": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ]
+        },
+        "ego_history_max_offset_us": 0,
+        "ego_history_min_offset_us": -1500000,
+        "exact_anchor": true,
+        "exact_key_value_by_full_attention_layer": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "expert_anchor": [
+          604,
+          604,
+          604
+        ],
+        "gpu_prefill_and_transfer_seconds": 0.8832342230016366,
+        "gpu_visual_seconds": 0.19154812622070314,
+        "history_recipe": "navsim_public_2hz",
+        "image_grid_thw": [
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            18,
+            34
+          ],
+          [
+            1,
+            44,
+            80
+          ]
+        ],
+        "image_paths": {
+          "CAM_F0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_F0/d23fe47e12735e9d.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_F0/1a5307bf58845896.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_F0/63763c351f595b02.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_F0/3e417ce3fae354e8.jpg"
+          ],
+          "CAM_L0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_L0/0bbc44df19d85432.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_L0/8d8c114272fe5cb9.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_L0/48327f0970cb5aef.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_L0/31b728ce5e2b558f.jpg"
+          ],
+          "CAM_R0": [
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_R0/079788241c805217.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_R0/fb2b769a947f5e8b.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_R0/1e9fade6924856dc.jpg",
+            "/mnt/data/navsim/trainval_sensor_blobs/trainval/2021.10.11.08.31.07_veh-50_01184_01318/CAM_R0/0c18c462c2305795.jpg"
+          ]
+        },
+        "image_tokens": 4017,
+        "image_tokens_in_view_time_order": [
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880,
+          153,
+          153,
+          153,
+          880
+        ],
+        "input_close_assistant_tail": "assistant\n<|im_end|>\n",
+        "input_processor_seconds": 0.39617153897415847,
+        "log": "2021.10.11.08.31.07_veh-50_01184_01318",
+        "observation_seconds": 0.0108790609810967,
+        "peak_allocated_bytes": 10443889152,
+        "peak_reserved_bytes": 10997465088,
+        "query": "e86888a2c8ee677b85c8a0224ca4cd94",
+        "regular": true,
+        "selected_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_timestamp_offsets_us": [
+          -1500520,
+          -1000388,
+          -500221,
+          0
+        ],
+        "synthetic": false,
+        "text_and_control_tokens": 332,
+        "timestamp_offsets_us": [
+          -1500520,
+          -1000388,
+          -500221,
+          0
+        ],
+        "token": "1a91e46115cc5687",
+        "token_ids_sha256": "2c3d3f056c9c2dd5ba2283ba7bf20f0f79064afcd8b2b2e6d0aee66a1e7d2bd6",
+        "total_tokens": 4349
+      }
+    ]
+  },
+  "source_sha256": {
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/src/qwen_native.py": "c5809dac7f2c03ce9da257cb51e5b865f6a2411a72c47ed825767d4d32f8eda5",
+    "/mnt/workspace/Qwen-Drive/1125-qwen_drive_integration/code/policy.py": "f6bc481b5a8c36e52906060f7b1206d3b72133074047fdc9e7dd3b1ed01d6d10",
+    "/mnt/workspace/Qwen-Drive/1125-qwen_drive_integration/vendor/Qwen-Drive-1.0/src/qwen_drive/modeling_qwen_drive.py": "dd2dc3bad492f9f53030f66495b2159093d5565a040459fa5308ebe8c812a18c",
+    "/mnt/workspace/Qwen-Drive/1125-qwen_drive_integration/vendor/Qwen-Drive-1.0/src/qwen_drive/scene.py": "653519b847f2c1561352752277618a5b3625f24d67434ca0845d2a66c372e8d6",
+    "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/code/nav_input.py": "f82e779d4b568b17a58ff5c758ac97c6eac8767dd4215808e1ffc9231d7580ec",
+    "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/resources/nav-queries.json": "1c59f1842f9e9bd78da1ec1e4cc53c9d179c6b4350994332142543c26615b972"
+  },
+  "split_inputs": {
+    "NAVHARD": {
+      "count": 5912,
+      "full_token_lengths": {
+        "16": 450,
+        "17": 5462
+      },
+      "image_roots": [
+        "/mnt/data/navsim/navhard_two_stage/sensor_blobs",
+        "/mnt/data/navsim/test_sensor_blobs/test"
+      ],
+      "plan_sha256": "1e860c170237066f79f704f2bb29d186e0ea54739713c27aff22f21dcb245d4f",
+      "raw_metadata_paths": 2807
+    },
+    "TEST": {
+      "count": 12146,
+      "full_token_lengths": {
+        "16": 12146
+      },
+      "image_roots": [
+        "/mnt/data/navsim/test_sensor_blobs/test"
+      ],
+      "plan_sha256": "1c7365a9997fae5ca6aec7d52661cd7f9a233f6c125e92d3b8cf4e456dc78438",
+      "raw_metadata_paths": 136
+    },
+    "TRAIN": {
+      "count": 85813,
+      "full_token_lengths": {
+        "16": 85813
+      },
+      "image_roots": [
+        "/mnt/data/navsim/trainval_sensor_blobs/trainval"
+      ],
+      "plan_sha256": "082a0d2e25e3069390d0fde707bb10cf9babbc1266a55f8b328fb18dbe077a72",
+      "raw_metadata_paths": 1008
+    },
+    "TUNE": {
+      "count": 17475,
+      "full_token_lengths": {
+        "16": 17475
+      },
+      "image_roots": [
+        "/mnt/data/navsim/trainval_sensor_blobs/trainval"
+      ],
+      "plan_sha256": "b89ae669af4166c9d7ced99dd0fad93c0affcaecee35efffaf23f58d362de70e",
+      "raw_metadata_paths": 184
+    }
+  },
+  "timings": {
+    "estimated_cohort_rows": 121346,
+    "extrapolated_16_card_hours_at_90_and_70_percent": [
+      3.2811770378806058,
+      4.218656191560779
+    ],
+    "extrapolated_total_uncompressed_cache_bytes": 17286815252480,
+    "first_sample_excluded": "3ea25217f9c05d5a",
+    "max_allocated_bytes": 10443889152,
+    "max_reserved_bytes": 10997465088,
+    "seconds_p50_p90": {
+      "gpu_prefill_and_transfer_seconds": [
+        0.8832342230016366,
+        0.8889569694001693
+      ],
+      "gpu_visual_seconds": [
+        0.19306468200683594,
+        0.19367532653808592
+      ],
+      "input_processor_seconds": [
+        0.41049152199411765,
+        0.4363313079986256
+      ],
+      "measured_single_worker_e2e": [
+        1.3207815969944932,
+        1.5791539093770552
+      ],
+      "observation_seconds": [
+        0.036603827989893034,
+        0.2762808717961889
+      ]
+    },
+    "single_worker_imagesets_per_second": 0.7133962276231284,
+    "warm_samples": 5
+  },
+  "torch": "2.11.0",
+  "vlm_only_weight_count": 723
+}

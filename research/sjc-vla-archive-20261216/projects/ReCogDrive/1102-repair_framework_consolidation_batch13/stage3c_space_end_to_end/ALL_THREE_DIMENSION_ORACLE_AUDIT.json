@@ -1,0 +1,103 @@
+{
+  "status": "PASS_B13_D48_D64_FULL384_FULL_POPULATION_ORACLE_AUDIT",
+  "time": "2026-11-04T04:37:57.946968+00:00",
+  "rows": [
+    {
+      "space": "D48",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "Base_PDMS": 94.91631551485219,
+      "Oracle_PDMS": 97.22952345362991,
+      "Oracle_delta": 2.313207938777712,
+      "forced_mean_expert_delta": -3.6140607132076457
+    },
+    {
+      "space": "D48",
+      "population": "TUNE",
+      "scenes": 17475,
+      "Base_PDMS": 94.69546521116564,
+      "Oracle_PDMS": 97.27105865004425,
+      "Oracle_delta": 2.575593438878616,
+      "forced_mean_expert_delta": -3.5365534504624034
+    },
+    {
+      "space": "D48",
+      "population": "TEST",
+      "scenes": 12146,
+      "Base_PDMS": 90.4793124745457,
+      "Oracle_PDMS": 95.86499134972745,
+      "Oracle_delta": 5.385678875181751,
+      "forced_mean_expert_delta": -4.24567080334937
+    },
+    {
+      "space": "D64",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "Base_PDMS": 94.91631551485219,
+      "Oracle_PDMS": 97.19761825271938,
+      "Oracle_delta": 2.281302737867181,
+      "forced_mean_expert_delta": -3.300657646430748
+    },
+    {
+      "space": "D64",
+      "population": "TUNE",
+      "scenes": 17475,
+      "Base_PDMS": 94.69546521116564,
+      "Oracle_PDMS": 97.2106939579961,
+      "Oracle_delta": 2.5152287468304544,
+      "forced_mean_expert_delta": -3.2754391647654506
+    },
+    {
+      "space": "D64",
+      "population": "TEST",
+      "scenes": 12146,
+      "Base_PDMS": 90.4793124745457,
+      "Oracle_PDMS": 95.73847342541946,
+      "Oracle_delta": 5.259160950873764,
+      "forced_mean_expert_delta": -3.807997396937373
+    },
+    {
+      "space": "FULL384",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "Base_PDMS": 94.91631551485219,
+      "Oracle_PDMS": 97.23857305123948,
+      "Oracle_delta": 2.3222575363872755,
+      "forced_mean_expert_delta": -3.5185961611279004
+    },
+    {
+      "space": "FULL384",
+      "population": "TUNE",
+      "scenes": 17475,
+      "Base_PDMS": 94.69546521116564,
+      "Oracle_PDMS": 97.2622944888456,
+      "Oracle_delta": 2.566829277679967,
+      "forced_mean_expert_delta": -3.456592821744105
+    },
+    {
+      "space": "FULL384",
+      "population": "TEST",
+      "scenes": 12146,
+      "Base_PDMS": 90.4793124745457,
+      "Oracle_PDMS": 95.98171251538517,
+      "Oracle_delta": 5.502400040839458,
+      "forced_mean_expert_delta": -3.983211933454157
+    }
+  ],
+  "source_receipts": [
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_ablations/end_to_end/feedback/E1_DIRECTION_MATCHED/merged/COMPLETE.json",
+      "sha256": "1ec6d3ad89fb862906b26ab9077580220a32881491089c0e78d4ac980e3c2033"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end/feedback/SPACE_D64/merged/COMPLETE.json",
+      "sha256": "b1861535f14afe9442ac3d45b526a528a45e2d74c3a7e794cb94cd98464720a8"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end/feedback/SPACE_FULL384/merged/COMPLETE.json",
+      "sha256": "34be8690283b71e645c457c0ed21f515d8bf060b5bdc5c9f0caf2ce5f71d2c58"
+    }
+  ],
+  "same_pair_count": 1807,
+  "no_ordinary_models_in_this_receipt": true
+}

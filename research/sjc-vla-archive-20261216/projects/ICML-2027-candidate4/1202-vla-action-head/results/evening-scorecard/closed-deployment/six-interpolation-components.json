@@ -1,0 +1,240 @@
+{
+  "estimand": "B one-third minus same six chosen slots averaged with zero interpolation",
+  "scenes": 12146,
+  "recordings": 44,
+  "bootstrap": 10000,
+  "seed": 271674,
+  "actions": {
+    "v1": {
+      "interpolated": "bc533a242292f7d7e131d7bcb80e206bd69bd9eecc6350e4226e5389a5be5412",
+      "hard": "d72ae4c569fcb9ed6a71bcf595d461ed9045791941c8994f42c4e12ae70f3a51"
+    },
+    "v2": {
+      "interpolated": "bc533a242292f7d7e131d7bcb80e206bd69bd9eecc6350e4226e5389a5be5412",
+      "hard": "d72ae4c569fcb9ed6a71bcf595d461ed9045791941c8994f42c4e12ae70f3a51"
+    }
+  },
+  "caution": "Component differences use their observed valid cases; nonlinear aggregate scores are measured directly.",
+  "protocols": {
+    "v1": {
+      "comfort": {
+        "n": 12146,
+        "interpolated": 100.0,
+        "hard": 100.0,
+        "delta_points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "strictly_improved": 0,
+        "strictly_worsened": 0
+      },
+      "drivable_area_compliance": {
+        "n": 12146,
+        "interpolated": 98.96262143915693,
+        "hard": 99.11081837642021,
+        "delta_points": -0.14819693726329655,
+        "ci95": [
+          -0.250058536883809,
+          -0.04049626836330554
+        ],
+        "strictly_improved": 23,
+        "strictly_worsened": 41
+      },
+      "driving_direction_compliance": {
+        "n": 12146,
+        "interpolated": 98.7856084307591,
+        "hard": 98.77325868598716,
+        "delta_points": 0.01234974477194138,
+        "ci95": [
+          -0.07058159308041076,
+          0.09076197310601623
+        ],
+        "strictly_improved": 29,
+        "strictly_worsened": 26
+      },
+      "ego_progress": {
+        "n": 12146,
+        "interpolated": 87.65058028337278,
+        "hard": 88.58288024513979,
+        "delta_points": -0.932299961767,
+        "ci95": [
+          -1.5327334027573671,
+          -0.3706573195053802
+        ],
+        "strictly_improved": 3148,
+        "strictly_worsened": 5062
+      },
+      "no_at_fault_collisions": {
+        "n": 12146,
+        "interpolated": 99.53894286184752,
+        "hard": 99.59245842252594,
+        "delta_points": -0.05351556067841265,
+        "ci95": [
+          -0.15993550672491638,
+          0.02755674739116202
+        ],
+        "strictly_improved": 10,
+        "strictly_worsened": 17
+      },
+      "score": {
+        "n": 12146,
+        "interpolated": 93.41191771477301,
+        "hard": 93.86103970658569,
+        "delta_points": -0.44912199181267165,
+        "ci95": [
+          -0.6941720205909357,
+          -0.20725713416328373
+        ],
+        "strictly_improved": 3176,
+        "strictly_worsened": 5096
+      },
+      "time_to_collision_within_bound": {
+        "n": 12146,
+        "interpolated": 98.16400461057138,
+        "hard": 98.09813930512102,
+        "delta_points": 0.06586530545035403,
+        "ci95": [
+          -0.1698903876705017,
+          0.2939382323036222
+        ],
+        "strictly_improved": 79,
+        "strictly_worsened": 71
+      }
+    },
+    "v2": {
+      "drivable_area_compliance": {
+        "n": 12146,
+        "interpolated": 98.96262143915693,
+        "hard": 99.11081837642021,
+        "delta_points": -0.14819693726329655,
+        "ci95": [
+          -0.250058536883809,
+          -0.04049626836330554
+        ],
+        "strictly_improved": 23,
+        "strictly_worsened": 41
+      },
+      "driving_direction_compliance": {
+        "n": 12146,
+        "interpolated": 99.75712168615182,
+        "hard": 99.71595587024534,
+        "delta_points": 0.04116581590647127,
+        "ci95": [
+          -0.007154139340058143,
+          0.09474851171078502
+        ],
+        "strictly_improved": 15,
+        "strictly_worsened": 6
+      },
+      "ego_progress": {
+        "n": 12146,
+        "interpolated": 89.39628029641995,
+        "hard": 90.12286531011394,
+        "delta_points": -0.7265850136939769,
+        "ci95": [
+          -1.3098718533735443,
+          -0.18558007330270676
+        ],
+        "strictly_improved": 3056,
+        "strictly_worsened": 4846
+      },
+      "history_comfort": {
+        "n": 12146,
+        "interpolated": 98.32866787419727,
+        "hard": 98.25456940556562,
+        "delta_points": 0.07409846863164828,
+        "ci95": [
+          0.0,
+          0.14402674217454595
+        ],
+        "strictly_improved": 11,
+        "strictly_worsened": 2
+      },
+      "lane_keeping": {
+        "n": 12146,
+        "interpolated": 97.14309237609089,
+        "hard": 96.43504034249959,
+        "delta_points": 0.7080520335913058,
+        "ci95": [
+          0.4733482666191709,
+          0.9388019946410422
+        ],
+        "strictly_improved": 110,
+        "strictly_worsened": 24
+      },
+      "no_at_fault_collisions": {
+        "n": 12146,
+        "interpolated": 99.53894286184752,
+        "hard": 99.59245842252594,
+        "delta_points": -0.05351556067841265,
+        "ci95": [
+          -0.15993550672491638,
+          0.02755674739116202
+        ],
+        "strictly_improved": 10,
+        "strictly_worsened": 17
+      },
+      "pdm_score": {
+        "n": 12146,
+        "interpolated": 89.57190319910393,
+        "hard": 89.84110038404756,
+        "delta_points": -0.2691971849436244,
+        "ci95": [
+          -0.4868979611047955,
+          -0.05173035946627318
+        ],
+        "strictly_improved": 3116,
+        "strictly_worsened": 4809
+      },
+      "score": {
+        "n": 12146,
+        "interpolated": 92.96121286766281,
+        "hard": 92.98238536224376,
+        "delta_points": -0.021172494580924895,
+        "ci95": [
+          -0.21113954460843695,
+          0.1779551083481374
+        ],
+        "strictly_improved": 3283,
+        "strictly_worsened": 4717
+      },
+      "time_to_collision_within_bound": {
+        "n": 12146,
+        "interpolated": 99.17668368187057,
+        "hard": 99.27548164004611,
+        "delta_points": -0.09879795817553104,
+        "ci95": [
+          -0.27668745417664387,
+          0.05617645917106771
+        ],
+        "strictly_improved": 17,
+        "strictly_worsened": 29
+      },
+      "traffic_light_compliance": {
+        "n": 12146,
+        "interpolated": 99.73653877819858,
+        "hard": 99.67890663592952,
+        "delta_points": 0.05763214226905977,
+        "ci95": [
+          0.014199377045933981,
+          0.12119983465414802
+        ],
+        "strictly_improved": 7,
+        "strictly_worsened": 0
+      },
+      "two_frame_extended_comfort": {
+        "n": 10040,
+        "interpolated": 89.57171314741036,
+        "hard": 87.39043824701194,
+        "delta_points": 2.181274900398406,
+        "ci95": [
+          1.4128810268543137,
+          2.908952803328308
+        ],
+        "strictly_improved": 273,
+        "strictly_worsened": 54
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<details><summary>从相邻决策学习时序校正，和保守制动约束</summary>
+<p>用 17,475 个 TUNE 场景的 RL 输出拟合一个随平均速度变化的时间偏差，比较相邻两次规划对同一未来半秒的速度要求，移除反复出现的部分。该方法不需要在测试时读取上一帧。相对原 RL，NAVTEST ePDMS 提高 4.44 分，NAVHARD 提高 3.10 分；与按单条轨迹拟合的三次时钟相比，NAVTEST 低 0.65 分。用全部计划直接拟合而不做相邻配对，也能取得接近的效果。</p>
+<p>另一个尝试让系统在模型明确说减速、刹车或让行时，任何离散时刻都不比原计划行得更远。它在 TUNE 中触发 7,600/17,475 次，整体 ePDMS 比直接改时钟低 2.15 分，碰撞评分没有改善；NAVHARD 低 0.58 分，还有 7 个观测的无自车责任碰撞分项降低。未把该约束纳入主方法。</p>
+<p><a href="../../../1202-factorial-policy/results/calibration/open-loop-summary.json">校准全量结果</a> · <a href="../../../1202-factorial-policy/results/yield-clock/yield-v2-navhard/acceptance.json">语言约束两阶段复核</a></p></details>
+<details><summary>有整位姿自由拟合时，如何选择时钟策略</summary><p>Qwen 上，相对自由初始状态的整位姿三次拟合，实测速时钟的 NAVTEST ePDMS 差为 +0.030 [−0.096, 0.157]，NAVHARD 为 +0.138 [−0.299, 0.562]。在 1,081 个转弯观测上，时钟相对自由位姿的逐场景跟踪路径偏差中位数少 0.098 [0.092, 0.103] 米。原图 ReCogDrive 的排序不同：自由位姿相对实测速时钟的 ePDMS 高 1.217 [0.920, 1.493] 分，跟踪 jerk 为 0.772 对 0.920 m/s³，转弯的路径偏差也较小。若设计要求每个提交点都落在原参考路线上，自由初速和实测速两种时钟均满足该几何约束。<a href="../../../1202-factorial-policy/results/paired-choices/summary.json">全分项、配对区间和轨迹来源</a></p></details>

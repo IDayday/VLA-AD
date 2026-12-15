@@ -1,0 +1,2200 @@
+{
+  "binding": {
+    "input_manifest_sha256": "c3dfc8ffd8ec2295d4133747f7970cf7b4a1d9206663c58d256fae9295bb6675",
+    "code_sha256": "a40e6ed28a9f44043d03abd32b84ca5533f14c484836a5a1cffa85343c060da5",
+    "split": "confirmation",
+    "expected_cohort": 57,
+    "selected_cases": 57,
+    "workers": 4,
+    "anonymous_case_ids": [
+      "case-001",
+      "case-002",
+      "case-003",
+      "case-004",
+      "case-005",
+      "case-007",
+      "case-008",
+      "case-009",
+      "case-010",
+      "case-011",
+      "case-012",
+      "case-013",
+      "case-015",
+      "case-016",
+      "case-018",
+      "case-019",
+      "case-020",
+      "case-022",
+      "case-023",
+      "case-025",
+      "case-026",
+      "case-027",
+      "case-028",
+      "case-029",
+      "case-030",
+      "case-032",
+      "case-034",
+      "case-035",
+      "case-037",
+      "case-038",
+      "case-039",
+      "case-040",
+      "case-041",
+      "case-044",
+      "case-045",
+      "case-046",
+      "case-047",
+      "case-048",
+      "case-050",
+      "case-051",
+      "case-052",
+      "case-053",
+      "case-054",
+      "case-055",
+      "case-056",
+      "case-057",
+      "case-058",
+      "case-060",
+      "case-062",
+      "case-063",
+      "case-064",
+      "case-065",
+      "case-066",
+      "case-067",
+      "case-068",
+      "case-069",
+      "case-071"
+    ],
+    "sat_samples_per_cell": 12,
+    "public_dimensions_only": true,
+    "gap_m": [
+      0,
+      100
+    ],
+    "background_prior": 0.5,
+    "clipped_guard_m": 0.001,
+    "wall_s": 8.478148383001098
+  },
+  "all": {
+    "cases": 57,
+    "recordings": 38,
+    "targets": 2736,
+    "native_failures": 964,
+    "effective_columns": {
+      "n": 57,
+      "total": 456,
+      "mean": 8,
+      "median": 8,
+      "max": 8,
+      "min": 8
+    },
+    "nominal": {
+      "compatible": 57,
+      "incompatible_cases": [],
+      "methods": {
+        "dedicated": {
+          "calls": {
+            "n": 57,
+            "total": 728,
+            "mean": 12.771929824561404,
+            "median": 14,
+            "max": 14,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.055799458001274616,
+            "mean": 0.0009789378596714844,
+            "median": 0.0010041030000138562,
+            "max": 0.0012121189993195003,
+            "min": 0.0006891640005051158
+          },
+          "stages": {
+            "easiest": 456,
+            "shared_bisection": 272
+          }
+        },
+        "independent_bisection": {
+          "calls": {
+            "n": 57,
+            "total": 1198,
+            "mean": 21.017543859649123,
+            "median": 24,
+            "max": 24,
+            "min": 16
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.03380168499643332,
+            "mean": 0.0005930120174812863,
+            "median": 0.0005737459996453254,
+            "max": 0.0008235980003519217,
+            "min": 0.0004749809995701071
+          },
+          "stages": {
+            "one_column_rank_bisection": 1198
+          }
+        },
+        "local_bayes": {
+          "calls": {
+            "n": 57,
+            "total": 1174,
+            "mean": 20.596491228070175,
+            "median": 16,
+            "max": 40,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.28013724900119996,
+            "mean": 0.0049146885789684205,
+            "median": 0.004585181000948069,
+            "max": 0.021750485999291413,
+            "min": 0.00394830400000501
+          },
+          "stages": {
+            "local_bayes": 1174
+          }
+        },
+        "shared_gbs": {
+          "calls": {
+            "n": 57,
+            "total": 598,
+            "mean": 10.491228070175438,
+            "median": 9,
+            "max": 16,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.09768478099431377,
+            "mean": 0.0017137680876195397,
+            "median": 0.0016453820007882314,
+            "max": 0.0026740190005511977,
+            "min": 0.0011479690001579002
+          },
+          "stages": {
+            "gbs": 598
+          }
+        }
+      },
+      "minimum_full_joint": {
+        "n": 57,
+        "total": 478,
+        "mean": 8.385964912280702,
+        "median": 8,
+        "max": 9,
+        "min": 7
+      },
+      "minimum_full_local": {
+        "n": 57,
+        "total": 607,
+        "mean": 10.649122807017545,
+        "median": 8,
+        "max": 16,
+        "min": 8
+      },
+      "minimum_winner_joint": {
+        "n": 57,
+        "total": 160,
+        "mean": 2.807017543859649,
+        "median": 3,
+        "max": 8,
+        "min": 1
+      },
+      "minimum_winner_local": {
+        "n": 57,
+        "total": 244,
+        "mean": 4.280701754385965,
+        "median": 3,
+        "max": 8,
+        "min": 1
+      },
+      "minimum_certificate_s": {
+        "n": 57,
+        "total": 2.641415493999375,
+        "mean": 0.04634062270174342,
+        "median": 0.02257080299932568,
+        "max": 0.3439066150003782,
+        "min": 0.020071387001735275
+      },
+      "comparisons": {
+        "dedicated_over_independent_bisection": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.39232053422370616,
+            "interval95": [
+              0.35852330630003904,
+              0.42346977427334564
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.37492909812819053,
+            "interval95": [
+              0.32293652554110225,
+              0.4222085225334832
+            ]
+          },
+          "faster": 57,
+          "slower": 0,
+          "tied": 0
+        },
+        "dedicated_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.37989778534923335,
+            "interval95": [
+              0.3151830423533726,
+              0.4333873001235342
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.3962470894398027,
+            "interval95": [
+              0.3102398035722657,
+              0.46583236283430124
+            ]
+          },
+          "faster": 49,
+          "slower": 0,
+          "tied": 8
+        },
+        "dedicated_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.21739130434782616,
+            "interval95": [
+              -0.2769230769230768,
+              -0.16071352258852276
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.2148270635248728,
+            "interval95": [
+              -0.3037757594341773,
+              -0.13238805678095147
+            ]
+          },
+          "faster": 8,
+          "slower": 39,
+          "tied": 10
+        },
+        "independent_bisection_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.020442930153321992,
+            "interval95": [
+              -0.11585451333485308,
+              0.05568464477977237
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.034104917134639035,
+            "interval95": [
+              -0.09337615237224368,
+              0.13316031325116268
+            ]
+          },
+          "faster": 19,
+          "slower": 20,
+          "tied": 18
+        },
+        "independent_bisection_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -1.0033444816053514,
+            "interval95": [
+              -1.0915377531371802,
+              -0.9176276771004943
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.9435028248587571,
+            "interval95": [
+              -1.0734634851771512,
+              -0.8252828198788104
+            ]
+          },
+          "faster": 0,
+          "slower": 57,
+          "tied": 0
+        },
+        "local_bayes_over_independent_bisection": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.02003338898163609,
+            "interval95": [
+              -0.05896827206454271,
+              0.10382582310459396
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.035309132161088996,
+            "interval95": [
+              -0.15361584770905046,
+              0.08540167237868637
+            ]
+          },
+          "faster": 20,
+          "slower": 19,
+          "tied": 18
+        },
+        "local_bayes_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.9632107023411371,
+            "interval95": [
+              -1.0996922359173478,
+              -0.8181778793130615
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -1.012126222957145,
+            "interval95": [
+              -1.1966094616942518,
+              -0.8233179648896143
+            ]
+          },
+          "faster": 1,
+          "slower": 48,
+          "tied": 8
+        },
+        "shared_gbs_over_independent_bisection": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.5008347245409015,
+            "interval95": [
+              0.4785223367697594,
+              0.5218828832979518
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.48546511627906985,
+            "interval95": [
+              0.4521396963127066,
+              0.5177151625052308
+            ]
+          },
+          "faster": 57,
+          "slower": 0,
+          "tied": 0
+        },
+        "shared_gbs_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.4906303236797275,
+            "interval95": [
+              0.4499988083889418,
+              0.5237397257468459
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.5030132858512533,
+            "interval95": [
+              0.45154930772647417,
+              0.5447529396936477
+            ]
+          },
+          "faster": 48,
+          "slower": 1,
+          "tied": 8
+        }
+      }
+    },
+    "millimetre_guard": {
+      "compatible": 57,
+      "incompatible_cases": [],
+      "methods": {
+        "local_bayes": {
+          "calls": {
+            "n": 57,
+            "total": 1182,
+            "mean": 20.736842105263158,
+            "median": 16,
+            "max": 40,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.268712228993536,
+            "mean": 0.004714249631465543,
+            "median": 0.004624055000022054,
+            "max": 0.005537058999834699,
+            "min": 0.0042732870006148005
+          },
+          "stages": {
+            "local_bayes": 1182
+          }
+        },
+        "shared_gbs": {
+          "calls": {
+            "n": 57,
+            "total": 609,
+            "mean": 10.68421052631579,
+            "median": 9,
+            "max": 16,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.13109787599933043,
+            "mean": 0.0022999627368303585,
+            "median": 0.0023201540006994037,
+            "max": 0.0029823479999322444,
+            "min": 0.001735137000650866
+          },
+          "stages": {
+            "gbs": 609
+          }
+        }
+      },
+      "minimum_full_joint": {
+        "n": 57,
+        "total": 488,
+        "mean": 8.56140350877193,
+        "median": 8,
+        "max": 12,
+        "min": 7
+      },
+      "minimum_full_local": {
+        "n": 57,
+        "total": 615,
+        "mean": 10.789473684210526,
+        "median": 8,
+        "max": 16,
+        "min": 8
+      },
+      "minimum_winner_joint": {
+        "n": 57,
+        "total": 168,
+        "mean": 2.9473684210526314,
+        "median": 3,
+        "max": 10,
+        "min": 1
+      },
+      "minimum_winner_local": {
+        "n": 57,
+        "total": 251,
+        "mean": 4.4035087719298245,
+        "median": 3,
+        "max": 10,
+        "min": 1
+      },
+      "minimum_certificate_s": {
+        "n": 57,
+        "total": 2.1674574840053538,
+        "mean": 0.03802556989483077,
+        "median": 0.034586492998641916,
+        "max": 0.10287037399939436,
+        "min": 0.029911690999142593
+      },
+      "comparisons": {
+        "local_bayes_over_independent_bisection": null,
+        "local_bayes_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.9408866995073892,
+            "interval95": [
+              -1.0798723271644017,
+              -0.795053003533569
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.9870041965615266,
+            "interval95": [
+              -1.175404490865622,
+              -0.7960269543410372
+            ]
+          },
+          "faster": 0,
+          "slower": 48,
+          "tied": 9
+        },
+        "shared_gbs_over_independent_bisection": null,
+        "shared_gbs_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.48477157360406087,
+            "interval95": [
+              0.44291338582677164,
+              0.5192012572408771
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.49672979970023157,
+            "interval95": [
+              0.44321548301489044,
+              0.5403153738840927
+            ]
+          },
+          "faster": 48,
+          "slower": 0,
+          "tied": 9
+        }
+      }
+    },
+    "distinct_threshold_cases": 0,
+    "coverage": {
+      "nominal_cells": {
+        "prefix": 2736
+      },
+      "nominal_eligible_cells": {
+        "prefix": 2736
+      },
+      "guarded_inner_cells": {
+        "prefix": 2736
+      },
+      "guarded_outer_cells": {
+        "prefix": 2736
+      }
+    },
+    "all_columns_route_eligible": 57,
+    "all_columns_prefix_geometry": 57,
+    "guarded_exact_without_collar": 0,
+    "nominal_guard_interpretation_failures": {
+      "nominal_foreground_cells": 0,
+      "millimetre_foreground_cells": 0,
+      "case_alignment": 0,
+      "case_eligible_background_at_true_gap": 0
+    },
+    "independent_sat": {
+      "projected_time_tests": 831744,
+      "boundary_roundoff_disagreements": 290
+    },
+    "timing_s": {
+      "geometry": {
+        "n": 57,
+        "total": 2.5881324729889457,
+        "mean": 0.04540583285945519,
+        "median": 0.04561250699953234,
+        "max": 0.053910530999928596,
+        "min": 0.035959758000899456
+      },
+      "independent_sat": {
+        "n": 57,
+        "total": 24.33906484599902,
+        "mean": 0.4270011376491056,
+        "median": 0.4230420080002659,
+        "max": 0.5098327889991197,
+        "min": 0.4054496440003277
+      },
+      "combined_per_record": {
+        "n": 57,
+        "total": 32.89070993699352,
+        "mean": 0.5770299988946231,
+        "median": 0.5585725119999552,
+        "max": 0.8564085039997735,
+        "min": 0.5188063719997444
+      }
+    }
+  },
+  "pure_prefix_route_eligible": {
+    "cases": 57,
+    "recordings": 38,
+    "targets": 2736,
+    "native_failures": 964,
+    "effective_columns": {
+      "n": 57,
+      "total": 456,
+      "mean": 8,
+      "median": 8,
+      "max": 8,
+      "min": 8
+    },
+    "nominal": {
+      "compatible": 57,
+      "incompatible_cases": [],
+      "methods": {
+        "dedicated": {
+          "calls": {
+            "n": 57,
+            "total": 728,
+            "mean": 12.771929824561404,
+            "median": 14,
+            "max": 14,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.055799458001274616,
+            "mean": 0.0009789378596714844,
+            "median": 0.0010041030000138562,
+            "max": 0.0012121189993195003,
+            "min": 0.0006891640005051158
+          },
+          "stages": {
+            "easiest": 456,
+            "shared_bisection": 272
+          }
+        },
+        "independent_bisection": {
+          "calls": {
+            "n": 57,
+            "total": 1198,
+            "mean": 21.017543859649123,
+            "median": 24,
+            "max": 24,
+            "min": 16
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.03380168499643332,
+            "mean": 0.0005930120174812863,
+            "median": 0.0005737459996453254,
+            "max": 0.0008235980003519217,
+            "min": 0.0004749809995701071
+          },
+          "stages": {
+            "one_column_rank_bisection": 1198
+          }
+        },
+        "local_bayes": {
+          "calls": {
+            "n": 57,
+            "total": 1174,
+            "mean": 20.596491228070175,
+            "median": 16,
+            "max": 40,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.28013724900119996,
+            "mean": 0.0049146885789684205,
+            "median": 0.004585181000948069,
+            "max": 0.021750485999291413,
+            "min": 0.00394830400000501
+          },
+          "stages": {
+            "local_bayes": 1174
+          }
+        },
+        "shared_gbs": {
+          "calls": {
+            "n": 57,
+            "total": 598,
+            "mean": 10.491228070175438,
+            "median": 9,
+            "max": 16,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.09768478099431377,
+            "mean": 0.0017137680876195397,
+            "median": 0.0016453820007882314,
+            "max": 0.0026740190005511977,
+            "min": 0.0011479690001579002
+          },
+          "stages": {
+            "gbs": 598
+          }
+        }
+      },
+      "minimum_full_joint": {
+        "n": 57,
+        "total": 478,
+        "mean": 8.385964912280702,
+        "median": 8,
+        "max": 9,
+        "min": 7
+      },
+      "minimum_full_local": {
+        "n": 57,
+        "total": 607,
+        "mean": 10.649122807017545,
+        "median": 8,
+        "max": 16,
+        "min": 8
+      },
+      "minimum_winner_joint": {
+        "n": 57,
+        "total": 160,
+        "mean": 2.807017543859649,
+        "median": 3,
+        "max": 8,
+        "min": 1
+      },
+      "minimum_winner_local": {
+        "n": 57,
+        "total": 244,
+        "mean": 4.280701754385965,
+        "median": 3,
+        "max": 8,
+        "min": 1
+      },
+      "minimum_certificate_s": {
+        "n": 57,
+        "total": 2.641415493999375,
+        "mean": 0.04634062270174342,
+        "median": 0.02257080299932568,
+        "max": 0.3439066150003782,
+        "min": 0.020071387001735275
+      },
+      "comparisons": {
+        "dedicated_over_independent_bisection": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.39232053422370616,
+            "interval95": [
+              0.35852330630003904,
+              0.42346977427334564
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.37492909812819053,
+            "interval95": [
+              0.32293652554110225,
+              0.4222085225334832
+            ]
+          },
+          "faster": 57,
+          "slower": 0,
+          "tied": 0
+        },
+        "dedicated_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.37989778534923335,
+            "interval95": [
+              0.3151830423533726,
+              0.4333873001235342
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.3962470894398027,
+            "interval95": [
+              0.3102398035722657,
+              0.46583236283430124
+            ]
+          },
+          "faster": 49,
+          "slower": 0,
+          "tied": 8
+        },
+        "dedicated_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.21739130434782616,
+            "interval95": [
+              -0.2769230769230768,
+              -0.16071352258852276
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.2148270635248728,
+            "interval95": [
+              -0.3037757594341773,
+              -0.13238805678095147
+            ]
+          },
+          "faster": 8,
+          "slower": 39,
+          "tied": 10
+        },
+        "independent_bisection_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.020442930153321992,
+            "interval95": [
+              -0.11585451333485308,
+              0.05568464477977237
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.034104917134639035,
+            "interval95": [
+              -0.09337615237224368,
+              0.13316031325116268
+            ]
+          },
+          "faster": 19,
+          "slower": 20,
+          "tied": 18
+        },
+        "independent_bisection_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -1.0033444816053514,
+            "interval95": [
+              -1.0915377531371802,
+              -0.9176276771004943
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.9435028248587571,
+            "interval95": [
+              -1.0734634851771512,
+              -0.8252828198788104
+            ]
+          },
+          "faster": 0,
+          "slower": 57,
+          "tied": 0
+        },
+        "local_bayes_over_independent_bisection": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.02003338898163609,
+            "interval95": [
+              -0.05896827206454271,
+              0.10382582310459396
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.035309132161088996,
+            "interval95": [
+              -0.15361584770905046,
+              0.08540167237868637
+            ]
+          },
+          "faster": 20,
+          "slower": 19,
+          "tied": 18
+        },
+        "local_bayes_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.9632107023411371,
+            "interval95": [
+              -1.0996922359173478,
+              -0.8181778793130615
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -1.012126222957145,
+            "interval95": [
+              -1.1966094616942518,
+              -0.8233179648896143
+            ]
+          },
+          "faster": 1,
+          "slower": 48,
+          "tied": 8
+        },
+        "shared_gbs_over_independent_bisection": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.5008347245409015,
+            "interval95": [
+              0.4785223367697594,
+              0.5218828832979518
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.48546511627906985,
+            "interval95": [
+              0.4521396963127066,
+              0.5177151625052308
+            ]
+          },
+          "faster": 57,
+          "slower": 0,
+          "tied": 0
+        },
+        "shared_gbs_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.4906303236797275,
+            "interval95": [
+              0.4499988083889418,
+              0.5237397257468459
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.5030132858512533,
+            "interval95": [
+              0.45154930772647417,
+              0.5447529396936477
+            ]
+          },
+          "faster": 48,
+          "slower": 1,
+          "tied": 8
+        }
+      }
+    },
+    "millimetre_guard": {
+      "compatible": 57,
+      "incompatible_cases": [],
+      "methods": {
+        "local_bayes": {
+          "calls": {
+            "n": 57,
+            "total": 1182,
+            "mean": 20.736842105263158,
+            "median": 16,
+            "max": 40,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.268712228993536,
+            "mean": 0.004714249631465543,
+            "median": 0.004624055000022054,
+            "max": 0.005537058999834699,
+            "min": 0.0042732870006148005
+          },
+          "stages": {
+            "local_bayes": 1182
+          }
+        },
+        "shared_gbs": {
+          "calls": {
+            "n": 57,
+            "total": 609,
+            "mean": 10.68421052631579,
+            "median": 9,
+            "max": 16,
+            "min": 8
+          },
+          "time_s": {
+            "n": 57,
+            "total": 0.13109787599933043,
+            "mean": 0.0022999627368303585,
+            "median": 0.0023201540006994037,
+            "max": 0.0029823479999322444,
+            "min": 0.001735137000650866
+          },
+          "stages": {
+            "gbs": 609
+          }
+        }
+      },
+      "minimum_full_joint": {
+        "n": 57,
+        "total": 488,
+        "mean": 8.56140350877193,
+        "median": 8,
+        "max": 12,
+        "min": 7
+      },
+      "minimum_full_local": {
+        "n": 57,
+        "total": 615,
+        "mean": 10.789473684210526,
+        "median": 8,
+        "max": 16,
+        "min": 8
+      },
+      "minimum_winner_joint": {
+        "n": 57,
+        "total": 168,
+        "mean": 2.9473684210526314,
+        "median": 3,
+        "max": 10,
+        "min": 1
+      },
+      "minimum_winner_local": {
+        "n": 57,
+        "total": 251,
+        "mean": 4.4035087719298245,
+        "median": 3,
+        "max": 10,
+        "min": 1
+      },
+      "minimum_certificate_s": {
+        "n": 57,
+        "total": 2.1674574840053538,
+        "mean": 0.03802556989483077,
+        "median": 0.034586492998641916,
+        "max": 0.10287037399939436,
+        "min": 0.029911690999142593
+      },
+      "comparisons": {
+        "local_bayes_over_independent_bisection": null,
+        "local_bayes_over_shared_gbs": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": -0.9408866995073892,
+            "interval95": [
+              -1.0798723271644017,
+              -0.795053003533569
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": -0.9870041965615266,
+            "interval95": [
+              -1.175404490865622,
+              -0.7960269543410372
+            ]
+          },
+          "faster": 0,
+          "slower": 48,
+          "tied": 9
+        },
+        "shared_gbs_over_independent_bisection": null,
+        "shared_gbs_over_local_bayes": {
+          "ratio_of_call_totals": {
+            "n_source_recordings": 38,
+            "saving": 0.48477157360406087,
+            "interval95": [
+              0.44291338582677164,
+              0.5192012572408771
+            ]
+          },
+          "equal_recording_weight": {
+            "n_source_recordings": 38,
+            "saving": 0.49672979970023157,
+            "interval95": [
+              0.44321548301489044,
+              0.5403153738840927
+            ]
+          },
+          "faster": 48,
+          "slower": 0,
+          "tied": 9
+        }
+      }
+    },
+    "distinct_threshold_cases": 0,
+    "coverage": {
+      "nominal_cells": {
+        "prefix": 2736
+      },
+      "nominal_eligible_cells": {
+        "prefix": 2736
+      },
+      "guarded_inner_cells": {
+        "prefix": 2736
+      },
+      "guarded_outer_cells": {
+        "prefix": 2736
+      }
+    },
+    "all_columns_route_eligible": 57,
+    "all_columns_prefix_geometry": 57,
+    "guarded_exact_without_collar": 0,
+    "nominal_guard_interpretation_failures": {
+      "nominal_foreground_cells": 0,
+      "millimetre_foreground_cells": 0,
+      "case_alignment": 0,
+      "case_eligible_background_at_true_gap": 0
+    },
+    "independent_sat": {
+      "projected_time_tests": 831744,
+      "boundary_roundoff_disagreements": 290
+    },
+    "timing_s": {
+      "geometry": {
+        "n": 57,
+        "total": 2.5881324729889457,
+        "mean": 0.04540583285945519,
+        "median": 0.04561250699953234,
+        "max": 0.053910530999928596,
+        "min": 0.035959758000899456
+      },
+      "independent_sat": {
+        "n": 57,
+        "total": 24.33906484599902,
+        "mean": 0.4270011376491056,
+        "median": 0.4230420080002659,
+        "max": 0.5098327889991197,
+        "min": 0.4054496440003277
+      },
+      "combined_per_record": {
+        "n": 57,
+        "total": 32.89070993699352,
+        "mean": 0.5770299988946231,
+        "median": 0.5585725119999552,
+        "max": 0.8564085039997735,
+        "min": 0.5188063719997444
+      }
+    }
+  },
+  "exception_cases": {
+    "cases": 0,
+    "recordings": 0,
+    "targets": 0,
+    "native_failures": 0,
+    "effective_columns": {
+      "n": 0
+    },
+    "nominal": {
+      "compatible": 0,
+      "incompatible_cases": [],
+      "methods": {},
+      "minimum_full_joint": {
+        "n": 0
+      },
+      "minimum_full_local": {
+        "n": 0
+      },
+      "minimum_winner_joint": {
+        "n": 0
+      },
+      "minimum_winner_local": {
+        "n": 0
+      },
+      "minimum_certificate_s": {
+        "n": 0
+      },
+      "comparisons": {}
+    },
+    "millimetre_guard": {
+      "compatible": 0,
+      "incompatible_cases": [],
+      "methods": {},
+      "minimum_full_joint": {
+        "n": 0
+      },
+      "minimum_full_local": {
+        "n": 0
+      },
+      "minimum_winner_joint": {
+        "n": 0
+      },
+      "minimum_winner_local": {
+        "n": 0
+      },
+      "minimum_certificate_s": {
+        "n": 0
+      },
+      "comparisons": {}
+    },
+    "distinct_threshold_cases": 0,
+    "coverage": {
+      "nominal_cells": {},
+      "nominal_eligible_cells": {},
+      "guarded_inner_cells": {},
+      "guarded_outer_cells": {}
+    },
+    "all_columns_route_eligible": 0,
+    "all_columns_prefix_geometry": 0,
+    "guarded_exact_without_collar": 0,
+    "nominal_guard_interpretation_failures": {
+      "nominal_foreground_cells": 0,
+      "millimetre_foreground_cells": 0,
+      "case_alignment": 0,
+      "case_eligible_background_at_true_gap": 0
+    },
+    "independent_sat": {
+      "projected_time_tests": 0,
+      "boundary_roundoff_disagreements": 0
+    },
+    "timing_s": {
+      "geometry": {
+        "n": 0
+      },
+      "independent_sat": {
+        "n": 0
+      },
+      "combined_per_record": {
+        "n": 0
+      }
+    }
+  },
+  "per_recording": {
+    "recording-035": [
+      {
+        "case": "case-001",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 9,
+          "dedicated": 8,
+          "independent_bisection": 17
+        },
+        "guarded_calls": {
+          "local_bayes": 9,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-008": [
+      {
+        "case": "case-002",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 12
+        }
+      },
+      {
+        "case": "case-034",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-063",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-044": [
+      {
+        "case": "case-003",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-001": [
+      {
+        "case": "case-004",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 23
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-007",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8,
+          "dedicated": 8,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8
+        }
+      },
+      {
+        "case": "case-010",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8,
+          "dedicated": 8,
+          "independent_bisection": 21
+        },
+        "guarded_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8
+        }
+      },
+      {
+        "case": "case-011",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 11,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 11
+        }
+      },
+      {
+        "case": "case-013",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12
+        }
+      },
+      {
+        "case": "case-019",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-030",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 20
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 12
+        }
+      },
+      {
+        "case": "case-038",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8,
+          "dedicated": 8,
+          "independent_bisection": 20
+        },
+        "guarded_calls": {
+          "local_bayes": 12,
+          "shared_gbs": 12
+        }
+      },
+      {
+        "case": "case-047",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 22,
+          "shared_gbs": 15,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 22,
+          "shared_gbs": 15
+        }
+      },
+      {
+        "case": "case-050",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 25,
+          "shared_gbs": 16,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 25,
+          "shared_gbs": 16
+        }
+      },
+      {
+        "case": "case-051",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-052",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 35,
+          "shared_gbs": 13,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 35,
+          "shared_gbs": 13
+        }
+      },
+      {
+        "case": "case-057",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-058",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8,
+          "dedicated": 8,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8
+        }
+      },
+      {
+        "case": "case-062",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-067",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-068",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      },
+      {
+        "case": "case-069",
+        "corpus": "kitti360",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-019": [
+      {
+        "case": "case-005",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 12,
+          "shared_gbs": 12,
+          "dedicated": 11,
+          "independent_bisection": 17
+        },
+        "guarded_calls": {
+          "local_bayes": 12,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-009": [
+      {
+        "case": "case-008",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 14,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 14
+        }
+      }
+    ],
+    "recording-028": [
+      {
+        "case": "case-009",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 26,
+          "shared_gbs": 15,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 26,
+          "shared_gbs": 16
+        }
+      }
+    ],
+    "recording-018": [
+      {
+        "case": "case-012",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-045": [
+      {
+        "case": "case-015",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-025": [
+      {
+        "case": "case-016",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8,
+          "dedicated": 8,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8
+        }
+      }
+    ],
+    "recording-039": [
+      {
+        "case": "case-018",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-004": [
+      {
+        "case": "case-020",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 21
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-038": [
+      {
+        "case": "case-022",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 16,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 16
+        }
+      }
+    ],
+    "recording-024": [
+      {
+        "case": "case-023",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-021": [
+      {
+        "case": "case-025",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-029": [
+      {
+        "case": "case-026",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-041": [
+      {
+        "case": "case-027",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-006": [
+      {
+        "case": "case-028",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 10
+        }
+      }
+    ],
+    "recording-017": [
+      {
+        "case": "case-029",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-007": [
+      {
+        "case": "case-032",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-011": [
+      {
+        "case": "case-035",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 12,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-046": [
+      {
+        "case": "case-037",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-036": [
+      {
+        "case": "case-039",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-049": [
+      {
+        "case": "case-040",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8,
+          "dedicated": 8,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8
+        }
+      }
+    ],
+    "recording-022": [
+      {
+        "case": "case-041",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 26,
+          "shared_gbs": 11,
+          "dedicated": 12,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 26,
+          "shared_gbs": 11
+        }
+      }
+    ],
+    "recording-012": [
+      {
+        "case": "case-044",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-015": [
+      {
+        "case": "case-045",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 19,
+          "shared_gbs": 13,
+          "dedicated": 14,
+          "independent_bisection": 19
+        },
+        "guarded_calls": {
+          "local_bayes": 19,
+          "shared_gbs": 13
+        }
+      }
+    ],
+    "recording-032": [
+      {
+        "case": "case-046",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 13,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 13
+        }
+      }
+    ],
+    "recording-042": [
+      {
+        "case": "case-048",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-027": [
+      {
+        "case": "case-053",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 36,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 36,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-033": [
+      {
+        "case": "case-054",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 31,
+          "shared_gbs": 14,
+          "dedicated": 13,
+          "independent_bisection": 21
+        },
+        "guarded_calls": {
+          "local_bayes": 31,
+          "shared_gbs": 14
+        }
+      }
+    ],
+    "recording-043": [
+      {
+        "case": "case-055",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9,
+          "dedicated": 14,
+          "independent_bisection": 16
+        },
+        "guarded_calls": {
+          "local_bayes": 16,
+          "shared_gbs": 9
+        }
+      }
+    ],
+    "recording-031": [
+      {
+        "case": "case-056",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 28,
+          "shared_gbs": 14,
+          "dedicated": 13,
+          "independent_bisection": 20
+        },
+        "guarded_calls": {
+          "local_bayes": 28,
+          "shared_gbs": 16
+        }
+      }
+    ],
+    "recording-010": [
+      {
+        "case": "case-060",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12,
+          "dedicated": 14,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 32,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-003": [
+      {
+        "case": "case-064",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 40,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-034": [
+      {
+        "case": "case-065",
+        "corpus": "waymo",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 26,
+          "shared_gbs": 11,
+          "dedicated": 12,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 26,
+          "shared_gbs": 11
+        }
+      }
+    ],
+    "recording-020": [
+      {
+        "case": "case-066",
+        "corpus": "pandaset",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 24,
+          "shared_gbs": 12,
+          "dedicated": 13,
+          "independent_bisection": 24
+        },
+        "guarded_calls": {
+          "local_bayes": 24,
+          "shared_gbs": 12
+        }
+      }
+    ],
+    "recording-014": [
+      {
+        "case": "case-071",
+        "corpus": "nuscenes",
+        "actions": 8,
+        "prefix_theorem": true,
+        "nominal_calls": {
+          "local_bayes": 8,
+          "shared_gbs": 8,
+          "dedicated": 8,
+          "independent_bisection": 23
+        },
+        "guarded_calls": {
+          "local_bayes": 11,
+          "shared_gbs": 11
+        }
+      }
+    ]
+  },
+  "counterexamples": [],
+  "route_refusals": []
+}

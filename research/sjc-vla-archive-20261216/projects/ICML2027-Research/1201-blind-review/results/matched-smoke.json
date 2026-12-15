@@ -1,0 +1,162 @@
+{
+  "complete_cases": 2,
+  "total": {
+    "fixed_skip_local": 72,
+    "fixed_prefix_local": 95,
+    "fixed_skip_joint": 45,
+    "fixed_prefix_joint": 95,
+    "local_schedule_local_proof": 72,
+    "local_schedule_joint_proof": 52,
+    "joint_schedule_joint_proof": 51,
+    "joint_schedule_local_proof": 54
+  },
+  "paired": {
+    "fixed_skip_joint_vs_fixed_skip_local": {
+      "n": 2,
+      "clusters": 2,
+      "unit": "recording",
+      "savings": 0.375,
+      "ci95": [
+        0.375,
+        0.375
+      ],
+      "improved": 2,
+      "tied": 0,
+      "worse": 0
+    },
+    "fixed_prefix_joint_vs_fixed_prefix_local": {
+      "n": 2,
+      "clusters": 2,
+      "unit": "recording",
+      "savings": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "tied": 2,
+      "worse": 0
+    },
+    "local_schedule_joint_proof_vs_local_schedule_local_proof": {
+      "n": 2,
+      "clusters": 2,
+      "unit": "recording",
+      "savings": 0.2777777777777778,
+      "ci95": [
+        0.2777777777777778,
+        0.2777777777777778
+      ],
+      "improved": 2,
+      "tied": 0,
+      "worse": 0
+    },
+    "joint_schedule_joint_proof_vs_local_schedule_joint_proof": {
+      "n": 2,
+      "clusters": 2,
+      "unit": "recording",
+      "savings": 0.019230769230769273,
+      "ci95": [
+        0.019230769230769273,
+        0.019230769230769273
+      ],
+      "improved": 1,
+      "tied": 1,
+      "worse": 0
+    },
+    "joint_schedule_joint_proof_vs_joint_schedule_local_proof": {
+      "n": 2,
+      "clusters": 2,
+      "unit": "recording",
+      "savings": 0.05555555555555558,
+      "ci95": [
+        0.05555555555555558,
+        0.05555555555555558
+      ],
+      "improved": 2,
+      "tied": 0,
+      "worse": 0
+    }
+  },
+  "source_menus_with_witness": 0,
+  "witness": null,
+  "records": [
+    {
+      "case": "case-006",
+      "road": "road-072",
+      "recording": "recording-048",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 26,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 25,
+        "joint_schedule_joint_proof": 25,
+        "joint_schedule_local_proof": 26
+      },
+      "examples": [],
+      "risk": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "winner": 1,
+      "progress": [
+        30.503934449680425,
+        31.04045232591428,
+        30.24138396413325,
+        30.765654983253743,
+        30.814403191984027,
+        30.358862787512415,
+        30.49620806253252,
+        30.073722276231926
+      ],
+      "historical_tables_admitted": 0
+    },
+    {
+      "case": "case-014",
+      "road": "road-032",
+      "recording": "recording-010",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 19,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 40,
+        "local_schedule_joint_proof": 27,
+        "joint_schedule_joint_proof": 26,
+        "joint_schedule_local_proof": 28
+      },
+      "examples": [],
+      "risk": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "winner": 3,
+      "progress": [
+        29.19772718164794,
+        29.45254076203191,
+        29.28733920412916,
+        29.558633519413856,
+        29.045958230985413,
+        29.199000261748875,
+        29.24379221341774,
+        29.33089118199839
+      ],
+      "historical_tables_admitted": 0
+    }
+  ]
+}

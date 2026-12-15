@@ -1,0 +1,48 @@
+\subsection{The value of an actual previous decision}
+
+
+
+\input{official-results}
+
+The benefit of historical information replicates across recording sets (Table~\ref{tab:memory}). On NAVTEST, the reconstructed reference gains 0.662 points $[0.536,0.792]$ over the spatial base. Its PDMS change is 0.079 $[-0.015,0.180]$ and its no-EC change is 0.037 $[-0.059,0.138]$. The persistent planner gains 1.049 ePDMS points $[0.871,1.231]$. On the independent confirmation set the corresponding gains are 0.542 $[0.461,0.635]$ and 0.931 $[0.809,1.076]$. These operating points use different penalty strengths. We estimate the recovery fraction at matched strength and identical sequence starts in the three-reference comparison.
+
+With the separately selected raw-window operating points and their original sequence starts, reconstruction gains 1.106 NavHard points $[-0.127,2.332]$ and persistent memory gains 3.336 $[2.280,4.476]$, resampling official groups. Resampling the 34 parent recordings gives $[0.084,2.237]$ for reconstruction and $[2.362,4.308]$ for persistent memory. At that unit the direct advantage of persistent memory over reconstruction is 2.230 points $[1.110,3.235]$. The stateful comparison uses only within-branch predecessors in 2,956 two-request chains. Its first- and second-stage mean scores increase by 2.74 and 2.13 points, respectively. An early plan can also change the weights on second-stage continuations. We evaluate the official group product directly. With two-frame comfort removed and the branch aggregation retained, the stateful advantage is 1.30 points $[0.37,2.33]$ and the reconstructed-policy advantage is 0.08 $[-1.12,1.27]$ over the base, using official-group resampling. Recording-level intervals on the same two-stage score with comfort removed are $[0.52,2.17]$ and $[-0.95,1.26]$, respectively.
+
+\input{matched-results}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{../../results/figures/replanning-observations-and-commands.pdf}
+\caption{Left, incremental effects of two substitutions with common strength and sequence starts for the driving VLA. Bars give paired recording-level 95\% intervals. Right, three depths of replay for World4Scorer on 6,700 windows with identical physical comparisons at all three edges. A single initialization can reproduce the issued command on a window where other initializations produce different commands.}
+\label{fig:recoverhistory}
+\end{figure*}
+
+\paragraph{Components and braking.}
+On 248 NAVTEST inputs whose unmodified base had a collision or TTC deficit, the reconstructed policy's no-at-fault-collision and TTC scores rise from 31.65 to 33.67 and from 6.05 to 10.89 points. The mean minimum acceleration in the first second changes from $-0.481$ to $-0.488$ m/s$^2$. Among 1,445 requests with observed longitudinal acceleration at most $-1$ m/s$^2$, the fraction of plans with hard braking declines from 3.39\% to 3.11\%. Mean executed distance changes from 12.243 to 12.241 m. These strata use the reference policy or the observed ego state and were defined before the new target scores were opened.
+
+\input{safety-transitions}
+
+\paragraph{Official-input checking.}
+On all 1,577 development requests, the direct \texttt{AgentInput} implementation reproduced the ordered current K64 menu and base decision of the raw-window prototype. It had a valid previous front image on one additional request. Among the 1,576 shared references, ten reconstructed previous commands differed. Across the 100,928 candidate entries, 87 compatibility bits changed and two final decisions changed at $\beta=0.005$. Holding both the physical candidate and the previous action fixed gave zero differing bits over 100,864 checks. This audit establishes why similar aggregate scores still require a separate end-to-end execution. Table~\ref{tab:strict} batches independent requests for matrix computation. A second implementation exposes the native single-request agent method and always uses a fixed matrix width by repeating only its own features. It produced the same physical command on 15,859 of 15,859 confirmation requests and 12,144 of 12,146 NAVTEST requests; in development, all six disagreements occurred in small final minibatches. Repeating the original width reproduced the archived outputs on every differing development request we audited.
+
+\subsection{Learning the previous plan's consequences}
+
+We computed 1,441,792 native single-action outcomes per scoring version and 76,357,632 physical compatibility entries on 22,528 original training observations. The label collection contained 18,642 eligible adjacent pairs. Readout training used 16,384 observations from 96 recordings. We chose residual strength on 2,048 observations from 12 other recordings and tested it on 4,096 observations from 22 recordings. The base VLA had already seen all these training recordings. The new split measures generalization of the subsequent readout.
+
+Updating both ends of a soft action-pair objective improved held-out ePDMS over the spatial base by 0.79 $[0.56,1.07]$ points. Against a validation-selected one-sided update with matched gradient scale, the advantage was 0.14 $[0.01,0.27]$, below the prespecified 0.25-point threshold. After tuning each family's history penalty independently on development, the three-checkpoint jointly trained readout obtained 90.00 raw-window ePDMS on NAVTEST. The original spatial score with its reconstructed reference obtained 90.45, and the uniformly randomly paired training comparator obtained 90.42. Full action-pair supervision did not establish an improvement over the strongest inference-time reference.
+
+A single-encoding predictor trained on the student's preceding hard action reached 93.98 ePDMS on the training-domain holdout, compared with 93.63 for the initial visual score. Its paired advantage over averaging rows under a fixed soft previous policy was 0.009 points $[-0.086,0.096]$. A separate matched regressor predicts the complete native score under the teacher's previous decision. This validation-selected direct target scored 94.02. The own-history student scored 93.98, a paired difference of $-0.04$ points $[-0.20,0.10]$. For the first prespecified student seed, the teacher and student selected different previous commands on 24.4\% of incoming edges. Among those disagreements, the two previous commands still induced the same current base-score decision on 76.9\%. Previous-action ID accuracy and current decision accuracy describe different quantities.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{../../results/figures/temporal-credit-and-history.pdf}
+\caption{Left, changes due to joint temporal training relative to matched comparators, averaged over three seeds, with source-recording intervals. Right, dependence on the initial plan with the historical score menus supplied. All curves use the same 2,103 held-out windows.}
+\label{fig:hists}
+\end{figure*}
+
+\subsection{How quickly does the initial action cease to matter?}
+With the original full-history emissions supplied, the set in Equation~\ref{eq:set} was a singleton on 19.26\%, 81.31\% and 94.63\% of eligible held windows after one, two and three transitions at $\beta=0.005$ (Figure~\ref{fig:hists}). A single replay from the earliest highest-scoring command already agreed with the true segment-online policy on 97.91\%, 99.24\% and 99.86\% of these windows. At $\beta=0.01$, three-step agreement was 84.97\% for all possible initial commands and 99.33\% for a single initialization. An enumeration can characterize uncertainty, but under these conditions it has a small margin to improve on the cheap three-step choice.
+
+\input{updated-results}
+
+\input{request-certificate}
+
+\input{public-replay}

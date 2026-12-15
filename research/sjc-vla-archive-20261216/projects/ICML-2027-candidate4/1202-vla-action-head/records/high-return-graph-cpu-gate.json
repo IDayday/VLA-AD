@@ -1,0 +1,75 @@
+{
+  "all_three_score_histograms_preserved": true,
+  "contract_sha256": "69f3b531873ada849aef7bac45b3c89adf087a66be2bcbfc70a7c2dbf350b3cb",
+  "distinct_prediction_processes": {
+    "A": {
+      "data_sha256": "8591177148dfa161ff1c5edd45f5a3c626122407d46d6691622b5dbc71a47072",
+      "process": {
+        "host": "dsw-1180307-56947677fb-gzzdr",
+        "nonce": "2d9dbf0eb3164b0fb39d6b3ec09a5bea",
+        "pid": 1320442
+      },
+      "seal_sha256": "758319dfb47e564bacc6c46055513c3fb7dc908cfe3ac78055bd234e2243174f"
+    },
+    "B": {
+      "data_sha256": "9c31b4411bad7f0e7918de17db4d6b9c803aa03c82ba8d587836f7d8f74780e1",
+      "process": {
+        "host": "dsw-1180307-56947677fb-gzzdr",
+        "nonce": "3a8d16d996b3410c85a2dd47aeb5ee16",
+        "pid": 1320444
+      },
+      "seal_sha256": "b7195c70112bbf3366fe8a7fefc300478abc7d270e689b7a11d4063bc58fae20"
+    }
+  },
+  "exact_geometric_duplicates": 0,
+  "geom_a_nodes": 4096,
+  "geom_b_nodes": 4096,
+  "native_recheck_started": false,
+  "nonoverlapping": true,
+  "permutations_independently_histogram_checked": 128,
+  "roster": [
+    {
+      "index": 30765,
+      "session": "2021.05.12.22.00.38_veh-35",
+      "token": "4cc63d64d58a56eb"
+    },
+    {
+      "index": 17909,
+      "session": "2021.06.23.16.52.00_veh-26",
+      "token": "2ca069c6978c59aa"
+    },
+    {
+      "index": 30788,
+      "session": "2021.08.24.18.07.48_veh-45",
+      "token": "4cd92d83d7da57ad"
+    },
+    {
+      "index": 89340,
+      "session": "2021.10.11.08.31.07_veh-50",
+      "token": "de15a1b243205a06"
+    }
+  ],
+  "source_sha256": {
+    "src/adaptive_metric_data.py": "ec46350a017aed3352ed9de713b45f016f0530a29e19fc8f679fe2fb8a07b115",
+    "src/high_return_graph.py": "1b90af1108cba4384ebccea67dd3e0a4375666b150d62d9e1b68c1f86d566f36",
+    "src/high_return_graph_core.py": "dfd7b38c13cfc813c4bd5dbb066a14b71e4c8970c24b78ba93d9171cba513bed",
+    "src/high_return_graph_data.py": "15f939867d2d525e9ffa016e8eb2219d29fa6f1790321a9ae835e85d6ae1cb4c",
+    "src/high_return_graph_run.sh": "3b318acfd3701ef2e07cd5f5d76bc91ecced67ca407f0e9160ddc840439b0c01",
+    "src/score_pack.py": "34c0e4cef42b65ea416b433a51e8e73fde5984b4e05736314fa532ef3922adb2",
+    "src/score_v1_pack.py": "e69bc0d9fef75443941fa40275f233c87d062ccd3992b78930981b4c91385232"
+  },
+  "stage_outputs_sha256": {
+    "INPUTS.json": "cd47d775b288f9697ecec7a933173a70aa80a464463dd47ce35c2afd96ef1c59",
+    "PREMATURE_REVEAL_REJECTED": "6d9f15983231be0178cef59ba104fa003db1c5699624ba9e88ce63a97c2c1dce",
+    "prediction-A/SEALED.json": "758319dfb47e564bacc6c46055513c3fb7dc908cfe3ac78055bd234e2243174f",
+    "prediction-B/SEALED.json": "b7195c70112bbf3366fe8a7fefc300478abc7d270e689b7a11d4063bc58fae20",
+    "revealed/complete.json": "028d4cdf1d422b71ffa0a449216f7139948ec39acb8397b2b62d1dfa2a2fd265"
+  },
+  "stages_wall_s": {
+    "predict_A": 0.11857394900289364,
+    "predict_B": 0.10770935300388373,
+    "prepare": 2.965165227011312,
+    "reveal": 0.2235497689980548
+  },
+  "status": "PASS_FOUR_TRAIN_SMOKE"
+}

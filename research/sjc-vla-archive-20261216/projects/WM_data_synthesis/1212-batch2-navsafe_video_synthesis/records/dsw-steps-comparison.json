@@ -1,0 +1,32 @@
+{
+  "sample_id": "I-3-25cb1e8a328e5616--CAM_F0",
+  "seed": 1212,
+  "manifest_sha256": "ec18211d5c8f4dff8f73ca3afa1124fe2e399d99dca0794fd49d5b34a0955775",
+  "steps": [
+    18,
+    30
+  ],
+  "elapsed_seconds": [
+    539.61,
+    873.62
+  ],
+  "timing": "one physical camera, rendering and output write, excludes model initialization",
+  "fractional_time_saved": 0.38232870126599666,
+  "reviewed_frames": [
+    0,
+    16,
+    32,
+    44,
+    48,
+    52,
+    56
+  ],
+  "receipts": [
+    "data/dsw-visibility-render/I-3-25cb1e8a328e5616--CAM_F0.json",
+    "data/dsw-visibility-render30/I-3-25cb1e8a328e5616--CAM_F0.json"
+  ],
+  "visual_evidence": "work/dsw-visibility-review/18-versus-30-steps.jpg",
+  "observations": "两版均在同一条真实底片和相同种子中将深蓝近车与橙色远车分开。车体位置、颜色和遮挡关系相近，细节边缘略有差异，末段两版都保留了树干对远车的局部遮挡。",
+  "status": "PASS_PAIRED_PILOT",
+  "scope": "单条 I-3、单个物理镜头。量产先保留 30 步，其他类别和跨镜头场景证据补齐后再决定是否降步。"
+}

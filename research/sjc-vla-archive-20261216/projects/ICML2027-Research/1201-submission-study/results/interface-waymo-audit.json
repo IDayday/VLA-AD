@@ -1,0 +1,34 @@
+{
+  "official_metric_revision": "99a4cb3ff07e2fe06c2ce73da001f850f628e45a",
+  "official_metric_sha256": "fe994a096141957b8f936d613b08876bee60ec5b746749b1a79331217f4edee9",
+  "inventory": {
+    "target_frames": 478,
+    "unique_scene_prefixes": 477,
+    "num_anchors_per_frame": {
+      "3": 478
+    },
+    "baseline_seed": 20261122,
+    "models": {
+      "edge": {
+        "num_native_predictions": 478,
+        "num_native_equals_anchor": 0,
+        "min_across_scenes_of_nearest_anchor_max_waypoint_error_m": 0.008224823245748891
+      },
+      "1.5": {
+        "num_native_predictions": 478,
+        "num_native_equals_anchor": 0,
+        "min_across_scenes_of_nearest_anchor_max_waypoint_error_m": 0.03105562177818246
+      }
+    }
+  },
+  "metric_identity_fixture": {
+    "development_fixture": "07f5a2d295a8ba9caf5c75d25a31a3c0-148",
+    "maximum_difference_m": 1.0,
+    "max_evaluation_waypoint_difference_m": 0.0,
+    "two_official_scores": [
+      8.0,
+      8.0
+    ],
+    "includes_human_judgment_of_modified_prediction": false
+  }
+}

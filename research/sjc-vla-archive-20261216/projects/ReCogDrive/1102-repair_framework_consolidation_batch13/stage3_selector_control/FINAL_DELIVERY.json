@@ -1,0 +1,134 @@
+{
+  "status": "PASS_B13_LIGHT_VS_THREE_STEP_CONTROL_AND_COST",
+  "time": "2026-11-04T12:32:45.978583+00:00",
+  "report": {
+    "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage3b_selection_bridge.html",
+    "sha256": "9d9e2e6f1a843731f38872179d5e503d4c97b7ec9cb3dee1677bdddc5f227ac4"
+  },
+  "ordinary": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/ACCEPTANCE.json",
+    "sha256": "063289c144103b1a11aa79ccbd332876ad20fd52f7e1e66b71d0d1aecac095f3"
+  },
+  "performance": {
+    "name": "RL_LIGHT_K8_L15",
+    "entry": {
+      "name": "RL_LIGHT_K8_L15",
+      "Base_only": false,
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/selector_control/LIGHT_S20261028.json",
+        "sha256": "89651bfeaca3e2806c4d0e51b4704b85af9b8b0b4a52521f500a68b9bd478bb9"
+      },
+      "auxiliary": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/workflow/runs/LIGHT_READOUT_S20261028/formal/epoch4/weights.pt",
+        "sha256": "430d58b68c93fd86530c53c028bee0b1017acc787d6f30334187a21fed4f0a65"
+      },
+      "scorer": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/workflow/scorers/LIGHT_READOUT_S20261028/formal/epoch4/weights.pt",
+        "sha256": "69804711a0c0f1e4f87dae15badecceda00d8c4eaedae10d515096282942bce4"
+      },
+      "selected_by": "complete TUNE only"
+    },
+    "hardware": {
+      "device": "PPU-ZW810E",
+      "pod": "dlcrxtlhnu3meza6-master-0",
+      "memory_bytes": 102676561920,
+      "torch": "2.4.0"
+    },
+    "scenes": 128,
+    "repetitions": 5,
+    "latency_ms": {
+      "P50": 573.1721780030057,
+      "P95": 582.5554750830634
+    },
+    "peak_allocated_GiB": 5.667629241943359,
+    "peak_reserved_GiB": 6.376953125,
+    "components": {
+      "preprocessing": {
+        "P50": 123.87974849843886,
+        "P95": 127.84584560722578,
+        "median_percent": 21.591207991511887
+      },
+      "input_transfer": {
+        "P50": 0.7648735046386719,
+        "P95": 0.7761844635009766,
+        "median_percent": 0.13351336346272147
+      },
+      "recogdrive_visual": {
+        "P50": 154.07081985473633,
+        "P95": 154.22024803161622,
+        "median_percent": 26.87866437506159
+      },
+      "recogdrive_language": {
+        "P50": 165.1380729675293,
+        "P95": 165.30043754577636,
+        "median_percent": 28.80339588177268
+      },
+      "drivor_visual": {
+        "P50": 28.753005981445312,
+        "P95": 29.027064514160156,
+        "median_percent": 5.012031127492481
+      },
+      "expert_construction": {
+        "P50": 2.392789263627492,
+        "P95": 2.5292096975259484,
+        "median_percent": 0.4173020342658049
+      },
+      "candidate_behavior": {
+        "P50": 12.3026123046875,
+        "P95": 13.328018188476562,
+        "median_percent": 2.1450684048242845
+      },
+      "joint_scoring": {
+        "P50": 2.966583251953125,
+        "P95": 3.1752975463867186,
+        "median_percent": 0.5172527130379659
+      },
+      "final_action": {
+        "P50": 81.81169128417969,
+        "P95": 87.75227813720703,
+        "median_percent": 14.274870853747712
+      },
+      "output_transfer": {
+        "P50": 0.0482177734375,
+        "P95": 0.0650665283203125,
+        "median_percent": 0.008382489930892946
+      }
+    },
+    "overlap_ms": {
+      "P50": 0.0,
+      "P95": 0.0
+    },
+    "unattributed_ms": {
+      "P50": 0.7861463004956022,
+      "P95": 0.8632778615341522
+    },
+    "wait_for_scene_after_auxiliary_ms": {
+      "P50": 0.0,
+      "P95": 0.0
+    },
+    "storage_read_ms": {
+      "P50": 1.5421959978993982,
+      "P95": 2.6687850506277755
+    },
+    "input_prefetch_wait_ms": {
+      "P50": 0.007341004675254226,
+      "P95": 0.011831907613668589
+    },
+    "maximum_true_PDMS_difference": 7.515465616503292e-06,
+    "source": {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/deployment_serial_v2/formal/RL_LIGHT_K8_L15/ACCEPTANCE.json",
+      "sha256": "6eb4e8b9885acc5f798c2fab1254a2e07b82a97daf1c32778fcfa27db3e587ef"
+    }
+  },
+  "comparison_core": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage7_deployment/CORE_ACCEPTANCE.json",
+    "sha256": "c5547ee45c1f4d042903933be4affa0dc149e70ab015a5e287c09518781c928e"
+  },
+  "cost_source": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3_selector_control/deployment_serial_v2/formal/RL_LIGHT_K8_L15/ACCEPTANCE.json",
+    "sha256": "6eb4e8b9885acc5f798c2fab1254a2e07b82a97daf1c32778fcfa27db3e587ef"
+  },
+  "strict_serial_fallback": true,
+  "optimized_choice_flip_not_accepted": true,
+  "primary_comparison_is_official_native_core": true
+}

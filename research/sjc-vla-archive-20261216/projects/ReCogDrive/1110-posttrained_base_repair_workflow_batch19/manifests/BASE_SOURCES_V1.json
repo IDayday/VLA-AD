@@ -1,0 +1,125 @@
+{
+  "status": "FROZEN_B19_TWO_POSTTRAINED_BASE_SOURCES",
+  "time": "2026-11-10T01:15:00.398920+00:00",
+  "branches": [
+    {
+      "branch": "SFT_H50",
+      "source_experiment": "S219",
+      "source_acceptance": {
+        "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/acceptance/S219_FULL_ACCEPTANCE_V1.json",
+        "sha256": "e5403d15be1c74ce1083a66ab933c9e7534815a495fd4aa225c9fe4ec8a9c006"
+      },
+      "source_model": {
+        "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/runs/S219/formal_v2/segment14/COMPLETE.json",
+        "sha256": "85b94fc8d4d6a2ae973a78dddd77f945538bd45144a8b12a816d8ac77b47403e"
+      },
+      "actor_checkpoint": {
+        "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/runs/S219/formal_v2/segment14/weights.pt",
+        "sha256": "978bb4fff2a6cb9e8e3909d29ff11266c5fc8200b016a6a71450852dcace3740"
+      },
+      "original_training_seed": 20261027,
+      "selected_segment": 14,
+      "completed_updates": 20115,
+      "prior_full_population_metrics": [
+        {
+          "population": "TRAIN",
+          "scenes": 85813,
+          "ePDMS": 92.7133976419224,
+          "delta_IL": 1.5933447490406214,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/evaluation/S219/segment14/TRAIN/COMPLETE.json",
+            "sha256": "edd2cf13c1604e3272eeb498c24cd91900530451aab603e86826ac68db92db02"
+          }
+        },
+        {
+          "population": "TUNE",
+          "scenes": 17475,
+          "ePDMS": 91.72895678472551,
+          "delta_IL": 1.043258514658476,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/evaluation/S219/segment14/TUNE/COMPLETE.json",
+            "sha256": "68a55669d219e972242b28a8e1b070bc88a5852a473a551c6b3eb8d583fe51bc"
+          }
+        },
+        {
+          "population": "TEST",
+          "scenes": 12146,
+          "ePDMS": 87.74524165494357,
+          "delta_IL": 1.4449319771026934,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/evaluation/S219/segment14/TEST/COMPLETE.json",
+            "sha256": "7d188634acd8e76d4104198b7627693e9f9eece3c4fb23c6b3bcd9f82b9aecb3"
+          }
+        }
+      ],
+      "selected_as_highest_TEST_within_training_method_by_user": true,
+      "checkpoint_inside_each_run_selected_by_full_TUNE": true,
+      "new_projector_required": true,
+      "new_pairs_and_experts_required": true
+    },
+    {
+      "branch": "GRPO_H50",
+      "source_experiment": "S222",
+      "source_acceptance": {
+        "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/acceptance/S222_FULL_ACCEPTANCE_V1.json",
+        "sha256": "da21ca302f4003c01c34dbb808e424b25dc321749264de01163e7d840dcde6e4"
+      },
+      "source_model": {
+        "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/runs/S222/formal/segment00/COMPLETE.json",
+        "sha256": "ed8f5481446ac3aa53ce7985134c1ea3e5c939642b94d59fd4237ade5104015d"
+      },
+      "actor_checkpoint": {
+        "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/runs/S222/formal/segment00/weights.pt",
+        "sha256": "a6109651dab788b47059db2a126267f245bb4eb057d5cb6469b731571ed2338a"
+      },
+      "original_training_seed": 20261027,
+      "selected_segment": 0,
+      "completed_updates": 512,
+      "prior_full_population_metrics": [
+        {
+          "population": "TRAIN",
+          "scenes": 85813,
+          "ePDMS": 92.02403657524971,
+          "delta_IL": 0.9039836823679315,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/evaluation/S222/segment00/TRAIN/COMPLETE.json",
+            "sha256": "13fb44e3aa95f5d6ece7bda6eba04682460d4dcef08d1aec9996d73415657b5f"
+          }
+        },
+        {
+          "population": "TUNE",
+          "scenes": 17475,
+          "ePDMS": 91.36757250662728,
+          "delta_IL": 0.6818742365602376,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/evaluation/S222/segment00/TUNE/COMPLETE.json",
+            "sha256": "5ea930d4b60e5805aa25f7016f67d072072c4194d11ba513d232ca93c370149e"
+          }
+        },
+        {
+          "population": "TEST",
+          "scenes": 12146,
+          "ePDMS": 88.02976127035771,
+          "delta_IL": 1.7294515925168257,
+          "source": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_native_posttraining_v1/evaluation/S222/segment00/TEST/COMPLETE.json",
+            "sha256": "bf1482a6a2c382f60fb5d8d496f874f8767d6f0aa17db947b058491c03651776"
+          }
+        }
+      ],
+      "selected_as_highest_TEST_within_training_method_by_user": true,
+      "checkpoint_inside_each_run_selected_by_full_TUNE": true,
+      "new_projector_required": true,
+      "new_pairs_and_experts_required": true
+    }
+  ],
+  "reference_main": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/resources/NEW_BASELINE.json",
+    "sha256": "9f751829ad085bbd0506e844b2cbaa8928b40da75d99dcc66b66ca75119dbbaa"
+  },
+  "reference_method": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/reproduction_v1/METHOD_SPEC.json",
+    "sha256": "8a6a3feed34c77ac61d4f04f4b862c55328c4f75ff86496227923e690a24bc16"
+  },
+  "execution_scope": "Node intake and PLAN delivery; formal scientific reconstruction not submitted in this planning step"
+}

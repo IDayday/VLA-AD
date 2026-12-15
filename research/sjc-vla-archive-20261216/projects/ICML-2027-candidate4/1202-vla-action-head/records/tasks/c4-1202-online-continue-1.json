@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-1202-online-continue-1",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T19:29:55.737082+00:00",
+  "submitted_ns": 1796239795737098795,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-B",
+    "src/online_levels_queue.py",
+    "after-1"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "memory_gb": 8.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-online-gate-1"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/online-levels-scaling.md": "fd724e1703e89fdfac3a6c57920280323b9d5783de657fb363e2c6868c3883d1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_run.sh": "1a16ede43e12283716c187b5faa6a8eec859397111199c0e8f85c7540cb31e4d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_eval.py": "6ed5accc14ba7d7f3f8ab8ad821e8f6c5d156f8ed689e4b808daf726bb4c4e08",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_final_score.py": "94522eac6c6e0c17cbfdeb11565ce3a321ba634ff886f298708d19db9f6e24e1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_scores.py": "27ce07fc9b39003e73cffa354463940e2670ef2551adc387a40964ef4bf558dd",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_eval_model.py": "f77c8c713b763d7ad7467a35e3fff65a5253b5e008dd8855c2edb537ea0ac62c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_queue.py": "41318233e9353b40e1f14814cdd1c50b2b50816a460f88b71dca1cad07a64b42",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/records/online-levels-eval-engineering.json": "61ccc68b7efc84edd4765819422741b945220d20b7e5048478b724e489e9c2b7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_policies.py": "e6dafe4e0640c582cdee12098855510b949a458942318432edc100b84b7f9ca7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm.py": "8f0bec7c02cafa4bcddb115d73497bd958cab2c2cad9cbc9c2e085fa4c65df0b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_train.py": "78e3372fac77cf83fc171e3e90450b5f14f32f357cc44ff4894d8c13d34348c7"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

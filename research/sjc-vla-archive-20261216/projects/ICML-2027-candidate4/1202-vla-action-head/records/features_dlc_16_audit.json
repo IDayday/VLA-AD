@@ -1,0 +1,258 @@
+{
+  "comparison": {
+    "TRAIN": {
+      "scenes": 64,
+      "p1_vs_p2_max_abs": 0.0,
+      "p1_vs_p2_max_sample_rms": 0.0,
+      "dsw_shared_tokens": {
+        "0002267a294e52a7": {
+          "max_abs": 0.390625,
+          "rms": 0.038784805685281754
+        },
+        "00022b6fc91d554a": {
+          "max_abs": 0.453125,
+          "rms": 0.03527854382991791
+        }
+      }
+    },
+    "TUNE": {
+      "scenes": 64,
+      "p1_vs_p2_max_abs": 0.0,
+      "p1_vs_p2_max_sample_rms": 0.0,
+      "dsw_shared_tokens": {
+        "0000be0b1dc65be3": {
+          "max_abs": 0.44482421875,
+          "rms": 0.03910372033715248
+        },
+        "00029eec66d650e1": {
+          "max_abs": 0.7265625,
+          "rms": 0.044052835553884506
+        }
+      }
+    }
+  },
+  "p1": {
+    "workers": 16,
+    "samples": 128,
+    "warm_median_seconds_per_worker_sample": 0.3924218544998439,
+    "warm_worst_seconds_per_worker_sample": 1.290629920000356,
+    "peak_reserved_gib_per_worker": 5.55078125,
+    "pack_span_throughput_scenes_per_s_per_gpu_median": 0.6051391229782175,
+    "per_device": [
+      {
+        "device_position": 0,
+        "scenes": 8,
+        "span_s": 12.98396348953247,
+        "scenes_per_second": 0.6161446777364641
+      },
+      {
+        "device_position": 1,
+        "scenes": 8,
+        "span_s": 13.302160263061523,
+        "scenes_per_second": 0.6014060755391005
+      },
+      {
+        "device_position": 2,
+        "scenes": 8,
+        "span_s": 13.699394702911377,
+        "scenes_per_second": 0.5839674068446141
+      },
+      {
+        "device_position": 3,
+        "scenes": 8,
+        "span_s": 13.219218730926514,
+        "scenes_per_second": 0.6051794862342287
+      },
+      {
+        "device_position": 4,
+        "scenes": 8,
+        "span_s": 13.251744508743286,
+        "scenes_per_second": 0.6036941019140333
+      },
+      {
+        "device_position": 5,
+        "scenes": 8,
+        "span_s": 12.855556964874268,
+        "scenes_per_second": 0.6222989810444391
+      },
+      {
+        "device_position": 6,
+        "scenes": 8,
+        "span_s": 12.775800704956055,
+        "scenes_per_second": 0.6261838443438303
+      },
+      {
+        "device_position": 7,
+        "scenes": 8,
+        "span_s": 13.689053297042847,
+        "scenes_per_second": 0.5844085654723973
+      },
+      {
+        "device_position": 8,
+        "scenes": 8,
+        "span_s": 13.495452404022217,
+        "scenes_per_second": 0.5927922799843051
+      },
+      {
+        "device_position": 9,
+        "scenes": 8,
+        "span_s": 13.471456289291382,
+        "scenes_per_second": 0.5938481948948083
+      },
+      {
+        "device_position": 10,
+        "scenes": 8,
+        "span_s": 13.169661045074463,
+        "scenes_per_second": 0.6074567881906157
+      },
+      {
+        "device_position": 11,
+        "scenes": 8,
+        "span_s": 13.20068097114563,
+        "scenes_per_second": 0.6060293417806699
+      },
+      {
+        "device_position": 12,
+        "scenes": 8,
+        "span_s": 13.220982313156128,
+        "scenes_per_second": 0.6050987597222064
+      },
+      {
+        "device_position": 13,
+        "scenes": 8,
+        "span_s": 13.276074647903442,
+        "scenes_per_second": 0.6025877536974651
+      },
+      {
+        "device_position": 14,
+        "scenes": 8,
+        "span_s": 13.211714744567871,
+        "scenes_per_second": 0.6055232159239042
+      },
+      {
+        "device_position": 15,
+        "scenes": 8,
+        "span_s": 13.01429533958435,
+        "scenes_per_second": 0.6147086562318251
+      }
+    ],
+    "torch_transformers_device": [
+      "2.11.0",
+      "5.12.1",
+      "PPU-ZW810E"
+    ]
+  },
+  "p2": {
+    "workers": 32,
+    "samples": 128,
+    "warm_median_seconds_per_worker_sample": 0.5612391624999873,
+    "warm_worst_seconds_per_worker_sample": 1.4896950389993435,
+    "peak_reserved_gib_per_worker": 5.55078125,
+    "pack_span_throughput_scenes_per_s_per_gpu_median": 1.4139124471877809,
+    "per_device": [
+      {
+        "device_position": 0,
+        "scenes": 8,
+        "span_s": 5.585545301437378,
+        "scenes_per_second": 1.4322683942678416
+      },
+      {
+        "device_position": 1,
+        "scenes": 8,
+        "span_s": 6.017810106277466,
+        "scenes_per_second": 1.329387245312845
+      },
+      {
+        "device_position": 2,
+        "scenes": 8,
+        "span_s": 5.477710485458374,
+        "scenes_per_second": 1.4604641886856788
+      },
+      {
+        "device_position": 3,
+        "scenes": 8,
+        "span_s": 6.042875051498413,
+        "scenes_per_second": 1.323873145120929
+      },
+      {
+        "device_position": 4,
+        "scenes": 8,
+        "span_s": 5.758410930633545,
+        "scenes_per_second": 1.389272161429409
+      },
+      {
+        "device_position": 5,
+        "scenes": 8,
+        "span_s": 5.347182989120483,
+        "scenes_per_second": 1.4961148732476532
+      },
+      {
+        "device_position": 6,
+        "scenes": 8,
+        "span_s": 5.693588018417358,
+        "scenes_per_second": 1.405089369677252
+      },
+      {
+        "device_position": 7,
+        "scenes": 8,
+        "span_s": 5.93019700050354,
+        "scenes_per_second": 1.3490276966044654
+      },
+      {
+        "device_position": 8,
+        "scenes": 8,
+        "span_s": 5.0908238887786865,
+        "scenes_per_second": 1.5714548715059242
+      },
+      {
+        "device_position": 9,
+        "scenes": 8,
+        "span_s": 5.594678163528442,
+        "scenes_per_second": 1.4299303313194647
+      },
+      {
+        "device_position": 10,
+        "scenes": 8,
+        "span_s": 5.112256288528442,
+        "scenes_per_second": 1.564866772808605
+      },
+      {
+        "device_position": 11,
+        "scenes": 8,
+        "span_s": 6.027622699737549,
+        "scenes_per_second": 1.3272230858690495
+      },
+      {
+        "device_position": 12,
+        "scenes": 8,
+        "span_s": 5.6229705810546875,
+        "scenes_per_second": 1.4227355246983098
+      },
+      {
+        "device_position": 13,
+        "scenes": 8,
+        "span_s": 5.578275918960571,
+        "scenes_per_second": 1.434134868231954
+      },
+      {
+        "device_position": 14,
+        "scenes": 8,
+        "span_s": 5.765639066696167,
+        "scenes_per_second": 1.3875304901082144
+      },
+      {
+        "device_position": 15,
+        "scenes": 8,
+        "span_s": 5.883996963500977,
+        "scenes_per_second": 1.3596200082401133
+      }
+    ],
+    "torch_transformers_device": [
+      "2.11.0",
+      "5.12.1",
+      "PPU-ZW810E"
+    ]
+  },
+  "dsw_reference": "INITIAL_DSW_PPU_TORCH2_11_TRANSFORMERS5_12_MODEL_BUFFER_CAST_BF16",
+  "dsw_current_forward_reference": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/features_dsw_parity.json"
+}

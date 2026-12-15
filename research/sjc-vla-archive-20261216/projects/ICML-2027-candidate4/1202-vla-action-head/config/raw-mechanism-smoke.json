@@ -1,0 +1,125 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw-smoke",
+    "input_width": 1536,
+    "vocab": 256,
+    "width": 64,
+    "depth": 1,
+    "steps": 5,
+    "pairs": 4,
+    "lr": 0.00045,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.1,
+    "v1_weight": 0.5,
+    "pref_weight": 0.2,
+    "projection_scale": 0.75,
+    "extra_weight": 0.5,
+    "aux_weight": 0.3,
+    "local_slots": 16,
+    "global_slots": 8,
+    "edges": 4,
+    "tie_state": true,
+    "sampler": "reversal",
+    "constraint": "within",
+    "checkpoints": [],
+    "seed": 270404
+  },
+  "trials": [
+    {
+      "name": "reversal-s1",
+      "sampler": "reversal",
+      "constraint": "within",
+      "seed": 270404
+    },
+    {
+      "name": "sham-s1",
+      "sampler": "sham",
+      "constraint": "within",
+      "seed": 270404
+    },
+    {
+      "name": "ordinary-s1",
+      "sampler": "single_hard",
+      "constraint": "within",
+      "seed": 270404
+    },
+    {
+      "name": "reliable-s1",
+      "sampler": "reversal",
+      "constraint": "reliable_cross",
+      "seed": 270404
+    },
+    {
+      "name": "reversal-s2",
+      "sampler": "reversal",
+      "constraint": "within",
+      "seed": 270405
+    },
+    {
+      "name": "sham-s2",
+      "sampler": "sham",
+      "constraint": "within",
+      "seed": 270405
+    },
+    {
+      "name": "ordinary-s2",
+      "sampler": "single_hard",
+      "constraint": "within",
+      "seed": 270405
+    },
+    {
+      "name": "reliable-s2",
+      "sampler": "reversal",
+      "constraint": "reliable_cross",
+      "seed": 270405
+    },
+    {
+      "name": "reversal-s3",
+      "sampler": "reversal",
+      "constraint": "within",
+      "seed": 270406
+    },
+    {
+      "name": "sham-s3",
+      "sampler": "sham",
+      "constraint": "within",
+      "seed": 270406
+    },
+    {
+      "name": "ordinary-s3",
+      "sampler": "single_hard",
+      "constraint": "within",
+      "seed": 270406
+    },
+    {
+      "name": "reliable-s3",
+      "sampler": "reversal",
+      "constraint": "reliable_cross",
+      "seed": 270406
+    },
+    {
+      "name": "shared-s1",
+      "sampler": "shared_hard",
+      "constraint": "within",
+      "seed": 270404
+    },
+    {
+      "name": "double-s1",
+      "sampler": "reversal",
+      "constraint": "more_within",
+      "seed": 270404
+    },
+    {
+      "name": "joint-s1",
+      "sampler": "reversal",
+      "constraint": "joint",
+      "seed": 270404
+    },
+    {
+      "name": "reliablewithin-s1",
+      "sampler": "reversal",
+      "constraint": "reliable_within",
+      "seed": 270404
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "edge85-fit-f006-v1",
+  "group": "edge85-fit",
+  "priority": 4,
+  "submitted": "2026-11-26T08:47:36.510075+00:00",
+  "submitted_ns": 1795682856510090399,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/train.py"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 12,
+    "memory_gb": 48.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "8"
+  },
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/f006-smoke/ACCEPTED.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/confirm.json": "6d77f3e431ab20b0e1265b8460586c77403731aa893f5db9fd14a0079187eedf",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/validation.json": "6481101fe7810ccfbe37b7f013d3fe0d0ab09ca3a7ee18d736908ef7e25cb8ec",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/calibrate.py": "0d39f96fdddf0a80521af4bbef8111f975e84c1ca0858fe395b1b7a7a9114b52",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/train.py": "136521d107cc59c153d26687a0de5782eeaae80dfcc8e87695b35f2872c6d3c2",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/prepare.py": "2819dd6c1eccd75efeba5eb493e05591764172911bbebc0f874741aa81fc96ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/recipe.json": "764f5fb995d7f0630ff14df9a647eb898923cc1d01a44c443b577d7b3dfb70aa",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/split.json": "330ed908c8d40e130a24d4a2bf1271be92992f7aebc525abe55056ae5eb474ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f006-route-conditioning/train.json": "d85f77ab21e6516d9e559892de5bb953154ea642f3b5321d177b81a6fd918d0d"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

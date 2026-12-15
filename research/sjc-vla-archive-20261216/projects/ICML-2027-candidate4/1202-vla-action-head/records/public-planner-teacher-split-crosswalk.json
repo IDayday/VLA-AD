@@ -1,0 +1,83 @@
+{
+  "status": "AUTHOR_VALIDATION_VISIBLE_NOT_INDEPENDENT",
+  "version": "f02665403df799c1b4ddd8b0d34e073f0555c13a",
+  "checkpoint_validation_history": {
+    "v1": {
+      "published_lightning_epoch_zero_based": 23,
+      "published_optimizer_step": 31896,
+      "validation_monitor": "val/score_epoch",
+      "validation_monitor_has_value": true,
+      "recorded_filenames_by_callback": {
+        "val/score_epoch": "best-epoch=21-step=29238.ckpt",
+        "periodic": "epoch=23-step=31896.ckpt"
+      },
+      "published_step_matches_best_val_snapshot": false,
+      "published_step_matches_periodic_snapshot": true,
+      "training_run_descriptor": "01.14_16.27"
+    },
+    "v2": {
+      "published_lightning_epoch_zero_based": 9,
+      "published_optimizer_step": 13290,
+      "validation_monitor": "val/score_epoch",
+      "validation_monitor_has_value": true,
+      "recorded_filenames_by_callback": {
+        "val/score_epoch": "best-epoch=9-step=13290.ckpt",
+        "periodic": "epoch=8-step=11961.ckpt"
+      },
+      "published_step_matches_best_val_snapshot": true,
+      "published_step_matches_periodic_snapshot": false,
+      "training_run_descriptor": "11.07_12.05"
+    },
+    "local_25epochs": {
+      "published_lightning_epoch_zero_based": 24,
+      "published_optimizer_step": 40325,
+      "validation_monitor": "val/score_epoch",
+      "validation_monitor_has_value": true,
+      "recorded_filenames_by_callback": {
+        "val/score_epoch": "best-epoch=20-step=33873.ckpt",
+        "periodic": "epoch=24-step=40325.ckpt"
+      },
+      "published_step_matches_best_val_snapshot": false,
+      "published_step_matches_periodic_snapshot": true,
+      "training_run_descriptor": "11.10_20.28"
+    }
+  },
+  "source_audit_sha256": "d7f08a1de3e7f009b639fff87fff761331da993eb8556039c56ea261ced2de48",
+  "archive": {
+    "archive_path": "runtime/public_planner_teacher/author-project-token-crosswalk.npz",
+    "archive_sha256": "3855ea89583f53887fc2c628b1de17d6d59b625c02378062dbba18e3c0800b6c",
+    "columns": [
+      "token",
+      "log",
+      "session",
+      "project_split",
+      "author_split"
+    ],
+    "rows": 103288,
+    "TUNE_held_out_from_author_gradients": 4441,
+    "TUNE_held_out_from_author_gradients_recordings": [
+      "2021.06.07.11.59.52_veh-35",
+      "2021.06.07.12.42.11_veh-38",
+      "2021.06.07.13.53.57_veh-35",
+      "2021.06.07.17.48.02_veh-38",
+      "2021.06.07.18.53.26_veh-26",
+      "2021.06.07.19.29.59_veh-38",
+      "2021.06.08.17.25.03_veh-35",
+      "2021.07.24.16.48.51_veh-17",
+      "2021.07.24.18.06.35_veh-35",
+      "2021.08.24.17.34.27_veh-45",
+      "2021.08.24.18.30.46_veh-08",
+      "2021.08.31.12.21.30_veh-40",
+      "2021.08.31.14.40.58_veh-40",
+      "2021.09.14.18.43.41_veh-45",
+      "2021.10.05.04.38.41_veh-50",
+      "2021.10.05.06.31.40_veh-52"
+    ],
+    "upstream_gradient_recordings": 101,
+    "upstream_validation_recordings": 61,
+    "tune_val_overlap_with_upstream_gradient_recordings": []
+  },
+  "tune_labels_or_results_read": false,
+  "test_inputs_read": false,
+  "created_utc": "2026-12-02T15:37:06.608349+00:00"
+}

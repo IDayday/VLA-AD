@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "edge85-persistent-cpu32-parity-v2",
+  "group": "edge85-stream",
+  "priority": 1,
+  "submitted": "2026-11-26T10:38:52.322753+00:00",
+  "submitted_ns": 1795689532322767838,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_validate.py",
+    "verify-existing"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 12,
+    "memory_gb": 48.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/work/persistent/pipeline-pilot/COMPUTED.json": "ecb59437ef4dfc16e4fe273504cd611095dc9dee0809c99e68212dc27e36e39b",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/persistent_validate.py": "9e577bc3c98cd3d0c13879ef546fc578e27b927b85d980ae848cfaa05ae048cd",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/execution/pipeline-pilot-score-locators.json": "4135f785cbc9e73806442054f1bcec95cd9947495ddbac9265cdef7c22288bb0",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v023-stock-rig-motion/CHECKPOINT.json": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4",
+    "{workspace}/Alpamayo/1126-edge-single-85/work/persistent/pipeline-pilot/SCORE-WORKERS.json": "2a1ea03305bfb2e54b6001c74c6d7bcd45fda7cbd872dfc79bf0527bf3e25091"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

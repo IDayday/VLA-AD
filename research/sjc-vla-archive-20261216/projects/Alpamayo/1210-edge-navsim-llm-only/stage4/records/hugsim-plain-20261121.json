@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "identity": {
+    "kind": "hugsim",
+    "group": "plain",
+    "epoch": 4,
+    "seed": 20261121,
+    "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+    "controller": "corrected_heading_v1",
+    "candidates": 1
+  },
+  "split": "HUGSIM",
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+  "controller": "corrected_heading_v1",
+  "coverage": 436,
+  "seed": 20261121,
+  "scores": {
+    "hdscore": 0.49803408828590956,
+    "pdms": 0.7023177498167172,
+    "nc": 0.758176947358118,
+    "dac": 0.954472910644686,
+    "ttc": 0.7253328945158584,
+    "c": 0.9704158102007564,
+    "rc": 0.5782494494827243
+  },
+  "domains": {
+    "kitti360": {
+      "count": 113,
+      "scores": {
+        "hdscore": 0.3663217380834727,
+        "pdms": 0.5317161595991958,
+        "nc": 0.6471049185771661,
+        "dac": 0.8416639641997712,
+        "ttc": 0.6061421691545452,
+        "c": 0.9774258159021384,
+        "rc": 0.4651129193826227
+      }
+    },
+    "nuscenes": {
+      "count": 88,
+      "scores": {
+        "hdscore": 0.4997105661649141,
+        "pdms": 0.7480751658393986,
+        "nc": 0.800265045218105,
+        "dac": 0.993877197011999,
+        "ttc": 0.7505359885559996,
+        "c": 0.9598947919669276,
+        "rc": 0.5833997355271109
+      }
+    },
+    "pandaset": {
+      "count": 127,
+      "scores": {
+        "hdscore": 0.5625024300736072,
+        "pdms": 0.7746337958611644,
+        "nc": 0.7965362203591965,
+        "dac": 1.0,
+        "ttc": 0.7806145749177641,
+        "c": 0.970465667545216,
+        "rc": 0.6241368127121782
+      }
+    },
+    "waymo": {
+      "count": 108,
+      "scores": {
+        "hdscore": 0.5586682189570703,
+        "pdms": 0.7584954279365244,
+        "nc": 0.794989530408412,
+        "dac": 0.9868608124949355,
+        "ttc": 0.7644986933978393,
+        "c": 0.9715953201782972,
+        "rc": 0.63846711243888
+      }
+    }
+  },
+  "idm_endpoint_repairs": {},
+  "reconstructions": 81,
+  "seconds": 2279.5067107450013,
+  "task": "edge1210-frozen-e04-hugsim-plain-s20261121",
+  "node": "dlc1eyurd7t0qa1g-master-0",
+  "scoring_overlap": null,
+  "variant": "plain",
+  "epoch": 4,
+  "accepted_at": "2026-12-11T06:56:35.878468+00:00",
+  "output": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/runs/hugsim/plain/20261121"
+}

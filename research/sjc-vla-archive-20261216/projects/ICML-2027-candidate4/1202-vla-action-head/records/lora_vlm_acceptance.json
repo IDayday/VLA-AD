@@ -1,0 +1,26 @@
+{
+  "status": "PASS_DSW_TRAINABLE_LORA_AND_CLEAN_CLI",
+  "actual_ddp_world": 1,
+  "dsw_gpu_gate": "runtime/lora_vlm_gate/complete.json",
+  "dsw_training_receipt": "runtime/lora_vlm_cli_gate/epoch-0001/receipt.json",
+  "dsw_profile": "runtime/lora_vlm_cli_gate/profile.json",
+  "full_catalog_cpu_probe": "runtime/lora_vlm_catalog_gate/complete.json",
+  "restart_gate_skips_complete_epoch": true,
+  "ready_window_images": [
+    256,
+    1024,
+    4096
+  ],
+  "actual_formal_16_gpu_training": false,
+  "train_warm_images_per_second_per_card": 2.3729413939135755,
+  "peak_reserved_gib": 6.857421875,
+  "projected_16_gpu_warm_seconds_per_epoch": {
+    "256": 6.742686541285365,
+    "1024": 26.97074616514146,
+    "4096": 107.88298466056584,
+    "85813": 2260.195938153598
+  },
+  "validated_full_catalog_inputs": 85813,
+  "full_train_tail_integration_remaining": true,
+  "source_sha256": "28c962b2d5b999872e20694716ff3473d9bd7de4c55a836894d5f11ab9400fb5"
+}

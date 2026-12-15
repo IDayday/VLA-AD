@@ -1,0 +1,119 @@
+{
+  "status": "accepted",
+  "utc": "2026-11-26T11:18:38.213360+00:00",
+  "goal_85_verified": false,
+  "previous_trained_scores_eligible": false,
+  "external_planner": false,
+  "training": false,
+  "candidate_count": 1,
+  "selected": "v023-stock-rig-motion",
+  "active": "v023-stock-rig-motion",
+  "archive": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4",
+  "scores": {
+    "1": 78.90340220080715,
+    "2": 77.14928401696629
+  },
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "endpoints": 12146,
+  "sessions": 44,
+  "rows_per_metric": 36438,
+  "produced_trajectories": 36437,
+  "native_missing": 1,
+  "full_trajectory_coverage": false,
+  "fixed_denominator_bounds": {
+    "1": [
+      78.90124186506583,
+      78.90398625279293
+    ],
+    "2": [
+      77.14456826774811,
+      77.15005704320231
+    ]
+  },
+  "paired_primary": {
+    "1": {
+      "seed": 20261121,
+      "endpoints": 12146,
+      "reference": 77.50577183929562,
+      "candidate": 78.56805500218344,
+      "delta": 1.062283162887831,
+      "session_ci": [
+        0.08241876552975559,
+        2.1108830742138434
+      ],
+      "by_route": {
+        "左转": {
+          "scenes": 2501,
+          "first_batch": 44.829481674448715,
+          "reference": 72.19585610989252,
+          "final": 78.75018848678992,
+          "paired_delta": 6.554332376897401
+        },
+        "直行": {
+          "scenes": 8070,
+          "first_batch": 82.16059536794454,
+          "reference": 81.46513097446795,
+          "final": 79.96107305140949,
+          "paired_delta": -1.504057923058471
+        },
+        "右转": {
+          "scenes": 1575,
+          "first_batch": 47.06235262828833,
+          "reference": 65.65057883510286,
+          "final": 71.14127944519623,
+          "paired_delta": 5.490700610093371
+        }
+      }
+    },
+    "2": {
+      "seed": 20261121,
+      "endpoints": 12146,
+      "reference": 75.56278486466245,
+      "candidate": 76.64276079220853,
+      "delta": 1.0799759275460807,
+      "session_ci": [
+        0.08825810332589791,
+        2.1313567188066855
+      ],
+      "by_route": {
+        "左转": {
+          "scenes": 2501,
+          "first_batch": 42.340093527048936,
+          "reference": 66.44687182824673,
+          "final": 73.71572742561952,
+          "paired_delta": 7.2688555973727995
+        },
+        "直行": {
+          "scenes": 8070,
+          "first_batch": 81.7574860841373,
+          "reference": 80.79842799637397,
+          "final": 79.34775466912699,
+          "paired_delta": -1.4506733272469854
+        },
+        "右转": {
+          "scenes": 1575,
+          "first_batch": 44.6141233363838,
+          "reference": 63.21183783682991,
+          "final": 67.43083054656228,
+          "paired_delta": 4.218992709732379
+        }
+      }
+    }
+  },
+  "baseline_seeds": [
+    20261121
+  ],
+  "reference": "v018-stock-wide",
+  "performance": "abb502ac7d6ef0a83e1a177d2f5c3a608500675aad8770b4181f9d644e8c5215",
+  "cpu_validation": "dec26c719fd8e941a22c0a4f6f8c5693e82e2c34ba3a58e9e73fd4a85f19d790",
+  "single_node_retirement": "b3a5bd99e96eadf7f47d182d1282d18f3e70a8c56015d546ff9e1010391f4b08",
+  "rollback": "82b746cd551c6ce7a2970fa794d33f2b4e6597bcab4ed7448377ca5fd12a66e1",
+  "population": "9d1fbaf91e0dc7b83536ddfad7141c45bcb038c3ee8405faacdf77a5ee307462",
+  "source": "73ff4843258c426a5be4ee1717c4fc99d6b7f5a7512db40df8ee7028a8719efe",
+  "report_sha256": "6fb423a09ef159b7397f0c7d64e4ef90641724516d6b1e4d5d2da1091242bb79",
+  "checked_links": 71
+}

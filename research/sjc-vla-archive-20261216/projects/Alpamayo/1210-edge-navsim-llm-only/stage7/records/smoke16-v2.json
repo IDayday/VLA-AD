@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "node": "dlc1lm9slngzahc4-master-0",
+  "first": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/smoke16/train/checkpoint-2",
+  "resumed": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/smoke16/train/checkpoint-4",
+  "layout": {
+    "status": "PASS",
+    "world_size": 16,
+    "batches_per_rank": 6,
+    "accumulation": 4,
+    "examples": 81,
+    "steps_per_epoch": 2,
+    "total": 4,
+    "resumed_at": 2,
+    "warmup_steps": 1
+  },
+  "update": {
+    "status": "PASS",
+    "parameter_counts": {
+      "vlm.model.language_model.": 1686226944,
+      "vlm.lm_head.": 276824064,
+      "expert.": 198769666,
+      "vlm.model.visual.": 412649712,
+      "vlm.model.projector.": 76692992
+    },
+    "optimizer_tensors": 464,
+    "world_size": 16,
+    "optimizer_step": 3,
+    "changed": [
+      "vlm.model.language_model.layers.0.input_layernorm.weight",
+      "vlm.lm_head.weight",
+      "expert.action_out_proj.weight"
+    ],
+    "isolated_expert_backward": null,
+    "frozen_gradients": 0
+  }
+}

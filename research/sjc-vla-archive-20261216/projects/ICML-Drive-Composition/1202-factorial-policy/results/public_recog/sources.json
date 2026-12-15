@@ -1,0 +1,63 @@
+{
+  "public_models": {
+    "il": {
+      "url": "https://huggingface.co/owl10/ReCogDrive-2B-IL/blob/main/ReCogDrive_Diffusion_Planner_2B_IL.ckpt",
+      "sha256": "4569221da6962d4e26d21a463cd70c06a7ad4d76654943fb3870086f43bdb443"
+    },
+    "rl": {
+      "url": "https://huggingface.co/owl10/ReCogDrive-2B-RL/blob/main/ReCogDrive_Diffusion_Planner_2B_RL.ckpt",
+      "sha256": "23fb949b10387efeff87e093703d5faf41b61b9e5ead16d4076661e3c7c08a20"
+    },
+    "vision_language_encoder": {
+      "url": "https://huggingface.co/owl10/ReCogDrive-VLM-2B/blob/main/model.safetensors",
+      "sha256": "79fb39297e322cd2d3dc68d4f23b86ff85806b336a4d5d0ed5db9b66e4034a3c"
+    }
+  },
+  "clip_input": {
+    "view": "current CAM_F0",
+    "feature_keys": [
+      "last_hidden_state",
+      "history_trajectory",
+      "status_feature",
+      "high_command_one_hot"
+    ],
+    "from_full_public_NAVTEST": true
+  },
+  "model_source": {
+    "repository": "https://github.com/xiaomi-research/recogdrive",
+    "commit": "175c71818e15d963a2a19a36e6dfe16d5bb6d3a4",
+    "local_public_source_manifest_sha256": "39dadb284975c1f4104ac91d27f0d61fb4005e4d5cdb2e8052028637183ac358"
+  },
+  "versioned_local_dependencies": {
+    "timm": "1.0.20",
+    "diffusers": "0.38.0",
+    "peft": "0.17.1",
+    "decord": "0.6.0"
+  },
+  "fresh_inference": {
+    "seed_root": 20261202,
+    "seed_formula": "uint32(sha256(utf8(token + '|20261202|0'))[:8] hex)",
+    "heads_reexecuted": true,
+    "feature_cache_manifest_sha256": "03a71a4ccb9674024efa6cb29405df64ac7568f39b20188ec479a8388555193f",
+    "dtype": "float32",
+    "batch_size": 1,
+    "ddim_step_indices": [
+      80,
+      60,
+      40,
+      20,
+      0
+    ],
+    "tf32": false,
+    "autocast": false
+  },
+  "raw_frontend_extra_tokenizer_file": {
+    "file": "merges.txt",
+    "bytes": 1670344,
+    "sha256": "455e0caaa06abffc663e9282dfe71dde07fd1991eaf24146bf08793c4dba4497",
+    "git_blob": "8488ce08857fb9abc0dd05fd9f399d6d0234686f",
+    "stored_download_metadata": [],
+    "official_oid": "8488ce08857fb9abc0dd05fd9f399d6d0234686f",
+    "source_url": "https://huggingface.co/owl10/ReCogDrive-VLM-2B/blob/main/merges.txt"
+  }
+}

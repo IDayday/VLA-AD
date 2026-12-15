@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "c4-1202-qwen-throughput",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T14:32:53.905439+00:00",
+  "submitted_ns": 1796221973905454601,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/run_qwen_measured.py",
+    "gate"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 101,
+    "memory_gb": 480.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/run_qwen_measured.py": "5f0fed77933f00d5a0b3d0cc6b9370d64dca274743808f4bbcb1719542c2a9a5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_backbone_throughput.py": "a50bb35ba18be36389715bb58e2449f33b69acc1569d04046c37e1dcb37e158a",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/qwen_backbone_perf/manifest.json": "9c9a4b8aa7015f31a6a877c2bc98592b53ab833b30ce38f4728b145c8a03779f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_backbone.py": "f302850281335730d5ff0ae229eaecd01404dfdf979a84ca179d7936f27bf410",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_backbone_pack.py": "875304839c05de565796cc6c280e18235f016ddaf718d707d1400875c6ddb637"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

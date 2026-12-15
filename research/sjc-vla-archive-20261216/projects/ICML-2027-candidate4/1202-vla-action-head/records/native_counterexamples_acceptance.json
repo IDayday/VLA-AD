@@ -1,0 +1,55 @@
+{
+  "status": "PASS_DSW_NATIVE64_AND_NATIVE256_COUNTEREXAMPLE_GATE",
+  "engineering_panels": {
+    "main64": {
+      "file": "runtime/native_counterexamples_main64_verified/summary.json",
+      "overlap": 1282,
+      "gate_scenes": 12,
+      "independent_mixed_queries": 72,
+      "same64_max_error": {}
+    },
+    "main256": {
+      "file": "runtime/native_counterexamples_main256_verified/summary.json",
+      "overlap": 1282,
+      "gate_scenes": 2,
+      "independent_mixed_queries": 12,
+      "same64_max_error": {
+        "v1": 0.0,
+        "v2": 0.0
+      }
+    },
+    "transfer64": {
+      "file": "runtime/native_counterexamples_transfer64_verified/summary.json",
+      "overlap": 155,
+      "gate_scenes": 12,
+      "independent_mixed_queries": 72,
+      "same64_max_error": {}
+    }
+  },
+  "official_native256_gate": {
+    "v1": {
+      "file": "runtime/native_counterexamples_native256_gate/v1/complete.json",
+      "actions": 512,
+      "singletons": 6,
+      "max_metric_delta": 0,
+      "elapsed_s": 13.784760103997542
+    },
+    "v2": {
+      "file": "runtime/native_counterexamples_native256_gate/v2/complete.json",
+      "actions": 512,
+      "singletons": 6,
+      "max_metric_delta": 0,
+      "elapsed_s": 12.910427405993687
+    }
+  },
+  "monotonic_and_own_low_verified": true,
+  "exact_per_scene_matched_coverage_verified": true,
+  "primary_formal_scenes": 1282,
+  "backup_exact_overlap": 155,
+  "complete_full_replay_present_at_gate": {
+    "v1": false,
+    "v2": false
+  },
+  "formal_submitted": false,
+  "source_sha256": "b8b092b511e3dea4a7a4f1167488529149ddbca40db18e4aecd3b6568a43a1be"
+}

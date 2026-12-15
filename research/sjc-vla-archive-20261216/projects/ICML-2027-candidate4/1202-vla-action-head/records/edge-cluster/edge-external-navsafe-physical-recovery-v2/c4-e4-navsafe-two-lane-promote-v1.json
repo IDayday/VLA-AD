@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-e4-navsafe-two-lane-promote-v1",
+  "group": "c4-vla1202-edge",
+  "priority": -17,
+  "submitted": "2026-12-04T19:05:44.134908+00:00",
+  "submitted_ns": 1796411144134923451,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlch36bkb1sl1c3u",
+    "--",
+    "{python}",
+    "-B",
+    "src/edge_external/promote_navsafe_lanes.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 20,
+    "memory_gb": 72.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-navsafe-two-lane-physical-v1"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/two-lane-physical-cases.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe-priority.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe-expert-matched-campaign.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/prioritize_navsafe.py": "6540c55da14b6de40fc5c3a38b2769dd8c64e5221a7dfd0f1ad5dcbbc388c6ce",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/submit_campaign.py": "47949b29d316977db0c6825bb0f400a62782c30668be899ada4bdcedf8b2c032",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/stage_navsafe_expert.py": "9b22cbb2dce2795b413d8cf96c0cacdb81817574496bbf87b8d0b403bfefaa2a",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_16card_lanes.py": "df67b1105e5c4160e3e5d9f04a8c58d154872529f013111358cff18fd347e87a",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/local_c4_entry.py": "e08918324463db0da9ecb1a894926dc113afc4990132fcf512d5c2ecf63f61bf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/promote_navsafe_lanes.py": "3db9849085c348b48dd2f068d52d5e88e25000ede7a3c259b3d8484d0ca8fbb2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_balanced_lanes.py": "03d2c31dde637425029954ed2a4dca03cd8c663f9f03245b96d97abe7a75bf85",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_expert_comparison.py": "c1e50428268ea5989bbea834513ba55460b27280060d0d79d7002b5543cc2205"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

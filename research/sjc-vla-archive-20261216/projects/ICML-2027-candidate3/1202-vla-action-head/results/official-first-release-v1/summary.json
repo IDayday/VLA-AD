@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "selected_primary": "spatial_vlm-projected-ensemble",
+  "primary_passed": [],
+  "same_model_passing": {
+    "front--executed-topk-ensemble--direct-k64": [],
+    "front--executed-topk-s1202--direct-k64": [],
+    "front--executed-topk-s1203--direct-k64": [],
+    "front--executed-topk-s1204--direct-k64": [],
+    "front--nominal-topk-ensemble--direct-k64": [],
+    "front--nominal-topk-s1202--direct-k64": [],
+    "front--nominal-topk-s1203--direct-k64": [],
+    "front--nominal-topk-s1204--direct-k64": [],
+    "spatial_vlm-command-ensemble": [],
+    "spatial_vlm-command-s1202": [],
+    "spatial_vlm-command-s1203": [],
+    "spatial_vlm-command-s1204": [],
+    "spatial_vlm-global-ensemble": [],
+    "spatial_vlm-global-s1202": [],
+    "spatial_vlm-global-s1203": [],
+    "spatial_vlm-global-s1204": [],
+    "spatial_vlm-mirrored-ensemble": [],
+    "spatial_vlm-mirrored-s1202": [],
+    "spatial_vlm-mirrored-s1203": [],
+    "spatial_vlm-mirrored-s1204": [],
+    "spatial_vlm-projected-ensemble": [],
+    "spatial_vlm-projected-s1202": [],
+    "spatial_vlm-projected-s1203": [],
+    "spatial_vlm-projected-s1204": []
+  },
+  "benchmarks": {
+    "TEST-v1.1": {
+      "metric": "NAVTEST v1.1 PDMS",
+      "records": 12146,
+      "blocks": 44,
+      "primary_score": 0.9024387208025391,
+      "group_scores": {
+        "spatial-projected": 0.8940082543154487,
+        "spatial-projected-ensemble": 0.9024387208025391,
+        "spatial-command": 0.8953803839094852,
+        "spatial-command-ensemble": 0.9021408690738147,
+        "spatial-global": 0.8949076356138023,
+        "spatial-global-ensemble": 0.9021400210855232,
+        "spatial-mirrored": 0.8935605736221607,
+        "spatial-mirrored-ensemble": 0.9007612292830922,
+        "conventional-executed": 0.8891492352263235,
+        "conventional-executed-ensemble": 0.8983201783839846,
+        "conventional-nominal": 0.8890350842790644,
+        "conventional-nominal-ensemble": 0.8963468211373123,
+        "published-IL": 0.8605530244657675
+      },
+      "threshold_points": 93.0,
+      "passing_frozen_policies": []
+    },
+    "TEST-v2.2": {
+      "metric": "NAVTEST single-stage ePDMS",
+      "records": 12146,
+      "blocks": 44,
+      "primary_score": 0.897907265672578,
+      "group_scores": {
+        "spatial-projected": 0.8895669400534721,
+        "spatial-projected-ensemble": 0.897907265672578,
+        "spatial-command": 0.8909752046447283,
+        "spatial-command-ensemble": 0.8972746813593762,
+        "spatial-global": 0.8879723049080868,
+        "spatial-global-ensemble": 0.8952344825412151,
+        "spatial-mirrored": 0.888984002760005,
+        "spatial-mirrored-ensemble": 0.8964619427928429,
+        "conventional-executed": 0.8858561868865714,
+        "conventional-executed-ensemble": 0.8952922782344026,
+        "conventional-nominal": 0.8852400739401527,
+        "conventional-nominal-ensemble": 0.8919399759880723,
+        "published-IL": 0.8630030967784088
+      },
+      "threshold_points": 90.7,
+      "passing_frozen_policies": []
+    },
+    "NAVHARD-v2.2": {
+      "metric": "NavHard two-stage ePDMS",
+      "records": 5912,
+      "blocks": 225,
+      "primary_score": 0.40995663882211014,
+      "group_scores": {
+        "spatial-projected": 0.38995870790018117,
+        "spatial-projected-ensemble": 0.40995663882211014,
+        "spatial-command": 0.38835923421125146,
+        "spatial-command-ensemble": 0.40892443132896095,
+        "spatial-global": 0.38302590831056427,
+        "spatial-global-ensemble": 0.40444688470328116,
+        "spatial-mirrored": 0.38045000271672297,
+        "spatial-mirrored-ensemble": 0.39066889232431146,
+        "conventional-executed": 0.3733330411897559,
+        "conventional-executed-ensemble": 0.39439608017497535,
+        "conventional-nominal": 0.37731625075449227,
+        "conventional-nominal-ensemble": 0.38415446723069585,
+        "published-IL": 0.2634779686961216
+      },
+      "threshold_points": 45.0,
+      "passing_frozen_policies": []
+    }
+  },
+  "access": {
+    "opened_utc": "2026-12-02T14:46:15.792512+00:00",
+    "spatial_signature": "b134ec896ef4e2a1eb67786533e0e82f4cc344ec86f7b35f22dfea6627937c8b",
+    "old_control_signature": "320a0009c10ca75da27ab1847b674e8242b74323da0df3b69d6e68070c62b30f",
+    "registered_protocol": "722b64682215dcd0c4d64d24c35881cf506115dfc46ba5d5de3ca8d9e7b76f90",
+    "protocol_file": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/notes/first-official-release.md",
+    "selected_primary": "spatial_vlm-projected-ensemble"
+  }
+}

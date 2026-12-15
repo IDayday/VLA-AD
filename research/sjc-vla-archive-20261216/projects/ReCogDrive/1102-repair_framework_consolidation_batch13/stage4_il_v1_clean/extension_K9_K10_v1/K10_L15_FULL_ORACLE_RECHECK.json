@@ -1,0 +1,33 @@
+{
+  "status": "PASS_B13_EXTENSION_K10_L15_FULL_ORACLE_RECOMPUTE",
+  "time": "2026-11-04T23:44:45.828611+00:00",
+  "source": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_il_v1_clean/library_batched_v1/K10/L15/merged/COMPLETE.json",
+    "sha256": "245cbd942c2f886c945b1796e8854218e88f3ace75262028d780c7657382207f"
+  },
+  "Base_exact": true,
+  "rows": [
+    {
+      "population": "TRAIN",
+      "scenes": 85813,
+      "Base_PDMS": 91.00432610514581,
+      "Oracle_PDMS": 95.92253846065462,
+      "Oracle_delta": 4.918212355508813
+    },
+    {
+      "population": "TUNE",
+      "scenes": 17475,
+      "Base_PDMS": 90.66694443653141,
+      "Oracle_PDMS": 96.11327201145437,
+      "Oracle_delta": 5.44632757492297
+    },
+    {
+      "population": "TEST",
+      "scenes": 12146,
+      "Base_PDMS": 86.05530244657677,
+      "Oracle_PDMS": 94.80652312097389,
+      "Oracle_delta": 8.751220674397125
+    }
+  ],
+  "ordinary_policy_not_yet_evaluated": true
+}

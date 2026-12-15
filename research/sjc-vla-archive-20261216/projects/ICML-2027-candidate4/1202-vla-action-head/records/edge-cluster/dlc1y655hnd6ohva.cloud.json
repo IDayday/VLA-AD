@@ -1,0 +1,116 @@
+{
+  "JobId": "dlc1y655hnd6ohva",
+  "Status": "Running",
+  "JobType": "PyTorchJob",
+  "WorkspaceId": "245760",
+  "ClusterId": "asi_cn-wulanchabu_pai-serverless-sale_prd03.1079135428626537",
+  "ResourceId": "quotachw9oq5rg02",
+  "ResourceType": "Lingjun",
+  "JobSpecs": [
+    {
+      "AssignNodeSpec": {
+        "AntiAffinityHyperNodes": [],
+        "AntiAffinityNodeNames": "",
+        "EnableAssignNode": false,
+        "HyperNodes": [],
+        "NodeNames": ""
+      },
+      "EcsSpec": "",
+      "Image": "acr-df-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ppu/df-sjc:sjc-alpamayo",
+      "PodCount": 1,
+      "ResourceConfig": {
+        "CPU": "176",
+        "GPU": "16",
+        "GPUType": "",
+        "Memory": "1758Gi",
+        "SharedMemory": "64Gi"
+      },
+      "Type": "Worker"
+    }
+  ],
+  "UserVpc": {
+    "ExtendedCidrs": [
+      "10.199.119.0/24"
+    ],
+    "SecurityGroupId": "sg-0jlgwv2z8wva6yes8c3s",
+    "SwitchId": "vsw-0jl3zzkyoblopm2ktu1fh",
+    "VpcId": "vpc-0jlt4ekqeqwelsh8bhpy4"
+  },
+  "DataSources": [
+    {
+      "DataSourceId": "",
+      "DataSourceType": "bmcpfs",
+      "MountAccess": "RW",
+      "MountPath": "/mnt/yehr_workspace",
+      "Options": "",
+      "Uri": "bmcpfs://cpfs-29001xkze1pxs1tjuj3e4-000001.cn-wulanchabu.cpfs.aliyuncs.com/WM_Group/yehr_workspace"
+    },
+    {
+      "DataSourceId": "",
+      "DataSourceType": "bmcpfs",
+      "MountAccess": "RW",
+      "MountPath": "/mnt/data",
+      "Options": "",
+      "Uri": "bmcpfs://cpfs-29001xkze1pxs1tjuj3e4-000001.cn-wulanchabu.cpfs.aliyuncs.com/Public_Space"
+    },
+    {
+      "DataSourceId": "",
+      "DataSourceType": "bmcpfs",
+      "MountAccess": "RW",
+      "MountPath": "/mnt/sjc_workspace",
+      "Options": "",
+      "Uri": "bmcpfs://cpfs-29001xkze1pxs1tjuj3e4-vpc-w0muhy.cn-wulanchabu.cpfs.aliyuncs.com/WM_Group/sjc_workspace"
+    },
+    {
+      "DataSourceId": "",
+      "DataSourceType": "bmcpfs",
+      "MountAccess": "RW",
+      "MountPath": "/mnt/LLM_weight",
+      "Options": "",
+      "Uri": "bmcpfs://cpfs-29001xkze1pxs1tjuj3e4-vpc-w0muhy.cn-wulanchabu.cpfs.aliyuncs.com/VLA_Group/LLM_weight"
+    },
+    {
+      "DataSourceId": "",
+      "DataSourceType": "bmcpfs",
+      "MountAccess": "RW",
+      "MountPath": "/mnt/workspace",
+      "Options": "",
+      "Uri": "bmcpfs://cpfs-29001xkze1pxs1tjuj3e4-vpc-w0muhy.cn-wulanchabu.cpfs.aliyuncs.com/WM_Group/sjc_workspace"
+    },
+    {
+      "DataSourceId": "",
+      "DataSourceType": "bmcpfs",
+      "MountPath": "/mnt/zhangt_workspace",
+      "Options": "",
+      "Uri": "bmcpfs://cpfs-29001xkze1pxs1tjuj3e4-vpc-w0muhy.cn-wulanchabu.cpfs.aliyuncs.com/WM_Group/zhangt_workspace"
+    },
+    {
+      "DataSourceId": "",
+      "DataSourceType": "bmcpfs",
+      "MountPath": "/mnt/data_and_weight",
+      "Options": "",
+      "Uri": "bmcpfs://cpfs-29001xkze1pxs1tjuj3e4-vpc-w0muhy.cn-wulanchabu.cpfs.aliyuncs.com/"
+    }
+  ],
+  "GmtCreateTime": "2026-12-04T01:03:57Z",
+  "GmtRunningTime": "2026-12-04T01:08:55Z",
+  "GmtFinishTime": null,
+  "RequestId": "01A23F1E-7A59-5A32-9C67-F128764D87E5",
+  "JobMaxRunningTimeMinutes": 4320,
+  "GmtSubmittedTime": "2026-12-04T01:04:01Z",
+  "RequestGPU": 16,
+  "RequestCPU": 176,
+  "RequestMemory": 1758,
+  "PodCount": 1,
+  "NodeCount": 0,
+  "CloudPods": [
+    {
+      "PodId": "dlc1y655hnd6ohva-master-0",
+      "Status": "Running",
+      "GmtStartTime": "2026-12-04T01:08:52Z",
+      "GmtCreateTime": "2026-12-04T01:07:30Z",
+      "GmtFinishTime": null
+    }
+  ],
+  "CalculatedExpiryFromRunningAt": "2026-12-07T01:08:55+00:00"
+}

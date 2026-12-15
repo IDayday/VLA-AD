@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "c4-e4-human-v1-endpoint-closure-hug436",
+  "group": "c4-e4-human-v1-endpoint-closure",
+  "priority": -15,
+  "submitted": "2026-12-06T15:10:19.330148+00:00",
+  "submitted_ns": 1796569819330163176,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlc1y655hnd6ohva",
+    "--",
+    "{python}",
+    "-Bu",
+    "src/edge_target_explore/human_v1_endpoint_closure.py",
+    "full",
+    "--node",
+    "dlc1y655hnd6ohva"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 80,
+    "memory_gb": 345.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-human-v1-endpoint-closure-predecessor",
+    "c4-e4-human-a-narrow-hug436"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/human-v1-endpoint-transfer/HUG-input-authority.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/human-v1-endpoint-transfer/waymo-accepted.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/human-v1-endpoint-transfer/HUG-real-DSW-ready.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_evening/hug.py": "8e2c8b653a31cc305f10b4fcbf5394c5eb9161b4219c38594bcd93a70bcdbb75",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_v1_endpoint_guard.py": "6a6b9443ffe4fa4875bd1496639ef2d33ce6c86418143dd33a1f63f7e02dd7be",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_hugsim/run.py": "692e2bc0bb8b7d156625548ab82e2ab9f7a0fd16cd863f6f931cd9e333985ef5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_v1_endpoint_closure.py": "59ef69b640677e667b21febea33ad939dc6c597784f1dc485e3e168f31b7abd5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_endpoint_actor.py": "05ad6b0e305e989fadc354435a6d233524856d3fb72c793857f8ca387adcc6b5"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

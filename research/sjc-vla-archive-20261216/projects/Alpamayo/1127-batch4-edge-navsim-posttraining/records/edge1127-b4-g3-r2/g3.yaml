@@ -1,0 +1,160 @@
+model:
+  _target_: alpamayo2edge_sft.models.trainable_alpamayo2_edge.TrainableAlpamayo2Edge.from_pretrained
+  pretrained_model_name_or_path: /mnt/workspace/Alpamayo/public/models/Alpamayo2-Edge
+  dtype: float32
+  attn_implementation: sdpa
+  training_stage: expert
+  qk_gradient_layout: false
+  loss_weights:
+    future_traj: 1.0
+    others: 1.0
+  lm_token_loss_weights:
+    future_traj: 1.0
+    text: 0.2
+  require_complete_weights: true
+data:
+  train_dataset:
+    _target_: navsim_data.NavsimDataset
+    _recursive_: false
+    index_dir: /mnt/workspace/Alpamayo/1127-batch4-edge-navsim-posttraining/work/index
+    split: TRAIN
+    wide: true
+    limit: null
+    camera_pixel_bounds: ${camera_pixel_bounds}
+    preprocess:
+      _target_: alpamayo2edge_sft.processor.get_preprocess_data_fn_from_model_config
+      components_order:
+      - image
+      - traj_history
+      - nav_instruction
+      - prompt
+      - traj_future
+      components_prompt:
+      - traj_future
+      label_components:
+      - traj_future
+      generation_mode: false
+  val_dataset:
+    _target_: navsim_data.NavsimDataset
+    _recursive_: false
+    index_dir: /mnt/workspace/Alpamayo/1127-batch4-edge-navsim-posttraining/work/index
+    split: TUNE
+    wide: true
+    limit: 256
+    camera_pixel_bounds: ${camera_pixel_bounds}
+    preprocess:
+      _target_: alpamayo2edge_sft.processor.get_preprocess_data_fn_from_model_config
+      components_order:
+      - image
+      - traj_history
+      - nav_instruction
+      - prompt
+      - traj_future
+      components_prompt:
+      - traj_future
+      label_components:
+      - traj_future
+      generation_mode: false
+  collator:
+    _target_: alpamayo2edge_sft.processor.Alpamayo2EdgeCollator
+    max_length: 8192
+    pad_to_fixed_length: false
+seed: 42
+camera_features:
+- camera_cross_left_120fov
+- camera_front_wide_120fov
+- camera_cross_right_120fov
+- camera_rear_left_70fov
+- camera_rear_right_70fov
+- camera_front_tele_30fov
+frame_offsets:
+- -1.0
+- -0.1
+- 0.0
+front_frame_offsets:
+- -2.0
+- -1.0
+- -0.5
+- -0.1
+- 0.0
+include_calibration: false
+camera_pixel_bounds:
+  0:
+  - 81920
+  - 98304
+  1:
+  - 163840
+  - 196608
+  2:
+  - 81920
+  - 98304
+  3:
+  - 81920
+  - 98304
+  5:
+  - 81920
+  - 98304
+  6:
+  - 163840
+  - 196608
+paths:
+  output_dir: /mnt/workspace/Alpamayo/1127-batch4-edge-navsim-posttraining/runs/g3-r1
+callbacks:
+  audit:
+    _target_: audit_training.Audit
+evaluate:
+  mode: loss
+  eval_ckpt: null
+  max_eval_steps: -1
+  autocast_dtype: bfloat16
+  num_traj_samples: 6
+  num_samples_per_forward: 2
+  num_traj_sets: 1
+  top_p: 0.98
+  temperature: 0.6
+  max_generation_length: 256
+trainer:
+  seed: ${seed}
+  data_seed: ${seed}
+  independent_dp_rng: true
+  output_dir: ${paths.output_dir}
+  resume_from_checkpoint: null
+  max_steps: -1
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 3.5e-06
+  lr_multiplier:
+    vlm.model.visual: 0.1
+    vlm.model.projector: 0.1
+    expert: 4.0
+  weight_decay: 0.1
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_epsilon: 1.0e-08
+  max_grad_norm: 1.0
+  gradient_norm_algorithm: auto
+  warmup_steps: 0.04
+  lr_scheduler_type: cosine_with_min_lr
+  lr_scheduler_kwargs:
+    min_lr_rate: 0.01
+  optim: adamw_torch_fused
+  bf16: true
+  gradient_checkpointing: false
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+  deepspeed: null
+  dataloader_num_workers: 2
+  dataloader_pin_memory: false
+  remove_unused_columns: false
+  logging_steps: 1
+  save_strategy: epoch
+  eval_strategy: epoch
+  eval_on_start: false
+  save_steps: 500
+  save_total_limit: null
+  report_to: none
+  run_name: edge-navsim-b4-g3
+  ddp_find_unused_parameters: true
+  logging_nan_inf_filter: false

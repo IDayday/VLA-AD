@@ -1,0 +1,328 @@
+{
+  "status": "verified",
+  "utc": "2026-11-26T11:18:38.016116+00:00",
+  "partition": "TEST",
+  "sessions": 44,
+  "logs": 136,
+  "scenes": 12146,
+  "reference_seeds": [
+    20261121
+  ],
+  "report_seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "versions": {
+    "v018-stock-wide": {
+      "acceptance": "0ec63c71929168237d1b1a420d366066fbe2b1afb0ab5871b3847ee7ac6afa37",
+      "statistics": {
+        "1": {
+          "score": 77.50577183929562,
+          "routes": {
+            "左转": {
+              "scenes": 2501,
+              "metrics": {
+                "score": 72.19585610989252,
+                "drivable_area_compliance": 83.12674930027988,
+                "no_at_fault_collisions": 94.62215113954419,
+                "ego_progress": 66.30588766815238,
+                "time_to_collision_within_bound": 88.48460615753699
+              }
+            },
+            "直行": {
+              "scenes": 8070,
+              "metrics": {
+                "score": 81.46513097446795,
+                "drivable_area_compliance": 91.53655514250309,
+                "no_at_fault_collisions": 96.82156133828997,
+                "ego_progress": 76.79251948970406,
+                "time_to_collision_within_bound": 91.28872366790583
+              }
+            },
+            "右转": {
+              "scenes": 1575,
+              "metrics": {
+                "score": 65.65057883510286,
+                "drivable_area_compliance": 76.38095238095238,
+                "no_at_fault_collisions": 95.42857142857143,
+                "ego_progress": 56.49454000308018,
+                "time_to_collision_within_bound": 87.61904761904762
+              }
+            }
+          },
+          "components": {
+            "score": 77.50577183929562,
+            "drivable_area_compliance": 87.83961798122839,
+            "no_at_fault_collisions": 96.18804544706077,
+            "ego_progress": 72.00111623948726,
+            "time_to_collision_within_bound": 90.23546846698501
+          }
+        },
+        "2": {
+          "score": 75.56278486466246,
+          "routes": {
+            "左转": {
+              "scenes": 2501,
+              "metrics": {
+                "score": 66.44687182824673,
+                "drivable_area_compliance": 83.12674930027988,
+                "no_at_fault_collisions": 94.62215113954419,
+                "ego_progress": 85.03290121537108,
+                "time_to_collision_within_bound": 93.84246301479409
+              }
+            },
+            "直行": {
+              "scenes": 8070,
+              "metrics": {
+                "score": 80.79842799637399,
+                "drivable_area_compliance": 91.53655514250309,
+                "no_at_fault_collisions": 96.81536555142503,
+                "ego_progress": 87.13695422361798,
+                "time_to_collision_within_bound": 95.60099132589839
+              }
+            },
+            "右转": {
+              "scenes": 1575,
+              "metrics": {
+                "score": 63.2118378368299,
+                "drivable_area_compliance": 76.38095238095238,
+                "no_at_fault_collisions": 95.46031746031746,
+                "ego_progress": 78.30187271237921,
+                "time_to_collision_within_bound": 93.71428571428572
+              }
+            }
+          },
+          "components": {
+            "score": 75.56278486466245,
+            "drivable_area_compliance": 87.83961798122839,
+            "no_at_fault_collisions": 96.18804544706077,
+            "ego_progress": 85.55804018164312,
+            "time_to_collision_within_bound": 94.99423678577308
+          }
+        }
+      },
+      "computation": {
+        "status": "accepted",
+        "utc": "2026-11-26T10:48:41.741695+00:00",
+        "name": "v018-stock-wide",
+        "archive": "c3b32c045e6954f752b63d5ce50fd17e02088680255371391e30699c2db1b9ba",
+        "seeds": [
+          20261121
+        ],
+        "scenes": 12146,
+        "occupied_elapsed_s": 568.785861492157,
+        "lanes": 4,
+        "physical_gpus": 16,
+        "persistent_processes": 64,
+        "model_loads_this_attempt": 64,
+        "cpu_score_processes": 32,
+        "observed_peak_active_score_processes": 32,
+        "score_blocks_completed_during_inference": 3030,
+        "score_and_gpu_overlapped": true,
+        "scored_blocks": 3038,
+        "already_computed_reference_scenes": 568,
+        "telemetry": "dd2c1aecf7571f2f3cc51c16f0c7995f6ea2042d1b30b073a567243ecb71ceaf",
+        "pool_job": "edge85-persistent-v018-stock-wide-full-v2-compute",
+        "node": "dlczj2mff063pi2o-master-0",
+        "pool_start": "2026-11-26T10:39:05.658396+00:00",
+        "pool_finish": "2026-11-26T10:48:44.886234+00:00",
+        "complete_pool_wall_s": 579.227838,
+        "attempts": 1
+      }
+    },
+    "v023-stock-rig-motion": {
+      "acceptance": "1cc6ccfa283b5bede160d73ae7d0a5c9bba71d66d6be6c76b5ffdf944170636e",
+      "statistics": {
+        "1": {
+          "score": 78.90340220080715,
+          "routes": {
+            "左转": {
+              "scenes": 2501,
+              "metrics": {
+                "score": 79.9199285621573,
+                "drivable_area_compliance": 89.80407836865254,
+                "no_at_fault_collisions": 97.24110355857657,
+                "ego_progress": 73.53449908828688,
+                "time_to_collision_within_bound": 92.61628681860589
+              }
+            },
+            "直行": {
+              "scenes": 8070,
+              "metrics": {
+                "score": 79.85708463069564,
+                "drivable_area_compliance": 91.56513659115983,
+                "no_at_fault_collisions": 95.56152610623091,
+                "ego_progress": 75.2089033649471,
+                "time_to_collision_within_bound": 89.2642787842508
+              }
+            },
+            "右转": {
+              "scenes": 1575,
+              "metrics": {
+                "score": 72.40276826536531,
+                "drivable_area_compliance": 85.03703703703704,
+                "no_at_fault_collisions": 96.52910052910052,
+                "ego_progress": 64.47987135010428,
+                "time_to_collision_within_bound": 88.42328042328043
+              }
+            }
+          },
+          "components": {
+            "score": 78.90340728049149,
+            "drivable_area_compliance": 90.35595685704092,
+            "no_at_fault_collisions": 96.03287866728874,
+            "ego_progress": 73.47285823353057,
+            "time_to_collision_within_bound": 89.84548673052117
+          }
+        },
+        "2": {
+          "score": 77.14928401696629,
+          "routes": {
+            "左转": {
+              "scenes": 2501,
+              "metrics": {
+                "score": 74.73721911479255,
+                "drivable_area_compliance": 89.80407836865254,
+                "no_at_fault_collisions": 97.24110355857657,
+                "ego_progress": 84.9360445153526,
+                "time_to_collision_within_bound": 95.77502332400373
+              }
+            },
+            "直行": {
+              "scenes": 8070,
+              "metrics": {
+                "score": 79.52855651660732,
+                "drivable_area_compliance": 91.56513659115983,
+                "no_at_fault_collisions": 95.563591112569,
+                "ego_progress": 86.78430676333912,
+                "time_to_collision_within_bound": 94.24177487345949
+              }
+            },
+            "右转": {
+              "scenes": 1575,
+              "metrics": {
+                "score": 68.78894269079588,
+                "drivable_area_compliance": 85.03703703703704,
+                "no_at_fault_collisions": 96.52910052910052,
+                "ego_progress": 79.92386199187797,
+                "time_to_collision_within_bound": 92.84656084656083
+              }
+            }
+          },
+          "components": {
+            "score": 77.1492800601424,
+            "drivable_area_compliance": 90.35595685704092,
+            "no_at_fault_collisions": 96.03425089881165,
+            "ego_progress": 85.51410805080721,
+            "time_to_collision_within_bound": 94.37659521914537
+          }
+        }
+      },
+      "computation": {
+        "status": "accepted",
+        "utc": "2026-11-26T11:15:08.474210+00:00",
+        "name": "v023-stock-rig-motion",
+        "archive": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4",
+        "seeds": [
+          20261121,
+          20261122,
+          20261123
+        ],
+        "scenes": 12146,
+        "occupied_elapsed_s": 807.4767851829529,
+        "lanes": 4,
+        "physical_gpus": 16,
+        "persistent_processes": 64,
+        "model_loads_this_attempt": 64,
+        "cpu_score_processes": 32,
+        "observed_peak_active_score_processes": 28,
+        "score_blocks_completed_during_inference": 3032,
+        "score_and_gpu_overlapped": true,
+        "scored_blocks": 3038,
+        "already_computed_reference_scenes": 0,
+        "native_missing": 1,
+        "telemetry": "e084e9938c28888988d79524cb23f49ca3eb330ba48e4acdebe0731bb3c19537",
+        "pool_job": "edge85-persistent-v023-stock-rig-motion-full-v3-compute",
+        "node": "dlczj2mff063pi2o-master-0",
+        "pool_start": "2026-11-26T11:01:40.427928+00:00",
+        "pool_finish": "2026-11-26T11:15:08.823713+00:00",
+        "complete_pool_wall_s": 1334.098188,
+        "first_attempt_wall_s": 525.702403,
+        "resume_attempt_wall_s": 808.395785,
+        "reused_from_same_configuration": 4936,
+        "attempts": 2
+      }
+    }
+  },
+  "matched_primary": {
+    "1": {
+      "seed": 20261121,
+      "endpoints": 12146,
+      "reference": 77.50577183929562,
+      "candidate": 78.56805500218344,
+      "delta": 1.062283162887831,
+      "session_ci": [
+        0.08241876552975559,
+        2.1108830742138434
+      ],
+      "by_route": {
+        "左转": {
+          "scenes": 2501,
+          "first_batch": 44.829481674448715,
+          "reference": 72.19585610989252,
+          "final": 78.75018848678992,
+          "paired_delta": 6.554332376897401
+        },
+        "直行": {
+          "scenes": 8070,
+          "first_batch": 82.16059536794454,
+          "reference": 81.46513097446795,
+          "final": 79.96107305140949,
+          "paired_delta": -1.504057923058471
+        },
+        "右转": {
+          "scenes": 1575,
+          "first_batch": 47.06235262828833,
+          "reference": 65.65057883510286,
+          "final": 71.14127944519623,
+          "paired_delta": 5.490700610093371
+        }
+      }
+    },
+    "2": {
+      "seed": 20261121,
+      "endpoints": 12146,
+      "reference": 75.56278486466245,
+      "candidate": 76.64276079220853,
+      "delta": 1.0799759275460807,
+      "session_ci": [
+        0.08825810332589791,
+        2.1313567188066855
+      ],
+      "by_route": {
+        "左转": {
+          "scenes": 2501,
+          "first_batch": 42.340093527048936,
+          "reference": 66.44687182824673,
+          "final": 73.71572742561952,
+          "paired_delta": 7.2688555973727995
+        },
+        "直行": {
+          "scenes": 8070,
+          "first_batch": 81.7574860841373,
+          "reference": 80.79842799637397,
+          "final": 79.34775466912699,
+          "paired_delta": -1.4506733272469854
+        },
+        "右转": {
+          "scenes": 1575,
+          "first_batch": 44.6141233363838,
+          "reference": 63.21183783682991,
+          "final": 67.43083054656228,
+          "paired_delta": 4.218992709732379
+        }
+      }
+    }
+  }
+}

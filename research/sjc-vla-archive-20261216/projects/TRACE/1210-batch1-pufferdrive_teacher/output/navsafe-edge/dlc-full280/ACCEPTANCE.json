@@ -1,0 +1,534 @@
+{
+  "status": "SCORED",
+  "scope": "full_test",
+  "planned": 280,
+  "seed": 0,
+  "commit": "d282f972fb9f85f13e945fdbefe340f68507104c",
+  "model": "alpamayo2_edge",
+  "checkpoint": "/mnt/LLM_weight/nvidia/Alpamayo2-Edge",
+  "renderer": "team-ppu-nurec-26.10",
+  "overall": {
+    "cells": 280,
+    "scored": 280,
+    "excluded": 0,
+    "excluded_tokens": {},
+    "driving_score_mean": 52.91670357142857,
+    "success_rate": 0.3678571428571429,
+    "efficiency_pct_mean": 201.88213740458016,
+    "efficiency_cells": 131,
+    "comfort_mean": 0.8302896057347671,
+    "terminations": {
+      "off_drivable": 123,
+      "goal_reached": 102,
+      "contact_at_fault": 45,
+      "contact_not_at_fault": 10
+    }
+  },
+  "categories": {
+    "TC": {
+      "ability": 0.32,
+      "covered_event_types": 10
+    },
+    "VRUC": {
+      "ability": 0.15,
+      "covered_event_types": 4
+    },
+    "TV": {
+      "ability": 0.45454545454545453,
+      "covered_event_types": 11
+    },
+    "TI": {
+      "ability": 0.5,
+      "covered_event_types": 3
+    }
+  },
+  "by_event_type": {
+    "C-1": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 71.6105,
+      "success_rate": 0.6,
+      "efficiency_pct_mean": 201.35999999999999,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.8388899999999999,
+      "terminations": {
+        "goal_reached": 6,
+        "off_drivable": 2,
+        "contact_at_fault": 2
+      }
+    },
+    "C-10": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 19.2926,
+      "success_rate": 0.0,
+      "efficiency_pct_mean": 193.05,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.59477,
+      "terminations": {
+        "off_drivable": 8,
+        "contact_at_fault": 2
+      }
+    },
+    "C-2": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 13.1013,
+      "success_rate": 0.0,
+      "efficiency_pct_mean": 183.28142857142856,
+      "efficiency_cells": 7,
+      "comfort_mean": 0.6,
+      "terminations": {
+        "off_drivable": 9,
+        "contact_at_fault": 1
+      }
+    },
+    "C-3": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 84.5857,
+      "success_rate": 0.6,
+      "efficiency_pct_mean": 220.89375,
+      "efficiency_cells": 8,
+      "comfort_mean": 0.9310600000000001,
+      "terminations": {
+        "off_drivable": 3,
+        "goal_reached": 6,
+        "contact_at_fault": 1
+      }
+    },
+    "C-4": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 86.37379999999999,
+      "success_rate": 0.8,
+      "efficiency_pct_mean": 202.87833333333333,
+      "efficiency_cells": 6,
+      "comfort_mean": 0.92215,
+      "terminations": {
+        "goal_reached": 8,
+        "contact_not_at_fault": 1,
+        "off_drivable": 1
+      }
+    },
+    "C-5": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 33.735,
+      "success_rate": 0.2,
+      "efficiency_pct_mean": 152.275,
+      "efficiency_cells": 4,
+      "comfort_mean": 0.9041600000000001,
+      "terminations": {
+        "off_drivable": 6,
+        "contact_at_fault": 2,
+        "goal_reached": 2
+      }
+    },
+    "C-6": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 49.2154,
+      "success_rate": 0.3,
+      "efficiency_pct_mean": 257.1975,
+      "efficiency_cells": 4,
+      "comfort_mean": 0.95412,
+      "terminations": {
+        "off_drivable": 6,
+        "contact_at_fault": 1,
+        "goal_reached": 3
+      }
+    },
+    "C-7": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 32.6132,
+      "success_rate": 0.1,
+      "efficiency_pct_mean": 217.02,
+      "efficiency_cells": 3,
+      "comfort_mean": 0.7908299999999999,
+      "terminations": {
+        "contact_at_fault": 1,
+        "contact_not_at_fault": 2,
+        "off_drivable": 6,
+        "goal_reached": 1
+      }
+    },
+    "C-8": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 67.788,
+      "success_rate": 0.5,
+      "efficiency_pct_mean": 125.898,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.8335800000000001,
+      "terminations": {
+        "goal_reached": 5,
+        "off_drivable": 3,
+        "contact_at_fault": 2
+      }
+    },
+    "C-9": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 26.541500000000003,
+      "success_rate": 0.1,
+      "efficiency_pct_mean": 254.17,
+      "efficiency_cells": 2,
+      "comfort_mean": 0.75556,
+      "terminations": {
+        "off_drivable": 9,
+        "goal_reached": 1
+      }
+    },
+    "I-1": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 78.97540000000001,
+      "success_rate": 0.7,
+      "efficiency_pct_mean": 235.286,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.8525,
+      "terminations": {
+        "off_drivable": 1,
+        "goal_reached": 7,
+        "contact_at_fault": 1,
+        "contact_not_at_fault": 1
+      }
+    },
+    "I-2": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 94.9953,
+      "success_rate": 0.8,
+      "efficiency_pct_mean": 318.9375,
+      "efficiency_cells": 4,
+      "comfort_mean": 0.93786,
+      "terminations": {
+        "goal_reached": 9,
+        "contact_at_fault": 1
+      }
+    },
+    "I-3": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 13.037600000000001,
+      "success_rate": 0.0,
+      "efficiency_pct_mean": 173.178,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.5083300000000001,
+      "terminations": {
+        "contact_at_fault": 6,
+        "off_drivable": 4
+      }
+    },
+    "R-1": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 43.201299999999996,
+      "success_rate": 0.3,
+      "efficiency_pct_mean": 182.63,
+      "efficiency_cells": 2,
+      "comfort_mean": 0.9465,
+      "terminations": {
+        "off_drivable": 4,
+        "contact_at_fault": 3,
+        "goal_reached": 3
+      }
+    },
+    "R-2": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 35.1105,
+      "success_rate": 0.1,
+      "efficiency_pct_mean": 185.2,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.7833300000000001,
+      "terminations": {
+        "off_drivable": 5,
+        "contact_at_fault": 3,
+        "contact_not_at_fault": 1,
+        "goal_reached": 1
+      }
+    },
+    "R-3": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 33.427800000000005,
+      "success_rate": 0.2,
+      "efficiency_pct_mean": 250.01999999999998,
+      "efficiency_cells": 3,
+      "comfort_mean": 0.8634499999999999,
+      "terminations": {
+        "goal_reached": 2,
+        "contact_at_fault": 2,
+        "off_drivable": 6
+      }
+    },
+    "R-4": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 29.4647,
+      "success_rate": 0.0,
+      "efficiency_pct_mean": 169.42333333333332,
+      "efficiency_cells": 3,
+      "comfort_mean": 0.9364100000000001,
+      "terminations": {
+        "off_drivable": 8,
+        "goal_reached": 1,
+        "contact_at_fault": 1
+      }
+    },
+    "V-1": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 41.2959,
+      "success_rate": 0.3,
+      "efficiency_pct_mean": 179.142,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.74328,
+      "terminations": {
+        "contact_at_fault": 3,
+        "goal_reached": 3,
+        "off_drivable": 4
+      }
+    },
+    "V-10": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 48.5938,
+      "success_rate": 0.3,
+      "efficiency_pct_mean": 213.58,
+      "efficiency_cells": 3,
+      "comfort_mean": 0.93334,
+      "terminations": {
+        "off_drivable": 3,
+        "goal_reached": 3,
+        "contact_at_fault": 2,
+        "contact_not_at_fault": 2
+      }
+    },
+    "V-11": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 38.5616,
+      "success_rate": 0.1,
+      "efficiency_pct_mean": 151.03,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.75214,
+      "terminations": {
+        "off_drivable": 9,
+        "goal_reached": 1
+      }
+    },
+    "V-2": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 17.847,
+      "success_rate": 0.0,
+      "efficiency_pct_mean": 154.294,
+      "efficiency_cells": 5,
+      "comfort_mean": 0.84167,
+      "terminations": {
+        "off_drivable": 10
+      }
+    },
+    "V-3": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 91.203,
+      "success_rate": 0.7,
+      "efficiency_pct_mean": 272.8957142857143,
+      "efficiency_cells": 7,
+      "comfort_mean": 0.9229499999999999,
+      "terminations": {
+        "goal_reached": 8,
+        "contact_at_fault": 1,
+        "contact_not_at_fault": 1
+      }
+    },
+    "V-4": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 63.045399999999994,
+      "success_rate": 0.5,
+      "efficiency_pct_mean": 172.535,
+      "efficiency_cells": 2,
+      "comfort_mean": 0.82484,
+      "terminations": {
+        "off_drivable": 2,
+        "goal_reached": 5,
+        "contact_at_fault": 2,
+        "contact_not_at_fault": 1
+      }
+    },
+    "V-5": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 78.17229999999999,
+      "success_rate": 0.7,
+      "efficiency_pct_mean": 211.46285714285713,
+      "efficiency_cells": 7,
+      "comfort_mean": 0.9045300000000001,
+      "terminations": {
+        "goal_reached": 7,
+        "off_drivable": 1,
+        "contact_not_at_fault": 1,
+        "contact_at_fault": 1
+      }
+    },
+    "V-6": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 79.3732,
+      "success_rate": 0.7,
+      "efficiency_pct_mean": 176.255,
+      "efficiency_cells": 8,
+      "comfort_mean": 0.94108,
+      "terminations": {
+        "goal_reached": 7,
+        "off_drivable": 1,
+        "contact_at_fault": 2
+      }
+    },
+    "V-7": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 74.7346,
+      "success_rate": 0.5,
+      "efficiency_pct_mean": 425.805,
+      "efficiency_cells": 2,
+      "comfort_mean": 0.7775000000000001,
+      "terminations": {
+        "off_drivable": 4,
+        "contact_at_fault": 1,
+        "goal_reached": 5
+      }
+    },
+    "V-8": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 52.975300000000004,
+      "success_rate": 0.5,
+      "efficiency_pct_mean": 120.0525,
+      "efficiency_cells": 4,
+      "comfort_mean": 0.7746999999999999,
+      "terminations": {
+        "contact_at_fault": 3,
+        "off_drivable": 7
+      }
+    },
+    "V-9": {
+      "cells": 10,
+      "scored": 10,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 82.796,
+      "success_rate": 0.7,
+      "efficiency_pct_mean": 196.02428571428572,
+      "efficiency_cells": 7,
+      "comfort_mean": 0.87302,
+      "terminations": {
+        "goal_reached": 8,
+        "off_drivable": 1,
+        "contact_at_fault": 1
+      }
+    }
+  },
+  "by_recipe": {
+    "edited": {
+      "cells": 62,
+      "scored": 62,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 33.666790322580646,
+      "success_rate": 0.1774193548387097,
+      "efficiency_pct_mean": 190.13772727272726,
+      "efficiency_cells": 22,
+      "comfort_mean": 0.7931016393442623,
+      "terminations": {
+        "off_drivable": 36,
+        "contact_at_fault": 15,
+        "goal_reached": 7,
+        "contact_not_at_fault": 4
+      }
+    },
+    "unedited": {
+      "cells": 218,
+      "scored": 218,
+      "excluded": 0,
+      "excluded_tokens": {},
+      "driving_score_mean": 58.3914495412844,
+      "success_rate": 0.42201834862385323,
+      "efficiency_pct_mean": 204.25256880733943,
+      "efficiency_cells": 109,
+      "comfort_mean": 0.8406954128440367,
+      "terminations": {
+        "off_drivable": 87,
+        "goal_reached": 95,
+        "contact_at_fault": 30,
+        "contact_not_at_fault": 6
+      }
+    }
+  },
+  "edge_inference": {
+    "queries": 9198,
+    "with_camera_padding": 840,
+    "with_ego_padding": 840,
+    "median_seconds": 0.7659516610001447
+  }
+}

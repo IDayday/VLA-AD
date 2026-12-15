@@ -1,0 +1,42 @@
+{
+  "status": "AUDITED_B13_CORE_E1_AND_NATIVE_SPACE_PROTOCOL_DIFFERENCES",
+  "time": "2026-11-04T07:40:49.675572+00:00",
+  "formal_core": {
+    "normalization": "actual fullToken RMS",
+    "shared_D0": 0.2488457220196017,
+    "cluster": "original INNER and ALLTRAIN full384 C_to_P memberships",
+    "fitting": "INNER1452 / CAL2021 S012 / ALLTRAIN1807 refit",
+    "historic_search": "historical family/dose search, then frozen six centroid and two MLP at alpha2 cap2",
+    "historic_library_calibration_global_factor": 1,
+    "formal_workflow_lambda": 1.5
+  },
+  "old_E1_auxiliary": {
+    "normalization": "pooled shared-vector RMS",
+    "screening": "new five-session-fold control recipe and256family enumeration",
+    "not_official_core": true
+  },
+  "current_native_controls": {
+    "normalization": "exact core actual fullToken RMS",
+    "group_members": "exact reused core groups and transfer",
+    "fitting": "same INNER1452/CAL2021/ALLTRAIN1807",
+    "menu": "centroid_D0 and MLP only",
+    "alpha": 2,
+    "cap_D0": 2,
+    "lambda_fixed_for_current_calibration_and_execution": 1.5,
+    "selection": "native two starts / two strict coordinate sweeps / canonical tie; only fixed permitted two-family menu",
+    "full_refit": "only selected MLP slots retrained; all native slot and source memberships retained",
+    "final_selected_families_same_as_formal_core": true,
+    "selected_MLP_slots_zero_based": [
+      2,
+      6
+    ],
+    "note": "Historic full search is not replayed. Current calibration uses fixed declared final lambda1.5 rather than historical global1; this restricted-menu re-calibration returned exactly the same family choices and alpha/cap as the core in both new dimensions."
+  },
+  "random384": {
+    "direction": "IID Gaussian directions normalized in384; no oldcoefficients or angles",
+    "amplitude": "only native fixed-centroid physical RMS",
+    "not_the_old_rotation": true,
+    "no_random_D48": true
+  },
+  "queued_numerics_or_previous_outputs_modified": false
+}

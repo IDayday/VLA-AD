@@ -1,0 +1,156 @@
+{
+  "sources": [
+    "results/engine-vision-official-0-of-1"
+  ],
+  "cases": 4,
+  "recordings": 4,
+  "cities": {
+    "us-nv-las-vegas-strip": 3,
+    "us-ma-boston": 1
+  },
+  "case_errors": {},
+  "proposal_errors": {},
+  "log_replay": {
+    "counts": {
+      "tested_cases": 4,
+      "lqr_once_s": 4.196632395000506,
+      "route_once_s": 2.3535355630001504,
+      "envelope_s": 0.0011026460001630767,
+      "n_query_assuming_background_invariance": 0,
+      "total_labels": 240,
+      "geometry_decided": 240,
+      "native_parity_checks": 24
+    },
+    "outcomes": {
+      "pass": 220,
+      "rear_or_other_idm_contact": 0,
+      "front_contact": 20,
+      "static_contact": 0,
+      "other_dynamic_contact": 0,
+      "off_drivable": 0,
+      "insufficient_route_progress": 0
+    },
+    "per_cell_seconds": {
+      "known_geometry_s": {
+        "count": 240,
+        "sum": 1.9302987999958532,
+        "median": 0.00692581200019049,
+        "min": 0.0017424299999220239,
+        "max": 0.02496300800021345
+      },
+      "cached_ego_idm_or_replay_s": {
+        "count": 240,
+        "sum": 0.4224253539982783,
+        "median": 0.0014443574998495023,
+        "min": 0.0004787689999830036,
+        "max": 0.005272431999856053
+      },
+      "full_trace_geometry_s": {
+        "count": 240,
+        "sum": 1.7120441119986936,
+        "median": 0.006411479500002315,
+        "min": 0.001669707000019116,
+        "max": 0.016662997999901563
+      },
+      "native_s": {
+        "count": 24,
+        "sum": 3.065098152000246,
+        "median": 0.11026747599976261,
+        "min": 0.1052691310001137,
+        "max": 0.2577643459999308
+      },
+      "native_score_s": {
+        "count": 24,
+        "sum": 0.8943332570015627,
+        "median": 0.033034051500180794,
+        "min": 0.02271864900012588,
+        "max": 0.06028624000009586
+      }
+    },
+    "background_invariance_mismatches": []
+  },
+  "reactive": {
+    "counts": {
+      "tested_cases": 4,
+      "lqr_once_s": 4.196632395000506,
+      "route_once_s": 2.3535355630001504,
+      "envelope_s": 0.0011026460001630767,
+      "n_query_assuming_background_invariance": 40,
+      "total_labels": 240,
+      "n_query_conservative_geometry_first": 220,
+      "conservative_geometry_first_idm_and_scoring_s": 530.0432325520055,
+      "n_query_with_native_dependency_guard": 90,
+      "native_dependency_guard_idm_and_scoring_s": 318.5805422740018,
+      "native_parity_checks": 24,
+      "native_dependency_guard_certified": 130,
+      "geometry_decided": 20
+    },
+    "outcomes": {
+      "pass": 220,
+      "rear_or_other_idm_contact": 0,
+      "front_contact": 20,
+      "static_contact": 0,
+      "other_dynamic_contact": 0,
+      "off_drivable": 0,
+      "insufficient_route_progress": 0
+    },
+    "per_cell_seconds": {
+      "known_geometry_s": {
+        "count": 240,
+        "sum": 1.385974918003285,
+        "median": 0.0035948714998994546,
+        "min": 0.0009589080000296235,
+        "max": 0.019449501000053715
+      },
+      "cached_ego_idm_or_replay_s": {
+        "count": 240,
+        "sum": 561.7612227000031,
+        "median": 2.3774536155001442,
+        "min": 0.1558438719998776,
+        "max": 4.893339724999805
+      },
+      "full_trace_geometry_s": {
+        "count": 240,
+        "sum": 1.9328595180013508,
+        "median": 0.007174463499950434,
+        "min": 0.0011299239999971178,
+        "max": 0.01942544799976531
+      },
+      "native_s": {
+        "count": 24,
+        "sum": 61.55071630200018,
+        "median": 2.719890825999755,
+        "min": 0.28808886600018013,
+        "max": 4.887891374999981
+      },
+      "native_score_s": {
+        "count": 24,
+        "sum": 0.8623625779996473,
+        "median": 0.03157953000004454,
+        "min": 0.020791112999631878,
+        "max": 0.05958903400005511
+      },
+      "causal_guard_s": {
+        "count": 180,
+        "sum": 4.702064665999387,
+        "median": 0.01231411300000218,
+        "min": 0.0010824510000020382,
+        "max": 0.07686734000026263
+      }
+    },
+    "background_invariance_mismatches": []
+  },
+  "intervention_effects": {
+    "counts": {
+      "world_pairs": 200,
+      "trajectory_changed": 50,
+      "static_changed": 0,
+      "other_dynamic_contact_set_changed": 0,
+      "residual_contact_bit_changed": 0,
+      "residual_contact_bit_changed_and_front_clear": 0,
+      "front_contact_changed": 20,
+      "overall_bit_changed": 20
+    },
+    "residual_contact_flip_examples": []
+  }
+}

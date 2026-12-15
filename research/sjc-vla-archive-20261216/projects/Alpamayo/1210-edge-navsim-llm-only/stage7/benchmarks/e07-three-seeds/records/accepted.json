@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "epoch": 7,
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/checkpoint-11095",
+  "primary_seed": 20261122,
+  "seeds": [
+    20261122,
+    20261123,
+    20261124
+  ],
+  "rows": [
+    {
+      "seed": 20261122,
+      "pdms": 88.8298909396111,
+      "epdms": 88.72389892595992,
+      "navhard": 37.028644552026314,
+      "navhard_stage1": 80.90638276138684,
+      "navhard_stage2": 46.01802817414743,
+      "navtest_coverage": 12146,
+      "navhard_coverage": 5912,
+      "navhard_pairs": 225,
+      "navtest_receipt": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/records/navtest-e07-s20261122.json",
+      "navhard_receipt": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/records/navhard-00.json"
+    },
+    {
+      "seed": 20261123,
+      "pdms": 88.52791492837949,
+      "epdms": 88.42059363054142,
+      "navhard": 32.796920133940844,
+      "navhard_stage1": 78.43412790514284,
+      "navhard_stage2": 42.20608456879406,
+      "navtest_coverage": 12146,
+      "navhard_coverage": 5912,
+      "navhard_pairs": 225,
+      "navtest_receipt": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/records/navtest-e07-s20261123.json",
+      "navhard_receipt": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds/records/navhard-s20261123.json"
+    },
+    {
+      "seed": 20261124,
+      "pdms": 85.48572252617531,
+      "epdms": 85.09463879840897,
+      "navhard": 32.17776545793846,
+      "navhard_stage1": 71.9713485413353,
+      "navhard_stage2": 45.30114883970714,
+      "navtest_coverage": 12146,
+      "navhard_coverage": 5912,
+      "navhard_pairs": 225,
+      "navtest_receipt": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds/records/navtest-s20261124.json",
+      "navhard_receipt": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-three-seeds/records/navhard-s20261124.json"
+    }
+  ],
+  "mean": {
+    "pdms": 87.61450946472196,
+    "epdms": 87.4130437849701,
+    "navhard": 34.001110047968545,
+    "navhard_stage1": 77.10395306928832,
+    "navhard_stage2": 44.50842052754954
+  },
+  "navtest_observation_sha": "c288ad6acf9a03807472ac993a4e4ab80de031c5b674d5d0165ee95b2fe5e42a",
+  "navhard_source_sha256": {
+    "navhard-cases.json": "4c4e144f314edbafe4241cc93e310a188569ca457c82e2b0e1258eb59be5e4b7",
+    "navhard-pairs.json": "5819a2d30f0a6846c3e96cc2ef2893f34bc52685bff7c832d981597d3c328b65"
+  }
+}

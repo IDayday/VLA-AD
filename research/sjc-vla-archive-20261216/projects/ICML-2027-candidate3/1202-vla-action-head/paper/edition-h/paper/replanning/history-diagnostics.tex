@@ -1,0 +1,46 @@
+\section{Sequence boundaries and finite-history replay}
+\label{app:historygroups}
+An ordinary four-frame request can contain sensor history before the start of the evaluated sequence. Table~\ref{tab:root-effect} uses the same reconstruction, current menu and $\beta=.01$ with and without a supplied boundary flag. The flagged variant emits the visual base at starts. We scored the complete command streams with their native adjacency before partitioning the result.
+
+\begin{table}[ht]\centering\small
+\caption{Effect of supplying sequence starts. The final columns partition the total change across scored start and non-start rows. A change on a non-start row can originate in its preceding command. Brackets give paired 95\% source-recording intervals.}\label{tab:root-effect}
+\begin{tabular}{lrrrrrr}\toprule & Starts & Unflagged & Flagged & Change [95\% CI] & Starts & Edges \\\midrule
+\input{root-table-rows}
+\end{tabular}\end{table}
+
+Flagging starts changed 369, 289 and 558 current commands at roots in the three populations, respectively. Current commands on all other rows were identical. For NavHard we averaged the two possible substitution orders of the scored records, retaining their native weights and group products. The resulting contributions sum to the native group difference.
+
+\paragraph{Physical separation of issued plans.}
+On NAVTEST, common-start reconstruction differed from the recurrent command on 432 requests. On 379 of these, the positions specified by the two commands differed by more than 1 m at one or more half-second samples. Among all 432 differences, the median maximum separation over four seconds was 1.96 m. Reconstruction introduced an NC or TTC deficit on five requests that passed both with recurrent planning and restored both on four others.
+
+Table~\ref{tab:wlength} partitions all World4Scorer requests by official incoming history. Window policies receive four sensor snapshots irrespective of the scheduler boundary. On exactly one incoming edge, one-step replay returned the same current command as online on all 1,730 requests, yet 123 scores differed because the preceding commands differed. All single-frame score components agreed for identical current commands. When both issued commands matched, the full ePDMS also agreed.
+
+\begin{table}[ht]\centering\small
+\caption{World4Scorer NAVTEST. Each replay column gives native ePDMS followed by the number of requests matching the complete online trajectory. The final column gives online ePDMS. Three-edge strata are determined by agreement of local and native physical comparisons.}\label{tab:wlength}
+\begin{tabular}{lrrrrr}\toprule Incoming history & Requests & One step & Two steps & Three steps & Online \\\midrule
+\input{history-table-rows}
+\end{tabular}\end{table}
+
+\paragraph{Restricting the earliest menu.}
+The maximum possible penalty excludes an initial candidate whose best utility falls below the visual leader's worst utility. On the 6,700 matched windows a mean of 55.55 of 64 initial candidates remain (median 61). The counts of unique endpoints after one, two and three transitions increase from 578, 3,621 and 5,547 to 901, 3,928 and 5,667. The three-step total now includes 519 unique endpoints different from the current base, previously 489. Identifying the matched-window set still requires the retrospective physical comparison.
+
+\paragraph{Shared recordings across the primary evaluations.}
+All 34 NavHard source recordings also contribute to NAVTEST. Omitting one of the 44 NAVTEST recordings at a time, the deployed streaming policy at $\beta=.04$ exceeds 90.7 NAVTEST and 45 NavHard points in 43 of the 44 paired deletions. Its gains over the same visual head without memory remain positive on both tasks in all 44 deletions. A source-recording bootstrap that resamples the 34 shared and ten other recordings in their respective strata gives intervals of [0.988, 1.413] and [3.606, 5.829] points for the two gains. These estimates describe sensitivity to the observed source mix.
+
+
+\paragraph{Order of experimental decisions.}
+Table~\ref{tab:chronology} records what was already known when each comparison was specified. Confirmation is disjoint from the development recordings. It supplies a replication across recordings, while later analyses reuse the same confirmation and target releases.
+
+\begin{table}[ht]\centering\small
+\caption{Analysis chronology and information available before each result.}\label{tab:chronology}
+\begin{tabular}{p{.22\textwidth}p{.34\textwidth}p{.36\textwidth}}\toprule
+Study & Decisions fixed & Results already available\\\midrule
+Action-head comparison & Training partitions, three seeds, head designs and development selection & Development and initial confirmation scores plus the released imitation baseline. Target scores for these heads remained sealed.\\
+History operating points & Constrained and ePDMS-only settings selected on six development recordings & Earlier target scores for the visual heads. Constrained-arm results were known when both operating points were released together.\\
+Three previous references & Same menus, $\beta=.01$, common roots, four information conditions plus ordinary unflagged inference & Earlier head and history-policy target scores. The three-reference comparison had not been evaluated.\\
+Released camera planner & Released weights and penalties, one-, two- and three-edge replay & Published online score and earlier VLA results. History strata and restricted initial menus are subsequent descriptive analyses.\\
+Interrupted memory & Same trained head, two specified fallbacks, strengths and five loss rates. Primary contrast $\beta=.01$, $p=.20$ & Earlier uninterrupted target results. The expected interrupted-policy scores and mixed-mask NavHard evaluation were computed after the comparison was fixed.\\
+Admissible starts and deadlines & All observed starts, no reset on the final three edges, two existing strengths; fixed student and time budgets & Earlier reconstruction scores and review. Start witnesses were selected at median separation. The timed student and hidden-start analyses are follow-up studies.\\
+\bottomrule\end{tabular}\end{table}
+
+For Table~\ref{tab:threerefs}, each recording contributes its sum of the paired gains over the same base and its count of requests or complete NavHard groups. For each bootstrap sample we draw the original number of recordings with replacement and divide the two summed gains (6,000 draws, seed 20261202). The denominator was positive in every draw. NavHard uses the model's own native weights before aggregating its 225 groups. Menu order resolves ties after the stored visual emissions are promoted to double precision for the comfort penalty. The numerical supplement retains per-request or per-group paired outcomes and recording membership. Appendix~\ref{app:outages} reports the separate raw-call precision check.

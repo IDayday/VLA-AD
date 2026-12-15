@@ -1,0 +1,3330 @@
+{
+  "complete_cases": 57,
+  "total": {
+    "fixed_skip_local": 1499,
+    "fixed_prefix_local": 2630,
+    "fixed_skip_joint": 1208,
+    "fixed_prefix_joint": 2607,
+    "local_schedule_local_proof": 1442,
+    "local_schedule_joint_proof": 1253,
+    "joint_schedule_joint_proof": 1000,
+    "joint_schedule_local_proof": 1117
+  },
+  "paired": {
+    "fixed_skip_joint_vs_fixed_skip_local": {
+      "n": 57,
+      "clusters": 38,
+      "unit": "recording",
+      "savings": 0.1941294196130754,
+      "ci95": [
+        0.13919654127337658,
+        0.2498293747060282
+      ],
+      "improved": 27,
+      "tied": 30,
+      "worse": 0
+    },
+    "fixed_prefix_joint_vs_fixed_prefix_local": {
+      "n": 57,
+      "clusters": 38,
+      "unit": "recording",
+      "savings": 0.008745247148288948,
+      "ci95": [
+        0.0035423203981797048,
+        0.015157256536566854
+      ],
+      "improved": 11,
+      "tied": 46,
+      "worse": 0
+    },
+    "local_schedule_joint_proof_vs_local_schedule_local_proof": {
+      "n": 57,
+      "clusters": 38,
+      "unit": "recording",
+      "savings": 0.1310679611650486,
+      "ci95": [
+        0.09737958196686777,
+        0.16712333477793898
+      ],
+      "improved": 30,
+      "tied": 27,
+      "worse": 0
+    },
+    "joint_schedule_joint_proof_vs_local_schedule_joint_proof": {
+      "n": 57,
+      "clusters": 38,
+      "unit": "recording",
+      "savings": 0.20191540303272149,
+      "ci95": [
+        0.16666666666666663,
+        0.23618939979569858
+      ],
+      "improved": 44,
+      "tied": 9,
+      "worse": 4
+    },
+    "joint_schedule_joint_proof_vs_joint_schedule_local_proof": {
+      "n": 57,
+      "clusters": 38,
+      "unit": "recording",
+      "savings": 0.10474485228290065,
+      "ci95": [
+        0.06713780918727918,
+        0.1498717032610107
+      ],
+      "improved": 26,
+      "tied": 31,
+      "worse": 0
+    }
+  },
+  "source_menus_with_witness": 5,
+  "witness": {
+    "case": "case-041",
+    "step": 6,
+    "query": [
+      3,
+      2,
+      0
+    ],
+    "history": [
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        3,
+        7,
+        0
+      ],
+      [
+        3,
+        6,
+        0
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        4,
+        0
+      ]
+    ],
+    "loser": 4,
+    "before": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "after": [
+      1,
+      2,
+      3,
+      7
+    ],
+    "local_after": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "physical": {
+      "length_m": 1.5,
+      "width_m": 0.75,
+      "gap_m": 17.25,
+      "background": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 4,
+      "table": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "physical_grid_cells_before": 896,
+    "physical_grid_cells_after": 784,
+    "signatures_before": 7,
+    "signatures_after": 6,
+    "earlier_source_failure": false
+  },
+  "records": [
+    {
+      "case": "case-001",
+      "road": "road-059",
+      "recording": "recording-035",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 40,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 1,
+      "progress": [
+        30.04338802133533,
+        30.2620503420124,
+        29.669364063846718,
+        29.84427631322103,
+        29.459951380673512,
+        29.279752160114846,
+        29.098781178327453,
+        28.890495829228794
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-002",
+      "road": "road-029",
+      "recording": "recording-008",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 21,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 28,
+        "joint_schedule_joint_proof": 21,
+        "joint_schedule_local_proof": 25
+      },
+      "examples": [],
+      "risk": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "winner": 7,
+      "progress": [
+        24.21034953906627,
+        24.43209582248891,
+        24.65088485358995,
+        24.779093570602615,
+        24.295632130536916,
+        24.43256164628985,
+        24.664087022105477,
+        24.814715524348987
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-003",
+      "road": "road-068",
+      "recording": "recording-044",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 10,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 12,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 0,
+      "progress": [
+        28.38814120116296,
+        27.98293690666099,
+        28.289731677369492,
+        27.909919910879854,
+        27.665235902076237,
+        28.052451471359028,
+        27.681611421481747,
+        28.07576742243163
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-004",
+      "road": "road-003",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 16,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 4,
+      "progress": [
+        17.275884941095768,
+        17.282519674462375,
+        16.811578408164408,
+        16.82226240044331,
+        17.416571257306597,
+        17.094151519627815,
+        16.91848603139274,
+        16.693149833588127
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-005",
+      "road": "road-043",
+      "recording": "recording-019",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 46,
+        "fixed_skip_joint": 30,
+        "fixed_prefix_joint": 46,
+        "local_schedule_local_proof": 17,
+        "local_schedule_joint_proof": 17,
+        "joint_schedule_joint_proof": 13,
+        "joint_schedule_local_proof": 14
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        3,
+        6
+      ],
+      "winner": 6,
+      "progress": [
+        28.266416405042097,
+        28.254973699069314,
+        27.7706702557504,
+        27.85714337082095,
+        27.553988047366907,
+        27.984706665378322,
+        27.184840586831655,
+        27.523452608605176
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-007",
+      "road": "road-017",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 40,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 24,
+        "joint_schedule_local_proof": 24
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 4,
+      "progress": [
+        15.518432468090143,
+        15.64256509575758,
+        15.457153338878527,
+        15.521506427970879,
+        15.799531347842915,
+        15.674366468302884,
+        15.745671522869381,
+        15.649890361849414
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-008",
+      "road": "road-035",
+      "recording": "recording-009",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 19,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 17,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 20
+      },
+      "examples": [],
+      "risk": [
+        5,
+        5,
+        4,
+        4,
+        5,
+        5,
+        4,
+        4
+      ],
+      "winner": 3,
+      "progress": [
+        30.47120466774739,
+        30.537568105864167,
+        29.870298767672256,
+        29.871522838635876,
+        30.35692448088429,
+        30.326156551099857,
+        29.78556908420341,
+        29.741740306750362
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-009",
+      "road": "road-052",
+      "recording": "recording-028",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 13,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 13,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 19,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 18
+      },
+      "examples": [],
+      "risk": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "winner": 6,
+      "progress": [
+        39.85355541741445,
+        39.630654440257516,
+        39.28280304385287,
+        39.06822593480286,
+        40.09042385226407,
+        40.168713152968685,
+        39.46552215366732,
+        39.63152769473466
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-010",
+      "road": "road-012",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 40,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 16,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 5,
+      "progress": [
+        11.729332556982436,
+        11.774481755545404,
+        11.701747974825832,
+        11.72313014966444,
+        11.594923171944254,
+        11.846839663913531,
+        11.591431712726614,
+        11.808025483444379
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-011",
+      "road": "road-005",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 26,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "winner": 0,
+      "progress": [
+        22.082898573749357,
+        22.067336407463184,
+        21.455159477894274,
+        21.45180462229413,
+        21.84747330152028,
+        21.811730408046614,
+        21.26248902465521,
+        21.2498564293253
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-012",
+      "road": "road-042",
+      "recording": "recording-018",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 15,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 1,
+      "progress": [
+        34.12500451320252,
+        34.49916726629958,
+        33.61971209932095,
+        33.96476685204075,
+        33.5716801946655,
+        33.82886698573847,
+        33.10946916846215,
+        33.365418414061246
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-013",
+      "road": "road-011",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 19,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 16,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 16
+      },
+      "examples": [],
+      "risk": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "winner": 3,
+      "progress": [
+        21.65615665654269,
+        21.747384230629486,
+        21.998773510758163,
+        22.12041600126247,
+        21.63629969140085,
+        21.711226970073024,
+        22.02123152599134,
+        22.102654139218885
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-015",
+      "road": "road-069",
+      "recording": "recording-045",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 16,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 7,
+      "progress": [
+        24.10308844602997,
+        24.213454206459577,
+        25.18228007012954,
+        25.28647377406268,
+        24.197175229351604,
+        24.423984769692527,
+        25.24685791069515,
+        25.40120870772749
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-016",
+      "road": "road-049",
+      "recording": "recording-025",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 46,
+        "fixed_skip_joint": 32,
+        "fixed_prefix_joint": 46,
+        "local_schedule_local_proof": 16,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 9,
+        "joint_schedule_local_proof": 9
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 3,
+      "progress": [
+        31.890923453023298,
+        32.20121716789968,
+        32.53379554248706,
+        32.758749146365254,
+        31.547945855601714,
+        31.770660663963238,
+        32.25820372436261,
+        32.40114459012954
+      ],
+      "historical_tables_admitted": 11
+    },
+    {
+      "case": "case-018",
+      "road": "road-063",
+      "recording": "recording-039",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 48,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 48,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 48,
+        "local_schedule_joint_proof": 48,
+        "joint_schedule_joint_proof": 48,
+        "joint_schedule_local_proof": 48
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 7,
+      "progress": [
+        10.70278053398828,
+        10.654230909730616,
+        10.827435287845239,
+        10.753258212986472,
+        10.800298191640422,
+        10.771427366295491,
+        10.884587010807813,
+        10.898544604132017
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-019",
+      "road": "road-001",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 16,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 6,
+      "progress": [
+        8.028141904239392,
+        8.061740652656933,
+        8.153831457264353,
+        8.145716438481983,
+        8.172768239599097,
+        8.183696251098242,
+        8.250331989371968,
+        8.23510111888527
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-020",
+      "road": "road-038",
+      "recording": "recording-004",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 24,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 24,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 32,
+        "joint_schedule_joint_proof": 25,
+        "joint_schedule_local_proof": 25
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 3,
+      "progress": [
+        9.84782590575131,
+        10.039822118819895,
+        9.980529671326765,
+        10.175739043504876,
+        9.928821125920399,
+        9.81074879944276,
+        10.065170803231831,
+        9.997689086440056
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-022",
+      "road": "road-062",
+      "recording": "recording-038",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 28,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 16,
+        "fixed_prefix_joint": 45,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 17,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 23
+      },
+      "examples": [],
+      "risk": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "winner": 1,
+      "progress": [
+        11.303538736889221,
+        11.314830332895566,
+        12.5678752476021,
+        12.540139158947971,
+        11.556165856428997,
+        11.438704517319398,
+        12.740244060945265,
+        12.661083370407235
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-023",
+      "road": "road-048",
+      "recording": "recording-024",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 13,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 20,
+        "joint_schedule_joint_proof": 13,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 2,
+      "progress": [
+        22.561841210282726,
+        22.306572394922412,
+        22.854794347931396,
+        22.62886065800681,
+        22.121778656099902,
+        22.315965589882524,
+        22.432598384891005,
+        22.639455929972154
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-025",
+      "road": "road-045",
+      "recording": "recording-021",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 12,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 19,
+        "joint_schedule_joint_proof": 11,
+        "joint_schedule_local_proof": 18
+      },
+      "examples": [
+        {
+          "step": 4,
+          "query": [
+            0,
+            2,
+            0
+          ],
+          "history": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ],
+          "loser": 4,
+          "before": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "after": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          "local_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "physical": {
+            "length_m": 1.5,
+            "width_m": 0.75,
+            "gap_m": 22.25,
+            "background": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "winner": 4,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "physical_grid_cells_before": 16856,
+          "physical_grid_cells_after": 16520,
+          "signatures_before": 7,
+          "signatures_after": 3,
+          "earlier_source_failure": false
+        }
+      ],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 2,
+      "progress": [
+        20.60914147640041,
+        20.40116115499092,
+        21.27493764292278,
+        21.12709767661459,
+        20.202362273290113,
+        20.24712297162548,
+        20.90734731079484,
+        20.971727801195573
+      ],
+      "historical_tables_admitted": 11
+    },
+    {
+      "case": "case-026",
+      "road": "road-053",
+      "recording": "recording-029",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 11,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 25,
+        "local_schedule_joint_proof": 19,
+        "joint_schedule_joint_proof": 12,
+        "joint_schedule_local_proof": 18
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 1,
+      "progress": [
+        37.430416445035576,
+        37.74511056894593,
+        36.30743326154649,
+        36.631465440369915,
+        37.495997187576,
+        37.56075615662549,
+        36.27110973493526,
+        36.4355049822819
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-027",
+      "road": "road-065",
+      "recording": "recording-041",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 25,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 24,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 32,
+        "joint_schedule_joint_proof": 25,
+        "joint_schedule_local_proof": 26
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 1,
+      "progress": [
+        16.218844189518492,
+        16.43793715532714,
+        16.16751769207347,
+        16.3196923373525,
+        15.911585113550323,
+        16.00614136606594,
+        15.844046800983872,
+        15.930050457687866
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-028",
+      "road": "road-037",
+      "recording": "recording-006",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 14,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 22,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 2,
+      "progress": [
+        23.690976315312525,
+        23.688602975319416,
+        24.106902297862423,
+        24.10539139938111,
+        23.510933670191708,
+        23.41878561194791,
+        23.852982014462306,
+        23.834738795599538
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-029",
+      "road": "road-041",
+      "recording": "recording-017",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 15,
+        "fixed_prefix_joint": 46,
+        "local_schedule_local_proof": 16,
+        "local_schedule_joint_proof": 12,
+        "joint_schedule_joint_proof": 12,
+        "joint_schedule_local_proof": 16
+      },
+      "examples": [
+        {
+          "step": 4,
+          "query": [
+            3,
+            2,
+            0
+          ],
+          "history": [
+            [
+              4,
+              5,
+              1
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              5,
+              0
+            ]
+          ],
+          "loser": 6,
+          "before": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "after": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "local_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "physical": {
+            "length_m": 1.5,
+            "width_m": 0.75,
+            "gap_m": 18.75,
+            "background": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "winner": 6,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "physical_grid_cells_before": 1008,
+          "physical_grid_cells_after": 784,
+          "signatures_before": 7,
+          "signatures_after": 5,
+          "earlier_source_failure": false
+        },
+        {
+          "step": 4,
+          "query": [
+            3,
+            2,
+            0
+          ],
+          "history": [
+            [
+              4,
+              5,
+              1
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              5,
+              0
+            ]
+          ],
+          "loser": 7,
+          "before": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "after": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "local_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "physical": {
+            "length_m": 1.5,
+            "width_m": 0.75,
+            "gap_m": 18.75,
+            "background": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "winner": 7,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "physical_grid_cells_before": 1008,
+          "physical_grid_cells_after": 784,
+          "signatures_before": 7,
+          "signatures_after": 5,
+          "earlier_source_failure": false
+        }
+      ],
+      "risk": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "winner": 3,
+      "progress": [
+        29.328923685589046,
+        29.598649507338678,
+        30.17112960013523,
+        30.426917979235327,
+        29.218930312616088,
+        28.992487848210963,
+        29.868388449778113,
+        29.740828843778317
+      ],
+      "historical_tables_admitted": 11
+    },
+    {
+      "case": "case-030",
+      "road": "road-008",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 28,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 25,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 22,
+        "local_schedule_joint_proof": 20,
+        "joint_schedule_joint_proof": 20,
+        "joint_schedule_local_proof": 21
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        1,
+        1,
+        6,
+        6,
+        1,
+        1
+      ],
+      "winner": 6,
+      "progress": [
+        30.248476357828725,
+        30.59339947599338,
+        29.753898227113268,
+        30.006333214265897,
+        30.535077668529745,
+        29.91467956253509,
+        30.016433453461183,
+        29.34494542467155
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-032",
+      "road": "road-024",
+      "recording": "recording-007",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 24,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 24,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 32,
+        "joint_schedule_joint_proof": 25,
+        "joint_schedule_local_proof": 25
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 1,
+      "progress": [
+        34.30539068217619,
+        34.45443630174,
+        34.23640036600536,
+        34.393810174891385,
+        34.207653530601796,
+        34.103203535269685,
+        34.050650349701414,
+        34.010475585539105
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-034",
+      "road": "road-027",
+      "recording": "recording-008",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 15,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 2,
+      "progress": [
+        29.880897365900314,
+        29.867917714001635,
+        30.21706279073801,
+        30.170431259904237,
+        29.123598576375915,
+        29.644473222256888,
+        29.42271269714986,
+        29.95279665308614
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-035",
+      "road": "road-033",
+      "recording": "recording-011",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 24,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 27,
+        "local_schedule_joint_proof": 23,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 21
+      },
+      "examples": [],
+      "risk": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "winner": 7,
+      "progress": [
+        32.9281580872013,
+        32.876941834599855,
+        33.163633089371,
+        33.134617385295634,
+        33.18958989969103,
+        33.21699756314457,
+        33.42927717111233,
+        33.45467583479841
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-037",
+      "road": "road-070",
+      "recording": "recording-046",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 17,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 3,
+      "progress": [
+        27.984100427699268,
+        28.15269648337069,
+        28.158650328217643,
+        28.354290156832835,
+        27.785225324039878,
+        28.09244669268512,
+        28.01339017989259,
+        28.319453525372797
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-038",
+      "road": "road-010",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 40,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 5,
+      "progress": [
+        28.85176276644063,
+        28.893270445788755,
+        27.66810859644507,
+        27.703526195334018,
+        28.920104690968856,
+        29.282048577219655,
+        27.750405082030756,
+        28.066418162749496
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-039",
+      "road": "road-060",
+      "recording": "recording-036",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 32,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 32,
+        "joint_schedule_joint_proof": 32,
+        "joint_schedule_local_proof": 32
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 5,
+      "progress": [
+        25.47518779572558,
+        25.448603803938806,
+        25.255384945335585,
+        25.230848176528227,
+        25.41505302306966,
+        25.5957918183004,
+        25.136387949953992,
+        25.371233094417043
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-040",
+      "road": "road-073",
+      "recording": "recording-049",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 46,
+        "fixed_skip_joint": 32,
+        "fixed_prefix_joint": 46,
+        "local_schedule_local_proof": 16,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 9,
+        "joint_schedule_local_proof": 9
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 6,
+      "progress": [
+        38.02373445297569,
+        38.41855628863546,
+        38.17517196572322,
+        38.45447360114944,
+        38.627780093867656,
+        38.532399820199565,
+        38.63714610206462,
+        38.57187501825293
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-041",
+      "road": "road-046",
+      "recording": "recording-022",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 38,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 23,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 16,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 14
+      },
+      "examples": [
+        {
+          "step": 6,
+          "query": [
+            3,
+            2,
+            0
+          ],
+          "history": [
+            [
+              4,
+              6,
+              1
+            ],
+            [
+              3,
+              7,
+              0
+            ],
+            [
+              3,
+              6,
+              0
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "loser": 4,
+          "before": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "after": [
+            1,
+            2,
+            3,
+            7
+          ],
+          "local_after": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "physical": {
+            "length_m": 1.5,
+            "width_m": 0.75,
+            "gap_m": 17.25,
+            "background": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "winner": 4,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "physical_grid_cells_before": 896,
+          "physical_grid_cells_after": 784,
+          "signatures_before": 7,
+          "signatures_after": 6,
+          "earlier_source_failure": false
+        }
+      ],
+      "risk": [
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "winner": 3,
+      "progress": [
+        29.64139560795133,
+        29.758137100609613,
+        28.809954063651197,
+        28.889304742931795,
+        28.51748259806827,
+        28.659105832765338,
+        27.549599209133138,
+        27.753263321058732
+      ],
+      "historical_tables_admitted": 11
+    },
+    {
+      "case": "case-044",
+      "road": "road-023",
+      "recording": "recording-012",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 15,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 11,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 25,
+        "local_schedule_joint_proof": 19,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 5,
+      "progress": [
+        25.035440595356842,
+        24.91826076472957,
+        24.7910538783934,
+        24.682915175851583,
+        25.018610573558266,
+        25.11294216806127,
+        24.761101856086903,
+        24.801767824011325
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-045",
+      "road": "road-039",
+      "recording": "recording-015",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 28,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 19,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 24,
+        "joint_schedule_local_proof": 24
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "winner": 4,
+      "progress": [
+        13.607149096798793,
+        13.694991592973789,
+        13.840930737851133,
+        13.912803731333359,
+        13.740251541095349,
+        13.602703284444159,
+        13.846792251854074,
+        13.714843812557325
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-046",
+      "road": "road-056",
+      "recording": "recording-032",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 47,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 31,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 45,
+        "local_schedule_joint_proof": 31,
+        "joint_schedule_joint_proof": 22,
+        "joint_schedule_local_proof": 44
+      },
+      "examples": [],
+      "risk": [
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "winner": 0,
+      "progress": [
+        37.71135198819763,
+        37.47405158908747,
+        37.16662451421983,
+        36.919452806023074,
+        37.70939240941173,
+        37.690233274670184,
+        37.263276079598974,
+        37.153664730072514
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-047",
+      "road": "road-013",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 10,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 10,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 18,
+        "joint_schedule_joint_proof": 18,
+        "joint_schedule_local_proof": 18
+      },
+      "examples": [],
+      "risk": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 4,
+      "progress": [
+        31.249426301067878,
+        31.413061039529598,
+        30.628346485408727,
+        30.719747060651493,
+        30.88198760861183,
+        30.81784079225459,
+        30.129462504714393,
+        30.134977980382143
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-048",
+      "road": "road-066",
+      "recording": "recording-042",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 16,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 18,
+        "joint_schedule_local_proof": 18
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 6,
+      "progress": [
+        17.80238983138949,
+        17.622113021338713,
+        17.92972875311896,
+        17.721162399685493,
+        17.8945632436339,
+        17.819540182560132,
+        18.030035503772083,
+        17.9545922862795
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-050",
+      "road": "road-019",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 24,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 24,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 32,
+        "joint_schedule_joint_proof": 31,
+        "joint_schedule_local_proof": 31
+      },
+      "examples": [],
+      "risk": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "winner": 6,
+      "progress": [
+        15.219342239968395,
+        15.151803387706252,
+        15.165115265105284,
+        15.14149610913234,
+        15.274209599544918,
+        15.196450152674167,
+        15.239174012453429,
+        15.201552439854071
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-051",
+      "road": "road-009",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 12,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 1,
+      "progress": [
+        24.251010934780215,
+        24.670742868658444,
+        24.0066435591473,
+        24.36695378040981,
+        23.650888376453352,
+        23.24924438574056,
+        23.43179311037057,
+        23.020860077801363
+      ],
+      "historical_tables_admitted": 13
+    },
+    {
+      "case": "case-052",
+      "road": "road-004",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 22,
+        "fixed_prefix_joint": 46,
+        "local_schedule_local_proof": 27,
+        "local_schedule_joint_proof": 20,
+        "joint_schedule_joint_proof": 13,
+        "joint_schedule_local_proof": 20
+      },
+      "examples": [
+        {
+          "step": 11,
+          "query": [
+            2,
+            7,
+            1
+          ],
+          "history": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              6,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              3,
+              7,
+              0
+            ]
+          ],
+          "loser": 1,
+          "before": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "after": [
+            0,
+            3,
+            5
+          ],
+          "local_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "physical": {
+            "length_m": 1.5,
+            "width_m": 0.75,
+            "gap_m": 11.75,
+            "background": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "winner": 1,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "physical_grid_cells_before": 1456,
+          "physical_grid_cells_after": 1120,
+          "signatures_before": 8,
+          "signatures_after": 5,
+          "earlier_source_failure": false
+        }
+      ],
+      "risk": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "winner": 0,
+      "progress": [
+        25.7973408376518,
+        25.166678108855912,
+        25.13101514306722,
+        24.539906357396003,
+        25.6167303572051,
+        24.826575719327717,
+        25.072310391267564,
+        24.32841575081979
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-053",
+      "road": "road-051",
+      "recording": "recording-027",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 25,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 29,
+        "local_schedule_joint_proof": 27,
+        "joint_schedule_joint_proof": 24,
+        "joint_schedule_local_proof": 24
+      },
+      "examples": [],
+      "risk": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "winner": 0,
+      "progress": [
+        43.50882562259131,
+        43.39737801807032,
+        42.390019419743325,
+        42.20303173556346,
+        43.3151585776525,
+        43.33567458471805,
+        42.07350125344047,
+        42.204843425588415
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-054",
+      "road": "road-057",
+      "recording": "recording-033",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 29,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 28,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 37,
+        "local_schedule_joint_proof": 36,
+        "joint_schedule_joint_proof": 32,
+        "joint_schedule_local_proof": 36
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "winner": 1,
+      "progress": [
+        38.851301515460726,
+        38.98312320993065,
+        39.03332111659518,
+        39.09355254518852,
+        38.66988990092787,
+        38.290391140636814,
+        38.83428836182846,
+        38.583642757310166
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-055",
+      "road": "road-067",
+      "recording": "recording-043",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 24,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 22,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 30,
+        "joint_schedule_joint_proof": 22,
+        "joint_schedule_local_proof": 25
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 4,
+      "progress": [
+        24.38052924998881,
+        24.5177169364431,
+        24.074610923468438,
+        24.202617686516398,
+        24.74531369463535,
+        24.602192919903903,
+        24.506723337637133,
+        24.344175440905666
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-056",
+      "road": "road-055",
+      "recording": "recording-031",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 32,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 32,
+        "joint_schedule_joint_proof": 38,
+        "joint_schedule_local_proof": 38
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "winner": 1,
+      "progress": [
+        28.96133485291483,
+        29.222546192033782,
+        28.32163005347117,
+        28.585579924036516,
+        28.917345521136465,
+        28.951334410035138,
+        28.143763843281665,
+        28.182396128240054
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-057",
+      "road": "road-002",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 16,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 7,
+      "progress": [
+        5.576033551767024,
+        5.77310585177439,
+        6.267057469020304,
+        6.43319857339465,
+        5.840706107245312,
+        5.882633778835019,
+        6.486959809947941,
+        6.520211249643379
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-058",
+      "road": "road-016",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 40,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 1,
+      "progress": [
+        27.377913089033477,
+        27.48392331485518,
+        27.250312897330527,
+        27.372779982359006,
+        27.40549526417244,
+        27.427570917459498,
+        27.303648796137537,
+        27.327268347284825
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-060",
+      "road": "road-031",
+      "recording": "recording-010",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 20,
+        "fixed_prefix_joint": 46,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 18,
+        "joint_schedule_joint_proof": 14,
+        "joint_schedule_local_proof": 21
+      },
+      "examples": [],
+      "risk": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "winner": 1,
+      "progress": [
+        35.48856188199523,
+        35.722927905179766,
+        34.84178334680512,
+        35.056436690182174,
+        35.5185318084438,
+        35.5606850355355,
+        34.856934020510415,
+        35.016666225278435
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-062",
+      "road": "road-006",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 16,
+        "fixed_prefix_local": 44,
+        "fixed_skip_joint": 16,
+        "fixed_prefix_joint": 44,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 3,
+      "progress": [
+        29.453934729227594,
+        29.612243708485174,
+        29.50259214555185,
+        29.670366229385365,
+        29.33313379379246,
+        29.44322059516115,
+        29.33756524114152,
+        29.451135231945134
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-063",
+      "road": "road-028",
+      "recording": "recording-008",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 19,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 17,
+        "local_schedule_joint_proof": 16,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 16
+      },
+      "examples": [],
+      "risk": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "winner": 6,
+      "progress": [
+        28.122782410834347,
+        28.34708326175762,
+        28.223951502810728,
+        28.48415674439203,
+        29.415793084378876,
+        28.96779104759633,
+        29.547127613523376,
+        29.16571143571535
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-064",
+      "road": "road-030",
+      "recording": "recording-003",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 32,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 16,
+        "fixed_prefix_joint": 45,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 15,
+        "joint_schedule_joint_proof": 16,
+        "joint_schedule_local_proof": 21
+      },
+      "examples": [],
+      "risk": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "winner": 3,
+      "progress": [
+        27.781128332239305,
+        27.958285820006846,
+        28.31585601681615,
+        28.51403432701965,
+        27.729904057163868,
+        27.891354166960568,
+        28.303584988447863,
+        28.436035217387513
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-065",
+      "road": "road-058",
+      "recording": "recording-034",
+      "corpus": "waymo",
+      "costs": {
+        "fixed_skip_local": 38,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 14,
+        "fixed_prefix_joint": 46,
+        "local_schedule_local_proof": 14,
+        "local_schedule_joint_proof": 11,
+        "joint_schedule_joint_proof": 12,
+        "joint_schedule_local_proof": 16
+      },
+      "examples": [
+        {
+          "step": 11,
+          "query": [
+            4,
+            5,
+            1
+          ],
+          "history": [
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              3,
+              6,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              7,
+              0
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              4,
+              1
+            ]
+          ],
+          "loser": 6,
+          "before": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "after": [
+            4,
+            7
+          ],
+          "local_after": [
+            0,
+            1,
+            4,
+            6,
+            7
+          ],
+          "physical": {
+            "length_m": 1.5,
+            "width_m": 0.75,
+            "gap_m": 20.25,
+            "background": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "winner": 6,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "physical_grid_cells_before": 1232,
+          "physical_grid_cells_after": 672,
+          "signatures_before": 14,
+          "signatures_after": 7,
+          "earlier_source_failure": false
+        }
+      ],
+      "risk": [
+        5,
+        5,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "winner": 7,
+      "progress": [
+        25.637311371779955,
+        25.670886425656715,
+        27.066168303993916,
+        27.31341828619679,
+        22.949382290373848,
+        23.740364594383436,
+        25.29077038975741,
+        25.783827235067136
+      ],
+      "historical_tables_admitted": 10
+    },
+    {
+      "case": "case-066",
+      "road": "road-044",
+      "recording": "recording-020",
+      "corpus": "pandaset",
+      "costs": {
+        "fixed_skip_local": 24,
+        "fixed_prefix_local": 48,
+        "fixed_skip_joint": 24,
+        "fixed_prefix_joint": 48,
+        "local_schedule_local_proof": 32,
+        "local_schedule_joint_proof": 32,
+        "joint_schedule_joint_proof": 25,
+        "joint_schedule_local_proof": 25
+      },
+      "examples": [],
+      "risk": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winner": 7,
+      "progress": [
+        28.906238526409926,
+        28.98971440564394,
+        28.98409394583128,
+        29.00750136043505,
+        29.119134104570268,
+        29.06846170433092,
+        29.103571495256823,
+        29.128012310591433
+      ],
+      "historical_tables_admitted": 16
+    },
+    {
+      "case": "case-067",
+      "road": "road-018",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 14,
+        "joint_schedule_joint_proof": 9,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 1,
+      "progress": [
+        27.02023777035146,
+        27.989580947069566,
+        27.035993724311105,
+        27.793910845171602,
+        26.720210417267676,
+        27.29616076378754,
+        26.788679759237926,
+        27.231111446181032
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-068",
+      "road": "road-021",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 20,
+        "local_schedule_joint_proof": 17,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 3,
+      "progress": [
+        10.18246273886591,
+        10.210063836599694,
+        10.228017498916557,
+        10.242083472687874,
+        9.81175186674726,
+        9.794453842555747,
+        9.859640574594291,
+        9.878755196607209
+      ],
+      "historical_tables_admitted": 14
+    },
+    {
+      "case": "case-069",
+      "road": "road-014",
+      "recording": "recording-001",
+      "corpus": "kitti360",
+      "costs": {
+        "fixed_skip_local": 8,
+        "fixed_prefix_local": 43,
+        "fixed_skip_joint": 8,
+        "fixed_prefix_joint": 43,
+        "local_schedule_local_proof": 25,
+        "local_schedule_joint_proof": 17,
+        "joint_schedule_joint_proof": 10,
+        "joint_schedule_local_proof": 10
+      },
+      "examples": [],
+      "risk": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winner": 2,
+      "progress": [
+        22.609267430749703,
+        22.04099314253125,
+        22.847472856884167,
+        22.364262849149842,
+        22.454619357462658,
+        22.572554597831914,
+        22.6887046548811,
+        22.776211255574502
+      ],
+      "historical_tables_admitted": 15
+    },
+    {
+      "case": "case-071",
+      "road": "road-026",
+      "recording": "recording-014",
+      "corpus": "nuscenes",
+      "costs": {
+        "fixed_skip_local": 40,
+        "fixed_prefix_local": 47,
+        "fixed_skip_joint": 40,
+        "fixed_prefix_joint": 47,
+        "local_schedule_local_proof": 24,
+        "local_schedule_joint_proof": 24,
+        "joint_schedule_joint_proof": 17,
+        "joint_schedule_local_proof": 17
+      },
+      "examples": [],
+      "risk": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "winner": 1,
+      "progress": [
+        29.99594426752764,
+        30.45306263786214,
+        29.75391681399699,
+        30.176029802536213,
+        30.42859698934915,
+        30.212990838588908,
+        30.25718957166312,
+        30.05405895053596
+      ],
+      "historical_tables_admitted": 16
+    }
+  ]
+}

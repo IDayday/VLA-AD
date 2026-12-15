@@ -1,0 +1,358 @@
+{
+  "n": 4066,
+  "sha256": "3a4836360c07691a859255106bedea9ae2d0e1e2b2a844bfa2106f46d7b1d315",
+  "stages": {
+    "old": {
+      "NO_ALERT": 2962,
+      "HOLD": 521,
+      "REVIEW": 583
+    },
+    "script": {
+      "RETAIN": 1698,
+      "CHECK": 2126,
+      "ISOLATE": 242
+    },
+    "automatic": {
+      "RETAIN": 1937,
+      "CHECK": 1643,
+      "ISOLATE": 486
+    },
+    "final": {
+      "RETAIN": 1927,
+      "CHECK": 1642,
+      "ISOLATE": 497
+    },
+    "reason": {
+      "supported": 1506,
+      "no_second_read": 608,
+      "rider_direction": 139,
+      "vehicle_direction": 172,
+      "construction_supported": 85,
+      "visual_risk": 260,
+      "inconclusive": 45,
+      "recovered_gain": 101,
+      "two_class_conflicts": 23,
+      "motion_supported": 136,
+      "class_conflict": 181,
+      "rider_front": 91,
+      "insufficient_visible_change": 61,
+      "workzone_supported": 15,
+      "object_conflict": 182,
+      "class_supported": 37,
+      "vehicle_reversed": 130,
+      "matched_sign": 15,
+      "weak_motion_evidence": 87,
+      "unresolved_strong_alert": 59,
+      "symbol_or_reverse": 20,
+      "workzone_uncertain": 65,
+      "poor_tracking": 6,
+      "tracked_original": 42
+    }
+  },
+  "qwen": 1511,
+  "qwen_errors": 0,
+  "defects": {
+    "normal": 1511
+  },
+  "super": 289,
+  "super_votes": {
+    "rear": 64,
+    "front": 134,
+    "unclear": 91
+  },
+  "rider_comparison": {
+    "CLIP": {
+      "FRONT": {
+        "rear": 1,
+        "front": 3
+      },
+      "BACK": {
+        "rear": 4
+      },
+      "UNCLEAR": {
+        "rear": 4
+      }
+    },
+    "Qwen-wide": {
+      "FRONT": {
+        "front": 3,
+        "rear": 1
+      },
+      "BACK": {
+        "rear": 4
+      },
+      "UNCLEAR": {
+        "rear": 4
+      }
+    },
+    "Qwen-focus": {
+      "FRONT": {
+        "front": 3,
+        "rear": 1
+      },
+      "BACK": {
+        "rear": 4
+      },
+      "UNCLEAR": {
+        "rear": 4
+      }
+    },
+    "Super": {
+      "FRONT": {
+        "front": 4
+      },
+      "BACK": {
+        "rear": 3,
+        "unclear": 1
+      },
+      "UNCLEAR": {
+        "unclear": 1,
+        "front": 3
+      }
+    }
+  },
+  "class_agreement": {
+    "original": {
+      "RETAIN": 17,
+      "CHECK": 8,
+      "ISOLATE": 4
+    },
+    "multiscale": {
+      "RETAIN": 17,
+      "CHECK": 8,
+      "ISOLATE": 2
+    },
+    "Qwen-wide": {
+      "RETAIN": 16,
+      "CHECK": 8,
+      "ISOLATE": 5
+    },
+    "Qwen-focus": {
+      "RETAIN": 19,
+      "CHECK": 11,
+      "ISOLATE": 8
+    },
+    "n": {
+      "ISOLATE": 12,
+      "CHECK": 12,
+      "RETAIN": 20
+    }
+  },
+  "category": {
+    "C-1": {
+      "CHECK": 20,
+      "RETAIN": 103,
+      "ISOLATE": 2
+    },
+    "C-2": {
+      "CHECK": 88,
+      "ISOLATE": 20,
+      "RETAIN": 15
+    },
+    "C-3": {
+      "CHECK": 36,
+      "RETAIN": 83,
+      "ISOLATE": 1
+    },
+    "C-4": {
+      "RETAIN": 72,
+      "CHECK": 44,
+      "ISOLATE": 1
+    },
+    "C-5": {
+      "CHECK": 121,
+      "ISOLATE": 42,
+      "RETAIN": 16
+    },
+    "C-7": {
+      "ISOLATE": 71,
+      "RETAIN": 41,
+      "CHECK": 52
+    },
+    "C-8": {
+      "ISOLATE": 2,
+      "CHECK": 31
+    },
+    "I-1": {
+      "RETAIN": 114,
+      "CHECK": 113,
+      "ISOLATE": 32
+    },
+    "I-2": {
+      "CHECK": 209,
+      "RETAIN": 134,
+      "ISOLATE": 42
+    },
+    "I-3": {
+      "RETAIN": 317,
+      "CHECK": 86,
+      "ISOLATE": 22
+    },
+    "R-1": {
+      "RETAIN": 199,
+      "CHECK": 98,
+      "ISOLATE": 24
+    },
+    "R-2": {
+      "CHECK": 145,
+      "RETAIN": 50,
+      "ISOLATE": 102
+    },
+    "R-3": {
+      "RETAIN": 144,
+      "ISOLATE": 51,
+      "CHECK": 105
+    },
+    "R-4": {
+      "CHECK": 130,
+      "ISOLATE": 49,
+      "RETAIN": 118
+    },
+    "V-1": {
+      "RETAIN": 219,
+      "CHECK": 65
+    },
+    "V-10": {
+      "RETAIN": 54,
+      "CHECK": 60,
+      "ISOLATE": 1
+    },
+    "V-2": {
+      "ISOLATE": 29,
+      "RETAIN": 14,
+      "CHECK": 78
+    },
+    "V-3": {
+      "RETAIN": 32,
+      "CHECK": 27
+    },
+    "V-6": {
+      "RETAIN": 103,
+      "CHECK": 19,
+      "ISOLATE": 2
+    },
+    "V-8": {
+      "CHECK": 95,
+      "RETAIN": 15,
+      "ISOLATE": 2
+    },
+    "V-9": {
+      "RETAIN": 84,
+      "CHECK": 20,
+      "ISOLATE": 2
+    }
+  },
+  "old_to_new": {
+    "NO_ALERT": {
+      "RETAIN": 1686,
+      "CHECK": 1064,
+      "ISOLATE": 212
+    },
+    "HOLD": {
+      "CHECK": 220,
+      "ISOLATE": 242,
+      "RETAIN": 59
+    },
+    "REVIEW": {
+      "CHECK": 358,
+      "RETAIN": 182,
+      "ISOLATE": 43
+    }
+  },
+  "holdout": {
+    "calibration": {
+      "baseline": {
+        "RETAIN": {
+          "CHECK": 8,
+          "RETAIN": 14,
+          "ISOLATE": 2
+        },
+        "CHECK": {
+          "ISOLATE": 6,
+          "RETAIN": 6,
+          "CHECK": 5
+        },
+        "ISOLATE": {
+          "ISOLATE": 8,
+          "CHECK": 3,
+          "RETAIN": 4
+        }
+      },
+      "script": {
+        "RETAIN": {
+          "RETAIN": 15,
+          "CHECK": 9
+        },
+        "CHECK": {
+          "ISOLATE": 1,
+          "RETAIN": 6,
+          "CHECK": 10
+        },
+        "ISOLATE": {
+          "CHECK": 12,
+          "ISOLATE": 3
+        }
+      },
+      "automatic": {
+        "RETAIN": {
+          "RETAIN": 19,
+          "CHECK": 5
+        },
+        "CHECK": {
+          "ISOLATE": 2,
+          "RETAIN": 8,
+          "CHECK": 7
+        },
+        "ISOLATE": {
+          "CHECK": 9,
+          "ISOLATE": 6
+        }
+      }
+    },
+    "blind": {
+      "baseline": {
+        "RETAIN": {
+          "RETAIN": 6,
+          "CHECK": 3,
+          "ISOLATE": 1
+        },
+        "CHECK": {
+          "RETAIN": 1,
+          "ISOLATE": 2,
+          "CHECK": 1
+        },
+        "ISOLATE": {
+          "RETAIN": 1,
+          "ISOLATE": 1
+        }
+      },
+      "script": {
+        "RETAIN": {
+          "RETAIN": 7,
+          "CHECK": 3
+        },
+        "CHECK": {
+          "CHECK": 2,
+          "RETAIN": 2
+        },
+        "ISOLATE": {
+          "CHECK": 2
+        }
+      },
+      "automatic": {
+        "RETAIN": {
+          "RETAIN": 7,
+          "CHECK": 3
+        },
+        "CHECK": {
+          "CHECK": 2,
+          "RETAIN": 2
+        },
+        "ISOLATE": {
+          "CHECK": 1,
+          "ISOLATE": 1
+        }
+      }
+    }
+  }
+}

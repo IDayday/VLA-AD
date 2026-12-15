@@ -1,0 +1,21 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S230",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S230/formal/segment05/weights.pt",
+    "sha256": "20cefb9b3ede55eb18b4421539a51411857da04a2375a1a91b8bb51627840b09"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S230/REVIEW_s05.json",
+    "sha256": "7a488a0b410b4bb10294341e1615d5199ebb7dc3dce4f8768c1b8afee2019269"
+  },
+  "decision_basis": "Six fullTUNE points completed, last3=[90.7050289485494, 90.76293513158117, 90.9176764202765], strictly rising; best is final point. Finite4023update tail, same GT/LoRA+P+G protocol; no TEST read.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "time": "2026-11-11T07:44:54.008273+00:00"
+}

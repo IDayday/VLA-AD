@@ -1,0 +1,826 @@
+{
+  "fixed_slot": 8,
+  "strata": {
+    "all": {
+      "anchors": 57,
+      "recordings": 38,
+      "worlds_headroom": 33,
+      "comparisons": {
+        "frozen": {
+          "local": 511,
+          "joint": 429,
+          "extra_saved": 82,
+          "savings": 0.16046966731898238,
+          "recording_interval": [
+            -0.05100021040024603,
+            0.3226380398255395
+          ]
+        },
+        "lazy": {
+          "local": 608,
+          "joint": 599,
+          "extra_saved": 9,
+          "savings": 0.014802631578947345,
+          "recording_interval": [
+            0.008707957342083688,
+            0.023880597014925398
+          ]
+        }
+      }
+    },
+    "positive_anchor": {
+      "anchors": 12,
+      "recordings": 7,
+      "worlds_headroom": 33,
+      "comparisons": {
+        "frozen": {
+          "local": 161,
+          "joint": 108,
+          "extra_saved": 53,
+          "savings": 0.3291925465838509,
+          "recording_interval": [
+            -0.240506329113924,
+            0.6026200873362446
+          ]
+        },
+        "lazy": {
+          "local": 161,
+          "joint": 155,
+          "extra_saved": 6,
+          "savings": 0.037267080745341574,
+          "recording_interval": [
+            0.026119402985074647,
+            0.06153846153846154
+          ]
+        }
+      }
+    },
+    "zero_anchor": {
+      "anchors": 45,
+      "recordings": 33,
+      "worlds_headroom": 0,
+      "comparisons": {
+        "frozen": {
+          "local": 350,
+          "joint": 321,
+          "extra_saved": 29,
+          "savings": 0.08285714285714285,
+          "recording_interval": [
+            -0.11987697160883273,
+            0.23896228771228759
+          ]
+        },
+        "lazy": {
+          "local": 447,
+          "joint": 444,
+          "extra_saved": 3,
+          "savings": 0.006711409395973145,
+          "recording_interval": [
+            0.0017152658662092923,
+            0.01792879762999279
+          ]
+        }
+      }
+    },
+    "positive_recording": {
+      "anchors": 26,
+      "recordings": 7,
+      "worlds_headroom": 33,
+      "comparisons": {
+        "frozen": {
+          "local": 257,
+          "joint": 206,
+          "extra_saved": 51,
+          "savings": 0.19844357976653693,
+          "recording_interval": [
+            -0.15517756559967025,
+            0.4267515923566879
+          ]
+        },
+        "lazy": {
+          "local": 273,
+          "joint": 266,
+          "extra_saved": 7,
+          "savings": 0.02564102564102566,
+          "recording_interval": [
+            0.02137767220902609,
+            0.030614482635159163
+          ]
+        }
+      }
+    },
+    "zero_recording": {
+      "anchors": 31,
+      "recordings": 31,
+      "worlds_headroom": 0,
+      "comparisons": {
+        "frozen": {
+          "local": 254,
+          "joint": 223,
+          "extra_saved": 31,
+          "savings": 0.1220472440944882,
+          "recording_interval": [
+            -0.1692307692307693,
+            0.31893687707641194
+          ]
+        },
+        "lazy": {
+          "local": 335,
+          "joint": 333,
+          "extra_saved": 2,
+          "savings": 0.005970149253731294,
+          "recording_interval": [
+            0.0,
+            0.021818181818181848
+          ]
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "road": "g047",
+      "recording": "r028",
+      "corpus": "waymo",
+      "headroom": 1,
+      "cost": {
+        "joint/class_edge": 5,
+        "joint/lazy": 50,
+        "local/information": 37,
+        "local/lazy": 51
+      }
+    },
+    {
+      "road": "g024",
+      "recording": "r006",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 13,
+        "joint/lazy": 20,
+        "local/information": 20,
+        "local/lazy": 20
+      }
+    },
+    {
+      "road": "g054",
+      "recording": "r035",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g003",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 2,
+        "joint/lazy": 1,
+        "local/information": 1,
+        "local/lazy": 1
+      }
+    },
+    {
+      "road": "g034",
+      "recording": "r015",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 10,
+        "joint/lazy": 9,
+        "local/information": 9,
+        "local/lazy": 9
+      }
+    },
+    {
+      "road": "g015",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 27,
+        "joint/lazy": 60,
+        "local/information": 44,
+        "local/lazy": 60
+      }
+    },
+    {
+      "road": "g028",
+      "recording": "r007",
+      "corpus": "nuscenes",
+      "headroom": 2,
+      "cost": {
+        "joint/class_edge": 7,
+        "joint/lazy": 20,
+        "local/information": 34,
+        "local/lazy": 20
+      }
+    },
+    {
+      "road": "g041",
+      "recording": "r022",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 14,
+        "joint/lazy": 6,
+        "local/information": 6,
+        "local/lazy": 6
+      }
+    },
+    {
+      "road": "g011",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 12,
+        "joint/lazy": 11,
+        "local/information": 11,
+        "local/lazy": 11
+      }
+    },
+    {
+      "road": "g005",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 1,
+      "cost": {
+        "joint/class_edge": 4,
+        "joint/lazy": 10,
+        "local/information": 10,
+        "local/lazy": 10
+      }
+    },
+    {
+      "road": "g033",
+      "recording": "r014",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 1,
+        "local/information": 1,
+        "local/lazy": 1
+      }
+    },
+    {
+      "road": "g010",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 4,
+      "cost": {
+        "joint/class_edge": 6,
+        "joint/lazy": 10,
+        "local/information": 13,
+        "local/lazy": 13
+      }
+    },
+    {
+      "road": "g055",
+      "recording": "r036",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g039",
+      "recording": "r020",
+      "corpus": "pandaset",
+      "headroom": 5,
+      "cost": {
+        "joint/class_edge": 4,
+        "joint/lazy": 4,
+        "local/information": 4,
+        "local/lazy": 4
+      }
+    },
+    {
+      "road": "g050",
+      "recording": "r031",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 16,
+        "joint/lazy": 6,
+        "local/information": 6,
+        "local/lazy": 6
+      }
+    },
+    {
+      "road": "g001",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g030",
+      "recording": "r003",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 5,
+        "joint/lazy": 3,
+        "local/information": 3,
+        "local/lazy": 3
+      }
+    },
+    {
+      "road": "g049",
+      "recording": "r030",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 12,
+        "joint/lazy": 10,
+        "local/information": 12,
+        "local/lazy": 10
+      }
+    },
+    {
+      "road": "g038",
+      "recording": "r019",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g036",
+      "recording": "r017",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 5,
+        "joint/lazy": 4,
+        "local/information": 4,
+        "local/lazy": 4
+      }
+    },
+    {
+      "road": "g042",
+      "recording": "r023",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 6,
+        "joint/lazy": 3,
+        "local/information": 3,
+        "local/lazy": 3
+      }
+    },
+    {
+      "road": "g051",
+      "recording": "r032",
+      "corpus": "waymo",
+      "headroom": 6,
+      "cost": {
+        "joint/class_edge": 15,
+        "joint/lazy": 4,
+        "local/information": 4,
+        "local/lazy": 4
+      }
+    },
+    {
+      "road": "g029",
+      "recording": "r004",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g032",
+      "recording": "r013",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 10,
+        "local/information": 10,
+        "local/lazy": 10
+      }
+    },
+    {
+      "road": "g007",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 1,
+      "cost": {
+        "joint/class_edge": 14,
+        "joint/lazy": 10,
+        "local/information": 10,
+        "local/lazy": 10
+      }
+    },
+    {
+      "road": "g020",
+      "recording": "r005",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 4,
+        "joint/lazy": 3,
+        "local/information": 3,
+        "local/lazy": 3
+      }
+    },
+    {
+      "road": "g022",
+      "recording": "r006",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 1,
+        "local/information": 1,
+        "local/lazy": 1
+      }
+    },
+    {
+      "road": "g027",
+      "recording": "r009",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 7,
+        "joint/lazy": 9,
+        "local/information": 9,
+        "local/lazy": 9
+      }
+    },
+    {
+      "road": "g056",
+      "recording": "r037",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 2,
+        "joint/lazy": 1,
+        "local/information": 1,
+        "local/lazy": 1
+      }
+    },
+    {
+      "road": "g009",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 5,
+      "cost": {
+        "joint/class_edge": 8,
+        "joint/lazy": 10,
+        "local/information": 11,
+        "local/lazy": 11
+      }
+    },
+    {
+      "road": "g048",
+      "recording": "r029",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 11,
+        "joint/lazy": 4,
+        "local/information": 4,
+        "local/lazy": 4
+      }
+    },
+    {
+      "road": "g057",
+      "recording": "r038",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 10,
+        "joint/lazy": 60,
+        "local/information": 34,
+        "local/lazy": 60
+      }
+    },
+    {
+      "road": "g037",
+      "recording": "r018",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 12,
+        "joint/lazy": 53,
+        "local/information": 26,
+        "local/lazy": 53
+      }
+    },
+    {
+      "road": "g019",
+      "recording": "r010",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 5,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g031",
+      "recording": "r012",
+      "corpus": "nuscenes",
+      "headroom": 3,
+      "cost": {
+        "joint/class_edge": 19,
+        "joint/lazy": 6,
+        "local/information": 6,
+        "local/lazy": 6
+      }
+    },
+    {
+      "road": "g044",
+      "recording": "r025",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 10,
+        "joint/lazy": 15,
+        "local/information": 17,
+        "local/lazy": 17
+      }
+    },
+    {
+      "road": "g012",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 9,
+        "joint/lazy": 3,
+        "local/information": 3,
+        "local/lazy": 3
+      }
+    },
+    {
+      "road": "g052",
+      "recording": "r033",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 2,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g017",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 13,
+        "joint/lazy": 4,
+        "local/information": 4,
+        "local/lazy": 4
+      }
+    },
+    {
+      "road": "g008",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 2,
+        "local/information": 3,
+        "local/lazy": 3
+      }
+    },
+    {
+      "road": "g004",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 1,
+      "cost": {
+        "joint/class_edge": 5,
+        "joint/lazy": 10,
+        "local/information": 10,
+        "local/lazy": 10
+      }
+    },
+    {
+      "road": "g040",
+      "recording": "r021",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 22,
+        "joint/lazy": 20,
+        "local/information": 22,
+        "local/lazy": 20
+      }
+    },
+    {
+      "road": "g045",
+      "recording": "r026",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 4,
+        "joint/lazy": 4,
+        "local/information": 4,
+        "local/lazy": 4
+      }
+    },
+    {
+      "road": "g053",
+      "recording": "r034",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 4,
+        "joint/lazy": 3,
+        "local/information": 4,
+        "local/lazy": 3
+      }
+    },
+    {
+      "road": "g043",
+      "recording": "r024",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 4,
+        "local/information": 4,
+        "local/lazy": 4
+      }
+    },
+    {
+      "road": "g002",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g014",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 2,
+      "cost": {
+        "joint/class_edge": 12,
+        "joint/lazy": 11,
+        "local/information": 11,
+        "local/lazy": 11
+      }
+    },
+    {
+      "road": "g026",
+      "recording": "r008",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 5,
+        "joint/lazy": 10,
+        "local/information": 10,
+        "local/lazy": 10
+      }
+    },
+    {
+      "road": "g006",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 4,
+        "joint/lazy": 2,
+        "local/information": 2,
+        "local/lazy": 2
+      }
+    },
+    {
+      "road": "g023",
+      "recording": "r006",
+      "corpus": "nuscenes",
+      "headroom": 2,
+      "cost": {
+        "joint/class_edge": 9,
+        "joint/lazy": 10,
+        "local/information": 11,
+        "local/lazy": 11
+      }
+    },
+    {
+      "road": "g025",
+      "recording": "r002",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 5,
+        "joint/lazy": 9,
+        "local/information": 9,
+        "local/lazy": 9
+      }
+    },
+    {
+      "road": "g046",
+      "recording": "r027",
+      "corpus": "waymo",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 10,
+        "joint/lazy": 11,
+        "local/information": 12,
+        "local/lazy": 11
+      }
+    },
+    {
+      "road": "g035",
+      "recording": "r016",
+      "corpus": "pandaset",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 3,
+        "joint/lazy": 3,
+        "local/information": 3,
+        "local/lazy": 3
+      }
+    },
+    {
+      "road": "g016",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 2,
+        "joint/lazy": 1,
+        "local/information": 1,
+        "local/lazy": 1
+      }
+    },
+    {
+      "road": "g018",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 2,
+        "joint/lazy": 1,
+        "local/information": 1,
+        "local/lazy": 1
+      }
+    },
+    {
+      "road": "g013",
+      "recording": "r001",
+      "corpus": "kitti360",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 2,
+        "joint/lazy": 1,
+        "local/information": 1,
+        "local/lazy": 1
+      }
+    },
+    {
+      "road": "g021",
+      "recording": "r011",
+      "corpus": "nuscenes",
+      "headroom": 0,
+      "cost": {
+        "joint/class_edge": 18,
+        "joint/lazy": 60,
+        "local/information": 26,
+        "local/lazy": 60
+      }
+    }
+  ]
+}

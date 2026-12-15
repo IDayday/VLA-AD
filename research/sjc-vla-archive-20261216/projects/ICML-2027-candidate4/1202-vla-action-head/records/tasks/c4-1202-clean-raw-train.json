@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "c4-1202-clean-raw-train",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T11:33:55.327809+00:00",
+  "submitted_ns": 1796211235327830242,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "/bin/bash",
+    "src/clean_actor.sh",
+    "grid",
+    "--config",
+    "config/clean-actor-grid16.json",
+    "--bundle",
+    "runtime/clean_actor_raw_data",
+    "--output",
+    "runtime/clean_actor_raw_grid",
+    "--devices",
+    "16"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 72,
+    "memory_gb": 300.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-clean-raw-join"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/direct_actor.py": "1cce44d887bddece9bd9b600978bb4a3c763f5f42fab0e96f2663d99d2428593",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/clean_actor.sh": "e82b8d16038e73a93f155c8ae6b4664cc8e8196e5073175038e580655814152b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/clean_actor.py": "1d306816c004d209884ac554ebba3df8c34efe3bd4a6195de011a3829db64b45",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/clean-actor-grid16.json": "82868cb8d62db1a3bbb83f94998e3f817cde08cf254147586a013bdb45257128",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/train_direct.py": "c65a6d5a41d46aff40e3378f5bc4797a6b557ec555d97735b4d2ec485d3fd305",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/clean_actor_data.py": "141a4006444e04f173008cd0355247f3d9f9f777a6191403e17ffef6acd72f92",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/clean_actor_grid.py": "667dd083587fd2ff8fb32684d6a1b4c331775b5c8c4d4e601cf5eef01b9aac5f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

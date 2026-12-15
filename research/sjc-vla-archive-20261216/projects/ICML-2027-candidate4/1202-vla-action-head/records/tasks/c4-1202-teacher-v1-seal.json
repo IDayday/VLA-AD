@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "c4-1202-teacher-v1-seal",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T16:20:58.761799+00:00",
+  "submitted_ns": 1796228458761816129,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/drivor_train_export.py",
+    "finalize",
+    "--version",
+    "v1"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 5,
+    "memory_gb": 55.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-teacher-v1-export"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/public_planner_teacher_value.py": "4e7bb965d88d3a6167d4a89b04bb8149ef101f5ee8135f26d34fef6d3ef667d5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/drivor_train_export.py": "7845d9d5089cb35852e0bada760d183b28122e671c6d64433fc12393875594db",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/public_planner_teacher_export.py": "5c54a4563abe853b6a0c0fcdc0b9e3c70a75d10233a69c84e17459ba16b58f8a",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/extra-teacher-contract.md": "92b3a915e18937c67600dbf1bfe959bc4742f9df68be14c223e7fec9afbc8a31"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

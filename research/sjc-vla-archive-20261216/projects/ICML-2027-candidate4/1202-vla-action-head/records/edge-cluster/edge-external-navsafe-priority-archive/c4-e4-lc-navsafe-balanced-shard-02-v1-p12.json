@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "c4-e4-lc-navsafe-balanced-shard-02-v1-p12",
+  "group": "c4-vla1202-edge",
+  "priority": -12,
+  "submitted": "2026-12-04T18:13:15.706049+00:00",
+  "submitted_ns": 1796407995706067859,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlc1y655hnd6ohva",
+    "--",
+    "env",
+    "C4_EXTERNAL_LOCAL_DOMAIN=navsafe",
+    "{python}",
+    "-B",
+    "src/edge_external/local_c4_entry.py",
+    "balanced",
+    "balanced-shard-02-v1",
+    "--shard",
+    "2"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 420.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-lc-navsafe-gate-v1-p12"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/local-consensus-priority.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/local-consensus-campaign.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/local-consensus-populations.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/local-consensus-actors.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/local-consensus/paired-gate-v1/accepted.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/local-consensus/schedule.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/policy.py": "12ba335d7f03ae8b5ea190aaeaed2ecc11ca1da7f66512906b2db9704b63ed29",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_balanced.py": "62d178dbcbd8924008181cad6a4dc36c5c64dfe9078d8aef5a588bcd434e66be",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_policy_server.py": "43dcc1863a9c71335e8c801b6fc08e939e591af6e0e0fcc7854011d1d7f5cfee",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_scene.py": "4ed5990a9ba04ec9b8281ea6441380a5aa75452e9a00450e9d99b94cf2a97c72",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/local_c4_alpa.sh": "b3fef09b6a76627804993a107b2f8ba90c8dbadca449470d28fac94c06a3fb9c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_policy_python.sh": "af78da6b3e4f382d9b6963e795ed69621fa7520f25661b0de372605102b52cd3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/local_c4_navsafe_scene.py": "0ae2a6e22e6ccb4cd6723692c56de06cbcf30128af5ba94a8ce2fe3d6c62baba",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/actor_extension.py": "bfb720ef1de42d5852b99ce70df3890c709e169bb6836c99085e138a095b5041",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/local_c4_entry.py": "e08918324463db0da9ecb1a894926dc113afc4990132fcf512d5c2ecf63f61bf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/local_c4_alpa_driver.sh": "8bc258209dcc894aa684896e53127135e565175951a998eecd0c8b5ed68b437a",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_runner.py": "83e73c0fcdd94a52f73506aab0240d1393e3cf424f94ae318f6103e87d20d99c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/local_c4_navsafe.sh": "64304e21a644dc92a2cf0b67445f7358d0ece9a05d4818c3af8e48b5ab394afd"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

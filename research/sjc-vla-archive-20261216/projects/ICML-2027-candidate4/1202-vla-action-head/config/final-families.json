@@ -1,0 +1,69 @@
+{
+  "families": [
+    {
+      "campaign": "level-confirm",
+      "scores": "level-confirm-tune",
+      "candidates": [
+        "levels",
+        "rank-levels"
+      ],
+      "controls": [
+        "single-level",
+        "all-high",
+        "structured",
+        "hard-regression",
+        "soft-reward"
+      ],
+      "seeds": 3
+    },
+    {
+      "campaign": "dense-grid",
+      "scores": "dense-grid-tune",
+      "candidates": [
+        "levels-m25",
+        "rank-levels",
+        "ball-r4"
+      ],
+      "controls": [
+        "single",
+        "closest-high",
+        "structured",
+        "soft-reward-m4",
+        "center"
+      ],
+      "seeds": 2
+    },
+    {
+      "campaign": "capacity-screen",
+      "scores": "capacity-screen-tune",
+      "candidates": [
+        "levels-w192"
+      ],
+      "controls": [
+        "single-level-w192",
+        "hard-regression-w192",
+        "distill-w192"
+      ],
+      "seeds": 2
+    },
+    {
+      "campaign": "capacity-screen",
+      "scores": "capacity-screen-tune",
+      "candidates": [
+        "levels-w320"
+      ],
+      "controls": [
+        "single-level-w320",
+        "hard-regression-w320",
+        "distill-w320"
+      ],
+      "seeds": 2
+    }
+  ],
+  "training_scope": "Checked TRAIN recipes and each family's final update",
+  "selection": "Highest mean complete TUNE v2 score, then mean TUNE v1 score; family point uses highest TUNE v2 then v1 then earliest seed",
+  "additional_baselines": [
+    "runs/raw-mechanism-v1/ordinary-s1/weights.pt"
+  ],
+  "scope_amendment": "Sole eligibility is continuous policies learned from static simulator-scored probe returns. Single-state perturbation teachers or classifiers are excluded from selection and novelty claims. No new-head final score had been computed."
+}

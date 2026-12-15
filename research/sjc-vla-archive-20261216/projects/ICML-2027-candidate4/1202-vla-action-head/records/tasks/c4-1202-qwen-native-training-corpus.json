@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "c4-1202-qwen-native-training-corpus",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T15:13:54.825035+00:00",
+  "submitted_ns": 1796224434825049764,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/qwen_native_corpus.py",
+    "--plan",
+    "runtime/qwen_native_tiles_full_plan",
+    "--features",
+    "runtime/qwen_native_tiles_features",
+    "--out",
+    "runtime/qwen_native_tiles_corpus",
+    "--reference",
+    "runtime/corpus-raw",
+    "--split",
+    "TRAIN",
+    "TUNE"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 7,
+    "memory_gb": 170.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-qwen-native-train-observations"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_native_corpus.py": "515ddbc89b5f5387cc83326d44546b0b24b52b30e55427bfdc95d9bf5be1a090",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_native_pack.py": "9ddc28afb099ce5e7b6196b4118a53dc19d305da1ccd5c2149afaa0f52d2ec83"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

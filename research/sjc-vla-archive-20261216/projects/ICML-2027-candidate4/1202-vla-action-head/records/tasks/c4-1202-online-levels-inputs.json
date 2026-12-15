@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "c4-1202-online-levels-inputs",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T19:11:23.642991+00:00",
+  "submitted_ns": 1796238683643005835,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-B",
+    "src/online_levels_inputs.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "memory_gb": 20.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-online-train-catalog"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/lora_vlm_online_levels_inputs_gate/complete.json": "15767d29828753f65d14c003d41211537d24225549b4247c8e4ccb02994598b2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/matched_data.py": "e67d115a8b9853ab9cc55759ade8dec3676aff3ffefb7cdcf4b6ccd35cfc510f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_pack.py": "34c0e4cef42b65ea416b433a51e8e73fde5984b4e05736314fa532ef3922adb2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/online_levels_inputs.py": "578683399b5c743b349e4a03bbfce214cd92ca6b0e234f50ebc815db247edc8b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/online-levels-scaling.md": "fd724e1703e89fdfac3a6c57920280323b9d5783de657fb363e2c6868c3883d1"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

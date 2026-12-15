@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "edge85-stock-v018-stock-wide-nativefull-s22",
+  "group": "edge85-stock",
+  "priority": 4,
+  "submitted": "2026-11-26T10:01:19.117030+00:00",
+  "submitted_ns": 1795687279117046257,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py",
+    "score",
+    "v018-stock-wide",
+    "nativefull",
+    "22"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 16,
+    "memory_gb": 48.0
+  },
+  "environment": {},
+  "after": [
+    "edge85-stock-v018-stock-wide-nativefull-i22"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/loc-22.json": "8aaafda8cd4bc508567f7b1472b149ea4039d3bc9af6ab0d10c7871c80a44f2e",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/MANIFEST.json": "f4cfd8f57a6566a9bd9ecb484abf2ab3931dae8b87643201b3abe025e5952a19",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_cohorts.py": "d9ded5361d85667bca56087ccae06b4f9ae160b795dbde742f5cd43c721ab6cd",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py": "2ba11e302b70db905bd6a3f5ba672dead6d017bc929708fc2b512b302ac00dab",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/SELECTION.json": "670ef4282268a47191ddea314e63cec473e1ec384bc0fdaa5f5ac0d47b2ed5ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/nativefull/part-22.json": "b0c5733f0f86cc81666475074a9c63eb20181556c6ae3e75002ce01be08833af",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v018-stock-wide/CHECKPOINT.json": "c3b32c045e6954f752b63d5ce50fd17e02088680255371391e30699c2db1b9ba"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

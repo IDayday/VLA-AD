@@ -1,0 +1,409 @@
+{
+  "trigger": {
+    "utc": "2026-12-04T08:29:44+00:00",
+    "remaining": 45,
+    "resets_utc": "2026-12-10T08:48:41+00:00",
+    "event": "wind_down"
+  },
+  "registered_at_utc": "2026-12-04T08:29:49.579854+00:00",
+  "new_jobs": [
+    "c4-edge-1204-new-generator-sft-g2-fit",
+    "c4-edge-1204-new-generator-sft-g2-navhard-export",
+    "c4-edge-1204-new-generator-sft-g2-navhard-navhard",
+    "c4-edge-1204-new-generator-sft-g2-navhard-summary",
+    "c4-edge-1204-new-generator-sft-g2-test-export",
+    "c4-edge-1204-new-generator-sft-g2-test-summary",
+    "c4-edge-1204-new-generator-sft-g2-test-v1",
+    "c4-edge-1204-new-generator-sft-g2-test-v2",
+    "c4-edge-1204-repeat-native-navhard-navhard",
+    "c4-edge-1204-repeat-native-navhard-stats",
+    "c4-edge-1204-repeat-native-test-stats",
+    "c4-edge-1204-repeat-native-test-v1",
+    "c4-edge-1204-repeat-native-test-v2"
+  ],
+  "all_followups": {
+    "c4-edge-1204-new-generator-release-fit": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 16,
+        "cpus": 68,
+        "memory_gb": 270.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/engineering/complete.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/labels/complete.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "f6d7a95a290ac7fde0b24df49aec33cfa510a41041331fb4a1e446e9c79e0d10",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-fit.json"
+    },
+    "c4-edge-1204-new-generator-release-navhard-export": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/trained.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/benchmark-v1/NAVHARD/release/input-binding.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "04c7d1f0e37780e7a29c462c4cf4bf5ac557dc5502a627ecd207999bf3268194",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-navhard-export.json"
+    },
+    "c4-edge-1204-new-generator-release-navhard-navhard": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 45,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/NAVHARD/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "19855fef879c61baadb7ca7bdf2928d1d769f20fd98a017c8f211d9d4d857897",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-navhard-navhard.json"
+    },
+    "c4-edge-1204-new-generator-release-navhard-summary": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 20.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/NAVHARD/navhard-verified.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "ecc87a80345c5075f79ad6c68e4b481e4807a118a341973c4db7bab1a35f1049",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-navhard-summary.json"
+    },
+    "c4-edge-1204-new-generator-release-test-export": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/trained.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/benchmark-v1/TEST/release/input-binding.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "a0f799c724ddb0262f121060a816d7729eb1fd942761e12be7ff3335fb036700",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-test-export.json"
+    },
+    "c4-edge-1204-new-generator-release-test-summary": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 20.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/TEST/v1-verified.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/TEST/v2-verified.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "4742a551d9cb38681222a97c0d47f818977bb8f873a04c3609aef65fa75a625b",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-test-summary.json"
+    },
+    "c4-edge-1204-new-generator-release-test-v1": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 45,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/TEST/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "43491696672fe638ff870bd7e2246690aa88301b0b9cbd3fc3f2f40268019100",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-test-v1.json"
+    },
+    "c4-edge-1204-new-generator-release-test-v2": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 45,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/release/TEST/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "09803d9cec5c412f387aa47be6590eed4dddcfa2c3a4d79d6c156ca4b487ae69",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-release-test-v2.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-fit": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 16,
+        "cpus": 68,
+        "memory_gb": 270.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/engineering/complete.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/labels/complete.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "ec0eeb866c08d876df66e8fff51dbddfe20b9471e7c9130b500336b6e858f6d1",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-fit.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-navhard-export": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/trained.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/benchmark-v1/NAVHARD/sft-g2/input-binding.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "dae78b532d0044e2380225f1417e4a0a9349aa0dd1c101582a7bf949d4b8ae6d",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-navhard-export.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-navhard-navhard": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 180.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/NAVHARD/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "9aa5364c4a7f6d58c7ff92385d2f2f64fe2fd27a3ff3b8cc2aa27f4a6a17c01a",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-navhard-navhard.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-navhard-summary": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 20.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/NAVHARD/navhard-verified.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "cb405bf34656d7fb99624b0a4cc765c274e9e9a07219da612cea411127b3f573",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-navhard-summary.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-test-export": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/trained.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/benchmark-v1/TEST/sft-g2/input-binding.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "8898f66c7b9262fc3bc7e89ee430bed1123bce166f930acfc4222eb597d10d60",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-test-export.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-test-summary": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 20.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/TEST/v1-verified.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/TEST/v2-verified.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "c8effb891db88cdb74e792170058b34cbf58d5b64b9df1f8c0377e0625025ae9",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-test-summary.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-test-v1": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 45,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/TEST/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "8f8269b45b9b4b6a634c3c7795f7ee1b09ed67153c84935b991f69645f521d56",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-test-v1.json"
+    },
+    "c4-edge-1204-new-generator-sft-g2-test-v2": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 45,
+        "memory_gb": 100.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-generator-seed-replication/sft-g2/TEST/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "2e38ecbba5df8b3afd20eadcc32db040850e49e254e9942b5648dc7cafd8aec6",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-new-generator-sft-g2-test-v2.json"
+    },
+    "c4-edge-1204-repeat-native-navhard-export": {
+      "created_in_close": false,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 24,
+        "memory_gb": 120.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/trained/complete.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-support/evaluation/base/design/freeze.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "23a50f525283708e9e3ada70f45854be248a2856a27db2454da8fbd2595657ef",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-repeat-native-navhard-export.json"
+    },
+    "c4-edge-1204-repeat-native-navhard-navhard": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 180.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/NAVHARD/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "f3a23d5b64746886be3d46b9917cafd7245814be392543cd6235a6366a545d8a",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-repeat-native-navhard-navhard.json"
+    },
+    "c4-edge-1204-repeat-native-navhard-stats": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 120.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/NAVHARD/navhard-verified.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "e9dd34ba54676d6545f11ce8d259cf8509f5186c0f80b2c18d253cd45aa0cdcc",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-repeat-native-navhard-stats.json"
+    },
+    "c4-edge-1204-repeat-native-test-export": {
+      "created_in_close": false,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 24,
+        "memory_gb": 120.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/trained/complete.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-support/evaluation/base/design/freeze.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "f7a2ca20d0daa164c97063e420fe0653d96de4a042ed57f60cacb82e0db7f017",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-repeat-native-test-export.json"
+    },
+    "c4-edge-1204-repeat-native-test-stats": {
+      "created_in_close": true,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 120.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/TEST/v1-verified.json",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/TEST/v2-verified.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "bdd0d6afd99039848dbfeba212e80d6e7bef84605cc1c644cddd10456e286939",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-repeat-native-test-stats.json"
+    },
+    "c4-edge-1204-repeat-native-test-v1": {
+      "created_in_close": true,
+      "node": "dlch36bkb1sl1c3u",
+      "resources": {
+        "gpus": 0,
+        "cpus": 51,
+        "memory_gb": 120.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/TEST/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+      ],
+      "public_spec_sha256": "d929ef3ec3c5fde42d18be83dcdeb292fa1766d56cffbf4b5924fe708187e7f0",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-repeat-native-test-v1.json"
+    },
+    "c4-edge-1204-repeat-native-test-v2": {
+      "created_in_close": true,
+      "node": "dlc1y655hnd6ohva",
+      "resources": {
+        "gpus": 0,
+        "cpus": 51,
+        "memory_gb": 120.0
+      },
+      "required_receipts": [
+        "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+        "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-scale-replication/TEST/exports.json",
+        "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+      ],
+      "public_spec_sha256": "ef010f13ea4f8fb96761c70c5610cebbd9a0cc2750dd14c05cbf39d2c51f56ce",
+      "project_receipt": "records/edge-cluster/tasks/c4-edge-1204-repeat-native-test-v2.json"
+    }
+  },
+  "scientific_scope": [
+    "Full-source scorer under three paired optimizer seeds on both native benchmarks",
+    "Each backbone under four fresh generator seeds, four real action-head fits per seed and held-out winner versus point comparisons"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "loopvla-b1p2-depth-followup-train-g3-e004",
+  "group": "loopvla-b1p2-depth-followup",
+  "priority": -75,
+  "submitted": "2026-12-08T03:34:15.636722+00:00",
+  "submitted_ns": 1796700855636742644,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/depth_followup_resume.sh",
+    "3"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 128,
+    "memory_gb": 700.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/records/depth-followup/training-release.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/loopvla-1207-batch1"
+  ],
+  "code_files": {
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/loop_depth.py": "85331a0735c1c40866e4b6e8baa54aa50e1a13e5b96ffd9779594508c021139d",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/depth_followup.py": "bcf53e1c17e9d5699c52baca48fae6d2fa14665343aea504855853c28a915ddd",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/loop_model.py": "a9a2bb2fd6033b80cef5ae0bfa9f518b6db44c26a729cf239b203c3fc3477d04",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/depth_followup_train.py": "503c66ba00faf1057036302202fece94c791671fb22a4c705130f8498ff271d5",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/environment.sh": "f39f9709e643a0f63321d88d1176a17172d36b32e8197fb71404456896dc6c95",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/depth_followup_resume.sh": "09bbb8a1a942ab6d9442d10a61c9ed2b58855ee7c2210a6b7faaafd1ba1e7be3",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/dispatch.py": "ab21515d3fb951435f3c1b48f38a86b280343f93c2bef86b92643da6f49c0e21",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/continuation.py": "cd536b01b32ab5f091f8d892f0c029d9e16826abd27d3bfb018f1f06ef1ab88a",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/phase2-depth-study/code/training.py": "cb010fed739a7371da55df4d669fa941f46d6c694493213877a380d1e8d3d25b"
+  },
+  "exclusive": true,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,381 @@
+{
+  "split": "TRAIN",
+  "scenes": 2048,
+  "sessions": 130,
+  "pairs": 1024,
+  "selection_seed": 270481,
+  "threshold": 0.15,
+  "speed_ceiling_mps": 38.0,
+  "solver": "scipy HiGHS LP 1.11.3",
+  "summary": {
+    "ideal_K8": {
+      "scenes": 2048,
+      "has_comparisons": 1837,
+      "mean_edges": 10.42626953125,
+      "certified_count": 0,
+      "certified_fraction": 0.0,
+      "strictly_feasible_count": 1837,
+      "near_tie_count": 211,
+      "lower_bound_quantiles": [
+        -39.76693962357789,
+        -18.960959609959815,
+        -5.35227476324609,
+        0.0,
+        0.0
+      ]
+    },
+    "permuted_K8": {
+      "scenes": 2048,
+      "has_comparisons": 1874,
+      "mean_edges": 13.62646484375,
+      "certified_count": 357,
+      "certified_fraction": 0.17431640625,
+      "strictly_feasible_count": 1517,
+      "near_tie_count": 174,
+      "lower_bound_quantiles": [
+        -2.484318818434085,
+        -0.5797594102294519,
+        0.0,
+        0.46667316074331694,
+        1.498482810028216
+      ]
+    },
+    "v1_all_K8": {
+      "scenes": 2048,
+      "has_comparisons": 1888,
+      "mean_edges": 13.728515625,
+      "certified_count": 37,
+      "certified_fraction": 0.01806640625,
+      "strictly_feasible_count": 1851,
+      "near_tie_count": 160,
+      "lower_bound_quantiles": [
+        -8.986322913928438,
+        -2.4849706066467716,
+        -0.8289162322626934,
+        -0.036953455017319684,
+        0.20782670172727935
+      ]
+    },
+    "v2_all_K8": {
+      "scenes": 2048,
+      "has_comparisons": 1866,
+      "mean_edges": 12.59130859375,
+      "certified_count": 30,
+      "certified_fraction": 0.0146484375,
+      "strictly_feasible_count": 1836,
+      "near_tie_count": 182,
+      "lower_bound_quantiles": [
+        -10.555734350498,
+        -2.972013319972047,
+        -1.0410406918054478,
+        0.0,
+        0.10679550551169051
+      ]
+    },
+    "ideal_K16": {
+      "scenes": 2048,
+      "has_comparisons": 2038,
+      "mean_edges": 44.6142578125,
+      "certified_count": 0,
+      "certified_fraction": 0.0,
+      "strictly_feasible_count": 2038,
+      "near_tie_count": 10,
+      "lower_bound_quantiles": [
+        -14.567886721496826,
+        -4.973198373759532,
+        -1.497583713806662,
+        -1.003828455569968,
+        -0.6483006260920618
+      ]
+    },
+    "permuted_K16": {
+      "scenes": 2048,
+      "has_comparisons": 2001,
+      "mean_edges": 58.55859375,
+      "certified_count": 1410,
+      "certified_fraction": 0.6884765625,
+      "strictly_feasible_count": 591,
+      "near_tie_count": 47,
+      "lower_bound_quantiles": [
+        -0.051641935119565545,
+        0.5951954166367424,
+        1.2190305498700735,
+        1.6357219055077468,
+        2.2646465025176084
+      ]
+    },
+    "v1_all_K16": {
+      "scenes": 2048,
+      "has_comparisons": 1996,
+      "mean_edges": 58.18798828125,
+      "certified_count": 402,
+      "certified_fraction": 0.1962890625,
+      "strictly_feasible_count": 1594,
+      "near_tie_count": 52,
+      "lower_bound_quantiles": [
+        -1.1441607694573934,
+        -0.3545365621431711,
+        -0.046531676539846384,
+        0.42376841425113887,
+        1.426941326814548
+      ]
+    },
+    "v2_all_K16": {
+      "scenes": 2048,
+      "has_comparisons": 1990,
+      "mean_edges": 53.40380859375,
+      "certified_count": 325,
+      "certified_fraction": 0.15869140625,
+      "strictly_feasible_count": 1665,
+      "near_tie_count": 58,
+      "lower_bound_quantiles": [
+        -1.5906733873339791,
+        -0.535413496798945,
+        -0.11336706719842901,
+        0.2707129654234165,
+        1.3559882516535957
+      ]
+    },
+    "ideal_K32": {
+      "scenes": 2048,
+      "has_comparisons": 2048,
+      "mean_edges": 186.08349609375,
+      "certified_count": 0,
+      "certified_fraction": 0.0,
+      "strictly_feasible_count": 2048,
+      "near_tie_count": 0,
+      "lower_bound_quantiles": [
+        -1.9086429228562927,
+        -1.0830810554155414,
+        -0.783649943830338,
+        -0.6585017098075795,
+        -0.5254110690752367
+      ]
+    },
+    "permuted_K32": {
+      "scenes": 2048,
+      "has_comparisons": 2037,
+      "mean_edges": 241.55615234375,
+      "certified_count": 1921,
+      "certified_fraction": 0.93798828125,
+      "strictly_feasible_count": 116,
+      "near_tie_count": 11,
+      "lower_bound_quantiles": [
+        1.0487071984265288,
+        1.6657400705390883,
+        2.0853119401802087,
+        2.465106912149483,
+        2.8707812405920436
+      ]
+    },
+    "v1_all_K32": {
+      "scenes": 2048,
+      "has_comparisons": 2030,
+      "mean_edges": 240.93896484375,
+      "certified_count": 1194,
+      "certified_fraction": 0.5830078125,
+      "strictly_feasible_count": 836,
+      "near_tie_count": 18,
+      "lower_bound_quantiles": [
+        -0.12347247266067848,
+        0.12112234868347951,
+        0.7156425694359135,
+        1.2392520987983904,
+        2.182891379686538
+      ]
+    },
+    "v2_all_K32": {
+      "scenes": 2048,
+      "has_comparisons": 2029,
+      "mean_edges": 221.4287109375,
+      "certified_count": 1032,
+      "certified_fraction": 0.50390625,
+      "strictly_feasible_count": 997,
+      "near_tie_count": 19,
+      "lower_bound_quantiles": [
+        -0.22442927724284034,
+        0.006070651429675403,
+        0.5963987288329733,
+        1.1677063429236763,
+        1.9959452902863826
+      ]
+    },
+    "ideal_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2048,
+      "mean_edges": 756.8857421875,
+      "certified_count": 0,
+      "certified_fraction": 0.0,
+      "strictly_feasible_count": 2048,
+      "near_tie_count": 0,
+      "lower_bound_quantiles": [
+        -0.8663577492361062,
+        -0.6850564830241845,
+        -0.5660189701438774,
+        -0.5028556642877176,
+        -0.3856515143656934
+      ]
+    },
+    "permuted_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2045,
+      "mean_edges": 980.46533203125,
+      "certified_count": 2033,
+      "certified_fraction": 0.99267578125,
+      "strictly_feasible_count": 12,
+      "near_tie_count": 3,
+      "lower_bound_quantiles": [
+        1.9912128312224677,
+        2.482289537664853,
+        2.81576210597382,
+        3.024260669676485,
+        3.2891291174205786
+      ]
+    },
+    "top1_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2045,
+      "mean_edges": 47.8173828125,
+      "certified_count": 0,
+      "certified_fraction": 0.0,
+      "strictly_feasible_count": 2045,
+      "near_tie_count": 3,
+      "lower_bound_quantiles": [
+        -2.6001308430268506,
+        -1.4445124627019876,
+        -0.9295505769163198,
+        -0.6933534750313145,
+        -0.4707108256176487
+      ]
+    },
+    "v1_all_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2045,
+      "mean_edges": 980.46533203125,
+      "certified_count": 1822,
+      "certified_fraction": 0.8896484375,
+      "strictly_feasible_count": 223,
+      "near_tie_count": 3,
+      "lower_bound_quantiles": [
+        0.330892440112863,
+        0.9162356389193556,
+        1.4458340702540777,
+        1.9546607640127962,
+        2.7253761008372726
+      ]
+    },
+    "v1_count_matched_all_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2045,
+      "mean_edges": 399.82080078125,
+      "certified_count": 1705,
+      "certified_fraction": 0.83251953125,
+      "strictly_feasible_count": 340,
+      "near_tie_count": 3,
+      "lower_bound_quantiles": [
+        0.15452970333259616,
+        0.689350613623301,
+        1.1772174287795572,
+        1.6771263586777325,
+        2.3833037481101624
+      ]
+    },
+    "v1_positive_margin_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2045,
+      "mean_edges": 980.46533203125,
+      "certified_count": 1875,
+      "certified_fraction": 0.91552734375,
+      "strictly_feasible_count": 170,
+      "near_tie_count": 3,
+      "lower_bound_quantiles": [
+        0.4008151246549414,
+        1.0079193496764485,
+        1.540353797280059,
+        2.0686447347709986,
+        2.844035951051519
+      ]
+    },
+    "v1_top_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2045,
+      "mean_edges": 399.82080078125,
+      "certified_count": 424,
+      "certified_fraction": 0.20703125,
+      "strictly_feasible_count": 1621,
+      "near_tie_count": 3,
+      "lower_bound_quantiles": [
+        -0.7072515169091361,
+        -0.3053028150341913,
+        -0.04285264519124023,
+        0.3038297647567896,
+        1.1386889864722072
+      ]
+    },
+    "v2_all_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2044,
+      "mean_edges": 901.98681640625,
+      "certified_count": 1757,
+      "certified_fraction": 0.85791015625,
+      "strictly_feasible_count": 287,
+      "near_tie_count": 4,
+      "lower_bound_quantiles": [
+        0.19601160581417554,
+        0.7778026308161624,
+        1.3653111404968956,
+        1.881263479792374,
+        2.6228464236590012
+      ]
+    },
+    "v2_count_matched_all_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2044,
+      "mean_edges": 423.73974609375,
+      "certified_count": 1662,
+      "certified_fraction": 0.8115234375,
+      "strictly_feasible_count": 382,
+      "near_tie_count": 4,
+      "lower_bound_quantiles": [
+        0.0887346087049913,
+        0.5938814746215744,
+        1.1338753090290445,
+        1.5981395698828864,
+        2.4069336810938653
+      ]
+    },
+    "v2_positive_margin_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2044,
+      "mean_edges": 901.98681640625,
+      "certified_count": 1855,
+      "certified_fraction": 0.90576171875,
+      "strictly_feasible_count": 189,
+      "near_tie_count": 4,
+      "lower_bound_quantiles": [
+        0.25709660470505225,
+        0.872020578567827,
+        1.460691006530482,
+        2.0028548664257735,
+        2.7396705242301698
+      ]
+    },
+    "v2_top_K64": {
+      "scenes": 2048,
+      "has_comparisons": 2044,
+      "mean_edges": 423.73974609375,
+      "certified_count": 385,
+      "certified_fraction": 0.18798828125,
+      "strictly_feasible_count": 1659,
+      "near_tie_count": 4,
+      "lower_bound_quantiles": [
+        -0.6484363876819568,
+        -0.2528738892948847,
+        -0.054948630051179746,
+        0.16375114068071667,
+        0.9690537327361509
+      ]
+    }
+  },
+  "certificates_sha256": "6fdff5bcf0d2e3e8df02bdbcd3d2d6161fedfda9c7248b3e1cc337e52c81d127"
+}

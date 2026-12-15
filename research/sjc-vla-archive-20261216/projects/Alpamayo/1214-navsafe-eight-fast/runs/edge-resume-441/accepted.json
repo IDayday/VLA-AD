@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "model": "edge",
+  "seed": 20261122,
+  "output": "/mnt/workspace/Alpamayo/1214-navsafe-eight-fast/runs/edge-resume-441/merged",
+  "summary": {
+    "cells": 280,
+    "scored": 280,
+    "excluded": 0,
+    "excluded_tokens": {},
+    "driving_score_mean": 64.77917500000001,
+    "success_rate": 0.5071428571428571,
+    "efficiency_pct_mean": 177.3820740740741,
+    "efficiency_cells": 135,
+    "comfort_mean": 0.9338157706093191,
+    "terminations": {
+      "off_drivable": 88,
+      "goal_reached": 138,
+      "contact_at_fault": 42,
+      "contact_not_at_fault": 12
+    }
+  },
+  "seconds": 4934.156868237027,
+  "performance": {
+    "two_lanes": {
+      "scenes": 128,
+      "startup_s": 41.84561296000902,
+      "observed_s": 2163.017279077001,
+      "scenes_per_min": 3.5505957692937136,
+      "middle_s": 900.6569264709979,
+      "middle_scenes_per_min": 3.9970824563640592,
+      "middle_model_calls_per_min": 261.74228285090646,
+      "middle_images_per_min": 2620.4206403513376,
+      "middle_sim_frames_per_min": 1293.2560287565914,
+      "last_lease_s": 274.8557431549998
+    },
+    "four_lanes": {
+      "scenes": 152,
+      "startup_s": 38.22755862300983,
+      "observed_s": 2691.066417577007,
+      "scenes_per_min": 3.388991048467507,
+      "middle_s": 781.0275653770077,
+      "middle_scenes_per_min": 4.609312346437163,
+      "middle_model_calls_per_min": 258.81288825244667,
+      "middle_images_per_min": 2592.738194870904,
+      "middle_sim_frames_per_min": 1275.2430825142817,
+      "last_lease_s": 1184.054087313998
+    },
+    "four_lane_total_s": 2800.470892295998,
+    "four_lane_wall_s": 2691.0855805989995
+  },
+  "node": "dlcvy04jvbvkwf4k-master-0"
+}

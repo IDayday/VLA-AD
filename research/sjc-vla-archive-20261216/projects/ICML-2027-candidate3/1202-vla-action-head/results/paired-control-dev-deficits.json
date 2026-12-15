@@ -1,0 +1,143 @@
+{
+  "units": "points on a 100-point scale",
+  "rule": "allocate 1-product(gates) equally over gate orderings; then condition linear deficits on the observed gate",
+  "interpretation": "exact accounting for submitted decisions; components may change jointly on another decision",
+  "policies": {
+    "multi--nominal-topk-ensemble--direct-k64": {
+      "v1.1": {
+        "rows": 1577,
+        "native_points": 90.94139918283494,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.22194039315155356,
+          "drivable_area_compliance": 1.5852885225110969,
+          "ego_progress": 5.2301290353007595,
+          "time_to_collision_within_bound": 2.0212428662016486,
+          "comfort": 0.0
+        },
+        "fraction_failing_any_gate": 0.019023462270133164,
+        "fraction_zero_gate": 0.017121116043119847
+      },
+      "v2.2": {
+        "rows": 1577,
+        "native_points": 89.0468528952072,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.19023462270133157,
+          "drivable_area_compliance": 1.5535827520608745,
+          "driving_direction_compliance": 1.363348129359543,
+          "traffic_light_compliance": 0.0,
+          "ego_progress": 3.8162347938950805,
+          "time_to_collision_within_bound": 0.32413488540628677,
+          "history_comfort": 0.22703596340248208,
+          "lane_keeping": 0.7598061418606757,
+          "two_frame_extended_comfort": 2.7187698161065312
+        },
+        "fraction_failing_any_gate": 0.04121750158528852,
+        "fraction_zero_gate": 0.02092580849714648
+      }
+    },
+    "multi--executed-topk-ensemble--direct-k64": {
+      "v1.1": {
+        "rows": 1577,
+        "native_points": 90.78124465062635,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.6658211794546607,
+          "drivable_area_compliance": 1.4584654407102093,
+          "ego_progress": 5.099647338382318,
+          "time_to_collision_within_bound": 1.994821390826464,
+          "comfort": 0.0
+        },
+        "fraction_failing_any_gate": 0.02219403931515536,
+        "fraction_zero_gate": 0.020291693088142042
+      },
+      "v2.2": {
+        "rows": 1577,
+        "native_points": 89.1964071811612,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.6341154090044386,
+          "drivable_area_compliance": 1.458465440710209,
+          "driving_direction_compliance": 1.1097019657577674,
+          "traffic_light_compliance": 0.0,
+          "ego_progress": 3.715937687033373,
+          "time_to_collision_within_bound": 0.242039586919105,
+          "history_comfort": 0.24288884862759308,
+          "lane_keeping": 0.6499682942295497,
+          "two_frame_extended_comfort": 2.750475586556753
+        },
+        "fraction_failing_any_gate": 0.040583386176284084,
+        "fraction_zero_gate": 0.023462270133164237
+      }
+    },
+    "front--nominal-topk-ensemble--direct-k64": {
+      "v1.1": {
+        "rows": 1577,
+        "native_points": 90.50838724918808,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.4438807863031071,
+          "drivable_area_compliance": 2.029169308814204,
+          "ego_progress": 5.274745280932402,
+          "time_to_collision_within_bound": 1.7438173747622066,
+          "comfort": 0.0
+        },
+        "fraction_failing_any_gate": 0.02599873176918199,
+        "fraction_zero_gate": 0.023462270133164237
+      },
+      "v2.2": {
+        "rows": 1577,
+        "native_points": 87.95890695625219,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.44388078630310696,
+          "drivable_area_compliance": 1.9657577679137597,
+          "driving_direction_compliance": 1.6169942929613181,
+          "traffic_light_compliance": 0.0,
+          "ego_progress": 3.8086331289004525,
+          "time_to_collision_within_bound": 0.3892449497237069,
+          "history_comfort": 0.22250656762387894,
+          "lane_keeping": 0.7286665458827791,
+          "two_frame_extended_comfort": 2.865409004438808
+        },
+        "fraction_failing_any_gate": 0.05326569435637286,
+        "fraction_zero_gate": 0.027266962587190868
+      }
+    },
+    "front--executed-topk-ensemble--direct-k64": {
+      "v1.1": {
+        "rows": 1577,
+        "native_points": 90.64731526619337,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.3804692454026633,
+          "drivable_area_compliance": 2.029169308814204,
+          "ego_progress": 5.331336181703471,
+          "time_to_collision_within_bound": 1.6117099978862819,
+          "comfort": 0.0
+        },
+        "fraction_failing_any_gate": 0.025364616360177554,
+        "fraction_zero_gate": 0.022828154724159798
+      },
+      "v2.2": {
+        "rows": 1577,
+        "native_points": 88.28011678577047,
+        "maximum_native_error": 0.0,
+        "point_deficit": {
+          "no_at_fault_collisions": 0.3170577045022193,
+          "drivable_area_compliance": 1.9657577679137592,
+          "driving_direction_compliance": 1.5852885225110964,
+          "traffic_light_compliance": 0.0,
+          "ego_progress": 3.848359525489605,
+          "time_to_collision_within_bound": 0.3198885768638464,
+          "history_comfort": 0.22307274209620434,
+          "lane_keeping": 0.7139460096023189,
+          "two_frame_extended_comfort": 2.7465123652504757
+        },
+        "fraction_failing_any_gate": 0.05199746353836398,
+        "fraction_zero_gate": 0.025364616360177554
+      }
+    }
+  }
+}

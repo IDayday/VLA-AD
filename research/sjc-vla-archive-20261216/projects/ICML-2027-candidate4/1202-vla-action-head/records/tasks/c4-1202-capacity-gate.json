@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "c4-1202-capacity-gate",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T13:31:23.299759+00:00",
+  "submitted_ns": 1796218283299779879,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/continuous_grid.py",
+    "--trainer",
+    "src/level_train.py",
+    "--grid",
+    "config/capacity-smoke.json",
+    "--out",
+    "runs/capacity-smoke",
+    "--devices",
+    "16"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 34,
+    "memory_gb": 135.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_grid.py": "668190cab7edebc41fccc50ea1c6dfd5136ccd0e82b7d6792c38f82d856faae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_train.py": "c64c35f427a1f56b16b3555f5819fa60ef4778a0da5fa0fbfbb485774e7f0ed0",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/capacity-smoke.json": "119f433d396a624fefa01fd2a958add73f71ba9ab8d3bc6269ec9ed58dc2877f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_train.py": "e5b2d670a426f7b0886cd237981dcef582b0e6935da4bef6e1914cfe0d9663c8"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

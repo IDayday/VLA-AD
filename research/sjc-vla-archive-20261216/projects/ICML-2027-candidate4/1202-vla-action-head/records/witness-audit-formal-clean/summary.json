@@ -1,0 +1,4496 @@
+{
+  "status": "complete_train_only",
+  "source_kind": "clean",
+  "source_panel_pairs": 2048,
+  "scenes": 4096,
+  "pairs": 2048,
+  "methods": [
+    "hard",
+    "random_hard",
+    "witness",
+    "hard_matched",
+    "random_matched",
+    "shuffled_witness_matched",
+    "expert_matched",
+    "centroid_matched"
+  ],
+  "metrics": [
+    "high_inside",
+    "low_inside",
+    "inclusion_gap",
+    "high_ambiguous",
+    "low_ambiguous",
+    "all_inside",
+    "all_outside",
+    "high_support_all_on_edge",
+    "high_excluded_on_edge",
+    "nontrivial_v",
+    "v_inside",
+    "edge_q_gap",
+    "edge_phi_distance",
+    "w_inside",
+    "phi_ties"
+  ],
+  "profiles": [
+    "average",
+    "v1",
+    "v2"
+  ],
+  "witness_counts": [
+    "e_possible",
+    "e_material",
+    "w_nontrivial",
+    "w_matchable",
+    "w_full_high_material",
+    "w_full_high_nontrivial",
+    "w_high",
+    "w_low",
+    "w_middle",
+    "w_groups_enough"
+  ],
+  "population_counts": [
+    "material_edges",
+    "excludes_any_high",
+    "supports_all_high",
+    "nontrivial_v",
+    "all_v_inside",
+    "all_v_outside",
+    "v_high_tests",
+    "v_high_inside",
+    "v_high_ambiguous",
+    "v_low_tests",
+    "v_low_inside",
+    "v_low_ambiguous"
+  ],
+  "nearest_targets": [
+    "w_high_centroid",
+    "w_high_medoid",
+    "train_expert",
+    "random"
+  ],
+  "q": {
+    "label_receipt": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/complete.json",
+      "sha256": "8784a0608dd743ea5a7ffbe1693145c9b0136194d2b8e449ea7a4ccaf33312b2"
+    },
+    "bank": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/manifests/score-clean-4096-512/BANK.npz",
+      "sha256": "5506d697912c063e6275cfbcbe0d53b1be268a46b4693fa3518ea6879c0cf24a"
+    },
+    "v2-TRAIN": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/v2-TRAIN.npy",
+      "sha256": "0b804f3f2d2cfdb9cd2259e7ab8e23e39d4cf823d7b30b68c6eb59d1d444b0fd"
+    },
+    "v1-TRAIN": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/v1-TRAIN.npy",
+      "sha256": "582de47ec81cf144d1560925a8d48b1c56e698c015f451fcc1922da0a30fce99"
+    },
+    "score_source": "official_single_proposal",
+    "v1": "PDMS score",
+    "v2": "one-stage ePDMS score_no_ec",
+    "vocabulary_actions": 256
+  },
+  "protocols": {
+    "average": {
+      "denominator_scenes": 4096,
+      "denominator_pairs": 2048,
+      "all_sessions": 130,
+      "coverage": {
+        "material_e": {
+          "scenes": 4057,
+          "fraction": 0.990478515625,
+          "complete_pairs": 2012
+        },
+        "sufficient_w": {
+          "scenes": 3166,
+          "fraction": 0.77294921875,
+          "complete_pairs": 1309
+        },
+        "sufficient_v": {
+          "scenes": 3141,
+          "fraction": 0.766845703125,
+          "complete_pairs": 1295
+        },
+        "sufficient_w_and_v": {
+          "scenes": 2613,
+          "fraction": 0.637939453125,
+          "complete_pairs": 955
+        },
+        "matched_comparison": {
+          "scenes": 2607,
+          "fraction": 0.636474609375,
+          "complete_pairs": 951
+        }
+      },
+      "edge_denominators": {
+        "e_possible": 1130496,
+        "e_material": 543670,
+        "w_nontrivial": 453395,
+        "w_matchable": 275410,
+        "w_full_high_material": 372180,
+        "w_full_high_nontrivial": 294337
+      },
+      "all_material_e_edges": {
+        "available": {
+          "scenes": 4057,
+          "complete_pairs": 2012,
+          "sessions": 130,
+          "counts": {
+            "material_edges": 543670,
+            "excludes_any_high": 170998,
+            "supports_all_high": 372672,
+            "nontrivial_v": 514894,
+            "all_v_inside": 25072,
+            "all_v_outside": 3704,
+            "v_high_tests": 1976796,
+            "v_high_inside": 1575690,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 7151662,
+            "v_low_inside": 4235137,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.31452535545459565,
+          "mean_scene_conflict_fraction": 0.31612662636390354,
+          "mean_pair_conflict_fraction": 0.31576994059765506,
+          "mean_session_conflict_fraction": 0.3164877917815293
+        },
+        "v_groups_sufficient": {
+          "scenes": 3127,
+          "complete_pairs": 1285,
+          "sessions": 130,
+          "counts": {
+            "material_edges": 443989,
+            "excludes_any_high": 144096,
+            "supports_all_high": 299893,
+            "nontrivial_v": 419458,
+            "all_v_inside": 21721,
+            "all_v_outside": 2810,
+            "v_high_tests": 1822358,
+            "v_high_inside": 1475017,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 5572441,
+            "v_low_inside": 3347258,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.32454858115854224,
+          "mean_scene_conflict_fraction": 0.32455284335729495,
+          "mean_pair_conflict_fraction": 0.31966185940309283,
+          "mean_session_conflict_fraction": 0.3252549352767194
+        }
+      },
+      "mean_counts_w_high_low_middle": [
+        3.5107421875,
+        13.6416015625,
+        2.84765625
+      ],
+      "mean_counts_v_high_low_middle": [
+        3.54150390625,
+        13.606689453125,
+        2.851806640625
+      ],
+      "max_centroid_margin_identity_error": 2.6645352591003757e-15,
+      "methods": {
+        "hard": {
+          "covered_scenes": 4057,
+          "sufficient_scenes": 3127,
+          "unconditional_coverage": 0.990478515625,
+          "qualifying_scene_fraction": 0.763427734375,
+          "complete_pairs": 1285,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8675773984617671,
+            "low_inside": 0.6113381246964958,
+            "inclusion_gap": 0.26078145004387193,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0502834606852354,
+            "all_outside": 0.004036233670199655,
+            "high_support_all_on_edge": 0.7776374168104511,
+            "high_excluded_on_edge": 0.22236258318954893,
+            "nontrivial_v": 0.945680305644565,
+            "v_inside": 0.6733824254375161,
+            "edge_q_gap": 0.964191359890435,
+            "edge_phi_distance": 2.641823365398843,
+            "w_inside": 0.671063901897954,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8792206276361411,
+            "low_inside": 0.6251462186601046,
+            "inclusion_gap": 0.25407440897603684,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05488487368084426,
+            "all_outside": 0.0025983370642788614,
+            "high_support_all_on_edge": 0.769947233770387,
+            "high_excluded_on_edge": 0.23005276622961304,
+            "nontrivial_v": 0.9425167892548769,
+            "v_inside": 0.6986428685641214,
+            "edge_q_gap": 0.9747607993338615,
+            "edge_phi_distance": 2.7006731626600944,
+            "w_inside": 0.6937340102334499,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 3127,
+            "low_inside": 3127,
+            "inclusion_gap": 3127,
+            "high_ambiguous": 3127,
+            "low_ambiguous": 3127,
+            "all_inside": 3127,
+            "all_outside": 3127,
+            "high_support_all_on_edge": 3127,
+            "high_excluded_on_edge": 3127,
+            "nontrivial_v": 3127,
+            "v_inside": 3127,
+            "edge_q_gap": 3127,
+            "edge_phi_distance": 3127,
+            "w_inside": 3127,
+            "phi_ties": 3127
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8842621914806977,
+            "low_inside": 0.6321721292181858,
+            "inclusion_gap": 0.252090062262513,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05690661478599222,
+            "all_outside": 0.002285992217898833,
+            "high_support_all_on_edge": 0.7761673151750973,
+            "high_excluded_on_edge": 0.22383268482490273,
+            "nontrivial_v": 0.9408073929961089,
+            "v_inside": 0.7079571984435811,
+            "edge_q_gap": 0.9775482041943304,
+            "edge_phi_distance": 2.7075450886871693,
+            "w_inside": 0.7011746108949407,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8774147889299483,
+            "low_inside": 0.6258365737397229,
+            "inclusion_gap": 0.2515782151902259,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.055537526403744444,
+            "all_outside": 0.0026084296362541546,
+            "high_support_all_on_edge": 0.7695641086995796,
+            "high_excluded_on_edge": 0.23043589130042016,
+            "nontrivial_v": 0.9418540439600015,
+            "v_inside": 0.6982339042427069,
+            "edge_q_gap": 0.9726014317803491,
+            "edge_phi_distance": 2.7072404965906083,
+            "w_inside": 0.6935148085705305,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6077594690602374,
+            0.20365049613107303,
+            0.4041089729291638
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114224,
+            "low_candidates_tested": 441520,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 649120,
+            "all_ambiguous": 0
+          }
+        },
+        "random_hard": {
+          "covered_scenes": 4057,
+          "sufficient_scenes": 3127,
+          "unconditional_coverage": 0.990478515625,
+          "qualifying_scene_fraction": 0.763427734375,
+          "complete_pairs": 1285,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.7875461738217581,
+            "low_inside": 0.5898138937400663,
+            "inclusion_gap": 0.2016593665380937,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.044028839043628296,
+            "all_outside": 0.008226522060635937,
+            "high_support_all_on_edge": 0.6868991865910772,
+            "high_excluded_on_edge": 0.3131008134089229,
+            "nontrivial_v": 0.9477446388957358,
+            "v_inside": 0.6453583312792711,
+            "edge_q_gap": 0.7679018151101157,
+            "edge_phi_distance": 2.569132411507331,
+            "w_inside": 0.6428611042642347,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8021374002955799,
+            "low_inside": 0.601542361500812,
+            "inclusion_gap": 0.20059503879476734,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04744963223536936,
+            "all_outside": 0.0071953949472337705,
+            "high_support_all_on_edge": 0.6784457946913975,
+            "high_excluded_on_edge": 0.3215542053086025,
+            "nontrivial_v": 0.9453549728173969,
+            "v_inside": 0.6672869363607293,
+            "edge_q_gap": 0.7700739164157246,
+            "edge_phi_distance": 2.600160018808761,
+            "w_inside": 0.6626299168532147,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 3127,
+            "low_inside": 3127,
+            "inclusion_gap": 3127,
+            "high_ambiguous": 3127,
+            "low_ambiguous": 3127,
+            "all_inside": 3127,
+            "all_outside": 3127,
+            "high_support_all_on_edge": 3127,
+            "high_excluded_on_edge": 3127,
+            "nontrivial_v": 3127,
+            "v_inside": 3127,
+            "edge_q_gap": 3127,
+            "edge_phi_distance": 3127,
+            "w_inside": 3127,
+            "phi_ties": 3127
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8068802159524429,
+            "low_inside": 0.6064831487194295,
+            "inclusion_gap": 0.20039706723301365,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04917315175097276,
+            "all_outside": 0.007149805447470817,
+            "high_support_all_on_edge": 0.6830739299610895,
+            "high_excluded_on_edge": 0.3169260700389105,
+            "nontrivial_v": 0.9436770428015564,
+            "v_inside": 0.6742996108949426,
+            "edge_q_gap": 0.7707940942392957,
+            "edge_phi_distance": 2.6067452893120433,
+            "w_inside": 0.6685141050583663,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7998208140383111,
+            "low_inside": 0.6011014949173598,
+            "inclusion_gap": 0.19871931912095198,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.047226452222564407,
+            "all_outside": 0.007054864061888331,
+            "high_support_all_on_edge": 0.6776464266781566,
+            "high_excluded_on_edge": 0.32235357332184317,
+            "nontrivial_v": 0.9457186837155471,
+            "v_inside": 0.6663834063243191,
+            "edge_q_gap": 0.7671878720979379,
+            "edge_phi_distance": 2.605945978612325,
+            "w_inside": 0.6619527272614463,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.26801626091280767,
+            0.07768956634412177,
+            0.1903266945686857
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114224,
+            "low_candidates_tested": 441520,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 649120,
+            "all_ambiguous": 0
+          }
+        },
+        "witness": {
+          "covered_scenes": 3153,
+          "sufficient_scenes": 2607,
+          "unconditional_coverage": 0.769775390625,
+          "qualifying_scene_fraction": 0.636474609375,
+          "complete_pairs": 951,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8529401846391609,
+            "low_inside": 0.45852074977075197,
+            "inclusion_gap": 0.3968132961863017,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.008730536299518222,
+            "all_outside": 0.0013214927582196848,
+            "high_support_all_on_edge": 0.7071983598387023,
+            "high_excluded_on_edge": 0.29280164016129756,
+            "nontrivial_v": 0.989947970942262,
+            "v_inside": 0.571143128992797,
+            "edge_q_gap": 0.7903856805730929,
+            "edge_phi_distance": 1.5479195549297597,
+            "w_inside": 0.5424031157023542,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8630375353081028,
+            "low_inside": 0.46775262836600057,
+            "inclusion_gap": 0.39528490694210294,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.009584086799276671,
+            "all_outside": 0.00028768699654775604,
+            "high_support_all_on_edge": 0.6887427621604836,
+            "high_excluded_on_edge": 0.3112572378395163,
+            "nontrivial_v": 0.9901282262041755,
+            "v_inside": 0.5919521617622892,
+            "edge_q_gap": 0.7859184789089557,
+            "edge_phi_distance": 1.5501580497547938,
+            "w_inside": 0.556765804518969,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2607,
+            "low_inside": 2607,
+            "inclusion_gap": 2607,
+            "high_ambiguous": 2607,
+            "low_ambiguous": 2607,
+            "all_inside": 2607,
+            "all_outside": 2607,
+            "high_support_all_on_edge": 2607,
+            "high_excluded_on_edge": 2607,
+            "nontrivial_v": 2607,
+            "v_inside": 2607,
+            "edge_q_gap": 2607,
+            "edge_phi_distance": 2607,
+            "w_inside": 2607,
+            "phi_ties": 2607
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8739331206750368,
+            "low_inside": 0.479098981671447,
+            "inclusion_gap": 0.3948341390035891,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01182214210605378,
+            "all_outside": 0.00013144058885383806,
+            "high_support_all_on_edge": 0.7014339542336387,
+            "high_excluded_on_edge": 0.29856604576636125,
+            "nontrivial_v": 0.9880464173050924,
+            "v_inside": 0.6088094612187672,
+            "edge_q_gap": 0.7825336485193044,
+            "edge_phi_distance": 1.5460270726716936,
+            "w_inside": 0.5709210229833263,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8605222702967767,
+            "low_inside": 0.47025515257965766,
+            "inclusion_gap": 0.3902671177171184,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.009412459977080472,
+            "all_outside": 0.00026739926739926737,
+            "high_support_all_on_edge": 0.6887683069121565,
+            "high_excluded_on_edge": 0.3112316930878432,
+            "nontrivial_v": 0.9903201407555201,
+            "v_inside": 0.5916335607507394,
+            "edge_q_gap": 0.781616206525847,
+            "edge_phi_distance": 1.569446866366019,
+            "w_inside": 0.5586976024708732,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6094075766112591,
+            0.19097464697630512,
+            0.4184329296349537
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 93746,
+            "low_candidates_tested": 329378,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 502100,
+            "all_ambiguous": 0
+          }
+        },
+        "hard_matched": {
+          "covered_scenes": 3153,
+          "sufficient_scenes": 2607,
+          "unconditional_coverage": 0.769775390625,
+          "qualifying_scene_fraction": 0.636474609375,
+          "complete_pairs": 951,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8269152894730664,
+            "low_inside": 0.4741838580353618,
+            "inclusion_gap": 0.35493676922271106,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010820382704302781,
+            "all_outside": 0.0012025584099799134,
+            "high_support_all_on_edge": 0.6697340401431743,
+            "high_excluded_on_edge": 0.3302659598568256,
+            "nontrivial_v": 0.9879770588857173,
+            "v_inside": 0.5725233149079475,
+            "edge_q_gap": 0.7990467548659933,
+            "edge_phi_distance": 1.5485512432516473,
+            "w_inside": 0.5514365192635885,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8371506551011245,
+            "low_inside": 0.4835286834339637,
+            "inclusion_gap": 0.35362197166715975,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011775987725354814,
+            "all_outside": 0.00028768699654775604,
+            "high_support_all_on_edge": 0.6491469852229346,
+            "high_excluded_on_edge": 0.3508530147770654,
+            "nontrivial_v": 0.9879363252780975,
+            "v_inside": 0.592222130893016,
+            "edge_q_gap": 0.794813463271721,
+            "edge_phi_distance": 1.5501878697817466,
+            "w_inside": 0.5657659552121571,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2607,
+            "low_inside": 2607,
+            "inclusion_gap": 2607,
+            "high_ambiguous": 2607,
+            "low_ambiguous": 2607,
+            "all_inside": 2607,
+            "all_outside": 2607,
+            "high_support_all_on_edge": 2607,
+            "high_excluded_on_edge": 2607,
+            "nontrivial_v": 2607,
+            "v_inside": 2607,
+            "edge_q_gap": 2607,
+            "edge_phi_distance": 2607,
+            "w_inside": 2607,
+            "phi_ties": 2607
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8496084267311925,
+            "low_inside": 0.49486914078119315,
+            "inclusion_gap": 0.35473928594999854,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.014760778128286014,
+            "all_outside": 0.0002628811777076761,
+            "high_support_all_on_edge": 0.6642531670922838,
+            "high_excluded_on_edge": 0.3357468329077162,
+            "nontrivial_v": 0.9849763406940063,
+            "v_inside": 0.6087196747784286,
+            "edge_q_gap": 0.791653450049882,
+            "edge_phi_distance": 1.5452022291197065,
+            "w_inside": 0.5797548945971663,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.834528928595819,
+            "low_inside": 0.48575879595684823,
+            "inclusion_gap": 0.34877013263897017,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012015887054814014,
+            "all_outside": 0.0002736065104486157,
+            "high_support_all_on_edge": 0.6499854147071048,
+            "high_excluded_on_edge": 0.3500145852928953,
+            "nontrivial_v": 0.9877105064347376,
+            "v_inside": 0.5921051448925632,
+            "edge_q_gap": 0.790634356120778,
+            "edge_phi_distance": 1.5697843427504568,
+            "w_inside": 0.5676158207338482,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.47422165270266503,
+            0.13948764240089623,
+            0.3347340103017699
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 93746,
+            "low_candidates_tested": 329378,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 502100,
+            "all_ambiguous": 0
+          }
+        },
+        "random_matched": {
+          "covered_scenes": 3153,
+          "sufficient_scenes": 2607,
+          "unconditional_coverage": 0.769775390625,
+          "qualifying_scene_fraction": 0.636474609375,
+          "complete_pairs": 951,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8112117885920491,
+            "low_inside": 0.47244867024983694,
+            "inclusion_gap": 0.34091824700573536,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.00935352574267893,
+            "all_outside": 0.0012686330478908975,
+            "high_support_all_on_edge": 0.6496726473653208,
+            "high_excluded_on_edge": 0.35032735263467896,
+            "nontrivial_v": 0.9893778412094302,
+            "v_inside": 0.5707337116578309,
+            "edge_q_gap": 0.7901209651321963,
+            "edge_phi_distance": 1.5498265587138538,
+            "w_inside": 0.5510445456330335,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8243111424174432,
+            "low_inside": 0.48219535490961724,
+            "inclusion_gap": 0.3421157875078241,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010049865746068278,
+            "all_outside": 0.0004794783275795934,
+            "high_support_all_on_edge": 0.6309163059163058,
+            "high_excluded_on_edge": 0.36908369408369407,
+            "nontrivial_v": 0.9894706559263522,
+            "v_inside": 0.5907246059144793,
+            "edge_q_gap": 0.7856560288413968,
+            "edge_phi_distance": 1.5517140693998686,
+            "w_inside": 0.5654322154638608,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2607,
+            "low_inside": 2607,
+            "inclusion_gap": 2607,
+            "high_ambiguous": 2607,
+            "low_ambiguous": 2607,
+            "all_inside": 2607,
+            "all_outside": 2607,
+            "high_support_all_on_edge": 2607,
+            "high_excluded_on_edge": 2607,
+            "nontrivial_v": 2607,
+            "v_inside": 2607,
+            "edge_q_gap": 2607,
+            "edge_phi_distance": 2607,
+            "w_inside": 2607,
+            "phi_ties": 2607
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8351795545703284,
+            "low_inside": 0.49245876667519767,
+            "inclusion_gap": 0.34272078789513,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012263406940063091,
+            "all_outside": 0.0003286014721345952,
+            "high_support_all_on_edge": 0.6424809724099945,
+            "high_excluded_on_edge": 0.3575190275900055,
+            "nontrivial_v": 0.9874079915878022,
+            "v_inside": 0.606254130989936,
+            "edge_q_gap": 0.7823119107244035,
+            "edge_phi_distance": 1.5479823464132088,
+            "w_inside": 0.5794556794852541,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8211661292069953,
+            "low_inside": 0.4846843187244348,
+            "inclusion_gap": 0.3364818104825605,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010024344182963546,
+            "all_outside": 0.0004597433816183815,
+            "high_support_all_on_edge": 0.6316329622033618,
+            "high_excluded_on_edge": 0.3683670377966382,
+            "nontrivial_v": 0.9895159124354181,
+            "v_inside": 0.5907710477076281,
+            "edge_q_gap": 0.781318788823866,
+            "edge_phi_distance": 1.5701491705260051,
+            "w_inside": 0.5673294295138086,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.435903941772756,
+            0.12645048087663,
+            0.30945346089612735
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 93746,
+            "low_candidates_tested": 329378,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 502100,
+            "all_ambiguous": 0
+          }
+        },
+        "shuffled_witness_matched": {
+          "covered_scenes": 3153,
+          "sufficient_scenes": 2607,
+          "unconditional_coverage": 0.769775390625,
+          "qualifying_scene_fraction": 0.636474609375,
+          "complete_pairs": 951,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8065659485632409,
+            "low_inside": 0.46750618379575914,
+            "inclusion_gap": 0.3412151059141218,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0100784589129023,
+            "all_outside": 0.0016386510201924092,
+            "high_support_all_on_edge": 0.643634180598976,
+            "high_excluded_on_edge": 0.3563658194010239,
+            "nontrivial_v": 0.9882828900669052,
+            "v_inside": 0.5649623563348598,
+            "edge_q_gap": 0.7900754280310578,
+            "edge_phi_distance": 1.5488899576455173,
+            "w_inside": 0.5442172798393061,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.818033812046326,
+            "low_inside": 0.47711545970896513,
+            "inclusion_gap": 0.3409183523373615,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011022521782015453,
+            "all_outside": 0.0004794783275795934,
+            "high_support_all_on_edge": 0.6230218094142145,
+            "high_excluded_on_edge": 0.3769781905857855,
+            "nontrivial_v": 0.9884979998904049,
+            "v_inside": 0.5848181407200405,
+            "edge_q_gap": 0.7855289256818484,
+            "edge_phi_distance": 1.5516984309691308,
+            "w_inside": 0.5589854923557445,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2607,
+            "low_inside": 2607,
+            "inclusion_gap": 2607,
+            "high_ambiguous": 2607,
+            "low_ambiguous": 2607,
+            "all_inside": 2607,
+            "all_outside": 2607,
+            "high_support_all_on_edge": 2607,
+            "high_excluded_on_edge": 2607,
+            "nontrivial_v": 2607,
+            "v_inside": 2607,
+            "edge_q_gap": 2607,
+            "edge_phi_distance": 2607,
+            "w_inside": 2607,
+            "phi_ties": 2607
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.831006960566305,
+            "low_inside": 0.4884154937612596,
+            "inclusion_gap": 0.3425914668050461,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013136547994592157,
+            "all_outside": 0.0002628811777076761,
+            "high_support_all_on_edge": 0.6364891592809574,
+            "high_excluded_on_edge": 0.3635108407190426,
+            "nontrivial_v": 0.9866005708277001,
+            "v_inside": 0.6011839354564126,
+            "edge_q_gap": 0.7821178631948543,
+            "edge_phi_distance": 1.5469131591031415,
+            "w_inside": 0.5732411684442433,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8144767083424437,
+            "low_inside": 0.47959586313399444,
+            "inclusion_gap": 0.3348808452084494,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011233522826841097,
+            "all_outside": 0.0004491254359675412,
+            "high_support_all_on_edge": 0.6227608553568196,
+            "high_excluded_on_edge": 0.3772391446431802,
+            "nontrivial_v": 0.9883173517371913,
+            "v_inside": 0.5847747632369285,
+            "edge_q_gap": 0.7810871223791993,
+            "edge_phi_distance": 1.57070957389056,
+            "w_inside": 0.5609608467672731,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.4514563069798972,
+            0.14731269458220625,
+            0.3041436123976918
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 93746,
+            "low_candidates_tested": 329378,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 502100,
+            "all_ambiguous": 0
+          }
+        },
+        "expert_matched": {
+          "covered_scenes": 3153,
+          "sufficient_scenes": 2607,
+          "unconditional_coverage": 0.769775390625,
+          "qualifying_scene_fraction": 0.636474609375,
+          "complete_pairs": 951,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8733832474935694,
+            "low_inside": 0.48808251300208877,
+            "inclusion_gap": 0.3876733458908753,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013132995031187228,
+            "all_outside": 0.0003964478274659055,
+            "high_support_all_on_edge": 0.7416255116064822,
+            "high_excluded_on_edge": 0.25837448839351784,
+            "nontrivial_v": 0.9864705571413467,
+            "v_inside": 0.5953608807938007,
+            "edge_q_gap": 0.7918546578919402,
+            "edge_phi_distance": 1.5513613187829793,
+            "w_inside": 0.5604433608203829,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8827032082090567,
+            "low_inside": 0.49820849864085454,
+            "inclusion_gap": 0.3844947095682036,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01431722286152666,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7254187444060861,
+            "high_excluded_on_edge": 0.2745812555939138,
+            "nontrivial_v": 0.9856827771384734,
+            "v_inside": 0.6163309633404563,
+            "edge_q_gap": 0.7874119161159421,
+            "edge_phi_distance": 1.549246752446568,
+            "w_inside": 0.5746932251995546,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2607,
+            "low_inside": 2607,
+            "inclusion_gap": 2607,
+            "high_ambiguous": 2607,
+            "low_ambiguous": 2607,
+            "all_inside": 2607,
+            "all_outside": 2607,
+            "high_support_all_on_edge": 2607,
+            "high_excluded_on_edge": 2607,
+            "nontrivial_v": 2607,
+            "v_inside": 2607,
+            "edge_q_gap": 2607,
+            "edge_phi_distance": 2607,
+            "w_inside": 2607,
+            "phi_ties": 2607
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8941128010955826,
+            "low_inside": 0.5093578010966153,
+            "inclusion_gap": 0.3847549999989673,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01732386961093586,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7391874467978569,
+            "high_excluded_on_edge": 0.26081255320214314,
+            "nontrivial_v": 0.9826761303890641,
+            "v_inside": 0.6327120261879734,
+            "edge_q_gap": 0.7841075173449407,
+            "edge_phi_distance": 1.5421198232793367,
+            "w_inside": 0.5884713772470082,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8807994890749974,
+            "low_inside": 0.5007744195824603,
+            "inclusion_gap": 0.38002506949253684,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01429491648302555,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7264636905076918,
+            "high_excluded_on_edge": 0.2735363094923078,
+            "nontrivial_v": 0.9857050835169745,
+            "v_inside": 0.6164349134170224,
+            "edge_q_gap": 0.7830562542706551,
+            "edge_phi_distance": 1.5679647964802688,
+            "w_inside": 0.5765032084794693,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6278148395524699,
+            0.18422715143337193,
+            0.4435876881190979
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 93746,
+            "low_candidates_tested": 329378,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 502100,
+            "all_ambiguous": 0
+          }
+        },
+        "centroid_matched": {
+          "covered_scenes": 3153,
+          "sufficient_scenes": 2607,
+          "unconditional_coverage": 0.769775390625,
+          "qualifying_scene_fraction": 0.636474609375,
+          "complete_pairs": 951,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8764271194000788,
+            "low_inside": 0.490107511421339,
+            "inclusion_gap": 0.3886659050493191,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013767311555132677,
+            "all_outside": 0.0003171582619727244,
+            "high_support_all_on_edge": 0.74694923957531,
+            "high_excluded_on_edge": 0.25305076042469,
+            "nontrivial_v": 0.9859155301828945,
+            "v_inside": 0.5961104881216668,
+            "edge_q_gap": 0.7921252603101162,
+            "edge_phi_distance": 1.55017911346801,
+            "w_inside": 0.5617404814764478,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8850750973904957,
+            "low_inside": 0.4995904314537549,
+            "inclusion_gap": 0.3854846659367431,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.014988492520138091,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7305560122015817,
+            "high_excluded_on_edge": 0.26944398779841816,
+            "nontrivial_v": 0.985011507479862,
+            "v_inside": 0.6166087411182339,
+            "edge_q_gap": 0.7877080177019232,
+            "edge_phi_distance": 1.5483034118765169,
+            "w_inside": 0.5761133943412425,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2607,
+            "low_inside": 2607,
+            "inclusion_gap": 2607,
+            "high_ambiguous": 2607,
+            "low_ambiguous": 2607,
+            "all_inside": 2607,
+            "all_outside": 2607,
+            "high_support_all_on_edge": 2607,
+            "high_excluded_on_edge": 2607,
+            "nontrivial_v": 2607,
+            "v_inside": 2607,
+            "edge_q_gap": 2607,
+            "edge_phi_distance": 2607,
+            "w_inside": 2607,
+            "phi_ties": 2607
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8956963694871157,
+            "low_inside": 0.5110263119806577,
+            "inclusion_gap": 0.38467005750645866,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.018112513144058887,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7438629763156577,
+            "high_excluded_on_edge": 0.2561370236843423,
+            "nontrivial_v": 0.9818874868559411,
+            "v_inside": 0.6333317685644183,
+            "edge_q_gap": 0.7843650075717411,
+            "edge_phi_distance": 1.5414200573009298,
+            "w_inside": 0.5899127797806815,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8826200656470897,
+            "low_inside": 0.5022499707685626,
+            "inclusion_gap": 0.3803700948785272,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015281885673282319,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7308798770262601,
+            "high_excluded_on_edge": 0.2691201229737396,
+            "nontrivial_v": 0.984718114326718,
+            "v_inside": 0.6164578204569815,
+            "edge_q_gap": 0.7834201702043859,
+            "edge_phi_distance": 1.5674839795298723,
+            "w_inside": 0.5779600266368131,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6521225918521669,
+            0.1987361010079819,
+            0.45338649084418503
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 93746,
+            "low_candidates_tested": 329378,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 502100,
+            "all_ambiguous": 0
+          }
+        }
+      },
+      "contrasts": {
+        "hard": {
+          "high_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.02310945518116117,
+            "mean_complete_pair_delta": -0.01889435513006097,
+            "mean_session_balanced_delta": -0.023563401487231402
+          },
+          "low_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.1656059910601064,
+            "mean_complete_pair_delta": -0.16198143386692013,
+            "mean_session_balanced_delta": -0.164326527418763
+          },
+          "inclusion_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.14249653587894523,
+            "mean_complete_pair_delta": 0.14308707873685916,
+            "mean_session_balanced_delta": 0.14076312593153162
+          },
+          "all_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.04809715600854841,
+            "mean_complete_pair_delta": -0.0495606128886886,
+            "mean_session_balanced_delta": -0.04870425741474123
+          },
+          "nontrivial_v": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.05044659981368842,
+            "mean_complete_pair_delta": 0.05172938260477693,
+            "mean_session_balanced_delta": 0.05105418540692073
+          },
+          "edge_q_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.19351939338177582,
+            "mean_complete_pair_delta": -0.20071172382607427,
+            "mean_session_balanced_delta": -0.19510903424876666
+          },
+          "edge_phi_distance": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -1.1894016327840424,
+            "mean_complete_pair_delta": -1.213879244910131,
+            "mean_session_balanced_delta": -1.1721466961895386
+          },
+          "w_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.15017224688110764,
+            "mean_complete_pair_delta": -0.14660329352561216,
+            "mean_session_balanced_delta": -0.1481063012171324
+          },
+          "overlap_with_witness": 0.09367225601402816
+        },
+        "random_hard": {
+          "high_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.05525308291418763,
+            "mean_complete_pair_delta": 0.05595627846712232,
+            "mean_session_balanced_delta": 0.0563655967807391
+          },
+          "low_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.14083628955412927,
+            "mean_complete_pair_delta": -0.13690602941120972,
+            "mean_session_balanced_delta": -0.138135189987839
+          },
+          "inclusion_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.19608937246831687,
+            "mean_complete_pair_delta": 0.19286230787833203,
+            "mean_session_balanced_delta": 0.19450078676857807
+          },
+          "all_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.04018576360348512,
+            "mean_complete_pair_delta": -0.04095125431876221,
+            "mean_session_balanced_delta": -0.03992682387856236
+          },
+          "nontrivial_v": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.04704230368787331,
+            "mean_complete_pair_delta": 0.047917605528015626,
+            "mean_session_balanced_delta": 0.046687489624643704
+          },
+          "edge_q_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.01669327239794346,
+            "mean_complete_pair_delta": 0.012331499756964202,
+            "mean_session_balanced_delta": 0.015866347000496123
+          },
+          "edge_phi_distance": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -1.0749041173776086,
+            "mean_complete_pair_delta": -1.1005972736455554,
+            "mean_session_balanced_delta": -1.0585718733740428
+          },
+          "w_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.11737353188302557,
+            "mean_complete_pair_delta": -0.11411446597566473,
+            "mean_session_balanced_delta": -0.11502301199126447
+          },
+          "overlap_with_witness": 0.05897903081447385
+        },
+        "hard_matched": {
+          "high_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.02588688020697994,
+            "mean_complete_pair_delta": 0.024324693943844837,
+            "mean_session_balanced_delta": 0.02599334170095749
+          },
+          "low_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.015776055067964295,
+            "mean_complete_pair_delta": -0.015770159109745538,
+            "mean_session_balanced_delta": -0.015503643377190615
+          },
+          "inclusion_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.04166293527494423,
+            "mean_complete_pair_delta": 0.04009485305359037,
+            "mean_session_balanced_delta": 0.041496985078148106
+          },
+          "all_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.0021919009260781414,
+            "mean_complete_pair_delta": -0.002938636022232237,
+            "mean_session_balanced_delta": -0.002603427077733542
+          },
+          "nontrivial_v": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.0021919009260781414,
+            "mean_complete_pair_delta": 0.0030700766110860747,
+            "mean_session_balanced_delta": 0.00260963432078289
+          },
+          "edge_q_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.008894984362762906,
+            "mean_complete_pair_delta": -0.009119801530577763,
+            "mean_session_balanced_delta": -0.00901814959493153
+          },
+          "edge_phi_distance": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -2.9820026954364273e-05,
+            "mean_complete_pair_delta": 0.0008248435519903365,
+            "mean_session_balanced_delta": -0.0003374763844379212
+          },
+          "w_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.009000150693188665,
+            "mean_complete_pair_delta": -0.008833871613840064,
+            "mean_session_balanced_delta": -0.008918218262975173
+          },
+          "overlap_with_witness": 0.510464500337918
+        },
+        "random_matched": {
+          "high_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.03872639289066217,
+            "mean_complete_pair_delta": 0.03875356610470963,
+            "mean_session_balanced_delta": 0.03935614108978113
+          },
+          "low_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.014442726543617248,
+            "mean_complete_pair_delta": -0.013359785003749175,
+            "mean_session_balanced_delta": -0.014429166144776906
+          },
+          "inclusion_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.05316911943427941,
+            "mean_complete_pair_delta": 0.052113351108458814,
+            "mean_session_balanced_delta": 0.05378530723455803
+          },
+          "all_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.00046577894679160505,
+            "mean_complete_pair_delta": -0.00044126483400931356,
+            "mean_session_balanced_delta": -0.0006118842058830694
+          },
+          "nontrivial_v": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.0006575702778234424,
+            "mean_complete_pair_delta": 0.0006384257172900705,
+            "mean_session_balanced_delta": 0.0008042283201021836
+          },
+          "edge_q_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.00026245006756049643,
+            "mean_complete_pair_delta": 0.00022173779490088986,
+            "mean_session_balanced_delta": 0.00029741770198083047
+          },
+          "edge_phi_distance": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.0015560196450756048,
+            "mean_complete_pair_delta": -0.0019552737415123485,
+            "mean_session_balanced_delta": -0.00070230415998677
+          },
+          "w_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.008666410944891956,
+            "mean_complete_pair_delta": -0.008534656501927794,
+            "mean_session_balanced_delta": -0.008631827042935811
+          },
+          "overlap_with_witness": 0.4042988656912707
+        },
+        "shuffled_witness_matched": {
+          "high_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.0450037232617785,
+            "mean_complete_pair_delta": 0.04292616010873109,
+            "mean_session_balanced_delta": 0.04604556195433232
+          },
+          "low_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.009362831342964017,
+            "mean_complete_pair_delta": -0.009316512089811869,
+            "mean_session_balanced_delta": -0.009340710554336702
+          },
+          "inclusion_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.05436655460474251,
+            "mean_complete_pair_delta": 0.05224267219854295,
+            "mean_session_balanced_delta": 0.05538627250866903
+          },
+          "all_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.0014384349827387803,
+            "mean_complete_pair_delta": -0.0013144058885383807,
+            "mean_session_balanced_delta": -0.0018210628497606217
+          },
+          "nontrivial_v": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.0016302263137706176,
+            "mean_complete_pair_delta": 0.0014458464773922186,
+            "mean_session_balanced_delta": 0.0020027890183288953
+          },
+          "edge_q_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.0003895532271080793,
+            "mean_complete_pair_delta": 0.0004157853244496301,
+            "mean_session_balanced_delta": 0.0005290841466478384
+          },
+          "edge_phi_distance": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.001540381214337432,
+            "mean_complete_pair_delta": -0.0008860864314445021,
+            "mean_session_balanced_delta": -0.0012627075245418135
+          },
+          "w_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.002219687836776442,
+            "mean_complete_pair_delta": -0.0023201454609183287,
+            "mean_session_balanced_delta": -0.002263244296399943
+          },
+          "overlap_with_witness": 0.5872426799641989
+        },
+        "expert_matched": {
+          "high_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.019665672900952915,
+            "mean_complete_pair_delta": -0.020179680420545295,
+            "mean_session_balanced_delta": -0.020277218778221213
+          },
+          "low_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.03045587027485311,
+            "mean_complete_pair_delta": -0.030258819425167158,
+            "mean_session_balanced_delta": -0.03051926700280272
+          },
+          "inclusion_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.010790197373900188,
+            "mean_complete_pair_delta": 0.010079139004621858,
+            "mean_session_balanced_delta": 0.01024204822458151
+          },
+          "all_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.004733136062249987,
+            "mean_complete_pair_delta": -0.005501727504882079,
+            "mean_session_balanced_delta": -0.004882456505945076
+          },
+          "nontrivial_v": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.004445449065702231,
+            "mean_complete_pair_delta": 0.005370286916028241,
+            "mean_session_balanced_delta": 0.0046150572385458095
+          },
+          "edge_q_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.0014934372069845682,
+            "mean_complete_pair_delta": -0.0015738688256354645,
+            "mean_session_balanced_delta": -0.001440047744807981
+          },
+          "edge_phi_distance": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.0009112973082233905,
+            "mean_complete_pair_delta": 0.003907249392359381,
+            "mean_session_balanced_delta": 0.0014820698857493794
+          },
+          "w_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.017927420680585233,
+            "mean_complete_pair_delta": -0.017550354263682337,
+            "mean_session_balanced_delta": -0.01780560600859645
+          },
+          "overlap_with_witness": 0.4479976071748224
+        },
+        "centroid_matched": {
+          "high_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.022037562082393308,
+            "mean_complete_pair_delta": -0.02176324881207899,
+            "mean_session_balanced_delta": -0.022097795350313972
+          },
+          "low_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.031837803087753726,
+            "mean_complete_pair_delta": -0.03192733030920968,
+            "mean_session_balanced_delta": -0.03199481818890501
+          },
+          "inclusion_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.009800241005360423,
+            "mean_complete_pair_delta": 0.010164081497130686,
+            "mean_session_balanced_delta": 0.009897022838591042
+          },
+          "all_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.005404405720861418,
+            "mean_complete_pair_delta": -0.006290371038005108,
+            "mean_session_balanced_delta": -0.005869425696201847
+          },
+          "nontrivial_v": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.005116718724313661,
+            "mean_complete_pair_delta": 0.00615893044915127,
+            "mean_session_balanced_delta": 0.00560202642880258
+          },
+          "edge_q_gap": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.0017895387929656276,
+            "mean_complete_pair_delta": -0.001831359052436521,
+            "mean_session_balanced_delta": -0.0018039636785390505
+          },
+          "edge_phi_distance": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": 0.0018546378782756338,
+            "mean_complete_pair_delta": 0.004607015370765704,
+            "mean_session_balanced_delta": 0.0019628868361464434
+          },
+          "w_inside": {
+            "scenes": 2607,
+            "complete_pairs": 951,
+            "sessions": 130,
+            "mean_scene_delta": -0.019347589822273362,
+            "mean_complete_pair_delta": -0.018991756797356166,
+            "mean_session_balanced_delta": -0.01926242416594004
+          },
+          "overlap_with_witness": 0.4773517270352714
+        }
+      },
+      "mean_matched_edge_count": 7.97698504027618,
+      "full_budget_matched_scenes": 2586,
+      "nearest_action": {
+        "w_high_centroid": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.7686840824372492,
+          "mean_v_oracle_regret": 0.1777530818927744,
+          "v_high_fraction": 0.640380859375,
+          "conditional_sufficient_w_and_v_q": 0.8728349072133268,
+          "distance_mean": 0.35417380489782246
+        },
+        "w_high_medoid": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.7484136153203913,
+          "mean_v_oracle_regret": 0.19802354900963226,
+          "v_high_fraction": 0.60791015625,
+          "conditional_sufficient_w_and_v_q": 0.8459918307174591,
+          "distance_mean": 0.3687989747952174
+        },
+        "train_expert": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.7503098802393422,
+          "mean_v_oracle_regret": 0.1961272840906813,
+          "v_high_fraction": 0.566650390625,
+          "conditional_sufficient_w_and_v_q": 0.8376148165295335,
+          "distance_mean": 0.3014831343174574
+        },
+        "random": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.3528690976204527,
+          "mean_v_oracle_regret": 0.5935680667095707,
+          "v_high_fraction": 0.18310546875,
+          "conditional_sufficient_w_and_v_q": 0.432727113358109,
+          "distance_mean": null
+        },
+        "distinct_centroid_medoid_choice_fraction": 0.334716796875
+      },
+      "v_oracle_mean": 0.9464371643300235
+    },
+    "v1": {
+      "denominator_scenes": 4096,
+      "denominator_pairs": 2048,
+      "all_sessions": 130,
+      "coverage": {
+        "material_e": {
+          "scenes": 4057,
+          "fraction": 0.990478515625,
+          "complete_pairs": 2012
+        },
+        "sufficient_w": {
+          "scenes": 3225,
+          "fraction": 0.787353515625,
+          "complete_pairs": 1336
+        },
+        "sufficient_v": {
+          "scenes": 3203,
+          "fraction": 0.781982421875,
+          "complete_pairs": 1341
+        },
+        "sufficient_w_and_v": {
+          "scenes": 2677,
+          "fraction": 0.653564453125,
+          "complete_pairs": 983
+        },
+        "matched_comparison": {
+          "scenes": 2671,
+          "fraction": 0.652099609375,
+          "complete_pairs": 979
+        }
+      },
+      "edge_denominators": {
+        "e_possible": 1130496,
+        "e_material": 550849,
+        "w_nontrivial": 460336,
+        "w_matchable": 285117,
+        "w_full_high_material": 364146,
+        "w_full_high_nontrivial": 287093
+      },
+      "all_material_e_edges": {
+        "available": {
+          "scenes": 4057,
+          "complete_pairs": 2012,
+          "sessions": 130,
+          "counts": {
+            "material_edges": 550849,
+            "excludes_any_high": 185863,
+            "supports_all_high": 364986,
+            "nontrivial_v": 521822,
+            "all_v_inside": 25082,
+            "all_v_outside": 3945,
+            "v_high_tests": 2091218,
+            "v_high_inside": 1645861,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 7254802,
+            "v_low_inside": 4274166,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.3374118860159499,
+          "mean_scene_conflict_fraction": 0.3364665468706926,
+          "mean_pair_conflict_fraction": 0.3360180906539536,
+          "mean_session_conflict_fraction": 0.33695007681114425
+        },
+        "v_groups_sufficient": {
+          "scenes": 3190,
+          "complete_pairs": 1331,
+          "sessions": 130,
+          "counts": {
+            "material_edges": 454633,
+            "excludes_any_high": 158973,
+            "supports_all_high": 295660,
+            "nontrivial_v": 429430,
+            "all_v_inside": 22140,
+            "all_v_outside": 3063,
+            "v_high_tests": 1940197,
+            "v_high_inside": 1548476,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 5744930,
+            "v_low_inside": 3426827,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.3496732529314854,
+          "mean_scene_conflict_fraction": 0.3475061220766583,
+          "mean_pair_conflict_fraction": 0.34496775813605973,
+          "mean_session_conflict_fraction": 0.3470831950280647
+        }
+      },
+      "mean_counts_w_high_low_middle": [
+        3.673095703125,
+        13.66943359375,
+        2.657470703125
+      ],
+      "mean_counts_v_high_low_middle": [
+        3.695068359375,
+        13.634033203125,
+        2.6708984375
+      ],
+      "max_centroid_margin_identity_error": 2.886579864025407e-15,
+      "methods": {
+        "hard": {
+          "covered_scenes": 4057,
+          "sufficient_scenes": 3190,
+          "unconditional_coverage": 0.990478515625,
+          "qualifying_scene_fraction": 0.77880859375,
+          "complete_pairs": 1331,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.85887530282179,
+            "low_inside": 0.601425400163462,
+            "inclusion_gap": 0.26232762119150627,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.049882918412620166,
+            "all_outside": 0.0050221838797140745,
+            "high_support_all_on_edge": 0.7559465122011338,
+            "high_excluded_on_edge": 0.24405348779886615,
+            "nontrivial_v": 0.9450948977076657,
+            "v_inside": 0.6596530687700282,
+            "edge_q_gap": 0.9729162824198133,
+            "edge_phi_distance": 2.688861526044421,
+            "w_inside": 0.6580031427162933,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8666961692848251,
+            "low_inside": 0.6140676778325448,
+            "inclusion_gap": 0.25262849145227995,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05544670846394984,
+            "all_outside": 0.0038401253918495296,
+            "high_support_all_on_edge": 0.7429075235109718,
+            "high_excluded_on_edge": 0.2570924764890282,
+            "nontrivial_v": 0.9407131661442006,
+            "v_inside": 0.6825156739811936,
+            "edge_q_gap": 0.9798522782643981,
+            "edge_phi_distance": 2.7256027269297247,
+            "w_inside": 0.6764988244514112,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 3190,
+            "low_inside": 3190,
+            "inclusion_gap": 3190,
+            "high_ambiguous": 3190,
+            "low_ambiguous": 3190,
+            "all_inside": 3190,
+            "all_outside": 3190,
+            "high_support_all_on_edge": 3190,
+            "high_excluded_on_edge": 3190,
+            "nontrivial_v": 3190,
+            "v_inside": 3190,
+            "edge_q_gap": 3190,
+            "edge_phi_distance": 3190,
+            "w_inside": 3190,
+            "phi_ties": 3190
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8703400541122415,
+            "low_inside": 0.6194651108574121,
+            "inclusion_gap": 0.2508749432548298,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05897821187077385,
+            "all_outside": 0.0034748309541697974,
+            "high_support_all_on_edge": 0.7467129977460556,
+            "high_excluded_on_edge": 0.2532870022539444,
+            "nontrivial_v": 0.9375469571750563,
+            "v_inside": 0.6897351615326821,
+            "edge_q_gap": 0.9812688681354287,
+            "edge_phi_distance": 2.724859126777139,
+            "w_inside": 0.6827667167543188,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8652791318179224,
+            "low_inside": 0.613585616041882,
+            "inclusion_gap": 0.25169351577604077,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05592994458246535,
+            "all_outside": 0.0037033816394847897,
+            "high_support_all_on_edge": 0.7429953173192084,
+            "high_excluded_on_edge": 0.2570046826807912,
+            "nontrivial_v": 0.94036667377805,
+            "v_inside": 0.6811288173631421,
+            "edge_q_gap": 0.9785675547268615,
+            "edge_phi_distance": 2.7283093324670658,
+            "w_inside": 0.6754376212203096,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5780733769017471,
+            0.20231198358365007,
+            0.37576139331809566
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 119248,
+            "low_candidates_tested": 442424,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 649120,
+            "all_ambiguous": 0
+          }
+        },
+        "random_hard": {
+          "covered_scenes": 4057,
+          "sufficient_scenes": 3190,
+          "unconditional_coverage": 0.990478515625,
+          "qualifying_scene_fraction": 0.77880859375,
+          "complete_pairs": 1331,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.7727656504163436,
+            "low_inside": 0.5828179685190447,
+            "inclusion_gap": 0.19372758658307723,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04233423712102539,
+            "all_outside": 0.008534631501109193,
+            "high_support_all_on_edge": 0.6595698792210993,
+            "high_excluded_on_edge": 0.34043012077890067,
+            "nontrivial_v": 0.9491311313778654,
+            "v_inside": 0.6358962903623381,
+            "edge_q_gap": 0.7700586301734123,
+            "edge_phi_distance": 2.545031644885544,
+            "w_inside": 0.6344450948977074,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.7844100201653114,
+            "low_inside": 0.5913133775159527,
+            "inclusion_gap": 0.1930966426493572,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04608150470219436,
+            "all_outside": 0.008150470219435737,
+            "high_support_all_on_edge": 0.6472962382445141,
+            "high_excluded_on_edge": 0.3527037617554859,
+            "nontrivial_v": 0.9457680250783699,
+            "v_inside": 0.6531250000000004,
+            "edge_q_gap": 0.7698776584944048,
+            "edge_phi_distance": 2.5609529736680563,
+            "w_inside": 0.6488126959247646,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 3190,
+            "low_inside": 3190,
+            "inclusion_gap": 3190,
+            "high_ambiguous": 3190,
+            "low_ambiguous": 3190,
+            "all_inside": 3190,
+            "all_outside": 3190,
+            "high_support_all_on_edge": 3190,
+            "high_excluded_on_edge": 3190,
+            "nontrivial_v": 3190,
+            "v_inside": 3190,
+            "edge_q_gap": 3190,
+            "edge_phi_distance": 3190,
+            "w_inside": 3190,
+            "phi_ties": 3190
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7875218169217045,
+            "low_inside": 0.5954290139718835,
+            "inclusion_gap": 0.1920928029498195,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0490702479338843,
+            "all_outside": 0.008217505634861007,
+            "high_support_all_on_edge": 0.6498403456048084,
+            "high_excluded_on_edge": 0.3501596543951916,
+            "nontrivial_v": 0.9427122464312547,
+            "v_inside": 0.6583442900075128,
+            "edge_q_gap": 0.7682119821473486,
+            "edge_phi_distance": 2.5552266878571803,
+            "w_inside": 0.6526366453794149,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7828451739355713,
+            "low_inside": 0.5907315255241262,
+            "inclusion_gap": 0.19211364841144465,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.046454209571266225,
+            "all_outside": 0.008006306274141733,
+            "high_support_all_on_edge": 0.6471809709858972,
+            "high_excluded_on_edge": 0.3528190290141025,
+            "nontrivial_v": 0.945539484154592,
+            "v_inside": 0.6522550690616461,
+            "edge_q_gap": 0.7706372414585071,
+            "edge_phi_distance": 2.565867127019935,
+            "w_inside": 0.6481328907154683,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.23418333451640688,
+            0.06819405487969957,
+            0.16598927963670748
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 119248,
+            "low_candidates_tested": 442424,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 649120,
+            "all_ambiguous": 0
+          }
+        },
+        "witness": {
+          "covered_scenes": 3210,
+          "sufficient_scenes": 2671,
+          "unconditional_coverage": 0.78369140625,
+          "qualifying_scene_fraction": 0.652099609375,
+          "complete_pairs": 979,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8479846759548861,
+            "low_inside": 0.4534905440677524,
+            "inclusion_gap": 0.397095605176174,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.00767986945557039,
+            "all_outside": 0.001142263759086189,
+            "high_support_all_on_edge": 0.6852944666963356,
+            "high_excluded_on_edge": 0.3147055333036641,
+            "nontrivial_v": 0.9911778667853433,
+            "v_inside": 0.5622028074469674,
+            "edge_q_gap": 0.7938767039168095,
+            "edge_phi_distance": 1.5374116093269405,
+            "w_inside": 0.5343151238688624,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8546440740246892,
+            "low_inside": 0.4613150162001184,
+            "inclusion_gap": 0.3933290578245715,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.008558859710113921,
+            "all_outside": 0.00028079371022089104,
+            "high_support_all_on_edge": 0.6613547627961703,
+            "high_excluded_on_edge": 0.33864523720382944,
+            "nontrivial_v": 0.9911603465796651,
+            "v_inside": 0.5812102654614834,
+            "edge_q_gap": 0.7922036110109175,
+            "edge_phi_distance": 1.5287977933682102,
+            "w_inside": 0.5472329116970633,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2671,
+            "low_inside": 2671,
+            "inclusion_gap": 2671,
+            "high_ambiguous": 2671,
+            "low_ambiguous": 2671,
+            "all_inside": 2671,
+            "all_outside": 2671,
+            "high_support_all_on_edge": 2671,
+            "high_excluded_on_edge": 2671,
+            "nontrivial_v": 2671,
+            "v_inside": 2671,
+            "edge_q_gap": 2671,
+            "edge_phi_distance": 2671,
+            "w_inside": 2671,
+            "phi_ties": 2671
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8633728374040552,
+            "low_inside": 0.46964548388870864,
+            "inclusion_gap": 0.39372735351534704,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010462571136728441,
+            "all_outside": 0.0002553626149131767,
+            "high_support_all_on_edge": 0.6691759083613017,
+            "high_excluded_on_edge": 0.3308240916386984,
+            "nontrivial_v": 0.9892820662483583,
+            "v_inside": 0.5943646638941574,
+            "edge_q_gap": 0.7854450976694407,
+            "edge_phi_distance": 1.5120762505156211,
+            "w_inside": 0.5580676954132007,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8528324297688845,
+            "low_inside": 0.4628380110160345,
+            "inclusion_gap": 0.38999441875284996,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.008228771709228068,
+            "all_outside": 0.0002967100301659125,
+            "high_support_all_on_edge": 0.6645539969818839,
+            "high_excluded_on_edge": 0.3354460030181162,
+            "nontrivial_v": 0.9914745182606062,
+            "v_inside": 0.5802481967403471,
+            "edge_q_gap": 0.792591942269345,
+            "edge_phi_distance": 1.5403252422299707,
+            "w_inside": 0.5484361623211846,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5957383094878411,
+            0.19002679877021894,
+            0.40571151071762196
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 99434,
+            "low_candidates_tested": 338226,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 511280,
+            "all_ambiguous": 0
+          }
+        },
+        "hard_matched": {
+          "covered_scenes": 3210,
+          "sufficient_scenes": 2671,
+          "unconditional_coverage": 0.78369140625,
+          "qualifying_scene_fraction": 0.652099609375,
+          "complete_pairs": 979,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8220062652590828,
+            "low_inside": 0.46896849714493505,
+            "inclusion_gap": 0.3554354045902764,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.009265316718587747,
+            "all_outside": 0.0009865005192107998,
+            "high_support_all_on_edge": 0.6487861593235424,
+            "high_excluded_on_edge": 0.35121384067645744,
+            "nontrivial_v": 0.9897481827622014,
+            "v_inside": 0.5637845831479,
+            "edge_q_gap": 0.8020805641466698,
+            "edge_phi_distance": 1.5390049657683977,
+            "w_inside": 0.5426018394896908,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8289409119833127,
+            "low_inside": 0.4770863733953606,
+            "inclusion_gap": 0.3518545385879511,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010417446649195057,
+            "all_outside": 0.00028079371022089104,
+            "high_support_all_on_edge": 0.6231231391845394,
+            "high_excluded_on_edge": 0.37687686081546057,
+            "nontrivial_v": 0.9893017596405841,
+            "v_inside": 0.5819416885061778,
+            "edge_q_gap": 0.8004786041957656,
+            "edge_phi_distance": 1.5296019280232518,
+            "w_inside": 0.5551863489686417,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2671,
+            "low_inside": 2671,
+            "inclusion_gap": 2671,
+            "high_ambiguous": 2671,
+            "low_ambiguous": 2671,
+            "all_inside": 2671,
+            "all_outside": 2671,
+            "high_support_all_on_edge": 2671,
+            "high_excluded_on_edge": 2671,
+            "nontrivial_v": 2671,
+            "v_inside": 2671,
+            "edge_q_gap": 2671,
+            "edge_phi_distance": 2671,
+            "w_inside": 2671,
+            "phi_ties": 2671
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8379522108311047,
+            "low_inside": 0.4850793527745262,
+            "inclusion_gap": 0.3528728580565781,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012614913176710929,
+            "all_outside": 0.0002553626149131767,
+            "high_support_all_on_edge": 0.6312375358723674,
+            "high_excluded_on_edge": 0.3687624641276327,
+            "nontrivial_v": 0.9871297242083759,
+            "v_inside": 0.5943514701590544,
+            "edge_q_gap": 0.7937403652993394,
+            "edge_phi_distance": 1.512833983290294,
+            "w_inside": 0.5656669828299046,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.827815028560352,
+            "low_inside": 0.4783856211933909,
+            "inclusion_gap": 0.3494294073669615,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010240353700351847,
+            "all_outside": 0.0002919506963624611,
+            "high_support_all_on_edge": 0.6280376917426204,
+            "high_excluded_on_edge": 0.37196230825737925,
+            "nontrivial_v": 0.9894676956032858,
+            "v_inside": 0.5810613676973987,
+            "edge_q_gap": 0.8010834284258762,
+            "edge_phi_distance": 1.5413641757311505,
+            "w_inside": 0.5562931638667389,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.45803817526954876,
+            0.1376108904113947,
+            0.32042728485815547
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 99434,
+            "low_candidates_tested": 338226,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 511280,
+            "all_ambiguous": 0
+          }
+        },
+        "random_matched": {
+          "covered_scenes": 3210,
+          "sufficient_scenes": 2671,
+          "unconditional_coverage": 0.78369140625,
+          "qualifying_scene_fraction": 0.652099609375,
+          "complete_pairs": 979,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8070712643532534,
+            "low_inside": 0.4683291160972393,
+            "inclusion_gap": 0.3410751450027253,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.009031671858774662,
+            "all_outside": 0.0010124610591900312,
+            "high_support_all_on_edge": 0.6299473371903278,
+            "high_excluded_on_edge": 0.3700526628096722,
+            "nontrivial_v": 0.9899558670820353,
+            "v_inside": 0.5624212653908913,
+            "edge_q_gap": 0.793512696427066,
+            "edge_phi_distance": 1.54022030104037,
+            "w_inside": 0.5425448561044354,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8149928313034361,
+            "low_inside": 0.47671612923250173,
+            "inclusion_gap": 0.3382767020709347,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010089853987270685,
+            "all_outside": 0.0002339947585174092,
+            "high_support_all_on_edge": 0.6043857303310691,
+            "high_excluded_on_edge": 0.3956142696689309,
+            "nontrivial_v": 0.9896761512542119,
+            "v_inside": 0.5804104268064395,
+            "edge_q_gap": 0.7918143288658643,
+            "edge_phi_distance": 1.531062294039347,
+            "w_inside": 0.5551786159990013,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2671,
+            "low_inside": 2671,
+            "inclusion_gap": 2671,
+            "high_ambiguous": 2671,
+            "low_ambiguous": 2671,
+            "all_inside": 2671,
+            "all_outside": 2671,
+            "high_support_all_on_edge": 2671,
+            "high_excluded_on_edge": 2671,
+            "nontrivial_v": 2671,
+            "v_inside": 2671,
+            "edge_q_gap": 2671,
+            "edge_phi_distance": 2671,
+            "w_inside": 2671,
+            "phi_ties": 2671
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8228808396517805,
+            "low_inside": 0.48492005704689894,
+            "inclusion_gap": 0.33796078260488055,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01216802860061287,
+            "all_outside": 0.00012768130745658836,
+            "high_support_all_on_edge": 0.6098934773092076,
+            "high_excluded_on_edge": 0.39010652269079243,
+            "nontrivial_v": 0.9877042900919305,
+            "v_inside": 0.5930464455956016,
+            "edge_q_gap": 0.7851493646573002,
+            "edge_phi_distance": 1.5154101688418637,
+            "w_inside": 0.5655812235517292,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8125706942870611,
+            "low_inside": 0.4782324338052121,
+            "inclusion_gap": 0.3343382604818491,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.009877895977343891,
+            "all_outside": 0.00020841597128361833,
+            "high_support_all_on_edge": 0.6072269745689759,
+            "high_excluded_on_edge": 0.39277302543102416,
+            "nontrivial_v": 0.9899136880513726,
+            "v_inside": 0.5797172422043246,
+            "edge_q_gap": 0.7921800041136497,
+            "edge_phi_distance": 1.542406942950353,
+            "w_inside": 0.5562775506506243,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.41995217748680835,
+            0.12499543875763408,
+            0.29495673872917505
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 99434,
+            "low_candidates_tested": 338226,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 511280,
+            "all_ambiguous": 0
+          }
+        },
+        "shuffled_witness_matched": {
+          "covered_scenes": 3210,
+          "sufficient_scenes": 2671,
+          "unconditional_coverage": 0.78369140625,
+          "qualifying_scene_fraction": 0.652099609375,
+          "complete_pairs": 979,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.7991830877214342,
+            "low_inside": 0.46296390535537413,
+            "inclusion_gap": 0.3385230813569694,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.00943220590416852,
+            "all_outside": 0.0012980269989615783,
+            "high_support_all_on_edge": 0.6174618009197448,
+            "high_excluded_on_edge": 0.3825381990802551,
+            "nontrivial_v": 0.9892697670968698,
+            "v_inside": 0.5571669448153096,
+            "edge_q_gap": 0.7933826789220266,
+            "edge_phi_distance": 1.5373496215795592,
+            "w_inside": 0.5356489764129954,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8072086502145481,
+            "low_inside": 0.47172379318484353,
+            "inclusion_gap": 0.33548485702970465,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01057121463336364,
+            "all_outside": 0.0003275926619243729,
+            "high_support_all_on_edge": 0.5911434098161915,
+            "high_excluded_on_edge": 0.4088565901838085,
+            "nontrivial_v": 0.9891011927047119,
+            "v_inside": 0.5755017739031218,
+            "edge_q_gap": 0.7916493426034825,
+            "edge_phi_distance": 1.5290515149648125,
+            "w_inside": 0.5488306279082206,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2671,
+            "low_inside": 2671,
+            "inclusion_gap": 2671,
+            "high_ambiguous": 2671,
+            "low_ambiguous": 2671,
+            "all_inside": 2671,
+            "all_outside": 2671,
+            "high_support_all_on_edge": 2671,
+            "high_excluded_on_edge": 2671,
+            "nontrivial_v": 2671,
+            "v_inside": 2671,
+            "edge_q_gap": 2671,
+            "edge_phi_distance": 2671,
+            "w_inside": 2671,
+            "phi_ties": 2671
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8158873956100076,
+            "low_inside": 0.48013768647626565,
+            "inclusion_gap": 0.33574970913374236,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012441631402305559,
+            "all_outside": 0.0003192032686414709,
+            "high_support_all_on_edge": 0.5977801692689334,
+            "high_excluded_on_edge": 0.4022198307310667,
+            "nontrivial_v": 0.987239165329053,
+            "v_inside": 0.5884238958606935,
+            "edge_q_gap": 0.7848897488382471,
+            "edge_phi_distance": 1.5119411811842967,
+            "w_inside": 0.5594170740308381,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8043666580802772,
+            "low_inside": 0.4735045398802247,
+            "inclusion_gap": 0.3308621182000526,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01028682715980424,
+            "all_outside": 0.0003404163238722062,
+            "high_support_all_on_edge": 0.5936571490570549,
+            "high_excluded_on_edge": 0.40634285094294537,
+            "nontrivial_v": 0.9893727565163234,
+            "v_inside": 0.5750162355851458,
+            "edge_q_gap": 0.7919853535146304,
+            "edge_phi_distance": 1.539925739085466,
+            "w_inside": 0.5499583637982906,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.43505010422831425,
+            0.14427099448709543,
+            0.29077910974121973
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 99434,
+            "low_candidates_tested": 338226,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 511280,
+            "all_ambiguous": 0
+          }
+        },
+        "expert_matched": {
+          "covered_scenes": 3210,
+          "sufficient_scenes": 2671,
+          "unconditional_coverage": 0.78369140625,
+          "qualifying_scene_fraction": 0.652099609375,
+          "complete_pairs": 979,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8685772747400008,
+            "low_inside": 0.4840085608306388,
+            "inclusion_gap": 0.38715540324955394,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012315680166147456,
+            "all_outside": 0.0004283489096573209,
+            "high_support_all_on_edge": 0.719918038866637,
+            "high_excluded_on_edge": 0.280081961133363,
+            "nontrivial_v": 0.987255970924195,
+            "v_inside": 0.587259902091677,
+            "edge_q_gap": 0.7951150966842699,
+            "edge_phi_distance": 1.5409135643677097,
+            "w_inside": 0.5519046321020624,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8735037111792059,
+            "low_inside": 0.49294857827423094,
+            "inclusion_gap": 0.3805551329049768,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013786971171845751,
+            "all_outside": 0.00014039685511044552,
+            "high_support_all_on_edge": 0.697227719241946,
+            "high_excluded_on_edge": 0.30277228075805385,
+            "nontrivial_v": 0.9860726319730438,
+            "v_inside": 0.6066015046977228,
+            "edge_q_gap": 0.7933975524449747,
+            "edge_phi_distance": 1.527916387357098,
+            "w_inside": 0.564604883136332,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2671,
+            "low_inside": 2671,
+            "inclusion_gap": 2671,
+            "high_ambiguous": 2671,
+            "low_ambiguous": 2671,
+            "all_inside": 2671,
+            "all_outside": 2671,
+            "high_support_all_on_edge": 2671,
+            "high_excluded_on_edge": 2671,
+            "nontrivial_v": 2671,
+            "v_inside": 2671,
+            "edge_q_gap": 2671,
+            "edge_phi_distance": 2671,
+            "w_inside": 2671,
+            "phi_ties": 2671
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8793082981029854,
+            "low_inside": 0.5022552713174797,
+            "inclusion_gap": 0.3770530267855065,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01670071501532176,
+            "all_outside": 0.00012768130745658836,
+            "high_support_all_on_edge": 0.701985748334063,
+            "high_excluded_on_edge": 0.2980142516659371,
+            "nontrivial_v": 0.9831716036772217,
+            "v_inside": 0.6196239177489179,
+            "edge_q_gap": 0.7866145089207467,
+            "edge_phi_distance": 1.5093799791506988,
+            "w_inside": 0.5750992266160803,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8728186993048813,
+            "low_inside": 0.494331787179033,
+            "inclusion_gap": 0.3784869121258485,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013399376930235084,
+            "all_outside": 0.00014423076923076922,
+            "high_support_all_on_edge": 0.701389677917114,
+            "high_excluded_on_edge": 0.2986103220828859,
+            "nontrivial_v": 0.9864563923005342,
+            "v_inside": 0.6058425092189125,
+            "edge_q_gap": 0.7938301103069842,
+            "edge_phi_distance": 1.538702143714827,
+            "w_inside": 0.5656435610343746,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6100903433269589,
+            0.18411065046688374,
+            0.4259796928600758
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 99434,
+            "low_candidates_tested": 338226,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 511280,
+            "all_ambiguous": 0
+          }
+        },
+        "centroid_matched": {
+          "covered_scenes": 3210,
+          "sufficient_scenes": 2671,
+          "unconditional_coverage": 0.78369140625,
+          "qualifying_scene_fraction": 0.652099609375,
+          "complete_pairs": 979,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8720265016439069,
+            "low_inside": 0.48506284866194066,
+            "inclusion_gap": 0.38952084234855905,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012744029075804776,
+            "all_outside": 0.0003894080996884735,
+            "high_support_all_on_edge": 0.726091826138555,
+            "high_excluded_on_edge": 0.2739081738614448,
+            "nontrivial_v": 0.9868665628245066,
+            "v_inside": 0.5870652536715615,
+            "edge_q_gap": 0.7956703601472856,
+            "edge_phi_distance": 1.540115637719273,
+            "w_inside": 0.5529747997329773,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8767238768397034,
+            "low_inside": 0.4933462559170521,
+            "inclusion_gap": 0.3833776209226519,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01425496068888057,
+            "all_outside": 9.359790340696369e-05,
+            "high_support_all_on_edge": 0.7037394590932591,
+            "high_excluded_on_edge": 0.2962605409067408,
+            "nontrivial_v": 0.9856514414077125,
+            "v_inside": 0.6058981164536196,
+            "edge_q_gap": 0.7940108830152648,
+            "edge_phi_distance": 1.5274563764093023,
+            "w_inside": 0.5656355074789181,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2671,
+            "low_inside": 2671,
+            "inclusion_gap": 2671,
+            "high_ambiguous": 2671,
+            "low_ambiguous": 2671,
+            "all_inside": 2671,
+            "all_outside": 2671,
+            "high_support_all_on_edge": 2671,
+            "high_excluded_on_edge": 2671,
+            "nontrivial_v": 2671,
+            "v_inside": 2671,
+            "edge_q_gap": 2671,
+            "edge_phi_distance": 2671,
+            "w_inside": 2671,
+            "phi_ties": 2671
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8835760241914479,
+            "low_inside": 0.5024092599144803,
+            "inclusion_gap": 0.38116676427696833,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.017083758937691523,
+            "all_outside": 6.384065372829418e-05,
+            "high_support_all_on_edge": 0.7098381487426432,
+            "high_excluded_on_edge": 0.2901618512573569,
+            "nontrivial_v": 0.9828524004085801,
+            "v_inside": 0.6189523140716964,
+            "edge_q_gap": 0.7872088115159298,
+            "edge_phi_distance": 1.5090196614995435,
+            "w_inside": 0.5760268313147525,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8755889283151929,
+            "low_inside": 0.4950046259201877,
+            "inclusion_gap": 0.38058430239500535,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01407322285834792,
+            "all_outside": 8.012820512820513e-05,
+            "high_support_all_on_edge": 0.7077956634545539,
+            "high_excluded_on_edge": 0.29220433654544586,
+            "nontrivial_v": 0.9858466489365242,
+            "v_inside": 0.6050434420901941,
+            "edge_q_gap": 0.794440428687783,
+            "edge_phi_distance": 1.5386924869713894,
+            "w_inside": 0.5668029555045617,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6388370552447673,
+            0.20155615438583854,
+            0.4372809008589287
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 99434,
+            "low_candidates_tested": 338226,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 511280,
+            "all_ambiguous": 0
+          }
+        }
+      },
+      "contrasts": {
+        "hard": {
+          "high_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.01936139857739914,
+            "mean_complete_pair_delta": -0.017333177813419132,
+            "mean_session_balanced_delta": -0.019794764729479483
+          },
+          "low_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.1611767964538669,
+            "mean_complete_pair_delta": -0.15966922108613624,
+            "mean_session_balanced_delta": -0.15933025338874796
+          },
+          "inclusion_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.14181539787646777,
+            "mean_complete_pair_delta": 0.1423360432727171,
+            "mean_session_balanced_delta": 0.13953548865926851
+          },
+          "all_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.04876985612665133,
+            "mean_complete_pair_delta": -0.0516543849409018,
+            "mean_session_balanced_delta": -0.049868755573759804
+          },
+          "nontrivial_v": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.05227977750441247,
+            "mean_complete_pair_delta": 0.053952648475120386,
+            "mean_session_balanced_delta": 0.05311719233459643
+          },
+          "edge_q_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.19260580258239243,
+            "mean_complete_pair_delta": -0.20154205306839876,
+            "mean_session_balanced_delta": -0.19014182641092503
+          },
+          "edge_phi_distance": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -1.2299236038403192,
+            "mean_complete_pair_delta": -1.2557318386638678,
+            "mean_session_balanced_delta": -1.2116800324563377
+          },
+          "w_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.1431499037278708,
+            "mean_complete_pair_delta": -0.1420919062211197,
+            "mean_session_balanced_delta": -0.14052630282302442
+          },
+          "overlap_with_witness": 0.09774785616230769
+        },
+        "random_hard": {
+          "high_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.06482559154311307,
+            "mean_complete_pair_delta": 0.06493153205040333,
+            "mean_session_balanced_delta": 0.06504021972729625
+          },
+          "low_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.13708286378591894,
+            "mean_complete_pair_delta": -0.1362096073711411,
+            "mean_session_balanced_delta": -0.1354599981879756
+          },
+          "inclusion_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.201908455329032,
+            "mean_complete_pair_delta": 0.20114113942154446,
+            "mean_session_balanced_delta": 0.20050021791527187
+          },
+          "all_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.03889527731721667,
+            "mean_complete_pair_delta": -0.039716182693710786,
+            "mean_session_balanced_delta": -0.03996405961241906
+          },
+          "nontrivial_v": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.046149114831256347,
+            "mean_complete_pair_delta": 0.046610973296366556,
+            "mean_session_balanced_delta": 0.046961056092748206
+          },
+          "edge_q_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.024000167529048096,
+            "mean_complete_pair_delta": 0.019605567727793285,
+            "mean_session_balanced_delta": 0.022820952004313902
+          },
+          "edge_phi_distance": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -1.0567792967360805,
+            "mean_complete_pair_delta": -1.080904272677018,
+            "mean_session_balanced_delta": -1.0465898070254989
+          },
+          "w_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.11316581537144996,
+            "mean_complete_pair_delta": -0.11180590009241695,
+            "mean_session_balanced_delta": -0.11162728536547717
+          },
+          "overlap_with_witness": 0.05911955572195183
+        },
+        "hard_matched": {
+          "high_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.02570316204137807,
+            "mean_complete_pair_delta": 0.025420626572950373,
+            "mean_session_balanced_delta": 0.025017401208532346
+          },
+          "low_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.01577135719524283,
+            "mean_complete_pair_delta": -0.015433868885817529,
+            "mean_session_balanced_delta": -0.015547610177356097
+          },
+          "inclusion_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.04147451923662089,
+            "mean_complete_pair_delta": 0.0408544954587679,
+            "mean_session_balanced_delta": 0.04056501138588844
+          },
+          "all_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0018585869390811362,
+            "mean_complete_pair_delta": -0.0021523420399824893,
+            "mean_session_balanced_delta": -0.0020115819911237787
+          },
+          "nontrivial_v": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.0018585869390811362,
+            "mean_complete_pair_delta": 0.0021523420399824893,
+            "mean_session_balanced_delta": 0.0020068226573203268
+          },
+          "edge_q_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.008274993184847325,
+            "mean_complete_pair_delta": -0.008295267629899633,
+            "mean_session_balanced_delta": -0.008491486156531716
+          },
+          "edge_phi_distance": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0008041346550395897,
+            "mean_complete_pair_delta": -0.0007577327746698269,
+            "mean_session_balanced_delta": -0.0010389335011791523
+          },
+          "w_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.007953437271576543,
+            "mean_complete_pair_delta": -0.0075992874167031465,
+            "mean_session_balanced_delta": -0.007857001545554647
+          },
+          "overlap_with_witness": 0.5146650086466634
+        },
+        "random_matched": {
+          "high_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.039651242721253956,
+            "mean_complete_pair_delta": 0.040491997752276104,
+            "mean_session_balanced_delta": 0.04026173548182336
+          },
+          "low_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.015401113032384091,
+            "mean_complete_pair_delta": -0.01527457315818977,
+            "mean_session_balanced_delta": -0.01539442278917767
+          },
+          "inclusion_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.055052355753638045,
+            "mean_complete_pair_delta": 0.05576657091046587,
+            "mean_session_balanced_delta": 0.05565615827100103
+          },
+          "all_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0015309942771567632,
+            "mean_complete_pair_delta": -0.0017054574638844303,
+            "mean_session_balanced_delta": -0.0016491242681158237
+          },
+          "nontrivial_v": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.0014841953254532813,
+            "mean_complete_pair_delta": 0.001577776156427842,
+            "mean_session_balanced_delta": 0.0015608302092335292
+          },
+          "edge_q_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.00038928214505413647,
+            "mean_complete_pair_delta": 0.00029573301214040924,
+            "mean_session_balanced_delta": 0.0004119381556959468
+          },
+          "edge_phi_distance": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0022645006711348387,
+            "mean_complete_pair_delta": -0.0033339183262402696,
+            "mean_session_balanced_delta": -0.002081700720382293
+          },
+          "w_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.007945704301937919,
+            "mean_complete_pair_delta": -0.007513528138528135,
+            "mean_session_balanced_delta": -0.007841388329440016
+          },
+          "overlap_with_witness": 0.4005290510064003
+        },
+        "shuffled_witness_matched": {
+          "high_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.04743542381014302,
+            "mean_complete_pair_delta": 0.04748544179404752,
+            "mean_session_balanced_delta": 0.048465771688607245
+          },
+          "low_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0104087769847248,
+            "mean_complete_pair_delta": -0.010492202587556116,
+            "mean_session_balanced_delta": -0.01066652886419005
+          },
+          "inclusion_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.057844200794867816,
+            "mean_complete_pair_delta": 0.057977644381603625,
+            "mean_session_balanced_delta": 0.0591323005527973
+          },
+          "all_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0020123549232497193,
+            "mean_complete_pair_delta": -0.0019790602655771197,
+            "mean_session_balanced_delta": -0.0020580554505761754
+          },
+          "nontrivial_v": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.0020591538749532012,
+            "mean_complete_pair_delta": 0.0020429009193054137,
+            "mean_session_balanced_delta": 0.0021017617442824683
+          },
+          "edge_q_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.0005542684074338676,
+            "mean_complete_pair_delta": 0.0005553488311937595,
+            "mean_session_balanced_delta": 0.0006065887547143338
+          },
+          "edge_phi_distance": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0002537215966009862,
+            "mean_complete_pair_delta": 0.00013506933132824276,
+            "mean_session_balanced_delta": 0.00039950314450518934
+          },
+          "w_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0015977162111568694,
+            "mean_complete_pair_delta": -0.0013493786176370446,
+            "mean_session_balanced_delta": -0.0015222014771061174
+          },
+          "overlap_with_witness": 0.5828796063539605
+        },
+        "expert_matched": {
+          "high_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.018859637154517352,
+            "mean_complete_pair_delta": -0.015935460698931078,
+            "mean_session_balanced_delta": -0.01998626953599693
+          },
+          "low_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.03163356207411226,
+            "mean_complete_pair_delta": -0.03260978742877101,
+            "mean_session_balanced_delta": -0.03149377616299846
+          },
+          "inclusion_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.012773924919594915,
+            "mean_complete_pair_delta": 0.016674326729839935,
+            "mean_session_balanced_delta": 0.011507506627001535
+          },
+          "all_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.005228111461731829,
+            "mean_complete_pair_delta": -0.006238143878593318,
+            "mean_session_balanced_delta": -0.00517060522100702
+          },
+          "nontrivial_v": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.0050877146066213835,
+            "mean_complete_pair_delta": 0.006110462571136729,
+            "mean_session_balanced_delta": 0.005018125960071876
+          },
+          "edge_q_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0011939414340561348,
+            "mean_complete_pair_delta": -0.0011694112513056126,
+            "mean_session_balanced_delta": -0.0012381680376389935
+          },
+          "edge_phi_distance": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.0008814060111151113,
+            "mean_complete_pair_delta": 0.0026962713649238026,
+            "mean_session_balanced_delta": 0.0016230985151427875
+          },
+          "w_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.01737197143926833,
+            "mean_complete_pair_delta": -0.01703153120287951,
+            "mean_session_balanced_delta": -0.01720739871319038
+          },
+          "overlap_with_witness": 0.443767716746002
+        },
+        "centroid_matched": {
+          "high_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.022079802815014347,
+            "mean_complete_pair_delta": -0.02020318678739261,
+            "mean_session_balanced_delta": -0.02275649854630827
+          },
+          "low_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0320312397169352,
+            "mean_complete_pair_delta": -0.03276377602577056,
+            "mean_session_balanced_delta": -0.03216661490415306
+          },
+          "inclusion_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.009951436901920858,
+            "mean_complete_pair_delta": 0.012560589238377948,
+            "mean_session_balanced_delta": 0.00941011635784479
+          },
+          "all_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.0056961009787666475,
+            "mean_complete_pair_delta": -0.006621187800963082,
+            "mean_session_balanced_delta": -0.005844451149119855
+          },
+          "nontrivial_v": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.00550890517195272,
+            "mean_complete_pair_delta": 0.0064296658397781994,
+            "mean_session_balanced_delta": 0.005627869324082148
+          },
+          "edge_q_gap": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.001807272004348147,
+            "mean_complete_pair_delta": -0.0017637138464893258,
+            "mean_session_balanced_delta": -0.0018484864184379643
+          },
+          "edge_phi_distance": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": 0.0013414169589092357,
+            "mean_complete_pair_delta": 0.0030565890160813894,
+            "mean_session_balanced_delta": 0.0016327552585809109
+          },
+          "w_inside": {
+            "scenes": 2671,
+            "complete_pairs": 979,
+            "sessions": 130,
+            "mean_scene_delta": -0.01840259578185448,
+            "mean_complete_pair_delta": -0.017959135901551626,
+            "mean_session_balanced_delta": -0.01836679318337761
+          },
+          "overlap_with_witness": 0.47962997628853116
+        }
+      },
+      "mean_matched_edge_count": 7.976787719955073,
+      "full_budget_matched_scenes": 2647,
+      "nearest_action": {
+        "w_high_centroid": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.757657777829532,
+          "mean_v_oracle_regret": 0.19631729510213064,
+          "v_high_fraction": 0.633544921875,
+          "conditional_sufficient_w_and_v_q": 0.8538594827863722,
+          "distance_mean": 0.3785054631177453
+        },
+        "w_high_medoid": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.7390369916061805,
+          "mean_v_oracle_regret": 0.21493808132548198,
+          "v_high_fraction": 0.60888671875,
+          "conditional_sufficient_w_and_v_q": 0.8311701027832614,
+          "distance_mean": 0.3910237986297327
+        },
+        "train_expert": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.7465567078213116,
+          "mean_v_oracle_regret": 0.207418365110351,
+          "v_high_fraction": 0.547607421875,
+          "conditional_sufficient_w_and_v_q": 0.828185233117807,
+          "distance_mean": 0.3014831343174574
+        },
+        "random": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.3508655398554897,
+          "mean_v_oracle_regret": 0.603109533076173,
+          "v_high_fraction": 0.188720703125,
+          "conditional_sufficient_w_and_v_q": 0.42334691585535117,
+          "distance_mean": null
+        },
+        "distinct_centroid_medoid_choice_fraction": 0.361328125
+      },
+      "v_oracle_mean": 0.9539750729316625
+    },
+    "v2": {
+      "denominator_scenes": 4096,
+      "denominator_pairs": 2048,
+      "all_sessions": 130,
+      "coverage": {
+        "material_e": {
+          "scenes": 4045,
+          "fraction": 0.987548828125,
+          "complete_pairs": 2002
+        },
+        "sufficient_w": {
+          "scenes": 3308,
+          "fraction": 0.8076171875,
+          "complete_pairs": 1421
+        },
+        "sufficient_v": {
+          "scenes": 3317,
+          "fraction": 0.809814453125,
+          "complete_pairs": 1418
+        },
+        "sufficient_w_and_v": {
+          "scenes": 2881,
+          "fraction": 0.703369140625,
+          "complete_pairs": 1128
+        },
+        "matched_comparison": {
+          "scenes": 2871,
+          "fraction": 0.700927734375,
+          "complete_pairs": 1123
+        }
+      },
+      "edge_denominators": {
+        "e_possible": 1130496,
+        "e_material": 505882,
+        "w_nontrivial": 419361,
+        "w_matchable": 278709,
+        "w_full_high_material": 338227,
+        "w_full_high_nontrivial": 263528
+      },
+      "all_material_e_edges": {
+        "available": {
+          "scenes": 4045,
+          "complete_pairs": 2002,
+          "sessions": 130,
+          "counts": {
+            "material_edges": 505882,
+            "excludes_any_high": 167091,
+            "supports_all_high": 338791,
+            "nontrivial_v": 478247,
+            "all_v_inside": 24142,
+            "all_v_outside": 3493,
+            "v_high_tests": 2168942,
+            "v_high_inside": 1736420,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 6264798,
+            "v_low_inside": 3668429,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.3302963932300418,
+          "mean_scene_conflict_fraction": 0.33277043540064644,
+          "mean_pair_conflict_fraction": 0.3326974710563997,
+          "mean_session_conflict_fraction": 0.3331513131601733
+        },
+        "v_groups_sufficient": {
+          "scenes": 3300,
+          "complete_pairs": 1407,
+          "sessions": 130,
+          "counts": {
+            "material_edges": 434961,
+            "excludes_any_high": 146145,
+            "supports_all_high": 288816,
+            "nontrivial_v": 409977,
+            "all_v_inside": 22204,
+            "all_v_outside": 2780,
+            "v_high_tests": 2033704,
+            "v_high_inside": 1652895,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 5155520,
+            "v_low_inside": 3060502,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.33599564098850243,
+          "mean_scene_conflict_fraction": 0.3364298300323465,
+          "mean_pair_conflict_fraction": 0.33211060625854366,
+          "mean_session_conflict_fraction": 0.3366900905173641
+        }
+      },
+      "mean_counts_w_high_low_middle": [
+        4.173828125,
+        12.92626953125,
+        2.89990234375
+      ],
+      "mean_counts_v_high_low_middle": [
+        4.171630859375,
+        12.900634765625,
+        2.927734375
+      ],
+      "max_centroid_margin_identity_error": 2.6645352591003757e-15,
+      "methods": {
+        "hard": {
+          "covered_scenes": 4045,
+          "sufficient_scenes": 3300,
+          "unconditional_coverage": 0.987548828125,
+          "qualifying_scene_fraction": 0.8056640625,
+          "complete_pairs": 1407,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8579663448811543,
+            "low_inside": 0.6007020413849301,
+            "inclusion_gap": 0.2624842804220089,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04990729295426453,
+            "all_outside": 0.0041409147095179235,
+            "high_support_all_on_edge": 0.7440667490729296,
+            "high_excluded_on_edge": 0.2559332509270705,
+            "nontrivial_v": 0.9459517923362175,
+            "v_inside": 0.6726220642768852,
+            "edge_q_gap": 0.9697023803618179,
+            "edge_phi_distance": 2.6255403129203883,
+            "w_inside": 0.6698053152039559,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8701677988993328,
+            "low_inside": 0.6124371548281128,
+            "inclusion_gap": 0.25773064407121876,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05484848484848485,
+            "all_outside": 0.002765151515151515,
+            "high_support_all_on_edge": 0.7389772727272728,
+            "high_excluded_on_edge": 0.2610227272727273,
+            "nontrivial_v": 0.9423863636363636,
+            "v_inside": 0.6959393939393944,
+            "edge_q_gap": 0.9804454770148021,
+            "edge_phi_distance": 2.6675334919827036,
+            "w_inside": 0.6910738636363642,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 3300,
+            "low_inside": 3300,
+            "inclusion_gap": 3300,
+            "high_ambiguous": 3300,
+            "low_ambiguous": 3300,
+            "all_inside": 3300,
+            "all_outside": 3300,
+            "high_support_all_on_edge": 3300,
+            "high_excluded_on_edge": 3300,
+            "nontrivial_v": 3300,
+            "v_inside": 3300,
+            "edge_q_gap": 3300,
+            "edge_phi_distance": 3300,
+            "w_inside": 3300,
+            "phi_ties": 3300
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8757074234869416,
+            "low_inside": 0.6187928478247168,
+            "inclusion_gap": 0.2569145756622238,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05721393034825871,
+            "all_outside": 0.002398720682302772,
+            "high_support_all_on_edge": 0.7442697228144989,
+            "high_excluded_on_edge": 0.25573027718550106,
+            "nontrivial_v": 0.9403873489694385,
+            "v_inside": 0.7053593638948115,
+            "edge_q_gap": 0.983440246700351,
+            "edge_phi_distance": 2.6808149881157233,
+            "w_inside": 0.6987251243781095,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8679810877382182,
+            "low_inside": 0.61270659827368,
+            "inclusion_gap": 0.25527448946453857,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05519947538882023,
+            "all_outside": 0.0028479678411190185,
+            "high_support_all_on_edge": 0.7387815907699661,
+            "high_excluded_on_edge": 0.2612184092300339,
+            "nontrivial_v": 0.941952556770061,
+            "v_inside": 0.6948079869796612,
+            "edge_q_gap": 0.9780964690234513,
+            "edge_phi_distance": 2.6694029086303197,
+            "w_inside": 0.6898372884884143,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5804688627870453,
+            0.19546932605421888,
+            0.3849995367328262
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 134416,
+            "low_candidates_tested": 416920,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 647200,
+            "all_ambiguous": 0
+          }
+        },
+        "random_hard": {
+          "covered_scenes": 4045,
+          "sufficient_scenes": 3300,
+          "unconditional_coverage": 0.987548828125,
+          "qualifying_scene_fraction": 0.8056640625,
+          "complete_pairs": 1407,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.7874656191043304,
+            "low_inside": 0.5837888528415687,
+            "inclusion_gap": 0.20831164359109278,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04604449938195303,
+            "all_outside": 0.008621755253399258,
+            "high_support_all_on_edge": 0.6675216316440049,
+            "high_excluded_on_edge": 0.33247836835599504,
+            "nontrivial_v": 0.9453337453646478,
+            "v_inside": 0.6482926452410392,
+            "edge_q_gap": 0.8232295144351918,
+            "edge_phi_distance": 2.6123461293805494,
+            "w_inside": 0.6464755871446235,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8007990449680786,
+            "low_inside": 0.5940636814815471,
+            "inclusion_gap": 0.20673536348653343,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05087121212121212,
+            "all_outside": 0.0069696969696969695,
+            "high_support_all_on_edge": 0.6616666666666666,
+            "high_excluded_on_edge": 0.3383333333333333,
+            "nontrivial_v": 0.9421590909090909,
+            "v_inside": 0.6691856060606057,
+            "edge_q_gap": 0.832777637081776,
+            "edge_phi_distance": 2.64041155357063,
+            "w_inside": 0.6658276515151521,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 3300,
+            "low_inside": 3300,
+            "inclusion_gap": 3300,
+            "high_ambiguous": 3300,
+            "low_ambiguous": 3300,
+            "all_inside": 3300,
+            "all_outside": 3300,
+            "high_support_all_on_edge": 3300,
+            "high_excluded_on_edge": 3300,
+            "nontrivial_v": 3300,
+            "v_inside": 3300,
+            "edge_q_gap": 3300,
+            "edge_phi_distance": 3300,
+            "w_inside": 3300,
+            "phi_ties": 3300
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8064650826227987,
+            "low_inside": 0.599818368540344,
+            "inclusion_gap": 0.20664671408245408,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.053082800284292825,
+            "all_outside": 0.006707533759772566,
+            "high_support_all_on_edge": 0.6662668798862829,
+            "high_excluded_on_edge": 0.33373312011371714,
+            "nontrivial_v": 0.9402096659559346,
+            "v_inside": 0.6771233120113722,
+            "edge_q_gap": 0.8348179311228529,
+            "edge_phi_distance": 2.656258763440592,
+            "w_inside": 0.672405828002843,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7987533254210608,
+            "low_inside": 0.5943192899198404,
+            "inclusion_gap": 0.20443403550122052,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.05043141271619053,
+            "all_outside": 0.006949246828231115,
+            "high_support_all_on_edge": 0.6614607666640708,
+            "high_excluded_on_edge": 0.33853923333592917,
+            "nontrivial_v": 0.9426193404555784,
+            "v_inside": 0.6685053767581162,
+            "edge_q_gap": 0.8300902918128682,
+            "edge_phi_distance": 2.642592111806009,
+            "w_inside": 0.6650181147233912,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.26888400404309526,
+            0.07351047397838857,
+            0.19537353006470656
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 134416,
+            "low_candidates_tested": 416920,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 647200,
+            "all_ambiguous": 0
+          }
+        },
+        "witness": {
+          "covered_scenes": 3292,
+          "sufficient_scenes": 2871,
+          "unconditional_coverage": 0.8037109375,
+          "qualifying_scene_fraction": 0.700927734375,
+          "complete_pairs": 1123,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8578799907312208,
+            "low_inside": 0.45911437875519534,
+            "inclusion_gap": 0.40143051262493895,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010060464039807903,
+            "all_outside": 0.0014935196435803967,
+            "high_support_all_on_edge": 0.6868942747208236,
+            "high_excluded_on_edge": 0.31310572527917596,
+            "nontrivial_v": 0.9884460163166119,
+            "v_inside": 0.5895584714748606,
+            "edge_q_gap": 0.8564073690975883,
+            "edge_phi_distance": 1.6152760541683222,
+            "w_inside": 0.5614539757275951,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8676727375434259,
+            "low_inside": 0.46717236723128575,
+            "inclusion_gap": 0.400500370312141,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0106359158083296,
+            "all_outside": 0.0005660048763497039,
+            "high_support_all_on_edge": 0.6739048945945495,
+            "high_excluded_on_edge": 0.32609510540545017,
+            "nontrivial_v": 0.9887980793153207,
+            "v_inside": 0.6087489218954741,
+            "edge_q_gap": 0.8591868043865468,
+            "edge_phi_distance": 1.6204124971469356,
+            "w_inside": 0.5748957348526327,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2871,
+            "low_inside": 2871,
+            "inclusion_gap": 2871,
+            "high_ambiguous": 2871,
+            "low_ambiguous": 2871,
+            "all_inside": 2871,
+            "all_outside": 2871,
+            "high_support_all_on_edge": 2871,
+            "high_excluded_on_edge": 2871,
+            "nontrivial_v": 2871,
+            "v_inside": 2871,
+            "edge_q_gap": 2871,
+            "edge_phi_distance": 2871,
+            "w_inside": 2871,
+            "phi_ties": 2871
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8785902379875005,
+            "low_inside": 0.47773894846695014,
+            "inclusion_gap": 0.4008512895205487,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01231554509604376,
+            "all_outside": 0.00038958147818343725,
+            "high_support_all_on_edge": 0.6847384768689309,
+            "high_excluded_on_edge": 0.315261523131069,
+            "nontrivial_v": 0.9872948734257728,
+            "v_inside": 0.6243755035406853,
+            "edge_q_gap": 0.8574453240116962,
+            "edge_phi_distance": 1.6152465123395336,
+            "w_inside": 0.5878828234321332,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8660038400554433,
+            "low_inside": 0.471280660370218,
+            "inclusion_gap": 0.3947231796852253,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01053881200171545,
+            "all_outside": 0.0004765273147672282,
+            "high_support_all_on_edge": 0.6760741310771288,
+            "high_excluded_on_edge": 0.32392586892287056,
+            "nontrivial_v": 0.9889846606835172,
+            "v_inside": 0.6089551241883887,
+            "edge_q_gap": 0.8538081786973152,
+            "edge_phi_distance": 1.633034876179569,
+            "w_inside": 0.5766045909989662,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6242377219127487,
+            0.19603916824166967,
+            0.428198553671078
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114830,
+            "low_candidates_tested": 323701,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 523820,
+            "all_ambiguous": 0
+          }
+        },
+        "hard_matched": {
+          "covered_scenes": 3292,
+          "sufficient_scenes": 2871,
+          "unconditional_coverage": 0.8037109375,
+          "qualifying_scene_fraction": 0.700927734375,
+          "complete_pairs": 1123,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8318306453895499,
+            "low_inside": 0.47576333024605466,
+            "inclusion_gap": 0.35851874571557246,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0120240988254354,
+            "all_outside": 0.001303665451599838,
+            "high_support_all_on_edge": 0.6502827923392928,
+            "high_excluded_on_edge": 0.34971720766070696,
+            "nontrivial_v": 0.9866722357229648,
+            "v_inside": 0.5901234775501939,
+            "edge_q_gap": 0.8647239972545295,
+            "edge_phi_distance": 1.6155052191206631,
+            "w_inside": 0.5696260414858532,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8412199545539389,
+            "low_inside": 0.48318734709395506,
+            "inclusion_gap": 0.3580326074599863,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01293103448275862,
+            "all_outside": 0.0004789272030651341,
+            "high_support_all_on_edge": 0.635465907017631,
+            "high_excluded_on_edge": 0.3645340929823688,
+            "nontrivial_v": 0.9865900383141762,
+            "v_inside": 0.607535784777164,
+            "edge_q_gap": 0.8678426080541901,
+            "edge_phi_distance": 1.6197410913212429,
+            "w_inside": 0.5826623169295583,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2871,
+            "low_inside": 2871,
+            "inclusion_gap": 2871,
+            "high_ambiguous": 2871,
+            "low_ambiguous": 2871,
+            "all_inside": 2871,
+            "all_outside": 2871,
+            "high_support_all_on_edge": 2871,
+            "high_excluded_on_edge": 2871,
+            "nontrivial_v": 2871,
+            "v_inside": 2871,
+            "edge_q_gap": 2871,
+            "edge_phi_distance": 2871,
+            "w_inside": 2871,
+            "phi_ties": 2871
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8528720986827063,
+            "low_inside": 0.4931830982957859,
+            "inclusion_gap": 0.35968900038692053,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015138023152270703,
+            "all_outside": 0.0004452359750667854,
+            "high_support_all_on_edge": 0.6478618072340243,
+            "high_excluded_on_edge": 0.3521381927659754,
+            "nontrivial_v": 0.9844167408726625,
+            "v_inside": 0.6225197970996053,
+            "edge_q_gap": 0.8663507580376737,
+            "edge_phi_distance": 1.6144540576581026,
+            "w_inside": 0.5952313636941866,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8383629929876374,
+            "low_inside": 0.4872059427875183,
+            "inclusion_gap": 0.35115705020011917,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012873413851385681,
+            "all_outside": 0.0004420059950171286,
+            "high_support_all_on_edge": 0.6372777227777164,
+            "high_excluded_on_edge": 0.36272227722228345,
+            "nontrivial_v": 0.9866845801535974,
+            "v_inside": 0.6077781179101146,
+            "edge_q_gap": 0.8627088451005838,
+            "edge_phi_distance": 1.632811440672896,
+            "w_inside": 0.5842731949249391,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.49857646852161025,
+            0.14290827708908085,
+            0.3556681914325288
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114830,
+            "low_candidates_tested": 323701,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 523820,
+            "all_ambiguous": 0
+          }
+        },
+        "random_matched": {
+          "covered_scenes": 3292,
+          "sufficient_scenes": 2871,
+          "unconditional_coverage": 0.8037109375,
+          "qualifying_scene_fraction": 0.700927734375,
+          "complete_pairs": 1123,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8195693082303542,
+            "low_inside": 0.4738305254210724,
+            "inclusion_gap": 0.34813927680756723,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010581206966383152,
+            "all_outside": 0.0011391251518833535,
+            "high_support_all_on_edge": 0.6313602962448648,
+            "high_excluded_on_edge": 0.3686397037551351,
+            "nontrivial_v": 0.9882796678817335,
+            "v_inside": 0.5877470274257939,
+            "edge_q_gap": 0.8560691188791595,
+            "edge_phi_distance": 1.6168580329602633,
+            "w_inside": 0.5692182166001295,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8296654188771472,
+            "low_inside": 0.48156130271793535,
+            "inclusion_gap": 0.34810411615921505,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011276558690351794,
+            "all_outside": 0.0005660048763497039,
+            "high_support_all_on_edge": 0.6162503524572489,
+            "high_excluded_on_edge": 0.38374964754275104,
+            "nontrivial_v": 0.9881574364332985,
+            "v_inside": 0.6054314284055657,
+            "edge_q_gap": 0.8588755379753821,
+            "edge_phi_distance": 1.6209793135315698,
+            "w_inside": 0.5823316912972103,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2871,
+            "low_inside": 2871,
+            "inclusion_gap": 2871,
+            "high_ambiguous": 2871,
+            "low_ambiguous": 2871,
+            "all_inside": 2871,
+            "all_outside": 2871,
+            "high_support_all_on_edge": 2871,
+            "high_excluded_on_edge": 2871,
+            "nontrivial_v": 2871,
+            "v_inside": 2871,
+            "edge_q_gap": 2871,
+            "edge_phi_distance": 2871,
+            "w_inside": 2871,
+            "phi_ties": 2871
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8416803788993237,
+            "low_inside": 0.4919303608679932,
+            "inclusion_gap": 0.34975001803133,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01307880676758682,
+            "all_outside": 0.0004452359750667854,
+            "high_support_all_on_edge": 0.6293394606284187,
+            "high_excluded_on_edge": 0.3706605393715813,
+            "nontrivial_v": 0.9864759572573464,
+            "v_inside": 0.6206129150235341,
+            "edge_q_gap": 0.8572364526394552,
+            "edge_phi_distance": 1.616839438635857,
+            "w_inside": 0.5949738953907479,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8268348163377591,
+            "low_inside": 0.4851134361289225,
+            "inclusion_gap": 0.34172138020883674,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011059648855584232,
+            "all_outside": 0.0005080546816311335,
+            "high_support_all_on_edge": 0.6188565985529789,
+            "high_excluded_on_edge": 0.3811434014470213,
+            "nontrivial_v": 0.9884322964627846,
+            "v_inside": 0.6057852238552123,
+            "edge_q_gap": 0.8534640203002453,
+            "edge_phi_distance": 1.6331414925611896,
+            "w_inside": 0.5839427262621975,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.45465844142698913,
+            0.12882310930362406,
+            0.32583533212336446
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114830,
+            "low_candidates_tested": 323701,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 523820,
+            "all_ambiguous": 0
+          }
+        },
+        "shuffled_witness_matched": {
+          "covered_scenes": 3292,
+          "sufficient_scenes": 2871,
+          "unconditional_coverage": 0.8037109375,
+          "qualifying_scene_fraction": 0.700927734375,
+          "complete_pairs": 1123,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8150624173922952,
+            "low_inside": 0.4701540035172095,
+            "inclusion_gap": 0.34733048412576,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011275530868483482,
+            "all_outside": 0.0017213446739570675,
+            "high_support_all_on_edge": 0.6253674130648613,
+            "high_excluded_on_edge": 0.3746325869351386,
+            "nontrivial_v": 0.9870031244575596,
+            "v_inside": 0.583871850228548,
+            "edge_q_gap": 0.8560533221790025,
+            "edge_phi_distance": 1.6146629672014337,
+            "w_inside": 0.5633450138864784,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8254125988131982,
+            "low_inside": 0.478467876809794,
+            "inclusion_gap": 0.34694472200340604,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.012029158580882719,
+            "all_outside": 0.0006966213862765587,
+            "high_support_all_on_edge": 0.6102494568011809,
+            "high_excluded_on_edge": 0.389750543198819,
+            "nontrivial_v": 0.9872742200328407,
+            "v_inside": 0.6021536796536788,
+            "edge_q_gap": 0.8587883670633842,
+            "edge_phi_distance": 1.6199684901507352,
+            "w_inside": 0.5769881698761017,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2871,
+            "low_inside": 2871,
+            "inclusion_gap": 2871,
+            "high_ambiguous": 2871,
+            "low_ambiguous": 2871,
+            "all_inside": 2871,
+            "all_outside": 2871,
+            "high_support_all_on_edge": 2871,
+            "high_excluded_on_edge": 2871,
+            "nontrivial_v": 2871,
+            "v_inside": 2871,
+            "edge_q_gap": 2871,
+            "edge_phi_distance": 2871,
+            "w_inside": 2871,
+            "phi_ties": 2871
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8374205306418131,
+            "low_inside": 0.4880583944308311,
+            "inclusion_gap": 0.34936213621098183,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01387387100877751,
+            "all_outside": 0.0004452359750667854,
+            "high_support_all_on_edge": 0.6222517279396175,
+            "high_excluded_on_edge": 0.3777482720603824,
+            "nontrivial_v": 0.9856808930161557,
+            "v_inside": 0.6168644256455915,
+            "edge_q_gap": 0.8571192712058703,
+            "edge_phi_distance": 1.6149747958109366,
+            "w_inside": 0.590005035406861,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.82276290658454,
+            "low_inside": 0.482237660123325,
+            "inclusion_gap": 0.3405252464612151,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011991794599425483,
+            "all_outside": 0.0006259355987908968,
+            "high_support_all_on_edge": 0.612153322891976,
+            "high_excluded_on_edge": 0.38784667710802373,
+            "nontrivial_v": 0.9873822698017838,
+            "v_inside": 0.6023467533190396,
+            "edge_q_gap": 0.853411149123532,
+            "edge_phi_distance": 1.6327793720888415,
+            "w_inside": 0.5786274314122353,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.47946571453624776,
+            0.1530546618997044,
+            0.32641105263654263
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114830,
+            "low_candidates_tested": 323701,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 523820,
+            "all_ambiguous": 0
+          }
+        },
+        "expert_matched": {
+          "covered_scenes": 3292,
+          "sufficient_scenes": 2871,
+          "unconditional_coverage": 0.8037109375,
+          "qualifying_scene_fraction": 0.700927734375,
+          "complete_pairs": 1123,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8786835902834461,
+            "low_inside": 0.4894273574729086,
+            "inclusion_gap": 0.3919254164999315,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015137707573916566,
+            "all_outside": 0.0004936208991494532,
+            "high_support_all_on_edge": 0.7241230544465659,
+            "high_excluded_on_edge": 0.2758769455534339,
+            "nontrivial_v": 0.984368671526934,
+            "v_inside": 0.6129392864375389,
+            "edge_q_gap": 0.8575826213280774,
+            "edge_phi_distance": 1.6148698042877052,
+            "w_inside": 0.5786747454145675,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8867115993598477,
+            "low_inside": 0.49820384509266086,
+            "inclusion_gap": 0.3885077542671867,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.016327063740856844,
+            "all_outside": 8.707767328456984e-05,
+            "high_support_all_on_edge": 0.7118616377237065,
+            "high_excluded_on_edge": 0.28813836227629325,
+            "nontrivial_v": 0.9835858585858586,
+            "v_inside": 0.6321304589408028,
+            "edge_q_gap": 0.8603884123662011,
+            "edge_phi_distance": 1.6155500723101768,
+            "w_inside": 0.5918041664593376,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2871,
+            "low_inside": 2871,
+            "inclusion_gap": 2871,
+            "high_ambiguous": 2871,
+            "low_ambiguous": 2871,
+            "all_inside": 2871,
+            "all_outside": 2871,
+            "high_support_all_on_edge": 2871,
+            "high_excluded_on_edge": 2871,
+            "nontrivial_v": 2871,
+            "v_inside": 2871,
+            "edge_q_gap": 2871,
+            "edge_phi_distance": 2871,
+            "w_inside": 2871,
+            "phi_ties": 2871
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8965716780498616,
+            "low_inside": 0.5080349073041794,
+            "inclusion_gap": 0.38853677074568177,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.018978183437221727,
+            "all_outside": 5.565449688334817e-05,
+            "high_support_all_on_edge": 0.7237485688843659,
+            "high_excluded_on_edge": 0.2762514311156341,
+            "nontrivial_v": 0.9809661620658949,
+            "v_inside": 0.6470811071534577,
+            "edge_q_gap": 0.858610778374547,
+            "edge_phi_distance": 1.609473318781277,
+            "w_inside": 0.6042787177203914,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8850318625888413,
+            "low_inside": 0.5021691190531832,
+            "inclusion_gap": 0.38286274353565813,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015905077449059203,
+            "all_outside": 6.85096153846154e-05,
+            "high_support_all_on_edge": 0.7137147893950672,
+            "high_excluded_on_edge": 0.28628521060493245,
+            "nontrivial_v": 0.9840264129355561,
+            "v_inside": 0.6325767143128164,
+            "edge_q_gap": 0.8550630847471868,
+            "edge_phi_distance": 1.6276682291710705,
+            "w_inside": 0.5932850034550189,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6413286856338071,
+            0.19187590606623717,
+            0.4494527795675683
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114830,
+            "low_candidates_tested": 323701,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 523820,
+            "all_ambiguous": 0
+          }
+        },
+        "centroid_matched": {
+          "covered_scenes": 3292,
+          "sufficient_scenes": 2871,
+          "unconditional_coverage": 0.8037109375,
+          "qualifying_scene_fraction": 0.700927734375,
+          "complete_pairs": 1123,
+          "all_pairs": 2048,
+          "sessions": 130,
+          "mean_available_scenes": {
+            "high_inside": 0.8816776269582309,
+            "low_inside": 0.4910903844824251,
+            "inclusion_gap": 0.39320888161794093,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.016011036857027136,
+            "all_outside": 0.00041767922235722964,
+            "high_support_all_on_edge": 0.7307046664352251,
+            "high_excluded_on_edge": 0.26929533356477453,
+            "nontrivial_v": 0.9835712839206155,
+            "v_inside": 0.614122475843314,
+            "edge_q_gap": 0.8581193790463357,
+            "edge_phi_distance": 1.6137681912613242,
+            "w_inside": 0.5803446667245268,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8905299540043522,
+            "low_inside": 0.4992618149346438,
+            "inclusion_gap": 0.3912681390697093,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.017284918146987113,
+            "all_outside": 4.353883664228492e-05,
+            "high_support_all_on_edge": 0.7198292448292446,
+            "high_excluded_on_edge": 0.2801707551707551,
+            "nontrivial_v": 0.9826715430163706,
+            "v_inside": 0.6329192582640852,
+            "edge_q_gap": 0.8609919367500645,
+            "edge_phi_distance": 1.614390842894897,
+            "w_inside": 0.5935953127332441,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 2871,
+            "low_inside": 2871,
+            "inclusion_gap": 2871,
+            "high_ambiguous": 2871,
+            "low_ambiguous": 2871,
+            "all_inside": 2871,
+            "all_outside": 2871,
+            "high_support_all_on_edge": 2871,
+            "high_excluded_on_edge": 2871,
+            "nontrivial_v": 2871,
+            "v_inside": 2871,
+            "edge_q_gap": 2871,
+            "edge_phi_distance": 2871,
+            "w_inside": 2871,
+            "phi_ties": 2871
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.9004583624115572,
+            "low_inside": 0.5094611101923116,
+            "inclusion_gap": 0.39099725221924475,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.01981300089047195,
+            "all_outside": 5.565449688334817e-05,
+            "high_support_all_on_edge": 0.7314288894542679,
+            "high_excluded_on_edge": 0.2685711105457321,
+            "nontrivial_v": 0.9801313446126447,
+            "v_inside": 0.647925783403298,
+            "edge_q_gap": 0.8592868798251085,
+            "edge_phi_distance": 1.607878614635193,
+            "w_inside": 0.6062128439977946,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8885390452230804,
+            "low_inside": 0.503199244262433,
+            "inclusion_gap": 0.38533980096064807,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.017270528078199777,
+            "all_outside": 3.0048076923076925e-05,
+            "high_support_all_on_edge": 0.7212580129013897,
+            "high_excluded_on_edge": 0.2787419870986101,
+            "nontrivial_v": 0.9826994238448772,
+            "v_inside": 0.6330661471161736,
+            "edge_q_gap": 0.8556567529605301,
+            "edge_phi_distance": 1.6268612872831743,
+            "w_inside": 0.5950974135576526,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6680254384146768,
+            0.2050001636561967,
+            0.46302527475847877
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 114830,
+            "low_candidates_tested": 323701,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 523820,
+            "all_ambiguous": 0
+          }
+        }
+      },
+      "contrasts": {
+        "hard": {
+          "high_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.006664095572468091,
+            "mean_complete_pair_delta": -0.0027954998492899226,
+            "mean_session_balanced_delta": -0.0065887500253477
+          },
+          "low_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.1515375806344754,
+            "mean_complete_pair_delta": -0.14800325482672413,
+            "mean_session_balanced_delta": -0.14896843084180197
+          },
+          "inclusion_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.1448734850620073,
+            "mean_complete_pair_delta": 0.14520775497743424,
+            "mean_session_balanced_delta": 0.14237968081645427
+          },
+          "all_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.045572722296860234,
+            "mean_complete_pair_delta": -0.048013929525505664,
+            "mean_session_balanced_delta": -0.045607402389748364
+          },
+          "nontrivial_v": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.04766258645568991,
+            "mean_complete_pair_delta": 0.0499061824195395,
+            "mean_session_balanced_delta": 0.047769155436685036
+          },
+          "edge_q_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.12608236888173685,
+            "mean_complete_pair_delta": -0.1309323124698102,
+            "mean_session_balanced_delta": -0.12843221184601278
+          },
+          "edge_phi_distance": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -1.0830712840886183,
+            "mean_complete_pair_delta": -1.103453657450323,
+            "mean_session_balanced_delta": -1.0727086995486874
+          },
+          "w_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.1285438332421091,
+            "mean_complete_pair_delta": -0.1256495674850528,
+            "mean_session_balanced_delta": -0.12653846795398194
+          },
+          "overlap_with_witness": 0.1046126287505598
+        },
+        "random_hard": {
+          "high_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0610701098772546,
+            "mean_complete_pair_delta": 0.06375835356453677,
+            "mean_session_balanced_delta": 0.06154638762160073
+          },
+          "low_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.1330048158458905,
+            "mean_complete_pair_delta": -0.1291624347218513,
+            "mean_session_balanced_delta": -0.1300998983064006
+          },
+          "inclusion_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.19407492572314508,
+            "mean_complete_pair_delta": 0.19292078828638806,
+            "mean_session_balanced_delta": 0.19164628592800131
+          },
+          "all_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.04265562024182714,
+            "mean_complete_pair_delta": -0.044952932196921515,
+            "mean_session_balanced_delta": -0.04231869606276346
+          },
+          "nontrivial_v": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.04862044086182017,
+            "mean_complete_pair_delta": 0.050685345375906375,
+            "mean_session_balanced_delta": 0.048215603725059314
+          },
+          "edge_q_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.02282909108231108,
+            "mean_complete_pair_delta": 0.02004215481207659,
+            "mean_session_balanced_delta": 0.02133588587235739
+          },
+          "edge_phi_distance": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -1.0393551028756818,
+            "mean_complete_pair_delta": -1.0592346015097194,
+            "mean_session_balanced_delta": -1.0311562645567178
+          },
+          "w_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.10250107810452638,
+            "mean_complete_pair_delta": -0.09897993257855235,
+            "mean_session_balanced_delta": -0.10078895197356524
+          },
+          "overlap_with_witness": 0.063997113997114
+        },
+        "hard_matched": {
+          "high_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.026452782989486227,
+            "mean_complete_pair_delta": 0.025718139304793355,
+            "mean_session_balanced_delta": 0.027640847067805917
+          },
+          "low_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.016014979862668758,
+            "mean_complete_pair_delta": -0.015444149828834415,
+            "mean_session_balanced_delta": -0.015925282417300204
+          },
+          "inclusion_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.042467762852154985,
+            "mean_complete_pair_delta": 0.041162289133627766,
+            "mean_session_balanced_delta": 0.04356612948510611
+          },
+          "all_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.002295118674429019,
+            "mean_complete_pair_delta": -0.002822478056226943,
+            "mean_session_balanced_delta": -0.002334601849670233
+          },
+          "nontrivial_v": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0022080410011444495,
+            "mean_complete_pair_delta": 0.0028781325531102913,
+            "mean_session_balanced_delta": 0.0023000805299201333
+          },
+          "edge_q_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.008655803667642967,
+            "mean_complete_pair_delta": -0.008905434025977293,
+            "mean_session_balanced_delta": -0.008900666403269124
+          },
+          "edge_phi_distance": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0006714058256928658,
+            "mean_complete_pair_delta": 0.0007924546814285053,
+            "mean_session_balanced_delta": 0.00022343550667351387
+          },
+          "w_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.007766582076926901,
+            "mean_complete_pair_delta": -0.007348540262053169,
+            "mean_session_balanced_delta": -0.0076686039259729446
+          },
+          "overlap_with_witness": 0.5063131313131313
+        },
+        "random_matched": {
+          "high_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.03800731866627896,
+            "mean_complete_pair_delta": 0.036909859088176095,
+            "mean_session_balanced_delta": 0.0391690237176844
+          },
+          "low_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.014388935486647433,
+            "mean_complete_pair_delta": -0.014191412401042316,
+            "mean_session_balanced_delta": -0.013832775758704247
+          },
+          "inclusion_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0523962541529264,
+            "mean_complete_pair_delta": 0.051101271489218406,
+            "mean_session_balanced_delta": 0.053001799476388646
+          },
+          "all_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.0006406428820221924,
+            "mean_complete_pair_delta": -0.0007632616715430607,
+            "mean_session_balanced_delta": -0.0005208368538687823
+          },
+          "nontrivial_v": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0006406428820221923,
+            "mean_complete_pair_delta": 0.0008189161684264088,
+            "mean_session_balanced_delta": 0.0005523642207326876
+          },
+          "edge_q_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.000311266411167008,
+            "mean_complete_pair_delta": 0.00020887137224113734,
+            "mean_session_balanced_delta": 0.0003441583970695373
+          },
+          "edge_phi_distance": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.0005668163846308521,
+            "mean_complete_pair_delta": -0.0015929262963221438,
+            "mean_session_balanced_delta": -0.00010661638162034364
+          },
+          "w_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.007435956444577132,
+            "mean_complete_pair_delta": -0.007091071958614253,
+            "mean_session_balanced_delta": -0.007338135263231043
+          },
+          "overlap_with_witness": 0.3969016934534176
+        },
+        "shuffled_witness_matched": {
+          "high_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.04226013873022755,
+            "mean_complete_pair_delta": 0.04116970734568686,
+            "mean_session_balanced_delta": 0.04324093347090317
+          },
+          "low_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.01129550957850708,
+            "mean_complete_pair_delta": -0.010319445963879442,
+            "mean_session_balanced_delta": -0.010956999753106947
+          },
+          "inclusion_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.053555648308734626,
+            "mean_complete_pair_delta": 0.051489153309566306,
+            "mean_session_balanced_delta": 0.05419793322401011
+          },
+          "all_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.0013932427725531174,
+            "mean_complete_pair_delta": -0.001558325912733749,
+            "mean_session_balanced_delta": -0.0014529825977100323
+          },
+          "nontrivial_v": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0015238592824799722,
+            "mean_complete_pair_delta": 0.001613980409617097,
+            "mean_session_balanced_delta": 0.0016023908817337008
+          },
+          "edge_q_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0003984373231620851,
+            "mean_complete_pair_delta": 0.0003260528058261498,
+            "mean_session_balanced_delta": 0.00039702957378323807
+          },
+          "edge_phi_distance": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.0004440069962013002,
+            "mean_complete_pair_delta": 0.00027171652859709326,
+            "mean_session_balanced_delta": 0.0002555040907274421
+          },
+          "w_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.002092435023469503,
+            "mean_complete_pair_delta": -0.0021222119747275545,
+            "mean_session_balanced_delta": -0.0020228404132691196
+          },
+          "overlap_with_witness": 0.5746765686420858
+        },
+        "expert_matched": {
+          "high_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.0190388618164219,
+            "mean_complete_pair_delta": -0.017981440062361704,
+            "mean_session_balanced_delta": -0.019028022533398085
+          },
+          "low_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.03103147786137492,
+            "mean_complete_pair_delta": -0.030295958837227587,
+            "mean_session_balanced_delta": -0.030888458682965237
+          },
+          "inclusion_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.01199261604495302,
+            "mean_complete_pair_delta": 0.012314518774865882,
+            "mean_session_balanced_delta": 0.01186043614956715
+          },
+          "all_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.0056911479325272435,
+            "mean_complete_pair_delta": -0.006662638341177968,
+            "mean_session_balanced_delta": -0.005366265447343754
+          },
+          "nontrivial_v": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.005212220729462109,
+            "mean_complete_pair_delta": 0.006328711359877878,
+            "mean_session_balanced_delta": 0.004958247747961141
+          },
+          "edge_q_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.001201607979655303,
+            "mean_complete_pair_delta": -0.0011654543628503166,
+            "mean_session_balanced_delta": -0.0012549060498717043
+          },
+          "edge_phi_distance": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.004862424836761955,
+            "mean_complete_pair_delta": 0.005773193558257127,
+            "mean_session_balanced_delta": 0.005366647008499253
+          },
+          "w_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.016908431606707464,
+            "mean_complete_pair_delta": -0.016395894288258488,
+            "mean_session_balanced_delta": -0.016680412456052233
+          },
+          "overlap_with_witness": 0.43919739264566854
+        },
+        "centroid_matched": {
+          "high_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.02285721646092597,
+            "mean_complete_pair_delta": -0.0218681244240572,
+            "mean_session_balanced_delta": -0.022535205167637448
+          },
+          "low_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.03208944770335719,
+            "mean_complete_pair_delta": -0.031722161725360694,
+            "mean_session_balanced_delta": -0.03191858389221473
+          },
+          "inclusion_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.00923223124243122,
+            "mean_complete_pair_delta": 0.009854037301303496,
+            "mean_session_balanced_delta": 0.009383378724577281
+          },
+          "all_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.006649002338657511,
+            "mean_complete_pair_delta": -0.00749745579442819,
+            "mean_session_balanced_delta": -0.006731716076484327
+          },
+          "nontrivial_v": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.006126536298950092,
+            "mean_complete_pair_delta": 0.007163528813128101,
+            "mean_session_balanced_delta": 0.006285236838640175
+          },
+          "edge_q_gap": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.0018051323635178314,
+            "mean_complete_pair_delta": -0.001841555813411595,
+            "mean_session_balanced_delta": -0.0018485742632146137
+          },
+          "edge_phi_distance": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": 0.006021654252037684,
+            "mean_complete_pair_delta": 0.007367897704341431,
+            "mean_session_balanced_delta": 0.006173588896394699
+          },
+          "w_inside": {
+            "scenes": 2871,
+            "complete_pairs": 1123,
+            "sessions": 130,
+            "mean_scene_delta": -0.018699577880612356,
+            "mean_complete_pair_delta": -0.0183300205656617,
+            "mean_session_balanced_delta": -0.01849282255868653
+          },
+          "overlap_with_witness": 0.4728155943673185
+        }
+      },
+      "mean_matched_edge_count": 7.9690003483106935,
+      "full_budget_matched_scenes": 2838,
+      "nearest_action": {
+        "w_high_centroid": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.769141895801581,
+          "mean_v_oracle_regret": 0.18136671720139763,
+          "v_high_fraction": 0.69091796875,
+          "conditional_sufficient_w_and_v_q": 0.8765190126782878,
+          "distance_mean": 0.35245385243791444
+        },
+        "w_high_medoid": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.7480664790248266,
+          "mean_v_oracle_regret": 0.20244213397815203,
+          "v_high_fraction": 0.66064453125,
+          "conditional_sufficient_w_and_v_q": 0.8483360813622384,
+          "distance_mean": 0.36479206831571
+        },
+        "train_expert": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.7540630526573727,
+          "mean_v_oracle_regret": 0.1964455603456059,
+          "v_high_fraction": 0.575927734375,
+          "conditional_sufficient_w_and_v_q": 0.8426634223467263,
+          "distance_mean": 0.3014831343174574
+        },
+        "random": {
+          "scenes": 4096,
+          "mean_native_or_proxy_q": 0.35487265538541585,
+          "mean_v_oracle_regret": 0.5956359576175627,
+          "v_high_fraction": 0.2119140625,
+          "conditional_sufficient_w_and_v_q": 0.427071128418358,
+          "distance_mean": null
+        },
+        "distinct_centroid_medoid_choice_fraction": 0.366455078125
+      },
+      "v_oracle_mean": 0.9505086130029786
+    }
+  },
+  "prepared_sha256": "1cf0f8544571ef986fc88f3ab04a2bb1fa475f584c0fc2cc8cd1feedf2f3e671",
+  "rows_sha256": "134ef2961f4aaf44579c5bc46a835ab27ce9113e050d9f23a3591bf5d1db2356",
+  "elapsed_s": 11.330294878000132
+}

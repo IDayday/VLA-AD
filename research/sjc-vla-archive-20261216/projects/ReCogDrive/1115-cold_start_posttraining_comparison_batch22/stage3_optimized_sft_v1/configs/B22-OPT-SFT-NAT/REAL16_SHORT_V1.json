@@ -1,0 +1,52 @@
+{
+  "group": "B22-OPT-SFT-NAT",
+  "trial": "REAL16_SHORT_V1",
+  "kind": "SFT",
+  "sampling": "NAT",
+  "seed": 20261027,
+  "global_batch": 64,
+  "microbatch": 1,
+  "updates_per_epoch": 1341,
+  "initial_lr": 3e-06,
+  "schedule_updates": 83142,
+  "target_updates": 91188,
+  "checkpoints": [],
+  "optimizer": "AdamW",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "reference_BC_coefficient": 0.1,
+  "native_candidates": 8,
+  "reward_processes_per_rank": 0,
+  "public_original_initialization": {
+    "path": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/manifests/ORIGINAL_MODELS_V1.json",
+    "sha256": "3ee4a9badb1f42157b7c2d82d7b3c8384c70341c1ef8a93209510a8a07ae19d1"
+  },
+  "actual_nominal_epoch_scenes": 85813,
+  "valid_tail_not_counted_as_exposure": true,
+  "search_only": false,
+  "no_historical_head_weights": true,
+  "CPU_candidate_parallel_execution_v2": true,
+  "formal_initialization": "original public IL; pilot optimizer and weights forbidden",
+  "post_prefix_schedule": [
+    {
+      "epochs": 3,
+      "initial_LR_multiple": 0.03
+    },
+    {
+      "epochs": 3,
+      "initial_LR_multiple": 0.01
+    }
+  ],
+  "more_epochs_if_full_TUNE_improves": true,
+  "no_hard_stop_at_target": true,
+  "source_group": "B22-SFT-NAT",
+  "engineering_batch_optimization": true,
+  "scientific_configuration_source": {
+    "path": "/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/configs/B22-SFT-NAT/FORMAL_V1.json",
+    "sha256": "488f73c2f8f9eae337e49a37ef1310affdadcfe3dba01b2ac801d78c640517a3"
+  }
+}

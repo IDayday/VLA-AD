@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\icmltitlerunning{Retiming Reinforced Driving Policies}
+\begin{document}
+\twocolumn[
+\icmltitle{When Does Retiming Improve Reinforced Vision-Language-Action Driving Policies?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.org}
+\icmlkeywords{Application-driven, driving policies, reinforcement learning, trajectory optimization}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\input{sections/intro}
+\input{sections/factor}
+\input{sections/experiments}
+\input{sections/filter}
+\input{sections/transfer}
+\input{sections/related}
+\input{sections/discussion}
+\clearpage
+\noindent\textbf{Submission contribution type.} Application-driven.
+\section*{Impact Statement}
+The experiments concern benchmark scores of research driving models. Our interventions can change when a vehicle enters a conflict region even when every waypoint lies on an existing path. A reduction in a comfort penalty has to be assessed alongside collisions, driving-area compliance and route completion. Simulated outcomes provide evidence about these evaluation protocols and do not establish real-world safety. Access to underlying driving logs, images and checkpoints remains subject to their respective licenses.
+\section*{AI Disclosure Statement}
+A human specified the driving research objective and provided access to existing models, data and compute. Codex and GPT-family agents developed and executed the research workflow, including literature search, deriving the hypotheses and interventions, designing and implementing experiments, monitoring compute, analyzing results, making figures, drafting the manuscript, and providing internal manuscript critiques. Checks included matching archived native scores against new evaluations, testing operator identities, reading original papers and scorer implementations, reconciling independent aggregation paths, and checking results against scene-level receipts. Internal model critiques are separate from conference peer review. Model judgments do not serve as labels or outcomes in the experiments.
+\bibliography{references,formal}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\input{sections/appendix}
+\end{document}

@@ -1,0 +1,395 @@
+{
+  "candidate": "local-same-epsilon-ungated",
+  "unit": "absolute HD (0--1)",
+  "control": "corrected_heading_v1",
+  "quantity": "exact descriptive factorization of the observed score change",
+  "native_ledgers": {
+    "local-same-epsilon-ungated": "194776a1e3de26784ab890e3bf673fcfe6fbcad13cdd674bfb60cdb55b52b6e0",
+    "expert": "841eeac8b8439703a57fbd506bd02ac4a23dca06c99dae751d0e2edf9a5b4943",
+    "compact-nominee": "1c67cb41db1a627e495d2a8408b30cc23459afe85ccffbbacacd0209a10897fa",
+    "local-nominee": "e566a065eeb0e348364b64ed170071ec10fe26c2bd5eac14e83921e897d9cd9e"
+  },
+  "candidate_minus_reference": {
+    "expert": {
+      "all": {
+        "episodes": 436,
+        "reconstructions": 81,
+        "observed": {
+          "value": -0.06726539477116841,
+          "reconstruction_ci95": [
+            -0.10179132625131536,
+            -0.03130628437272459
+          ]
+        },
+        "quality": {
+          "value": -0.012276386883786045,
+          "reconstruction_ci95": [
+            -0.0262996717245401,
+            0.0028108569640429328
+          ]
+        },
+        "route": {
+          "value": -0.0549890078873824,
+          "reconstruction_ci95": [
+            -0.08282383851049577,
+            -0.027740397961822726
+          ]
+        }
+      },
+      "kitti360": {
+        "episodes": 113,
+        "reconstructions": 26,
+        "observed": {
+          "value": -0.029300720144121262,
+          "reconstruction_ci95": [
+            -0.08727224840981129,
+            0.028515843176884124
+          ]
+        },
+        "quality": {
+          "value": 0.028111911041723392,
+          "reconstruction_ci95": [
+            0.008841559364443958,
+            0.04928944354347085
+          ]
+        },
+        "route": {
+          "value": -0.05741263118584463,
+          "reconstruction_ci95": [
+            -0.10218235187366617,
+            -0.015367956490695507
+          ]
+        }
+      },
+      "nuscenes": {
+        "episodes": 88,
+        "reconstructions": 18,
+        "observed": {
+          "value": 0.0009074667076723695,
+          "reconstruction_ci95": [
+            -0.10103962882868153,
+            0.10460098847355526
+          ]
+        },
+        "quality": {
+          "value": 0.026509763522520324,
+          "reconstruction_ci95": [
+            -0.0011778566052870368,
+            0.057158871728626465
+          ]
+        },
+        "route": {
+          "value": -0.02560229681484794,
+          "reconstruction_ci95": [
+            -0.11220084708499346,
+            0.05971125673781047
+          ]
+        }
+      },
+      "pandaset": {
+        "episodes": 127,
+        "reconstructions": 15,
+        "observed": {
+          "value": -0.10241360466089096,
+          "reconstruction_ci95": [
+            -0.13524503756774647,
+            -0.07083406398266183
+          ]
+        },
+        "quality": {
+          "value": -0.0593646711046322,
+          "reconstruction_ci95": [
+            -0.0720396674619993,
+            -0.046962842945033424
+          ]
+        },
+        "route": {
+          "value": -0.04304893355625875,
+          "reconstruction_ci95": [
+            -0.07024461040752139,
+            -0.016334796146665574
+          ]
+        }
+      },
+      "waymo": {
+        "episodes": 108,
+        "reconstructions": 22,
+        "observed": {
+          "value": -0.12120425946560881,
+          "reconstruction_ci95": [
+            -0.19693038538566382,
+            -0.05246781689813887
+          ]
+        },
+        "quality": {
+          "value": -0.03076570915499028,
+          "reconstruction_ci95": [
+            -0.05969050983713606,
+            -0.002772755143665694
+          ]
+        },
+        "route": {
+          "value": -0.09043855031061854,
+          "reconstruction_ci95": [
+            -0.15059179071396486,
+            -0.03618052475771669
+          ]
+        }
+      }
+    },
+    "compact-nominee": {
+      "all": {
+        "episodes": 436,
+        "reconstructions": 81,
+        "observed": {
+          "value": 0.017026616632041757,
+          "reconstruction_ci95": [
+            -0.0033201321588906146,
+            0.03691520994945652
+          ]
+        },
+        "quality": {
+          "value": 0.009430153501582689,
+          "reconstruction_ci95": [
+            0.00027935120408979585,
+            0.018915002180837828
+          ]
+        },
+        "route": {
+          "value": 0.007596463130459091,
+          "reconstruction_ci95": [
+            -0.009344154246060964,
+            0.02243381629884587
+          ]
+        }
+      },
+      "kitti360": {
+        "episodes": 113,
+        "reconstructions": 26,
+        "observed": {
+          "value": 0.040611095559908134,
+          "reconstruction_ci95": [
+            0.014884193688325244,
+            0.06818569759989548
+          ]
+        },
+        "quality": {
+          "value": 0.016910380839643652,
+          "reconstruction_ci95": [
+            0.007196430554553254,
+            0.02706589568255833
+          ]
+        },
+        "route": {
+          "value": 0.023700714720264502,
+          "reconstruction_ci95": [
+            0.0035903263318499594,
+            0.04594436555814676
+          ]
+        }
+      },
+      "nuscenes": {
+        "episodes": 88,
+        "reconstructions": 18,
+        "observed": {
+          "value": 0.011223688014919068,
+          "reconstruction_ci95": [
+            -0.04508926708341224,
+            0.06180092440007337
+          ]
+        },
+        "quality": {
+          "value": 0.007965829754463421,
+          "reconstruction_ci95": [
+            -0.013233258703205346,
+            0.030019971965434416
+          ]
+        },
+        "route": {
+          "value": 0.0032578582604556507,
+          "reconstruction_ci95": [
+            -0.043545556760318606,
+            0.042746132046152845
+          ]
+        }
+      },
+      "pandaset": {
+        "episodes": 127,
+        "reconstructions": 15,
+        "observed": {
+          "value": 0.00816852963210273,
+          "reconstruction_ci95": [
+            -0.013619195294906372,
+            0.030265264083296085
+          ]
+        },
+        "quality": {
+          "value": -0.005253277610320368,
+          "reconstruction_ci95": [
+            -0.0213056674633482,
+            0.009583335817627577
+          ]
+        },
+        "route": {
+          "value": 0.013421807242423088,
+          "reconstruction_ci95": [
+            0.0019222211844554073,
+            0.02693578082215935
+          ]
+        }
+      },
+      "waymo": {
+        "episodes": 108,
+        "reconstructions": 22,
+        "observed": {
+          "value": 0.007495030043617291,
+          "reconstruction_ci95": [
+            -0.05176677853446441,
+            0.061701171631152546
+          ]
+        },
+        "quality": {
+          "value": 0.020063399351187252,
+          "reconstruction_ci95": [
+            0.000635808293570308,
+            0.04510023399333047
+          ]
+        },
+        "route": {
+          "value": -0.012568369307569984,
+          "reconstruction_ci95": [
+            -0.06526978386015096,
+            0.024862227620794004
+          ]
+        }
+      }
+    },
+    "local-nominee": {
+      "all": {
+        "episodes": 436,
+        "reconstructions": 81,
+        "observed": {
+          "value": 0.04489410083886843,
+          "reconstruction_ci95": [
+            0.02334825861876477,
+            0.06787414166338236
+          ]
+        },
+        "quality": {
+          "value": 0.014231768123174284,
+          "reconstruction_ci95": [
+            0.006571622148110014,
+            0.023201754458256448
+          ]
+        },
+        "route": {
+          "value": 0.03066233271569414,
+          "reconstruction_ci95": [
+            0.01303405927590947,
+            0.049771407913931615
+          ]
+        }
+      },
+      "kitti360": {
+        "episodes": 113,
+        "reconstructions": 26,
+        "observed": {
+          "value": 0.09354361592255814,
+          "reconstruction_ci95": [
+            0.030621821086671767,
+            0.15796610114626997
+          ]
+        },
+        "quality": {
+          "value": 0.017202823971622025,
+          "reconstruction_ci95": [
+            0.0008167802463424147,
+            0.037554301468239584
+          ]
+        },
+        "route": {
+          "value": 0.0763407919509362,
+          "reconstruction_ci95": [
+            0.022347575079519226,
+            0.1323345290872206
+          ]
+        }
+      },
+      "nuscenes": {
+        "episodes": 88,
+        "reconstructions": 18,
+        "observed": {
+          "value": 0.027623699755620897,
+          "reconstruction_ci95": [
+            -0.033040437416374954,
+            0.08605274509349273
+          ]
+        },
+        "quality": {
+          "value": 0.015910810584946908,
+          "reconstruction_ci95": [
+            -0.010013023108439639,
+            0.04901699028171848
+          ]
+        },
+        "route": {
+          "value": 0.011712889170673991,
+          "reconstruction_ci95": [
+            -0.03020476781322735,
+            0.05186318988735325
+          ]
+        }
+      },
+      "pandaset": {
+        "episodes": 127,
+        "reconstructions": 15,
+        "observed": {
+          "value": 0.030080468917823636,
+          "reconstruction_ci95": [
+            0.013198719488407739,
+            0.04843682868254757
+          ]
+        },
+        "quality": {
+          "value": 0.01565755104892821,
+          "reconstruction_ci95": [
+            0.00881078902360659,
+            0.02310448429143225
+          ]
+        },
+        "route": {
+          "value": 0.014422917868895421,
+          "reconstruction_ci95": [
+            0.0014538589546360789,
+            0.028937119082484416
+          ]
+        }
+      },
+      "waymo": {
+        "episodes": 108,
+        "reconstructions": 22,
+        "observed": {
+          "value": 0.025484205883697444,
+          "reconstruction_ci95": [
+            0.006306025291251511,
+            0.04971340019629035
+          ]
+        },
+        "quality": {
+          "value": 0.008078439613161964,
+          "reconstruction_ci95": [
+            -0.0007461154584041675,
+            0.018359448485231068
+          ]
+        },
+        "route": {
+          "value": 0.017405766270535483,
+          "reconstruction_ci95": [
+            0.0019091316055638635,
+            0.036883619696585906
+          ]
+        }
+      }
+    }
+  }
+}

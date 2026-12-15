@@ -1,0 +1,21 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S227",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S227/formal/segment05/weights.pt",
+    "sha256": "181757d5682d45b496b484b7ad577f1a6a46129b980d1db3bd5c15ab0ad288ee"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S227/REVIEW_s05.json",
+    "sha256": "7e9d3803fe2174d302ae014843c133c6ccd5ee50aa2cca73b1f6359cce41e793"
+  },
+  "decision_basis": "Last3 fullTUNE91.5768046->91.5949382->91.6072237 rise continuously by0.0304191; predeclared finite4023update continuation, no TEST used.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "time": "2026-11-11T05:53:19.823572+00:00"
+}

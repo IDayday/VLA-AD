@@ -1,0 +1,223 @@
+{
+  "status": "accepted",
+  "cohort": "NAVTEST, 4 seconds, single-stage NAVSIM v2 tracker",
+  "family": "qwen",
+  "source": {
+    "results/projection/clock-v2-test": "452b542a7c8e3e7adf43115b519869457aa7e5553ef1c6a1ac3d3a4f1e9d1f23",
+    "results/projection/projection-v2-test": "29deb5d5a7dcf6d95b83eda8282e902e22f2ceb87db16acd6dd3c51724c9c219"
+  },
+  "n": 12146,
+  "groups": {
+    "all": {
+      "n": 12146,
+      "percentiles_m": {
+        "anchored_submitted_max_m": {
+          "median": 0.005489624565436422,
+          "p95": 0.06260601469170905
+        },
+        "anchored_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "anchored_tracked_max_m": {
+          "median": 0.057373694613298984,
+          "p95": 0.1752311792020901
+        },
+        "anchored_tracked_endpoint_m": {
+          "median": 0.056755437257642524,
+          "p95": 0.17501134886994205
+        },
+        "rlsmooth_submitted_max_m": {
+          "median": 0.0689792857988688,
+          "p95": 0.21601293955120804
+        },
+        "rlsmooth_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 1.214306433183765e-17
+        },
+        "rlsmooth_tracked_max_m": {
+          "median": 0.10657557044926229,
+          "p95": 0.4220846045613923
+        },
+        "rlsmooth_tracked_endpoint_m": {
+          "median": 0.07914831353825194,
+          "p95": 0.2831698569784168
+        },
+        "free_clock_submitted_max_m": {
+          "median": 0.004886905244398529,
+          "p95": 0.05129286341243179
+        },
+        "free_clock_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "free_clock_tracked_max_m": {
+          "median": 0.11266023292660511,
+          "p95": 0.2061030109226991
+        },
+        "free_clock_tracked_endpoint_m": {
+          "median": 0.11246308154722953,
+          "p95": 0.20610301092269911
+        },
+        "free_rl_submitted_max_m": {
+          "median": 0.02284586812157982,
+          "p95": 0.16847159299033182
+        },
+        "free_rl_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "free_rl_tracked_max_m": {
+          "median": 0.11176214455081293,
+          "p95": 0.20291359590247193
+        },
+        "free_rl_tracked_endpoint_m": {
+          "median": 0.10974687214333108,
+          "p95": 0.2018876278284193
+        },
+        "low_submitted_max_m": {
+          "median": 0.030570076937261957,
+          "p95": 0.17021693825517945
+        },
+        "low_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "low_tracked_max_m": {
+          "median": 0.08922887363206336,
+          "p95": 0.3759198004783867
+        },
+        "low_tracked_endpoint_m": {
+          "median": 0.06806162804638302,
+          "p95": 0.18299953604391328
+        }
+      },
+      "fraction_anchored_nearer_than_rlsmooth": {
+        "submitted": 0.9892968878643175,
+        "tracked": 0.8825950930347439
+      },
+      "zero_length_native": {
+        "submitted": 0,
+        "tracked": 0
+      }
+    },
+    "turning": {
+      "n": 1081,
+      "percentiles_m": {
+        "anchored_submitted_max_m": {
+          "median": 0.04667483075084416,
+          "p95": 0.09130359132347585
+        },
+        "anchored_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "anchored_tracked_max_m": {
+          "median": 0.060528352991046044,
+          "p95": 0.12171276152033039
+        },
+        "anchored_tracked_endpoint_m": {
+          "median": 0.05918328244727945,
+          "p95": 0.11989535306424838
+        },
+        "rlsmooth_submitted_max_m": {
+          "median": 0.15843041412342848,
+          "p95": 0.30444373462480584
+        },
+        "rlsmooth_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "rlsmooth_tracked_max_m": {
+          "median": 0.3513076101613722,
+          "p95": 0.6038828551391098
+        },
+        "rlsmooth_tracked_endpoint_m": {
+          "median": 0.22406534611493864,
+          "p95": 0.48745789418434543
+        },
+        "free_clock_submitted_max_m": {
+          "median": 0.03732412945944593,
+          "p95": 0.0657713449168507
+        },
+        "free_clock_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "free_clock_tracked_max_m": {
+          "median": 0.15599742128385216,
+          "p95": 0.22657653476173834
+        },
+        "free_clock_tracked_endpoint_m": {
+          "median": 0.15592190385658666,
+          "p95": 0.22657653476173834
+        },
+        "free_rl_submitted_max_m": {
+          "median": 0.10592742564039334,
+          "p95": 0.21801956607482675
+        },
+        "free_rl_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "free_rl_tracked_max_m": {
+          "median": 0.16224657630939496,
+          "p95": 0.23687840256214104
+        },
+        "free_rl_tracked_endpoint_m": {
+          "median": 0.15262676579123632,
+          "p95": 0.23522758004356892
+        },
+        "low_submitted_max_m": {
+          "median": 0.15621368494481055,
+          "p95": 0.2759579502750149
+        },
+        "low_submitted_endpoint_m": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "low_tracked_max_m": {
+          "median": 0.34587423536327905,
+          "p95": 0.5038554810920104
+        },
+        "low_tracked_endpoint_m": {
+          "median": 0.1474660452459718,
+          "p95": 0.3322393616246119
+        }
+      },
+      "fraction_anchored_nearer_than_rlsmooth": {
+        "submitted": 0.9990749306197965,
+        "tracked": 0.9870490286771508
+      },
+      "zero_length_native": {
+        "submitted": 0,
+        "tracked": 0
+      }
+    }
+  },
+  "definition": "Maximum Euclidean distance at the same normalized cumulative arc fraction. Include origin for submission and shared initial state for tracking. Convert tracked XY to a common origin without rotating either path, which leaves Euclidean distance unchanged. The difference vector is affine between the union of normalized knots and its norm is convex, so testing the union gives the exact maximum for the polylines, up to floating point. Repeated knots are removed and a zero-length curve is treated as constant. Forward correspondence and the executed range matter.",
+  "turn_filter": "Input-only native RL submitted length in [15,45] m and abs(terminal heading) > pi/4.",
+  "arm_definitions": {
+    "anchored": "measured-speed cubic clock along native RL lookup curve",
+    "rlsmooth": "direct whole-pose cubic with observed initial twist",
+    "free_clock": "free-initial-speed cubic clock along native RL lookup curve",
+    "free_rl": "direct whole-pose cubic with free initial twist",
+    "low": "projected two-head residual"
+  },
+  "sources_sha256": {
+    "src/path_preservation.py": "f0cf337577337b3e6ac4f6129921198d90524cdd68a28b90e800e78849e0fd74"
+  },
+  "elapsed_seconds": 9.3878102650051,
+  "cross_run_tracker_parity": {
+    "pointwise_maximum": {
+      "bb_cross_run_xy_max_abs_m": 0.0,
+      "bb_cross_run_non_xy_max_abs": 5.551115123125783e-16,
+      "low_cross_run_xy_max_abs_m": 0.0,
+      "low_cross_run_non_xy_max_abs": 1.1102230246251565e-15
+    },
+    "strict_identity": "submitted plans and initial tracker state",
+    "atol": 5e-08
+  },
+  "scene_table": "qwen-scenes.csv.gz",
+  "scene_table_sha256": "dc0c747ec5728de2406441d38598ccfb13b31ea2ea51a90b2251e6c7234ee599"
+}

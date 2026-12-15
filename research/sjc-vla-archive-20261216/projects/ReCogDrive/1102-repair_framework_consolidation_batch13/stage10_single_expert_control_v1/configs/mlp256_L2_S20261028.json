@@ -1,0 +1,46 @@
+{
+  "name": "K1_NATIVE_mlp256_L2_S20261028",
+  "base_family": "FRONT_CONTROL",
+  "K": 1,
+  "course": "DIRECT3",
+  "seed": 20261028,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 1e-05,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 2.0,
+  "view": "current front only",
+  "no_CEM": true,
+  "no_synthetic": true,
+  "workflow_root": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/workflow",
+  "driver_conditions": "/mnt/workspace/ReCogDrive/1031-latent_selection_bottleneck_batch10/shared_assets/driver_z/COMPLETE.json",
+  "native_head_source": "/mnt/workspace/ReCogDrive/1031-latent_selection_bottleneck_batch10/shared_assets/driver_head/COMPLETE.json",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/libraries/mlp256_L2/COMPLETE.json",
+  "delta_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/libraries/mlp256_L2/DELTA.npy",
+  "trajectory_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/libraries/mlp256_L2/TRAJECTORIES.npy",
+  "components_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/libraries/mlp256_L2/COMPONENTS.npy",
+  "delta_multiplier": 1.0,
+  "initialization": "original RL native G and zero noise adapter; original native DrivoR FH, independently reset",
+  "library": "mlp256_L2",
+  "own_true_feedback": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/libraries/mlp256_L2/COMPLETE.json",
+    "sha256": "c57e5f29d52555169f29e77dce58b75d7493229a501dbb59a1c60c3beb708acb"
+  },
+  "template": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/WORKFLOW_SPEC.json",
+    "sha256": "f684bee4361798f1ab176dbf51f21f74c72ae270fb4fa93b365c665522460d09"
+  },
+  "same_training_budget_and_validation_rule": true,
+  "teacher_count": 32768,
+  "K1_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/PLAN.md",
+    "sha256": "80cfd230c81de03f8285e287175c158a4a321209621639ed242a276f346cb701"
+  },
+  "source_native_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/SOURCE_ACCEPTANCE.json",
+    "sha256": "cfd8e76199b2dbbd4c7b6828209b51f046316c50df416c9e743fdd869ba0e3c0"
+  }
+}

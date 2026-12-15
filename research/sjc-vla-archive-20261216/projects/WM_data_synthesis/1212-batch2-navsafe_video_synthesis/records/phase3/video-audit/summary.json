@@ -1,0 +1,416 @@
+{
+  "scope": "spot check only, no automatic training approval",
+  "population": {
+    "NO_ALERT": 2962,
+    "HOLD_other": 360,
+    "REVIEW_gain_only": 221,
+    "REVIEW_other": 288,
+    "ASSEMBLY_REJECT": 8,
+    "HOLD_barrier_cone": 161,
+    "REVIEW_barrier_cone": 74
+  },
+  "ratings": {
+    "无告警": {
+      "ISOLATE": 3,
+      "RETAIN": 11,
+      "CHECK": 2
+    },
+    "识别不确定": {
+      "RETAIN": 8,
+      "CHECK": 5,
+      "ISOLATE": 3
+    },
+    "强告警": {
+      "CHECK": 6,
+      "ISOLATE": 8,
+      "RETAIN": 2
+    },
+    "补查的无告警样本": {
+      "CHECK": 4,
+      "RETAIN": 3,
+      "ISOLATE": 1
+    }
+  },
+  "breakdown": {
+    "无告警": {
+      "ISOLATE": 3,
+      "RETAIN": 11,
+      "CHECK": 2
+    },
+    "各目标首选类别都对，至少一个分数未提高": {
+      "RETAIN": 3,
+      "CHECK": 3
+    },
+    "识别不确定，仅护栏与锥桶错分": {
+      "RETAIN": 2,
+      "ISOLATE": 1
+    },
+    "强告警，仅护栏与锥桶错分": {
+      "CHECK": 3,
+      "ISOLATE": 1,
+      "RETAIN": 2
+    },
+    "其余识别不确定": {
+      "RETAIN": 3,
+      "CHECK": 2,
+      "ISOLATE": 2
+    },
+    "其余强告警": {
+      "CHECK": 3,
+      "ISOLATE": 7
+    }
+  },
+  "categories": {
+    "I-3": {
+      "NO_ALERT": 341,
+      "rejected": 0,
+      "HOLD": 33,
+      "REVIEW": 51
+    },
+    "C-2": {
+      "NO_ALERT": 112,
+      "rejected": 0,
+      "REVIEW": 10,
+      "HOLD": 1
+    },
+    "V-2": {
+      "NO_ALERT": 98,
+      "rejected": 0,
+      "HOLD": 8,
+      "REVIEW": 15
+    },
+    "R-3": {
+      "HOLD": 84,
+      "rejected": 0,
+      "NO_ALERT": 176,
+      "REVIEW": 40
+    },
+    "R-2": {
+      "REVIEW": 26,
+      "rejected": 0,
+      "NO_ALERT": 246,
+      "HOLD": 25
+    },
+    "R-4": {
+      "NO_ALERT": 187,
+      "rejected": 0,
+      "REVIEW": 58,
+      "HOLD": 52
+    },
+    "V-10": {
+      "NO_ALERT": 110,
+      "rejected": 2,
+      "REVIEW": 6,
+      "HOLD": 1
+    },
+    "C-7": {
+      "NO_ALERT": 128,
+      "rejected": 0,
+      "HOLD": 18,
+      "REVIEW": 18
+    },
+    "V-1": {
+      "NO_ALERT": 252,
+      "rejected": 0,
+      "REVIEW": 28,
+      "HOLD": 4
+    },
+    "C-5": {
+      "NO_ALERT": 160,
+      "rejected": 1,
+      "REVIEW": 17,
+      "HOLD": 3
+    },
+    "V-8": {
+      "NO_ALERT": 109,
+      "rejected": 0,
+      "HOLD": 2,
+      "REVIEW": 1
+    },
+    "R-1": {
+      "NO_ALERT": 265,
+      "rejected": 0,
+      "REVIEW": 36,
+      "HOLD": 20
+    },
+    "C-4": {
+      "NO_ALERT": 104,
+      "rejected": 1,
+      "REVIEW": 14
+    },
+    "C-8": {
+      "NO_ALERT": 29,
+      "rejected": 0,
+      "HOLD": 1,
+      "REVIEW": 3
+    },
+    "I-2": {
+      "HOLD": 228,
+      "rejected": 0,
+      "REVIEW": 122,
+      "NO_ALERT": 35
+    },
+    "C-3": {
+      "NO_ALERT": 115,
+      "rejected": 0,
+      "REVIEW": 4,
+      "HOLD": 1
+    },
+    "V-6": {
+      "NO_ALERT": 121,
+      "rejected": 0,
+      "HOLD": 2,
+      "REVIEW": 1
+    },
+    "V-9": {
+      "REVIEW": 7,
+      "rejected": 0,
+      "NO_ALERT": 97,
+      "HOLD": 2
+    },
+    "I-1": {
+      "REVIEW": 119,
+      "rejected": 4,
+      "HOLD": 34,
+      "NO_ALERT": 110
+    },
+    "C-1": {
+      "NO_ALERT": 114,
+      "rejected": 0,
+      "REVIEW": 9,
+      "HOLD": 2
+    },
+    "V-3": {
+      "NO_ALERT": 58,
+      "rejected": 0,
+      "REVIEW": 1
+    }
+  },
+  "rider_probe": [
+    {
+      "sample_id": "R-2-fc5e206b6ca8546e",
+      "shard": "shard-00",
+      "variant": "bike",
+      "frame_delta": [
+        -0.7285079956054688,
+        -0.7406158447265625,
+        0.4734649658203125,
+        1.0303020477294922
+      ],
+      "front_votes": 2,
+      "number": "D01",
+      "direction": "FRONT",
+      "observation": "可见正脸、胸前和车把，末两帧尤其明显。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-eefad70e5f345673",
+      "shard": "shard-01",
+      "variant": "bike",
+      "frame_delta": [
+        -0.09977149963378906,
+        -0.2920970916748047,
+        -0.6289176940917969,
+        0.3499603271484375
+      ],
+      "front_votes": 1,
+      "number": "D02",
+      "direction": "BACK",
+      "observation": "骑手背部及座垫后端连续可辨。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-e4ab7dcc92565389",
+      "shard": "shard-01",
+      "variant": "bike",
+      "frame_delta": [
+        0.2530345916748047,
+        0.9882888793945312,
+        0.8548812866210938,
+        1.2611465454101562
+      ],
+      "front_votes": 4,
+      "number": "D03",
+      "direction": "FRONT",
+      "observation": "骑手面朝镜头，双手握把和前轮位于身前。",
+      "majority_front": true
+    },
+    {
+      "sample_id": "R-2-10ac55a1734f57f5",
+      "shard": "shard-01",
+      "variant": "bike",
+      "frame_delta": [
+        -2.3689041137695312,
+        -1.5464897155761719,
+        -2.645383834838867,
+        -0.6623744964599609
+      ],
+      "front_votes": 0,
+      "number": "D04",
+      "direction": "UNCLEAR",
+      "observation": "背部朝镜头，侧向车轮和脚部姿态更像推车，动作存疑。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-0c673bfa20745445",
+      "shard": "shard-01",
+      "variant": "cc_extra_0",
+      "frame_delta": [
+        -2.3141937255859375,
+        -3.0500259399414062,
+        -3.761678695678711,
+        -3.8271255493164062
+      ],
+      "front_votes": 0,
+      "number": "D05",
+      "direction": "BACK",
+      "observation": "蓝色骑行裤和黄色上衣背部持续可见。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-695b0b956f165eee",
+      "shard": "shard-00",
+      "variant": "cc_extra_0",
+      "frame_delta": [
+        -0.7671623229980469,
+        -1.358205795288086,
+        -0.6261138916015625,
+        -0.46129417419433594
+      ],
+      "front_votes": 0,
+      "number": "D06",
+      "direction": "UNCLEAR",
+      "observation": "逆光，躯干与车把叠合，朝向难判。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-2f403520495453d7",
+      "shard": "shard-01",
+      "variant": "cc_extra_0",
+      "frame_delta": [
+        -0.06352043151855469,
+        -0.8513946533203125,
+        -3.3721847534179688,
+        -2.475423812866211
+      ],
+      "front_votes": 0,
+      "number": "D07",
+      "direction": "BACK",
+      "observation": "能持续看到骑行服背部和后轮。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-7eb092d4e6bd5338",
+      "shard": "shard-00",
+      "variant": "cc_extra_0",
+      "frame_delta": [
+        -1.9835281372070312,
+        -1.758626937866211,
+        -2.6554126739501953,
+        -1.8318939208984375
+      ],
+      "front_votes": 0,
+      "number": "D08",
+      "direction": "BACK",
+      "observation": "俯身背向相机，后轮清楚。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-2caa316c34865f76",
+      "shard": "shard-01",
+      "variant": "rider_0",
+      "frame_delta": [
+        -0.9501419067382812,
+        -2.3008575439453125,
+        -0.412322998046875,
+        0.0428009033203125
+      ],
+      "front_votes": 1,
+      "number": "D09",
+      "direction": "UNCLEAR",
+      "observation": "上身与车轮朝向关系模糊，前后轮廓混杂。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-99d1ae48071a5aec",
+      "shard": "shard-00",
+      "variant": "rider_0",
+      "frame_delta": [
+        0.6415824890136719,
+        0.8303413391113281,
+        1.1055030822753906,
+        2.0517444610595703
+      ],
+      "front_votes": 4,
+      "number": "D10",
+      "direction": "FRONT",
+      "observation": "车把、亮灯和面部靠近镜头，呈迎面姿态。",
+      "majority_front": true
+    },
+    {
+      "sample_id": "R-2-46bc57bac7e65723",
+      "shard": "shard-00",
+      "variant": "rider_0",
+      "frame_delta": [
+        0.04195404052734375,
+        -2.087705612182617,
+        -1.1930522918701172,
+        -2.1392154693603516
+      ],
+      "front_votes": 1,
+      "number": "D11",
+      "direction": "UNCLEAR",
+      "observation": "手臂横向延伸且局部失真，方向证据弱。",
+      "majority_front": false
+    },
+    {
+      "sample_id": "R-2-49c31759d09859d5",
+      "shard": "shard-00",
+      "variant": "rider_0",
+      "frame_delta": [
+        -1.198089599609375,
+        -1.4023895263671875,
+        -0.9277725219726562,
+        -0.5115146636962891
+      ],
+      "front_votes": 0,
+      "number": "D12",
+      "direction": "FRONT",
+      "observation": "车把横在身体前方，能看到面部和胸前。",
+      "majority_front": false
+    }
+  ],
+  "cameras": 77,
+  "cities": {
+    "sg-one-north": 6,
+    "us-nv-las-vegas-strip": 30,
+    "us-ma-boston": 7,
+    "us-pa-pittsburgh-hazelwood": 13
+  },
+  "shard_counts": {
+    "shard-01": 26,
+    "shard-00": 30
+  },
+  "routing": {
+    "CHECK_EVENT": 2694,
+    "HOLD_FOR_REVIEW": 350,
+    "CHECK_GAIN": 215,
+    "SPOT_RETAIN": 24,
+    "CHECK_CLASS": 281,
+    "SPOT_CHECK": 17,
+    "CHECK_RIDER": 240,
+    "SPOT_ISOLATE": 19,
+    "ASSEMBLY_REJECT": 8,
+    "CHECK_WORKZONE": 226
+  },
+  "source": "work/phase3/dlc-run/resume-low-20261214T013810Z/training-gate-035343/move-off-h51",
+  "sha256": {
+    "population.jsonl": "325da55c0cab2edb18af84aa386ca172d7e29a3279822b2f532c0374353babb2",
+    "sample.json": "242873db53d4258f289a11aeba45c1d12a7d185a960a8cf4ee6e2ab20be3e1f8",
+    "observations.json": "d394b491879c20ecc71c9aabb3e2a2760cb4dafd97d639deb398f75deac0a8ca",
+    "inspection.json": "375a9403d1c747a1bd010f13033de16407a7c19eddb7c8f16c647c12065e8b50",
+    "rider-observations.json": "380c4229ce56fe7b6810d859d3afe0992f46045ecd5b7b584678c50051fb1f13",
+    "rider-scores.json": "a17dbd51c6cecbecc1e4495a4c58151835bc28e2e3b96401447364f824bc3463",
+    "routing.jsonl": "cebd685ee5b7ba3e8163a84f731e842e90a8de3f92cd8055aeee608ffcfd42ba"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "at_utc": "2026-12-04T08:22:52.120554+00:00",
+  "scope": "orchestration-only engineering checks, no scientific data or scores",
+  "checks": {
+    "first-success": [
+      20
+    ],
+    "pool-loss": [
+      20,
+      12,
+      6
+    ],
+    "unrelated-error": [
+      20
+    ]
+  },
+  "reason": "A genuine earlier 44-worker Aux NavHard attempt lost a process pool. Reduce initial parallelism only for new registered NavHard repetitions, keeping scientific drivers immutable.",
+  "sha256": {
+    "src/edge_cluster/replication_navhard.py": "bbe0390feab22fb65e3d55205cb240914b1844402de9e3ae4c6d0db5c2c6323c",
+    "src/edge_full_support/submit_replication.py": "f29b4523acab5176f4c8b395befe71acca9c2353f54cecdb39faaee63a71b93f",
+    "src/edge_proposals/submit_generator_replication.py": "2329f89a53acc580d3ad781bee34037be59e145cd781589fd816638e2506be85"
+  }
+}

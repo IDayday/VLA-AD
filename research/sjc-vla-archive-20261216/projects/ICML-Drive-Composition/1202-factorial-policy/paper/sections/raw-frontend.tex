@@ -1,0 +1,52 @@
+\section{Independent ReCogDrive calibration from camera observations}
+\label{app:raw-recog}
+\paragraph{Cohorts and visual inputs.}
+The primary ReCogDrive experiments generated plans from original camera observations using both released public heads. A separate frontend sensitivity run supplied the same heads with archived visual features and sampled new actions. For the primary calibration, we selected 4,096 TUNE anchors from 32 acquisition sessions disjoint from the 44 NAVTEST sessions. We split consecutive observations within each log into blocks of at most 32, ordered the blocks by a fixed hash within each session, and drew them round-robin across sessions. Selection used log and frame identifiers. For each anchor the public feature builder receives the current front-camera image and four observed ego states. On four engineering-check anchors, repeated image encoding reproduced every hidden-state value. Comparing these outputs with archived features gave relative RMS discrepancies of 14.4--17.7\% on image tokens. We therefore use the same frozen visual encoder and software for the new TUNE and NAVTEST cohorts. The cause of the archived-feature discrepancy remains unresolved. We ran the public InternVL encoder in bfloat16 with eager attention (Transformers 4.37.0, PyTorch 2.8.0). On both preselected camera observations, all 16 workers reproduced the reference worker's terminal hidden state exactly and returned the same reinforced waypoints. Over the full 12,146 matched test observations, replacing the cached representation changed the mean waypoint position by 3.71 cm for the supervised head and 3.76 cm for the reinforced head. Mean endpoint displacements were 9.09 and 8.67 cm, respectively.
+
+\paragraph{Matched fits and transfer controls.}
+Each planner retains its own public projector and action head. The first 32 bits of the SHA-256 digest of the token, root seed 20261202 and sample index zero determine its sampling seed. The two heads receive the same random initialization on each test observation. We fit ReCogDrive timing profiles to its TUNE reinforcement-trained head's predicted segment speeds, using the adjacent-window and unpaired objectives described in the main text. Their deployment inputs are the current plan. Cross-policy controls apply the profiles learned on Qwen either on exactly the same 4,096 anchors or on the full 17,475-anchor TUNE split. These controls measure the transfer of a fixed correction between these checkpoint pairs. The fit used 3,571 adjacent pairs separated by $0.500\pm0.025$ s. On these calibration observations the RMS discrepancy in the seven shared segment speeds was 0.798 m/s for the uncorrected output, 0.672 for the adjacent-window fit and 0.675 for the unpaired fit. Only six pairs have a separation of exactly 0.500000 s. All NAVTEST intervals resample complete acquisition sessions.
+
+\paragraph{Held-out outcomes.}
+All 16 workers completed the two cohorts, yielding 4,096 calibration plans and 24,292 test plans. NAVTEST PDMS rose by 4.47 [3.54, 5.37] points from the supervised to the reinforced head, while ePDMS fell by 3.73 [2.22, 5.29]. The adjacent-window correction fitted to ReCogDrive recovered 1.67 [1.39, 1.97] ePDMS points at a PDMS cost of 0.24 [0.12, 0.35]. Its EC gain was 17.10 [15.28, 19.23] percentage points over native RL. The no-at-fault subscore changed by $-0.004$ [$-0.040$, 0.036] points. A simpler unpaired fit attained 84.30 ePDMS; the paired-minus-unpaired difference was $-0.02$ [$-0.09$, 0.05]. The measured-speed cubic reached 86.33, exceeding the adjacent-window fit by 2.05 [1.51, 2.58].
+
+A Qwen correction fitted on the same 4,096 observations lowered ReCogDrive ePDMS by 1.55 [1.12, 1.95] points relative to native RL. The profile fitted on the full Qwen calibration set lowered it by 1.56 [1.14, 1.95]. The matched-anchor contrast between the ReCogDrive and Qwen fits was 3.22 [2.95, 3.48] points. A correction trained on the target checkpoint can thus improve this checkpoint's scores, while a correction learned from the observed Qwen policy transfers poorly. The current-plan cubic recovers more ePDMS than either statistical fit.
+
+\begin{table}[ht]
+\centering\small
+\caption{ReCogDrive on fresh camera features. PDMS and ePDMS are over 12,146 NAVTEST observations. EC is the percentage passing extended comfort on 10,040 adjacent pairs. Matched Qwen fits use the same 4,096 TUNE anchors as the ReCogDrive fits.}
+\label{tab:raw-recog}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & PDMS & ePDMS & EC (\%) \\
+\midrule
+Supervised & 86.06 & 86.35 & 86.28 \\
+Reinforced & 90.52 & 82.61 & 29.69 \\
+Measured-speed cubic & 90.14 & 86.33 & 67.10 \\
+Whole-pose cubic & 89.41 & 87.62 & 80.14 \\
+Projected two-head update & 89.77 & 87.76 & 78.26 \\
+\midrule
+Own adjacent-window fit & 90.29 & 84.28 & 46.79 \\
+Own unpaired fit & 90.35 & 84.30 & 46.40 \\
+Own constant fit & 90.30 & 84.32 & 47.13 \\
+Own phase reversed & 90.41 & 82.17 & 25.01 \\
+Own fractional-overlap fit & 90.29 & 84.28 & 46.79 \\
+Own exact-gap fit (6 pairs) & 90.31 & 83.75 & 40.80 \\
+\midrule
+Qwen adjacent, matched & 90.48 & 81.06 & 13.06 \\
+Qwen adjacent, full & 90.48 & 81.05 & 13.02 \\
+Qwen unpaired, matched & 90.49 & 81.04 & 12.78 \\
+Qwen unpaired, full & 90.49 & 81.04 & 12.73 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Changes in tracked motion.}
+Using the controller states from the same camera-based experiment, the mean per-scene 95th percentile of absolute longitudinal jerk fell from 1.794 to 0.920 m/s$^3$ after measured-speed retiming, a paired change of $-0.874$ [$-0.967$,$-0.785$] m/s$^3$. Mean tracked longitudinal speed changed by $-0.028$ [$-0.044$,$-0.012$] m/s and tracked distance by $-0.170$ [$-0.230$,$-0.109$] m over four seconds. Fixing the requested arc budget and terminal waypoint still allows the tracker to travel a different distance. The same jerk statistic was 1.229 m/s$^3$ under the fitted adjacent-window correction and 0.730 under whole-pose smoothing.
+
+\paragraph{Within-range pace exchange.}
+On the supervised path with its native arc budget, replacing its pace with reinforced pace changed PDMS by $+0.68$ [0.32, 1.00] and ePDMS by $-4.17$ [$-4.89$,$-3.50$]. On the reinforced path with its own arc budget, replacing reinforced pace with supervised pace changed them by $-0.81$ [$-1.06$,$-0.55$] and $+3.80$ [3.07, 4.54], respectively. The two substitutions changed EC by $-46.08$ [$-52.52$,$-39.78$] and $+41.82$ [37.16, 46.80] percentage points across 10,040 consecutive-plan pairs. Both substitutions stay within the receiving path's support and preserve its endpoint to numerical precision. Sampling the eight output points can shorten their connecting chords. In the post hoc subset for which both changes were at most 5 cm at the current and any available predecessor observation, the ePDMS changes were $-3.75$ [$-4.50$,$-3.09$] and $+3.97$ [3.22, 4.85] on 8,709/12,146 observations. The EC changes were $-42.77$ [$-51.12$,$-35.31$] and $+41.92$ [36.16, 48.61] on 7,114/10,040 pairs.
+
+The same within-range interventions changed the tracker's longitudinal jerk in opposite directions. Reinforced pace on supervised geometry increased the per-scene jerk statistic by 0.903 [0.853, 0.960] m/s$^3$; supervised pace on reinforced geometry decreased it by 0.925 [0.867, 0.990] m/s$^3$. The four-second tracked distances changed by $+0.284$ [0.179, 0.389] and $-0.345$ [$-0.458$,$-0.230$] m, respectively. These are measurements of the simulated tracker response to the intervened plans.
+
+\paragraph{Sensitivity to the archived visual features.}
+Changing the frontend inputs from archived features to original-camera encoding changed the paired RL-minus-supervised PDMS contrast by $+0.045$ [$-0.116$, 0.179] points and its ePDMS contrast by $-0.004$ [$-0.167$, 0.142] points. The ePDMS gain from the measured-speed cubic changed by $+0.078$ [$-0.065$, 0.229] points. These paired comparisons use the same random state at each of the 12,146 anchors in both frontend runs.

@@ -1,0 +1,12 @@
+\section{Development observations}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.93\textwidth]{figures/development-menu.pdf}
+\caption{A development reconstruction with real model-generated controls. Each column on the right is a distinct plan. A pass (P) or failure (F) comes from an independent four-second HUGSIM evaluation, with native early termination. All eight Qwen plans fail in the same four worlds. Both Alpamayo plans change the set of outcomes, and the first has the smallest failure count. This example illustrates menu diversity.}
+\label{fig:menu-example}
+\end{figure*}
+In two HUGSIM development reconstructions, every one of the eight Qwen candidates had the same failure count within its reconstruction. Exhaustive execution produced 96 labels. All active strategies and the full-scene geometry calculation agreed with them. The warm geometric calculation took 0.010--0.012\,s per complete table. In one of these reconstructions the eight candidates each failed in four worlds. Two Alpamayo candidates failed in one and three worlds respectively. This example separates exact recovery of a redundant table from identification of an action with a different risk.
+
+On a development nuPlan recording with multiple vehicles between or near the ego and intervened vehicle, whole-background reuse required four different source histories for four candidate ego paths. The online checker attained this lower bound for the tested menu. Blindly copying one candidate's background trajectory to another produced two false failures among twelve directed candidate pairs. Full-background equivalence is a stronger requirement than equality of a terminal label. Partial recomputation and reachable-set checks are therefore separate controls.
+
+An additional diagnostic uses the three human-rated trajectories provided per Waymo end-to-end segment \citep{drWaymo}. Predicting a withheld rating from the other two reduces the test mean absolute error from 1.518 to 1.084 on 127 segments. A post-hoc predictor which sees only the other two numbers reaches 1.076. This outcome motivates a score-only control when attributing within-scene label dependence to driving geometry.

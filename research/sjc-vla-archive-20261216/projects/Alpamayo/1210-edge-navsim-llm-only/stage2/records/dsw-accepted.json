@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "time": "2026-12-10T12:42:26.985654+00:00",
+  "annotation": {
+    "status": "PASS",
+    "source_id": "1UFC8nKtzmuc9sGsSca_9fYBRbEuWiwOj",
+    "folder_id": "1T5kgpoeLcoKxoguCWJprfR3JP3WVrEt6",
+    "source_bytes": 107832040,
+    "source_sha256": "c798be78fdb28634d35005a680dc56c5eb854031a325bf6b5ffcfa062cef7188",
+    "label_rows": 103288,
+    "train_rows": 84225,
+    "train_label_rows": 84225,
+    "tune_label_rows": 17475,
+    "navtest_label_rows": 0,
+    "outside_project_splits": 1588,
+    "normalized_thinking_wrappers": 103288,
+    "holdout_rows": 28,
+    "holdout_maneuvers": {
+      "lane_change_left": 1,
+      "lane_change_right": 2,
+      "lane_follow": 5,
+      "left_turn": 5,
+      "right_turn": 5,
+      "straight": 5,
+      "yield": 5
+    },
+    "explanation_words_max": 96
+  },
+  "parameter_audit": {
+    "status": "PASS",
+    "parameter_counts": {
+      "vlm.model.language_model.": 1686226944,
+      "vlm.lm_head.": 276824064,
+      "expert.": 198769666,
+      "vlm.model.visual.": 412649712,
+      "vlm.model.projector.": 76692992
+    },
+    "optimizer_tensors": 464,
+    "world_size": 1,
+    "optimizer_step": 1,
+    "changed": [
+      "vlm.model.language_model.layers.0.input_layernorm.weight",
+      "vlm.lm_head.weight",
+      "expert.action_out_proj.weight"
+    ],
+    "isolated_expert_backward": {
+      "llm_grad": false,
+      "lm_head_grad": false,
+      "expert_grad": true
+    },
+    "frozen_gradients": 0
+  },
+  "frozen": {
+    "status": "PASS",
+    "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage2/runs/dsw-smoke-a1/checkpoint-2",
+    "frozen_tensors": {
+      "vlm.model.projector.": 6,
+      "vlm.model.visual.": 437
+    }
+  },
+  "training_token_checks": [
+    {
+      "token": "0002267a294e52a7",
+      "sequence_tokens": 3474,
+      "trajectory_supervised": 131,
+      "text_supervised": 88,
+      "same_input_and_trajectory": true
+    },
+    {
+      "token": "00022b6fc91d554a",
+      "sequence_tokens": 3493,
+      "trajectory_supervised": 131,
+      "text_supervised": 107,
+      "same_input_and_trajectory": true
+    },
+    {
+      "token": "0002317e1f755ca1",
+      "sequence_tokens": 3479,
+      "trajectory_supervised": 131,
+      "text_supervised": 93,
+      "same_input_and_trajectory": true
+    },
+    {
+      "token": "0002d40d9c7753d8",
+      "sequence_tokens": 3474,
+      "trajectory_supervised": 131,
+      "text_supervised": 88,
+      "same_input_and_trajectory": true
+    }
+  ],
+  "native_coc_smoke": {
+    "coverage": 3,
+    "valid_coc_and_trajectory": 3
+  },
+  "navtest_smoke": {
+    "identity": {
+      "group": "edge-frozen-vision",
+      "epoch": 0,
+      "optimizer_step": 2,
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage2/runs/dsw-smoke-a1/checkpoint-2",
+      "split": "TEST",
+      "seed": 20261121,
+      "candidates": 1,
+      "observation_sha": "c288ad6acf9a03807472ac993a4e4ab80de031c5b674d5d0165ee95b2fe5e42a"
+    },
+    "v1": {
+      "split": "TEST",
+      "metric": "PDMS",
+      "coverage": 3,
+      "seed": 20261121,
+      "value": 95.54991783330684
+    },
+    "v2": {
+      "split": "TEST",
+      "metric": "ePDMS",
+      "coverage": 3,
+      "seed": 20261121,
+      "value": 96.4884749011101
+    },
+    "seconds": 54.28339099884033,
+    "observed_scoring_overlap": false,
+    "gpu_processes_per_card": 1,
+    "cpu_scorers_total": 2
+  },
+  "text_losses": [
+    4.552,
+    4.174
+  ],
+  "sha256": {
+    "train-coc.json": "077fa2beef3193780d4246b0fa6c93d04e3807f1be1eca6c2478fb91f92715a0",
+    "tune-coc-holdout.json": "73f74ecc1a43fdef619865ab167863cbdbe7b4edcb2ceb55bce50f4fda2cc215",
+    "coc.yaml": "d21bbdfb09217829f9982f06de9fa7ace4f1b54077f4999f24dfe4588f0ffb9c"
+  },
+  "six_to_nine_cadence": {
+    "status": "PASS",
+    "expected_epoch_horizons": [
+      6,
+      9
+    ],
+    "optimizer_steps": [
+      2,
+      4
+    ],
+    "recorded_max_steps": [
+      12,
+      18
+    ]
+  },
+  "dsw_smoke_initial_config_sha256": "675e5f040c857307d64500d95bf91da38f9d9f414a8d1fb8ad75fdff786a30f9"
+}

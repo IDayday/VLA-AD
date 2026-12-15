@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "c4-e4-human-floor-exact-accepted",
+  "group": "c4-e4-human-floor-exact",
+  "priority": -6,
+  "submitted": "2026-12-06T13:12:20.156536+00:00",
+  "submitted_ns": 1796562740156550501,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--",
+    "{python}",
+    "-Bu",
+    "src/edge_target_explore/human_floor_full_replay.py",
+    "complete"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "memory_gb": 24.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-human-floor-exact-test",
+    "c4-e4-human-floor-exact-navhard",
+    "c4-e4-human-floor-exact-wod"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_floor_full_replay.py": "ce9d164d507b93b8fd01b52504a4cdace4e9944eac9d3f4c1484f841fb8d2635",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,25 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S244",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S244/formal/segment05/weights.pt",
+    "sha256": "b14c527fb623284c10f6263fbe13f4b1e542a20444f28a2f95c49b69a44fe7f9"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S244/REVIEW_s05.json",
+    "sha256": "5736bc3c2ff488be77fcc4dc38eaed950463276fce80cfd646da4628ff424c83"
+  },
+  "decision_basis": "Calibration NAT sixth fullTUNE90.958631 newbest; last3=90.783932->90.946256->90.958631, rise0.1746995. Finite3-segment confirmation, no TEST. Saved calibration cfg exactly matches declared json; warmup finished at134updates and is not restarted. Existing FULL optimizer/RNG DSW proof reused, not a second architecture.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "full_language_DSW": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/FULL_LANGUAGE_TAIL_DSW_V1.json",
+    "sha256": "68be97f7bb6b0d65104b17c5e927b8fbba55dab125be04357c8a96853c9dea5a"
+  },
+  "time": "2026-11-11T10:08:37.700681+00:00"
+}

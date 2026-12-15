@@ -1,0 +1,58 @@
+{
+  "scientific_acceptance": "two_registered_primary_metrics_and_two_independent_direct_reads_verified",
+  "verified_at_utc": "2026-12-04T08:30:45.253160+00:00",
+  "frozen_model": "native-soft-mix-271011",
+  "checkpoint_sha256": "653e88d0abf5f484d75ca9c5154485b62b8bcf161036180263a013c02caf63ee",
+  "same_submitted_actions_sha256": "5131385ecff3d991bc9de08d6d252f5fdd2de0d4a96929be1ac7f546a7f0354f",
+  "manuscript_sha256": "965392b2a5c8ffa61ba1690976c583da1b8484972fc220ce27df67495659c62a",
+  "scores": {
+    "v1": {
+      "value": 93.7665550138445,
+      "required": 93.0,
+      "scenes": 12146,
+      "source": "runtime/edge-full-support/evaluation/TEST/official-v1/complete.json"
+    },
+    "v2": {
+      "value": 91.4056949985519,
+      "required": 90.7,
+      "scenes": 12146,
+      "source": "runtime/edge-full-support/evaluation/TEST/official-v2/complete.json",
+      "valid_two_frame_extended_comfort_rows": 10040
+    }
+  },
+  "reviewers": [
+    {
+      "slot": "iteration",
+      "recommendation": "Accept",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "fresh_first_read": false,
+      "thread": "01a23f69-c8f5-7050-b85b-81b9d0808315",
+      "turn": "01a23fed-2253-72c3-85e9-b67f020409ca",
+      "receipt": "review/harness/dec4-two-primary-iteration-03b-recovered/native-capture.json"
+    },
+    {
+      "slot": "blind-a",
+      "recommendation": "Weak Accept",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "fresh_first_read": true,
+      "thread": "01a23ff5-21b5-7841-bf86-5e2e8437eacc",
+      "turn": "01a23ff5-2429-7391-b2fb-fca2f291c1a3",
+      "receipt": "review/harness/dec4-two-primary-blind-a-03/native-capture.json"
+    },
+    {
+      "slot": "blind-b",
+      "recommendation": "Weak Accept",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "fresh_first_read": true,
+      "thread": "01a24000-25e6-7dc3-82fc-527b1b874cc3",
+      "turn": "01a24000-292c-74e1-bd10-3655242bd848",
+      "receipt": "review/harness/dec4-two-primary-blind-b-03/native-capture.json"
+    }
+  ],
+  "paper": "delivery/two-primary-reviewed/manuscript.pdf",
+  "portable_head": "delivery/edge-g2-actual-action",
+  "scope": "Numeric SOTA uses the commissioning thresholds. Post-freeze results are independently dated in the supplementary research report."
+}

@@ -1,0 +1,97 @@
+{
+  "stage": "rcnn",
+  "started": "2026-11-30T17:53:10.442169+00:00",
+  "expected": 268,
+  "complete": true,
+  "jobs": [
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "tracker",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:55:42.554237+00:00",
+      "log": "00-motion_expert_audit.log",
+      "end": "2026-11-30T18:55:47.677144+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "tracker",
+        "--expert",
+        "physics",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:55:47.910788+00:00",
+      "log": "01-motion_price.log",
+      "end": "2026-11-30T18:55:56.841488+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "tracker",
+        "--expert",
+        "flow_rule",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:55:56.853321+00:00",
+      "log": "02-motion_price.log",
+      "end": "2026-11-30T18:56:05.964449+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "tracker",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:56:05.977544+00:00",
+      "log": "03-motion_expert_audit.log",
+      "end": "2026-11-30T18:56:10.700898+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "tracker",
+        "--expert",
+        "physics",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:56:10.716059+00:00",
+      "log": "04-motion_price.log",
+      "end": "2026-11-30T18:56:19.938146+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "tracker",
+        "--expert",
+        "flow_rule",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:56:19.948924+00:00",
+      "log": "05-motion_price.log",
+      "end": "2026-11-30T18:56:29.018532+00:00",
+      "returncode": 0
+    }
+  ],
+  "available": 268,
+  "checked_utc": "2026-11-30T18:55:42.537849+00:00",
+  "finished": "2026-11-30T18:56:29.034472+00:00"
+}

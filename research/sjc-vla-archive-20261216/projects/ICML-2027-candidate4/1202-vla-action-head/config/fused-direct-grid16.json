@@ -1,0 +1,184 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "input_width": 1536,
+    "vocab": 8192,
+    "width": 192,
+    "depth": 2,
+    "steps": 4200,
+    "pairs": 40,
+    "lr": 0.00015,
+    "teacher_weight": 0.45,
+    "teacher_regularization": 0.045,
+    "v1_weight": 0.5,
+    "pref_weight": 0.2,
+    "projection_scale": 0.75,
+    "extra_weight": 0.5,
+    "aux_weight": 0.0,
+    "local_slots": 64,
+    "global_slots": 48,
+    "edges": 16,
+    "tie_state": false,
+    "sampler": "reversal",
+    "constraint": "within",
+    "checkpoints": [],
+    "seed": 270511,
+    "margin": 0.25,
+    "top_band": 0.1,
+    "init": "runs/raw-mechanism-v1/reversal-s1/weights.pt"
+  },
+  "trials": [
+    {
+      "name": "raw-language-s1",
+      "trainer": "raw",
+      "seed": 270511,
+      "fusion": "language",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "raw-image_only-s1",
+      "trainer": "raw",
+      "seed": 270511,
+      "fusion": "image_only",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "raw-masked-s1",
+      "trainer": "raw",
+      "seed": 270511,
+      "fusion": "masked",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "raw-shuffled-s1",
+      "trainer": "raw",
+      "seed": 270511,
+      "fusion": "shuffled",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "raw-language-s2",
+      "trainer": "raw",
+      "seed": 270512,
+      "fusion": "language",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "raw-image_only-s2",
+      "trainer": "raw",
+      "seed": 270512,
+      "fusion": "image_only",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "raw-masked-s2",
+      "trainer": "raw",
+      "seed": 270512,
+      "fusion": "masked",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "raw-shuffled-s2",
+      "trainer": "raw",
+      "seed": 270512,
+      "fusion": "shuffled",
+      "sampler": "reversal",
+      "constraint": "within",
+      "pref_weight": 0.2,
+      "aux_weight": 0.3,
+      "teacher_regularization": 0.1
+    },
+    {
+      "name": "level-language-s1",
+      "trainer": "level",
+      "seed": 270511,
+      "fusion": "language",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "level-image_only-s1",
+      "trainer": "level",
+      "seed": 270511,
+      "fusion": "image_only",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "level-masked-s1",
+      "trainer": "level",
+      "seed": 270511,
+      "fusion": "masked",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "level-shuffled-s1",
+      "trainer": "level",
+      "seed": 270511,
+      "fusion": "shuffled",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "level-language-s2",
+      "trainer": "level",
+      "seed": 270512,
+      "fusion": "language",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "level-image_only-s2",
+      "trainer": "level",
+      "seed": 270512,
+      "fusion": "image_only",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "level-masked-s2",
+      "trainer": "level",
+      "seed": 270512,
+      "fusion": "masked",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    },
+    {
+      "name": "level-shuffled-s2",
+      "trainer": "level",
+      "seed": 270512,
+      "fusion": "shuffled",
+      "objective": "levels",
+      "pref_weight": 0.103088
+    }
+  ]
+}

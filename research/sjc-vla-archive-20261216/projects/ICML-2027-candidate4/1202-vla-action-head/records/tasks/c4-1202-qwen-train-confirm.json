@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "c4-1202-qwen-train-confirm",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T14:42:37.778794+00:00",
+  "submitted_ns": 1796222557778812599,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/qwen_training_pipeline.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 71,
+    "memory_gb": 910.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-qwen-corpus",
+    "c4-1202-qwen-train-gate"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/qwen-backbone-warm.json": "7b57b11b4faaf9b96a29482da25eb37aa85e224d82e29f671ca1c498e86417d4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/qwen-backbone-grid.json": "b342360a908122d424cb5286d761f6b2fe505a56d8ed29206f347ebe0a1e20db",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_backbone_train.py": "8957904571fe3eb7f6ea8970607c04a2d6880b3f9b813c50fab7d2a1b69ecc25",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/qwen-backbone-scratch.json": "9ebf262992c1dbce5ae988b82467462ee77b60b747e66c8b062855e6c4af9ed4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_training_pipeline.py": "528296210ad538b81e1e10597e8e0685f30d7d4016abc7eccc256b67d4140e8b"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

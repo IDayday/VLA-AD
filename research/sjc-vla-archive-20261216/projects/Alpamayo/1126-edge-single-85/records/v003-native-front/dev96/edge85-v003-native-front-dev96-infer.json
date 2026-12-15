@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "edge85-v003-native-front-dev96-infer",
+  "group": "edge85",
+  "priority": 10,
+  "submitted": "2026-11-26T07:34:31.131509+00:00",
+  "submitted_ns": 1795678471131523801,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/dev_run.py",
+    "infer",
+    "v003-native-front",
+    "dev96",
+    "--seeds",
+    "20261121"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 512.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v003-native-front/smoke.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/usr/local/PPU_SDK",
+    "/mnt/workspace/Alpamayo/public/models/Alpamayo2-Edge/config.json"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v003-native-front/CHECKPOINT.json": "8f8667db8e0970a19d5e5fd442b115b2a6e3f33d041a02197ef491b6537c25a1",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/dev_run.py": "de0d46a5ad245a96ff265c77b0dce46ae32349fb701aa741ccabe9a52bfc28af"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

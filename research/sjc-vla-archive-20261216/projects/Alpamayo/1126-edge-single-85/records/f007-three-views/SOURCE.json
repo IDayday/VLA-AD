@@ -1,0 +1,18 @@
+{
+  "fit": "f007-three-views",
+  "deployment_parent": "v010-original-visual",
+  "trajectory_parent": "v009-original-large",
+  "files": {
+    "extract.py": "c95e2c4c11bb1df2d2130930d5410e026693286e16bcc5f0917c35c3c31bafcd",
+    "distributed.py": "faac35fed3aa5ce2e5d263583dc3bbd30be7641dd7c31492d04c6f11b3df9f43",
+    "front_features.py": "3a3d03b0b87792f951cc0a55d249b1fb03e73450a17645ea2648648c5544122a",
+    "side_features.py": "54e5b52b322c37c3d994cee26c0fd8dce873beb686118fe79a37ba170e6eb032",
+    "run.sh": "39c28fef5884e570f66b05466bc042658585963aeabf1e2a5f285346851bad5a",
+    "train.py": "813f2ec3e8dc62b06ae2fb5f9e6b01edb0afd8cb8b30336ab3ef811de7db4232",
+    "visual_head.py": "c1de7db7f7478834c714850d514ae95dad0e0e6fbb919f7bc708b3b8b777632b"
+  },
+  "change": "Relative to the front-camera head, add current CAM_L0 and CAM_R0 visual features using the same frozen Edge encoder and the same training split. No additional trajectory prediction.",
+  "train_sha256": "d85f77ab21e6516d9e559892de5bb953154ea642f3b5321d177b81a6fd918d0d",
+  "development_sha256": "96d17319b68a29cc81e5f437cb6c405c7cc3b9edbec68e2cc7fe06ad46d4df97",
+  "time": "2026-11-26T09:04:07.304657+00:00"
+}

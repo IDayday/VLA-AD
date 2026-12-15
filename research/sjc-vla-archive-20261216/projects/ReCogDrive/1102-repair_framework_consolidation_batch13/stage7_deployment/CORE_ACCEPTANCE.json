@@ -1,0 +1,250 @@
+{
+  "status": "PASS_B13_FROZEN_CORE_RAW_PERFORMANCE",
+  "time": "2026-11-03T16:34:35.100060+00:00",
+  "records": [
+    {
+      "name": "RL_BASE",
+      "entry": {
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/strength/L15_S20261028.json",
+          "sha256": "a137dc08ad07ecf123c1d28a08aa2094583b0e47046d26a9f2b228d5c3f38654"
+        },
+        "auxiliary": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/runs/MAIN_L15_S20261028/formal/epoch4/weights.pt",
+          "sha256": "8675c5f435f7613cd03b929b359e6798db312974a0ca969c5a94eeebf8abef5e"
+        },
+        "scorer": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261028/formal/epoch4/weights.pt",
+          "sha256": "7019e00114f1422f127bc2914c81e4e80fb85374868d581772f23fe29d36002e"
+        },
+        "source_selection": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/MAIN_METHOD_SELECTION.json",
+          "sha256": "617175c1256924b80d45932131f48779302fc3a2d833dab1930662fc5c65c0c5"
+        },
+        "selected_by": "complete TUNE; representative seed28, no TEST best selection",
+        "name": "RL_BASE",
+        "Base_only": true
+      },
+      "hardware": {
+        "device": "PPU-ZW810E",
+        "pod": "dlcolygwbt7qr6eg-master-0",
+        "memory_bytes": 102676561920,
+        "torch": "2.4.0"
+      },
+      "scenes": 128,
+      "repetitions": 5,
+      "latency_ms": {
+        "P50": 483.8472174888011,
+        "P95": 490.83145043841796
+      },
+      "peak_allocated_GiB": 5.541086673736572,
+      "peak_reserved_GiB": 6.201171875,
+      "components": {
+        "preprocessing": {
+          "P50": 86.35430296999402,
+          "P95": 89.1738158868975,
+          "median_percent": 17.81470966958979
+        },
+        "input_transfer": {
+          "P50": 0.4114990234375,
+          "P95": 0.4172840118408203,
+          "median_percent": 0.08506261978557351
+        },
+        "recogdrive_visual": {
+          "P50": 154.05752182006836,
+          "P95": 154.21649856567382,
+          "median_percent": 31.838573259540738
+        },
+        "recogdrive_language": {
+          "P50": 165.30535888671875,
+          "P95": 165.4642520904541,
+          "median_percent": 34.16153296416877
+        },
+        "drivor_visual": {
+          "P50": 0.0,
+          "P95": 0.0,
+          "median_percent": 0.0
+        },
+        "expert_construction": {
+          "P50": 0.0,
+          "P95": 0.0,
+          "median_percent": 0.0
+        },
+        "candidate_behavior": {
+          "P50": 0.0,
+          "P95": 0.0,
+          "median_percent": 0.0
+        },
+        "joint_scoring": {
+          "P50": 0.0,
+          "P95": 0.0,
+          "median_percent": 0.0
+        },
+        "final_action": {
+          "P50": 77.32847595214844,
+          "P95": 83.28469390869141,
+          "median_percent": 15.988808601282145
+        },
+        "output_transfer": {
+          "P50": 0.047607421875,
+          "P95": 0.0633270263671875,
+          "median_percent": 0.009819004273894533
+        }
+      },
+      "overlap_ms": {
+        "P50": 0.0,
+        "P95": 0.0
+      },
+      "unattributed_ms": {
+        "P50": 0.1706275955075398,
+        "P95": 0.18864298607222735
+      },
+      "wait_for_scene_after_auxiliary_ms": {
+        "P50": 0.0,
+        "P95": 0.0
+      },
+      "storage_read_ms": {
+        "P50": 1.3939365016994998,
+        "P95": 2.712689939653501
+      },
+      "input_prefetch_wait_ms": {
+        "P50": 0.008785005775280297,
+        "P95": 0.014673337864223854
+      },
+      "maximum_true_PDMS_difference": 0.0,
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage7_deployment/formal/RL_BASE/ACCEPTANCE.json",
+        "sha256": "fa9bb3f2fc82ed228c6353f76656ca482e8341b6710a6945a15a3b2fe35f7abf"
+      },
+      "additional_P50_ms": 0.0,
+      "P50_factor_vs_Base": 1.0
+    },
+    {
+      "name": "RL_CORE_K8_L15",
+      "entry": {
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/strength/L15_S20261028.json",
+          "sha256": "a137dc08ad07ecf123c1d28a08aa2094583b0e47046d26a9f2b228d5c3f38654"
+        },
+        "auxiliary": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/runs/MAIN_L15_S20261028/formal/epoch4/weights.pt",
+          "sha256": "8675c5f435f7613cd03b929b359e6798db312974a0ca969c5a94eeebf8abef5e"
+        },
+        "scorer": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261028/formal/epoch4/weights.pt",
+          "sha256": "7019e00114f1422f127bc2914c81e4e80fb85374868d581772f23fe29d36002e"
+        },
+        "source_selection": {
+          "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/MAIN_METHOD_SELECTION.json",
+          "sha256": "617175c1256924b80d45932131f48779302fc3a2d833dab1930662fc5c65c0c5"
+        },
+        "selected_by": "complete TUNE; representative seed28, no TEST best selection",
+        "name": "RL_CORE_K8_L15",
+        "Base_only": false
+      },
+      "hardware": {
+        "device": "PPU-ZW810E",
+        "pod": "dlc1ooga2zq8x5wx-master-0",
+        "memory_bytes": 102676561920,
+        "torch": "2.4.0"
+      },
+      "scenes": 128,
+      "repetitions": 5,
+      "latency_ms": {
+        "P50": 549.9266705010086,
+        "P95": 561.6291376529261
+      },
+      "peak_allocated_GiB": 5.802643775939941,
+      "peak_reserved_GiB": 6.486328125,
+      "components": {
+        "preprocessing": {
+          "P50": 120.83204698865302,
+          "P95": 125.71512881113449,
+          "median_percent": 21.933667694369515
+        },
+        "input_transfer": {
+          "P50": 0.7652015686035156,
+          "P95": 0.776727294921875,
+          "median_percent": 0.13917377551806218
+        },
+        "recogdrive_visual": {
+          "P50": 154.05590057373047,
+          "P95": 154.21737785339354,
+          "median_percent": 28.022465252951513
+        },
+        "recogdrive_language": {
+          "P50": 164.9199981689453,
+          "P95": 165.0916721343994,
+          "median_percent": 29.999400459451053
+        },
+        "drivor_visual": {
+          "P50": 28.800018310546875,
+          "P95": 29.180693054199217,
+          "median_percent": 5.23460545055254
+        },
+        "expert_construction": {
+          "P50": 2.2999593196436763,
+          "P95": 2.477750655671116,
+          "median_percent": 0.417244746331837
+        },
+        "candidate_behavior": {
+          "P50": 56.68605041503906,
+          "P95": 60.52258453369141,
+          "median_percent": 10.325575532033122
+        },
+        "joint_scoring": {
+          "P50": 2.94305419921875,
+          "P95": 3.125941467285156,
+          "median_percent": 0.5357401140638414
+        },
+        "final_action": {
+          "P50": 79.47076416015625,
+          "P95": 86.06408996582032,
+          "median_percent": 14.474303208186551
+        },
+        "output_transfer": {
+          "P50": 0.0494384765625,
+          "P95": 0.0654937744140625,
+          "median_percent": 0.00895724341060665
+        }
+      },
+      "overlap_ms": {
+        "P50": 62.355282591306604,
+        "P95": 63.84876116629457
+      },
+      "unattributed_ms": {
+        "P50": 0.47421643952839077,
+        "P95": 0.5407958631869405
+      },
+      "wait_for_scene_after_auxiliary_ms": {
+        "P50": 0.0,
+        "P95": 0.0
+      },
+      "storage_read_ms": {
+        "P50": 1.5139370079850778,
+        "P95": 2.618824184173718
+      },
+      "input_prefetch_wait_ms": {
+        "P50": 0.008365488611161709,
+        "P95": 0.012345254071988068
+      },
+      "maximum_true_PDMS_difference": 8.078191671145873e-06,
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage7_deployment/formal/RL_CORE_K8_L15/ACCEPTANCE.json",
+        "sha256": "19e061f7f69acce75874d4811130648354895c22b68c491cc4f7fc8225452f44"
+      },
+      "additional_P50_ms": 66.07945301220752,
+      "P50_factor_vs_Base": 1.1365709063186604
+    }
+  ],
+  "report": {
+    "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage7_deployment_cost.html",
+    "sha256": "01520c22c24740dbd76e7b13a03e045198e6dcb340993efe71e05006b9d1cb71"
+  },
+  "source_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage7_deployment/PROTOCOL.json",
+    "sha256": "78f9a38ed5ca7f24ee8fdfa20c4f9dd2c30409b319d4d77bdee6bd75ad9b100b"
+  },
+  "not_a_full_TEST_raw_reinference": true,
+  "no_cached_features_in_timed_forward": true
+}

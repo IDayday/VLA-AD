@@ -1,0 +1,26 @@
+\section{Recovery after intermittent state loss}
+\label{app:outages}
+A planner can know that its state store failed on this call while its sensors continued to observe the road. We compared two recovery rules for the same frozen head. At a genuine sequence start both take the visual base. At an interrupted call one takes the current base. The other reconstructs the preceding base action using the available frames. Both then carry the command they actually issued. We fixed the probabilities, strengths and comparisons before computing the reachable native rewards. Earlier benchmark scores were already available.
+
+Let a loss occur on each incoming edge independently with probability $p$. Let $a_t$ be the prescribed recovery action and $\pi_t(j)$ the probability of issuing current slot $j$. The ordinary transition is $F_t$ from Equation~\ref{eq:inertia}. The action distribution and expected native reward obey
+\begin{align}
+\pi_t(j)&=(1-p)\sum_i\pi_{t-1}(i)\,\mathbf{1}\{F_t(i)=j\}+p\,\mathbf{1}\{a_t=j\},\\
+\mathbb{E}[r_t]&=\sum_i\pi_{t-1}(i)\big[(1-p)r_t(i,F_t(i))+p\,r_t(i,a_t)\big].
+\end{align}
+On an interrupted call the evaluator still compares the two actual commands. Each root starts with a point mass at the visual base. The recursion integrates all interruption patterns on the fixed observation chains. We use a recording bootstrap to quantify sensitivity to which recordings contribute to the benchmark.
+
+\begin{table}[ht]\centering\small
+\caption{Native expected ePDMS under independent state losses. Both rules use $\beta=.01$. Base and Frames identify the fallback used on an interrupted call. The interval is the paired difference on NAVTEST over source recordings.}\label{tab:outage}
+\begin{tabular}{rrrrrr}\toprule Loss probability & \multicolumn{2}{c}{Confirmation} & \multicolumn{2}{c}{NAVTEST} & NAVTEST gain [95\% CI] \\
+ & Base & Frames & Base & Frames & \\\midrule
+\input{outage-table-rows}
+\end{tabular}\end{table}
+
+The two strengths and recovery rules together visit 14,446 distinct NAVTEST request--action combinations and 14,752 adjacent command pairs. Each current trajectory receives a singleton native evaluation. Its tracked states are paired with the actual previous trajectory to compute two-frame comfort and the final score. At $p=0$, per-request scores exactly matched the two unbroken online runs. At $p=1$, the base restart and common-start four-frame reconstruction at $\beta=.01$ reproduced the existing native rows. The four endpoint checks also passed on development and confirmation. Direct enumeration on sixteen short chain prefixes per population checked the probability recurrence.
+
+At $p=.20$ and $\beta=.01$, the expected frequency of matching the uninterrupted NAVTEST command rises from 97.63\% to 99.06\%. A single isolated loss changes the current choice on 1,087 of 10,040 incoming edges for a base restart and 432 for reconstruction. Among changed cases with at least three later observations, 555/595 and 212/228 respectively regain the uninterrupted online choice within three transitions, provided no further state is lost.
+
+The exact expectations concern the frozen visual emissions and logged observations. We also executed both fallbacks on decoded development requests. Each of the 48 raw-call choices agreed with independent dense physical ranking of the same raw emissions. A single unique uninterrupted request, repeated in four conditions, differed from its original batched visual export. The two menus shared 63 of 64 candidates. Every shared compatibility bit agreed. Their leading penalized scores had margins of $2.0\times10^{-5}$ and $1.1\times10^{-4}$ respectively. A separate 128-request timing study measured 791\,ms median for four-frame reconstruction with lazy tracking, compared with the 500\,ms observation interval. At $\beta=.01$ the ordered streaming service had a 508\,ms 95th percentile on 112 noninitial requests. The expected rewards above assume completed commands are issued. A service that discards late commands needs a specified deadline policy and may experience losses correlated with scene complexity.
+
+\input{outage-hard-result}
+\input{deadline-details}

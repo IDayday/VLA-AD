@@ -1,0 +1,60 @@
+{
+  "status": "PASS_B13_K1_NATIVE_PAIRED_STATISTICS",
+  "time": "2026-11-05T18:36:06.158340+00:00",
+  "rows": [
+    {
+      "family": "mean",
+      "dose": 2.0,
+      "delta_formal_K8": -1.6983962289262409,
+      "session95CI": [
+        -2.1125801961899238,
+        -1.2622211234050367
+      ]
+    },
+    {
+      "family": "centroid",
+      "dose": 1.0,
+      "delta_formal_K8": -1.3826175711980349,
+      "session95CI": [
+        -1.7353011430127334,
+        -1.019610264686659
+      ]
+    },
+    {
+      "family": "ot",
+      "dose": 1.5,
+      "delta_formal_K8": -1.4480792091941597,
+      "session95CI": [
+        -1.8732355100750435,
+        -0.9904862325108196
+      ]
+    },
+    {
+      "family": "mlp256",
+      "dose": 1.0,
+      "delta_formal_K8": -1.4632323847419109,
+      "session95CI": [
+        -1.8189707293235078,
+        -1.0983701889357542
+      ]
+    },
+    {
+      "family": "mlp512",
+      "dose": 1.0,
+      "delta_formal_K8": -1.2769791483785617,
+      "session95CI": [
+        -1.6080699986620557,
+        -0.9399980206134142
+      ]
+    }
+  ],
+  "core_Oracle": {
+    "TRAIN": 97.18881832143008,
+    "TUNE": 97.25912252554402,
+    "TEST": 95.92920537129059
+  },
+  "sessions": 44,
+  "resamples": 4000,
+  "intervals_conditional_on_trained_policies": true,
+  "no_multiple_comparison_correction": true
+}

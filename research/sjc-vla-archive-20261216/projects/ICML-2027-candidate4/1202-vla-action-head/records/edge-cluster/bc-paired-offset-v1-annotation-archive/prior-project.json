@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "c4-e4-bc-paired-offset-v1",
+  "group": "c4-vla1202-bc-paired-offset",
+  "priority": -24,
+  "submitted": "2026-12-05T18:03:19.395201+00:00",
+  "submitted_ns": 1796493799395214502,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--",
+    "{python}",
+    "-Bu",
+    "src/edge_target_explore/bc_offset_score.py",
+    "v1"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 22,
+    "memory_gb": 90.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-bc-paired-offset-forecasts",
+    "c4-e4-bc-expansion-v1"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/bc_offset.py": "9cb5ff8ddcc00c6c4c81434ac96839beb9345bbd3c34264e00c99e3186a550aa",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/bc_offset_score.py": "a7a07e03a2846d95c4bece71aefb67707d7bf0e84fa0f5017ca5168355909966",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/bc_expand.py": "0419a9ede4b61015fefcdafcb1e4728d49fb79dd4c90c3562a379ce8c7d57505",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/anchor_actor.py": "9d442516e533a6d339feaa00ca44777b9198d84c13b3c0c7c150b14809959ac2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_policies.py": "e6dafe4e0640c582cdee12098855510b949a458942318432edc100b84b7f9ca7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/readout.py": "24ede6d06a4335e38eb06eb4de1d916b0f4abce36fd0b544ee77aed0fe795434",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/bc_offset_data.py": "4971f4ad812e160635b2db04341a271bf262e59471c1f92438dc8cad6d819645",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

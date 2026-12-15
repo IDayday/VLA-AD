@@ -1,0 +1,77 @@
+{
+  "id": "m-e0d956b741f4-middle-endpoints",
+  "group": "waymo/scene-342571611546",
+  "fold": 2,
+  "head": "rl",
+  "horizon_s": 4,
+  "mode": "Commit to native plan, re-track this plan at 4 Hz.",
+  "seeds": {
+    "20261131": {
+      "worlds": [
+        "slow",
+        "fast"
+      ],
+      "plans": [
+        "slow",
+        "fast",
+        "repeated-current"
+      ],
+      "scores_pp_of_nominal_proceed": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          99.26343040898637,
+          100.1062381439186,
+          103.43432059113466
+        ]
+      ],
+      "reference_metres": 27.542910447832874,
+      "untruncated_metres": [
+        27.34003774499402,
+        27.572171524673813,
+        28.48882229274058
+      ],
+      "foreground_contact": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "control_ids": [
+        "480cd663a67cfb178a892a7ead8ee802e6b74d5be9ed9737f73fcee0ff3b2aa8",
+        "5e70cfb74c781d5b935367a5630634785c6b16a184c38556437faf8437b2f415",
+        "f9f41c064daa79cf02968f3d57cc01bfc59b5702ad77c7d9995341c2905a6309"
+      ],
+      "actual_first_controls": [
+        [
+          0.9290340701805526,
+          0.03983380040954765
+        ],
+        [
+          0.9981284101315396,
+          0.03878562771831778
+        ],
+        [
+          0.9630961586058641,
+          0.02174615688405202
+        ]
+      ],
+      "matched_minus_best_fixed_pp": 0.0,
+      "matched_pp": 50.0531190719593,
+      "best_fixed_pp": 50.0531190719593,
+      "menu_opportunity_pp": 0.0,
+      "matched_minus_repeated_current_pp": -1.6640412236080309,
+      "same_text": true,
+      "mean_plan_xy_difference_m": 0.1450686258930165
+    }
+  }
+}

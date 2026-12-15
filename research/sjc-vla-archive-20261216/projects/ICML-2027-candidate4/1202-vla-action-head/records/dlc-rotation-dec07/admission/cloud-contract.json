@@ -1,0 +1,65 @@
+{
+  "cloud_template": {
+    "cpus": 176,
+    "device_count": 16,
+    "image_resource_replica_sha256": "1544cdf4e52fa973fa2878776baa165fc8fc34a7bc4f32605686952f2bc7ff26",
+    "maximum_running_minutes": 4320,
+    "memory": 1758,
+    "nodes": 0,
+    "shared_mount_config_sha256": "01f736bd25b03c885b148e9c0bc1bc277afde37b1a2ae4fa0af7868ba0104ee1",
+    "types": "PyTorchJob",
+    "worker_command_sha256": "0301adf1cdb0863d8e98aaca64dd72176d81ab23a9c1ae65f575a22fb031ab56"
+  },
+  "cutoff_default": "2026-12-07T08:00:00+08:00",
+  "job_ids": [
+    "dlcxixhcbhkobgqd",
+    "dlc11yqzgrwk2fdt",
+    "dlcjguzuzzb9f98u"
+  ],
+  "old_verified_pod": {
+    "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/c4-edge-1204-probe-dlch36bkb1sl1c3u.probe.json",
+    "sha256": "e6826c62a2e9236638a54745739e75c27153ebc573888ec85f91be73a2aa1d0a"
+  },
+  "pool": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/dlc-dec07-production",
+  "roots": {
+    "/dev/shm": {
+      "filesystem": "tmpfs",
+      "source_sha256": "02dae179e16841345a4e5cb7996e022ea6f45aeb4cbfa4811a76934328c2d24e"
+    },
+    "/mnt/LLM_weight": {
+      "filesystem": "fuse.aliyun-alinas-efc",
+      "source_sha256": "9042dc1e32200f5f208ed467d8d2c83a57d95f8c849b9efb6540565984e707f0"
+    },
+    "/mnt/data": {
+      "filesystem": "fuse.aliyun-alinas-efc",
+      "source_sha256": "cc5fc1daaf66499b1db11e5d17f60cb44b84448adea52f82ee1612dadaa46a4a"
+    },
+    "/mnt/data_and_weight": {
+      "filesystem": "fuse.aliyun-alinas-efc",
+      "source_sha256": "f7be64741183030f63998e78b463a7cc7bf793087dc87aabe47d9b36e3ad5208"
+    },
+    "/mnt/sjc_workspace": {
+      "filesystem": "fuse.aliyun-alinas-efc",
+      "source_sha256": "6536fb029f703e4bc5923a22ba2606238f0ace2c045c7afa670becca0e61ca2d"
+    },
+    "/mnt/workspace": {
+      "filesystem": "fuse.aliyun-alinas-efc",
+      "source_sha256": "6536fb029f703e4bc5923a22ba2606238f0ace2c045c7afa670becca0e61ca2d"
+    },
+    "/mnt/yehr_workspace": {
+      "filesystem": "fuse.aliyun-alinas-efc",
+      "source_sha256": "b01948aba84d5a369b882ceee95fc58587189a94854a236885bb82bf77ab1276"
+    },
+    "/mnt/zhangt_workspace": {
+      "filesystem": "fuse.aliyun-alinas-efc",
+      "source_sha256": "cd4d27465e6a13d0c7171ffed04d2db41fac339bb497bb3fdafbc8cbf53b98b1"
+    }
+  },
+  "scope": "c4-vla1202-dec07",
+  "suggested_running_minus_one_at_cutoff": {
+    "0": 0,
+    "1": 0,
+    "2": 1,
+    "3": 2
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "v009-original-large",
+  "created": "2026-11-26T08:24:33.222582+00:00",
+  "training_cases": 65536,
+  "validation_cases": 1024,
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "source": "same TRAIN manifests as v009; targets use human future only during supervised training",
+  "runtime": "one original Edge plan through the frozen v009 head plus current front image features; the additional visual encoding has no trajectory sampler",
+  "files": {
+    "visual_head.py": "01d8fb46061dc22a9c0cbddcf3acf1bead0f920178e2d62232dcedb2cdc204b3",
+    "prepare.py": "a4a663d4144d03c70866c656d9a25d6355f27e24ada6abe741f4a90b7fa5681e",
+    "run.sh": "39c28fef5884e570f66b05466bc042658585963aeabf1e2a5f285346851bad5a",
+    "front_features.py": "3a3d03b0b87792f951cc0a55d249b1fb03e73450a17645ea2648648c5544122a",
+    "gate.json": "745fbe9f6736766e7920920a0f86ad80feffbff564ae43ce7dd8bc08b653547f",
+    "extract.py": "ac48532e236803e6f3197c5fd4658eb367e41581307fc3be63f35e790764c7b7",
+    "development.json": "96d17319b68a29cc81e5f437cb6c405c7cc3b9edbec68e2cc7fe06ad46d4df97",
+    "train.py": "314ea02f477908661e98529ee3a8c2c89434d260168abeed468ef3decf6c4281",
+    "distributed.py": "f5181bdcea8940f852775a5742b6731db2721af068b94d36834dadbad0213e85",
+    "fit-smoke.json": "daab10eb6b38921b240f2d2b298970503d21f0e59d43bf6a93af9e85c074d844"
+  }
+}

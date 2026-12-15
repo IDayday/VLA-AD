@@ -1,0 +1,677 @@
+{
+  "status": "PASS",
+  "units": {
+    "current": 225,
+    "log": 76,
+    "session": 34
+  },
+  "groups_per_recording": {
+    "2021.05.25.14.16.10_veh-35": 3,
+    "2021.05.25.14.24.08_veh-25": 1,
+    "2021.05.25.14.26.37_veh-27": 1,
+    "2021.05.25.15.59.03_veh-30": 3,
+    "2021.05.25.17.54.41_veh-35": 2,
+    "2021.06.03.12.02.06_veh-35": 1,
+    "2021.06.03.13.55.17_veh-35": 5,
+    "2021.06.03.17.06.58_veh-35": 2,
+    "2021.06.03.18.47.39_veh-35": 2,
+    "2021.06.28.13.53.26_veh-26": 1,
+    "2021.06.28.15.02.02_veh-38": 1,
+    "2021.06.28.16.29.11_veh-38": 4,
+    "2021.06.28.20.24.43_veh-38": 7,
+    "2021.08.16.14.23.37_veh-45": 5,
+    "2021.08.30.13.45.25_veh-40": 5,
+    "2021.08.30.14.54.34_veh-40": 5,
+    "2021.08.30.16.16.44_veh-40": 8,
+    "2021.09.09.17.18.51_veh-48": 1,
+    "2021.09.16.13.53.10_veh-42": 15,
+    "2021.09.16.14.39.34_veh-42": 21,
+    "2021.09.16.15.12.03_veh-42": 4,
+    "2021.09.16.15.47.30_veh-45": 3,
+    "2021.09.16.16.20.27_veh-08": 1,
+    "2021.09.16.17.40.09_veh-45": 5,
+    "2021.09.16.19.12.04_veh-42": 6,
+    "2021.09.16.19.27.01_veh-45": 19,
+    "2021.09.16.19.49.00_veh-42": 7,
+    "2021.09.16.21.13.37_veh-42": 1,
+    "2021.09.29.14.44.26_veh-28": 12,
+    "2021.09.29.15.23.04_veh-28": 2,
+    "2021.09.29.18.19.40_veh-28": 9,
+    "2021.09.29.19.02.14_veh-28": 16,
+    "2021.10.06.07.26.10_veh-52": 27,
+    "2021.10.06.08.16.17_veh-52": 20
+  },
+  "parent_manifest": {
+    "population": {
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/resources/NAVHARD_CASES.json",
+      "sha256": "d75bc3afd4e10a372e5809a185f157b5212d62b92acb9c08105a49f64e9be10e"
+    },
+    "panel": null
+  },
+  "arm": [
+    "online-memory"
+  ],
+  "control": [
+    "history-previous-vla"
+  ],
+  "effect": {
+    "current": {
+      "no_at_fault_collisions": {
+        "arm": 0.8267532964673526,
+        "control": 0.8265114128870977,
+        "difference": 0.0002418835802548854,
+        "ci95": [
+          -0.0058976545178248165,
+          0.0067207806752553195
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8267532964673526
+        ],
+        "control_each_stream": [
+          0.8265114128870977
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "drivable_area_compliance": {
+        "arm": 0.829719678315445,
+        "control": 0.8167722261627812,
+        "difference": 0.012947452152663743,
+        "ci95": [
+          -0.000633229725627363,
+          0.028675290188480248
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.829719678315445
+        ],
+        "control_each_stream": [
+          0.8167722261627812
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "time_to_collision_within_bound": {
+        "arm": 0.8088246257524333,
+        "control": 0.811568706239265,
+        "difference": -0.002744080486831775,
+        "ci95": [
+          -0.01023615282287437,
+          0.004223712597212055
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8088246257524333
+        ],
+        "control_each_stream": [
+          0.811568706239265
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "ego_progress": {
+        "arm": 0.650411121279713,
+        "control": 0.6529985388625611,
+        "difference": -0.002587417582848237,
+        "ci95": [
+          -0.007572343894120052,
+          0.0018870640864946313
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.650411121279713
+        ],
+        "control_each_stream": [
+          0.6529985388625611
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "driving_direction_compliance": {
+        "arm": 0.8927309442814567,
+        "control": 0.8922120256429252,
+        "difference": 0.0005189186385313859,
+        "ci95": [
+          -0.0067552990052646925,
+          0.007441411987421642
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8927309442814567
+        ],
+        "control_each_stream": [
+          0.8922120256429252
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "lane_keeping": {
+        "arm": 0.47052510777852746,
+        "control": 0.4625753634522742,
+        "difference": 0.007949744326253356,
+        "ci95": [
+          -0.004457408406871338,
+          0.021309779507149438
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.47052510777852746
+        ],
+        "control_each_stream": [
+          0.4625753634522742
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "traffic_light_compliance": {
+        "arm": 0.9856507936733141,
+        "control": 0.9856507936733137,
+        "difference": 3.508304757826641e-16,
+        "ci95": [
+          0.0,
+          1.0524914273468778e-15
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.9856507936733141
+        ],
+        "control_each_stream": [
+          0.9856507936733137
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "history_comfort": {
+        "arm": 0.9390029326669008,
+        "control": 0.9369190119725929,
+        "difference": 0.0020839206943078174,
+        "ci95": [
+          -0.005624235399082799,
+          0.01270761795818664
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.9390029326669008
+        ],
+        "control_each_stream": [
+          0.9369190119725929
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "two_frame_extended_comfort": {
+        "arm": 0.565987353513237,
+        "control": 0.42035351065127097,
+        "difference": 0.14563384286196607,
+        "ci95": [
+          0.10386665973163318,
+          0.1884776631978426
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.565987353513237
+        ],
+        "control_each_stream": [
+          0.42035351065127097
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "score": {
+        "arm": 0.44330853085041483,
+        "control": 0.42100755056507627,
+        "difference": 0.02230098028533864,
+        "ci95": [
+          0.010205149148531729,
+          0.03624892433068189
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.44330853085041483
+        ],
+        "control_each_stream": [
+          0.42100755056507627
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "stage_one": {
+        "arm": 0.8162023108258968,
+        "control": 0.7996044295749689,
+        "difference": 0.016597881250927798,
+        "ci95": [
+          0.00916587745793992,
+          0.02511082958594789
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8162023108258968
+        ],
+        "control_each_stream": [
+          0.7996044295749689
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "stage_two": {
+        "arm": 0.5376259633701882,
+        "control": 0.5244549532210322,
+        "difference": 0.01317101014915598,
+        "ci95": [
+          0.0004369284734400113,
+          0.02715610158201218
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.5376259633701882
+        ],
+        "control_each_stream": [
+          0.5244549532210322
+        ],
+        "valid_bootstrap_draws": 8000
+      }
+    },
+    "log": {
+      "no_at_fault_collisions": {
+        "arm": 0.8267532964673526,
+        "control": 0.8265114128870977,
+        "difference": 0.0002418835802548854,
+        "ci95": [
+          -0.00039300402944064027,
+          0.0008717487652668351
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8267532964673526
+        ],
+        "control_each_stream": [
+          0.8265114128870977
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "drivable_area_compliance": {
+        "arm": 0.829719678315445,
+        "control": 0.8167722261627812,
+        "difference": 0.012947452152663743,
+        "ci95": [
+          -0.0007872176401820227,
+          0.027450436099936533
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.829719678315445
+        ],
+        "control_each_stream": [
+          0.8167722261627812
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "time_to_collision_within_bound": {
+        "arm": 0.8088246257524333,
+        "control": 0.811568706239265,
+        "difference": -0.002744080486831775,
+        "ci95": [
+          -0.009195967105484718,
+          0.0031142347741060085
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8088246257524333
+        ],
+        "control_each_stream": [
+          0.811568706239265
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "ego_progress": {
+        "arm": 0.650411121279713,
+        "control": 0.6529985388625611,
+        "difference": -0.002587417582848237,
+        "ci95": [
+          -0.007025781146258502,
+          0.0017666529948930985
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.650411121279713
+        ],
+        "control_each_stream": [
+          0.6529985388625611
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "driving_direction_compliance": {
+        "arm": 0.8927309442814567,
+        "control": 0.8922120256429252,
+        "difference": 0.0005189186385313859,
+        "ci95": [
+          -0.0068451999142867944,
+          0.007395797596113293
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8927309442814567
+        ],
+        "control_each_stream": [
+          0.8922120256429252
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "lane_keeping": {
+        "arm": 0.47052510777852746,
+        "control": 0.4625753634522742,
+        "difference": 0.007949744326253356,
+        "ci95": [
+          -0.003663586158234561,
+          0.02006917783305972
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.47052510777852746
+        ],
+        "control_each_stream": [
+          0.4625753634522742
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "traffic_light_compliance": {
+        "arm": 0.9856507936733141,
+        "control": 0.9856507936733137,
+        "difference": 3.508304757826641e-16,
+        "ci95": [
+          0.0,
+          1.1566902897691375e-15
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.9856507936733141
+        ],
+        "control_each_stream": [
+          0.9856507936733137
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "history_comfort": {
+        "arm": 0.9390029326669008,
+        "control": 0.9369190119725929,
+        "difference": 0.0020839206943078174,
+        "ci95": [
+          -0.00608590657852367,
+          0.01267748003631163
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.9390029326669008
+        ],
+        "control_each_stream": [
+          0.9369190119725929
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "two_frame_extended_comfort": {
+        "arm": 0.565987353513237,
+        "control": 0.42035351065127097,
+        "difference": 0.14563384286196607,
+        "ci95": [
+          0.10445226220178837,
+          0.18986023653406067
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.565987353513237
+        ],
+        "control_each_stream": [
+          0.42035351065127097
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "score": {
+        "arm": 0.44330853085041483,
+        "control": 0.42100755056507627,
+        "difference": 0.02230098028533864,
+        "ci95": [
+          0.011480173075124875,
+          0.034034839710590674
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.44330853085041483
+        ],
+        "control_each_stream": [
+          0.42100755056507627
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "stage_one": {
+        "arm": 0.8162023108258968,
+        "control": 0.7996044295749689,
+        "difference": 0.016597881250927798,
+        "ci95": [
+          0.007690201407843724,
+          0.027451871509211547
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8162023108258968
+        ],
+        "control_each_stream": [
+          0.7996044295749689
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "stage_two": {
+        "arm": 0.5376259633701882,
+        "control": 0.5244549532210322,
+        "difference": 0.01317101014915598,
+        "ci95": [
+          0.00022302582766397803,
+          0.02690793284360509
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.5376259633701882
+        ],
+        "control_each_stream": [
+          0.5244549532210322
+        ],
+        "valid_bootstrap_draws": 8000
+      }
+    },
+    "session": {
+      "no_at_fault_collisions": {
+        "arm": 0.8267532964673526,
+        "control": 0.8265114128870977,
+        "difference": 0.0002418835802548854,
+        "ci95": [
+          -0.0004090153415616471,
+          0.0008697567912498911
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8267532964673526
+        ],
+        "control_each_stream": [
+          0.8265114128870977
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "drivable_area_compliance": {
+        "arm": 0.829719678315445,
+        "control": 0.8167722261627812,
+        "difference": 0.012947452152663743,
+        "ci95": [
+          0.0015369979626736802,
+          0.022574338752795447
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.829719678315445
+        ],
+        "control_each_stream": [
+          0.8167722261627812
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "time_to_collision_within_bound": {
+        "arm": 0.8088246257524333,
+        "control": 0.811568706239265,
+        "difference": -0.002744080486831775,
+        "ci95": [
+          -0.009324529511705435,
+          0.0030522400326375818
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8088246257524333
+        ],
+        "control_each_stream": [
+          0.811568706239265
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "ego_progress": {
+        "arm": 0.650411121279713,
+        "control": 0.6529985388625611,
+        "difference": -0.002587417582848237,
+        "ci95": [
+          -0.007303222867788339,
+          0.0027500299506025383
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.650411121279713
+        ],
+        "control_each_stream": [
+          0.6529985388625611
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "driving_direction_compliance": {
+        "arm": 0.8927309442814567,
+        "control": 0.8922120256429252,
+        "difference": 0.0005189186385313859,
+        "ci95": [
+          -0.005992289750347894,
+          0.00702595481969033
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8927309442814567
+        ],
+        "control_each_stream": [
+          0.8922120256429252
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "lane_keeping": {
+        "arm": 0.47052510777852746,
+        "control": 0.4625753634522742,
+        "difference": 0.007949744326253356,
+        "ci95": [
+          -0.001588097934483136,
+          0.016295576117249567
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.47052510777852746
+        ],
+        "control_each_stream": [
+          0.4625753634522742
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "traffic_light_compliance": {
+        "arm": 0.9856507936733141,
+        "control": 0.9856507936733137,
+        "difference": 3.508304757826641e-16,
+        "ci95": [
+          0.0,
+          1.1440124210268145e-15
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.9856507936733141
+        ],
+        "control_each_stream": [
+          0.9856507936733137
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "history_comfort": {
+        "arm": 0.9390029326669008,
+        "control": 0.9369190119725929,
+        "difference": 0.0020839206943078174,
+        "ci95": [
+          -0.006460213291057135,
+          0.010966662937165928
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.9390029326669008
+        ],
+        "control_each_stream": [
+          0.9369190119725929
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "two_frame_extended_comfort": {
+        "arm": 0.565987353513237,
+        "control": 0.42035351065127097,
+        "difference": 0.14563384286196607,
+        "ci95": [
+          0.10404742001134934,
+          0.18475618819392572
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.565987353513237
+        ],
+        "control_each_stream": [
+          0.42035351065127097
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "score": {
+        "arm": 0.44330853085041483,
+        "control": 0.42100755056507627,
+        "difference": 0.02230098028533864,
+        "ci95": [
+          0.011095305248730022,
+          0.03234752934557105
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.44330853085041483
+        ],
+        "control_each_stream": [
+          0.42100755056507627
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "stage_one": {
+        "arm": 0.8162023108258968,
+        "control": 0.7996044295749689,
+        "difference": 0.016597881250927798,
+        "ci95": [
+          0.006861798915397122,
+          0.02737918455492708
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.8162023108258968
+        ],
+        "control_each_stream": [
+          0.7996044295749689
+        ],
+        "valid_bootstrap_draws": 8000
+      },
+      "stage_two": {
+        "arm": 0.5376259633701882,
+        "control": 0.5244549532210322,
+        "difference": 0.01317101014915598,
+        "ci95": [
+          0.004108522036708386,
+          0.02108669040802431
+        ],
+        "eligible": 225,
+        "arm_each_stream": [
+          0.5376259633701882
+        ],
+        "control_each_stream": [
+          0.5244549532210322
+        ],
+        "valid_bootstrap_draws": 8000
+      }
+    }
+  }
+}

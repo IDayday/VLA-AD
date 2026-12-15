@@ -1,0 +1,99 @@
+{
+  "contrast": "first complete matched six-head runs, one-third minus zero, different physical nodes",
+  "scenarios": 436,
+  "reconstructions": 81,
+  "draws": 10000,
+  "seed": 271160,
+  "native": {
+    "proposal-ensemble-se2-mean": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/proposal-ensemble-se2-mean/full/complete.json",
+      "sha256": "27da17f7c84c83930233f4c1a3ea463b086d8e97dd5fc23ee352ee84dcda67aa"
+    },
+    "six-hard-mean": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/six-hard-mean/full/complete.json",
+      "sha256": "7f7f5ddeba33279eb6d2e05a4ca7678699ac56eb196f3e8a99d7d674a907b642"
+    }
+  },
+  "metrics": {
+    "hdscore": {
+      "one_third": 0.4519895495773265,
+      "zero": 0.414397913226687,
+      "delta": 0.037591636350639605,
+      "ci95": [
+        0.008878174107633148,
+        0.06602676122270774
+      ]
+    },
+    "rc": {
+      "one_third": 0.5431472193250811,
+      "zero": 0.49583483439669407,
+      "delta": 0.047312384928387165,
+      "ci95": [
+        0.01784657487577339,
+        0.07762193918745601
+      ]
+    },
+    "pdms": {
+      "one_third": 0.6056478116887211,
+      "zero": 0.615385656889444,
+      "delta": -0.009737845200723032,
+      "ci95": [
+        -0.029452890432689883,
+        0.009866358192771386
+      ]
+    },
+    "nc": {
+      "one_third": 0.6753165958531145,
+      "zero": 0.710157177002709,
+      "delta": -0.034840581149594436,
+      "ci95": [
+        -0.05273998480369117,
+        -0.01842103498968999
+      ]
+    },
+    "dac": {
+      "one_third": 0.9646630645976966,
+      "zero": 0.9523511666672629,
+      "delta": 0.012311897930433642,
+      "ci95": [
+        0.0017044667828877808,
+        0.02653668381136249
+      ]
+    },
+    "ttc": {
+      "one_third": 0.6068362348350911,
+      "zero": 0.6340486886819485,
+      "delta": -0.02721245384685737,
+      "ci95": [
+        -0.047727235774340335,
+        -0.007584358624845491
+      ]
+    },
+    "c": {
+      "one_third": 0.9660494947201369,
+      "zero": 0.9196047387213088,
+      "delta": 0.04644475599882806,
+      "ci95": [
+        0.03644580925278259,
+        0.05738596195423391
+      ]
+    }
+  },
+  "symmetric_product": {
+    "route": {
+      "delta": 0.03773185799993604,
+      "ci95": [
+        0.013209847926199177,
+        0.06325844092536476
+      ]
+    },
+    "quality": {
+      "delta": -0.00014022164929643224,
+      "ci95": [
+        -0.009118483585395389,
+        0.008389431898659221
+      ]
+    },
+    "max_reconstruction_error": 1.1102230246251565e-16
+  }
+}

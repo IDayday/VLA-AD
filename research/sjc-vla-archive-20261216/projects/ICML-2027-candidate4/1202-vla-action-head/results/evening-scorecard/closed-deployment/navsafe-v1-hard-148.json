@@ -1,0 +1,92 @@
+{
+  "scope": "Fixed 16-case gate plus two fully completed 66-case groups; includes no partial episodes. A complete-population score still requires 132 other registered cases.",
+  "actor": "human-six-e10-a00",
+  "complete_groups": [
+    "paired-gate-v1",
+    "balanced-shard-02-v1",
+    "balanced-shard-03-v1"
+  ],
+  "cases": 148,
+  "source_recordings": 39,
+  "full_target": 280,
+  "official_per_episode_DS_mean": 62.73381081081081,
+  "successes": 74,
+  "control_pairs": {
+    "winner": {
+      "control_DS": 65.32170270270271,
+      "A_minus_control": -2.5878918918918923,
+      "ci95": [
+        -7.834344901822902,
+        2.3054109180631217
+      ]
+    },
+    "native-soft-mix": {
+      "control_DS": 64.6120608108108,
+      "A_minus_control": -1.87825,
+      "ci95": [
+        -5.505945725722015,
+        1.2937570350404304
+      ]
+    },
+    "expert": {
+      "control_DS": 63.25757432432432,
+      "A_minus_control": -0.5237635135135139,
+      "ci95": [
+        -5.6218027196608595,
+        5.112089820173624
+      ]
+    },
+    "bc-mean-joint-a33": {
+      "control_DS": 59.83012162162162,
+      "A_minus_control": 2.903689189189189,
+      "ci95": [
+        -0.9007133459850014,
+        6.2225471867267705
+      ]
+    },
+    "proposal-ensemble-se2-mean": {
+      "control_DS": 58.856263513513504,
+      "A_minus_control": 3.877547297297297,
+      "ci95": [
+        0.435751618834328,
+        7.303999214113872
+      ]
+    }
+  },
+  "mean_needed_on_other_132_for_full_DS_70": 78.1469393939394,
+  "all_initial_cameras_and_history_match": true,
+  "rows": {
+    "path": "results/evening-scorecard/closed-deployment/navsafe-v1-hard-148.csv",
+    "sha256": "8941324f3052c9df5249ef9c4a5def92d0075522fd335c418150e90300927f5c"
+  },
+  "native_groups": [
+    {
+      "path": "runtime/edge-external/navsafe/ensemble-final-b/balanced-shard-02-v1/accepted.json",
+      "sha256": "9c700d8a15d641c59bfe1cd7f02404b2110f60737e166298bdf20bdfa45e6d44"
+    },
+    {
+      "path": "runtime/edge-external/navsafe/ensemble-final-b/balanced-shard-03-v1/accepted.json",
+      "sha256": "19f64f70ebf3914a2ef6c5891356f9dd1204846c2cda5d44c2dc82791b33d48a"
+    },
+    {
+      "path": "runtime/edge-external/navsafe/ensemble-final-b/paired-gate-v1/accepted.json",
+      "sha256": "f82c8d795433550f38abb2f79249befa59834475f78c8f70e90f63549716875e"
+    },
+    {
+      "path": "runtime/edge-external/navsafe/human-final-a/balanced-shard-02-v1/accepted.json",
+      "sha256": "a4635056357308784d9d3f7d6547635dac1efb14cb2319ee6683a18528096754"
+    },
+    {
+      "path": "runtime/edge-external/navsafe/human-final-a/balanced-shard-03-v1/accepted.json",
+      "sha256": "5f98cebcdbad43f82b92fb56b8a5733b989c4214e2b7e60fb3d5931a79cc1ca1"
+    },
+    {
+      "path": "runtime/edge-external/navsafe/human-final-a/paired-gate-v1/accepted.json",
+      "sha256": "553661f4702a7c880d9f137b78d6b3660688ccbaaf72d8317d656f93aa317f6b"
+    }
+  ],
+  "full_control_scores": {
+    "path": "runtime/edge-external/navsafe/ensemble-final-b/matched-full-with-single/complete.json",
+    "sha256": "6d39d113d60ebb39f10a57ae5a3024d5eb394ff341fcddd2c7572f9c74bc14f0"
+  }
+}

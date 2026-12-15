@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "c4-1202-executable-witness-512",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T19:08:48.217621+00:00",
+  "submitted_ns": 1796238528217637912,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-B",
+    "src/executable_witness_dlc.py",
+    "512"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 32,
+    "memory_gb": 96.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_physical.py": "86b99d32aed20f31a80c40c726a096a26f9a5988fdc91ec8a760ec6acad13087",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_solve.py": "aaaf8ed7ccb284979b2879dd2501d35b5d792e13b7f0a014a23a02217e3617da",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/smooth_choice_verify.py": "88825165b8e555060b2399649d6e46cb663f0cdade2577cf019579df576e6fef",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/executable-witness/panel-4/summary-verified.json": "726811c3c72ed33f59905c53fdfdc88f75761d7d1b6b0c8c5fa4878cde874892",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/executable_witness_dlc.py": "0cfca2a90c6684d831ab63df4618cd188e04d327fc3aaef4fe6fb5e5279b4eef",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/records/executable-witness-lock.json": "9cd89c4c1b6414bc87980e829c5306fea730c5e14199df1adfbb012376a870f3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/executable_witness_verify.py": "65a89866bffda255654f5de25582bae38ff19db8b9c38025fb937d67501d1339",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/executable-witness-contract.md": "ad76b257c1e12b4134a54b93807d9993c22ea430ca61ebd74ff42e2909161eca",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/executable_witness_search.py": "f042c8954772b74e72d7fb081baae3f67a34db24585937cc526fa06594b990df",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/executable_witness.py": "e3336b0aff8339fb910553161243190ff1d79f32664d6ae3568a44d438054d8f"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

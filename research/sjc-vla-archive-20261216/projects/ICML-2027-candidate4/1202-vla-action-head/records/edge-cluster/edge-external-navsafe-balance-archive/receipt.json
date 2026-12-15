@@ -1,0 +1,25 @@
+{
+  "snapshot_utc": "2026-12-04T13:02:49.348753+00:00",
+  "old_specs_sha256": {
+    "c4-e4-navsafe-paired-shard-00-v1": "a6a085ac6b6131342aabc177ef86f5097a6a70c98183a8ccbd90498378514cbf",
+    "c4-e4-navsafe-paired-shard-01-v1": "489a9e491418ca3f126f08095f8e285749c15aa510a84fbe6772731daed84d56",
+    "c4-e4-navsafe-paired-shard-02-v1": "b214334866e478e303ec4ad2a5d60a5f67b9fb2beccc001d56bc455b4d7bbd89",
+    "c4-e4-navsafe-paired-shard-03-v1": "31d9e6c91de0cd91102f3a3b03548382aa6e877819237604c7ce45d90ab4062d",
+    "c4-e4-navsafe-paired-shard-04-v1": "578fec00b76bca555475f67def137bbb5c80ce967d65a8880c799a9791b312e7",
+    "c4-e4-navsafe-paired-shard-05-v1": "afc5fc1afcddcaf3fd37ae13feb870f3e56b70e15b33fc81c8a1685b0073db86",
+    "c4-e4-navsafe-paired-shard-06-v1": "65b7e1bafa2b59e4c5ed98b7d1e04ca07cb998e5e2b7556b583a0c816bcc4d64",
+    "c4-e4-navsafe-paired-shard-07-v1": "1fd15508567e37f71c2d6b9695f8e8cde1cdd147ea20880bde91d86929825680",
+    "c4-e4-navsafe-paired-aggregate-v1": "f673fe3121d94922ffe83242a6dc2d55b63960fc70a9d68115f05c9a6f1dfa74"
+  },
+  "preserved_gate": "c4-e4-navsafe-paired-gate-v1",
+  "balanced_schedule_sha256": "a5e9784d2124dd63b55936fed6aaa4285af97e5fabb9db9b5871ba6e228a2d6a",
+  "unchanged_aggregate_id": "c4-e4-navsafe-paired-aggregate-v1",
+  "replacements": [
+    "c4-e4-navsafe-paired-balanced-00-v2",
+    "c4-e4-navsafe-paired-balanced-01-v2",
+    "c4-e4-navsafe-paired-balanced-02-v2",
+    "c4-e4-navsafe-paired-balanced-03-v2"
+  ],
+  "restore_command": "python3 -B src/edge_external/promote_navsafe_balanced.py --restore",
+  "restore_requires_all_replacements_unclaimed": true
+}

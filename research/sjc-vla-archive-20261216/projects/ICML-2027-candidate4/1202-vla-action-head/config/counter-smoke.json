@@ -1,0 +1,132 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "pack": "runtime/dense-probes",
+    "native": "records/onpolicy-smoke-packed",
+    "projection": "runtime/offgrid-gradient-4",
+    "init": "runs/level-confirm/levels-s1/weights.pt",
+    "steps": 4,
+    "batch": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.015,
+    "seed": 270756,
+    "margin": 0.2,
+    "pref_weight": 0.12,
+    "smoke": true,
+    "tune_limit": 32
+  },
+  "trials": [
+    {
+      "name": "static-s1",
+      "method": "static",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "false_only-s1",
+      "method": "false_only",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "all_low-s1",
+      "method": "all_low",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "both-s1",
+      "method": "both",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "all_high-s1",
+      "method": "all_high",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "separate-s1",
+      "method": "separate",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "matched_false-s1",
+      "method": "matched_false",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "matched_consistent-s1",
+      "method": "matched_consistent",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "shuffled-s1",
+      "method": "shuffled",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "single-s1",
+      "method": "single",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "both_false-s1",
+      "method": "both_false",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "false_x2-s1",
+      "method": "false_only",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "static_x2-s1",
+      "method": "static",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "both_x2-s1",
+      "method": "both",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "all_low_x2-s1",
+      "method": "all_low",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "teacher-s1",
+      "method": "static",
+      "seed": 270757,
+      "pref_weight": 0,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    }
+  ]
+}

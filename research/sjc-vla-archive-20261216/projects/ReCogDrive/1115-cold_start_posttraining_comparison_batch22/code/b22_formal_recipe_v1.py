@@ -1,0 +1,58 @@
+"""Build the formal course from frozen TUNE LR choice and measured cost only."""
+from b22_common_v1 import *
+import argparse,math,statistics
+POOL=Path('/mnt/workspace/compute-pool/pools/main')
+
+def task_cost(ident):
+    s=read(POOL/'claims'/ident/'STARTED.json');e=read(POOL/'results'/(ident+'.json'))
+    assert e['status']=='COMPLETE'
+    sec=(datetime.datetime.fromisoformat(e['time'])-datetime.datetime.fromisoformat(s['time'])).total_seconds()
+    return dict(GPU_hours=len(s['allocation']['devices'])*sec/3600,seconds=sec)
+
+def main(group):
+    selection=read(ROOT/'selection'/group/'LR_SELECTION_V1.json');best=selection['selected'];source=ROOT/'configs'/group/(best['trial']+'.json')
+    cfg=read(source);slug=group.lower().replace('-','_');train_task=slug+'_'+best['trial'].split('_')[0]+'_pilot_train_v1'
+    training=task_cost(train_task);pilot=read(ROOT/'runs'/group/best['trial']/'pilot/attempts'/train_task/'COMPLETE.json')
+    per_update=16*max(v['training_loop_seconds'] for v in pilot['ranks'])/3600/pilot['completed_updates']
+    initialization_GPUh=max(0.,training['GPU_hours']-per_update*pilot['completed_updates'])
+    prediction=task_cost(slug+'_six_LR_panel_predictions_v1')
+    panel_count=len(read(ROOT/'manifests/LR_TUNE_PANEL_V1.json')['indices'])
+    bundle=read(ROOT/'evaluation'/group/'LR_PANEL_PREDICTIONS_V1.json')
+    affine=[];parent_seconds=0.
+    for row in bundle['rows']:
+        record=read(row['prediction']['path']);parent_seconds+=record['wall_seconds']
+        loop=max(read(p)['wall_seconds'] for p in record['rank_receipts'])
+        overhead=max(0.,record['wall_seconds']-loop)
+        affine.append(overhead+loop*(17475/panel_count))
+    bundle_overhead_per_point=max(0.,prediction['seconds']-parent_seconds)/6
+    tune_per_point=16*(statistics.mean(affine)+bundle_overhead_per_point)/3600
+    initial=read(ROOT/'resources/INITIAL_TASK_GRAPH_V1.json');route=next(r for r in initial['routes'] if r['group']==group)
+    prep=task_cost(route['cold_formal'])['GPU_hours']
+    # BAL CPU mining is still in the build ledger; GPU-h zero does not mean free
+    # CPU work. NAT never receives this stage or its labels.
+    budget=read(ROOT/'manifests/G1_REFERENCE_V1.json')['budget_GPU_hours']
+    epoch_cost=per_update*cfg['updates_per_epoch']+tune_per_point
+    prefix_epochs=max(20 if cfg['kind']=='SFT' else 10,math.ceil(max(0.,budget-prep-initialization_GPUh)/epoch_cost))
+    prefix=prefix_epochs*cfg['updates_per_epoch'];target=prefix+6*cfg['updates_per_epoch']
+    formal=dict(cfg,trial='FORMAL_V1',search_only=False,schedule_updates=prefix,target_updates=target,
+                checkpoints=([336,672] if cfg['kind']=='GRPO' else []),
+                formal_initialization='original public IL; pilot optimizer and weights forbidden',
+                post_prefix_schedule=[dict(epochs=3,initial_LR_multiple=.03),dict(epochs=3,initial_LR_multiple=.01)],
+                more_epochs_if_full_TUNE_improves=True,no_hard_stop_at_target=True)
+    path=ROOT/'configs'/group/'FORMAL_V1.json'
+    if path.exists():assert read(path)==formal
+    else:save(path,formal)
+    save(ROOT/'resources/formal_recipes'/group/'COMPLETE.json',dict(status='FROZEN_B22_FORMAL_COURSE_BEFORE_TEST',time=stamp(),
+        group=group,configuration=ref(path),LR_selection=ref(ROOT/'selection'/group/'LR_SELECTION_V1.json'),
+        budget_GPU_hours=budget,preparation_GPU_hours=prep,pilot_measured_GPUh_per_update=per_update,
+        full_TUNE_GPUh_per_checkpoint_estimate=tune_per_point,prefix_epochs=prefix_epochs,
+        formal_initialization_GPUh_estimate=initialization_GPUh,
+        TUNE_extrapolation='measured fixed startup plus per-rank processing loop scaled by scenes, not scaling startup',
+        target_with_two_low_LR_windows=target,expected_prefix_GPUh=prep+initialization_GPUh+prefix_epochs*epoch_cost,
+        boundary_is_estimate_final_eligibility_uses_actual_cost=True,
+        tests_read_for_recipe=False,parameter_or_optimizer_from_pilot_used=False,
+        does_not_claim_convergence_without_all_full_TUNE_curves=True))
+    print('B22_FORMAL_RECIPE_FROZEN',group,cfg['initial_lr'],prefix_epochs,flush=True)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--group',required=True);a=p.parse_args();main(a.group)

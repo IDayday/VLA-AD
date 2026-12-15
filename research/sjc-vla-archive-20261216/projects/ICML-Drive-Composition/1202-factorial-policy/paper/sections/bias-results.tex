@@ -1,0 +1,8 @@
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{figs/pace}
+\caption{Checkpoint-specific timing structure on Qwen NAVTEST. Left: step speed after subtracting each four-second plan's least-squares linear trend. Shading is the paired-cohort recording-bootstrap interval for the mean at each step. Right: empirical distribution of the normalized RMS jerk revision used in extended comfort for 10,040 adjacent simulated plans. Values above one fail this particular gate; the other gates are evaluated jointly. A clock refit changes the requested timing without consulting the previous plan.}
+\label{fig:pace}
+\end{figure*}
+
+\paragraph{How much is a repeatable timing bias?}
+Subtracting a fixed conditional horizon profile fitted without outcome labels raises Qwen ePDMS from 84.88 to 89.32 on NAVTEST and from 29.48 to 32.58 on NAVHARD. Reversing the order of the learned correction gives 83.30 and 28.84 respectively. The correction's temporal phase matters. However the matched overlap fit improves on its unpaired control by only 0.05 [0.01,0.09] NAVTEST points, and it trails the measured-speed cubic by 0.65 [0.50,0.83]. Repeated timing structure explains part of the loss; these comparisons favor the simpler single-trajectory cubic over training a correction specifically to this head.

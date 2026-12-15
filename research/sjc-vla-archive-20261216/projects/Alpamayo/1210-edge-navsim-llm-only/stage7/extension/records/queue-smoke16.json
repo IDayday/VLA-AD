@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "edge1210-s7-extension-smoke16",
+  "group": "edge1210-s7-extension",
+  "priority": -1200,
+  "submitted": "2026-12-13T09:22:21.403628+00:00",
+  "submitted_ns": 1797153741403642085,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/entry.sh",
+    "smoke16"
+  ],
+  "cwd": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension",
+  "resources": {
+    "gpus": 16,
+    "cpus": 160,
+    "memory_gb": 1250
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/records/smoke-1.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/smoke16/config.yaml": "1ff5104257d6edac81dda277fa16c1daae349bdbb189e5dc154c25f7067b7471",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/campaign.py": "c7092fca5268ebd588bd9446a599fe7b507d759e57a6e1caaf92d06da860c193",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/environment.sh": "a5a1b55de910b54fb368559490e0a05f123689b1c2178c31eee99ae5f08f852a",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/code/joint.py": "9ee6404f2e243465f301622502874fe814def416fe3ecaec4b5868507cdcd37c",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/train_extension.py": "ee5458b26abc5edfa027313dc99649fe2ccb19345300c808052fe87918ff7c71",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/audit_stage7.py": "5250abb7f5a5942029c5c35c16595939f507680d125213307ba48b92a0657711",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/entry.sh": "00969421df4ffd1f7af1b315f7697c4ffae9d5dd9dd42c6bd35971b60a5cdc89"
+  },
+  "exclusive": true,
+  "stall_seconds": null,
+  "timeout_seconds": 2700,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,44 @@
+{
+  "feedback": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/K32/merged/v1/L0/COMPLETE.json",
+  "delta_path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/K32/merged/v1/L0/delta.npy",
+  "name": "B16_NEW_A6_DIRECT_S20261027",
+  "K": 32,
+  "base_family": "IL_V2",
+  "course": "DIRECT3",
+  "seed": 20261027,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 0.0001,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 1.0,
+  "workflow_root": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/workflow/NEW",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/K32/merged/v1/L0/COMPLETE.json",
+  "driver_conditions": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/input_cache/COMPLETE.json",
+  "native_head_source": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/behavior_teacher/COMPLETE.json",
+  "teacher_count": 32768,
+  "view": "current front only",
+  "no_CEM": true,
+  "no_synthetic": true,
+  "source_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/MULTI_SPEC.json",
+    "sha256": "8b355275f65db20745bbbd710d94c5c5604c770b9f90aac74cb1f47a87836476"
+  },
+  "initialization": "fresh random shared two-block readout; native DrivoR attention and six heads; no historical learned A",
+  "engineering_recovery": {
+    "reason": "NFS ESTALE in supervisor progress read; complete fresh F training; same A/prediction/source/budget",
+    "previous_config": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/configs/K32_L1_S20261027.json",
+    "previous_name": "K32_MAIN_L1_S20261027"
+  },
+  "auxiliary_kind": "TOKEN_READOUT",
+  "light_blocks": 2,
+  "light_width": 256,
+  "light_queries": 8,
+  "source_baseline": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/resources/NEW_BASELINE.json",
+    "sha256": "9f751829ad085bbd0506e844b2cbaa8928b40da75d99dcc66b66ca75119dbbaa"
+  },
+  "ablation": "A6_DIRECT"
+}

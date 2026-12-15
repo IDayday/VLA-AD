@@ -1,0 +1,1217 @@
+{
+  "scope": "previously opened native development receipts; no new board, weights or simulator calls",
+  "menu": "confirm_qwen5",
+  "aggregate": {
+    "scenes": 8,
+    "zero_query_progress_guess_correct": 6,
+    "zero_query_progress_risk_optimal": 6,
+    "minimum_risk_ties": 8,
+    "unique_winner_on_risk_alone": 0,
+    "better_risk_than_native_first": 2,
+    "cube_minimum_certificates": 22,
+    "one_unrestricted_flip_can_change_winner": 8,
+    "joint": {
+      "ordered": 16,
+      "gbs": 55,
+      "information": 16,
+      "class_edge": 25,
+      "lazy_risk": 14,
+      "minimum_certificate": 13,
+      "zero_query_hard": 0,
+      "bayes_actual": 16,
+      "sum_optimal_minimax": 50
+    },
+    "local": {
+      "ordered": 16,
+      "gbs": 57,
+      "information": 14,
+      "class_edge": 28,
+      "lazy_risk": 14,
+      "minimum_certificate": 14,
+      "zero_query_hard": 0,
+      "bayes_actual": 14,
+      "sum_optimal_minimax": 51
+    }
+  },
+  "cases": [
+    {
+      "id": "gs-dfab7c54db6b",
+      "group": "nuscenes/scene-0051",
+      "physical_cells": 10,
+      "winner": 4,
+      "cube_minimum_certificate": 5,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 3,
+      "first_action_risk": 1,
+      "winner_risk": 0,
+      "max_progress_action_risk": 1,
+      "tied_at_min_risk": 2,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 4,
+          "coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "lower_bound_iterations": [
+            4
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 3,
+              "challenger": 0,
+              "action_words": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "4",
+              "component": 2,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "64",
+              "component": 3,
+              "challenger": 3,
+              "action_words": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "difference": "256",
+              "component": 9,
+              "challenger": 0,
+              "action_words": [
+                1,
+                1,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "ordered": 5,
+        "gbs": 9,
+        "information": 6,
+        "class_edge": 7,
+        "lazy_risk": 4,
+        "optimal_tree": {
+          "optimal_prior_expected": 3.3681494140624997,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 4,
+          "coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "lower_bound_iterations": [
+            4
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 0,
+              "challenger": 0,
+              "action_words": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "4",
+              "component": 0,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "64",
+              "component": 0,
+              "challenger": 3,
+              "action_words": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "difference": "256",
+              "component": 0,
+              "challenger": 2,
+              "action_words": [
+                1,
+                1,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "ordered": 5,
+        "gbs": 9,
+        "information": 4,
+        "class_edge": 8,
+        "lazy_risk": 4,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.8321464598205304,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gs-e6723722dd78",
+      "group": "kitti360/scene-6180_6380",
+      "physical_cells": 10,
+      "winner": 0,
+      "cube_minimum_certificate": 2,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 0,
+      "first_action_risk": 0,
+      "winner_risk": 0,
+      "max_progress_action_risk": 0,
+      "tied_at_min_risk": 5,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              0
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 1,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 6,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.657490234375,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              0
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 0,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 6,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.360260794158106,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gs-3b13f13ca5f5",
+      "group": "waymo/scene-152217047339",
+      "physical_cells": 10,
+      "winner": 3,
+      "cube_minimum_certificate": 2,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 3,
+      "first_action_risk": 0,
+      "winner_risk": 0,
+      "max_progress_action_risk": 0,
+      "tied_at_min_risk": 5,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              3
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "64",
+              "component": 2,
+              "challenger": 0,
+              "action_words": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 7,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 3.1053173828125,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              3
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "64",
+              "component": 0,
+              "challenger": 0,
+              "action_words": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 7,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.616851945632463,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gs-cc089e4aebc0",
+      "group": "pandaset/scene-028",
+      "physical_cells": 10,
+      "winner": 4,
+      "cube_minimum_certificate": 5,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 0,
+      "first_action_risk": 1,
+      "winner_risk": 0,
+      "max_progress_action_risk": 1,
+      "tied_at_min_risk": 2,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 3,
+          "coordinates": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "lower_bound_iterations": [
+            2,
+            3
+          ],
+          "rivals": [
+            {
+              "difference": "4",
+              "component": 1,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "256",
+              "component": 5,
+              "challenger": 0,
+              "action_words": [
+                1,
+                1,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "difference": "9",
+              "component": 1,
+              "challenger": 0,
+              "action_words": [
+                0,
+                3,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "72",
+              "component": 1,
+              "challenger": 3,
+              "action_words": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 5,
+        "gbs": 8,
+        "information": 4,
+        "class_edge": 6,
+        "lazy_risk": 4,
+        "optimal_tree": {
+          "optimal_prior_expected": 3.0454296875,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 4,
+          "coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "lower_bound_iterations": [
+            4
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 0,
+              "challenger": 0,
+              "action_words": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "4",
+              "component": 0,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "difference": "64",
+              "component": 0,
+              "challenger": 3,
+              "action_words": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "difference": "256",
+              "component": 0,
+              "challenger": 2,
+              "action_words": [
+                1,
+                1,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "ordered": 5,
+        "gbs": 9,
+        "information": 4,
+        "class_edge": 8,
+        "lazy_risk": 4,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.5871376321003594,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gs-b7352c3e9f11",
+      "group": "waymo/scene-164701907483",
+      "physical_cells": 10,
+      "winner": 3,
+      "cube_minimum_certificate": 2,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 3,
+      "first_action_risk": 0,
+      "winner_risk": 0,
+      "max_progress_action_risk": 0,
+      "tied_at_min_risk": 5,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              3
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "64",
+              "component": 1,
+              "challenger": 0,
+              "action_words": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 6,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.8160412597656252,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              3
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "64",
+              "component": 0,
+              "challenger": 0,
+              "action_words": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 7,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.4249361551134436,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gs-c69d798e7326",
+      "group": "kitti360/scene-3600_3800",
+      "physical_cells": 10,
+      "winner": 0,
+      "cube_minimum_certificate": 2,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 0,
+      "first_action_risk": 0,
+      "winner_risk": 0,
+      "max_progress_action_risk": 0,
+      "tied_at_min_risk": 5,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              0
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 1,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 6,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.92318359375,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              0
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 0,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 6,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.5579108069347654,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gs-7ab6899511ec",
+      "group": "kitti360/scene-10320_10520",
+      "physical_cells": 10,
+      "winner": 0,
+      "cube_minimum_certificate": 2,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 0,
+      "first_action_risk": 0,
+      "winner_risk": 0,
+      "max_progress_action_risk": 0,
+      "tied_at_min_risk": 5,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              0
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 1,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 6,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.70801513671875,
+          "optimal_worst_case": 8,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              0
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "1",
+              "component": 0,
+              "challenger": 1,
+              "action_words": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 6,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.477599606848061,
+          "optimal_worst_case": 9,
+          "bayes_actual_events": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gs-43a9aa6debf7",
+      "group": "kitti360/scene-770_970",
+      "physical_cells": 10,
+      "winner": 3,
+      "cube_minimum_certificate": 2,
+      "cube_minimum_flips_to_change_winner": 1,
+      "max_progress_action": 3,
+      "first_action_risk": 0,
+      "winner_risk": 0,
+      "max_progress_action_risk": 0,
+      "tied_at_min_risk": 5,
+      "joint": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              3
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "64",
+              "component": 2,
+              "challenger": 0,
+              "action_words": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 7,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.9439208984375003,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "local": {
+        "initial_eligible_winners": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_certificate": {
+          "minimum": 1,
+          "coordinates": [
+            [
+              0,
+              3
+            ]
+          ],
+          "lower_bound_iterations": [
+            1
+          ],
+          "rivals": [
+            {
+              "difference": "64",
+              "component": 0,
+              "challenger": 0,
+              "action_words": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "ordered": 1,
+        "gbs": 7,
+        "information": 1,
+        "class_edge": 2,
+        "lazy_risk": 1,
+        "optimal_tree": {
+          "optimal_prior_expected": 2.53284092077335,
+          "optimal_worst_case": 6,
+          "bayes_actual_events": [
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

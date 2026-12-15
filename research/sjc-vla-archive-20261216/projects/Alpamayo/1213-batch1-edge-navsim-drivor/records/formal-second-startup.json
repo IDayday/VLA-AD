@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "time": "2026-12-13T08:36:51.631807+00:00",
+  "training": {
+    "g1": {
+      "id": "edge1213-drivor-b1-formal-g1",
+      "group": "edge1213-drivor-b1",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384.0
+      },
+      "status": "RUNNING",
+      "node": "dlcvy04jvbvkwf4k-master-0",
+      "elapsed_seconds": 1105.754075,
+      "utilization": {
+        "status": "WAITING_FOR_COLLECTOR",
+        "average_percent": null,
+        "coverage_percent": 0.0,
+        "instance_id": "dlcvy04jvbvkwf4k",
+        "source": "platform_JOB_GPU_ACCELERATOR_DUTTY_UTIL"
+      },
+      "last": {
+        "group": "g1",
+        "epoch": 1,
+        "step": 313,
+        "seconds": 2.623265708993131,
+        "phases": {
+          "input": 0.4084537209928385,
+          "forward": 1.1955825719996938,
+          "online_wait": 0.10341082300146809,
+          "backward": 0.7490907350074849
+        },
+        "loss": 4.24794864654541,
+        "generation": 2.3722872734069824,
+        "peak_gib": 51.05659770965576
+      },
+      "step_age_seconds": 2.993932008743286,
+      "mean_seconds": 3.153171916299616,
+      "means": {
+        "input": 0.7273257353999361,
+        "forward": 1.1900339640794846,
+        "online_wait": 0.12130063402037194,
+        "backward": 0.7530573419993744
+      },
+      "timing_steps": [
+        214,
+        313
+      ],
+      "accepted_epochs": 0
+    },
+    "g2": {
+      "id": "edge1213-drivor-b1-formal-g2",
+      "group": "edge1213-drivor-b1",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384.0
+      },
+      "status": "RUNNING",
+      "node": "dlc1lm9slngzahc4-master-0",
+      "elapsed_seconds": 879.15789,
+      "utilization": {
+        "status": "WAITING_FOR_COLLECTOR",
+        "average_percent": null,
+        "coverage_percent": 0.0,
+        "instance_id": "dlc1lm9slngzahc4",
+        "source": "platform_JOB_GPU_ACCELERATOR_DUTTY_UTIL"
+      },
+      "last": {
+        "group": "g2",
+        "epoch": 1,
+        "step": 266,
+        "seconds": 2.7650260549999075,
+        "phases": {
+          "input": 0.38334465599473333,
+          "forward": 1.1599338360028923,
+          "online_wait": 0.2728100349995657,
+          "backward": 0.7195723740005633
+        },
+        "loss": 3.2859387397766113,
+        "generation": 0.5799383521080017,
+        "peak_gib": 51.071423053741455
+      },
+      "step_age_seconds": 2.471890449523926,
+      "mean_seconds": 2.9139143513599994,
+      "means": {
+        "input": 0.534446660900212,
+        "forward": 1.1690260606202356,
+        "online_wait": 0.14860786575009116,
+        "backward": 0.7272647180899366
+      },
+      "timing_steps": [
+        167,
+        266
+      ],
+      "accepted_epochs": 0
+    }
+  }
+}

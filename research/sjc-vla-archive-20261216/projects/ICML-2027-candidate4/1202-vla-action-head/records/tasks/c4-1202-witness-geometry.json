@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "c4-1202-witness-geometry",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T12:22:16.100927+00:00",
+  "submitted_ns": 1796214136100946056,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/run_witness_audits.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 5,
+    "memory_gb": 28.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/witness_audit.py": "7463c479ba95d2a317a2b1a685db24416ae689a6aca8cd91be88677960189eb1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/run_witness_audits.py": "7f1e4df6b6883636731c29a467cd1f7b1c66ff6d8269da5e70d6dec261e07ddc",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/witness-audit.json": "78744ee0e966914c71f276dbcaad47e2bb96f4dc36f6f0cac9a17874c15b7b9e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

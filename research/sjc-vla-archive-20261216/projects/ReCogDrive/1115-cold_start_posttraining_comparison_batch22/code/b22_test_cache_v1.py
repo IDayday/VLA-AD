@@ -1,0 +1,78 @@
+"""Terminal-only TEST image conditions, never scores or training/mining targets."""
+from b22_common_v1 import *
+import argparse,concurrent.futures,resource,subprocess
+
+def worker(a):
+    setup(f'raw_TEST/{a.group}/{a.scope}/{a.rank}')
+    import torch,numpy as np
+    from b22_original_v3 import OriginalData,Extractor
+    torch.cuda.set_device(0);torch.set_num_threads(1);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    data=OriginalData();allids=data.meta['indices']['TEST']
+    if a.scope.startswith('DSW'):allids=allids[:2]
+    ids=allids[a.rank::a.world];folder=ROOT/'cold_start'/a.group/a.scope/f'rank{a.rank:03d}'
+    folder.mkdir(parents=True,exist_ok=True);assert not (folder/'COMPLETE.json').exists()
+    arrays={k:np.lib.format.open_memmap(folder/(k+'.npy'),mode='w+',dtype=dtype,shape=(len(ids),*shape))
+            for k,shape,dtype in [('z',(2800,384),np.float32),('mask',(2800,),np.bool_),('aux',(24,),np.float32)]}
+    model=Extractor();begin=time.monotonic();cpu=time.process_time();costs=[]
+    def fetch(i):return data.one(i,GT=False)
+    with concurrent.futures.ThreadPoolExecutor(1) as loader:
+        pending=loader.submit(fetch,ids[0]) if ids else None
+        for j,i in enumerate(ids):
+            row,case,gt=pending.result();assert row['population']=='TEST' and gt is None
+            if j+1<len(ids):pending=loader.submit(fetch,ids[j+1])
+            value,base,cost=model.one(case,base=False);assert base is None and cost['Base_G5_calls']==0
+            for k in arrays:arrays[k][j]=value[k]
+            costs.append(dict(index=i,pixel_shape=cost['pixel_shape'],seconds=cost['wall_seconds'],CPU_seconds=cost['CPU_seconds']))
+            if (j+1)%16==0 or j+1==len(ids):
+                for value in arrays.values():value.flush()
+                save(folder/'LIVE.json',dict(time=stamp(),done=j+1,total=len(ids)),replace=True)
+    for value in arrays.values():value.flush()
+    save(folder/'COMPLETE.json',dict(status='COMPLETE_B22_RAW_TEST_CONDITIONS_RANK',time=stamp(),group=a.group,scope=a.scope,
+        rank=a.rank,world=a.world,indices=ids,physical_device=os.getenv('B22_PHYSICAL_DEVICE'),scenes=len(ids),
+        arrays={k:str(folder/(k+'.npy')) for k in arrays},raw_case_records=costs,
+        no_GT_Base_scores_hard_labels_or_updated_policy_predictions=True,wall_seconds=time.monotonic()-begin,CPU_seconds=time.process_time()-cpu,
+        peak_allocated_GiB=torch.cuda.max_memory_allocated()/2**30,peak_reserved_GiB=torch.cuda.max_memory_reserved()/2**30,
+        charge='engineering' if a.scope.startswith('DSW') else 'terminal_evaluation_not_training_budget'))
+
+def pool(a):
+    import numpy as np
+    devices=os.environ['CUDA_VISIBLE_DEVICES'].split(',');assert len(devices)==16
+    concurrency=read(ROOT/'acceptance/COLD_CONCURRENCY_DSW_V1.json')['selected_processes'];world=16*concurrency
+    task=os.environ.get('COMPUTE_POOL_TASK',str(os.getpid()));logs=ROOT/'resources/test_cache_launches'/a.group/task;logs.mkdir(parents=True,exist_ok=False)
+    children=[];begin=time.monotonic()
+    try:
+        for r in range(world):
+            device=devices[r%16];f=(logs/f'rank{r:03d}.log').open('x')
+            cmd=[sys.executable,'-u','-B',str(Path(__file__).resolve()),'worker','--group',a.group,'--scope',a.scope,'--rank',str(r),'--world',str(world)]
+            children.append((subprocess.Popen(cmd,env=dict(os.environ,CUDA_VISIBLE_DEVICES=device,B22_PHYSICAL_DEVICE=device),stdout=f,stderr=subprocess.STDOUT),f))
+        while any(p.poll() is None for p,_ in children):
+            failed=[p.returncode for p,_ in children if p.poll() not in [None,0]]
+            if failed:raise RuntimeError(failed)
+            done=0
+            for r in range(world):
+                p=ROOT/'cold_start'/a.group/a.scope/f'rank{r:03d}/LIVE.json'
+                if p.exists():done+=read(p)['done']
+            progress(done,12146,'b22_raw_TEST_'+a.group);time.sleep(15)
+        rows=[read(ROOT/'cold_start'/a.group/a.scope/f'rank{r:03d}/COMPLETE.json') for r in range(world)]
+        assert len({r['physical_device'] for r in rows})==16
+        indices=[i for row in rows for i in row['indices']];assert len(indices)==len(set(indices))==12146
+        mapping=np.full((115434,2),-1,np.int64)
+        for r,row in enumerate(rows):
+            for j,i in enumerate(row['indices']):mapping[i]=r,j
+        path=ROOT/'cold_start'/a.group/a.scope/'mapping.npy'
+        with path.open('xb') as f:np.save(f,mapping)
+        save(path.parent/'COMPLETE.json',dict(status='COMPLETE_B22_INDEPENDENT_RAW_TEST_CACHE',time=stamp(),group=a.group,scenes=12146,
+            world=world,rank_receipts=[str(path.parent/f'rank{r:03d}/COMPLETE.json') for r in range(world)],mapping=ref(path),
+            wall_seconds=time.monotonic()-begin,terminal_only=True,no_testing_before_model_freeze=True))
+    finally:
+        for p,_ in children:
+            if p.poll() is None:p.terminate()
+        for p,f in children:
+            try:p.wait(timeout=60)
+            except subprocess.TimeoutExpired:p.kill();p.wait()
+            f.close()
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['worker','pool']);p.add_argument('--group',required=True)
+    p.add_argument('--scope',default='TEST_v1');p.add_argument('--rank',type=int,default=0);p.add_argument('--world',type=int,default=1)
+    a=p.parse_args();worker(a) if a.action=='worker' else pool(a)

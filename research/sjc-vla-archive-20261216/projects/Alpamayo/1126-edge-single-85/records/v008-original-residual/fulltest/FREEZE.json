@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-26T08:01:22.850618+00:00",
+  "policy": "v008-original-residual",
+  "archive_sha256": "5fcc4b5436ca69df7d93f311f848878bc6644674a3a29d02d3b1dd1e63fe1bd9",
+  "head_sha256": "d029e08a87f3cdf34efd3746a7f50b080cd5ca605cf547498976ddb2ee1a2798",
+  "train_partitions": "7afbb0b326caa0d3ebf026a977d0fa07e94a28053be4ab48682a5f2443ae1356",
+  "population": {
+    "train": {
+      "sessions": 130,
+      "tokens": 85813
+    },
+    "tune": {
+      "sessions": 32,
+      "tokens": 17475
+    },
+    "test": {
+      "sessions": 44,
+      "tokens": 12146
+    }
+  },
+  "training_confirm": {
+    "1": {
+      "score": 85.48741663634645,
+      "delta": 14.53421236392194,
+      "source_sha256": "b5046041b6e7355c18974fb446e1507df63cad5ca3396c9df3a5bd8a3441d645"
+    },
+    "2": {
+      "score": 85.0635830718833,
+      "delta": 14.532420456161594,
+      "source_sha256": "7a6919db961085a4608ba8c08abe395ed59e8c62b16a553835e7d04d68f20b01"
+    }
+  },
+  "tune_source_sha256": "a4bbf2a0ddae3d60f836a3cc0ecb76172dc99fc91d57c0baff8b4bd680b2ea21",
+  "tune96": {
+    "1": 87.65236229495956,
+    "2": 86.20095251448716
+  },
+  "direct_dsw_sha256": "f0f41a64108d1e4907712ba3c7f1d6cb9e17930d5e59fa509890c218de19c72b",
+  "selection_rule": "Both TUNE96 means >85, both independent confirm768 means >=84 and paired session improvement CI lower bounds >0.",
+  "test_protocol": "All 12146 standard NAVTEST tokens, one cached original Edge sample per fixed seed and one frozen residual; no reselection. Official v1.1 and single-stage v2.2; all next/previous comfort across full population.",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "success": "both full-seed mean scores >85/100 and DLC end-to-end parity accepted"
+}

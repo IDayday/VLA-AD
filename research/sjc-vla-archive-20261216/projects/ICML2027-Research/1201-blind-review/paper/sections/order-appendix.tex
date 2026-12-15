@@ -1,0 +1,28 @@
+\subsection{Holding the query order fixed}
+\label{app:order}
+
+In the primary native runs, the local procedure queries each action using the exact Bayesian decision tree for its marginal. The joint procedure uses generalized binary search (GBS) on the full support. We replay their actual transcripts on every one of the 57 confirmation tables. On the local procedure's query stream, the joint proof rule can skip a request whose answer it already knows. It returns that answer to the virtual local scheduler, which consequently issues the same subsequent requests. Both charge only unresolved calls. Replaying the joint GBS stream with a local proof rule requires an explicit continuation after GBS stops. At that point GBS has uniquely predicted the whole table. For each independent action we find the smallest set of additional positions that would validate this prediction against every surviving local alternative. We pay for each validation bit. All native replies confirm the predictions; a disagreement would require further validation. Thus scheduling can use a prediction, whereas the independent proof still requires evidence admissible under its own support.
+
+\begin{table}[ht]
+\centering\small
+\caption{Calls to certify the same 2,736 native outcomes. The first two diagonal policies were run on the simulator. The controls replay their native transcripts or evaluate a fixed ordering on the exhaustive native table.}
+\label{tab:matchedorder}
+\begin{tabular}{lrr}
+\toprule
+Query stream & Local proof & Joint proof\\
+\midrule
+Local Bayes & 1,442 & 1,253\\
+Joint GBS, then validate & 1,117 & 1,000\\
+Fixed order, skip inferred bits & 1,499 & 1,208\\
+Fixed order, pay whole prefix & 2,630 & 2,607\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Starting from local Bayes, changing only the proof saves 189 calls (13.1\%, paired recording interval 9.7--16.7\%). Changing the order next saves 253 more. Reversing the sequence of changes first saves 325 from scheduling, then 117 from the proof rule. The two operations interact. The fixed action-major order saves 291 calls when inferred bits are skipped (19.4\%, 13.9--25.0\%). Charging both policies even for already-known bits until the last unknown coordinate is proved measures a different cost: only 23 positions are saved in the stopping prefix.
+
+\paragraph{Physical rival in Figure~\ref{fig:witness}.}
+The first five responses, in native order, were Q7 fail under accelerate-then-brake, then Q8 pass, Q7 pass, Q1 fail and Q5 pass under constant acceleration $+1.2\,\mathrm{m/s^2}$. The sixth response was Q3 pass under the same constant acceleration. Before it, the possible winners in the joint enclosure were Q2, Q3, Q4, Q5, Q6 and Q8. Afterwards Q5 and Q6 disappeared; the local model retained all six. The number of surviving grid cells fell from 896 to 784, or seven to six distinct ternary layout signatures. In the rival shown, all private masks are zero. Only Q5, Q7 and Q8 pass in the acceleration world; all actions fail in the other five. Of these three, Q5 travels farthest. Its 28.52\,m is below Q3's 28.81\,m, which matters after Q3 passes. Q3 dominates Q5 separately in every surviving component. The native failure counts in slot order are $(6,6,5,5,5,5,5,5)$; Q4 travels 28.89\,m and wins the tie. We identified cross-action eliminations by replaying every original GBS trace, requiring positive evidence from realizable coordinates and an unresolved local rival. Among qualifying traces we prioritized menus with a lower-risk alternative to the first decoded action, then traces where the queried action had previously failed before passing, followed by earlier steps and anonymous case order. This display rule was fixed before scanning the traces. Of the 112 grid centers with zero masks supporting the illustrated eliminated winner, the displayed shape is closest to nominal passenger-car dimensions.
+
+\paragraph{Headroom relative to the development-fixed slot.}
+The 57 two-family menus contain 12 where some candidate reduces the six-world failure count of the development-fixed Alpamayo slot. Under the development-selected local information and joint edge-cutting policies these 12 menus (7 recordings) cost 161 versus 108 calls, saving 32.9\% (95\% recording interval $-24.1$ to $60.3\%$). The other 45 menus (33 recordings) cost 350 versus 321 ($8.3\%$, $-12.0$ to $23.9\%$). Two recordings contribute to both menu strata. Under matched Lazy search the same subgroups yield 161 versus 155 and 447 versus 444. Treating a whole recording as positive if it contains any headroom instead gives disjoint strata. The seven positive recordings save 19.8\% ($-15.5$ to $42.7\%$), the 31 zero-headroom recordings 12.2\% ($-16.9$ to $31.9\%$) under the selected policies. These descriptive strata use outcome information unavailable to the acquisition policy.

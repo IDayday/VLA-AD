@@ -1,0 +1,43 @@
+\section{What a scored library says about one action}
+\label{sec:geometry}
+Let $s$ be a driving observation, $p=\pi_\theta(s)$ a continuous plan, and $Q_s(p)\in[0,1]$ its simulator score. A training library provides $K$ commands $a_i$ and their scores $q_i$. The simulator tracks the submitted command before scoring it. All library comparisons below use the input commands in the same ego frame. We use eight poses $ (x_t,y_t,\psi_t)$ at half-second intervals and fix the embedding
+\begin{equation}
+ \phi(p)=\tfrac{1}{\sqrt{8}}\big[ (x_t/5,y_t/2,1.5\sin\psi_t,
+             1.5(\cos\psi_t-1)) \big]_{t=1}^{8}.
+\end{equation}
+Distances in $\phi$ are dimensionless. The meter scales distinguish longitudinal and lateral deviation. We fix the same metric across the compared policies. Denote $z=\phi(p)$ and $u_i=\phi(a_i)$.
+
+\paragraph{Two good commands can pull the output toward a bad one.}
+Consider three scalar commands at $-1,0,1$ with returns $1,0,1$. Both material comparisons favor an endpoint over the middle. Their signed distance deficits at a proposed output $z$ are $1/2+z$ and $1/2-z$. The maximum deficit has its unique minimum at zero. The same holds for the average of any strictly convex increasing loss applied to the two deficits, by symmetry and strict convexity. The command nearest to this optimum has return zero (Fig.~\ref{fig:two-good}). A high-return nearest command first becomes possible at $|z|=1/2$, where the distances tie. With $\ell(e)=\log(1+\exp(e/0.25))/\log 2$, the best such point incurs $0.330$ more average loss than the global optimum. A set-valued target that asks the output to approach either endpoint can achieve zero nearest-command regret by choosing one. This example requires only comparisons that involve a highest-return command.
+
+\paragraph{Testing the ideal-point assumption.}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.96\linewidth]{figures/two-good-commands.pdf}
+\caption{Two good endpoints and a low-return midpoint. In the shaded interval the nearest command is the midpoint. Fitting both comparisons places the output at its center. The high-set loss decreases on entering either endpoint's decision region.}
+\label{fig:two-good}
+\end{figure}
+Ideal-point estimation with linear programming dates to LINMAP, which inferred a preferred point and Euclidean coordinate weights from individual choices \citep{linmap}. Here each driving scene plays the role of an individual, and a known simulator supplies its preferences over physical commands. We use this formulation to test representability with numerically checkable lower bounds and to measure the effect on the command selected.
+Suppose a preference $q_i>q_j$ is taught by asking for a single output point closer to $u_i$ than $u_j$. Each such comparison requires $h_e^\top z\ge b_e$, with $h_e=(u_i-u_j)/\|u_i-u_j\|$ and $b_e=(\|u_i\|^2-\|u_j\|^2)/(2\|u_i-u_j\|)$. A finite family of comparisons can have an empty intersection. A positive certificate can be checked without training a policy. For a box $\mathcal B$ containing the possible outputs, and nonnegative weights $\lambda$ summing to one,
+\begin{equation}
+ \min_{z\in\mathcal B}\max_e (b_e-h_e^\top z)
+ \;\ge\; \lambda^\top b-\sup_{z\in\mathcal B}(H^\top\lambda)^\top z.
+ \label{eq:cert}
+\end{equation}
+A strictly positive right-hand side rules out even weak inequalities for all the measured pairs. We use a generous outer box based on a $38$ m/s speed ceiling, the accumulated travel time, and the range of sine and cosine. It includes geometrically impossible states. Every genuine output of the tested physical decoder lies inside it. A real winning prototype can still realize a maximum library score at its own location. Infeasibility measures the cost of asking a single action to encode extra ordering constraints.
+
+\paragraph{Reward thresholds.}
+Let $j(z)$ be the index of a nearest site with a deterministic tie rule. Define a library regret $R_A(z)=\max_i q_i-q_{j(z)}$. Write the distinct scores as $v_1<\ldots<v_m$ and $G_k=\{i:q_i\ge v_k\}$. A telescoping sum yields
+\begin{equation}
+ R_A(z)=\sum_{k=2}^m(v_k-v_{k-1})\,\mathbf{1}\{j(z)\notin G_k\}.
+ \label{eq:layer}
+\end{equation}
+Take a nearest site $g$ in $G_k$ and $b$ in its complement. With $D_i=\|z-u_i\|^2/2$, let $e_k=(D_g-D_b)/\max(\|u_g-u_b\|,0.05)$. The scalar $\ell(e)=\log(1+\exp(e/T))/\log 2$ is at least one on $e\ge0$. Replacing the indicator in Eq.~\ref{eq:layer} with $\ell(e_k)$ gives a pointwise surrogate upper bound on library regret. It covers a tie assigned to a bad site. An individual level is closely related to nearest-neighbor structured classification \citep{trivedi}. Comparisons in our experiments test what a fixed physical metric and simulator-derived score levels contribute to a deployed continuous head. The two-site margin has a precise meaning for the selected pair. Computing a whole class's distance to a decision boundary requires other sites as well \citep{voracek}. We also test a monotone rank rescaling in which successive distinct scores have equal jumps summing to the observed score range. Equation~\ref{eq:layer} then applies to the rank-rescaled library utility. Its numeric regret differs from that on the original return scale.
+
+\paragraph{A discrepancy that can change a driving decision.}
+A deployment command has its own score. With $q^*=\max_i q_i$, the exact decomposition is
+\begin{equation}
+ q^*-Q_s(p) = R_A(\phi(p)) + q_{j(\phi(p))}-Q_s(p).
+ \label{eq:transfer}
+\end{equation}
+The last term is signed. A high-return command can sit next to a library command that fails a binary road or collision criterion. Conversely, a safe nearest command can sit next to a failing policy output. We measure both directions by replaying the policy output and its projection separately against the same recorded scene. Geometry alone supplies no sign or useful uniform magnitude bound for this term.

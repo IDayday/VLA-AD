@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-02T19:51:37.020322+00:00",
+  "counts": {
+    "COMPLETE": 188,
+    "WAITING_DEPENDENCY": 45,
+    "QUEUED": 20,
+    "FAILED": 3,
+    "RUNNING": 2
+  },
+  "active": [
+    {
+      "id": "c4-1202-first24-score-navhard",
+      "group": "c4-vla1202",
+      "priority": 1,
+      "resources": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 185.0
+      },
+      "status": "RUNNING",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "elapsed_seconds": 922.514142
+    },
+    {
+      "id": "c4-1202-navsafe-s0-two-lane-0",
+      "group": "c4-vla1202",
+      "priority": 3,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "status": "RUNNING",
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "elapsed_seconds": 350.831042
+    }
+  ],
+  "own_nodes": [
+    {
+      "node": "dlc73kxsbupkbrtb-master-0",
+      "time": "2026-12-02T19:51:34.419511+00:00",
+      "status": "COMPUTING"
+    }
+  ],
+  "open_alerts": [],
+  "recovered_or_replaced": {
+    "c4-1202-continuous-choice-3": "c4-1202-continuous-choice-reaggregate",
+    "c4-1202-formal-score-navhard": "c4-1202-formal-navhard-lossless",
+    "c4-1202-native-il-tune": "c4-1202-native-il-tune-scores"
+  }
+}

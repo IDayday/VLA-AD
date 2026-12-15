@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN_B13_COURSE_FROM_THREE_SEED_TUNE",
+  "time": "2026-11-02T14:51:06.750934+00:00",
+  "course": "DIRECT3",
+  "seeds": [
+    20261026,
+    20261027,
+    20261028
+  ],
+  "TUNE": {
+    "DIRECT3": [
+      95.71363556841386,
+      95.69773146164835,
+      95.71485998915396
+    ],
+    "TWO_TO_THREE": [
+      95.71138320346904,
+      95.69315856993997,
+      95.70121167505735
+    ]
+  },
+  "mean_direct_minus_curriculum": 0.006824523583271495,
+  "paired_seed_differences": [
+    0.002252364944823171,
+    0.004572891708377824,
+    0.01364831409661349
+  ],
+  "decision_rule": "Prefer direct3 within 0.10 mean TUNE margin and no individual seed worse by 0.15; otherwise retain two-to-three.",
+  "TEST_read_for_decision": false,
+  "source": [
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261026/formal/SELECTION.json",
+      "sha256": "c775c680520f954cf1fe30bff9b199b150094d0dab03afc4613c7f774fb64d65"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261027/formal/SELECTION.json",
+      "sha256": "d0b730f441acab61369da02ff06044daf6f21748e49f250665101203b8e75eab"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261028/formal/SELECTION.json",
+      "sha256": "6a85b583adaba90752c5df8bf6cb534965bd06dd0aeb675fb54df06c5fbd461d"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/TWO_TO_THREE_S20261026/formal/SELECTION.json",
+      "sha256": "f0bef0fe859adf6afd070a089cde9c51f1a2609d368d3d4607820022706d251b"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/TWO_TO_THREE_S20261027/formal/SELECTION.json",
+      "sha256": "7665ed576560ac3b02f6fa6fd7138d9511109077f155eec983d3b53c57d449be"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/TWO_TO_THREE_S20261028/formal/SELECTION.json",
+      "sha256": "c38ca5c31582ea74ba338928177efdcde1d9cdb4c6c9f14ad6903f615cbf547d"
+    }
+  ],
+  "extra_task_calibration_in_main_recipe": false,
+  "strength_selection_pending": true,
+  "does_not_claim_statistical_equivalence": true
+}

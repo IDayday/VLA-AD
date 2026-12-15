@@ -1,0 +1,38 @@
+{
+  "feedback": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/NEW/S213_INDEPENDENT_RANDOM384_RANDOM_SCALE_C2026110881/K32/merged/v1/L0/COMPLETE.json",
+  "delta_path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/NEW/S213_INDEPENDENT_RANDOM384_RANDOM_SCALE_C2026110881/teacher/delta.npy",
+  "name": "B16_NEW_n24_S20261027",
+  "K": 32,
+  "base_family": "IL_V2",
+  "course": "DIRECT3",
+  "seed": 20261027,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 1e-05,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 1.0,
+  "workflow_root": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/workflow/NEW",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/NEW/S213_INDEPENDENT_RANDOM384_RANDOM_SCALE_C2026110881/teacher/COMPLETE.json",
+  "driver_conditions": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/input_cache/COMPLETE.json",
+  "native_head_source": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/behavior_teacher/COMPLETE.json",
+  "teacher_count": 32768,
+  "view": "current front only",
+  "no_CEM": true,
+  "no_synthetic": true,
+  "source_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/MULTI_SPEC.json",
+    "sha256": "8b355275f65db20745bbbd710d94c5c5604c770b9f90aac74cb1f47a87836476"
+  },
+  "initialization": "same declared native IL G and zero noise adapter; native DrivoR F/H; no historical learned initialization",
+  "source_baseline": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/resources/NEW_BASELINE.json",
+    "sha256": "9f751829ad085bbd0506e844b2cbaa8928b40da75d99dcc66b66ca75119dbbaa"
+  },
+  "ablation_library": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/libraries/NEW/S213_INDEPENDENT_RANDOM384_RANDOM_SCALE_C2026110881/COMPLETE.json",
+    "sha256": "eeb33fcb376c8fb964ecb2ee8ebd202715b7d2a550c55d536e9b12204f090990"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "edge85-f003-vision-project",
+  "group": "edge85-vision",
+  "priority": 4,
+  "submitted": "2026-11-26T08:26:27.881826+00:00",
+  "submitted_ns": 1795681587881846917,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/visual_index.py",
+    "development"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 4,
+    "memory_gb": 8.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "4"
+  },
+  "after": [
+    "edge85-f003-vision-development"
+  ],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/f003-vision/development/ACCEPTED.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/records/f003-vision/FIT_SOURCE.json": "feaedcf47a223e3c276f2da5a6557dd43fcc2dd12e23297449c87f10f05dd3a8",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/visual_index.py": "e7338b2b4537ea9d5898f83c02c5d9c614d4c2763d50a54c72067d88df0a4a27",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f003-vision/visual_head.py": "01d8fb46061dc22a9c0cbddcf3acf1bead0f920178e2d62232dcedb2cdc204b3"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

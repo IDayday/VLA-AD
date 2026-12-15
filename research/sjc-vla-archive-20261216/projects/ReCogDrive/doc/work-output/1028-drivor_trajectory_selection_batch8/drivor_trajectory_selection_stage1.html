@@ -1,0 +1,488 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第八批第一阶段｜DrivoR九／十七轨迹评分与选择</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f5f8;color:#243449;font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}aside{position:fixed;top:0;left:0;bottom:0;width:234px;background:#18374a;color:white;padding:30px 20px;overflow:auto}aside a{display:block;color:#dfebf2;text-decoration:none;padding:8px 0;font-size:13px}aside strong{display:block;font-size:19px;margin-bottom:18px}main{max-width:1350px;margin-left:234px;padding:35px 40px 90px}header{padding:28px 32px;background:linear-gradient(110deg,#16394d,#226968);border-radius:14px;color:white;margin-bottom:24px}h1{font-size:29px;margin:0 0 8px}h2{font-size:22px;margin:0 0 15px;color:#163e51}section{background:white;padding:28px 30px;border:1px solid #e2e8ef;border-radius:13px;margin:22px 0;scroll-margin-top:20px}.lead{font-size:18px}.note{background:#edf6f5;border-left:4px solid #21847c;padding:13px 18px}.scroll{overflow-x:auto;margin:17px 0}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid #e2e7ed;text-align:center;vertical-align:middle}th{background:#edf2f6;color:#27485b;font-weight:600;white-space:nowrap}th.left,td.left{text-align:left}tr:hover td{background:#f8fafc}details{margin:14px 0;border:1px solid #dfe7ee;border-radius:8px;padding:10px 15px}summary{font-weight:600;color:#315b71;cursor:pointer}pre{white-space:pre-wrap;word-break:break-all;max-height:700px;overflow:auto;background:#f3f5f8;padding:14px;font-size:12px;line-height:1.6}code{word-break:break-all}svg{width:100%;max-width:850px;margin-top:16px}@media(max-width:900px){aside{position:relative;width:auto}main{margin:0;padding:15px}section{padding:20px 16px}h1{font-size:24px}}</style></head><body><aside><strong>第八批 · 第一阶段</strong><p>DrivoR 实际轨迹九／十七选一</p><a href="#result">1. 结论与主要成绩</a><a href="#mixed17">2. 混合原力度与增强力度：17选1</a><a href="#question">3. 为什么引入外部轨迹打分器</a><a href="#full">4. 全量评价与口径</a><a href="#decomposition">5. 提升与损伤来自哪里</a><a href="#oracle">6. 选择上限与剩余瓶颈</a><a href="#statistics">7. 统计与稳定性</a><a href="#engineering">8. 环境、效率与独立验收</a><a href="#limits">9. 结论适用范围与后续问题</a><a href="#interpretation">10. 对表征修复路线的启发</a><a href="#appendix">11. 附录：完整记录与复核入口</a></aside><main><header><h1>冻结外部打分器能兑现多少修复收益？</h1><div>DrivoR × 原力度／增强力度／混合专家库 · 全量S0–S4 · 2026-10-28T04:48:54.471370+00:00</div></header><section id="result"><h2>结论与主要成绩</h2><div class="note"><strong>同一阶段的混合17选1：</strong>官方 E5 测试集 91.9948，相对 Base +1.5155，相对原力度九选一 -0.0256。师兄版 E6 为 86.9501（相对Base -3.5292）。两库在一次原生17候选前向中共同评分，Base仅出现一次；没有直接拼接旧九选一分数。原预定主方案E1身份保留，E5/E6是用户授权的独立扩展。</div><p class="lead">冻结 DrivoR 读取当前实际九条候选轨迹，官方／师兄两份打分器分别评价原力度／增强力度库。主方案 E1 测试集 <strong>92.0204</strong>，相对 Base +1.5411 PDMS；四组最高观察为 E1：92.0204（+1.5411）。</p><div class="note">所有成绩均为逐噪声选择当前实际轨迹，最后汇总 S0–S4。既有场景固定 oracle 与本次逐噪声 oracle 分开；真实 PDMS 未作为选择器输入。E1 主方案身份事先冻结，最高测试观察不替代主方案。</div><svg viewBox="0 0 800 205" role="img" aria-label="测试集四组真实PDMS相对Base变化"><line x1="540.74" y1="10" x2="540.74" y2="190" stroke="#adb7c2"/><text x="10" y="37" fill="#26384a" font-size="15">E1 官方／原</text><rect x="540.74" y="20" width="125.07" height="25" rx="3" fill="#157a77"/><text x="672.81" y="38" fill="#26384a" font-size="14">+1.5411</text><text x="10" y="81" fill="#26384a" font-size="15">E2 官方／增强</text><rect x="540.74" y="64" width="101.84" height="25" rx="3" fill="#e09b37"/><text x="649.58" y="82" fill="#26384a" font-size="14">+1.2549</text><text x="10" y="125" fill="#26384a" font-size="15">E3 师兄／原</text><rect x="465.70" y="108" width="75.03" height="25" rx="3" fill="#5570ad"/><text x="472.70" y="126" fill="#26384a" font-size="14">-0.9245</text><text x="10" y="169" fill="#26384a" font-size="15">E4 师兄／增强</text><rect x="214.19" y="152" width="326.54" height="25" rx="3" fill="#9664a2"/><text x="221.19" y="170" fill="#26384a" font-size="14">-4.0236</text></svg><div class="scroll"><table><thead><tr><th class="left">方案</th><th class="left">打分器／库</th><th>TEST PDMS</th><th>相对 Base</th><th>逐噪声上限</th><th>吸收上限增益</th></tr></thead><tbody><tr><td class="left">E1</td><td class="left">官方／原力度</td><td>92.0204</td><td>+1.5411</td><td>95.3193</td><td>31.84%</td></tr><tr><td class="left">E2</td><td class="left">官方／增强力度</td><td>91.7342</td><td>+1.2549</td><td>96.3189</td><td>21.49%</td></tr><tr><td class="left">E3</td><td class="left">师兄 score-only／原力度</td><td>89.5548</td><td>-0.9245</td><td>95.3193</td><td>-19.10%</td></tr><tr><td class="left">E4</td><td class="left">师兄 score-only／增强力度</td><td>86.4557</td><td>-4.0236</td><td>96.3189</td><td>-68.90%</td></tr></tbody></table></div></section><section id="mixed17"><h2>混合原力度与增强力度：17选1</h2><p>Base＋8个原力度专家＋8个增强力度专家组成17条当前实际轨迹。同一场景、同一噪声联合评分后选一，仍汇总S0–S4。没有增加模型训练、力度搜索、门槛或真实PDMS输入。打分器的候选自注意力使评分依赖整组候选，因此必须重新前向，而非合并两张九选一评分表。</p><div class="scroll"><table><thead><tr><th class="left">数据</th><th>打分器</th><th>场景</th><th>Base</th><th>混合17选1</th><th>相对Base</th><th>相对同权重原9</th><th>相对同权重增强9</th><th>17候选上限</th></tr></thead><tbody><tr><td class="left">TRAIN</td><td>E5</td><td>85,813</td><td>94.9163</td><td>95.1077</td><td>+0.1914</td><td>-0.0608</td><td>+0.2128</td><td>97.4558</td></tr><tr><td class="left">TRAIN</td><td>E6</td><td>85,813</td><td>94.9163</td><td>92.1425</td><td>-2.7738</td><td>-2.2953</td><td>+0.4806</td><td>97.4558</td></tr><tr><td class="left">TUNE</td><td>E5</td><td>17,475</td><td>94.6955</td><td>95.1013</td><td>+0.4059</td><td>-0.0271</td><td>+0.1573</td><td>97.5734</td></tr><tr><td class="left">TUNE</td><td>E6</td><td>17,475</td><td>94.6955</td><td>92.2322</td><td>-2.4632</td><td>-1.9072</td><td>+0.3383</td><td>97.5734</td></tr><tr><td class="left">FULL_TRAIN</td><td>E5</td><td>103,288</td><td>94.8790</td><td>95.1066</td><td>+0.2277</td><td>-0.0551</td><td>+0.2034</td><td>97.4757</td></tr><tr><td class="left">FULL_TRAIN</td><td>E6</td><td>103,288</td><td>94.8790</td><td>92.1577</td><td>-2.7213</td><td>-2.2297</td><td>+0.4565</td><td>97.4757</td></tr><tr><td class="left">TEST</td><td>E5</td><td>12,146</td><td>90.4793</td><td>91.9948</td><td>+1.5155</td><td>-0.0256</td><td>+0.2606</td><td>96.4947</td></tr><tr><td class="left">TEST</td><td>E6</td><td>12,146</td><td>90.4793</td><td>86.9501</td><td>-3.5292</td><td>-2.6047</td><td>+0.4944</td><td>96.4947</td></tr></tbody></table></div><p>E5=官方；E6=师兄score-only。FULL_TRAIN是完整103,288例训练池，并非局部失败集。两份打分器分别选择，不能在两模型之间事后再选成绩。</p><div class="scroll"><table><thead><tr><th class="left">TEST方案</th><th>Base选择</th><th>原力度选择</th><th>增强力度选择</th><th>事后上限增益吸收</th><th>S0选择跨噪声沿用</th></tr></thead><tbody><tr><td class="left">E5</td><td>3.97%</td><td>46.81%</td><td>49.23%</td><td>25.19%</td><td>91.9672</td></tr><tr><td class="left">E6</td><td>1.92%</td><td>36.55%</td><td>61.53%</td><td>-58.67%</td><td>86.8913</td></tr></tbody></table></div><h3>增加候选后，净变化是什么？</h3><div class="scroll"><table><thead><tr><th class="left">TEST对照</th><th>PDMS变化</th><th>改变选择比例</th><th>改善贡献</th><th>损伤贡献</th><th>同库候选的排序变化</th></tr></thead><tbody><tr><td class="left">E5−E1</td><td>-0.0256</td><td>54.35%</td><td>+0.9033</td><td>-0.9289</td><td>9.41%</td></tr><tr><td class="left">E5−E2</td><td>+0.2606</td><td>48.61%</td><td>+0.8078</td><td>-0.5472</td><td>6.22%</td></tr><tr><td class="left">E6−E3</td><td>-2.6047</td><td>65.51%</td><td>+1.2337</td><td>-3.8384</td><td>9.38%</td></tr><tr><td class="left">E6−E4</td><td>+0.4944</td><td>37.38%</td><td>+1.2800</td><td>-0.7856</td><td>2.56%</td></tr></tbody></table></div><p>“同库排序变化”把17候选的分数限制回原来的九条，再比较其选择与旧九选一选择；它描述候选上下文的影响，不是单独的因果收益。改善／损伤贡献以全部场景×噪声为分母，二者相加就是混合相对原系统的净变化。</p><div class="scroll"><table><thead><tr><th class="left">TEST方案</th><th>失败组贡献</th><th>70–90组贡献</th><th>高于90组贡献</th><th>相对Base正收益贡献</th><th>相对Base负收益贡献</th></tr></thead><tbody><tr><td class="left">E5</td><td>2.6495</td><td>-0.0046</td><td>-1.1294</td><td>3.4572</td><td>-1.9417</td></tr><tr><td class="left">E6</td><td>1.2929</td><td>-0.5863</td><td>-4.2358</td><td>2.6910</td><td>-6.2202</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">TEST配对对照</th><th>ΔPDMS</th><th>95%会话区间</th><th>原始p</th><th>六项Holm p</th></tr></thead><tbody><tr><td class="left">E5-Base</td><td>+1.5155</td><td>[0.9860, 2.0072]</td><td>0.000200</td><td>0.001200</td></tr><tr><td class="left">E6-Base</td><td>-3.5292</td><td>[-4.1749, -2.9371]</td><td>0.000200</td><td>0.001200</td></tr><tr><td class="left">E5-E1</td><td>-0.0256</td><td>[-0.1878, 0.1601]</td><td>0.778722</td><td>0.778722</td></tr><tr><td class="left">E5-E2</td><td>+0.2606</td><td>[0.1184, 0.3995]</td><td>0.000400</td><td>0.001200</td></tr><tr><td class="left">E6-E3</td><td>-2.6047</td><td>[-3.1171, -2.1040]</td><td>0.000200</td><td>0.001200</td></tr><tr><td class="left">E6-E4</td><td>+0.4944</td><td>[0.2451, 0.7315]</td><td>0.000200</td><td>0.001200</td></tr></tbody></table></div><p>先按场景平均五噪声，再按44个TEST会话配对bootstrap 10,000次。这里六项比较属于17选1扩展的独立对照族；没有与旧八项统计混写。点估计变化与统计不确定性同时报告。</p><details><summary>逐噪声成绩、17候选选择频率与分组明细</summary><div class="scroll"><table><thead><tr><th class="left">数据</th><th>方案</th><th>S0</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr></thead><tbody><tr><td class="left">TRAIN</td><td>E5</td><td>95.1019 (+0.1838)</td><td>95.1254 (+0.2135)</td><td>95.1105 (+0.2012)</td><td>95.0991 (+0.1843)</td><td>95.1017 (+0.1741)</td></tr><tr><td class="left">TRAIN</td><td>E6</td><td>92.1270 (-2.7910)</td><td>92.1330 (-2.7789)</td><td>92.1929 (-2.7164)</td><td>92.0962 (-2.8186)</td><td>92.1633 (-2.7642)</td></tr><tr><td class="left">TUNE</td><td>E5</td><td>95.1265 (+0.4314)</td><td>95.0997 (+0.3895)</td><td>95.1211 (+0.4445)</td><td>95.0899 (+0.3743)</td><td>95.0696 (+0.3898)</td></tr><tr><td class="left">TUNE</td><td>E6</td><td>92.1672 (-2.5278)</td><td>92.3008 (-2.4095)</td><td>92.3205 (-2.3561)</td><td>92.1855 (-2.5300)</td><td>92.1871 (-2.4927)</td></tr><tr><td class="left">FULL_TRAIN</td><td>E5</td><td>95.1060 (+0.2257)</td><td>95.1211 (+0.2432)</td><td>95.1123 (+0.2423)</td><td>95.0975 (+0.2164)</td><td>95.0962 (+0.2106)</td></tr><tr><td class="left">FULL_TRAIN</td><td>E6</td><td>92.1338 (-2.7465)</td><td>92.1614 (-2.7164)</td><td>92.2145 (-2.6554)</td><td>92.1113 (-2.7698)</td><td>92.1673 (-2.7183)</td></tr><tr><td class="left">TEST</td><td>E5</td><td>92.0622 (+1.5024)</td><td>92.0249 (+1.6284)</td><td>91.9534 (+1.4279)</td><td>91.9584 (+1.4857)</td><td>91.9752 (+1.5331)</td></tr><tr><td class="left">TEST</td><td>E6</td><td>86.8808 (-3.6790)</td><td>86.9902 (-3.4064)</td><td>86.8942 (-3.6312)</td><td>86.8654 (-3.6073)</td><td>87.1199 (-3.3221)</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">TEST E5 候选</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th></tr></thead><tbody><tr><td class="left">选择比例</td><td>3.97%</td><td>4.51%</td><td>5.05%</td><td>3.90%</td><td>6.53%</td><td>2.91%</td><td>10.49%</td><td>5.99%</td><td>7.41%</td><td>4.13%</td><td>7.29%</td><td>5.48%</td><td>5.37%</td><td>3.89%</td><td>7.74%</td><td>7.78%</td><td>7.55%</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">组别</th><th>场景</th><th>组内变化</th><th>全量贡献</th><th>受损场景</th></tr></thead><tbody><tr><td class="left">below70</td><td>845</td><td>38.0833</td><td>2.6495</td><td>79</td></tr><tr><td class="left">70through90</td><td>1742</td><td>-0.0318</td><td>-0.0046</td><td>618</td></tr><tr><td class="left">above90</td><td>9559</td><td>-1.4351</td><td>-1.1294</td><td>3004</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">TEST E6 候选</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th></tr></thead><tbody><tr><td class="left">选择比例</td><td>1.92%</td><td>1.00%</td><td>2.45%</td><td>1.68%</td><td>8.37%</td><td>1.55%</td><td>10.81%</td><td>6.72%</td><td>3.98%</td><td>1.78%</td><td>7.36%</td><td>3.20%</td><td>5.58%</td><td>4.76%</td><td>16.51%</td><td>18.51%</td><td>3.83%</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">组别</th><th>场景</th><th>组内变化</th><th>全量贡献</th><th>受损场景</th></tr></thead><tbody><tr><td class="left">below70</td><td>845</td><td>18.5837</td><td>1.2929</td><td>170</td></tr><tr><td class="left">70through90</td><td>1742</td><td>-4.0882</td><td>-0.5863</td><td>497</td></tr><tr><td class="left">above90</td><td>9559</td><td>-5.3821</td><td>-4.2358</td><td>1997</td></tr></tbody></table></div></details><details><summary>复用资产、联合评分及独立验收</summary><p>复用旧3840个持久化场景编码chunk和两库真实轨迹；候选0为Base，1–8为原力度，9–16为增强力度。仅重跑冻结评分头的联合17前向。单卡32例、16卡377例通过旧九分数重放／候选置换／串行批处理一致性检查。正式使用4节点64卡、每卡1进程、每批最多32场景×5噪声，输入预取与GPU计算重叠；缓存评分已将五噪声合批，不照搬此前图像编码阶段的每卡4进程。</p><pre>{
+  &quot;status&quot;: &quot;PASS_M17_INDEPENDENT_ACCEPTANCE&quot;,
+  &quot;time&quot;: &quot;2026-10-28T05:04:48.598672+00:00&quot;,
+  &quot;scenes&quot;: 115434,
+  &quot;workers&quot;: 64,
+  &quot;chunks&quot;: 3840,
+  &quot;score_rows_independently_recomputed&quot;: 8,
+  &quot;max_error&quot;: 0.0,
+  &quot;rows&quot;: [
+    {
+      &quot;population&quot;: &quot;TRAIN&quot;,
+      &quot;id&quot;: &quot;E5&quot;,
+      &quot;PDMS&quot;: 95.10769309428784,
+      &quot;error&quot;: 0.0
+    },
+    {
+      &quot;population&quot;: &quot;TRAIN&quot;,
+      &quot;id&quot;: &quot;E6&quot;,
+      &quot;PDMS&quot;: 92.14248231085082,
+      &quot;error&quot;: 0.0
+    },
+    {
+      &quot;population&quot;: &quot;TUNE&quot;,
+      &quot;id&quot;: &quot;E5&quot;,
+      &quot;PDMS&quot;: 95.10134957374851,
+      &quot;error&quot;: 0.0
+    },
+    {
+      &quot;population&quot;: &quot;TUNE&quot;,
+      &quot;id&quot;: &quot;E6&quot;,
+      &quot;PDMS&quot;: 92.23223728443611,
+      &quot;error&quot;: 0.0
+    },
+    {
+      &quot;population&quot;: &quot;FULL_TRAIN&quot;,
+      &quot;id&quot;: &quot;E5&quot;,
+      &quot;PDMS&quot;: 95.10661985227107,
+      &quot;error&quot;: 0.0
+    },
+    {
+      &quot;population&quot;: &quot;FULL_TRAIN&quot;,
+      &quot;id&quot;: &quot;E6&quot;,
+      &quot;PDMS&quot;: 92.15766769698864,
+      &quot;error&quot;: 0.0
+    },
+    {
+      &quot;population&quot;: &quot;TEST&quot;,
+      &quot;id&quot;: &quot;E5&quot;,
+      &quot;PDMS&quot;: 91.99481535177783,
+      &quot;error&quot;: 0.0
+    },
+    {
+      &quot;population&quot;: &quot;TEST&quot;,
+      &quot;id&quot;: &quot;E6&quot;,
+      &quot;PDMS&quot;: 86.95009483910542,
+      &quot;error&quot;: 0.0
+    }
+  ],
+  &quot;native_checks&quot;: [
+    {
+      &quot;name&quot;: &quot;DSW_SMOKE&quot;,
+      &quot;scenes&quot;: 32,
+      &quot;endpoints&quot;: 320,
+      &quot;max_error&quot;: 0.0
+    },
+    {
+      &quot;name&quot;: &quot;SMOKE16&quot;,
+      &quot;scenes&quot;: 377,
+      &quot;endpoints&quot;: 3770,
+      &quot;max_error&quot;: 0.0
+    },
+    {
+      &quot;name&quot;: &quot;FORMAL&quot;,
+      &quot;scenes&quot;: 512,
+      &quot;endpoints&quot;: 5120,
+      &quot;max_error&quot;: 0.0
+    }
+  ],
+  &quot;smoke&quot;: {
+    &quot;path&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/mixed17/runs/SMOKE16/COMPLETE.json&quot;,
+    &quot;sha256&quot;: &quot;c9b77da250c5d8439c8ce368bc462be11c583bcf6eb9f240cd2ed0373613245a&quot;
+  },
+  &quot;source&quot;: {
+    &quot;path&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_m17_accept_v2.py&quot;,
+    &quot;sha256&quot;: &quot;d615ed7e2ce3c122c12c4f705a02e7fdc3e6ce1a7b640b3e994b75f5f4ea9f47&quot;
+  },
+  &quot;choices_frozen_before_true_feedback&quot;: true
+}</pre></details><details><summary>扩展全部共享队列任务</summary><div class="scroll"><table><thead><tr><th class="left">任务</th><th>状态</th><th class="left">参数</th></tr></thead><tbody><tr><td class="left">b8_m17_accept</td><td>退役，未领取：纠正烟测样本数假设</td><td class="left"></td></tr><tr><td class="left">b8_m17_accept_v2</td><td>COMPLETE</td><td class="left"></td></tr><tr><td class="left">b8_m17_analyze</td><td>COMPLETE</td><td class="left"></td></tr><tr><td class="left">b8_m17_formal_0</td><td>COMPLETE</td><td class="left">bundle --name FORMAL --shards 4 --shard 0</td></tr><tr><td class="left">b8_m17_formal_1</td><td>COMPLETE</td><td class="left">bundle --name FORMAL --shards 4 --shard 1</td></tr><tr><td class="left">b8_m17_formal_2</td><td>COMPLETE</td><td class="left">bundle --name FORMAL --shards 4 --shard 2</td></tr><tr><td class="left">b8_m17_formal_3</td><td>COMPLETE</td><td class="left">bundle --name FORMAL --shards 4 --shard 3</td></tr><tr><td class="left">b8_m17_formal_audit</td><td>COMPLETE</td><td class="left">audit --name FORMAL --sample 512 --workers 16</td></tr><tr><td class="left">b8_m17_formal_collect</td><td>COMPLETE</td><td class="left">collect --name FORMAL --world 64</td></tr><tr><td class="left">b8_m17_preflight_dlc1fafmrvjo9kzb</td><td>COMPLETE</td><td class="left">preflight</td></tr><tr><td class="left">b8_m17_preflight_dlc1n249hntlq8tf</td><td>COMPLETE</td><td class="left">preflight</td></tr><tr><td class="left">b8_m17_preflight_dlc7q8s97uykjyc8</td><td>COMPLETE</td><td class="left">preflight</td></tr><tr><td class="left">b8_m17_preflight_dlccq1h57qatiw60</td><td>COMPLETE</td><td class="left">preflight</td></tr><tr><td class="left">b8_m17_smoke16</td><td>COMPLETE</td><td class="left">bundle --name SMOKE16 --limit 16 --smoke</td></tr><tr><td class="left">b8_m17_smoke16_audit</td><td>COMPLETE</td><td class="left">audit --name SMOKE16 --workers 16</td></tr><tr><td class="left">b8_m17_smoke16_collect</td><td>COMPLETE</td><td class="left">collect --name SMOKE16 --limit 16 --world 16</td></tr></tbody></table></div></details></section><section id="question"><h2>为什么引入外部轨迹打分器</h2><p>此前专家库有较高事后选择上限，普通路由仍难以稳定兑现。本阶段使用已有驾驶轨迹评价能力，直接检查当前候选与场景的相容性。Base、修复专家和两份打分器全部冻结，没有重新训练或根据测试标签改选权重。</p><div class="scroll"><table><thead><tr><th class="left">变化</th><th class="left">本阶段设计</th><th class="left">解释边界</th></tr></thead><tbody><tr><td class="left">决策材料</td><td class="left">四路当前相机、自车状态、九条实际轨迹</td><td class="left">外部学习能力、模态和决策时机同时变化，不能归因为单一结构。</td></tr><tr><td class="left">决策集合</td><td class="left">每次只对同一库、同一噪声的九条轨迹联合评分</td><td class="left">候选间有自注意力；不能将原九选一分数跨库直接拼接；17选1扩展另做原生联合评分，不跨噪声合并。</td></tr><tr><td class="left">监督与评价</td><td class="left">DrivoR 代理分决定选择；真实 PDMS 事后评价</td><td class="left">代理分不是0–100真实PDMS；oracle不是部署成绩。</td></tr></tbody></table></div></section><section id="full"><h2>全量评价与口径</h2><div class="scroll"><table><thead><tr><th class="left">数据</th><th>方案</th><th>场景</th><th>Base</th><th>选择后</th><th>ΔPDMS</th><th>逐噪声 oracle</th><th>固定场景 oracle</th></tr></thead><tbody><tr><td class="left">TRAIN</td><td>E1</td><td>85,813</td><td>94.9163</td><td>95.1685</td><td>+0.2522</td><td>96.9189</td><td>96.8983</td></tr><tr><td class="left">TRAIN</td><td>E2</td><td>85,813</td><td>94.9163</td><td>94.8949</td><td>-0.0214</td><td>97.3488</td><td>97.3053</td></tr><tr><td class="left">TRAIN</td><td>E3</td><td>85,813</td><td>94.9163</td><td>94.4378</td><td>-0.4785</td><td>96.9189</td><td>96.8983</td></tr><tr><td class="left">TRAIN</td><td>E4</td><td>85,813</td><td>94.9163</td><td>91.6619</td><td>-3.2544</td><td>97.3488</td><td>97.3053</td></tr><tr><td class="left">TUNE</td><td>E1</td><td>17,475</td><td>94.6955</td><td>95.1284</td><td>+0.4330</td><td>96.8921</td><td>96.8694</td></tr><tr><td class="left">TUNE</td><td>E2</td><td>17,475</td><td>94.6955</td><td>94.9440</td><td>+0.2485</td><td>97.4661</td><td>97.4271</td></tr><tr><td class="left">TUNE</td><td>E3</td><td>17,475</td><td>94.6955</td><td>94.1395</td><td>-0.5560</td><td>96.8921</td><td>96.8694</td></tr><tr><td class="left">TUNE</td><td>E4</td><td>17,475</td><td>94.6955</td><td>91.8939</td><td>-2.8015</td><td>97.4661</td><td>97.4271</td></tr><tr><td class="left">FULL_TRAIN</td><td>E1</td><td>103,288</td><td>94.8790</td><td>95.1617</td><td>+0.2828</td><td>96.9143</td><td>96.8934</td></tr><tr><td class="left">FULL_TRAIN</td><td>E2</td><td>103,288</td><td>94.8790</td><td>94.9032</td><td>+0.0242</td><td>97.3686</td><td>97.3259</td></tr><tr><td class="left">FULL_TRAIN</td><td>E3</td><td>103,288</td><td>94.8790</td><td>94.3873</td><td>-0.4916</td><td>96.9143</td><td>96.8934</td></tr><tr><td class="left">FULL_TRAIN</td><td>E4</td><td>103,288</td><td>94.8790</td><td>91.7011</td><td>-3.1778</td><td>97.3686</td><td>97.3259</td></tr><tr><td class="left">TEST</td><td>E1</td><td>12,146</td><td>90.4793</td><td>92.0204</td><td>+1.5411</td><td>95.3193</td><td>95.2789</td></tr><tr><td class="left">TEST</td><td>E2</td><td>12,146</td><td>90.4793</td><td>91.7342</td><td>+1.2549</td><td>96.3189</td><td>96.2389</td></tr><tr><td class="left">TEST</td><td>E3</td><td>12,146</td><td>90.4793</td><td>89.5548</td><td>-0.9245</td><td>95.3193</td><td>95.2789</td></tr><tr><td class="left">TEST</td><td>E4</td><td>12,146</td><td>90.4793</td><td>86.4557</td><td>-4.0236</td><td>96.3189</td><td>96.2389</td></tr></tbody></table></div><p>FULL_TRAIN 为 TRAIN 85,813 例与 TUNE 17,475 例按场景数合并，共 103,288 例；TEST 为 12,146 例、44 会话。评价保持自然分布；师兄打分器既有训练重叠不作为独立泛化证据。</p><details><summary>展开每个噪声的 Base、选择后成绩与增益</summary><div class="scroll"><table><thead><tr><th class="left">数据</th><th>方案</th><th>S0</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr></thead><tbody><tr><td class="left">TRAIN</td><td>E1</td><td>95.1814 (+0.2634)</td><td>95.1636 (+0.2516)</td><td>95.1518 (+0.2425)</td><td>95.1785 (+0.2638)</td><td>95.1671 (+0.2396)</td></tr><tr><td class="left">TRAIN</td><td>E2</td><td>94.8698 (-0.0482)</td><td>94.9272 (+0.0152)</td><td>94.8991 (-0.0102)</td><td>94.8797 (-0.0350)</td><td>94.8986 (-0.0289)</td></tr><tr><td class="left">TRAIN</td><td>E3</td><td>94.4420 (-0.4760)</td><td>94.4024 (-0.5095)</td><td>94.4733 (-0.4360)</td><td>94.4243 (-0.4905)</td><td>94.4469 (-0.4806)</td></tr><tr><td class="left">TRAIN</td><td>E4</td><td>91.6228 (-3.2952)</td><td>91.6605 (-3.2514)</td><td>91.7110 (-3.1983)</td><td>91.6445 (-3.2703)</td><td>91.6705 (-3.2570)</td></tr><tr><td class="left">TUNE</td><td>E1</td><td>95.1184 (+0.4234)</td><td>95.1271 (+0.4168)</td><td>95.1474 (+0.4708)</td><td>95.1507 (+0.4351)</td><td>95.0986 (+0.4188)</td></tr><tr><td class="left">TUNE</td><td>E2</td><td>94.9376 (+0.2426)</td><td>94.9801 (+0.2698)</td><td>94.9746 (+0.2981)</td><td>94.9371 (+0.2215)</td><td>94.8906 (+0.2107)</td></tr><tr><td class="left">TUNE</td><td>E3</td><td>94.1446 (-0.5505)</td><td>94.0871 (-0.6232)</td><td>94.1619 (-0.5147)</td><td>94.1388 (-0.5768)</td><td>94.1651 (-0.5148)</td></tr><tr><td class="left">TUNE</td><td>E4</td><td>91.8584 (-2.8367)</td><td>91.9605 (-2.7497)</td><td>91.9499 (-2.7266)</td><td>91.8704 (-2.8452)</td><td>91.8304 (-2.8495)</td></tr><tr><td class="left">FULL_TRAIN</td><td>E1</td><td>95.1708 (+0.2905)</td><td>95.1574 (+0.2796)</td><td>95.1510 (+0.2811)</td><td>95.1738 (+0.2927)</td><td>95.1555 (+0.2699)</td></tr><tr><td class="left">FULL_TRAIN</td><td>E2</td><td>94.8813 (+0.0010)</td><td>94.9361 (+0.0583)</td><td>94.9119 (+0.0419)</td><td>94.8894 (+0.0084)</td><td>94.8972 (+0.0116)</td></tr><tr><td class="left">FULL_TRAIN</td><td>E3</td><td>94.3917 (-0.4886)</td><td>94.3491 (-0.5287)</td><td>94.4206 (-0.4493)</td><td>94.3760 (-0.5051)</td><td>94.3992 (-0.4864)</td></tr><tr><td class="left">FULL_TRAIN</td><td>E4</td><td>91.6626 (-3.2177)</td><td>91.7113 (-3.1665)</td><td>91.7514 (-3.1185)</td><td>91.6827 (-3.1984)</td><td>91.6976 (-3.1881)</td></tr><tr><td class="left">TEST</td><td>E1</td><td>92.1047 (+1.5449)</td><td>91.9997 (+1.6031)</td><td>92.1056 (+1.5802)</td><td>91.9301 (+1.4574)</td><td>91.9621 (+1.5200)</td></tr><tr><td class="left">TEST</td><td>E2</td><td>91.7981 (+1.2383)</td><td>91.6598 (+1.2632)</td><td>91.7569 (+1.2315)</td><td>91.7301 (+1.2574)</td><td>91.7260 (+1.2839)</td></tr><tr><td class="left">TEST</td><td>E3</td><td>89.5661 (-0.9937)</td><td>89.5600 (-0.8366)</td><td>89.5629 (-0.9626)</td><td>89.5251 (-0.9476)</td><td>89.5599 (-0.8821)</td></tr><tr><td class="left">TEST</td><td>E4</td><td>86.4586 (-4.1012)</td><td>86.5529 (-3.8437)</td><td>86.4056 (-4.1198)</td><td>86.4207 (-4.0520)</td><td>86.4407 (-4.0014)</td></tr></tbody></table></div></details></section><section id="decomposition"><h2>提升与损伤来自哪里</h2><div class="scroll"><table><thead><tr><th class="left">方案</th><th>数据</th><th>失败组贡献</th><th>中间组贡献</th><th>高分组贡献</th><th>正确改变收益</th><th>错误改变损失</th></tr></thead><tbody><tr><td class="left">E1</td><td>TUNE</td><td>0.8837</td><td>0.0574</td><td>-0.5081</td><td>1.3817</td><td>-0.9487</td></tr><tr><td class="left">E2</td><td>TUNE</td><td>1.0560</td><td>0.0698</td><td>-0.8772</td><td>1.5915</td><td>-1.3430</td></tr><tr><td class="left">E3</td><td>TUNE</td><td>0.6689</td><td>-0.0963</td><td>-1.1286</td><td>1.4277</td><td>-1.9837</td></tr><tr><td class="left">E4</td><td>TUNE</td><td>0.7237</td><td>-0.3939</td><td>-3.1313</td><td>1.6960</td><td>-4.4975</td></tr><tr><td class="left">E1</td><td>TEST</td><td>2.2457</td><td>0.0373</td><td>-0.7419</td><td>2.9569</td><td>-1.4157</td></tr><tr><td class="left">E2</td><td>TEST</td><td>2.5879</td><td>-0.0481</td><td>-1.2850</td><td>3.2997</td><td>-2.0448</td></tr><tr><td class="left">E3</td><td>TEST</td><td>1.0643</td><td>-0.2941</td><td>-1.6947</td><td>2.1966</td><td>-3.1211</td></tr><tr><td class="left">E4</td><td>TEST</td><td>1.3025</td><td>-0.5949</td><td>-4.7312</td><td>2.6247</td><td>-6.6482</td></tr></tbody></table></div><details><summary>E1：质量分层、选择频率与分项</summary><div class="scroll"><table><thead><tr><th class="left">Base分组</th><th>场景数</th><th>组内ΔPDMS</th><th>对全量贡献</th><th>损伤场景</th></tr></thead><tbody><tr><td class="left">below70</td><td>845</td><td>32.2798</td><td>2.2457</td><td>84</td></tr><tr><td class="left">70through90</td><td>1742</td><td>0.2601</td><td>0.0373</td><td>565</td></tr><tr><td class="left">above90</td><td>9559</td><td>-0.9427</td><td>-0.7419</td><td>2607</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">候选</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td class="left">选择比例</td><td>4.55%</td><td>10.89%</td><td>10.85%</td><td>8.54%</td><td>12.67%</td><td>6.75%</td><td>17.74%</td><td>12.89%</td><td>15.12%</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">分项</th><th>Base</th><th>选择后</th><th>变化</th></tr></thead><tbody><tr><td class="left">PDMS</td><td>0.904793</td><td>0.920204</td><td>0.015411</td></tr><tr><td class="left">NC</td><td>0.981105</td><td>0.986242</td><td>0.005137</td></tr><tr><td class="left">DAC</td><td>0.976503</td><td>0.986893</td><td>0.010390</td></tr><tr><td class="left">TTC</td><td>0.951161</td><td>0.963050</td><td>0.011889</td></tr><tr><td class="left">EP</td><td>0.858358</td><td>0.868238</td><td>0.009880</td></tr><tr><td class="left">Comfort</td><td>1.000000</td><td>1.000000</td><td>0.000000</td></tr><tr><td class="left">DDC</td><td>0.967092</td><td>0.957575</td><td>-0.009518</td></tr></tbody></table></div></details><details><summary>E2：质量分层、选择频率与分项</summary><div class="scroll"><table><thead><tr><th class="left">Base分组</th><th>场景数</th><th>组内ΔPDMS</th><th>对全量贡献</th><th>损伤场景</th></tr></thead><tbody><tr><td class="left">below70</td><td>845</td><td>37.1986</td><td>2.5879</td><td>69</td></tr><tr><td class="left">70through90</td><td>1742</td><td>-0.3350</td><td>-0.0481</td><td>656</td></tr><tr><td class="left">above90</td><td>9559</td><td>-1.6327</td><td>-1.2850</td><td>3244</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">候选</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td class="left">选择比例</td><td>16.00%</td><td>6.89%</td><td>12.55%</td><td>10.59%</td><td>10.80%</td><td>6.29%</td><td>12.53%</td><td>12.56%</td><td>11.78%</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">分项</th><th>Base</th><th>选择后</th><th>变化</th></tr></thead><tbody><tr><td class="left">PDMS</td><td>0.904793</td><td>0.917342</td><td>0.012549</td></tr><tr><td class="left">NC</td><td>0.981105</td><td>0.987033</td><td>0.005928</td></tr><tr><td class="left">DAC</td><td>0.976503</td><td>0.985888</td><td>0.009386</td></tr><tr><td class="left">TTC</td><td>0.951161</td><td>0.965157</td><td>0.013996</td></tr><tr><td class="left">EP</td><td>0.858358</td><td>0.860646</td><td>0.002288</td></tr><tr><td class="left">Comfort</td><td>1.000000</td><td>1.000000</td><td>0.000000</td></tr><tr><td class="left">DDC</td><td>0.967092</td><td>0.953993</td><td>-0.013099</td></tr></tbody></table></div></details><details><summary>E3：质量分层、选择频率与分项</summary><div class="scroll"><table><thead><tr><th class="left">Base分组</th><th>场景数</th><th>组内ΔPDMS</th><th>对全量贡献</th><th>损伤场景</th></tr></thead><tbody><tr><td class="left">below70</td><td>845</td><td>15.2977</td><td>1.0643</td><td>162</td></tr><tr><td class="left">70through90</td><td>1742</td><td>-2.0506</td><td>-0.2941</td><td>422</td></tr><tr><td class="left">above90</td><td>9559</td><td>-2.1533</td><td>-1.6947</td><td>1340</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">候选</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td class="left">选择比例</td><td>2.12%</td><td>3.57%</td><td>9.02%</td><td>4.65%</td><td>16.10%</td><td>5.95%</td><td>27.31%</td><td>23.20%</td><td>8.08%</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">分项</th><th>Base</th><th>选择后</th><th>变化</th></tr></thead><tbody><tr><td class="left">PDMS</td><td>0.904793</td><td>0.895548</td><td>-0.009245</td></tr><tr><td class="left">NC</td><td>0.981105</td><td>0.973201</td><td>-0.007904</td></tr><tr><td class="left">DAC</td><td>0.976503</td><td>0.972106</td><td>-0.004397</td></tr><tr><td class="left">TTC</td><td>0.951161</td><td>0.936967</td><td>-0.014194</td></tr><tr><td class="left">EP</td><td>0.858358</td><td>0.858076</td><td>-0.000283</td></tr><tr><td class="left">Comfort</td><td>1.000000</td><td>1.000000</td><td>0.000000</td></tr><tr><td class="left">DDC</td><td>0.967092</td><td>0.951276</td><td>-0.015816</td></tr></tbody></table></div></details><details><summary>E4：质量分层、选择频率与分项</summary><div class="scroll"><table><thead><tr><th class="left">Base分组</th><th>场景数</th><th>组内ΔPDMS</th><th>对全量贡献</th><th>损伤场景</th></tr></thead><tbody><tr><td class="left">below70</td><td>845</td><td>18.7227</td><td>1.3025</td><td>158</td></tr><tr><td class="left">70through90</td><td>1742</td><td>-4.1482</td><td>-0.5949</td><td>521</td></tr><tr><td class="left">above90</td><td>9559</td><td>-6.0116</td><td>-4.7312</td><td>2198</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">候选</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td class="left">选择比例</td><td>12.89%</td><td>2.41%</td><td>9.55%</td><td>5.61%</td><td>10.36%</td><td>5.63%</td><td>22.34%</td><td>25.00%</td><td>6.23%</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">分项</th><th>Base</th><th>选择后</th><th>变化</th></tr></thead><tbody><tr><td class="left">PDMS</td><td>0.904793</td><td>0.864557</td><td>-0.040236</td></tr><tr><td class="left">NC</td><td>0.981105</td><td>0.963848</td><td>-0.017257</td></tr><tr><td class="left">DAC</td><td>0.976503</td><td>0.953170</td><td>-0.023333</td></tr><tr><td class="left">TTC</td><td>0.951161</td><td>0.913420</td><td>-0.037741</td></tr><tr><td class="left">EP</td><td>0.858358</td><td>0.834209</td><td>-0.024149</td></tr><tr><td class="left">Comfort</td><td>1.000000</td><td>0.999984</td><td>-0.000016</td></tr><tr><td class="left">DDC</td><td>0.967092</td><td>0.938515</td><td>-0.028577</td></tr></tbody></table></div></details><p>碰撞、越界和零分仅解释收益／损失，不作为实验准入或结论的否决条件；最终判断使用总体 PDMS。</p></section><section id="oracle"><h2>选择上限与剩余瓶颈</h2><div class="scroll"><table><thead><tr><th class="left">方案</th><th>当前轨迹后选择</th><th>S0选专家跨噪声沿用</th><th>逐噪声 oracle</th><th>剩余遗憾</th><th>收益加权错序率</th></tr></thead><tbody><tr><td class="left">E1</td><td>92.0204</td><td>92.0340</td><td>95.3193</td><td>3.2989</td><td>21.18%</td></tr><tr><td class="left">E2</td><td>91.7342</td><td>91.7013</td><td>96.3189</td><td>4.5847</td><td>14.54%</td></tr><tr><td class="left">E3</td><td>89.5548</td><td>89.5414</td><td>95.3193</td><td>5.7645</td><td>37.26%</td></tr><tr><td class="left">E4</td><td>86.4557</td><td>86.4481</td><td>96.3189</td><td>9.8632</td><td>29.74%</td></tr></tbody></table></div><p>本次选择器看到了各噪声已经生成的实际轨迹，比前置场景路由掌握更多当前后果；因此吸收率以对应逐噪声 oracle 为分母。S0沿用结果来自同一评分表，无新增训练。</p><details><summary>E1：36个候选对的错序与差异</summary><div class="scroll"><table><thead><tr><th class="left">候选对</th><th>有效比较</th><th>正确排序率</th><th>损失加权和</th><th>NC不同</th><th>DAC不同</th></tr></thead><tbody><tr><td class="left">0–1</td><td>42497</td><td>70.64%</td><td>76981.84</td><td>936</td><td>2407</td></tr><tr><td class="left">0–2</td><td>39991</td><td>63.55%</td><td>58870.21</td><td>590</td><td>691</td></tr><tr><td class="left">0–3</td><td>38133</td><td>61.38%</td><td>39047.70</td><td>439</td><td>871</td></tr><tr><td class="left">0–4</td><td>38410</td><td>55.88%</td><td>55329.04</td><td>942</td><td>2040</td></tr><tr><td class="left">0–5</td><td>39673</td><td>72.24%</td><td>68329.14</td><td>856</td><td>1757</td></tr><tr><td class="left">0–6</td><td>38009</td><td>57.59%</td><td>60142.91</td><td>982</td><td>1319</td></tr><tr><td class="left">0–7</td><td>37961</td><td>55.25%</td><td>52513.96</td><td>679</td><td>1170</td></tr><tr><td class="left">0–8</td><td>39797</td><td>66.93%</td><td>75511.06</td><td>767</td><td>1033</td></tr><tr><td class="left">1–2</td><td>43897</td><td>70.73%</td><td>94603.60</td><td>1102</td><td>2654</td></tr><tr><td class="left">1–3</td><td>42181</td><td>69.31%</td><td>63352.82</td><td>869</td><td>2282</td></tr><tr><td class="left">1–4</td><td>43545</td><td>64.41%</td><td>137700.54</td><td>1683</td><td>4257</td></tr><tr><td class="left">1–5</td><td>42597</td><td>62.11%</td><td>78239.76</td><td>1120</td><td>3122</td></tr><tr><td class="left">1–6</td><td>42821</td><td>66.06%</td><td>114899.79</td><td>1541</td><td>2978</td></tr><tr><td class="left">1–7</td><td>43177</td><td>63.94%</td><td>113850.43</td><td>1339</td><td>3257</td></tr><tr><td class="left">1–8</td><td>43271</td><td>70.38%</td><td>88137.66</td><td>883</td><td>2082</td></tr><tr><td class="left">2–3</td><td>40747</td><td>64.68%</td><td>73251.07</td><td>781</td><td>1228</td></tr><tr><td class="left">2–4</td><td>40392</td><td>58.92%</td><td>74697.51</td><td>974</td><td>1945</td></tr><tr><td class="left">2–5</td><td>41893</td><td>70.36%</td><td>98461.22</td><td>1178</td><td>2114</td></tr><tr><td class="left">2–6</td><td>41066</td><td>61.68%</td><td>98888.51</td><td>1388</td><td>1738</td></tr><tr><td class="left">2–7</td><td>40700</td><td>59.37%</td><td>82458.43</td><td>1053</td><td>1355</td></tr><tr><td class="left">2–8</td><td>41883</td><td>68.02%</td><td>94696.73</td><td>815</td><td>1382</td></tr><tr><td class="left">3–4</td><td>39565</td><td>58.41%</td><td>83571.46</td><td>1181</td><td>2631</td></tr><tr><td class="left">3–5</td><td>39990</td><td>65.98%</td><td>66317.86</td><td>916</td><td>2138</td></tr><tr><td class="left">3–6</td><td>38707</td><td>58.73%</td><td>80077.83</td><td>1055</td><td>1588</td></tr><tr><td class="left">3–7</td><td>39097</td><td>56.39%</td><td>75888.12</td><td>908</td><td>1725</td></tr><tr><td class="left">3–8</td><td>40270</td><td>64.30%</td><td>71478.85</td><td>804</td><td>1200</td></tr><tr><td class="left">4–5</td><td>41006</td><td>66.01%</td><td>106287.46</td><td>1570</td><td>3449</td></tr><tr><td class="left">4–6</td><td>38641</td><td>57.34%</td><td>77161.93</td><td>1386</td><td>2751</td></tr><tr><td class="left">4–7</td><td>38295</td><td>54.05%</td><td>65062.35</td><td>1157</td><td>2154</td></tr><tr><td class="left">4–8</td><td>40826</td><td>65.42%</td><td>111028.44</td><td>1396</td><td>2855</td></tr><tr><td class="left">5–6</td><td>40221</td><td>65.37%</td><td>111486.08</td><td>1428</td><td>2586</td></tr><tr><td class="left">5–7</td><td>40036</td><td>66.51%</td><td>86835.26</td><td>1101</td><td>2121</td></tr><tr><td class="left">5–8</td><td>40719</td><td>61.28%</td><td>73824.97</td><td>952</td><td>1628</td></tr><tr><td class="left">6–7</td><td>37762</td><td>55.06%</td><td>77103.63</td><td>1169</td><td>1747</td></tr><tr><td class="left">6–8</td><td>40462</td><td>65.05%</td><td>124677.67</td><td>1479</td><td>2040</td></tr><tr><td class="left">7–8</td><td>40381</td><td>63.20%</td><td>104480.34</td><td>1194</td><td>1755</td></tr></tbody></table></div></details><details><summary>E2：36个候选对的错序与差异</summary><div class="scroll"><table><thead><tr><th class="left">候选对</th><th>有效比较</th><th>正确排序率</th><th>损失加权和</th><th>NC不同</th><th>DAC不同</th></tr></thead><tbody><tr><td class="left">0–1</td><td>47087</td><td>75.94%</td><td>122289.28</td><td>2218</td><td>6780</td></tr><tr><td class="left">0–2</td><td>43480</td><td>67.35%</td><td>101482.06</td><td>1011</td><td>1340</td></tr><tr><td class="left">0–3</td><td>40415</td><td>63.90%</td><td>80675.68</td><td>1069</td><td>2561</td></tr><tr><td class="left">0–4</td><td>40726</td><td>62.87%</td><td>86741.12</td><td>1731</td><td>3716</td></tr><tr><td class="left">0–5</td><td>43808</td><td>75.39%</td><td>93849.00</td><td>2888</td><td>6821</td></tr><tr><td class="left">0–6</td><td>40900</td><td>56.68%</td><td>98530.33</td><td>2910</td><td>4525</td></tr><tr><td class="left">0–7</td><td>39989</td><td>55.58%</td><td>89762.81</td><td>1655</td><td>3414</td></tr><tr><td class="left">0–8</td><td>42393</td><td>71.81%</td><td>133089.32</td><td>1177</td><td>2858</td></tr><tr><td class="left">1–2</td><td>48473</td><td>76.21%</td><td>135624.27</td><td>2338</td><td>6820</td></tr><tr><td class="left">1–3</td><td>45820</td><td>74.53%</td><td>100059.03</td><td>2021</td><td>6473</td></tr><tr><td class="left">1–4</td><td>47008</td><td>70.11%</td><td>190744.28</td><td>3247</td><td>8922</td></tr><tr><td class="left">1–5</td><td>46828</td><td>75.18%</td><td>89932.22</td><td>3649</td><td>10769</td></tr><tr><td class="left">1–6</td><td>47277</td><td>67.97%</td><td>185044.05</td><td>4129</td><td>9201</td></tr><tr><td class="left">1–7</td><td>47238</td><td>67.63%</td><td>172790.73</td><td>3159</td><td>8564</td></tr><tr><td class="left">1–8</td><td>46569</td><td>74.73%</td><td>120639.16</td><td>1794</td><td>5732</td></tr><tr><td class="left">2–3</td><td>44687</td><td>67.54%</td><td>122476.74</td><td>1485</td><td>3189</td></tr><tr><td class="left">2–4</td><td>44009</td><td>62.78%</td><td>119660.78</td><td>1795</td><td>3726</td></tr><tr><td class="left">2–5</td><td>46670</td><td>74.99%</td><td>128059.63</td><td>3248</td><td>7207</td></tr><tr><td class="left">2–6</td><td>45626</td><td>61.41%</td><td>166149.45</td><td>3447</td><td>5217</td></tr><tr><td class="left">2–7</td><td>44554</td><td>60.37%</td><td>144965.54</td><td>2138</td><td>3796</td></tr><tr><td class="left">2–8</td><td>45839</td><td>73.95%</td><td>144460.48</td><td>1283</td><td>3240</td></tr><tr><td class="left">3–4</td><td>42343</td><td>61.64%</td><td>140297.49</td><td>2331</td><td>5455</td></tr><tr><td class="left">3–5</td><td>43639</td><td>70.18%</td><td>100977.12</td><td>3156</td><td>7754</td></tr><tr><td class="left">3–6</td><td>41673</td><td>58.69%</td><td>125820.41</td><td>2963</td><td>5382</td></tr><tr><td class="left">3–7</td><td>41890</td><td>57.63%</td><td>141296.36</td><td>2219</td><td>4971</td></tr><tr><td class="left">3–8</td><td>43092</td><td>67.01%</td><td>126721.60</td><td>1428</td><td>3637</td></tr><tr><td class="left">4–5</td><td>44544</td><td>69.12%</td><td>131052.53</td><td>3882</td><td>9279</td></tr><tr><td class="left">4–6</td><td>41649</td><td>58.29%</td><td>123866.59</td><td>3527</td><td>6033</td></tr><tr><td class="left">4–7</td><td>40866</td><td>57.51%</td><td>115735.12</td><td>2454</td><td>4654</td></tr><tr><td class="left">4–8</td><td>43934</td><td>68.44%</td><td>182376.29</td><td>2263</td><td>5788</td></tr><tr><td class="left">5–6</td><td>43445</td><td>66.04%</td><td>163980.51</td><td>4599</td><td>9138</td></tr><tr><td class="left">5–7</td><td>43096</td><td>67.61%</td><td>131848.02</td><td>3197</td><td>7137</td></tr><tr><td class="left">5–8</td><td>44099</td><td>64.62%</td><td>114442.99</td><td>2782</td><td>6355</td></tr><tr><td class="left">6–7</td><td>40549</td><td>59.72%</td><td>143162.38</td><td>3450</td><td>5901</td></tr><tr><td class="left">6–8</td><td>43898</td><td>65.39%</td><td>218425.62</td><td>3446</td><td>6069</td></tr><tr><td class="left">7–8</td><td>43327</td><td>63.53%</td><td>188095.58</td><td>2247</td><td>4740</td></tr></tbody></table></div></details><details><summary>E3：36个候选对的错序与差异</summary><div class="scroll"><table><thead><tr><th class="left">候选对</th><th>有效比较</th><th>正确排序率</th><th>损失加权和</th><th>NC不同</th><th>DAC不同</th></tr></thead><tbody><tr><td class="left">0–1</td><td>42497</td><td>84.54%</td><td>109238.11</td><td>936</td><td>2407</td></tr><tr><td class="left">0–2</td><td>39991</td><td>76.66%</td><td>79294.24</td><td>590</td><td>691</td></tr><tr><td class="left">0–3</td><td>38133</td><td>77.89%</td><td>63930.55</td><td>439</td><td>871</td></tr><tr><td class="left">0–4</td><td>38410</td><td>69.84%</td><td>126937.53</td><td>942</td><td>2040</td></tr><tr><td class="left">0–5</td><td>39673</td><td>85.22%</td><td>96194.98</td><td>856</td><td>1757</td></tr><tr><td class="left">0–6</td><td>38009</td><td>73.94%</td><td>127262.91</td><td>982</td><td>1319</td></tr><tr><td class="left">0–7</td><td>37961</td><td>77.02%</td><td>99353.73</td><td>679</td><td>1170</td></tr><tr><td class="left">0–8</td><td>39797</td><td>76.67%</td><td>112545.33</td><td>767</td><td>1033</td></tr><tr><td class="left">1–2</td><td>43897</td><td>81.81%</td><td>141738.83</td><td>1102</td><td>2654</td></tr><tr><td class="left">1–3</td><td>42181</td><td>81.69%</td><td>105134.43</td><td>869</td><td>2282</td></tr><tr><td class="left">1–4</td><td>43545</td><td>77.79%</td><td>269768.07</td><td>1683</td><td>4257</td></tr><tr><td class="left">1–5</td><td>42597</td><td>72.70%</td><td>116603.87</td><td>1120</td><td>3122</td></tr><tr><td class="left">1–6</td><td>42821</td><td>82.03%</td><td>197881.92</td><td>1541</td><td>2978</td></tr><tr><td class="left">1–7</td><td>43177</td><td>81.63%</td><td>185951.02</td><td>1339</td><td>3257</td></tr><tr><td class="left">1–8</td><td>43271</td><td>82.97%</td><td>130754.05</td><td>883</td><td>2082</td></tr><tr><td class="left">2–3</td><td>40747</td><td>77.08%</td><td>114683.89</td><td>781</td><td>1228</td></tr><tr><td class="left">2–4</td><td>40392</td><td>73.92%</td><td>156125.01</td><td>974</td><td>1945</td></tr><tr><td class="left">2–5</td><td>41893</td><td>79.97%</td><td>139742.79</td><td>1178</td><td>2114</td></tr><tr><td class="left">2–6</td><td>41066</td><td>76.78%</td><td>181991.00</td><td>1388</td><td>1738</td></tr><tr><td class="left">2–7</td><td>40700</td><td>78.05%</td><td>142921.19</td><td>1053</td><td>1355</td></tr><tr><td class="left">2–8</td><td>41883</td><td>76.93%</td><td>124112.51</td><td>815</td><td>1382</td></tr><tr><td class="left">3–4</td><td>39565</td><td>72.90%</td><td>192402.57</td><td>1181</td><td>2631</td></tr><tr><td class="left">3–5</td><td>39990</td><td>75.41%</td><td>108161.84</td><td>916</td><td>2138</td></tr><tr><td class="left">3–6</td><td>38707</td><td>76.71%</td><td>148567.61</td><td>1055</td><td>1588</td></tr><tr><td class="left">3–7</td><td>39097</td><td>76.90%</td><td>141738.58</td><td>908</td><td>1725</td></tr><tr><td class="left">3–8</td><td>40270</td><td>75.57%</td><td>123200.94</td><td>804</td><td>1200</td></tr><tr><td class="left">4–5</td><td>41006</td><td>77.65%</td><td>224245.68</td><td>1570</td><td>3449</td></tr><tr><td class="left">4–6</td><td>38641</td><td>70.31%</td><td>180770.98</td><td>1386</td><td>2751</td></tr><tr><td class="left">4–7</td><td>38295</td><td>72.25%</td><td>148504.99</td><td>1157</td><td>2154</td></tr><tr><td class="left">4–8</td><td>40826</td><td>76.32%</td><td>208864.96</td><td>1396</td><td>2855</td></tr><tr><td class="left">5–6</td><td>40221</td><td>80.76%</td><td>192727.01</td><td>1428</td><td>2586</td></tr><tr><td class="left">5–7</td><td>40036</td><td>81.88%</td><td>151647.28</td><td>1101</td><td>2121</td></tr><tr><td class="left">5–8</td><td>40719</td><td>75.89%</td><td>124458.27</td><td>952</td><td>1628</td></tr><tr><td class="left">6–7</td><td>37762</td><td>72.24%</td><td>140204.54</td><td>1169</td><td>1747</td></tr><tr><td class="left">6–8</td><td>40462</td><td>76.71%</td><td>216440.49</td><td>1479</td><td>2040</td></tr><tr><td class="left">7–8</td><td>40381</td><td>78.33%</td><td>180975.43</td><td>1194</td><td>1755</td></tr></tbody></table></div></details><details><summary>E4：36个候选对的错序与差异</summary><div class="scroll"><table><thead><tr><th class="left">候选对</th><th>有效比较</th><th>正确排序率</th><th>损失加权和</th><th>NC不同</th><th>DAC不同</th></tr></thead><tbody><tr><td class="left">0–1</td><td>47087</td><td>85.95%</td><td>171675.64</td><td>2218</td><td>6780</td></tr><tr><td class="left">0–2</td><td>43480</td><td>80.62%</td><td>129910.26</td><td>1011</td><td>1340</td></tr><tr><td class="left">0–3</td><td>40415</td><td>77.99%</td><td>129290.49</td><td>1069</td><td>2561</td></tr><tr><td class="left">0–4</td><td>40726</td><td>71.66%</td><td>180118.42</td><td>1731</td><td>3716</td></tr><tr><td class="left">0–5</td><td>43808</td><td>87.79%</td><td>165339.32</td><td>2888</td><td>6821</td></tr><tr><td class="left">0–6</td><td>40900</td><td>68.63%</td><td>283302.36</td><td>2910</td><td>4525</td></tr><tr><td class="left">0–7</td><td>39989</td><td>72.59%</td><td>230979.61</td><td>1655</td><td>3414</td></tr><tr><td class="left">0–8</td><td>42393</td><td>81.37%</td><td>155731.04</td><td>1177</td><td>2858</td></tr><tr><td class="left">1–2</td><td>48473</td><td>83.00%</td><td>204530.96</td><td>2338</td><td>6820</td></tr><tr><td class="left">1–3</td><td>45820</td><td>82.67%</td><td>184729.45</td><td>2021</td><td>6473</td></tr><tr><td class="left">1–4</td><td>47008</td><td>78.37%</td><td>362806.57</td><td>3247</td><td>8922</td></tr><tr><td class="left">1–5</td><td>46828</td><td>79.50%</td><td>214530.27</td><td>3649</td><td>10769</td></tr><tr><td class="left">1–6</td><td>47277</td><td>78.32%</td><td>444269.99</td><td>4129</td><td>9201</td></tr><tr><td class="left">1–7</td><td>47238</td><td>80.35%</td><td>342040.63</td><td>3159</td><td>8564</td></tr><tr><td class="left">1–8</td><td>46569</td><td>83.60%</td><td>184256.43</td><td>1794</td><td>5732</td></tr><tr><td class="left">2–3</td><td>44687</td><td>77.04%</td><td>201169.24</td><td>1485</td><td>3189</td></tr><tr><td class="left">2–4</td><td>44009</td><td>74.22%</td><td>257848.22</td><td>1795</td><td>3726</td></tr><tr><td class="left">2–5</td><td>46670</td><td>82.42%</td><td>219770.50</td><td>3248</td><td>7207</td></tr><tr><td class="left">2–6</td><td>45626</td><td>72.47%</td><td>398606.50</td><td>3447</td><td>5217</td></tr><tr><td class="left">2–7</td><td>44554</td><td>75.22%</td><td>319222.96</td><td>2138</td><td>3796</td></tr><tr><td class="left">2–8</td><td>45839</td><td>80.43%</td><td>170767.52</td><td>1283</td><td>3240</td></tr><tr><td class="left">3–4</td><td>42343</td><td>71.49%</td><td>313231.06</td><td>2331</td><td>5455</td></tr><tr><td class="left">3–5</td><td>43639</td><td>78.47%</td><td>190859.44</td><td>3156</td><td>7754</td></tr><tr><td class="left">3–6</td><td>41673</td><td>70.41%</td><td>344416.12</td><td>2963</td><td>5382</td></tr><tr><td class="left">3–7</td><td>41890</td><td>72.99%</td><td>307820.68</td><td>2219</td><td>4971</td></tr><tr><td class="left">3–8</td><td>43092</td><td>76.57%</td><td>205259.90</td><td>1428</td><td>3637</td></tr><tr><td class="left">4–5</td><td>44544</td><td>78.85%</td><td>350555.94</td><td>3882</td><td>9279</td></tr><tr><td class="left">4–6</td><td>41649</td><td>66.59%</td><td>391311.35</td><td>3527</td><td>6033</td></tr><tr><td class="left">4–7</td><td>40866</td><td>71.47%</td><td>300467.88</td><td>2454</td><td>4654</td></tr><tr><td class="left">4–8</td><td>43934</td><td>77.14%</td><td>304804.19</td><td>2263</td><td>5788</td></tr><tr><td class="left">5–6</td><td>43445</td><td>77.34%</td><td>383269.95</td><td>4599</td><td>9138</td></tr><tr><td class="left">5–7</td><td>43096</td><td>80.25%</td><td>291623.05</td><td>3197</td><td>7137</td></tr><tr><td class="left">5–8</td><td>44099</td><td>76.99%</td><td>261983.64</td><td>2782</td><td>6355</td></tr><tr><td class="left">6–7</td><td>40549</td><td>69.61%</td><td>346698.18</td><td>3450</td><td>5901</td></tr><tr><td class="left">6–8</td><td>43898</td><td>72.42%</td><td>459357.89</td><td>3446</td><td>6069</td></tr><tr><td class="left">7–8</td><td>43327</td><td>75.94%</td><td>362812.51</td><td>2247</td><td>4740</td></tr></tbody></table></div></details><h3>剩余分数差主要是什么？</h3><p>下表精确分解“当前选择到逐噪声oracle”的评分差。它只是在既有NC×DAC×加权质量公式内分账，不是对内部机制的因果归因。</p><div class="scroll"><table><thead><tr><th class="left">方案</th><th>NC</th><th>DAC</th><th>TTC</th><th>进度</th><th>舒适度</th><th>合计遗憾</th></tr></thead><tbody><tr><td class="left">E1</td><td>0.5531</td><td>0.5492</td><td>0.8835</td><td>1.3131</td><td>0.0000</td><td>3.2989</td></tr><tr><td class="left">E2</td><td>0.6564</td><td>0.8601</td><td>1.0266</td><td>2.0416</td><td>0.0000</td><td>4.5847</td></tr><tr><td class="left">E3</td><td>1.2553</td><td>1.6104</td><td>1.6814</td><td>1.2175</td><td>0.0000</td><td>5.7645</td></tr><tr><td class="left">E4</td><td>1.9129</td><td>3.2121</td><td>2.6256</td><td>2.1123</td><td>0.0003</td><td>9.8632</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">方案</th><th>NC不同候选对：正确判断</th><th>DAC不同候选对：正确判断</th></tr></thead><tbody><tr><td class="left">E1</td><td>86.19%</td><td>91.13%</td></tr><tr><td class="left">E2</td><td>88.35%</td><td>94.58%</td></tr><tr><td class="left">E3</td><td>67.59%</td><td>78.23%</td></tr><tr><td class="left">E4</td><td>72.11%</td><td>84.70%</td></tr></tbody></table></div><details><summary>风险排序补充指标与定义</summary><p>AP衡量将少数真实失败候选排在高风险前面的能力，其参照为失败比例；AUROC衡量随机抽取失败和通过候选时的风险排序能力。这些是候选池内的辅助指标，不能替代同场景比较和总体PDMS。</p><pre>{
+  &quot;status&quot;: &quot;PASS_EXACT_SCORE_REGRET_AND_CANDIDATE_METRIC_DIAGNOSIS&quot;,
+  &quot;time&quot;: &quot;2026-10-28T04:46:42.648260+00:00&quot;,
+  &quot;populations&quot;: {
+    &quot;TUNE&quot;: [
+      {
+        &quot;id&quot;: &quot;E1&quot;,
+        &quot;mean_regret&quot;: 1.7636422686117927,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 0.17139118011515223,
+          &quot;DAC&quot;: 0.30022359717357927,
+          &quot;TTC&quot;: 0.3431092036242251,
+          &quot;EP&quot;: 0.9451510010989315,
+          &quot;Comfort&quot;: 0.003767286599904626
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.0034563662374821175,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.00404005722460658,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.007385789222699094,
+            &quot;AP&quot;: 0.27166858654531445,
+            &quot;AUROC&quot;: 0.9238408612791928,
+            &quot;within_scene_different_metric_pairs&quot;: 24326,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.8714133026391515
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.016916865363217296,
+            &quot;AP&quot;: 0.4063587044425348,
+            &quot;AUROC&quot;: 0.973672813843616,
+            &quot;within_scene_different_metric_pairs&quot;: 60852,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.9050318806284099
+          }
+        }
+      },
+      {
+        &quot;id&quot;: &quot;E2&quot;,
+        &quot;mean_regret&quot;: 2.5221382762787723,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 0.23691216715144564,
+          &quot;DAC&quot;: 0.39211772988351795,
+          &quot;TTC&quot;: 0.43586075345731995,
+          &quot;EP&quot;: 1.4558170106219677,
+          &quot;Comfort&quot;: 0.001430615164520744
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.0044864091559370526,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.00517310443490701,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.015605786043554283,
+            &quot;AP&quot;: 0.4356044363203658,
+            &quot;AUROC&quot;: 0.9434341483903073,
+            &quot;within_scene_different_metric_pairs&quot;: 76519,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.9110678393601589
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.042254649499284695,
+            &quot;AP&quot;: 0.722857836099234,
+            &quot;AUROC&quot;: 0.9793077461489467,
+            &quot;within_scene_different_metric_pairs&quot;: 203070,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.9545132220416606
+          }
+        }
+      },
+      {
+        &quot;id&quot;: &quot;E3&quot;,
+        &quot;mean_regret&quot;: 2.75261082605811,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 0.433352080413266,
+          &quot;DAC&quot;: 0.9409465076123511,
+          &quot;TTC&quot;: 0.7575902082339849,
+          &quot;EP&quot;: 0.6114707184012735,
+          &quot;Comfort&quot;: 0.009251311397234147
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.00828612303290415,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.012646638054363377,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.007385789222699094,
+            &quot;AP&quot;: 0.2989062254007881,
+            &quot;AUROC&quot;: 0.9219757692535371,
+            &quot;within_scene_different_metric_pairs&quot;: 24326,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.6983885554550686
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.016916865363217296,
+            &quot;AP&quot;: 0.4149807990008103,
+            &quot;AUROC&quot;: 0.9517000699825385,
+            &quot;within_scene_different_metric_pairs&quot;: 60852,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.7666305133767173
+          }
+        }
+      },
+      {
+        &quot;id&quot;: &quot;E4&quot;,
+        &quot;mean_regret&quot;: 5.5722195428053976,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 1.0288602760523777,
+          &quot;DAC&quot;: 1.7176741197076546,
+          &quot;TTC&quot;: 1.5884994436496584,
+          &quot;EP&quot;: 1.2296034430237468,
+          &quot;Comfort&quot;: 0.007582260371959942
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.01978826895565093,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.02369098712446352,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.015605786043554283,
+            &quot;AP&quot;: 0.20875518557914824,
+            &quot;AUROC&quot;: 0.8680303534131605,
+            &quot;within_scene_different_metric_pairs&quot;: 76519,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.7428612501470223
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.042254649499284695,
+            &quot;AP&quot;: 0.49084506217914703,
+            &quot;AUROC&quot;: 0.9261639832550208,
+            &quot;within_scene_different_metric_pairs&quot;: 203070,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.871147880041365
+          }
+        }
+      }
+    ],
+    &quot;TEST&quot;: [
+      {
+        &quot;id&quot;: &quot;E1&quot;,
+        &quot;mean_regret&quot;: 3.298906685187148,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 0.5531247468966496,
+          &quot;DAC&quot;: 0.5491859847164383,
+          &quot;TTC&quot;: 0.8834641491483248,
+          &quot;EP&quot;: 1.3131318044257352,
+          &quot;Comfort&quot;: 0.0
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.01058784785114441,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.007574510126790713,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.021325722231370182,
+            &quot;AP&quot;: 0.21721717292446535,
+            &quot;AUROC&quot;: 0.8383474002956424,
+            &quot;within_scene_different_metric_pairs&quot;: 38613,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.8618858933519798
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.03383830067511938,
+            &quot;AP&quot;: 0.47405755299651836,
+            &quot;AUROC&quot;: 0.9395079434904484,
+            &quot;within_scene_different_metric_pairs&quot;: 74050,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.9112626603646184
+          }
+        }
+      },
+      {
+        &quot;id&quot;: &quot;E2&quot;,
+        &quot;mean_regret&quot;: 4.584707288521146,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 0.6563805394738301,
+          &quot;DAC&quot;: 0.8601392846369461,
+          &quot;TTC&quot;: 1.0266297089119416,
+          &quot;EP&quot;: 2.0415577554984266,
+          &quot;Comfort&quot;: 0.0
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.012497941709204676,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.011542894780174543,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.03144702416890792,
+            &quot;AP&quot;: 0.3447499547033527,
+            &quot;AUROC&quot;: 0.8755927757378952,
+            &quot;within_scene_different_metric_pairs&quot;: 92336,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.8835123895338762
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.06753389318842966,
+            &quot;AP&quot;: 0.713207057354262,
+            &quot;AUROC&quot;: 0.9552961651283045,
+            &quot;within_scene_different_metric_pairs&quot;: 207164,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.9458110482516268
+          }
+        }
+      },
+      {
+        &quot;id&quot;: &quot;E3&quot;,
+        &quot;mean_regret&quot;: 5.764547939342548,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 1.2553273030740157,
+          &quot;DAC&quot;: 1.6103633808115971,
+          &quot;TTC&quot;: 1.681394880802093,
+          &quot;EP&quot;: 1.2174623746548427,
+          &quot;Comfort&quot;: 0.0
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.023793841593940393,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.022361271200395192,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.021325722231370182,
+            &quot;AP&quot;: 0.0720028758344028,
+            &quot;AUROC&quot;: 0.7544489004337708,
+            &quot;within_scene_different_metric_pairs&quot;: 38613,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.6758863595162251
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.03383830067511938,
+            &quot;AP&quot;: 0.30207015953287486,
+            &quot;AUROC&quot;: 0.8984961293855552,
+            &quot;within_scene_different_metric_pairs&quot;: 74050,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.7823362592842674
+          }
+        }
+      },
+      {
+        &quot;id&quot;: &quot;E4&quot;,
+        &quot;mean_regret&quot;: 9.863182943359222,
+        &quot;exact_formula_attribution&quot;: {
+          &quot;NC&quot;: 1.9129019741534752,
+          &quot;DAC&quot;: 3.2121183158429365,
+          &quot;TTC&quot;: 2.625578608412463,
+          &quot;EP&quot;: 2.1123096061776376,
+          &quot;Comfort&quot;: 0.00027443877270980847
+        },
+        &quot;max_formula_error&quot;: 2.842170943040401e-14,
+        &quot;causal_attribution_not_claimed&quot;: true,
+        &quot;selected_oracle_NC_diff_fraction&quot;: 0.036324715955870245,
+        &quot;selected_oracle_DAC_diff_fraction&quot;: 0.044623744442614854,
+        &quot;quality&quot;: {
+          &quot;NC&quot;: {
+            &quot;failure_prevalence&quot;: 0.03144702416890792,
+            &quot;AP&quot;: 0.11663279658099904,
+            &quot;AUROC&quot;: 0.7687968926381538,
+            &quot;within_scene_different_metric_pairs&quot;: 92336,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.7211271876624502
+          },
+          &quot;DAC&quot;: {
+            &quot;failure_prevalence&quot;: 0.06753389318842966,
+            &quot;AP&quot;: 0.4584496242352416,
+            &quot;AUROC&quot;: 0.8908851559609647,
+            &quot;within_scene_different_metric_pairs&quot;: 207164,
+            &quot;within_scene_metric_order_accuracy&quot;: 0.8469859628120716
+          }
+        }
+      }
+    ]
+  },
+  &quot;source&quot;: {
+    &quot;path&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_regret_diagnostic_v1.py&quot;,
+    &quot;sha256&quot;: &quot;9b40b03d7a1841abfb76c4a6e66cb0efeaeed59ba925dbeb637d733cf84923af&quot;
+  },
+  &quot;PDMS_units&quot;: &quot;0..100&quot;,
+  &quot;notes&quot;: &quot;Shapley of exact NC*DAC*(5*TTC+5*EP+2*Comfort)/12 score formula; accounting only, not a causal explanation&quot;
+}</pre></details></section><section id="statistics"><h2>统计与稳定性</h2><p>先对每个场景求五噪声平均，再按采集会话配对 bootstrap 10,000 次。八项预先指定对比给出原始与 Holm 校正结果，不把噪声重复视为独立新场景。</p><div class="scroll"><table><thead><tr><th class="left">数据／对比</th><th>ΔPDMS</th><th>95%会话区间</th><th>原始p</th><th>Holm p</th></tr></thead><tbody><tr><td class="left">TUNE／E1-Base</td><td>0.4330</td><td>[-0.1088, 1.2199]</td><td>0.143786</td><td>0.287571</td></tr><tr><td class="left">TUNE／E2-Base</td><td>0.2485</td><td>[-0.3796, 1.1360]</td><td>0.518548</td><td>0.518548</td></tr><tr><td class="left">TUNE／E3-Base</td><td>-0.5560</td><td>[-1.0622, -0.1090]</td><td>0.012599</td><td>0.038396</td></tr><tr><td class="left">TUNE／E4-Base</td><td>-2.8015</td><td>[-3.5361, -2.2032]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TUNE／adapted-original</td><td>-0.9890</td><td>[-1.6536, -0.4842]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TUNE／adapted-enhanced</td><td>-3.0501</td><td>[-4.1493, -2.2325]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TUNE／enhanced-official</td><td>-0.1844</td><td>[-0.3218, -0.0461]</td><td>0.009599</td><td>0.038396</td></tr><tr><td class="left">TUNE／enhanced-adapted</td><td>-2.2456</td><td>[-2.8015, -1.8119]</td><td>0.000200</td><td>0.001600</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th class="left">数据／对比</th><th>ΔPDMS</th><th>95%会话区间</th><th>原始p</th><th>Holm p</th></tr></thead><tbody><tr><td class="left">TEST／E1-Base</td><td>1.5411</td><td>[1.0253, 2.0137]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TEST／E2-Base</td><td>1.2549</td><td>[0.7417, 1.7412]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TEST／E3-Base</td><td>-0.9245</td><td>[-1.3763, -0.5546]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TEST／E4-Base</td><td>-4.0236</td><td>[-4.7196, -3.3583]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TEST／adapted-original</td><td>-2.4656</td><td>[-2.9223, -2.0523]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TEST／adapted-enhanced</td><td>-5.2785</td><td>[-6.1901, -4.4431]</td><td>0.000200</td><td>0.001600</td></tr><tr><td class="left">TEST／enhanced-official</td><td>-0.2862</td><td>[-0.5510, 0.0008]</td><td>0.050795</td><td>0.050795</td></tr><tr><td class="left">TEST／enhanced-adapted</td><td>-3.0991</td><td>[-3.7281, -2.4663]</td><td>0.000200</td><td>0.001600</td></tr></tbody></table></div></section><section id="engineering"><h2>环境、效率与独立验收</h2><p>使用任务私有 venv 继承现有硬件配套包，未降级公共 Torch、未安装额外依赖。ReCogDrive轨迹、DrivoR预测、真实NAVSIM复评分由独立进程读写中立数组；没有在同一解释器混用两套 navsim。</p><div class="scroll"><table><thead><tr><th class="left">验收</th><th class="left">证据</th></tr></thead><tbody><tr><td class="left">输入覆盖</td><td class="left">115,434场景；两库完整五噪声实际轨迹全部复用；四路相机无缺失。</td></tr><tr><td class="left">权重加载</td><td class="left">两份权重467项严格加载，前缀映射显式记录；场景编码器228项完全一致。</td></tr><tr><td class="left">单卡</td><td class="left">8例160个获选端点独立PDMS重评分误差0；原生打分、候选置换与batch检查通过。</td></tr><tr><td class="left">多卡／并发</td><td class="left">16卡512例及每卡1／2／4进程对照；正式采用每卡4进程，最大代理分差0，选择差异0。</td></tr><tr><td class="left">最终核验</td><td class="left">{&#x27;scenes&#x27;: 115434, &#x27;scene_encoder_cache_scenes&#x27;: 115434, &#x27;prediction_chunks&#x27;: 3840, &#x27;score_rows_independently_recomputed&#x27;: 16, &#x27;max_selected_PDMS_error&#x27;: 7.105427357601002e-14, &#x27;native_rescored_scenes&#x27;: 512, &#x27;native_rescored_endpoints&#x27;: 10240, &#x27;native_max_error&#x27;: 0.0}</td></tr></tbody></table></div><details><summary>并发吞吐与正式环境</summary><div class="scroll"><table><thead><tr><th class="left">每卡进程</th><th>场景</th><th>总秒数</th><th>场景／秒</th><th>节点</th></tr></thead><tbody><tr><td class="left">1</td><td>1024</td><td>35.09</td><td>29.18</td><td>dlc7q8s97uykjyc8-master-0</td></tr><tr><td class="left">2</td><td>1024</td><td>35.16</td><td>29.13</td><td>dlccq1h57qatiw60-master-0</td></tr><tr><td class="left">4</td><td>1024</td><td>30.27</td><td>33.83</td><td>dlc1n249hntlq8tf-master-0</td></tr></tbody></table></div><pre>{
+  &quot;official&quot;: {
+    &quot;checkpoint&quot;: {
+      &quot;path&quot;: &quot;/mnt/yehr_workspace/DrivoR/model_weight/drivor_Nav1_25epochs.pth&quot;,
+      &quot;sha256&quot;: &quot;e1a678f201e4f1ab93d117caad42782cd7ead293bdced2b5f80212bc92426ae3&quot;
+    },
+    &quot;epoch&quot;: 24,
+    &quot;global_step&quot;: 40325,
+    &quot;prefix_removed&quot;: &quot;agent._drivor_model.&quot;,
+    &quot;keys&quot;: 467,
+    &quot;strict&quot;: true,
+    &quot;parameters&quot;: 40787582,
+    &quot;dtype&quot;: &quot;torch.float32&quot;
+  },
+  &quot;adapted&quot;: {
+    &quot;checkpoint&quot;: {
+      &quot;path&quot;: &quot;/mnt/yehr_workspace/ReCogDrive/ReCogDrive/recogdrive/navsim/exp/drivor_score_only/training_drivor_score_only/10.01_11.15/lightning_logs/version_0/checkpoints/best-score-only-epoch=9-step=1820.ckpt&quot;,
+      &quot;sha256&quot;: &quot;6cf4e871963a0452be60491a9bca0c5c2e48017e31195639120ef9494475a77d&quot;
+    },
+    &quot;epoch&quot;: 9,
+    &quot;global_step&quot;: 1820,
+    &quot;prefix_removed&quot;: &quot;model.&quot;,
+    &quot;keys&quot;: 467,
+    &quot;strict&quot;: true,
+    &quot;parameters&quot;: 40787582,
+    &quot;dtype&quot;: &quot;torch.float32&quot;
+  },
+  &quot;scene_encoder&quot;: {
+    &quot;keys&quot;: 228,
+    &quot;identical&quot;: 228,
+    &quot;all_identical&quot;: true,
+    &quot;different&quot;: []
+  },
+  &quot;config&quot;: {
+    &quot;b2d&quot;: false,
+    &quot;shared_refiner&quot;: false,
+    &quot;ref_num&quot;: 4,
+    &quot;scorer_ref_num&quot;: 4,
+    &quot;proposal_num&quot;: 64,
+    &quot;num_poses&quot;: 8,
+    &quot;num_scene_tokens&quot;: 16,
+    &quot;one_token_per_traj&quot;: true,
+    &quot;full_history_status&quot;: false,
+    &quot;long_trajectory_additional_poses&quot;: -1,
+    &quot;noc&quot;: 1.0,
+    &quot;dac&quot;: 1.0,
+    &quot;ddc&quot;: 0.0,
+    &quot;ttc&quot;: 5.0,
+    &quot;ep&quot;: 5.0,
+    &quot;comfort&quot;: 2.0,
+    &quot;tf_d_model&quot;: 256,
+    &quot;tf_d_ffn&quot;: 1024,
+    &quot;cam_f0&quot;: [
+      3
+    ],
+    &quot;cam_l0&quot;: [
+      3
+    ],
+    &quot;cam_l1&quot;: [],
+    &quot;cam_l2&quot;: [],
+    &quot;cam_r0&quot;: [
+      3
+    ],
+    &quot;cam_r1&quot;: [],
+    &quot;cam_r2&quot;: [],
+    &quot;cam_b0&quot;: [
+      3
+    ],
+    &quot;lidar_pc&quot;: [],
+    &quot;image_size&quot;: [
+      1148,
+      672
+    ],
+    &quot;image_backbone&quot;: {
+      &quot;model_name&quot;: &quot;timm/vit_small_patch14_reg4_dinov2.lvd142m&quot;,
+      &quot;model_weights&quot;: &quot;/mnt/yehr_workspace/DrivoR/weights/vit_small_patch14_reg4_dinov2.lvd142m/model.safetensors&quot;,
+      &quot;use_lora&quot;: true,
+      &quot;finetune&quot;: false,
+      &quot;lora_rank&quot;: 32,
+      &quot;focus_front_cam&quot;: false,
+      &quot;use_feature_pooling&quot;: false,
+      &quot;compress_fc&quot;: false
+    },
+    &quot;lidar_min_x&quot;: -35,
+    &quot;lidar_max_x&quot;: 35,
+    &quot;lidar_min_y&quot;: -35,
+    &quot;lidar_max_y&quot;: 35,
+    &quot;lidar_image_size&quot;: [
+      518,
+      518
+    ],
+    &quot;lidar_hist_max_per_pixel&quot;: 5,
+    &quot;lidar_max_height&quot;: 100.0,
+    &quot;lidar_split_height&quot;: 0.2,
+    &quot;lidar_use_ground_plane&quot;: true,
+    &quot;lidar_backbone&quot;: {
+      &quot;model_name&quot;: &quot;timm/vit_small_patch14_reg4_dinov2.lvd142m&quot;,
+      &quot;model_weights&quot;: &quot;/mnt/yehr_workspace/DrivoR/weights/vit_small_patch14_reg4_dinov2.lvd142m/model.safetensors&quot;,
+      &quot;use_lora&quot;: true,
+      &quot;finetune&quot;: false,
+      &quot;lora_rank&quot;: 32,
+      &quot;in_chans&quot;: 2
+    },
+    &quot;double_score&quot;: false,
+    &quot;agent_pred&quot;: false,
+    &quot;area_pred&quot;: false,
+    &quot;bev_map&quot;: false,
+    &quot;bev_agent&quot;: false,
+    &quot;refiner_num_heads&quot;: 1,
+    &quot;refiner_ls_values&quot;: 0.0,
+    &quot;trajectory_sampling&quot;: {
+      &quot;_target_&quot;: &quot;nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling&quot;,
+      &quot;time_horizon&quot;: 4,
+      &quot;interval_length&quot;: 0.5
+    }
+  },
+  &quot;origins&quot;: {
+    &quot;torch&quot;: &quot;/usr/local/lib/python3.10/site-packages/torch/__init__.py&quot;,
+    &quot;timm&quot;: &quot;/usr/local/lib/python3.10/site-packages/timm/__init__.py&quot;,
+    &quot;pytorch_lightning&quot;: &quot;/usr/local/lib/python3.10/site-packages/pytorch_lightning/__init__.py&quot;,
+    &quot;navsim&quot;: &quot;/mnt/yehr_workspace/DrivoR/navsim/__init__.py&quot;,
+    &quot;nuplan&quot;: &quot;/mnt/yehr_workspace/DrivoR/nuplan-devkit/nuplan/__init__.py&quot;,
+    &quot;navsim.agents.drivoR.drivor_model&quot;: &quot;/mnt/yehr_workspace/DrivoR/navsim/agents/drivoR/drivor_model.py&quot;
+  },
+  &quot;source_hashes&quot;: {
+    &quot;/mnt/yehr_workspace/DrivoR/navsim/agents/drivoR/drivor_model.py&quot;: &quot;bd530b606970fb72bd657363924cbbd4f5f072f8560f8a1cd3d39ee0bd91f59d&quot;,
+    &quot;/mnt/yehr_workspace/DrivoR/navsim/agents/drivoR/drivor_features.py&quot;: &quot;82137a3b59fcb6fd614bd9073d2a5b31ef8b97efde2b675ac5010aee331ced7a&quot;,
+    &quot;/mnt/yehr_workspace/DrivoR/navsim/agents/drivoR/transformer_decoder.py&quot;: &quot;06207e844e801a6d8c16ccbcb7194d9c039cd13567f7b3b6b8ab0b3633ffe43f&quot;,
+    &quot;/mnt/yehr_workspace/DrivoR/navsim/agents/drivoR/layers/image_encoder/dinov2_lora.py&quot;: &quot;a19495aa1113285743a96e1b13c5e3ca298c48f70f8dd3d702842f87388f5f4b&quot;
+  }
+}</pre></details><details><summary>工程失败与修正边界</summary><p>最初单卡检查对旧缓存的24维平铺轨迹未显式还原，以及转置后使用view触发非连续张量错误，均在正式计算前发现；原失败日志保留，独立v2修复形状／reshape，不改变轨迹数值。尚未领取的旧队列任务已归档。工程失败不计科学负结果。</p></details></section><section id="limits"><h2>结论适用范围与后续问题</h2><p>冻结打分器在不同来源、不同数量的候选上可能发生分布与集合迁移；师兄版本原先训练于二选一，并非为本次八专家库训练。四路相机和外部学习能力也意味着本阶段不能单独裁定旧VLM信息缺失或读取不足。所有观察以当前固定模型／数据／两库为边界。</p><p>本阶段没有新训打分器、校准门槛或额外搜索力度；混合两库已按用户授权作为E5/E6独立完成。若后续需要改进，应先按错误账本定位具体分项和候选关系，再提出独立方案；不由本报告自动启动。</p></section><section id="interpretation"><h2>对表征修复路线的启发</h2><div class="scroll"><table><thead><tr><th class="left">判断</th><th class="left">证据与边界</th></tr></thead><tbody><tr><td class="left">当前专家库已有可执行的提分方案</td><td class="left">E1 TEST 92.0204，相对Base +1.5411；这是九轨迹生成＋外部冻结打分器的系统成绩，不是Base单独输出或参数蒸馏成绩。</td></tr><tr><td class="left">提高选择精度仍有价值</td><td class="left">吸收逐噪声oracle增益约31.8%，仍余3.299分；原高分组平均变化-0.943，保留问题尚未消失。</td></tr><tr><td class="left">测试增益更大，与失败机会比例有关</td><td class="left">Base均分<70场景在FULL_TRAIN占2.14%，TEST占6.96%；其组内改善分别32.40、32.28分。高分组损伤也不同，不能仅按失败比例外推。</td></tr><tr><td class="left">增强力度不是自动更好的部署选择</td><td class="left">它能修复更多失败并提高oracle，但正常组损伤更大；本批原力度点估计更好。官方两库TEST差距的会话区间接近零，不将其写成明确统计胜出。</td></tr><tr><td class="left">既有score-only适配没有迁移到当前九选一</td><td class="left">两份权重场景编码器完全相同；师兄版本在当前候选的NC/DAC相对判断更弱。结果支持当前评分映射存在迁移问题，不能扩展成打分器微调普遍无效。</td></tr><tr><td class="left">主要收益不是逐噪声重选自由度</td><td class="left">E1按S0选专家后跨噪声沿用仍得92.0340，与当前92.0204接近；本批没有证据表明逐噪声重选本身带来明显额外净收益。</td></tr><tr><td class="left">下一步先看具体评价误差</td><td class="left">原力度E1剩余差中，进度与TTC分账高于NC与DAC之和；结合误选场景逐项定位，再设计新评分监督或候选关系对照。本批不追加训练。</td></tr></tbody></table></div></section><section id="appendix"><h2>附录：完整记录与复核入口</h2><p>任务目录：<code>/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8</code>。原始计划、权重／代码身份、逐场景预测、完整真实反馈、冻结选择、复评分和队列记录均保留；场景特征与预测缓存供后续复用。</p><details><summary>师兄score-only既有数据重叠审计</summary><div class="scroll"><table><thead><tr><th class="left">当前部分</th><th>场景数</th><th>原CSV覆盖</th><th>重构原训练</th><th>重构原内部验证</th></tr></thead><tbody><tr><td class="left">TRAIN</td><td>85813</td><td>85813</td><td>77287</td><td>8526</td></tr><tr><td class="left">TUNE</td><td>17475</td><td>17475</td><td>15672</td><td>1803</td></tr><tr><td class="left">TEST</td><td>12146</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><p>按原源码的token排序与NumPy seed=0、10%内部验证重构。原CSV包含全部103,288个当前训练侧场景，当前TEST无token重叠。因此师兄版本在TUNE上的成绩不能称为独立会话泛化；本批没有利用这些标签重新训练打分器。</p></details><details><summary>全部共享队列任务与运行状态</summary><div class="scroll"><table><thead><tr><th class="left">任务</th><th>状态</th><th class="left">程序</th><th class="left">参数</th></tr></thead><tbody><tr><td class="left">b8_FINAL_sequence_v1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_final_sequence_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_TUNE_accept_v1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_tune_accept_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_bench_C1</td><td>退役，未领取</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v1.py</td><td class="left">bundle --name P2_BENCH_C1 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_BENCH_C1.json --processes 1</td></tr><tr><td class="left">b8_bench_C2</td><td>退役，未领取</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v1.py</td><td class="left">bundle --name P2_BENCH_C2 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_BENCH_C1.json --processes 2</td></tr><tr><td class="left">b8_bench_C4</td><td>退役，未领取</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v1.py</td><td class="left">bundle --name P2_BENCH_C4 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_BENCH_C1.json --processes 4</td></tr><tr><td class="left">b8_bench_R2_C1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name P2_BENCH_R2_C1 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_BENCH_C1.json --processes 1</td></tr><tr><td class="left">b8_bench_R2_C2</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name P2_BENCH_R2_C2 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_BENCH_C1.json --processes 2</td></tr><tr><td class="left">b8_bench_R2_C4</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name P2_BENCH_R2_C4 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_BENCH_C1.json --processes 4</td></tr><tr><td class="left">b8_candidate_merge</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">merge --shards 8</td></tr><tr><td class="left">b8_candidate_pack_0</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 0 --shards 8</td></tr><tr><td class="left">b8_candidate_pack_1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 1 --shards 8</td></tr><tr><td class="left">b8_candidate_pack_2</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 2 --shards 8</td></tr><tr><td class="left">b8_candidate_pack_3</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 3 --shards 8</td></tr><tr><td class="left">b8_candidate_pack_4</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 4 --shards 8</td></tr><tr><td class="left">b8_candidate_pack_5</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 5 --shards 8</td></tr><tr><td class="left">b8_candidate_pack_6</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 6 --shards 8</td></tr><tr><td class="left">b8_candidate_pack_7</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">pack --shard 7 --shards 8</td></tr><tr><td class="left">b8_collect_REST</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">collect --name FORMAL_REST --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_REST.json --world 256</td></tr><tr><td class="left">b8_collect_TUNE</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">collect --name FORMAL_TUNE --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_TUNE.json --world 256</td></tr><tr><td class="left">b8_formal_REST_0</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_REST --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_REST.json --processes 4 --shard 0 --shards 4</td></tr><tr><td class="left">b8_formal_REST_1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_REST --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_REST.json --processes 4 --shard 1 --shards 4</td></tr><tr><td class="left">b8_formal_REST_2</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_REST --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_REST.json --processes 4 --shard 2 --shards 4</td></tr><tr><td class="left">b8_formal_REST_3</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_REST --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_REST.json --processes 4 --shard 3 --shards 4</td></tr><tr><td class="left">b8_formal_TUNE_0</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_TUNE --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_TUNE.json --processes 4 --shard 0 --shards 4</td></tr><tr><td class="left">b8_formal_TUNE_1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_TUNE --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_TUNE.json --processes 4 --shard 1 --shards 4</td></tr><tr><td class="left">b8_formal_TUNE_2</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_TUNE --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_TUNE.json --processes 4 --shard 2 --shards 4</td></tr><tr><td class="left">b8_formal_TUNE_3</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name FORMAL_TUNE --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_TUNE.json --processes 4 --shard 3 --shards 4</td></tr><tr><td class="left">b8_formal_admit_v1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_admit_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_metadata_v1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_assets_v1.py</td><td class="left">metadata</td></tr><tr><td class="left">b8_preflight_dlc1fafmrvjo9kzb-master-0</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_preflight_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_preflight_dlc1n249hntlq8tf-master-0</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_preflight_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_preflight_dlc7q8s97uykjyc8-master-0</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_preflight_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_preflight_dlccq1h57qatiw60-master-0</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_preflight_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_regret_diagnostic_v1</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_regret_diagnostic_v1.py</td><td class="left"></td></tr><tr><td class="left">b8_smoke16_R2</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">bundle --name P2_SMOKE512_R2 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_SMOKE512_PADDED.json --smoke</td></tr><tr><td class="left">b8_smoke16_accept</td><td>退役，未领取</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v1.py</td><td class="left">collect --name P2_SMOKE512 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_SMOKE512_PADDED.json --world 16 --smoke</td></tr><tr><td class="left">b8_smoke16_accept_R2</td><td>COMPLETE</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v2.py</td><td class="left">collect --name P2_SMOKE512_R2 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_SMOKE512_PADDED.json --world 16 --smoke</td></tr><tr><td class="left">b8_smoke16_v1</td><td>退役，未领取</td><td class="left">/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/code/b8_sequence_v1.py</td><td class="left">bundle --name P2_SMOKE512 --indices /mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/IDS_SMOKE512_PADDED.json --smoke</td></tr></tbody></table></div></details><details><summary>复核入口</summary><pre>{
+  &quot;plan&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/PLAN.md&quot;,
+  &quot;final_analysis&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/analysis/FINAL/COMPLETE.json&quot;,
+  &quot;acceptance&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/analysis/FINAL_ACCEPTANCE.json&quot;,
+  &quot;candidate_sources&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/manifests/INDEX_COMPLETE.json&quot;,
+  &quot;load_audit&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/environment/LOAD_AUDIT_v2.json&quot;,
+  &quot;admission&quot;: &quot;/mnt/workspace/ReCogDrive/1028-drivor_trajectory_selection_batch8/resources/FORMAL_ADMISSION.json&quot;
+}</pre></details></section></main></body></html>

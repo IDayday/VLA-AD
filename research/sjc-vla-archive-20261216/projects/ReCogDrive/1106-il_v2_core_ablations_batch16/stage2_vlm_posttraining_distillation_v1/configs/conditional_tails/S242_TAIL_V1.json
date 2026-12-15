@@ -1,0 +1,29 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S242",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S242/formal/segment05/weights.pt",
+    "sha256": "d8c1cd8f6e223a33d287c0b99462fcb351e3daff042bb0994f670d4d3c735589"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S242/REVIEW_s05.json",
+    "sha256": "c0fa87b71fd1d857bafc36fd67da93454ce213f3c7f3fc66680c3b22433d5ccc"
+  },
+  "decision_basis": "Full-language teacher-trajectory NAT six fullTUNE91.14535,91.45442,91.86956,91.93839,92.05630,92.07434; last3 strictly rise0.1359588 and latest is newbest, final increment0.01804 small. Finite3-segment confirmation; same fixed expert teacher, FP32 G5 trajectory objective, data and full-language optimizer; no TEST read. Existing actual16 full-language state restore proof and this model original six resume segments retained.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "full_language_DSW": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/FULL_LANGUAGE_TAIL_DSW_V1.json",
+    "sha256": "68be97f7bb6b0d65104b17c5e927b8fbba55dab125be04357c8a96853c9dea5a"
+  },
+  "full_actual16_proof": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/FULL_LANGUAGE_TAIL_ACTUAL16_CHECKPOINT128_V1.json",
+    "sha256": "0ec0ade23c1fca6c0c3a281f7a8844e5ae2db6c2fd9a564acb07612d55f3f040"
+  },
+  "time": "2026-11-11T12:58:23.158879+00:00"
+}

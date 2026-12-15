@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "edge85-stock-v019-stock-native-native384-i01",
+  "group": "edge85-stock",
+  "priority": 8,
+  "submitted": "2026-11-26T10:01:07.449264+00:00",
+  "submitted_ns": 1795687267449281425,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py",
+    "infer",
+    "v019-stock-native",
+    "native384",
+    "1"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 512.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v019-stock-native/smoke.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_cohorts.py": "d9ded5361d85667bca56087ccae06b4f9ae160b795dbde742f5cd43c721ab6cd",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/native384/loc-01.json": "823b4e6e68551ce9a5081371f4bcdbbc2a1e7ae3279ec32e2b2b05475ba767c6",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/SELECTION.json": "670ef4282268a47191ddea314e63cec473e1ec384bc0fdaa5f5ac0d47b2ed5ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v019-stock-native/CHECKPOINT.json": "f287dee6c3b96e7c9baf146e0a55d66e41e8ed84290f023b04a0b4b238852f1e",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/native_benchmark.py": "2ba11e302b70db905bd6a3f5ba672dead6d017bc929708fc2b512b302ac00dab",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/native384/part-01.json": "408918071b9ceebfcd1699a6b1cedf329996d82db5bbe623f65986a438c004bf",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/native-contract/cohorts/native384/MANIFEST.json": "4990aad7b2e29c7b67f72d13d2474db9d726bbe02e79e3f84d92ae7db39f452c"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

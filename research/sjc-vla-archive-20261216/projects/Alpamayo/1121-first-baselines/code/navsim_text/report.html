@@ -1,0 +1,42 @@
+<section id="navsim-text">
+<h2>NAVSIM v2 训练集零分样本的推理文本</h2>
+<p>Alpamayo 2 Edge 单候选，主种子 <code>20261122</code>。从第一批正式 NAVSIM v2 评分中按最终得分等于 0 筛出 TRAIN 和 TUNE 的样本，并用同一推理配置补采模型的生成内容。</p>
+<p>共补采 <strong>@@TOTAL@@</strong> 个样本，其中 @@TEXT@@ 个有非空推理文本，@@PAIR@@ 个同时满足文本非空和基线轨迹逐点一致。@@INDEX@@</p>
+<div class="table"><table class="coverage">
+<thead><tr><th scope="col">子集</th><th scope="col">补采</th><th scope="col">非空推理</th><th scope="col">重放一致</th><th scope="col">含文本且一致</th><th scope="col">强补标志</th><th scope="col">非空 Meta-action</th></tr></thead>
+<tbody>@@COVERAGE@@</tbody></table></div>
+<p>第一批训练侧共有 85,813 个 TRAIN 场景和 17,475 个 TUNE 场景。本次覆盖其中该种子下所有零分场景。</p>
+<p>“重放一致”要求同一场景、种子和单候选配置下，首批与本次的 8 个评测轨迹点各坐标及航向逐元素相同，动作标志的强补状态也相同。逐条记录保留最大的平面位置差和航向差，原分数与失败分项来自基线评分表。</p>
+<details><summary>基线零分分项</summary>
+<p>同一场景可有多个分项为零，各行可重叠。</p>
+<div class="table"><table>
+<thead><tr><th scope="col">零分分项</th><th scope="col">TRAIN</th><th scope="col">TUNE</th></tr></thead>
+<tbody>@@CAUSES@@</tbody></table></div>
+</details>
+<details><summary>采集字段及逐样本示例</summary>
+<div class="table"><table>
+<thead><tr><th scope="col">内容</th><th scope="col">对应字段</th></tr></thead>
+<tbody>
+<tr><th scope="row">原始生成与解析文本</th><td><code>raw_continuation</code>、<code>continuation_ids</code>、<code>reasoning_text</code>、<code>meta_action</code></td></tr>
+<tr><th scope="row">推理生成结束位置</th><td><code>marker_id</code>、<code>marker_offset</code>、<code>forced_action_marker</code></td></tr>
+<tr><th scope="row">专家读到的前缀</th><td><code>prompt_tokens</code>、<code>expert_prefix_tokens</code>、<code>expert_kv_tokens</code></td></tr>
+<tr><th scope="row">动作、轨迹和配对依据</th><td><code>normalized_actions</code>、<code>trajectory</code>、<code>reference_match</code>、<code>baseline</code>、<code>reference</code></td></tr>
+</tbody></table></div>
+<p>动作起始标志在生成序列中的偏移从 0 开始。前缀相关字段记录长度。归一化动作是专家扩散结束后的 64 步序列，每步两维。轨迹是 NAVSIM 输入协议的 8 个点，每个点为自车坐标系下的 x、y 和航向。</p>
+@@EXAMPLES@@
+</details>
+<details><summary>重放方法与设备验收</summary>
+<p>重用第一批的相机、历史状态、导航提示与 PPU 推理适配。VLM 对输入构建 KV 缓存，自回归生成推理文本及 <code>&lt;|traj_future_start|&gt;</code>，动作专家读取截至这个标志的 KV 前缀，从噪声出发做 10 步去噪，再由车辆运动学模型积分为轨迹。续写达到 512 token 上限且缺少动作标志时，原有适配会补上标志。采集点读取同一次推理的返回值。</p>
+<p>DSW 单卡先重放 5 个真实样本，两台 DLC 再各用 32 个样本做真实 16 卡验收。正式补采使用 32 张独立 PPU，每卡一个驻留模型，固定种子逐场景重放。</p>
+<details><summary>正式任务期间的平台加速器利用率</summary>
+<p>分钟口径使用完整落在正式任务起止时间内的 60 秒样本，剔除空闲填充；缺测分钟从可测平均值的分母中排除。</p>
+<div class="table"><table>
+<thead><tr><th scope="col">DLC JobId</th><th scope="col">实测 / 应有分钟</th><th scope="col">实测平均</th></tr></thead>
+<tbody>@@USAGE@@</tbody></table></div>
+</details>
+</details>
+<details><summary>可复核输入、代码和逐条产物</summary>
+<p>逐样本索引可批量读取推理文本、Meta-action、失败分项与轨迹一致性。用索引的 <code>record</code> 从任务包根目录打开对应的完整记录。完整清单保留原基线评分表的 SHA-256。验收脚本逐条回读生成记录和原基线轨迹，并核对样本身份、物理卡覆盖及两层任务回执。</p>
+<ul>@@REFERENCES@@</ul>
+</details>
+</section>

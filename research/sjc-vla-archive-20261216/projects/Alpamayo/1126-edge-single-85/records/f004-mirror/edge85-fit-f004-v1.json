@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "edge85-fit-f004-v1",
+  "group": "edge85-fit",
+  "priority": 4,
+  "submitted": "2026-11-26T08:28:52.172141+00:00",
+  "submitted_ns": 1795681732172169627,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/train.py"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 12,
+    "memory_gb": 48.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "8"
+  },
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/f004-smoke/ACCEPTED.json",
+      "status": "accepted"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/f004-mirror/reflection.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/prepare.py": "2819dd6c1eccd75efeba5eb493e05591764172911bbebc0f874741aa81fc96ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/recipe.json": "cb3544bca5fd696a0c8d66beba616ba17e9e805ac054414dfb664c8384f9a70b",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/train.py": "820ed2268b6dbb6faf9b15fefa448c6de37b311dd2886c1d6dd6edd0631b3742",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/reflection.py": "658a49ff4489cfc50712c239ed12b277685e20952eadd720abd95d9acb0ae4fa",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/check_reflection.py": "6357bc062d0e7b57e3789ce54d6bc6da787a6c23b80d10065e93ecb86facddb7",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/confirm.json": "6d77f3e431ab20b0e1265b8460586c77403731aa893f5db9fd14a0079187eedf",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/train.json": "d85f77ab21e6516d9e559892de5bb953154ea642f3b5321d177b81a6fd918d0d",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/split.json": "330ed908c8d40e130a24d4a2bf1271be92992f7aebc525abe55056ae5eb474ce",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/validation.json": "6481101fe7810ccfbe37b7f013d3fe0d0ab09ca3a7ee18d736908ef7e25cb8ec",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f004-mirror/calibrate.py": "f5c0f442eb0a011472c6e8c34ff3f17b9b968993da4d33c881772fdb52ab3be9"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

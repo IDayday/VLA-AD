@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-1202-command-swap-pilot",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T11:21:52.028853+00:00",
+  "submitted_ns": 1796210512028881413,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/swap_probe.py",
+    "--corpus",
+    "runtime/corpus-pilot",
+    "--runs",
+    "runs/pilot-v1",
+    "--out",
+    "results/command-swap-pilot",
+    "--pairs",
+    "512",
+    "--workers",
+    "24"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 52,
+    "memory_gb": 160.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_navsim.py": "46f53375d93adf1f9298678aef90174a45a14e6349de661fbfa358575e2202de",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_candidates.py": "c9ea2d7b2e046b27dda6911ad2f924ece582f91144cc8f0870c06143ca90b30b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/swap_probe.py": "ab19b92810ab754e7f772b1830925e3a7f983976b2591da37861ccd63d67f3fd"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

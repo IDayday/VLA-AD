@@ -1,0 +1,156 @@
+{
+  "scope": "original TRAIN parents only; deterministic one-step policies; all learning heads predate this synthetic panel",
+  "panel_sha256": "cda4c5117efe2c1fdbd78a4170d0922d765f2f2567199042dfe3a71f06b54fc6",
+  "fixed_policies": [
+    {
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1202/epoch-016.pt",
+          "sha256": "8f77c383aad42f96985fcb613c6618aa8e94eef2ad0f1174bad37b8726109439"
+        },
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1203/epoch-016.pt",
+          "sha256": "39cd98418b04443b53d4352460b7ebe2e01cdd5179b52d5ccbf05db0e9946b51"
+        },
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-topk-s1204/epoch-016.pt",
+          "sha256": "b3026febac99cb9e88079edaf105f3ed2f376eabbcca90e6d883a74c8088d6b5"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22",
+      "name": "direct-execution",
+      "sensor": "front"
+    },
+    {
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1202/epoch-016.pt",
+          "sha256": "e838ab9be0d5e2a6a5b4269e56bd69b3fbf974b294a3255c6b7e3539ef645921"
+        },
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1203/epoch-016.pt",
+          "sha256": "fa9495a30ebb665bd39d5a52f3bd4ac20bc2615e682810e3c2798440d184f024"
+        },
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/nominal-topk-s1204/epoch-016.pt",
+          "sha256": "9e9a7019a2ed6427f7ed8f76317cf8b07429b541e76f13983af73fa2cf342f9f"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22",
+      "name": "direct-nominal",
+      "sensor": "front"
+    },
+    {
+      "name": "larger-execution",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1202/epoch-056.pt",
+          "sha256": "9b9420e34d90c1b0748c86574160653b3975ca1ce1a3964ba84ea8b46e66c8df"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1203/epoch-056.pt",
+          "sha256": "32fd2671e6456f99ef5544f94251499b444ae00d50a7a2ac79b5622084fc66c3"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-scale-v1/executed-topk-s1204/epoch-056.pt",
+          "sha256": "1588773edba99de81224671efb46894224d7bad34b9e57caf1ce90c92437d8dc"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "name": "cover-execution",
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "seed": 1202,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1202/epoch-016.pt",
+          "sha256": "0e7655a6b7467d05ece44ce0ea7847155af542e13dceace3f8bc4f15e8c10259"
+        },
+        {
+          "seed": 1203,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1203/epoch-016.pt",
+          "sha256": "a3d519392b2f74af32aafadd4d678981ca71d7c586da4038995d8d7284e86748"
+        },
+        {
+          "seed": 1204,
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/executed-executed-s1204/epoch-016.pt",
+          "sha256": "dc724510ac18d40c1da2cff80427b04827f8200f599fb0974a06c4525aa04c30"
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+    },
+    {
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/state-only-s1202/epoch-016.pt",
+          "sha256": "3c00912f4827953c0c3ec70e80cde7423ec5711c513cdfc03604c14d480a3bf6",
+          "seed": 1202
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22",
+      "name": "state-only",
+      "sensor": "front"
+    },
+    {
+      "kind": "public",
+      "budget": 64,
+      "prior": 0.025,
+      "members": [
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/head-factorial-v1/imitation-s1202/epoch-016.pt",
+          "sha256": "42d96044a2dddf2412b15895a03006eb834fdd569d65bcdedcf5dbb493e45bb2",
+          "seed": 1202
+        }
+      ],
+      "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+      "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22",
+      "name": "imitation",
+      "sensor": "front"
+    },
+    {
+      "name": "independent-dictionary",
+      "kind": "clean",
+      "budget": 1024,
+      "prior": 0.025,
+      "geometry_file": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/clean-execution/geometry.npz",
+      "members": [
+        {
+          "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/clean-trials-v1/executed-dense-20k-s1202/best.pt",
+          "sha256": "45b93b1f5f1a79a1620ff2b20c61a12528ac76f75e2fcd57039d61cf2fe6ea11",
+          "seed": 1202
+        }
+      ]
+    },
+    {
+      "name": "constant-velocity",
+      "kind": "kinematic",
+      "members": []
+    }
+  ],
+  "reserved_family": "independent-dictionary",
+  "sensitivity": "constant-velocity",
+  "origin_public_codebook_fitting_logs": "unknown; independent-dictionary uses only the 85813 original TRAIN trajectories"
+}

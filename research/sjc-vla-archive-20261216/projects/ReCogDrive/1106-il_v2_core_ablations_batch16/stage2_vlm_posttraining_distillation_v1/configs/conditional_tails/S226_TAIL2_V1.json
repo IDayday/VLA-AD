@@ -1,0 +1,19 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_SECOND_FINITE_CONTINUATION",
+  "experiment": "S226",
+  "start_segment": 9,
+  "segments": 3,
+  "start_factor": 0.01,
+  "end_factor": 0.001,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S226/formal/segment08/weights.pt",
+    "sha256": "9eea7f97dfedcf204e7295d2cf56fadbddcc86fb214f64ced47cde6ee996e6d8"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S226/REVIEW_tail_s08.json",
+    "sha256": "c29aba4bd0a1fad458437648447c4243754a1d3f61383648c85a7194b4204432"
+  },
+  "decision_basis": "Nine fullTUNE points, latest is a new global high. [(6, 90.97679428186602), (7, 90.96348639161754), (8, 91.01478730939036)]. Finite3-segment lower-rate confirmation, factor.01→.001, no TEST read; preserve all optimizer/RNG/data/loss and account all extra exposure/cost. A separate source-model DSW resume check precedes formal scheduling.",
+  "TEST_not_read": true,
+  "time": "2026-11-11T20:05:11.794921+00:00"
+}

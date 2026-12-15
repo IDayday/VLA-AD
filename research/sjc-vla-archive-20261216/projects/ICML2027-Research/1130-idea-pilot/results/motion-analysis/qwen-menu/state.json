@@ -1,0 +1,101 @@
+{
+  "stage": "qwen-menu",
+  "started": "2026-11-30T18:02:51.964552+00:00",
+  "expected": 268,
+  "complete": true,
+  "jobs": [
+    {
+      "script": "motion_anchored_menu.py",
+      "args": [],
+      "start": "2026-11-30T18:17:10.444302+00:00",
+      "log": "00-motion_anchored_menu.log",
+      "end": "2026-11-30T18:17:11.242855+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:17:11.256103+00:00",
+      "log": "01-motion_price.log",
+      "end": "2026-11-30T18:17:27.792313+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:17:27.820721+00:00",
+      "log": "02-motion_expert_audit.log",
+      "end": "2026-11-30T18:17:34.230684+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "lite",
+        "--profile",
+        "constant"
+      ],
+      "start": "2026-11-30T18:17:34.240171+00:00",
+      "log": "03-motion_expert_audit.log",
+      "end": "2026-11-30T18:17:40.076778+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_price.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--expert",
+        "learned",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:17:40.105532+00:00",
+      "log": "04-motion_price.log",
+      "end": "2026-11-30T18:17:58.519803+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "lean_vla",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:17:58.581021+00:00",
+      "log": "05-motion_expert_audit.log",
+      "end": "2026-11-30T18:18:06.384291+00:00",
+      "returncode": 0
+    },
+    {
+      "script": "motion_expert_audit.py",
+      "args": [
+        "--channels",
+        "lite",
+        "--profile",
+        "endpoints"
+      ],
+      "start": "2026-11-30T18:18:06.398950+00:00",
+      "log": "06-motion_expert_audit.log",
+      "end": "2026-11-30T18:18:10.951831+00:00",
+      "returncode": 0
+    }
+  ],
+  "available": 268,
+  "checked_utc": "2026-11-30T18:17:10.433761+00:00",
+  "finished": "2026-11-30T18:18:10.962955+00:00"
+}

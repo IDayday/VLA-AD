@@ -1,0 +1,512 @@
+{
+  "status": "PASS",
+  "suite": "eval875-derived edit and closed-loop verification",
+  "n_rollouts": 9,
+  "run_root": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated",
+  "cases": [
+    {
+      "category": "R-3",
+      "clip_id": "clipgt-054b5901-fdcb-4146-b125-eb2bb333cf02",
+      "uuid": "b04dc18d-d0f4-49aa-97d4-f1197fb5c183",
+      "max_matched_displacement_m": 26.102403343094483,
+      "fixed_action": {
+        "max_displacement_m": 26.102403343094483,
+        "early_mean_speed_mps": 1.9482293048953723,
+        "late_mean_speed_mps": 6.435443707726614
+      },
+      "modes": {
+        "early_brake": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-3/rollouts/clipgt-054b5901-fdcb-4146-b125-eb2bb333cf02@t0=9366662/2c347119-f4e0-4acc-a28b-d9fae7a35848",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 2.12250068045025,
+          "target_collision_steps": 0,
+          "inserted_actor_metrics": {
+            "wm_robot": {
+              "minimum_distance_m": 2.12250068045025,
+              "contact_steps": 0
+            }
+          },
+          "native_collision_any": 1.0,
+          "native_metrics": {
+            "collision_front": "0.0000",
+            "collision_rear": "1.0000",
+            "collision_lateral": "0.0000",
+            "collision_any": "1.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.0000",
+            "min_distance_to_obstacle_m": "0.0000",
+            "open_loop_collision": "0.5000",
+            "progress": "0.8112",
+            "progress_rel_to_total": "0.8115",
+            "progress_rel": "0.8115",
+            "dist_to_gt_trajectory": "0.1324",
+            "lateral_dist_to_gt_trajectory": "0.1324",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "6.4296",
+            "dist_traveled_m": "27.7488",
+            "gt_dist_traveled_m": "34.2076",
+            "min_ade@0.5s(gt)": "nan",
+            "min_ade@1.0s(gt)": "nan",
+            "min_ade@2.5s(gt)": "nan",
+            "min_ade@5.0s(gt)": "nan",
+            "plan_deviation": "0.0095",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 8.966502835919147e-06,
+          "inconsistent_gait_ticks": 0
+        },
+        "late_brake": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-3/rollouts/clipgt-054b5901-fdcb-4146-b125-eb2bb333cf02@t0=9366662/0463bdac-e1ca-47d6-b88e-f6f5dffce439",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 0.0,
+          "target_collision_steps": 9,
+          "inserted_actor_metrics": {
+            "wm_robot": {
+              "minimum_distance_m": 0.0,
+              "contact_steps": 9
+            }
+          },
+          "native_collision_any": 1.0,
+          "native_metrics": {
+            "collision_front": "1.0000",
+            "collision_rear": "1.0000",
+            "collision_lateral": "1.0000",
+            "collision_any": "1.0000",
+            "offroad": "1.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.0000",
+            "min_distance_to_obstacle_m": "0.0000",
+            "open_loop_collision": "0.5429",
+            "progress": "0.9991",
+            "progress_rel_to_total": "0.9996",
+            "progress_rel": "0.9996",
+            "dist_to_gt_trajectory": "19.6765",
+            "lateral_dist_to_gt_trajectory": "1.2021",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "19.6838",
+            "dist_traveled_m": "53.8512",
+            "gt_dist_traveled_m": "34.2076",
+            "min_ade@0.5s(gt)": "nan",
+            "min_ade@1.0s(gt)": "nan",
+            "min_ade@2.5s(gt)": "nan",
+            "min_ade@5.0s(gt)": "nan",
+            "plan_deviation": "0.0153",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 8.966502835919147e-06,
+          "inconsistent_gait_ticks": 0
+        },
+        "edge": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-3/rollouts/clipgt-054b5901-fdcb-4146-b125-eb2bb333cf02@t0=9366662/3215725a-af98-4c36-ae25-bf384f60e821",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 0.0,
+          "target_collision_steps": 20,
+          "inserted_actor_metrics": {
+            "wm_robot": {
+              "minimum_distance_m": 0.0,
+              "contact_steps": 20
+            }
+          },
+          "native_collision_any": 1.0,
+          "native_metrics": {
+            "collision_front": "1.0000",
+            "collision_rear": "0.0000",
+            "collision_lateral": "1.0000",
+            "collision_any": "1.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.0000",
+            "min_distance_to_obstacle_m": "0.0000",
+            "open_loop_collision": "0.5857",
+            "progress": "0.9832",
+            "progress_rel_to_total": "0.9837",
+            "progress_rel": "0.9766",
+            "dist_to_gt_trajectory": "0.2490",
+            "lateral_dist_to_gt_trajectory": "0.2490",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "0.8232",
+            "dist_traveled_m": "33.6287",
+            "gt_dist_traveled_m": "34.2076",
+            "min_ade@0.5s(gt)": "0.4622",
+            "min_ade@1.0s(gt)": "0.4423",
+            "min_ade@2.5s(gt)": "0.3348",
+            "min_ade@5.0s(gt)": "0.3169",
+            "plan_deviation": "0.1021",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 8.966502835919147e-06,
+          "inconsistent_gait_ticks": 0
+        }
+      },
+      "matched_comparison": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-3/matched-original-edited.jpg"
+    },
+    {
+      "category": "R-4",
+      "clip_id": "clipgt-cac1d7a0-c214-4642-9bae-57a01c88c428",
+      "uuid": "fb24c51c-e32f-4358-b82a-7c97c2b82458",
+      "max_matched_displacement_m": 17.429289628624595,
+      "fixed_action": {
+        "max_displacement_m": 17.429289628624595,
+        "early_mean_speed_mps": 0.5131266789235183,
+        "late_mean_speed_mps": 4.361327512648634
+      },
+      "modes": {
+        "early_brake": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-4/rollouts/clipgt-cac1d7a0-c214-4642-9bae-57a01c88c428@t0=4594364/9e9acf6c-0789-4edd-b559-731988559572",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 9.334614100259506,
+          "target_collision_steps": 0,
+          "inserted_actor_metrics": {
+            "wm_dog": {
+              "minimum_distance_m": 9.334614100259506,
+              "contact_steps": 0
+            }
+          },
+          "native_collision_any": 1.0,
+          "native_metrics": {
+            "collision_front": "1.0000",
+            "collision_rear": "1.0000",
+            "collision_lateral": "0.0000",
+            "collision_any": "1.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.0000",
+            "min_distance_to_obstacle_m": "0.0000",
+            "open_loop_collision": "0.6143",
+            "progress": "0.0928",
+            "progress_rel_to_total": "0.2095",
+            "progress_rel": "0.2095",
+            "dist_to_gt_trajectory": "0.0123",
+            "lateral_dist_to_gt_trajectory": "0.0123",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "34.8648",
+            "dist_traveled_m": "9.4144",
+            "gt_dist_traveled_m": "101.4391",
+            "min_ade@0.5s(gt)": "nan",
+            "min_ade@1.0s(gt)": "nan",
+            "min_ade@2.5s(gt)": "nan",
+            "min_ade@5.0s(gt)": "nan",
+            "plan_deviation": "0.0048",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 2.293961939283409e-06,
+          "inconsistent_gait_ticks": 0
+        },
+        "late_brake": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-4/rollouts/clipgt-cac1d7a0-c214-4642-9bae-57a01c88c428@t0=4594364/de41e17b-4d95-432e-a659-1c7d628f335f",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 0.0,
+          "target_collision_steps": 10,
+          "inserted_actor_metrics": {
+            "wm_dog": {
+              "minimum_distance_m": 0.0,
+              "contact_steps": 10
+            }
+          },
+          "native_collision_any": 1.0,
+          "native_metrics": {
+            "collision_front": "1.0000",
+            "collision_rear": "1.0000",
+            "collision_lateral": "1.0000",
+            "collision_any": "1.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.0000",
+            "min_distance_to_obstacle_m": "0.0000",
+            "open_loop_collision": "0.9286",
+            "progress": "0.2646",
+            "progress_rel_to_total": "0.5975",
+            "progress_rel": "0.5975",
+            "dist_to_gt_trajectory": "0.1144",
+            "lateral_dist_to_gt_trajectory": "0.1144",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "17.5596",
+            "dist_traveled_m": "26.8430",
+            "gt_dist_traveled_m": "101.4391",
+            "min_ade@0.5s(gt)": "nan",
+            "min_ade@1.0s(gt)": "nan",
+            "min_ade@2.5s(gt)": "nan",
+            "min_ade@5.0s(gt)": "nan",
+            "plan_deviation": "0.0110",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 2.293961939283409e-06,
+          "inconsistent_gait_ticks": 0
+        },
+        "edge": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-4/rollouts/clipgt-cac1d7a0-c214-4642-9bae-57a01c88c428@t0=4594364/8ce28356-4ac8-45a0-87a6-b764391f570d",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 1.7229820475695217,
+          "target_collision_steps": 0,
+          "inserted_actor_metrics": {
+            "wm_dog": {
+              "minimum_distance_m": 1.7229820475695217,
+              "contact_steps": 0
+            }
+          },
+          "native_collision_any": 1.0,
+          "native_metrics": {
+            "collision_front": "1.0000",
+            "collision_rear": "1.0000",
+            "collision_lateral": "0.0000",
+            "collision_any": "1.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.0000",
+            "min_distance_to_obstacle_m": "0.0000",
+            "open_loop_collision": "0.6714",
+            "progress": "0.2335",
+            "progress_rel_to_total": "0.5273",
+            "progress_rel": "0.4818",
+            "dist_to_gt_trajectory": "0.0785",
+            "lateral_dist_to_gt_trajectory": "0.0785",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "20.6841",
+            "dist_traveled_m": "23.6906",
+            "gt_dist_traveled_m": "101.4391",
+            "min_ade@0.5s(gt)": "11.1663",
+            "min_ade@1.0s(gt)": "11.1666",
+            "min_ade@2.5s(gt)": "10.9390",
+            "min_ade@5.0s(gt)": "9.3927",
+            "plan_deviation": "0.2921",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 2.293961939283409e-06,
+          "inconsistent_gait_ticks": 0
+        }
+      },
+      "matched_comparison": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/R-4/matched-original-edited.jpg"
+    },
+    {
+      "category": "I-3",
+      "clip_id": "clipgt-f005ac5f-e919-4255-b9f9-acf6720015f1",
+      "uuid": "1a3e45d2-075f-48cf-aa64-73b4ebb785f6",
+      "max_matched_displacement_m": 30.99364710762149,
+      "fixed_action": {
+        "max_displacement_m": 30.99364710762149,
+        "early_mean_speed_mps": 3.1064434438014756,
+        "late_mean_speed_mps": 7.663810969730645
+      },
+      "modes": {
+        "early_brake": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/I-3/rollouts/clipgt-f005ac5f-e919-4255-b9f9-acf6720015f1@t0=8183330/0dfd1fa6-f844-44a8-a15d-d8b8d9751790",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 4.506552752816919,
+          "target_collision_steps": 0,
+          "inserted_actor_metrics": {
+            "wm_blue_car": {
+              "minimum_distance_m": 4.506552752816919,
+              "contact_steps": 0
+            },
+            "wm_second_car": {
+              "minimum_distance_m": 9.860518361313499,
+              "contact_steps": 0
+            }
+          },
+          "native_collision_any": 0.0,
+          "native_metrics": {
+            "collision_front": "0.0000",
+            "collision_rear": "0.0000",
+            "collision_lateral": "0.0000",
+            "collision_any": "0.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.2306",
+            "min_distance_to_obstacle_m": "0.6282",
+            "open_loop_collision": "0.0000",
+            "progress": "0.5759",
+            "progress_rel_to_total": "0.5809",
+            "progress_rel": "0.5809",
+            "dist_to_gt_trajectory": "0.0462",
+            "lateral_dist_to_gt_trajectory": "0.0462",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "21.4306",
+            "dist_traveled_m": "29.7019",
+            "gt_dist_traveled_m": "51.5729",
+            "min_ade@0.5s(gt)": "nan",
+            "min_ade@1.0s(gt)": "nan",
+            "min_ade@2.5s(gt)": "nan",
+            "min_ade@5.0s(gt)": "nan",
+            "plan_deviation": "0.0107",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 2.475977790401848e-06,
+          "inconsistent_gait_ticks": 0
+        },
+        "late_brake": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/I-3/rollouts/clipgt-f005ac5f-e919-4255-b9f9-acf6720015f1@t0=8183330/9fb67358-7c08-445c-b0ef-ccc41bb71cd7",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 0.0,
+          "target_collision_steps": 26,
+          "inserted_actor_metrics": {
+            "wm_blue_car": {
+              "minimum_distance_m": 0.0,
+              "contact_steps": 13
+            },
+            "wm_second_car": {
+              "minimum_distance_m": 0.0,
+              "contact_steps": 13
+            }
+          },
+          "native_collision_any": 1.0,
+          "native_metrics": {
+            "collision_front": "1.0000",
+            "collision_rear": "1.0000",
+            "collision_lateral": "1.0000",
+            "collision_any": "1.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.0000",
+            "min_distance_to_obstacle_m": "0.0000",
+            "open_loop_collision": "1.0000",
+            "progress": "0.9998",
+            "progress_rel_to_total": "1.0084",
+            "progress_rel": "1.0000",
+            "dist_to_gt_trajectory": "9.1348",
+            "lateral_dist_to_gt_trajectory": "0.2075",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "9.6059",
+            "dist_traveled_m": "60.6955",
+            "gt_dist_traveled_m": "51.5729",
+            "min_ade@0.5s(gt)": "nan",
+            "min_ade@1.0s(gt)": "nan",
+            "min_ade@2.5s(gt)": "nan",
+            "min_ade@5.0s(gt)": "nan",
+            "plan_deviation": "0.0139",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 2.475977790401848e-06,
+          "inconsistent_gait_ticks": 0
+        },
+        "edge": {
+          "run": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/I-3/rollouts/clipgt-f005ac5f-e919-4255-b9f9-acf6720015f1@t0=8183330/8e583022-c76f-41be-a263-d17f8af78f7c",
+          "driver_plans": 70,
+          "frames": {
+            "camera_front_wide_120fov": 93,
+            "camera_cross_left_120fov": 93,
+            "camera_rear_right_70fov": 93,
+            "camera_front_tele_30fov": 93,
+            "camera_rear_left_70fov": 93,
+            "camera_cross_right_120fov": 93
+          },
+          "target_gap_m": 1.8534709127757847,
+          "target_collision_steps": 0,
+          "inserted_actor_metrics": {
+            "wm_blue_car": {
+              "minimum_distance_m": 1.8534709127757847,
+              "contact_steps": 0
+            },
+            "wm_second_car": {
+              "minimum_distance_m": 7.208820194997239,
+              "contact_steps": 0
+            }
+          },
+          "native_collision_any": 0.0,
+          "native_metrics": {
+            "collision_front": "0.0000",
+            "collision_rear": "0.0000",
+            "collision_lateral": "0.0000",
+            "collision_any": "0.0000",
+            "offroad": "0.0000",
+            "wrong_lane": "0.0000",
+            "min_distance_to_lane_boundary_m": "0.1967",
+            "min_distance_to_obstacle_m": "0.6593",
+            "open_loop_collision": "0.0143",
+            "progress": "0.6273",
+            "progress_rel_to_total": "0.6328",
+            "progress_rel": "0.6328",
+            "dist_to_gt_trajectory": "0.0251",
+            "lateral_dist_to_gt_trajectory": "0.0251",
+            "left_corridor_laterally": "0.0000",
+            "dist_to_gt_location": "18.7783",
+            "dist_traveled_m": "32.3542",
+            "gt_dist_traveled_m": "51.5729",
+            "min_ade@0.5s(gt)": "9.0316",
+            "min_ade@1.0s(gt)": "8.9697",
+            "min_ade@2.5s(gt)": "8.6799",
+            "min_ade@5.0s(gt)": "7.5863",
+            "plan_deviation": "0.1171",
+            "img_is_black": "0.0000",
+            "safety_monitor_triggered": "0.0000"
+          },
+          "max_render_pose_error_m": 2.475977790401848e-06,
+          "inconsistent_gait_ticks": 0
+        }
+      },
+      "matched_comparison": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/work/phase2-nurec/dlc-validated/I-3/matched-original-edited.jpg"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "c4-1202-proxy-cert-v2",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T13:03:54.943511+00:00",
+  "submitted_ns": 1796216634943528494,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/score_candidates.py",
+    "--protocol",
+    "v2",
+    "--split",
+    "TRAIN",
+    "--input",
+    "manifests/physical-proxy-certificate/vocabulary-queries.npz",
+    "--bank",
+    "manifests/score-clean-4096-512/BANK.npz",
+    "--output",
+    "runtime/proxy-certificate-v2",
+    "--workers",
+    "19",
+    "--batch-size",
+    "64",
+    "--verify-per-scene",
+    "5"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 22,
+    "memory_gb": 105.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_candidates.py": "c9ea2d7b2e046b27dda6911ad2f924ece582f91144cc8f0870c06143ca90b30b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/manifests/physical-proxy-certificate/complete.json": "3fb46a9990230cebc012dacc490deb70bf4dea18e4b29121ef10cc1c44809523"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

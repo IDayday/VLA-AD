@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-26T10:06:33.323565+00:00",
+  "parent_rule": "670ef4282268a47191ddea314e63cec473e1ec384bc0fdaa5f5ac0d47b2ed5ce",
+  "versions": {
+    "v018-stock-wide": "c3b32c045e6954f752b63d5ce50fd17e02088680255371391e30699c2db1b9ba",
+    "v019-stock-native": "f287dee6c3b96e7c9baf146e0a55d66e41e8ed84290f023b04a0b4b238852f1e",
+    "v020-stock-clock": "264bb805604cefb6daa91d10b79cbcb4998f0a2c6f5962e8185e189dfbd45177",
+    "v021-stock-motion": "f2b6204c652dcbe2cd0b66aeb333b0a9cfa4581099991ab2572119800ec9d418",
+    "v022-stock-tele": "dc0e67458ea2c966e9c7f442b12926deb00b2ee1dc242d522066425be23a2e1d",
+    "v023-stock-rig-motion": "22f7378131dbe927273f42e5f00ea0078c4e102d68b93043e6e434fbd8c91dd4"
+  },
+  "rule": "Keep the same 384-point, log-disjoint confirmation and paired selection rule. Evaluate two additional fixed input-only candidates. Among candidates improving both metrics over strict stock v018 choose the largest minimum paired delta, then mean delta. Complete-reference test is precommitted. No test score enters the decision.",
+  "confirmation": "4990aad7b2e29c7b67f72d13d2474db9d726bbe02e79e3f84d92ae7db39f452c",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "activate_only_if_prior_nine_all_below_45": "runtime/edge-target-explore/human-same-anchor-ab/selected-transfer/navhard-accepted.json",
+  "forward": {
+    "path": "delivery/edge-g2-ab-human/run_shared.py",
+    "sha256": "29010b83f8e1db002202c023e09a4393c57754800599a0852d445d8ab5cb54c9"
+  },
+  "numeric_assets": {
+    "path": "runtime/edge-target-explore/human-same-anchor-ab/numeric-assets.json",
+    "sha256": "25abaf6b845a3a5c6df28cbab226c1de440050b6afaef516033a1e2dff65cd70"
+  },
+  "program": {
+    "path": "src/edge_target_explore/human_navhard_columns.py",
+    "sha256": "c0370efd6e15f53cc4b55db6f1fb9e67b34cb4e22fed91a5eeb3836acddbe1fd"
+  },
+  "qualification": {
+    "NAVTEST_v1": 94,
+    "NavHard": 45
+  },
+  "research": {
+    "path": "research/edge-navhard-human-columns.md",
+    "sha256": "bcbe261c560ae1fa32271bd2d043f304d3a3d47feb25cd4d9f602acb78c439eb"
+  },
+  "rules": {
+    "A-v1-e10-a00": {
+      "alpha": 0.0,
+      "epsilon": 0.001,
+      "score_columns": [
+        "v1"
+      ]
+    },
+    "joint-e10-a00": {
+      "alpha": 0.0,
+      "epsilon": 0.001,
+      "score_columns": [
+        "v1",
+        "v2"
+      ]
+    },
+    "joint-e25-a00": {
+      "alpha": 0.0,
+      "epsilon": 0.0025,
+      "score_columns": [
+        "v1",
+        "v2"
+      ]
+    },
+    "six-BC-hard-e80": {
+      "alpha": 0.0,
+      "epsilon": 0.008,
+      "score_columns": [
+        "v1",
+        "v2"
+      ]
+    },
+    "v2-e10-a00": {
+      "alpha": 0.0,
+      "epsilon": 0.001,
+      "score_columns": [
+        "v2"
+      ]
+    },
+    "v2-e40-a00": {
+      "alpha": 0.0,
+      "epsilon": 0.004,
+      "score_columns": [
+        "v2"
+      ]
+    },
+    "v2-e80-a00": {
+      "alpha": 0.0,
+      "epsilon": 0.008,
+      "score_columns": [
+        "v2"
+      ]
+    }
+  },
+  "source": {
+    "B": {
+      "path": "runtime/edge-target-explore/navhard-six-drivor/source/B/forecasts.json",
+      "sha256": "d03d7b03fde5d6623e087648639b44fd75cb613fa0bcfd238a9c14ef25f3b9a5"
+    },
+    "C": {
+      "path": "runtime/edge-target-explore/navhard-six-drivor/source/C/forecasts.json",
+      "sha256": "7ea3a1c7112e55c2d3174ae44e7cd3e79feab40317af963d3f625f052e2d61a5"
+    }
+  },
+  "target_trials": [
+    "v2-e10-a00",
+    "v2-e40-a00",
+    "v2-e80-a00",
+    "joint-e10-a00",
+    "joint-e25-a00"
+  ]
+}

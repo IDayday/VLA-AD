@@ -1,0 +1,327 @@
+{
+  "scenario": {
+    "db": "/mnt/data/nuplan-full/full_root/splits/trainval/2021.07.23.17.30.53_veh-47_02999_04804.db",
+    "recording": "2021.07.23.17.30.53_veh-47",
+    "city": "us-nv-las-vegas-strip",
+    "scene": "scene-0036",
+    "token": "1a1a559267eb5df8",
+    "timestamp_us": 1627065246250356,
+    "roadblock_ids": [
+      "65685",
+      "66720",
+      "65640",
+      "67001",
+      "65650",
+      "60291",
+      "47701",
+      "66764",
+      "65645",
+      "66727",
+      "65674",
+      "66684",
+      "65692",
+      "66846",
+      "65732",
+      "66943",
+      "65647",
+      "66662",
+      "47513",
+      "66440",
+      "65649",
+      "66485",
+      "65728",
+      "66236",
+      "65707",
+      "66777",
+      "65642",
+      "66564",
+      "65691",
+      "66359",
+      "66359",
+      "65662",
+      "66910",
+      "65713",
+      "66301"
+    ],
+    "camera_root": null,
+    "ego_speed": 7.170779603887177,
+    "ego_start": [
+      664449.823766787,
+      3996705.5937818238,
+      -1.5438119284043843
+    ],
+    "leader": "48178c3a206f5e3e",
+    "lead_distance": 19.86706414695805,
+    "lead_speed": 8.873200182672873,
+    "lead_start": [
+      664450.1471350322,
+      3996685.7282103193,
+      -1.5413872061471274
+    ],
+    "same_lane_rear": [
+      "6d2d8f667514517b"
+    ],
+    "initial_vehicle_count": 103
+  },
+  "trials": [
+    {
+      "round": 0,
+      "order": [
+        "stock",
+        "geometry",
+        "indexed",
+        "memo",
+        "guarded"
+      ],
+      "init_s": 4.1785084739967715,
+      "lead_scripts_s_included_in_init": 0.0027727790002245456,
+      "tracking_s": 0.22809229500126094,
+      "route_s": 0.37367785000242293,
+      "methods": {
+        "stock": {
+          "wall_s": 32.700723018991994,
+          "counts": {
+            "queried": 3,
+            "guard_refusals": 0
+          },
+          "parts_s": {
+            "backend_preparation_s": 5.90007402934134e-07,
+            "envelope_s": 2.782995579764247e-06,
+            "regular_rollout_s": 32.65763075299037,
+            "scoring_s": 0.043019559991080314
+          },
+          "work": {},
+          "records": [
+            {
+              "action": "brake",
+              "world": "hold",
+              "runtime_s": 10.915369316004217,
+              "scoring_s": 0.01572291599586606,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "soft_brake",
+              "runtime_s": 11.094390116995783,
+              "scoring_s": 0.01318743899173569,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "hard_brake",
+              "runtime_s": 10.647871319990372,
+              "scoring_s": 0.014109205003478564,
+              "bit": 1,
+              "source": "queried"
+            }
+          ]
+        },
+        "geometry": {
+          "wall_s": 30.745263162010815,
+          "counts": {
+            "queried": 3,
+            "guard_refusals": 0
+          },
+          "parts_s": {
+            "backend_preparation_s": 9.499926818534732e-07,
+            "envelope_s": 8.054300269577652e-05,
+            "known_background_once_s": 0.0021768570004496723,
+            "foreground_geometry_s": 0.0017410869913874194,
+            "regular_rollout_s": 30.698946548000094,
+            "scoring_s": 0.04222906200448051
+          },
+          "work": {},
+          "records": [
+            {
+              "action": "brake",
+              "world": "hold",
+              "geometry_s": 0.000610324990702793,
+              "runtime_s": 10.365380253002513,
+              "scoring_s": 0.014221215998986736,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "soft_brake",
+              "geometry_s": 0.000589646995649673,
+              "runtime_s": 10.415324586996576,
+              "scoring_s": 0.012943623994942755,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "hard_brake",
+              "geometry_s": 0.0005411150050349534,
+              "runtime_s": 9.918241708001005,
+              "scoring_s": 0.01506422201055102,
+              "bit": 1,
+              "source": "queried"
+            }
+          ]
+        },
+        "indexed": {
+          "wall_s": 28.735273504004,
+          "counts": {
+            "queried": 3,
+            "guard_refusals": 0
+          },
+          "parts_s": {
+            "backend_preparation_s": 1.7534999642521143e-05,
+            "envelope_s": 7.591700705233961e-05,
+            "known_background_once_s": 0.0020012390014017,
+            "foreground_geometry_s": 0.0017776959866750985,
+            "regular_rollout_s": 28.690481048019137,
+            "scoring_s": 0.04085273698728997
+          },
+          "work": {
+            "native_steps": 180
+          },
+          "records": [
+            {
+              "action": "brake",
+              "world": "hold",
+              "geometry_s": 0.0006436379917431623,
+              "runtime_s": 9.334295166001539,
+              "scoring_s": 0.013318447992787696,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "soft_brake",
+              "geometry_s": 0.0005509460024768487,
+              "runtime_s": 9.871502595007769,
+              "scoring_s": 0.01413659799436573,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "hard_brake",
+              "geometry_s": 0.0005831119924550876,
+              "runtime_s": 9.48468328700983,
+              "scoring_s": 0.013397691000136547,
+              "bit": 1,
+              "source": "queried"
+            }
+          ]
+        },
+        "memo": {
+          "wall_s": 24.30042619399319,
+          "counts": {
+            "queried": 3,
+            "guard_refusals": 0
+          },
+          "parts_s": {
+            "backend_preparation_s": 0.00048681900079827756,
+            "envelope_s": 6.841900176368654e-05,
+            "known_background_once_s": 0.0017412209999747574,
+            "foreground_geometry_s": 0.00158995900710579,
+            "regular_rollout_s": 24.25634679700306,
+            "scoring_s": 0.04013577601290308
+          },
+          "work": {
+            "native_steps": 160,
+            "snapshot_writes": 10,
+            "memo_hits": 20
+          },
+          "records": [
+            {
+              "action": "brake",
+              "world": "hold",
+              "geometry_s": 0.0005016500072088093,
+              "runtime_s": 9.167085897002835,
+              "scoring_s": 0.013614844006951898,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "soft_brake",
+              "geometry_s": 0.0005508500034920871,
+              "runtime_s": 7.3633981390012195,
+              "scoring_s": 0.01332505101163406,
+              "bit": 1,
+              "source": "queried"
+            },
+            {
+              "action": "brake",
+              "world": "hard_brake",
+              "geometry_s": 0.0005374589964048937,
+              "runtime_s": 7.725862760999007,
+              "scoring_s": 0.013195880994317122,
+              "bit": 1,
+              "source": "queried"
+            }
+          ]
+        },
+        "guarded": {
+          "wall_s": 10.719620353993378,
+          "counts": {
+            "queried": 1,
+            "certified": 2,
+            "guard_refusals": 0
+          },
+          "parts_s": {
+            "backend_preparation_s": 3.680033842101693e-07,
+            "envelope_s": 7.304400787688792e-05,
+            "known_background_once_s": 0.0017395129980286583,
+            "foreground_geometry_s": 0.0017143520090030506,
+            "audited_rollout_s": 10.297441859001992,
+            "scoring_s": 0.01409509000950493,
+            "audit_trace_build_s_included_in_rollout": 0.03595177052193321,
+            "guard_s": 0.40448507299879566
+          },
+          "work": {},
+          "records": [
+            {
+              "action": "brake",
+              "world": "hold",
+              "geometry_s": 0.0005181890010135248,
+              "runtime_s": 10.297441859001992,
+              "scoring_s": 0.01409509000950493,
+              "bit": 1,
+              "source": "queried",
+              "audit_events": 6016,
+              "audit_trace_build_s_included_in_rollout": 0.03595177052193321
+            },
+            {
+              "action": "brake",
+              "world": "soft_brake",
+              "geometry_s": 0.0005811510054627433,
+              "guard_s": 0.19787968700984493,
+              "guard_reason": "all_native_lead_queries_unchanged",
+              "guard_anchor": "hold",
+              "bit": 1,
+              "source": "certified"
+            },
+            {
+              "action": "brake",
+              "world": "hard_brake",
+              "geometry_s": 0.0006150120025267825,
+              "guard_s": 0.20660538598895073,
+              "guard_reason": "all_native_lead_queries_unchanged",
+              "guard_anchor": "hold",
+              "bit": 1,
+              "source": "certified"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "full_geometry_parity": true,
+  "controls": [
+    "brake"
+  ],
+  "worlds": [
+    "hold",
+    "soft_brake",
+    "hard_brake"
+  ],
+  "expected_seconds": 6
+}

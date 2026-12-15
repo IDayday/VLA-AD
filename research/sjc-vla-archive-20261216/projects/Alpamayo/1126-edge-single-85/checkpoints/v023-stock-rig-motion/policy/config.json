@@ -1,0 +1,19 @@
+{
+  "model": "edge-single",
+  "geometry": "native-ftheta",
+  "num_trajectory_samples": 1,
+  "inference_seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "input_protocol": "standard four-frame NAVSIM",
+  "planner_contract": "stock-edge-input-only-v1",
+  "capture_rule": "previous",
+  "ego_history_resampling": "body_twist",
+  "virtual_views": [
+    "camera_front_wide_120fov",
+    "camera_cross_left_120fov",
+    "camera_cross_right_120fov"
+  ]
+}

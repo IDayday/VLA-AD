@@ -1,0 +1,57 @@
+{
+  "time": "2026-12-13T13:45:40.899790+00:00",
+  "nodes": {
+    "dlc1kgae4r1bi2iq": {
+      "status": "COMPUTING",
+      "node": "dlc1kgae4r1bi2iq-master-0",
+      "job_status": "Running",
+      "matched_reference": {
+        "JobSpecs": true,
+        "DataSources": true,
+        "UserVpc": true,
+        "ResourceId": true
+      },
+      "gpus": 16,
+      "gpu_name": "PPU-ZW810E",
+      "cpu_budget": 175,
+      "memory_gib": 1757.0,
+      "max_runtime_minutes": 4320,
+      "expires_at": "2026-12-16T13:41:58+00:00",
+      "heartbeat_time": "2026-12-13T13:45:19.704684+00:00",
+      "binding": "/mnt/workspace/compute-pool/pools/main/bindings/dlc1kgae4r1bi2iq-master-0.json",
+      "tasks": [
+        {
+          "id": "edge1213-drivor-b1-navtest-g2-e02-s20261122",
+          "devices": 16,
+          "started": "2026-12-13T13:44:20.352728+00:00"
+        }
+      ]
+    },
+    "dlc1tbxednwlxv82": {
+      "status": "COMPUTING",
+      "node": "dlc1tbxednwlxv82-master-0",
+      "job_status": "Running",
+      "matched_reference": {
+        "JobSpecs": true,
+        "DataSources": true,
+        "UserVpc": true,
+        "ResourceId": true
+      },
+      "gpus": 16,
+      "gpu_name": "PPU-ZW810E",
+      "cpu_budget": 175,
+      "memory_gib": 1757.0,
+      "max_runtime_minutes": 4320,
+      "expires_at": "2026-12-16T13:44:59+00:00",
+      "heartbeat_time": "2026-12-13T13:45:40.073966+00:00",
+      "binding": "/mnt/workspace/compute-pool/pools/main/bindings/dlc1tbxednwlxv82-master-0.json",
+      "tasks": [
+        {
+          "id": "edge1213-drivor-b1-navtest-g5-e02-s20261122",
+          "devices": 16,
+          "started": "2026-12-13T13:45:40.053061+00:00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "status": "PASS",
+  "scope": "TEST",
+  "protocol": "raw",
+  "roster": {
+    "population": {
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/resources/DATA.json",
+      "sha256": "11121d17514faf862f2098acc04c8d3d4adeef6d943e9a340bc322c213a0bb54"
+    },
+    "panel": null
+  },
+  "input": "5f56d168a95d2fa803e32c4943bd005d00051503f9e017e28ce141693d90802d",
+  "results": {
+    "history-previous-vla": {
+      "incoming": {
+        "rows": 10040,
+        "recordings": 44,
+        "paired": {
+          "score": {
+            "mean": 0.007294583283543237,
+            "recording_ci95": [
+              0.006077014424741868,
+              0.008534181508267194
+            ]
+          },
+          "ego_progress": {
+            "mean": -0.0007112950253843453,
+            "recording_ci95": [
+              -0.0012767156675387308,
+              -0.00020472608818781235
+            ]
+          },
+          "no_at_fault_collisions": {
+            "mean": 0.000149402390438247,
+            "recording_ci95": [
+              -0.00010692957095739765,
+              0.00043521454152659035
+            ]
+          },
+          "time_to_collision_within_bound": {
+            "mean": 0.00049800796812749,
+            "recording_ci95": [
+              -9.800777774633984e-05,
+              0.0010241514064249376
+            ]
+          },
+          "noEC": {
+            "mean": -0.00026464243975252166,
+            "recording_ci95": [
+              -0.0011360330080678134,
+              0.0006678794398391222
+            ]
+          },
+          "action_changed": {
+            "mean": 0.07649402390438247,
+            "recording_ci95": [
+              0.067613138945851,
+              0.08437601641985353
+            ]
+          }
+        }
+      },
+      "boundary": {
+        "rows": 2106,
+        "recordings": 44,
+        "paired": {
+          "score": {
+            "mean": 0.003399508233663165,
+            "recording_ci95": [
+              0.00036853933192983564,
+              0.0067033816153358
+            ]
+          },
+          "ego_progress": {
+            "mean": 0.00041809110563444395,
+            "recording_ci95": [
+              -0.0004856307717582335,
+              0.001257860288671021
+            ]
+          },
+          "no_at_fault_collisions": {
+            "mean": 0.0004748338081671415,
+            "recording_ci95": [
+              -0.0010697494649522063,
+              0.0022410789855510536
+            ]
+          },
+          "time_to_collision_within_bound": {
+            "mean": 0.0004748338081671415,
+            "recording_ci95": [
+              -0.0015650475376667256,
+              0.0026332437806566183
+            ]
+          },
+          "noEC": {
+            "mean": 0.003399508233663165,
+            "recording_ci95": [
+              0.00036853933192983564,
+              0.0067033816153358
+            ]
+          },
+          "action_changed": {
+            "mean": 0.10113960113960115,
+            "recording_ci95": [
+              0.08671018923429208,
+              0.11717345945657678
+            ]
+          }
+        }
+      }
+    },
+    "online-memory": {
+      "incoming": {
+        "rows": 10040,
+        "recordings": 44,
+        "paired": {
+          "score": {
+            "mean": 0.012695092667833831,
+            "recording_ci95": [
+              0.010536477789831375,
+              0.01484256607537992
+            ]
+          },
+          "ego_progress": {
+            "mean": -0.0013479539468239797,
+            "recording_ci95": [
+              -0.00199856043620193,
+              -0.0006750982185796552
+            ]
+          },
+          "no_at_fault_collisions": {
+            "mean": -0.000149402390438247,
+            "recording_ci95": [
+              -0.0007697073961781894,
+              0.00033452150442997083
+            ]
+          },
+          "time_to_collision_within_bound": {
+            "mean": 0.00019920318725099602,
+            "recording_ci95": [
+              -0.0006557823611115388,
+              0.0009830854786575713
+            ]
+          },
+          "noEC": {
+            "mean": -0.0004031041109787514,
+            "recording_ci95": [
+              -0.001567911471762954,
+              0.0007802350392218005
+            ]
+          },
+          "action_changed": {
+            "mean": 0.10826693227091634,
+            "recording_ci95": [
+              0.09489191798932031,
+              0.12050317904543281
+            ]
+          }
+        }
+      },
+      "boundary": {
+        "rows": 2106,
+        "recordings": 44,
+        "paired": {
+          "score": {
+            "mean": 0.0,
+            "recording_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ego_progress": {
+            "mean": 0.0,
+            "recording_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_at_fault_collisions": {
+            "mean": 0.0,
+            "recording_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "time_to_collision_within_bound": {
+            "mean": 0.0,
+            "recording_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "noEC": {
+            "mean": 0.0,
+            "recording_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "action_changed": {
+            "mean": 0.0,
+            "recording_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "conditional_on_native_incoming_edge": true
+}

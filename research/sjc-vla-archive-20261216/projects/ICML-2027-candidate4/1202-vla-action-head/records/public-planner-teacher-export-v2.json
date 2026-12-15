@@ -1,0 +1,37 @@
+{
+  "status": "PRODUCTION_PATH_MATCHES_NATIVE_ON_TINY_TRAIN_SET",
+  "split": "TRAIN",
+  "count": 6,
+  "project_tune_independence": false,
+  "reference_sha256": "2c3a14d3561a0a425e5bf120d7c6ec7fd272769e8f37571286ad0add68a0f097",
+  "audit_sha256": "d7f08a1de3e7f009b639fff87fff761331da993eb8556039c56ea261ced2de48",
+  "native_runtime": {
+    "version": "v2",
+    "checkpoint_sha256": "6d909158ce4dbb3baf80775c9925b271868915ee9dcec6946c0dd9e57ebddc66",
+    "config_sha256": "e8c82ed61465a30a898ac953be52778560dc37cb8668ed238e146bb25f9c3e81",
+    "author_code_sha256": "642177c163998265cdda5f6ed17c2cf5f94246bb7a205757f161d579dc20dbf5",
+    "author_predict_source_sha256": "c5f56424e5e289576061190f282548ad43409845c26dd4c306380346c56e4f19",
+    "upstream_commit": "f02665403df799c1b4ddd8b0d34e073f0555c13a",
+    "backbone_sha256": "dca70548ecd7b03ffba6172c4db403014511b5ee6073f9fca72ba9e6e602a25d",
+    "adapter_source_sha256": "5c54a4563abe853b6a0c0fcdc0b9e3c70a75d10233a69c84e17459ba16b58f8a",
+    "strict_native_initialize": true,
+    "device": "PPU-ZW810E",
+    "torch": "2.11.0",
+    "initialization_s": 17.795036881027045
+  },
+  "max_abs_difference": 0.0,
+  "cold_scene_and_warm_p50_seconds": [
+    1.3740822770050727,
+    0.40708882999024354
+  ],
+  "single_scene_seconds": [
+    1.3740822770050727,
+    0.3812740830180701,
+    0.5269976849958766,
+    0.4533908060111571,
+    0.40708882999024354,
+    0.39613588599604554
+  ],
+  "warm_p90_seconds": 0.4975549334019888,
+  "created_utc": "2026-12-02T15:38:45.594232+00:00"
+}

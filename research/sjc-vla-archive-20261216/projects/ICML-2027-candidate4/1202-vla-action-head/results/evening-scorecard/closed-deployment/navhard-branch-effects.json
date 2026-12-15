@@ -1,0 +1,553 @@
+{
+  "scope": "Paired accounting for the official 225 linked groups using each policy own normalized follow-up weights. No interpolated model or counterfactual trajectory is scored as an observed deployment.",
+  "columns": "First-stage return, follow-up returns at symmetric weights, and changed follow-up weights add to the total linked score difference. Four gate contributions and five weighted terms add to the follow-up return contribution. Reallocated follow-up weight is total variation in percentage points.",
+  "requests": 5912,
+  "groups": 225,
+  "recordings": 34,
+  "bootstrap_draws": 10000,
+  "seed": 271834,
+  "mapping_sha256": "cdffb92112c54b8b5da3849e58188065d5eed7947fe24164818df5a890a89257",
+  "scorer_yaml_sha256": "7047ff088ad32bb9c747bdff3248e54c21f29c5ec9b19015f0a602557fe60d1d",
+  "branch_weight_implementation_sha256": "13dec362355a41c4a6e7386301efe05bcb6774a598a79026cf371ebdd3bc8e65",
+  "official": {
+    "human-v2-e40-a17": {
+      "value": 44.67300288114019,
+      "stage1": 85.74532860260527,
+      "stage2": 51.71094609383068
+    },
+    "human-v2-e40-a33": {
+      "value": 43.83409663546953,
+      "stage1": 86.2797788333975,
+      "stage2": 50.72675943629052
+    },
+    "proposal-ensemble-se2-mean": {
+      "value": 43.29810298538218,
+      "stage1": 86.53044341078959,
+      "stage2": 50.225736821363675
+    },
+    "v2-e40-a00": {
+      "value": 46.18369609190278,
+      "stage1": 85.39061995005571,
+      "stage2": 53.80264840204813
+    },
+    "six-hard-mean": {
+      "value": 43.96926659740744,
+      "stage1": 86.22690253504895,
+      "stage2": 50.648537097487164
+    }
+  },
+  "source": {
+    "human-v2-e40-a17": {
+      "per_request": "runtime/edge-target-explore/human-v2-reactive-transfer/NAVHARD/navhard/human-v2-e40-a17/per-scene.csv.gz",
+      "sha256": "d1ff5bac52cda108083d7101325e6e246d4cf7bfa120098f9ead90815b895632",
+      "complete": "20b8535583d5f19e0c96c81386d035dbe734e8f212e70dd5f24fa78d60e71089"
+    },
+    "human-v2-e40-a33": {
+      "per_request": "runtime/edge-target-explore/human-v2-reactive-transfer/NAVHARD/navhard/human-v2-e40-a33/per-scene.csv.gz",
+      "sha256": "fe389055ece6c3c40f4b49f668c70acc7692ad43473788470010d3b330ccd895",
+      "complete": "20b8535583d5f19e0c96c81386d035dbe734e8f212e70dd5f24fa78d60e71089"
+    },
+    "proposal-ensemble-se2-mean": {
+      "per_request": "runtime/edge-target-explore/ensemble-navhard-exact/native/proposal-ensemble-se2-mean/per-scene.csv.gz",
+      "sha256": "baf43acf33c7804a5afeb2d950c586e96442277e8a617395b31d50fe66ee6af2",
+      "complete": "2bc46e6f795231e448a0a64c2915f4c4d561ad0ddf25e34ffa6e5c4e091f5088"
+    },
+    "v2-e40-a00": {
+      "per_request": "runtime/edge-target-explore/human-navhard-columns/NAVHARD/native/v2-e40-a00/per-scene.csv.gz",
+      "sha256": "10acf50d9ad43b72358cf58c447c06a5c28af34d5dc343048818592e3d23bb95",
+      "complete": "963f133b24b54d317ea6bda7c5727a2a48668ca5ad8b65d9dc1ceeeb350169dc"
+    },
+    "six-hard-mean": {
+      "per_request": "runtime/edge-target-explore/navhard-b-control-decomposition/native/six-hard-mean/per-scene.csv.gz",
+      "sha256": "04720957bf284424ce4665c041240f1df79df6f4ce683fe9a10a77c82d49d521",
+      "complete": "9b1e12937198635b153fd2999ae464294622b570351832b5becdf69fc9a85921"
+    }
+  },
+  "paired_group_table_sha256": "2cad6645ed85f64fc26e325413bdba021ba85e6303977509c52b6398670490fe",
+  "decomposition": {
+    "human-v2-e40-a17 minus v2-e40-a00": {
+      "overall": {
+        "difference": -1.5106932107625826,
+        "ci95": [
+          -2.7501213342846156,
+          -0.23079671948646963
+        ]
+      },
+      "first_stage_return": {
+        "difference": 0.28318652708268854,
+        "ci95": [
+          0.08502222404495753,
+          0.5609869481385689
+        ]
+      },
+      "followup_return_same_weights": {
+        "difference": -0.6173254113248949,
+        "ci95": [
+          -1.3854290916813805,
+          0.05065453675941926
+        ]
+      },
+      "followup_weight_change": {
+        "difference": -1.1765543265203768,
+        "ci95": [
+          -2.2941856684148223,
+          -0.06383552730731931
+        ]
+      },
+      "stage2": {
+        "difference": -2.0917023082174384,
+        "ci95": [
+          -3.865108901941986,
+          -0.3176757885637759
+        ]
+      },
+      "stage2_return_only": {
+        "difference": -0.5672626369054962,
+        "ci95": [
+          -1.407648828868144,
+          0.220390935755621
+        ]
+      },
+      "stage2_weight_only": {
+        "difference": -1.5244396713119408,
+        "ci95": [
+          -3.1906627582317526,
+          0.00041597280510908673
+        ]
+      },
+      "reallocated_followup_weight": {
+        "difference": 23.482313043738753,
+        "ci95": [
+          18.279234799957795,
+          27.49034437456302
+        ]
+      },
+      "no_at_fault_collisions": {
+        "difference": -0.3224333411576701,
+        "ci95": [
+          -0.8838474500097502,
+          0.04313694205518504
+        ]
+      },
+      "drivable_area_compliance": {
+        "difference": -0.49624405937612054,
+        "ci95": [
+          -0.848195903199339,
+          -0.10255496434553628
+        ]
+      },
+      "driving_direction_compliance": {
+        "difference": -0.03815197740528504,
+        "ci95": [
+          -0.1630987363562517,
+          0.04838931120080038
+        ]
+      },
+      "traffic_light_compliance": {
+        "difference": 0.016468253968253972,
+        "ci95": [
+          -0.045032751091703065,
+          0.10051889998886379
+        ]
+      },
+      "ego_progress": {
+        "difference": 0.10113751770431144,
+        "ci95": [
+          0.04873051063234043,
+          0.15943230803998096
+        ]
+      },
+      "time_to_collision_within_bound": {
+        "difference": -0.16137298279267095,
+        "ci95": [
+          -0.36399312758070484,
+          -0.0006609957330001964
+        ]
+      },
+      "lane_keeping": {
+        "difference": 0.03437743536255795,
+        "ci95": [
+          0.0029742713815925086,
+          0.06842466736118799
+        ]
+      },
+      "history_comfort": {
+        "difference": 8.610949898632e-26,
+        "ci95": [
+          0.0,
+          2.609598329853781e-25
+        ]
+      },
+      "two_frame_extended_comfort": {
+        "difference": 0.24889374237172796,
+        "ci95": [
+          0.06753221866315347,
+          0.471655352590492
+        ]
+      }
+    },
+    "human-v2-e40-a33 minus v2-e40-a00": {
+      "overall": {
+        "difference": -2.3495994564332547,
+        "ci95": [
+          -4.571626274521449,
+          -0.17184044988626146
+        ]
+      },
+      "first_stage_return": {
+        "difference": 0.6058450649224957,
+        "ci95": [
+          -0.19128849910625254,
+          1.344157350849286
+        ]
+      },
+      "followup_return_same_weights": {
+        "difference": -1.0716443596161036,
+        "ci95": [
+          -2.3142421630564862,
+          -0.004555950209364532
+        ]
+      },
+      "followup_weight_change": {
+        "difference": -1.8838001617396456,
+        "ci95": [
+          -3.9125508349519977,
+          0.22306093486733783
+        ]
+      },
+      "stage2": {
+        "difference": -3.0758889657575916,
+        "ci95": [
+          -5.4414958630451915,
+          -0.4174030703451766
+        ]
+      },
+      "stage2_return_only": {
+        "difference": -0.8940965560790686,
+        "ci95": [
+          -2.317173454991565,
+          0.44702658032779513
+        ]
+      },
+      "stage2_weight_only": {
+        "difference": -2.181792409678525,
+        "ci95": [
+          -4.521900490771677,
+          0.3456909688600383
+        ]
+      },
+      "reallocated_followup_weight": {
+        "difference": 40.08995466458674,
+        "ci95": [
+          33.46157796808691,
+          44.971507473631796
+        ]
+      },
+      "no_at_fault_collisions": {
+        "difference": -0.4454403059472357,
+        "ci95": [
+          -1.2544964745613043,
+          0.1901515043606606
+        ]
+      },
+      "drivable_area_compliance": {
+        "difference": -0.7591755120868677,
+        "ci95": [
+          -1.3680965409854047,
+          -0.050924995132218
+        ]
+      },
+      "driving_direction_compliance": {
+        "difference": -0.1334016013986629,
+        "ci95": [
+          -0.314630948794611,
+          0.01070245245914021
+        ]
+      },
+      "traffic_light_compliance": {
+        "difference": -0.059920634920634916,
+        "ci95": [
+          -0.310929648241206,
+          0.09079903147699758
+        ]
+      },
+      "ego_progress": {
+        "difference": 0.18573037558184521,
+        "ci95": [
+          0.0861207120421866,
+          0.29372931599278174
+        ]
+      },
+      "time_to_collision_within_bound": {
+        "difference": -0.19506265309150195,
+        "ci95": [
+          -0.4375216663714263,
+          -0.030415977734928594
+        ]
+      },
+      "lane_keeping": {
+        "difference": 0.0746401211899274,
+        "ci95": [
+          0.019922832945766827,
+          0.12840060697157046
+        ]
+      },
+      "history_comfort": {
+        "difference": 0.001388888888888889,
+        "ci95": [
+          -5.431738472753273e-92,
+          0.004209109677859673
+        ]
+      },
+      "two_frame_extended_comfort": {
+        "difference": 0.25959696216813827,
+        "ci95": [
+          0.031939161774880216,
+          0.49079264795200495
+        ]
+      }
+    },
+    "v2-e40-a00 minus six-hard-mean": {
+      "overall": {
+        "difference": 2.214429494495339,
+        "ci95": [
+          0.17521188017771838,
+          4.102741299012895
+        ]
+      },
+      "first_stage_return": {
+        "difference": -0.6508870875587308,
+        "ci95": [
+          -1.1845292364052673,
+          -0.19493002560098716
+        ]
+      },
+      "followup_return_same_weights": {
+        "difference": -0.08564248234264002,
+        "ci95": [
+          -0.6802247883533317,
+          0.6275972004415573
+        ]
+      },
+      "followup_weight_change": {
+        "difference": 2.9509590643967107,
+        "ci95": [
+          0.6958484079199361,
+          4.789607721181163
+        ]
+      },
+      "stage2": {
+        "difference": 3.1541113045609572,
+        "ci95": [
+          0.6133870181149284,
+          5.405688226443744
+        ]
+      },
+      "stage2_return_only": {
+        "difference": -0.029533009381530195,
+        "ci95": [
+          -0.6858695603193709,
+          0.7365626059073614
+        ]
+      },
+      "stage2_weight_only": {
+        "difference": 3.1836443139424873,
+        "ci95": [
+          0.5682437080706203,
+          5.345464132095556
+        ]
+      },
+      "reallocated_followup_weight": {
+        "difference": 29.389212592393676,
+        "ci95": [
+          23.849522275852394,
+          34.30252442334466
+        ]
+      },
+      "no_at_fault_collisions": {
+        "difference": 0.16189691658611657,
+        "ci95": [
+          0.012098431395951561,
+          0.3884376160797359
+        ]
+      },
+      "drivable_area_compliance": {
+        "difference": 0.055884388663889215,
+        "ci95": [
+          -0.5654265884347515,
+          0.6673807223145685
+        ]
+      },
+      "driving_direction_compliance": {
+        "difference": 0.19962618425830597,
+        "ci95": [
+          0.05628604227417157,
+          0.3699090604222665
+        ]
+      },
+      "traffic_light_compliance": {
+        "difference": -0.004431941842898066,
+        "ci95": [
+          -0.015108892646243405,
+          0.0
+        ]
+      },
+      "ego_progress": {
+        "difference": -0.511515452103151,
+        "ci95": [
+          -0.6758926387713747,
+          -0.34311765549880163
+        ]
+      },
+      "time_to_collision_within_bound": {
+        "difference": -0.05939535324353055,
+        "ci95": [
+          -0.2689965633223601,
+          0.17701761207990258
+        ]
+      },
+      "lane_keeping": {
+        "difference": -0.017856828451911718,
+        "ci95": [
+          -0.04646593416779625,
+          0.007889432785746907
+        ]
+      },
+      "history_comfort": {
+        "difference": 0.0011641177120600783,
+        "ci95": [
+          8.576107283599205e-55,
+          0.003654980073865353
+        ]
+      },
+      "two_frame_extended_comfort": {
+        "difference": 0.08898548607847938,
+        "ci95": [
+          -0.1874584525747878,
+          0.39535420610318606
+        ]
+      }
+    },
+    "v2-e40-a00 minus proposal-ensemble-se2-mean": {
+      "overall": {
+        "difference": 2.8855931065206057,
+        "ci95": [
+          -0.0774581691572439,
+          6.003352230792051
+        ]
+      },
+      "first_stage_return": {
+        "difference": -0.7069755964709509,
+        "ci95": [
+          -1.682440496631341,
+          0.29611828052763806
+        ]
+      },
+      "followup_return_same_weights": {
+        "difference": 0.5877644322834997,
+        "ci95": [
+          -0.28168850371503756,
+          1.814184556655856
+        ]
+      },
+      "followup_weight_change": {
+        "difference": 3.0048042707080556,
+        "ci95": [
+          0.6287097230027727,
+          5.306515946182557
+        ]
+      },
+      "stage2": {
+        "difference": 3.5769115806844396,
+        "ci95": [
+          0.5132107378707512,
+          6.7060351725914735
+        ]
+      },
+      "stage2_return_only": {
+        "difference": 0.3787988658960506,
+        "ci95": [
+          -0.7606945008689533,
+          1.7722657573481182
+        ]
+      },
+      "stage2_weight_only": {
+        "difference": 3.198112714788394,
+        "ci95": [
+          0.45107259865470056,
+          5.854963807420921
+        ]
+      },
+      "reallocated_followup_weight": {
+        "difference": 47.75716731479237,
+        "ci95": [
+          42.38402025440899,
+          52.2288694413004
+        ]
+      },
+      "no_at_fault_collisions": {
+        "difference": 0.5173705322542175,
+        "ci95": [
+          0.0028040830203022436,
+          1.2397839107648343
+        ]
+      },
+      "drivable_area_compliance": {
+        "difference": 0.40732680315902353,
+        "ci95": [
+          -0.2082092319942572,
+          0.9841854330370379
+        ]
+      },
+      "driving_direction_compliance": {
+        "difference": 0.31239536545921437,
+        "ci95": [
+          0.15007067968963167,
+          0.49205943882501213
+        ]
+      },
+      "traffic_light_compliance": {
+        "difference": 0.0511377365425131,
+        "ci95": [
+          -0.10044945735471604,
+          0.3023938195560457
+        ]
+      },
+      "ego_progress": {
+        "difference": -0.556539738780297,
+        "ci95": [
+          -0.6814649001489954,
+          -0.4064295828756989
+        ]
+      },
+      "time_to_collision_within_bound": {
+        "difference": 0.21263644001324253,
+        "ci95": [
+          0.03816275132614738,
+          0.447695051663694
+        ]
+      },
+      "lane_keeping": {
+        "difference": -0.07877898887470376,
+        "ci95": [
+          -0.14990521863851786,
+          -0.00978309036303953
+        ]
+      },
+      "history_comfort": {
+        "difference": -0.001388888888888889,
+        "ci95": [
+          -0.004209109677859677,
+          -3.535185962367344e-115
+        ]
+      },
+      "two_frame_extended_comfort": {
+        "difference": -0.2763948286008215,
+        "ci95": [
+          -0.48613844726450733,
+          -0.03813124451634739
+        ]
+      }
+    }
+  }
+}

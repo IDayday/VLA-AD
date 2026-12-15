@@ -1,0 +1,110 @@
+[
+  {
+    "JobId": "dlc73kxsbupkbrtb",
+    "Status": "Running",
+    "WorkspaceId": "245760",
+    "GmtRunningTime": "2026-12-02T08:55:30Z",
+    "GmtCreateTime": "2026-12-02T06:54:18Z",
+    "MaxRunningTimeMinutes": null,
+    "JobType": "PyTorchJob",
+    "JobMaxRunningTimeMinutes": 4320,
+    "specs": [
+      {
+        "Type": "Worker",
+        "PodCount": 1,
+        "ResourceConfig": {
+          "CPU": "176",
+          "GPU": "16",
+          "GPUType": "",
+          "Memory": "1758Gi",
+          "SharedMemory": "64Gi"
+        },
+        "Image": "acr-df-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ppu/df-sjc:sjc-alpamayo"
+      }
+    ],
+    "mounts": [
+      {
+        "MountPath": "/mnt/yehr_workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/data",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/sjc_workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/LLM_weight",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/zhangt_workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/data_and_weight",
+        "DataSourceId": ""
+      }
+    ]
+  },
+  {
+    "JobId": "dlch36bkb1sl1c3u",
+    "Status": "Queuing",
+    "WorkspaceId": "245760",
+    "GmtRunningTime": null,
+    "GmtCreateTime": "2026-12-02T06:54:54Z",
+    "MaxRunningTimeMinutes": null,
+    "JobType": "PyTorchJob",
+    "JobMaxRunningTimeMinutes": 4320,
+    "specs": [
+      {
+        "Type": "Worker",
+        "PodCount": 1,
+        "ResourceConfig": {
+          "CPU": "176",
+          "GPU": "16",
+          "GPUType": "",
+          "Memory": "1758Gi",
+          "SharedMemory": "64Gi"
+        },
+        "Image": "acr-df-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ppu/df-sjc:sjc-alpamayo"
+      }
+    ],
+    "mounts": [
+      {
+        "MountPath": "/mnt/yehr_workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/data",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/sjc_workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/LLM_weight",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/zhangt_workspace",
+        "DataSourceId": ""
+      },
+      {
+        "MountPath": "/mnt/data_and_weight",
+        "DataSourceId": ""
+      }
+    ]
+  }
+]

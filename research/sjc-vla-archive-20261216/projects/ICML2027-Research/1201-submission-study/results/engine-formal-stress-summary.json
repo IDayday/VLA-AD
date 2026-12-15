@@ -1,0 +1,311 @@
+{
+  "sources": [
+    "results/engine-formal-stress-0-of-1"
+  ],
+  "cases": 4,
+  "recordings": 4,
+  "cities": {
+    "us-nv-las-vegas-strip": 3,
+    "us-pa-pittsburgh-hazelwood": 1
+  },
+  "case_errors": {},
+  "proposal_errors": {},
+  "log_replay": {
+    "counts": {
+      "tested_cases": 4,
+      "lqr_once_s": 4.023900619999495,
+      "route_once_s": 0.4126179850004519,
+      "envelope_s": 0.0005004889990232186,
+      "n_query_assuming_background_invariance": 0,
+      "total_labels": 96,
+      "geometry_decided": 96,
+      "native_parity_checks": 24
+    },
+    "outcomes": {
+      "pass": 40,
+      "rear_or_other_idm_contact": 0,
+      "front_contact": 8,
+      "static_contact": 0,
+      "other_dynamic_contact": 48,
+      "off_drivable": 0,
+      "insufficient_route_progress": 18
+    },
+    "per_cell_seconds": {
+      "known_geometry_s": {
+        "count": 96,
+        "sum": 0.9054387119990679,
+        "median": 0.009135708000030718,
+        "min": 0.0039200940000228,
+        "max": 0.02302078899992921
+      },
+      "cached_ego_idm_or_replay_s": {
+        "count": 96,
+        "sum": 0.20415715599710893,
+        "median": 0.0019329369999923074,
+        "min": 0.000977470000179892,
+        "max": 0.008272437999949034
+      },
+      "full_trace_geometry_s": {
+        "count": 96,
+        "sum": 0.77482923900061,
+        "median": 0.0074138899999525165,
+        "min": 0.003729876000306831,
+        "max": 0.01437521400021069
+      },
+      "native_s": {
+        "count": 24,
+        "sum": 6.2410774259983555,
+        "median": 0.24189914399971713,
+        "min": 0.23152726700027415,
+        "max": 0.3985914849999972
+      },
+      "native_score_s": {
+        "count": 24,
+        "sum": 1.0863355900000897,
+        "median": 0.040668384999889895,
+        "min": 0.03398907600012535,
+        "max": 0.06337245500026256
+      }
+    },
+    "background_invariance_mismatches": []
+  },
+  "reactive": {
+    "counts": {
+      "tested_cases": 4,
+      "lqr_once_s": 4.023900619999495,
+      "route_once_s": 0.4126179850004519,
+      "envelope_s": 0.0005004889990232186,
+      "n_query_assuming_background_invariance": 13,
+      "total_labels": 96,
+      "n_query_conservative_geometry_first": 70,
+      "conservative_geometry_first_idm_and_scoring_s": 188.95930040800386,
+      "n_query_with_native_dependency_guard": 70,
+      "native_dependency_guard_idm_and_scoring_s": 188.95930040800386,
+      "native_parity_checks": 24,
+      "assuming_invariance_wrong_labels": 1,
+      "geometry_decided": 26
+    },
+    "outcomes": {
+      "pass": 53,
+      "rear_or_other_idm_contact": 21,
+      "front_contact": 8,
+      "static_contact": 0,
+      "other_dynamic_contact": 21,
+      "off_drivable": 0,
+      "insufficient_route_progress": 18
+    },
+    "per_cell_seconds": {
+      "known_geometry_s": {
+        "count": 96,
+        "sum": 0.6231228910028221,
+        "median": 0.00497564900024372,
+        "min": 0.001735295999878872,
+        "max": 0.014790968999932375
+      },
+      "cached_ego_idm_or_replay_s": {
+        "count": 96,
+        "sum": 238.76215526600208,
+        "median": 2.4611387494999235,
+        "min": 1.2289727560000756,
+        "max": 3.8911613840000427
+      },
+      "full_trace_geometry_s": {
+        "count": 96,
+        "sum": 0.8756148810030027,
+        "median": 0.008209127000100125,
+        "min": 0.0031261849999282276,
+        "max": 0.021453950000250188
+      },
+      "native_s": {
+        "count": 24,
+        "sum": 69.39082821600005,
+        "median": 2.8143837499999336,
+        "min": 1.5352329850002207,
+        "max": 4.295636800000011
+      },
+      "native_score_s": {
+        "count": 24,
+        "sum": 1.01987649800094,
+        "median": 0.03816368749994581,
+        "min": 0.032102476000090974,
+        "max": 0.06181094299972756
+      },
+      "causal_guard_s": {
+        "count": 57,
+        "sum": 0.1325218260026304,
+        "median": 0.0010323699998480151,
+        "min": 0.0008635660001345968,
+        "max": 0.00949174099969241
+      }
+    },
+    "background_invariance_mismatches": [
+      {
+        "token": "b53ba01680545720",
+        "action": "keep",
+        "world": "hard_brake",
+        "source": "hold",
+        "predicted": 1,
+        "bit": 0,
+        "residual_dynamic": [
+          [
+            57,
+            "40e91a2aa6c053ec"
+          ],
+          [
+            58,
+            "40e91a2aa6c053ec"
+          ],
+          [
+            59,
+            "40e91a2aa6c053ec"
+          ],
+          [
+            60,
+            "40e91a2aa6c053ec"
+          ]
+        ]
+      }
+    ]
+  },
+  "intervention_effects": {
+    "counts": {
+      "world_pairs": 80,
+      "trajectory_changed": 80,
+      "static_changed": 0,
+      "other_dynamic_contact_set_changed": 19,
+      "residual_contact_bit_changed": 5,
+      "residual_contact_bit_changed_and_front_clear": 1,
+      "front_contact_changed": 8,
+      "overall_bit_changed": 1,
+      "replanning_world_pairs": 20,
+      "replanning_ego_changed_gt_1cm": 20
+    },
+    "residual_contact_flip_examples": [
+      {
+        "token": "b53ba01680545720",
+        "changed_idm_tokens": [
+          "40e91a2aa6c053ec"
+        ],
+        "first_changed_index_by_id": {
+          "40e91a2aa6c053ec": 17
+        },
+        "max_displacement_m_by_id": {
+          "40e91a2aa6c053ec": 6.360708443113034
+        },
+        "presence_changed": [],
+        "action": "keep",
+        "world": "hard_brake",
+        "baseline": "hold",
+        "background_bit_changed": true,
+        "static_changed": false,
+        "any_other_dynamic_changed": true,
+        "front_contact_changed": false,
+        "front_clear_in_both": true,
+        "overall_bit_changed": true
+      },
+      {
+        "token": "f5690593dcf7555c",
+        "changed_idm_tokens": [
+          "21abffae0301555f",
+          "a5946ab8edb8548c"
+        ],
+        "first_changed_index_by_id": {
+          "21abffae0301555f": 30,
+          "a5946ab8edb8548c": 59
+        },
+        "max_displacement_m_by_id": {
+          "21abffae0301555f": 9.88316586274664,
+          "a5946ab8edb8548c": 0.08505183960552641
+        },
+        "presence_changed": [],
+        "action": "accelerate",
+        "world": "coast_down",
+        "baseline": "hold",
+        "background_bit_changed": true,
+        "static_changed": false,
+        "any_other_dynamic_changed": true,
+        "front_contact_changed": true,
+        "front_clear_in_both": false,
+        "overall_bit_changed": false
+      },
+      {
+        "token": "f5690593dcf7555c",
+        "changed_idm_tokens": [
+          "21abffae0301555f",
+          "a5946ab8edb8548c"
+        ],
+        "first_changed_index_by_id": {
+          "21abffae0301555f": 30,
+          "a5946ab8edb8548c": 56
+        },
+        "max_displacement_m_by_id": {
+          "21abffae0301555f": 9.88316586274664,
+          "a5946ab8edb8548c": 0.3426835141896172
+        },
+        "presence_changed": [],
+        "action": "accelerate",
+        "world": "soft_brake",
+        "baseline": "hold",
+        "background_bit_changed": true,
+        "static_changed": false,
+        "any_other_dynamic_changed": true,
+        "front_contact_changed": true,
+        "front_clear_in_both": false,
+        "overall_bit_changed": false
+      },
+      {
+        "token": "f5690593dcf7555c",
+        "changed_idm_tokens": [
+          "21abffae0301555f",
+          "a5946ab8edb8548c",
+          "f11ad6a757265560"
+        ],
+        "first_changed_index_by_id": {
+          "21abffae0301555f": 30,
+          "a5946ab8edb8548c": 50,
+          "f11ad6a757265560": 57
+        },
+        "max_displacement_m_by_id": {
+          "21abffae0301555f": 9.88316586274664,
+          "a5946ab8edb8548c": 1.7988047663639029,
+          "f11ad6a757265560": 0.03414750616915916
+        },
+        "presence_changed": [],
+        "action": "accelerate",
+        "world": "hard_brake",
+        "baseline": "hold",
+        "background_bit_changed": true,
+        "static_changed": false,
+        "any_other_dynamic_changed": true,
+        "front_contact_changed": true,
+        "front_clear_in_both": false,
+        "overall_bit_changed": false
+      },
+      {
+        "token": "f5690593dcf7555c",
+        "changed_idm_tokens": [
+          "21abffae0301555f",
+          "a5946ab8edb8548c"
+        ],
+        "first_changed_index_by_id": {
+          "21abffae0301555f": 30,
+          "a5946ab8edb8548c": 55
+        },
+        "max_displacement_m_by_id": {
+          "21abffae0301555f": 9.88316586274664,
+          "a5946ab8edb8548c": 0.5148576826278856
+        },
+        "presence_changed": [],
+        "action": "accelerate",
+        "world": "late_brake",
+        "baseline": "hold",
+        "background_bit_changed": true,
+        "static_changed": false,
+        "any_other_dynamic_changed": true,
+        "front_contact_changed": true,
+        "front_clear_in_both": false,
+        "overall_bit_changed": false
+      }
+    ]
+  }
+}

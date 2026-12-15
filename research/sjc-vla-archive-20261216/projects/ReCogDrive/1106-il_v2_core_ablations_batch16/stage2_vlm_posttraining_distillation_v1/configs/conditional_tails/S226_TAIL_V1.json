@@ -1,0 +1,21 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S226",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S226/formal/segment05/weights.pt",
+    "sha256": "ac61085f85cb06788e7941e8cb6ada7f1cd414591d39b7f023912726d762e5e8"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S226/REVIEW_s05.json",
+    "sha256": "fda05f765be49e9762d186c44c3f83ee3bd0386bb817964b21cad0abad0fe86a"
+  },
+  "decision_basis": "Initial6 segments complete; last3 fullTUNE90.6975443->90.9043530->90.9228254, change+0.2252810. Finite4023update continuation to assess plateau, not TEST based.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "time": "2026-11-11T07:22:35.228729+00:00"
+}

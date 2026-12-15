@@ -1,0 +1,46 @@
+{
+  "feedback": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/S2/S203_K1_W512_L2/K1/merged/v1/L0/COMPLETE.json",
+  "delta_path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/S2/S203_K1_W512_L2/K1/merged/v1/L0/delta.npy",
+  "name": "B16_S203_K1_W512_L2_S20261026",
+  "K": 1,
+  "base_family": "IL_V2",
+  "course": "DIRECT3",
+  "seed": 20261026,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 1e-05,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 2.0,
+  "workflow_root": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_paper_supplement_v1/workflow",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/feedback/S2/S203_K1_W512_L2/teacher/COMPLETE.json",
+  "driver_conditions": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/input_cache/COMPLETE.json",
+  "native_head_source": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/behavior_teacher/COMPLETE.json",
+  "teacher_count": 32768,
+  "view": "current front only",
+  "no_CEM": true,
+  "no_synthetic": true,
+  "source_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/MULTI_SPEC.json",
+    "sha256": "8b355275f65db20745bbbd710d94c5c5604c770b9f90aac74cb1f47a87836476"
+  },
+  "initialization": "same declared native IL G and zero adapter; native Nav1 F, no historical learned initialization",
+  "delta_multiplier": 1.0,
+  "ablation_library": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_paper_supplement_v1/libraries/S203_K1_W512_L2/COMPLETE.json",
+    "sha256": "b464f3df8df7a8fb1dd76b53a3c07e5a35d3dd11a899414abce1443112e8b07b"
+  },
+  "strong_global_K1": true,
+  "source_baseline": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/resources/NEW_BASELINE.json",
+    "sha256": "9f751829ad085bbd0506e844b2cbaa8928b40da75d99dcc66b66ca75119dbbaa"
+  },
+  "S209_predeclared": true,
+  "S209_strong_K1_TUNE_dose": true,
+  "selected_by": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_paper_supplement_v1/resources/S203_DOSE_SELECTION_V1.json",
+    "sha256": "4bb6cbf2a72ac8a2916ab42ec43a761937b699d1058d10ce7efcf8e7c791df42"
+  }
+}

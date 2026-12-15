@@ -1,0 +1,71 @@
+{
+  "contract_sha256": "d989bb38ac07289ed05f56f219e705549387d4aa6462acd87ae2da67138c05e2",
+  "fixtures": {
+    "active_box_boundary": {
+      "category": "global_feasible_at_tolerance",
+      "degenerate_edges_removed": 0,
+      "edges": 1,
+      "global_certified_lower": -1e-08,
+      "global_primal_upper": 1e-08
+    },
+    "duplicate_high_low_and_tied_high": {
+      "category": "global_feasible_at_tolerance",
+      "degenerate_edges_removed": 1,
+      "edges": 2,
+      "global_certified_lower": -3.50000001,
+      "global_primal_upper": -3.49999999
+    },
+    "guarded_threshold": "unresolved",
+    "native_selection_thresholds_binary64_edges_ok": true,
+    "no_edges": {
+      "category": "global_feasible_at_tolerance",
+      "degenerate_edges_removed": 0,
+      "edges": 0,
+      "global_certified_lower": -1e-08,
+      "global_primal_upper": 1e-08
+    },
+    "one_edge_outside_box": {
+      "category": "single_edge",
+      "degenerate_edges_removed": 0,
+      "edges": 1,
+      "global_certified_lower": 0.99999999,
+      "global_primal_upper": 1.00000001
+    },
+    "one_sided": {
+      "category": "global_feasible_at_tolerance",
+      "degenerate_edges_removed": 0,
+      "edges": 2,
+      "global_certified_lower": -8.00000001,
+      "global_primal_upper": -7.99999999
+    },
+    "requires_three_high": {
+      "category": "three_or_more_same_low",
+      "degenerate_edges_removed": 0,
+      "edges": 3,
+      "global_certified_lower": 0.49999998999999906,
+      "global_primal_upper": 0.50000001
+    },
+    "requires_two_lows": {
+      "category": "multiple_lows",
+      "degenerate_edges_removed": 0,
+      "edges": 4,
+      "global_certified_lower": 0.4925433991539447,
+      "global_primal_upper": 0.4925434191539447
+    },
+    "two_highs_and_preferred_nearest_is_possible": {
+      "at_z5_nearest_native_return": 1.0,
+      "category": "two_same_low",
+      "degenerate_edges_removed": 0,
+      "edges": 3,
+      "global_certified_lower": 1.49999999,
+      "global_primal_upper": 1.50000001,
+      "high_hull_contains_low": true,
+      "one_sided_high_hull_contains_low": false,
+      "tampered_negative_lambda_rejected": true,
+      "tampered_out_of_box_primal_rejected": true
+    }
+  },
+  "guard": 1e-08,
+  "status": "PASS",
+  "tolerance": 1e-05
+}

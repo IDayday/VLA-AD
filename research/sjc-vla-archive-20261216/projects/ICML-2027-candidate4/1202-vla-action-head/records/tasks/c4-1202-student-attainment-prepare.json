@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "c4-1202-student-attainment-prepare",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T13:25:00.922200+00:00",
+  "submitted_ns": 1796217900922218741,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/student_attainment.py",
+    "prepare",
+    "--output",
+    "runtime/student-attainment-main"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 6,
+    "memory_gb": 38.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-local-return-train"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/local_return_train.py": "86b47b738003595cc5c763cab2ece85a784e16676a5a7092c051bfb3c0ecc92f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/student_attainment.py": "4c931f0e3b83af2652652691f1aa50c7378d53d13f69a344716cd1e303b2ab63"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

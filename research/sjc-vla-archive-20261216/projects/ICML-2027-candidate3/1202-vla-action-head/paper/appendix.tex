@@ -1,0 +1,77 @@
+\section{Action geometry and numerical checks}
+
+The vocabulary consists of $8{,}192$ four-second commands sampled every 0.1 seconds. At inference the network uses eight samples at $0.5,1,\ldots,4$ seconds for action embedding and local vision. The full 40-point command is returned to the evaluator. Changing the sampling coordinates never changes the representation of that submitted command. Position is measured at the rear axle in an ego frame with forward $x$ and leftward $y$.
+
+The standard native simulator uses a bicycle model with an LQR tracker. We computed a state-indexed table from 41 longitudinal speed settings and five longitudinal acceleration settings. Direct comparison with the full simulator gives a 95th-percentile position error of 5.52\,mm in the audited v2.2 sample. A maximum error of 3.83\,m occurred near a low-speed controller branching condition. The interpolation is suitable as an input feature. The official simulator determines the actual score.
+
+A separate TRAIN diagnostic sampled 256 observations across 130 source recordings. It held out 64 candidate queries per observation and searched for neighbors among 2,048 disjoint reference commands. Eight-neighbor absolute differences in historical utility averaged 0.05598 in command space, 0.03993 in tracked space after shuffling the longitudinal state, and 0.03653 with the correct state. The last two comparisons show how much of the difference comes from the transformation and how much from choosing its observed state. Local agreement among candidate labels establishes a geometric property. A policy must also select a better action for a change in utility to follow.
+
+On three real camera records we reproduced the visible ground-point projections with OpenCV to within $8.1\times10^{-5}$ pixels. We reject negative-depth rays and points outside the calibrated image. Projected and mirrored arms share the visibility rule. The fixed global grid uses 24 valid image locations. For this reason a comparison against the global arm can change the number of visible local measurements as well as their content.
+
+\section{Optimization and scoring}
+
+The full study uses AdamW with learning rate $4\times10^{-4}$, weight decay 0.04, global gradient-norm clipping at 2, global batch 64 and 16 epochs. We train each family with seeds 1202, 1203 and 1204. The 16-device run assigns four devices to each family. All families select epoch 16 under the predeclared joint checkpoint rule. We include the entire group of three single-seed models and the equal-weight ensemble in each complete-population evaluation.
+
+The crop layout originates in the visual backbone's native $448$-pixel tiling. We remove the thumbnail from spatial reconstruction. Visual patches are reassembled in their row-major crop arrangement before pooling. The thumbnail remains available in the VLM global image summary. Lattice features pass a channel normalization and a width-192 linear projection. The same learned positional array is present in all four spatial models.
+
+For nonreactive evaluation, a human-penalty filter and the progress reference can affect multiple components of a candidate's utility. Native single-command evaluation uses the corresponding reference trajectory, including when the head generated a menu of alternatives. The two releases differ in their handling of progress and comfort. We execute the selected action in each version and recompute all official components. Extended comfort is available for eligible consecutive observations, including 13,069 such pairs in the independent confirmation set.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.83\textwidth]{../results/figures/spatial-projection-gains.pdf}
+\caption{Development results at 4,000, 20,000 and 85,813 training observations. Each marker compares a matched trained model family to the tracked-path family, with differences oriented in favor of tracked-path sampling. The commanded-path family joins the registered comparison at the largest scale. All three scales share the same six development recordings.}
+\label{fig:scales}
+\end{figure*}
+
+\section{Interpretation of a fixed-checkpoint intervention}
+
+Write $s_\theta(o,a;P)$ for the score when local image reads follow path $P$. The two trained-family contrast compares the decisions of $\theta_X$ with $P=X$ and $\theta_E$ with $P=\widehat E$. A same-checkpoint contrast instead swaps $P$ for a fixed $\theta$. The former permits a separate learned response to the sampling distribution. The latter changes the image observations of the local module at deployment. Neither quantity by itself identifies a visual-content contribution, since sampling a learned position code and masking an off-camera point can also change the score.
+
+All policy comparisons in the main text use the actual selected physical trajectory. A change in an attention map or in an intermediate action score has no direct units of PDMS. A fine network can substantially change many logits while leaving its top candidate intact. Conversely a single close comparison can change which candidate undergoes native evaluation.
+
+\section{Independent decisions and two-frame comfort}
+
+Let $a_i$ and $a_j$ be commands at consecutive decision times and let $C_{ij}(a_i,a_j)$ be their native binary comfort indicator. If $q_j$ is the isolated v2.2 utility without EC and $g_j$ its post-filter multiplicative gate, then the later score is
+\begin{equation}
+ q^{\rm paired}_j(a_i,a_j)=\tfrac{14}{16}\,q_j(a_j)
+ +\tfrac{2}{16}\,g_j(a_j)C_{ij}(a_i,a_j).
+\end{equation}
+If the metric has no eligible predecessor, the official weighting returns $q_j$. Thus a head can improve single-stage ePDMS by changing how its decisions fit together across ticks. The score does not by itself show that the individual trajectories avoided additional obstacles or made more progress. We use full native EC for every official v2 result and retain component measurements for interpreting this distinction.
+
+\section{Replanning the next action}
+
+We examined an additional explanation for the difference between the two native metrics. For adjacent recorded observations $s,t$, the selected actions $i,j$ produce the extended comfort bit $C_{st}(i,j)$ from their two physically tracked motions. The current action's single-stage score is
+\begin{equation}
+ r_{st}(i,j)=\tfrac78 u_t(j)+\tfrac18 g_t(j)C_{st}(i,j),
+\end{equation}
+where $u_t$ is the single-action score with comfort omitted and $g_t$ is the post-filter multiplicative gate. At a recording boundary the official score uses $u_t$.
+
+\paragraph{Independent action selection.}
+A frame-local head $\pi_\theta(i\mid s)$ chooses using only its own input. During training the two conditional action probabilities determine an expected edge return. We computed all $64^2$ compatibility bits for 18,642 adjacent ticks and both versions of native single-action supervision on 22,528 real training observations. Each observation had one of its 64 submissions rechecked independently per version. Across adjacent pairs, 260,642 entries were also checked against the original binary comfort implementation. The new readout used 16,384 observations from 96 recordings for fitting, 2,048 from 12 for operating-point selection, and 4,096 from 22 for assessment. The base spatial head had already seen these training recordings. The readout adds a bounded residual to the frozen action score and shares all per-action VLA features among comparisons.
+
+Predicting a comfort component for paired proposal slots has prior precedent \citep{versatile}. We compared same-slot targets, motion-matched slots, one uniformly sampled permutation per update, frozen partner distributions, one-sided updates and updating both endpoints. For a uniform random permutation $\sigma$ and independent action probabilities $p,q$, the estimator $K\sum_i p_iq_{\sigma(i)}C_{i,\sigma(i)}$ is unbiased for $p^\top Cq$. Its variance depends on the action probabilities and the particular matrix. In the full-table condition, both endpoint policies receive the derivative of the same scalar expected utility. This is an application of expected-risk optimization.
+
+The gain over a matched one-sided update on the training-domain holdout was 0.14 ePDMS points $[0.01,0.27]$, below the prespecified 0.25-point threshold. Against the initial spatial head it was 0.79 $[0.56,1.07]$. On the separate six-recording development set the paired difference against the one-sided update was 0.22 $[-0.59,0.69]$. Figure~\ref{fig:historydata} shows comparisons using the same three independent training seeds.
+
+\paragraph{Past plans as observations.}
+We also implemented plan inertia, following \citet{world4scorer}. The decision maximizes $q_t(j)+\beta\log(0.01+0.99 C_{st}(i,j))$. A stateful version carries forward the action actually emitted. A per-request implementation reconstructs a previous VLA action from the four raw sensor snapshots in the current request. It uses the previous front image and the three supplied poses up to that image; it extrapolates the missing earliest pose from the two earliest visible states. The reconstruction provides no extra image or pose from outside the current request. At a fixed development operating point, this changes the original spatial ensemble from 89.76 to 90.53 ePDMS, and from 91.51 to 91.62 PDMS. This raw-window readout incurs an additional image encoding. Its prototype uses logged timestamps and quaternion poses to detect nonadjacent history and extrapolate the earliest pose. The stateful version with its own development-selected weight scores 90.84 ePDMS and 91.42 PDMS.
+
+On all 12,146 NAVTEST requests from 44 recordings, the spatial base under this implementation scored 89.793 ePDMS and 90.247 PDMS. The raw-window previous-VLA reference scored 90.455 ePDMS and 90.326 PDMS. Its paired ePDMS gain was 0.662 $[0.536,0.792]$ points. Carrying the preceding selected action from the same log gave 90.842 ePDMS and 90.238 PDMS, a paired ePDMS gain of 1.049 $[0.871,1.231]$. These two variants make different information assumptions. The standard \texttt{AgentInput} contains local planar positions, ego dynamics, navigation and sensors. It does not provide the raw log timestamps or full world-frame orientation used by this prototype. The saved-action variant also depends on request ordering and access to observations preceding the supplied window. Comparisons against standalone leaderboard submissions require a direct official-input replay.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\linewidth]{../results/figures/temporal-credit-and-history.pdf}
+\caption{Left, paired performance of the frame-local head trained on the joint two-tick objective. Intervals resample source recordings. Right, dependence on the earliest command in 2,103 three-edge windows from the training-domain holdout. Each curve uses the same windows at all lengths. The diagnostic supplies the exact historical score menus to every method. In the original VLA those past scores may depend on inputs outside a single current request.}
+\label{fig:historydata}
+\end{figure*}
+
+\paragraph{Dependence on unobserved plans.}
+Given fixed per-tick scores and compatibility tables, define $F_t(i)$ as the deterministic inertia decision with previous index $i$. With four snapshots and three adjacent transitions, the set $F_t(F_{t-1}(F_{t-2}(A_{t-3})))$ includes every possible current output from the initial menu $A_{t-3}$. A singleton proves independence from the initial action. Any individual initialization also gives the same action on a singleton. With $\beta=0.005$ the three-edge singleton rate on the held window population was 94.63\%. Directly initializing at the earliest maximum and replaying three steps already agreed with the segment's online policy in 99.86\% of windows. At $\beta=0.01$ the respective rates were 84.97\% and 99.33\%. These observations restrict the scope for a set-valued initializer to improve ordinary action selection. A local-emission model would be needed to make the exact replay guarantee apply when the original historical menus are unavailable.
+
+\section{Training on perturbed observations}
+
+We evaluated the published PDM-generated disturbances from \citet{simscale} as a conventional source of additional training supervision. A dictionary of 1,024 commands was fitted only to expert trajectories in the original real training set. Each head saw 20,000 real training observations and matched extra exposure. The four recipes added more real input, only the simulated expert's command, only the synthetic native outcomes, or both synthetic signals. Synthetic labels used the public simulated traffic trajectory and excluded a synthetic human override. No target benchmark generated training data.
+
+On the separately held synthetic disturbances, combining imitation and native outcomes improved the per-action score by 10.49 points $[9.21,11.79]$ over equal extra real exposure. On the 225 reactive NavHard groups the deterministic four-model fusion rose from 36.73 to 39.35, a 2.63-point difference $[-0.53,5.50]$. On NAVTEST its PDMS changed from 88.80 to 88.42, and its ePDMS from 87.39 to 86.87. The contrast in transfer illustrates why high scores on a simulator's own disturbance generator require an independent driving measure.
+
+\section{Clustering reactive continuations by their source recording}
+
+The two-stage score averages 225 first-stage groups. Several first-stage groups come from the same driving recording. Using their original current and previous scene tokens, we mapped the groups back to 76 log segments and 34 distinct recordings. All synthetic continuations, their official endpoint weights, and each first-stage product remained attached to their own group. We resampled whole source recordings in 8,000 paired bootstrap draws. The tracked spatial ensemble's advantage over the original imitation planner was 14.65 NavHard points $[11.28,17.73]$. The corresponding advantage over the matched conventional ensemble was 1.56 $[-2.19,4.61]$. The simulated-data co-training advantage at 20,000 real observations was 2.63 $[-0.60,6.09]$. These sensitivities use the same point estimates as the official group-level aggregation.

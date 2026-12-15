@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自动驾驶 VLA 公开成绩核查</title>
+<style>
+  :root { color-scheme: light; --ink:#172535; --muted:#4c6070; --accent:#00675d; --line:#dbe6e7; --paper:#fff; --bg:#f0f6f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+  .layout { max-width:1350px; margin:auto; padding:40px 32px 70px; display:grid; grid-template-columns:168px minmax(0,1fr); gap:24px; }
+  nav { position:sticky; top:28px; align-self:start; padding:15px 13px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+  nav a { display:block; padding:4px 7px; border-radius:5px; }
+  nav a:hover { background:var(--bg); }
+  a { color:var(--accent); text-underline-offset:3px; }
+  header { background:#123f3c; color:white; border-radius:15px; padding:29px 32px; }
+  header p { margin:0; color:#d6edeb; }
+  h1 { font-size:clamp(24px,4vw,38px); line-height:1.28; margin:4px 0 14px; }
+  h2 { font-size:23px; line-height:1.3; margin:0 0 12px; }
+  section { background:var(--paper); padding:23px 26px; border:1px solid var(--line); border-radius:13px; margin-top:18px; scroll-margin-top:20px; }
+  p { margin:8px 0 12px; }
+  .table { overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th,td { padding:8px 11px; border-bottom:1px solid var(--line); text-align:center; }
+  th { background:#e9f3f1; white-space:nowrap; }
+  th:last-child,td:last-child { text-align:left; }
+  td:nth-child(3) { font-weight:700; color:var(--accent); white-space:nowrap; }
+  td:first-child { white-space:nowrap; }
+  .threshold-table { min-width:850px; }
+  .threshold-table :is(th,td):is(:nth-child(2),:nth-child(5)) { text-align:left; }
+  .threshold-table td:first-child { white-space:normal; }
+  .row-sources { display:block; font-size:.88em; }
+  details { margin-top:12px; border-top:1px solid var(--line); padding-top:8px; }
+  summary { cursor:pointer; color:var(--accent); }
+  .meta { color:var(--muted); }
+  @media(max-width:760px) { .layout { display:block; padding:14px; } nav { position:static; margin-bottom:12px; } nav a { display:inline-block; } header,section { padding:17px; } th,td { padding:6px 8px; } }
+  @media print { nav { display:none; } .layout { display:block; padding:0; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="报告目录">
+  <a href="#navsim">NAVSIM</a>
+  <a href="#navsim-threshold">NAVSIM 门槛</a>
+  <a href="#navsim-public">NAVSIM 含预印本</a>
+  <a href="#navhard">NavHard</a>
+  <a href="#hugsim">HUGSIM</a>
+  <a href="#navsafe">NavSafe-∞</a>
+  <a href="#hugsim-threshold">HUGSIM &gt; 0.40</a>
+  <a href="#navsafe-threshold">NavSafe-∞ &gt; 60</a>
+  <a href="#alpasim">AlpaSim</a>
+  <a href="#wod">WOD-E2E</a>
+  <a href="#scope">口径与复核</a>
+</nav>
+<main>
+<header>
+  <p>2026 年 12 月 2 日 · 公开文献与榜单 · 12 月 5 日更新 HUGSIM 与 NavSafe-∞ · 12 月 7 日补查 NAVSIM</p>
+  <h1>自动驾驶 VLA 公开成绩核查</h1>
+  <p>NAVSIM、NavHard、NavSafe-∞ 和 WOD-E2E 有可列出的三个模型家族。HUGSIM 和 AlpaSim 的公开记录不足以组成同协议的前三。</p>
+</header>
+<section id="navsim">
+  <h2>NAVSIM</h2>
+  <p class="meta">完整 navtest。v1 用 PDMS，v2 用修正后的单阶段 ePDMS。</p>
+  <div class="table"><table>
+    <thead><tr><th scope="col">指标</th><th scope="col">模型</th><th scope="col">分数</th><th scope="col">公开证据与配置</th></tr></thead>
+    <tbody>
+    <tr><td>PDMS · 1</td><td>ChainFlow-VLA</td><td>94.8</td><td>NeurIPS 2026，trainval，模型生成多条候选并用自身评分器选取。仅 navtrain 训练为 93.6。<a href="https://arxiv.org/html/2605.23270#S4">论文表 1</a> · <a href="https://neurips.cc/virtual/2026/poster/149929">会议日程</a></td></tr>
+    <tr><td>PDMS · 2</td><td>DriveVLA-M0-Scale</td><td>94.1</td><td>ACM MM 2026，包含 SimScale 合成案例扩充检索库。Base 版为 92.3。<a href="https://arxiv.org/html/2608.10413v2">会议稿表 1</a> · <a href="https://github.com/ZebinX/DriveVLA-M0">作者仓库</a></td></tr>
+    <tr><td>PDMS · 3</td><td>DriveIK</td><td>92.2</td><td>NeurIPS 2026，三路前视相机。<a href="https://engineerjpark.github.io/NeurIPS-2026-DriveIK/">作者结果</a> · <a href="https://neurips.cc/virtual/2026/poster/152499">会议日程</a></td></tr>
+    <tr><td>ePDMS · 1</td><td>DriveIK</td><td>90.6</td><td>NeurIPS 2026。<a href="https://engineerjpark.github.io/NeurIPS-2026-DriveIK/">作者结果</a></td></tr>
+    <tr><td>ePDMS · 2</td><td>C2R</td><td>90.4</td><td>NeurIPS 2026。<a href="https://neurips.cc/virtual/2026/poster/154559">会议摘要</a> · <a href="https://openreview.net/forum?id=ChIexaZeP5">公开评审记录</a></td></tr>
+    <tr><td>ePDMS · 3</td><td>CoWorld-VLA</td><td>90.0</td><td>NeurIPS 2026，单张前视图像。论文并列展示了旧评分 86.2 和修正后成绩。<a href="https://arxiv.org/html/2605.10426">论文表 2</a> · <a href="https://neurips.cc/virtual/2026/poster/156015">会议日程</a></td></tr>
+    </tbody>
+  </table></div>
+  <p id="hybriddrivevla">CVPR 2026 接收的 <strong>HybridDriveVLA</strong>（Bassole 等）基于 Qwen2-VL-2B，使用视觉 CoT 和 ToT 评估轨迹。论文表 2 的 NAVSIM PDMS 为 <strong>94.89（Safety）</strong>、<strong>94.62（Optimal）</strong>。正文和补充材料均未交代 NAVSIM 切分、有效样本数或官方 v1 评分器版本。此处保留论文原报成绩，主表排名使用可核实的完整 navtest 结果。<a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Bassole_HybridDriveVLA_Vision-Language-Action_Model_with_Visual_CoT_reasoning_and_ToT_Evaluation_CVPR_2026_paper.pdf#page=7">CVPR 论文表 2</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/supplemental/Bassole_HybridDriveVLA_Vision-Language-Action_Model_CVPR_2026_supplemental.zip">补充材料</a></p>
+  <details><summary>Oracle Best-of-N 及同名方法</summary>
+  <p>NeurIPS 2026 的同名 HybridDriveVLA（VLM＋ViT 双分支）以学习的评分器选择轨迹，完整 navtest PDMS 为 92.10。以真实评测器从多条轨迹挑选最佳结果时，论文另报 DriveFine 94.2、该双分支 HybridDriveVLA 94.00、ExploreVLA 93.7 和 NoRD 92.4 PDMS。这些分数对应候选上限。Curious-VLA 的 94.8 来自 CVPR 2026 Findings。<a href="https://arxiv.org/html/2602.10719">双分支 HybridDriveVLA 表 6</a> · <a href="https://arxiv.org/html/2602.14577">DriveFine 表 1</a> · <a href="https://arxiv.org/html/2604.02714">ExploreVLA 表 1</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Rawal_NoRD_A_Data-Efficient_Vision-Language-Action_Model_that_Drives_without_Reasoning_CVPR_2026_paper.html">NoRD</a> · <a href="https://github.com/Mashiroln/curious_vla">Curious-VLA</a></p>
+  </details>
+</section>
+<section id="navsim-threshold">
+  <h2>NAVSIM · 同行评审工作过线结果</h2>
+  <p>截至 2026-12-07，覆盖所有模型架构。v1 使用完整 <code>navtest</code> 的 PDMS，v2 使用修正版 <code>navtest</code> 单阶段 ePDMS。模型用推理时实际可得的输入选出最终轨迹，可使用学习评分器、外部感知或额外训练数据。首发日期按公开论文 v1。<a href="https://agc2024-p-e2e-driving-navtest.hf.space/">官方 v1 提交规则</a> · <a href="https://github.com/autonomousvision/navsim/commit/359c7f7">v2 评分器修复</a></p>
+  <h3>PDMS &gt; 94</h3>
+  <div class="table"><table id="navsim-pdms-over-threshold" class="threshold-table">
+  <thead><tr><th scope="col">工作</th><th scope="col">架构</th><th scope="col">PDMS</th><th scope="col">论文首发</th><th scope="col">会议</th><th scope="col">成绩配置与证据</th></tr></thead>
+  <tbody>
+    <tr data-score="95.1"><td>TEA ＋ DrivoR</td><td>普通 E2E＋交通元素感知</td><td>95.1</td><td>2026-08-18</td><td>ECCV 2026</td><td>DrivoR＋SimScale＋TEA。DrivoR＋TEA 未加 SimScale 为 94.4。<a href="https://arxiv.org/html/2608.18035">表 2</a> · <a href="https://link.springer.com/chapter/10.1007/978-3-032-36839-3_6">会议录</a></td></tr>
+    <tr data-score="94.85"><td>ChainFlow-VLA</td><td>VLA · VLM 语义条件＋DiT 轨迹精修</td><td>94.85</td><td>2026-05-22</td><td>NeurIPS 2026</td><td>trainval，模型内评分选轨。表 1 报 94.8，表 4 的 12 步精修为 94.85，navtrain 为 93.6。<a href="https://arxiv.org/html/2605.23270">表 1 与表 4</a> · <a href="https://neurips.cc/virtual/2026/poster/149929">会议页</a></td></tr>
+    <tr data-score="94.6"><td>DrivoR</td><td>普通 E2E · register 生成并评分轨迹</td><td>94.6</td><td>2026-01-08</td><td>CVPR 2026</td><td>加入 134k SimScale 场景。加入 65k 的版本恰为 94.0。<a href="https://arxiv.org/html/2601.05083">表 1</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Kirby_Driving_on_Registers_CVPR_2026_paper.html">会议录</a></td></tr>
+    <tr data-score="94.1"><td>NTR</td><td>普通 E2E · 训练时增加 scene-token 重建</td><td>94.1</td><td>2026-05-29</td><td>CoRL 2026</td><td>论文报标准 navtrain 训练，无额外合成场景。推理沿用规划器，v2 navtest 报 90.9。<a href="https://arxiv.org/html/2605.31116">表 2 与表 3</a> · <a href="https://openreview.net/forum?id=F4IB3mxHbO">评审记录</a></td></tr>
+    <tr data-score="94.1"><td>DriveVLA-M0-Scale</td><td>VLA · 检索失败记忆＋测试时适配</td><td>94.1</td><td>2026-08-11</td><td>ACM MM 2026</td><td>用 SimScale 合成场景扩充记忆库，Base 版为 92.3。<a href="https://arxiv.org/html/2608.10413v2">表 1</a> · <a href="https://doi.org/10.1145/3767308.3835233">会议录</a></td></tr>
+  </tbody></table></div>
+  <details><summary>已发表论文中的评测器选优与协议待确认结果</summary>
+  <p>DriveSuprim（AAAI 2026）的候选上限实验对 4、16、256 条轨迹用评测器选优，分别达到 94.5、96.1、98.7，模型最终成绩为 93.5。TransDiffuser（ICRA 2026）报 94.85，DrivoR 附表 13 将该结果记为用真实评测器选优的 Best-of-N。Curious-VLA（CVPR 2026 Findings）用 Best-of-6 报 94.8，常规成绩为 90.3。DriveFine（ECCV 2026）用 Best-of-6 报 94.2，学习评分器选轨为 91.8。<a href="https://ojs.aaai.org/index.php/AAAI/article/download/38178/42140">DriveSuprim 表 1</a> · <a href="https://ieeexplore.ieee.org/abstract/document/11695998">TransDiffuser 会议录</a> · <a href="https://arxiv.org/html/2601.05083#A7">DrivoR 附录 G</a> · <a href="https://github.com/Mashiroln/curious_vla">Curious-VLA</a> · <a href="https://arxiv.org/html/2602.14577">DriveFine 表 1</a></p>
+  <p>HybridDriveVLA（Bassole 等，CVPR 2026）原报 Safety 94.89、Optimal 94.62。完整 v1 navtest、有效样本数与评分器版本仍待核实。<a href="#hybriddrivevla">详细记录</a></p>
+  </details>
+  <h3>修正版单阶段 ePDMS &gt; 92</h3>
+  <p>在本次核查的公开资料中，暂未找到同时满足完整 v2 navtest、修正版单阶段 ePDMS 严格超过 92、已公开发表且经过同行评审的模型成绩。人类记录轨迹的 94.5 为参照。<a href="https://arxiv.org/html/2608.03084">修正版人类参照</a></p>
+  <details><summary>已公开的候选分数及其会议状态</summary>
+  <p>WorldGPT 93.57（复用前帧计划）、World4Scorer 93.0（复用前帧计划重排）、QualiDrive 92.74、MORE 92.5、ViRA-Diffusion 92.3 与 CodeWAM 92.1，均未核实到对应同行评审发表记录。<a href="https://worldgpt-1.github.io/#benchmarks">WorldGPT</a> · <a href="https://arxiv.org/html/2609.36438">World4Scorer</a> · <a href="https://arxiv.org/html/2610.23885">QualiDrive</a> · <a href="https://arxiv.org/html/2610.14871">MORE</a> · <a href="https://arxiv.org/html/2610.09695">ViRA</a> · <a href="https://arxiv.org/html/2611.32483">CodeWAM</a></p>
+  </details>
+</section>
+<section id="navsim-public">
+  <h2>NAVSIM · 含预印本、技术报告和公开榜单</h2>
+  <p>2026-12-07 核查。两张表使用完整 <code>navtest</code>，门槛分别为 v1 PDMS 严格大于 94 和 v2 修正版单阶段 ePDMS 严格大于 92。官方 NAVSIM 仓库链接的 v2 榜是 NavHard 双阶段榜，单阶段分主要来自论文和项目页。对同一工作按配置归并，榜单和论文报告不同分数时同时记录。<a href="https://github.com/autonomousvision/navsim">官方仓库</a> · <a href="https://agc2024-p-e2e-driving-navtest.hf.space/">官方 v1 navtest 公开榜</a> · <a href="https://github.com/autonomousvision/navsim/commit/359c7f7">评分器修复</a></p>
+  <h3>v1 PDMS &gt; 94</h3>
+  <div class="table"><table id="navsim-public-pdms" class="threshold-table">
+  <thead><tr><th scope="col">工作</th><th scope="col">架构</th><th scope="col">PDMS</th><th scope="col">首次公开与状态</th><th scope="col">成绩配置与证据</th></tr></thead>
+  <tbody>
+    <tr data-score="95.85"><td>DriveSTA-Scale</td><td>普通 E2E · JEPA 特征与学习评分器</td><td>95.85</td><td>2026-11 · 预印本</td><td>官方榜 95.8486，论文 95.55。Base 榜单 95.14。 <a href="https://arxiv.org/html/2611.27515">原始来源</a></td></tr>
+    <tr data-score="95.61"><td>DriveTTO</td><td>普通 E2E＋测试时搜索</td><td>95.61</td><td>2026-11 · 预印本</td><td>官方榜 95.6055，论文 95.54。同一工作另报 v2 92.30。 <a href="https://arxiv.org/html/2611.29205">原始来源</a></td></tr>
+    <tr data-score="95.57"><td>FPD-Drive-Pro</td><td>普通 E2E · 未来信息蒸馏</td><td>95.57</td><td>2026-10 · ICLR 2027 投稿</td><td>官方榜 95.565，论文 95.5。Base 榜单 94.88。特权信息用于训练教师。 <a href="https://arxiv.org/html/2610.13232">原始来源</a></td></tr>
+    <tr data-score="95.5"><td>TerraTransfer++</td><td>普通 E2E · 自博弈教师蒸馏</td><td>95.5</td><td>2026-10 · 预印本</td><td>相机学生推理。另报 NavHard 双阶段 59.4。 <a href="https://arxiv.org/html/2610.30319">原始来源</a></td></tr>
+    <tr data-score="95.37"><td>ST-JEPA</td><td>普通 E2E · 时序 JEPA 表征</td><td>95.37</td><td>2026-09 · ICLR 2027 投稿</td><td>官方榜 95.3731。投稿稿件另报 85k 训练版 94.85 和 v2 91.8。 <a href="https://openreview.net/forum?id=PcLf36bZTY">原始来源</a></td></tr>
+    <tr data-score="95.31"><td>DriveZero-Scale</td><td>普通 E2E · 仿真教师蒸馏</td><td>95.31</td><td>2026-09 · 预印本</td><td>官方榜条目 DriveZero 为 95.3087。论文 Scale 95.3、Base 94.8。 <a href="https://arxiv.org/html/2609.06055">原始来源</a></td></tr>
+    <tr data-score="95.3"><td>小米汽车世界模型 2.0</td><td>WAM · 因果世界模型＋动作规划器</td><td>95.3</td><td>2026-11 · 技术报告</td><td>表 11 的 Base＋因果世界模型为 95.3，Base 为 94.9。 <a href="https://arxiv.org/html/2611.01677">原始来源</a></td></tr>
+    <tr data-score="95.1"><td>TEA＋DrivoR</td><td>普通 E2E＋交通要素感知</td><td>95.1</td><td>2026-08 · ECCV 2026</td><td>加 SimScale 为 95.1，不加为 94.4。 <a href="https://arxiv.org/html/2608.18035">原始来源</a></td></tr>
+    <tr data-score="94.95"><td>iDriveVLA</td><td>VLA · 多候选与学习评估</td><td>94.95</td><td>2026-09 · 预印本</td><td>论文 94.95，官方榜 94.9499。 <a href="https://arxiv.org/html/2609.30818">原始来源</a></td></tr>
+    <tr data-score="94.9"><td>EvaDrive</td><td>普通 E2E · 多目标生成与选轨</td><td>94.9</td><td>2025-08 · 预印本</td><td>积极驾驶配置。保守配置 93.5。 <a href="https://arxiv.org/html/2508.09158">原始来源</a></td></tr>
+    <tr data-score="94.88"><td>TOAD＋DrivoR</td><td>普通 E2E＋测试时优化</td><td>94.88</td><td>2026-06 · 预印本</td><td>官方榜 94.8798，作者仓库约 94.9，论文表 2 为 94.7。 <a href="https://arxiv.org/html/2606.07170">原始来源</a></td></tr>
+    <tr data-score="94.85"><td>ChainFlow-VLA</td><td>VLA · 自回归生成与扩散精修</td><td>94.85</td><td>2026-05 · NeurIPS 2026</td><td>官方榜 94.8468。论文 12 步 94.85，默认 4 步 94.72。 <a href="https://arxiv.org/html/2605.23270">原始来源</a></td></tr>
+    <tr data-score="94.6"><td>AUGUstus</td><td>VLA · 统一视觉语言模型与流匹配</td><td>94.6</td><td>2026-10 · 预印本</td><td>三步去噪，单条轨迹，无独立评分器。一步版 94.0。 <a href="https://arxiv.org/html/2610.16985">原始来源</a></td></tr>
+    <tr data-score="94.6"><td>DrivoR</td><td>普通 E2E · 学习评分器</td><td>94.6</td><td>2026-01 · CVPR 2026</td><td>加 13.4 万 SimScale 场景，官方榜 94.5945。 <a href="https://arxiv.org/html/2601.05083">原始来源</a></td></tr>
+    <tr data-score="94.6"><td>Vault</td><td>普通 E2E · 一步生成与学习排序</td><td>94.6</td><td>2026-06 · ICLR 2027 投稿</td><td>论文报 1,024 候选配置。官方榜 94.5817。 <a href="https://arxiv.org/html/2606.06219">原始来源</a></td></tr>
+    <tr data-score="94.5"><td>CLOVER</td><td>普通 E2E · 闭环价值估计与排序</td><td>94.5</td><td>2026-05 · ICLR 2027 投稿</td><td>官方榜 94.4867，论文 v2 90.4。 <a href="https://arxiv.org/html/2605.15120">原始来源</a></td></tr>
+    <tr data-score="94.5"><td>ConDenseDrive</td><td>普通 E2E · 视觉表征蒸馏与稀疏 token</td><td>94.5</td><td>2026-10 · ICLR 2027 投稿</td><td>双帧配置。论文 v2 90.8。 <a href="https://arxiv.org/html/2610.16908">原始来源</a></td></tr>
+    <tr data-score="94.5"><td>QualiDrive</td><td>普通 E2E · 按质量逐步扩散精修</td><td>94.5</td><td>2026-10 · 预印本</td><td>论文同表 v2 92.74。 <a href="https://arxiv.org/html/2610.23885">原始来源</a></td></tr>
+    <tr data-score="94.4"><td>LoopDrive</td><td>普通 E2E · 循环 Transformer</td><td>94.4</td><td>2026-12 · 预印本</td><td>加 13.4 万 SimScale 场景为 94.4，加 6.5 万为 94.2。 <a href="https://arxiv.org/html/2612.06316">原始来源</a></td></tr>
+    <tr data-score="94.2"><td>RiSE-Drive</td><td>普通 E2E · 风险敏感的候选评分</td><td>94.2</td><td>2026-11 · 预印本</td><td>报告匹配 DrivoR 93.1 对照。 <a href="https://arxiv.org/html/2611.13790">原始来源</a></td></tr>
+    <tr data-score="94.1"><td>NTR</td><td>普通 E2E · 训练时重建场景 token</td><td>94.1</td><td>2026-05 · CoRL 2026</td><td>仅用标准 navtrain。论文 v2 90.9。 <a href="https://arxiv.org/html/2605.31116">原始来源</a></td></tr>
+    <tr data-score="94.1"><td>DriveVLA-M0-Scale</td><td>VLA · 检索与测试时适配</td><td>94.1</td><td>2026-08 · ACM MM 2026</td><td>SimScale 扩充检索库。Base 92.3。 <a href="https://arxiv.org/html/2608.10413v2">原始来源</a></td></tr>
+    <tr data-score="94.1"><td>ActWorld-JEPA</td><td>潜空间世界模型＋候选重排</td><td>94.1</td><td>2026-11 · 预印本</td><td>官方榜 94.0721。作者披露使用 navtest 聚合分数校准。 <a href="https://arxiv.org/html/2611.16579">原始来源</a></td></tr>
+  </tbody></table></div>
+  <details><summary>只有 v1 官方榜单分数的 11 个提交</summary>
+  <p>这些公开条目均为单次提交显示分数。没有足够公开证据确认其架构、发表状态及测试时输入。<a href="https://agc2024-p-e2e-driving-navtest.hf.space/">官方 v1 公开榜</a></p>
+  <div class="table"><table><thead><tr><th scope="col">榜单条目</th><th scope="col">PDMS</th></tr></thead><tbody>
+    <tr><td>Hyundai-Rotem</td><td>96.5609</td></tr>
+    <tr><td>EABOT.AI</td><td>96.3918</td></tr>
+    <tr><td>TOAD-MSR</td><td>96.0889</td></tr>
+    <tr><td>CooWAIM</td><td>96.0503</td></tr>
+    <tr><td>RoboTruck Inc.</td><td>95.5968</td></tr>
+    <tr><td>Bosch/CR-RIX3-AP</td><td>95.4762</td></tr>
+    <tr><td>minfishmovemountain</td><td>95.3688</td></tr>
+    <tr><td>GRAD</td><td>95.0215</td></tr>
+    <tr><td>AMC-Drive</td><td>94.9190</td></tr>
+    <tr><td>yinbuaa</td><td>94.2075</td></tr>
+    <tr><td>Lead2026</td><td>94.1726</td></tr>
+  </tbody></table></div></details>
+  <details><summary>特权输入、评测器选优与协议待确认的 v1 分数</summary>
+  <p>TerraTransfer++ 的特权教师 95.9、DriveZero 的特权教师 DriveRL 95.8、RRDrive 的真值风险占据版 95.06。RRDrive 纯传感器预测风险版为 94.00。评测器事后选优上限还包括 Vault 99.3、同一报告前节所列 DriveSuprim 98.7、TransDiffuser 94.85、Curious-VLA 94.8、DriveFine 94.2。Bassole 等的 HybridDriveVLA 报 94.89（Safety）和 94.62（Optimal），完整切分及评分器待核实。<a href="https://arxiv.org/html/2610.30319">特权教师</a> · <a href="https://arxiv.org/html/2609.21486">RRDrive</a> · <a href="https://arxiv.org/html/2606.06219">Vault</a> · <a href="#navsim-threshold">同行评审结果与选轨</a> · <a href="#hybriddrivevla">HybridDriveVLA</a></p>
+  </details>
+  <h3>v2 修正版单阶段 ePDMS &gt; 92</h3>
+  <div class="table"><table id="navsim-public-epdms" class="threshold-table">
+  <thead><tr><th scope="col">工作</th><th scope="col">架构</th><th scope="col">ePDMS</th><th scope="col">首次公开与状态</th><th scope="col">成绩配置与证据</th></tr></thead>
+  <tbody>
+    <tr data-score="93.57"><td>WorldGPT</td><td>WAM · 跨本体世界动作模型</td><td>93.57</td><td>2026-11 · 小鹏项目报告</td><td>复用上一帧计划。不复用为 92.57。官网明确标注修正版 navtest。 <a href="https://worldgpt-1.github.io/#benchmarks">原始来源</a></td></tr>
+    <tr data-score="93.3"><td>NegWAM</td><td>WAM · 视频动作联合模型＋难负例后训练</td><td>93.3</td><td>2026-11 · 预印本</td><td>论文明确采用官方 v2.2。表中 Human 97.9 与常见修正版 94.5 有差异。 <a href="https://arxiv.org/html/2611.08111">原始来源</a></td></tr>
+    <tr data-score="93.0"><td>World4Scorer</td><td>世界模型评分器＋DrivoR 候选生成</td><td>93.0</td><td>2026-09 · 预印本</td><td>按上一帧计划做惯性重排。逐帧独立选轨为 91.4。 <a href="https://arxiv.org/html/2609.36438">原始来源</a></td></tr>
+    <tr data-score="92.9"><td>BeyondDrive（WAM 移植版）</td><td>WAM · 迁移难负例训练</td><td>92.9</td><td>2026-11 · 预印本复测</td><td>NegWAM 作者将 ECCV 2026 方法移植到自己的 WAM。ECCV 原版为 90.1。 <a href="https://arxiv.org/html/2611.08111">原始来源</a></td></tr>
+    <tr data-score="92.74"><td>QualiDrive</td><td>普通 E2E · 质量轴扩散＋学习选轨</td><td>92.74</td><td>2026-10 · 预印本</td><td>实际选中的轨迹。论文的候选 oracle 分另为 98.57。 <a href="https://arxiv.org/html/2610.23885">原始来源</a></td></tr>
+    <tr data-score="92.5"><td>MORE</td><td>WAM · 运动寄存器预测未来</td><td>92.5</td><td>2026-10 · 预印本</td><td>论文使用修正人类行为过滤的官方评分器。 <a href="https://arxiv.org/html/2610.14871">原始来源</a></td></tr>
+    <tr data-score="92.30"><td>DriveTTO</td><td>普通 E2E＋测试时搜索</td><td>92.30</td><td>2026-11 · 预印本</td><td>v2 专用配置。作者在已检查样本组上选择末端保持修正规则。 <a href="https://arxiv.org/html/2611.29205">原始来源</a></td></tr>
+    <tr data-score="92.3"><td>ViRA-Diffusion</td><td>普通 E2E · DINOv3 表征对齐与扩散规划</td><td>92.3</td><td>2026-10 · 预印本</td><td>附录明确 12,146 场景、单阶段及人类参照过滤。 <a href="https://arxiv.org/html/2610.09695">原始来源</a></td></tr>
+    <tr data-score="92.27"><td>DrivoR＋惯性重排</td><td>普通 E2E＋上一帧计划重排</td><td>92.27</td><td>2026-09 · 预印本复测</td><td>World4Scorer 附录固定 DrivoR 权重与候选，改选轨后从 90.66 到 92.27。 <a href="https://arxiv.org/html/2609.36438">原始来源</a></td></tr>
+    <tr data-score="92.2"><td>DriveWAM</td><td>WAM · 视频动作联合生成与 VLM 引导</td><td>92.2</td><td>2026-11 · 预印本报分</td><td>数值出自 NegWAM 对比表。DriveWAM 模型本身已获 NeurIPS 2026 接收。 <a href="https://arxiv.org/html/2611.08111">原始来源</a></td></tr>
+    <tr data-score="92.1"><td>CodeWAM</td><td>WAM · 预测候选后果并进行局部搜索</td><td>92.1</td><td>2026-11 · 预印本</td><td>跨帧传递选中的计划。论文报告 navtest，评分提交版本未标明。 <a href="https://arxiv.org/html/2611.32483">原始来源</a></td></tr>
+  </tbody></table></div>
+  <p>修正版人类记录轨迹为 94.5。研究表中的分数来自作者或公开复测，WorldGPT 与 World4Scorer 的最高配置都读取上一帧计划。<a href="https://arxiv.org/html/2608.03084">人类参照</a> · <a href="https://worldgpt-1.github.io/content.js">WorldGPT 项目原始表数据</a> · <a href="https://arxiv.org/html/2609.36438">World4Scorer</a></p>
+</section>
+<section id="navhard">
+  <h2>NavHard</h2>
+  <p class="meta">NAVSIM v2 公开 navhard_two_stage。按最终双阶段 ePDMS 排序。</p>
+  <div class="table"><table>
+  <thead><tr><th scope="col">名次</th><th scope="col">模型</th><th scope="col">ePDMS</th><th scope="col">公开证据与配置</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>C2R</td><td>49.6</td><td>NeurIPS 2026，最高分配置含推理时外部轨迹评分器。<a href="https://neurips.cc/virtual/2026/poster/154559">会议摘要</a> · <a href="https://openreview.net/forum?id=ChIexaZeP5">公开评审记录</a></td></tr>
+  <tr><td>2</td><td>DriveVLA-M0-Base</td><td>47.0</td><td>ACM MM 2026，使用检索与测试时适配。<a href="https://arxiv.org/html/2608.10413v2">会议稿表 2</a></td></tr>
+  <tr><td>3</td><td>WAM-Flow</td><td>31.85</td><td>CVPR 2026 模型，GWMDriveVLA 公开复测。同表中 NoRD-RL 为 27.40，ReCogDrive-2B-RL 为 27.34。<a href="https://openaccess.thecvf.com/content/CVPR2026/html/Xu_WAM-Flow_Parallel_Coarse-to-Fine_Motion_Planning_via_Discrete_Flow_Matching_for_CVPR_2026_paper.html">会议论文</a> · <a href="https://arxiv.org/html/2611.40897">复测附录</a></td></tr>
+  </tbody></table></div>
+  <details><summary>阶段分与挑战赛</summary>
+  <p>DriveFine 表 3 报两个阶段的汇总分 74.4 / 41.0。最终 ePDMS 按每个场景的输出计算后再汇总，无法直接用这两个平均数还原。DiffVLA 报 45.007，来自 Autonomous Grand Challenge 的私有测试。<a href="https://arxiv.org/html/2602.14577">DriveFine 表 3</a> · <a href="https://arxiv.org/abs/2505.19381">DiffVLA 技术报告</a> · <a href="https://huggingface.co/spaces/AGC2025/e2e-driving-navhard">公开 NavHard 榜</a></p>
+  </details>
+</section>
+<section id="hugsim">
+  <h2>HUGSIM 航向修正版</h2>
+  <p>工作区已有经过完整闭环验收的 436 场景航向修正版。公开证据仍不足以组成同一协议下的顶会 VLA 前三。</p>
+  <p>工作区使用 <code>corrected_heading_v1</code>，将 iLQR 跟踪航向改为 <code>atan2(横向位移, 前向位移)</code>。场景来自小写 <code>/mnt/data/hugsim/scenarios/compatible</code>，共 436 个配置、81 个用于评测的重建场景。汇总用 436 场景等权的官方 HD-Score，仿真步长 0.25 秒。<a href="../../../ReCogDrive/1104-hugsim_core_workflow_evaluation/frozen_code/r006/hg_controller_diagnosis.py">冻结控制器</a> · <a href="../../../Alpamayo/1121-first-baselines/PLAN.md">本地协议</a> · <a href="https://github.com/hyzhou404/HUGSIM/pull/57">上游 PR #57</a></p>
+  <p>yehr 师兄的 DriveExpert 保存了数据准备与迁移记录。评测读取团队公共盘的小写数据树。本次逐个核对了 436 个 YAML 的场景 ID 和 SHA-256，全部与 ReCogDrive 冻结清单一致。<a href="../../../../yehr_workspace/DriveExpert/20261104-hugsim-data-preparation/MIGRATION_ACCEPTANCE.json">师兄迁移记录</a> · <a href="../../../../data/hugsim/README.txt">公共数据说明</a> · <a href="../../../ReCogDrive/1104-hugsim_core_workflow_evaluation/resources/PREPARED_POPULATION.json">冻结清单</a></p>
+  <div class="table"><table>
+  <thead><tr><th scope="col">配置</th><th scope="col">种子或噪声</th><th scope="col">HD-Score ×100</th><th scope="col">工作区记录</th></tr></thead>
+  <tbody>
+  <tr><td>Alpamayo 2 Edge 单候选</td><td>3 种子</td><td>46.07</td><td>原始权重主基线。六候选对照为 46.41。<a href="../../../Alpamayo/1121-first-baselines/work/hugsim/summary.json">同批汇总</a></td></tr>
+  <tr><td>Alpamayo 1.5-10B 单候选</td><td>3 种子</td><td>42.20</td><td>原始权重主基线。<a href="../../../Alpamayo/1121-first-baselines/work/hugsim/summary.json">同批汇总</a></td></tr>
+  <tr><td>Alpamayo 2 Edge 后训练第 2 组 E4</td><td>3 种子</td><td>48.60</td><td>第 4 组 E4 为 41.26。使用同一航向公式，任务也补了 IDM 末点异常的处理。<a href="../../../Alpamayo/1127-batch4-edge-navsim-posttraining/selection/early_test/results/summary.json">第 4 批逐种子汇总</a> · <a href="../../../Alpamayo/1127-batch4-edge-navsim-posttraining/PLAN.md">运行记录</a></td></tr>
+  <tr><td>Qwen-Drive IL / RL</td><td>各 3 种子</td><td>38.38 / 36.39</td><td>SDK 2.0 正式回合。按报告展示的逐种子分数计算均值，两种权重均为推理单候选。<a href="../../../Qwen-Drive/doc/work-output/1126-batch1-baseline/index.html#results">逐种子结果</a></td></tr>
+  <tr><td>ReCogDrive IL Base</td><td>S0–S4</td><td>16.81</td><td>同实验 IL/v2 K10 修复为 23.46。<a href="../../../ReCogDrive/1104-hugsim_core_workflow_evaluation/CURRENT_HANDOFF.md">独立评价</a></td></tr>
+  <tr><td>ReCogDrive RL Base</td><td>S0–S4</td><td>15.01</td><td>同实验 RL/v1.1 K8 修复为 19.06。<a href="../../../ReCogDrive/1104-hugsim_core_workflow_evaluation/CURRENT_HANDOFF.md">独立评价</a></td></tr>
+  </tbody></table></div>
+  <details><summary>公开成绩与航向修正的核查</summary>
+  <p>WA-JEPA 论文附录 A 使用修正坐标顺序的 <code>ead17f2</code> 和相同规模的 436 场景。按 436 场景等权读表 5，WA-JEPA 为 <strong>44.64</strong>，其复测的 DrivoR 为 <strong>31.94</strong>。主表的 44.62 和 32.52 来自另一种加权。两者为视觉世界动作模型或视觉规划器，可作为外部协议参照。DrivoR 的 CVPR 论文成绩来自 345 场景。<a href="https://arxiv.org/html/2608.20974#A1">WA-JEPA 附录 A</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Kirby_Driving_on_Registers_CVPR_2026_paper.html">DrivoR 会议论文</a></p>
+  <p>DriveWLA 报告 <strong>41.47</strong>，明确复用 WA-JEPA 的修正控制器和主表聚合，公开状态为预印本。LaWanle 使用航向修正和额外的求解器调整，表 S1 报 Alpamayo 1.5 为 <strong>32.9</strong>，其相机和模型接入按该论文配置。<a href="https://arxiv.org/html/2610.17903v1">DriveWLA 表 3 与附录</a> · <a href="https://arxiv.org/html/2611.32650">LaWanle 附录 B</a></p>
+  <p>以下两项保留为公开复测记录，原表未明确指明使用工作区所需的航向修正与评测实现。</p>
+  <div class="table"><table>
+  <thead><tr><th scope="col">场景</th><th scope="col">模型</th><th scope="col">HD-Score</th><th scope="col">公开证据</th></tr></thead>
+  <tbody>
+  <tr><td>436</td><td>DriveVLA-W0</td><td>31.11 / 100</td><td>ICLR 2026 模型，来自 ReWAM 作者公开的零样本复测表 R8。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0d70423f59c5fdd24f0dd3fa52e34623-Abstract-Conference.html">模型论文</a> · <a href="https://openreview.net/forum?id=w6gaVpbL1f&amp;noteId=EGR6MlB4QG">复测原记录</a></td></tr>
+  <tr><td>436</td><td>AutoVLA</td><td>28.0 / 100</td><td>NeurIPS 2025 模型，Lao Siji 复测表 III 原报 0.280。<a href="https://arxiv.org/html/2611.19922#S4">复测论文</a></td></tr>
+  </tbody></table></div>
+  <p>ECCV 2026 ExploreVLA 的附表 8 报 KITTI-360 10.5、Waymo 36.0、nuScenes 51.7、PandaSet 82.1，以上统一为 0–100。附表给出的是各域成绩。<a href="https://arxiv.org/html/2604.02714">论文附表 8</a> · <a href="https://link.springer.com/chapter/10.1007/978-3-032-37261-1_16">ECCV 会议录</a></p>
+  </details>
+</section>
+<section id="navsafe">
+  <h2>NavSafe-∞</h2>
+  <p class="meta">截至 2026-12-05 的官方榜 v0.2.0，280 个场景、3 个种子。DS 为排序指标，± 为样本标准差。</p>
+  <div class="table"><table>
+  <thead><tr><th scope="col">名次</th><th scope="col">模型</th><th scope="col">DS</th><th scope="col">会议与成功率</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>ChainFlow-VLA</td><td>69.98 ± 0.99</td><td>NeurIPS 2026，SR 56.79%。</td></tr>
+  <tr><td>2</td><td>ReCogDrive-2B-RL</td><td>52.23 ± 1.14</td><td>ICLR 2026，SR 30.48%。</td></tr>
+  <tr><td>3</td><td>AutoVLA</td><td>50.13 ± 0.27</td><td>NeurIPS 2025，SR 31.07%。</td></tr>
+  </tbody></table></div>
+  <p>按模型家族计，ReCogDrive-2B-IL 的 49.77 ± 0.76 是同一模型家族的另一训练配置。榜单按 DS 与 SR 可分别排序。<a href="https://navsafe-vail.github.io/#leaderboard">官方榜单</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ff7bf6014f7826da531aa50f4538ee19-Paper-Conference.pdf">ReCogDrive 会议论文</a></p>
+</section>
+<section id="hugsim-threshold">
+  <h2>HUGSIM · HD-Score &gt; 0.40</h2>
+  <p>截至 2026-12-05，公开资料中 <strong>WA-JEPA 0.4464</strong> 明确按 436 场景等权、航向修正、native HD-Score 报告。<strong>DriveWLA 0.4147</strong> 沿用修正，但复用 WA-JEPA 主表的聚合。WorldGPT 作者注明 DrivoR 修正版，场景集为 345。其余条目按原工作标注评测设置。0–100 的原表数值已换算为 0–1。</p>
+  <p class="meta">首发采用可核实的 arXiv v1 或项目发布日期。仅能核实预印本、技术发布或同行评审投稿的条目已标注当前公开状态。PDMS 指 NAVSIM v1 navtest，ePDMS 指 NAVSIM v2 navtest，NavHard 指其双阶段 ePDMS。一个工作的模型变体共用一行，论文采用不同评测配置时随分数注明。</p>
+  <div class="table"><table id="hugsim-over-threshold" class="threshold-table">
+  <thead><tr><th scope="col">工作</th><th scope="col">架构</th><th scope="col">HD-Score</th><th scope="col">首发与接收</th><th scope="col">HUGSIM 口径</th><th scope="col">同一工作报告的其他成绩</th></tr></thead>
+  <tbody>
+  <tr data-score="0.4464"><td>WA-JEPA</td><td>WAM · 动作条件潜空间预测</td><td>0.4464</td><td>2026-08-21<br>预印本</td><td>436 场景等权，ead17f2 航向修正。主表另报 0.4462。</td><td>PDMS 91.8，ePDMS 91.7 <span class="row-sources"><a href="https://arxiv.org/html/2608.20974#A1">来源</a></span></td></tr>
+  <tr data-score="0.4147"><td>DriveWLA</td><td>VLA＋WAM · 语言、世界、动作三专家</td><td>0.4147</td><td>2026-10-13<br>预印本</td><td>436 场景，复用 WA-JEPA 航向修正，沿用其主表聚合。</td><td>PDMS 92.3，ePDMS 90.1 <span class="row-sources"><a href="https://arxiv.org/html/2610.17903v1">来源</a></span></td></tr>
+  <tr data-score="0.536 / 0.522"><td>Argus / Argus+</td><td>普通 E2E · 自博弈教师蒸馏到相机策略</td><td>0.536 / 0.522</td><td>2026-11-27<br>预印本</td><td>436 场景，4 Hz，native。Argus 另报 345 场景 0.541、436 场景 10 Hz 0.670。</td><td>NavSafe-∞ DS 78.70 / 78.90。AlpaSim PAI 84.2 / 87.3，nuPlan 95.9 / 96.1 <span class="row-sources"><a href="https://arxiv.org/html/2611.37876">来源</a></span></td></tr>
+  <tr data-score="0.528"><td>TerraTransfer++</td><td>普通 E2E · 规则奖励自博弈蒸馏</td><td>0.528</td><td>2026-10-21<br>预印本</td><td>436 场景，10 Hz。动作策略用代用减速轨迹做 native 评分，并使用 HUGSIM 渲染画面做适配。另报 realized 0.548、345 场景 native 0.518。</td><td>同论文轨迹策略 PDMS 95.5，NavHard 59.4 <span class="row-sources"><a href="https://arxiv.org/html/2610.30319">来源 1</a> · <a href="https://terra-applied.github.io/TerraTransferPlusPlus/">来源 2</a></span></td></tr>
+  <tr data-score="0.506"><td>WorldGPT</td><td>WAM＋VLA · 未来视频、语言推理与动作</td><td>0.506</td><td>2026-11-24<br>厂商发布</td><td>345 场景等权，作者注明 DrivoR corrected evaluator。</td><td>ePDMS 93.57（含上帧轨迹）/ 92.57（单帧），NavHard 64.90（本地评测） <span class="row-sources"><a href="https://worldgpt-1.github.io/#benchmarks">来源 1</a> · <a href="https://worldgpt-1.github.io/content.js">来源 2</a> · <a href="https://www.xiaopeng.com/tech_research/5624.html">来源 3</a></span></td></tr>
+  <tr data-score="0.467"><td>DriveSTA-Scale S2</td><td>普通 E2E · 带评分的候选轨迹监督与精修</td><td>0.467</td><td>2026-11-20<br>预印本</td><td>345 场景等权。DriveSTA S2 和 Scale S1 各报 0.440。</td><td>PDMS 95.6（Scale S2），ePDMS 91.3、NavHard 56.1（Scale S1） <span class="row-sources"><a href="https://arxiv.org/html/2611.27515">来源</a></span></td></tr>
+  <tr data-score="0.466"><td>DriveZero-Scale</td><td>普通 E2E · 自博弈车辆策略蒸馏</td><td>0.466</td><td>2026-09-05<br>预印本</td><td>345 场景等权。基础 DriveZero 同口径 0.394。</td><td>PDMS 95.3，NavHard 57.1 <span class="row-sources"><a href="https://arxiv.org/html/2609.06055">来源</a></span></td></tr>
+  <tr data-score="0.460"><td>Lao Siji</td><td>普通 E2E · openpilot 闭环后训练</td><td>0.460</td><td>2026-11-15<br>预印本</td><td>436 场景名义规模，配对统计用了 433 个共同场景。</td><td>PDMS 88.5，ePDMS 88.7，AlpaSim PAI 本地 0.907/1，Odyssey 非反应式 49.4 <span class="row-sources"><a href="https://arxiv.org/html/2611.19922#S4">来源</a></span></td></tr>
+  <tr data-score="0.457"><td>TransFuser-K1 系列（py123d_garage）</td><td>普通 E2E · Latent TransFuser</td><td>0.457</td><td>2026-11-02<br>技术发布</td><td>Lao Siji 在 436 场景复测的 py123d_garage 条目。作者自身 345 场景为 0.385。</td><td>K1 作者报告 PDMS 87.9、NavHard 34.9、NavSafe-∞ DS 72.1。Lao Siji 复测条目 PDMS / ePDMS 均为 88.6。 <span class="row-sources"><a href="https://arxiv.org/html/2611.19922#S4">来源 1</a> · <a href="https://kesai.eu/blog/2026-11-02-py123d-garage/">来源 2</a></span></td></tr>
+  <tr data-score="0.451"><td>FPD-Drive</td><td>普通 E2E · 用未来信息教师蒸馏视觉学生</td><td>0.451</td><td>2026-10-09<br>预印本</td><td>345 场景，作者初步零样本实验，RC 55.3%。</td><td>PDMS 94.9，NavHard 55.9。同工作 Pro 版另报 95.5 / 58.1。 <span class="row-sources"><a href="https://arxiv.org/html/2610.13232">来源</a></span></td></tr>
+  <tr data-score="0.441"><td>DriveEL</td><td>VLA · Qwen3.5-2B 自回归输出动作 token</td><td>0.441</td><td>2026-12-01<br>预印本</td><td>436 场景零样本，论文未交代可核对的航向修正提交。</td><td>ePDMS 90.6，HUGSIM RC 53.9%，Senna-2 FDE 0.552 m <span class="row-sources"><a href="https://arxiv.org/html/2612.01252">来源</a></span></td></tr>
+  <tr data-score="0.432"><td>DrivoR ＋ GAC</td><td>其他 · 视觉 E2E 规划器＋推理时 VLM 轨迹批评</td><td>0.432</td><td>2026-11-20<br>预印本</td><td>345 场景，RC 55.0%。同论文 iDriveVLA＋GAC 在 HUGSIM-160 得 0.4092。</td><td>NAVSIM v1 的 DrivoR 失败子集，PDMS 从 0.00 到 40.36。 <span class="row-sources"><a href="https://arxiv.org/html/2611.27804">来源</a></span></td></tr>
+  <tr data-score="0.4308"><td>AMC-Drive</td><td>普通 E2E · 训练时用冻结 AC-JEPA 约束候选轨迹的多样性</td><td>0.4308</td><td>2026-09-30（arXiv v1 标注）<br>预印本</td><td>作者附录标明本地 422 场景，对照 WA-JEPA 用 436。</td><td>PDMS 93.9，ePDMS 89.2，HUGSIM RC 53.12% <span class="row-sources"><a href="https://arxiv.org/html/2611.37974">来源</a></span></td></tr>
+  <tr data-score="0.425 / 0.404"><td>Pisco / Pisco Sour（TransFuser）</td><td>普通 E2E · RL 教师蒸馏，Sour 加人类示范</td><td>0.425 / 0.404</td><td>2026-11-27<br>预印本</td><td>345 场景，RC 58.6% / 53.4%。</td><td>Odyssey 非反应式 59.8 / 59.6，反应式 58.2 / 64.1。FlashDrive 版 Sour 在 AlpaSim 为 5.6 km/infraction。 <span class="row-sources"><a href="https://arxiv.org/html/2611.37909">来源</a></span></td></tr>
+  <tr data-score="0.4246"><td>ReWAM</td><td>WAM · 世界表征与动作交互</td><td>0.4246</td><td>2026-11-19（HUGSIM 补报）<br>ICLR 2027 投稿，接收未核实</td><td>作者答辩表 R8，436 场景。</td><td>PDMS 91.6，ePDMS 91.7，HUGSIM RC 55.07% <span class="row-sources"><a href="https://openreview.net/forum?id=w6gaVpbL1f&amp;noteId=EGR6MlB4QG">来源 1</a> · <a href="https://acceptodds.com/papers/iclr2027-23036">来源 2</a></span></td></tr>
+  <tr data-score="0.418 / 0.410"><td>Old-School Planners</td><td>其他 · UniAD 感知＋传统搜索及轨迹优化</td><td>0.418 / 0.410</td><td>2026-11-18<br>预印本</td><td>436 场景，四难度等权。分别为 Hybrid A*＋优化及 RRT*＋优化。</td><td>同论文另一个 Frenet lattice 配置在 nuScenes 开环 L2 0.735 m。 <span class="row-sources"><a href="https://arxiv.org/html/2611.25138">来源</a></span></td></tr>
+  <tr data-score="0.417"><td>Adversa-Plan</td><td>其他 · 事故记忆、潜空间风险预测与 DiT 规划</td><td>0.417</td><td>2026-12-02<br>预印本</td><td>436 场景，单前视相机，零样本。</td><td>ePDMS 90.8，NavHard 39.1，HUGSIM RC 56.6% <span class="row-sources"><a href="https://arxiv.org/html/2612.03231">来源</a></span></td></tr>
+  <tr data-score="0.401"><td>DriveTTO</td><td>其他 · 基于 E2E 生成器和打分器的推理时搜索</td><td>0.401</td><td>2026-11-22<br>预印本</td><td>345 场景等权，使用观测到的导航指令。</td><td>PDMS 95.54，ePDMS 92.30，NavHard 57.10（各自优化配置） <span class="row-sources"><a href="https://arxiv.org/html/2611.29205">来源</a></span></td></tr>
+  </tbody></table></div>
+  <details><summary>436 场景、10 Hz 的外部复测及其他口径</summary>
+  <p>下表来自 Argus 表 16 的 native HD-Score。不同频率会改变闭环执行轨迹。也可在表 15 核对 4 Hz 同组结果。<a href="https://arxiv.org/html/2611.37876">Argus 表 15–16</a></p>
+  <div class="table"><table id="hugsim-retests" class="threshold-table">
+  <thead><tr><th scope="col">工作</th><th scope="col">架构</th><th scope="col">HD-Score</th><th scope="col">首发与接收</th><th scope="col">复测口径</th><th scope="col">同一工作报告的其他成绩</th></tr></thead>
+  <tbody>
+  <tr data-score="0.480"><td>DrivoR ＋ ECO</td><td>其他 · E2E 规划器＋闭环优化</td><td>0.480</td><td>2026-09-25（ECO）<br>ECO 预印本</td><td>Argus 表 16 复现 ECO；同套 4 Hz native 为 0.329。</td><td>ECO 原文 VaVAM＋ECO 的 HUGSIM 官方挑战 HD-Score 0.310（不同组合）。 <span class="row-sources"><a href="https://arxiv.org/html/2609.31383">来源 1</a> · <a href="https://arxiv.org/html/2611.37876">来源 2</a></span></td></tr>
+  <tr data-score="0.476"><td>DrivoR ＋ TOAD</td><td>其他 · 学习评分器＋测试时 CEM</td><td>0.476</td><td>2026-06-05（TOAD）<br>预印本</td><td>Argus 表 16；同套 4 Hz native 为 0.361。</td><td>PDMS 94.7、NavHard 56.3（DrivoR＋SimScale 配置）。 <span class="row-sources"><a href="https://arxiv.org/html/2606.07170">来源 1</a> · <a href="https://arxiv.org/html/2611.37876">来源 2</a></span></td></tr>
+  <tr data-score="0.469"><td>ZTRS</td><td>普通 E2E · 规则奖励学习视觉轨迹评分</td><td>0.469</td><td>2025-10-28<br>ECCV 2026</td><td>Argus 表 16；同套 4 Hz native 为 0.349。</td><td>NavHard 45.5（V2-99）。 <span class="row-sources"><a href="https://link.springer.com/book/10.1007/978-3-032-37132-4">来源 1</a> · <a href="https://arxiv.org/html/2510.24108v2">来源 2</a> · <a href="https://arxiv.org/html/2611.37876">来源 3</a></span></td></tr>
+  <tr data-score="0.461 / 0.427"><td>GTRS-Dense / GTRS-Aug</td><td>普通 E2E · 稠密轨迹库评分与传感器增强</td><td>0.461 / 0.427</td><td>2025-06-07<br>CVPR 2025 AGC 挑战报告</td><td>Argus 表 16；同套 4 Hz native 0.344 / 0.289。</td><td>论文 V2-99 在 NavHard 报 41.7 / 42.1。 <span class="row-sources"><a href="https://arxiv.org/html/2506.06664">来源 1</a> · <a href="https://arxiv.org/html/2611.37876">来源 2</a> · <a href="https://github.com/NVlabs/GTRS">挑战记录</a></span></td></tr>
+  <tr data-score="0.460"><td>LEAD-LTFv6</td><td>普通 E2E · Latent TransFuser</td><td>0.460</td><td>2025-12-23<br>CVPR 2026</td><td>Argus 表 16；同套 4 Hz native 为 0.349。</td><td>LEAD 论文另报 CARLA Longest6 v2 等结果。 <span class="row-sources"><a href="https://arxiv.org/abs/2512.20563">来源 1</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Nguyen_LEAD_Minimizing_Learner-Expert_Asymmetry_in_End-to-End_Driving_CVPR_2026_paper.pdf">来源 2</a> · <a href="https://arxiv.org/html/2611.37876">来源 3</a></span></td></tr>
+  <tr data-score="0.459"><td>DrivoR</td><td>普通 E2E · reg tokens 生成并评分轨迹</td><td>0.459</td><td>2026-01-08<br>CVPR 2026</td><td>Argus 表 16；同套 4 Hz native 0.335；原论文 345 场景 0.357。</td><td>PDMS 93.7（trainval），NavHard 48.3（基础），NavSafe-∞ DS 63.14。 <span class="row-sources"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Kirby_Driving_on_Registers_CVPR_2026_paper.html">来源 1</a> · <a href="https://arxiv.org/html/2611.37876">来源 2</a></span></td></tr>
+  </tbody></table></div>
+  <p>Old-School Planners 将 DriveZero 的公开难度分数改为四难度等权，得到 0.426。其作者原报 345 场景等权为 0.394。Lao Siji 同表还复测 WA-JEPA 得 0.461。Argus 的 privileged Argus-Raster 变体分别得 0.545（4 Hz）与 0.691（10 Hz）。<a href="https://arxiv.org/html/2611.25138">四难度复算</a> · <a href="https://arxiv.org/html/2611.19922#S4">Lao Siji 表 III</a> · <a href="https://arxiv.org/html/2611.37876">Argus 表 15–16</a></p>
+  <p>报告另记录诊断性小子集和 realized HD-Score。RiskStage＋UniAD 用合成数据后训练普通 E2E 策略，2026-11-28 预印本，表 S13 在 10 个 HUGSIM 场景报 HD-Score 0.413、RC 0.575。TerraTransfer 的 88 场景 realized HD-Score 为 0.490。<a href="https://arxiv.org/html/2611.38776">RiskStage 表 S13</a> · <a href="https://arxiv.org/html/2611.37876">Argus 表 17</a></p>
+  </details>
+</section>
+<section id="navsafe-threshold">
+  <h2>NavSafe-∞ · DS &gt; 60</h2>
+  <p>官方榜 v0.2.0，280 场景，用种子 0、1、2，榜上 ± 为样本标准差。DS 为驾驶分，SR 为成功率。作者报告随行标注，其中 Argus+ 也由官网以自报成绩展示。榜上其余学习策略最高为 SimWAM 的 58.39。Human Driver Reference 100.00 与 PDM-Closed 是官方参照。<a href="https://navsafe-vail.github.io/#leaderboard">官方榜单</a></p>
+  <div class="table"><table id="navsafe-over-threshold" class="threshold-table">
+  <thead><tr><th scope="col">工作</th><th scope="col">架构</th><th scope="col">DS</th><th scope="col">首发与接收</th><th scope="col">SR 与分数来源</th><th scope="col">同一工作报告的其他成绩</th></tr></thead>
+  <tbody>
+  <tr data-score="78.90 / 78.70"><td>Argus+ / Argus</td><td>普通 E2E · 自博弈视觉蒸馏</td><td>78.90 / 78.70</td><td>2026-11-27<br>预印本</td><td>72.90% / 72.90% · 作者自报；榜单收录 Argus+。</td><td>HUGSIM 0.522 / 0.536（4 Hz），AlpaSim PAI 87.3 / 84.2 <span class="row-sources"><a href="https://arxiv.org/html/2611.37876">来源 1</a> · <a href="https://navsafe-vail.github.io/#leaderboard">来源 2</a></span></td></tr>
+  <tr data-score="77.70 / 74.80 / 70.90"><td>AutoAgent0</td><td>其他 · 运行时 VLM 感知与规则护栏＋E2E 底座</td><td>77.70 / 74.80 / 70.90</td><td>2026-10-13<br>预印本</td><td>63.6% / 60.5% / 52.3% · 作者报告，依次为 SparseDriveV2 / LTF / DiffusionDrive 底座。</td><td>Fail2Drive DS 88.7、SR 90.3%（BridgeDrive 底座）。 <span class="row-sources"><a href="https://arxiv.org/html/2610.18866">来源</a></span></td></tr>
+  <tr data-score="74.25 ± 0.07"><td>GTRS-Dense-V2-99（SimScale）</td><td>普通 E2E · 以仿真扰动和伪专家数据再训练 GTRS</td><td>74.25 ± 0.07</td><td>2025-11-28<br>CVPR 2026 Oral</td><td>64.29% · 官方榜实测</td><td>SimScale 论文 V2-99 在 NavHard 报 48.0（reward）/ 50.9（多专家集成）。 <span class="row-sources"><a href="https://navsafe-vail.github.io/#leaderboard">来源 1</a> · <a href="https://arxiv.org/html/2511.23369">来源 2</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Tian_SimScale_Learning_to_Drive_via_Real-World_Simulation_at_Scale_CVPR_2026_paper.html">来源 3</a></span></td></tr>
+  <tr data-score="72.1 ± 1.1"><td>TransFuser-K1</td><td>普通 E2E · Latent TransFuser</td><td>72.1 ± 1.1</td><td>2026-11-02<br>技术发布</td><td>54.0% ± 2.4 · 作者报告，2 Hz 且无路线指令。1 个场景因渲染失败未计入。</td><td>PDMS 87.9，NavHard 34.9，AlpaSim PAI 78.4 / nuPlan 90.3 <span class="row-sources"><a href="https://kesai.eu/blog/2026-11-02-py123d-garage/">来源</a></span></td></tr>
+  <tr data-score="71.92 ± 1.18"><td>GaussPilot</td><td>WAM 式 · 3D Gaussian 未来状态给轨迹评分</td><td>71.92 ± 1.18</td><td>2026-12-03<br>预印本</td><td>57.71% ± 1.79 · 作者报告，三种子。</td><td>PDMS 93.9，ePDMS 91.3 <span class="row-sources"><a href="https://arxiv.org/html/2612.05215">来源</a></span></td></tr>
+  <tr data-score="69.98 ± 0.99"><td>ChainFlow-VLA</td><td>VLA · VLM 语义条件＋DiT 轨迹精修</td><td>69.98 ± 0.99</td><td>2026-05-22<br>NeurIPS 2026</td><td>56.79% · 官方榜实测</td><td>PDMS 94.8（trainval）/ 93.6（navtrain）。 <span class="row-sources"><a href="https://navsafe-vail.github.io/#leaderboard">来源 1</a> · <a href="https://arxiv.org/html/2605.23270">来源 2</a> · <a href="https://neurips.cc/virtual/2026/poster/149929">来源 3</a></span></td></tr>
+  <tr data-score="64.54 ± 0.14"><td>SparseDriveV2</td><td>普通 E2E · 路径与速度候选分解评分</td><td>64.54 ± 0.14</td><td>2026-03-31<br>ECCV 2026</td><td>51.79% · 官方榜实测</td><td>PDMS 92.0，ePDMS 90.1，Bench2Drive DS 89.15 / SR 70%。 <span class="row-sources"><a href="https://navsafe-vail.github.io/#leaderboard">来源 1</a> · <a href="https://arxiv.org/html/2603.29163">来源 2</a> · <a href="https://link.springer.com/book/10.1007/978-3-032-37362-5?page=2">来源 3</a></span></td></tr>
+  <tr data-score="64.19 ± 0.05"><td>GTRS-Dense-V2-99</td><td>普通 E2E · 稠密候选轨迹库评分</td><td>64.19 ± 0.05</td><td>2025-06-07<br>CVPR 2025 AGC 挑战报告</td><td>51.55% · 官方榜实测</td><td>NavHard 41.7（同名 V2-99），全工作集成版 49.4。 <span class="row-sources"><a href="https://navsafe-vail.github.io/#leaderboard">来源 1</a> · <a href="https://arxiv.org/html/2506.06664">来源 2</a> · <a href="https://github.com/NVlabs/GTRS">挑战记录</a></span></td></tr>
+  <tr data-score="63.14 ± 0.00"><td>DrivoR</td><td>普通 E2E · reg tokens 生成并评分轨迹</td><td>63.14 ± 0.00</td><td>2026-01-08<br>CVPR 2026</td><td>50.71% · 官方榜实测</td><td>PDMS 93.1（navtrain）/ 93.7（trainval），NavHard 48.3，HUGSIM 0.357（原论文 345 场景）。 <span class="row-sources"><a href="https://navsafe-vail.github.io/#leaderboard">来源 1</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Kirby_Driving_on_Registers_CVPR_2026_paper.html">来源 2</a></span></td></tr>
+  <tr data-score="88.09 ± 0.00"><td>PDM-Closed（官方参考）</td><td>其他 · 真值感知＋规则规划</td><td>88.09 ± 0.00</td><td>2023-06-13<br>CoRL 2023</td><td>82.86% · 官方高权限参考</td><td>原工作报告 nuPlan Val14 非反应式 / 反应式闭环成绩约 92 / 93（0–100）。 <span class="row-sources"><a href="https://navsafe-vail.github.io/#leaderboard">来源 1</a> · <a href="https://proceedings.mlr.press/v229/dauner23a.html">来源 2</a> · <a href="https://github.com/autonomousvision/tuplan_garage">来源 3</a></span></td></tr>
+  </tbody></table></div>
+  <details><summary>旧版本与跨论文可比性</summary>
+  <p>初版基准论文的 DrivoR 64.74 与 GTRS-Dense-V2-99（SimScale）73.54 属于早期基准结果，表内使用当前官方榜。不同作者报告的分数保留其原协议、模型变体和来源。<a href="https://arxiv.org/html/2609.26618">基准论文</a> · <a href="https://navsafe-vail.github.io/#leaderboard">当前官方榜</a></p>
+  </details>
+</section>
+<section id="alpasim">
+  <h2>AlpaSim</h2>
+  <p>在可核实的同行评审 VLA 中，AutoVLA（NeurIPS 2025）在 Lao Siji 的 PAI-AV 本地 433 场景闭环复测取得 <strong>0.185 / 1</strong>。公开证据不足以在同场景集上排出前三。<a href="https://arxiv.org/html/2611.19922#S4">复测表 III 与协议</a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/2843fccca5bedd369a4764848b9bd546-Abstract-Conference.html">AutoVLA 会议录</a></p>
+  <details><summary>公开成绩的其他协议</summary>
+  <p>官方挑战有 PAI-AV 与 nuPlan 两个隐藏测试赛道，并公布了挑战成绩。NVIDIA 在另一组 913 场景报告 Alpamayo 2 Super 1.50 ± 0.13、Alpamayo 1.5 Nano 1.37 ± 0.10。这些模型在本次检索中有公开厂商分数，主会接收未获核实。<a href="https://huggingface.co/spaces/nvidia/AlpasimE2EClosedLoopChallenge2026">官方挑战</a> · <a href="https://developer.nvidia.com/blog/generate-trajectories-reasoning-traces-and-auto-labels-with-nvidia-alpamayo-2-super/">NVIDIA 测试结果</a></p>
+  </details>
+</section>
+<section id="wod">
+  <h2>WOD-E2E</h2>
+  <p class="meta">隐藏测试集，按 RFS Overall 排序。</p>
+  <div class="table"><table>
+  <thead><tr><th scope="col">名次</th><th scope="col">模型</th><th scope="col">RFS Overall</th><th scope="col">会议与公开证据</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>DriveMA-4B</td><td>8.079</td><td>CoRL 2026，同家族 2B 为 8.060。<a href="https://arxiv.org/html/2605.31271">作者表 1</a> · <a href="https://tsinghua-mars-lab.github.io/DriveMA/">接收及结果</a></td></tr>
+  <tr><td>2</td><td>NoRD</td><td>7.709</td><td>CVPR 2026。<a href="https://openaccess.thecvf.com/content/CVPR2026/html/Rawal_NoRD_A_Data-Efficient_Vision-Language-Action_Model_that_Drives_without_Reasoning_CVPR_2026_paper.html">会议论文</a></td></tr>
+  <tr><td>3</td><td>AutoVLA</td><td>7.5566</td><td>NeurIPS 2025，RFS Spotlight 6.9436。<a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/2843fccca5bedd369a4764848b9bd546-Paper-Conference.pdf#page=35">会议论文附表 S3</a></td></tr>
+  </tbody></table></div>
+  <details><summary>挑战报告、Findings 和验证集</summary>
+  <p>Poutine 的 7.9860 来自挑战成绩和公开技术报告。IRL-VLA 的 7.8900 见官方 CVPR Findings 日程所列工作及公开挑战记录。DrivePI-vision（CVPR 2026）论文报 7.52。公开验证集和挑战隐藏测试集各有独立 RFS。<a href="https://waymo.com/open/challenges/">Waymo 挑战</a> · <a href="https://arxiv.org/abs/2506.11234">Poutine</a> · <a href="https://media.eventhosts.cc/Conferences/CVPR2026/CVPR_main_conf_2026_15.pdf#page=15">CVPR 日程</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_DrivePI_Spatial-aware_4D_MLLM_for_Unified_Autonomous_Driving_Understanding_Perception_CVPR_2026_paper.pdf#page=7">DrivePI 论文</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Xu_WOD-E2E_Waymo_Open_Dataset_for_End-to-End_Driving_in_Challenging_Long-tail_CVPR_2026_paper.html">数据集论文</a></p>
+  </details>
+</section>
+<section id="scope">
+  <h2>口径与复核</h2>
+  <p>本次采用顶会主会口径，纳入正式会议录及已公布主会接收且有公开稿件的模型。CoRL、ICRA 和 ACM MM 分别按机器人及多媒体领域顶会处理。每榜按模型家族计一次。榜内架构以视觉语言模型及其动作解码器为核心，可搭配世界模型或独立候选生成分支。<a href="https://arxiv.org/html/2611.40897">GWMDriveVLA 架构分类</a></p>
+  <details><summary>使用 VLM 引导的世界动作模型</summary>
+  <p>DriveWAM（NeurIPS 2026）以视频世界模型为动作主干，外接冻结 VLM 生成语义引导。GWMDriveVLA 将其归入世界动作模型参考组。公开复测中，NegWAM 表 III 报 DriveWAM 的 HUGSIM HD-Score 为 27.2，Qwen-Drive 表 7 报其在 916 个 AlpaSim 场景的 at-fault 口径分为 0.53。<a href="https://arxiv.org/html/2605.28544">DriveWAM 架构</a> · <a href="https://arxiv.org/html/2611.08111">HUGSIM 复测</a> · <a href="https://arxiv.org/html/2609.00111">AlpaSim 复测</a></p>
+  </details>
+  <p>主表允许模型在推理时用自身模块筛选候选轨迹。依赖每条轨迹真实评测结果的 oracle Best-of-N 作为候选上限列示。编码器、训练集规模、测试时筛选和仿真控制器在论文间仍有差异。公共结果有更新时需按同一模型、切分、评测版本和评分配置复核。</p>
+  <p>部分闭环分数来自已公开的第三方复测，模型的同行评审身份与复测本身的发表状态分别核查。本文使用公开证据，不含独立训练或重新运行仿真。</p>
+</section>
+</main>
+</div>
+</body>
+</html>

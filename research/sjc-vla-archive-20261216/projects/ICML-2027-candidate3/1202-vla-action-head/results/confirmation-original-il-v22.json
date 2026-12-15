@@ -1,0 +1,327 @@
+{
+  "IL": [
+    {
+      "expected": {
+        "score": 0.90648935950307
+      },
+      "expected_rows": 17475,
+      "name": "IL-original-root20261008-S0",
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/summary/TUNE/IL_BASE_S0.csv",
+      "sha256": "68a7e5bf437060b8b7bb6f30f4bdbe04cf7e3e26df0a8cb9883ac7fe77f27347"
+    },
+    {
+      "expected": {
+        "score": 0.9059784509070383
+      },
+      "expected_rows": 17475,
+      "name": "IL-original-root20261008-S1",
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/summary/TUNE/IL_BASE_S1.csv",
+      "sha256": "62d6718852e1d972f39a57d5c679a4fd1a2e2934cf2a3a5a2b44880a7edfbc8f"
+    },
+    {
+      "expected": {
+        "score": 0.9076617266129068
+      },
+      "expected_rows": 17475,
+      "name": "IL-original-root20261008-S2",
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/summary/TUNE/IL_BASE_S2.csv",
+      "sha256": "19e1a2056682d4ab544fc267851ce85ea26ba9a4183813eaa08689e2bb028502"
+    },
+    {
+      "expected": {
+        "score": 0.9067609276465687
+      },
+      "expected_rows": 17475,
+      "name": "IL-original-root20261008-S3",
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/summary/TUNE/IL_BASE_S3.csv",
+      "sha256": "79efdf0a31e4049a1c6436a1fe4a0a4a0c390dadcd50e0a1a02a57d17111ae63"
+    },
+    {
+      "expected": {
+        "score": 0.9073944488337682
+      },
+      "expected_rows": 17475,
+      "name": "IL-original-root20261008-S4",
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/summary/TUNE/IL_BASE_S4.csv",
+      "sha256": "6a9345b58a12c97dd29c61c1964f17cfdb48599ecf6c3bfea9a8ad347b442020"
+    }
+  ],
+  "arm": [
+    {
+      "expected": {
+        "adjacent_pairs": 13069,
+        "csv_sha256": "05de34d8283dcc4f437709800c49e276e5b3c77fcc4886cf7041e9c357546ae3",
+        "metric_counts": {
+          "drivable_area_compliance": 15859,
+          "driving_direction_compliance": 15859,
+          "ego_progress": 15859,
+          "history_comfort": 15859,
+          "lane_keeping": 15859,
+          "no_at_fault_collisions": 15859,
+          "score": 15859,
+          "time_to_collision_within_bound": 15859,
+          "traffic_light_compliance": 15859,
+          "two_frame_extended_comfort": 13069
+        },
+        "metrics": {
+          "drivable_area_compliance": 0.9934422094709628,
+          "driving_direction_compliance": 0.9968156882527272,
+          "ego_progress": 0.9049362440880071,
+          "history_comfort": 0.9839208020682263,
+          "lane_keeping": 0.9617882590327259,
+          "no_at_fault_collisions": 0.9894381739075604,
+          "score": 0.9205508999009929,
+          "time_to_collision_within_bound": 0.9841099691027178,
+          "traffic_light_compliance": 0.998612775080396,
+          "two_frame_extended_comfort": 0.7999846966102991
+        },
+        "observation_count": 15859,
+        "score": 0.9205508999009929
+      },
+      "expected_rows": 15859,
+      "name": "front--executed-topk-ensemble--direct-k64",
+      "path": "1202-vla-action-head/evidence/native/confirmation-controls-v1/v2.2/front--executed-topk-ensemble--direct-k64.csv",
+      "result_summary": {
+        "path": "1202-vla-action-head/evidence/native/confirmation-controls-v1/v2.2/summary.json",
+        "sha256": "152843f62caaff2020e557bdf823751719844cff16d40bd0f21715bcabc6c3d6"
+      },
+      "seal": {
+        "path": "1202-vla-action-head/evidence/native/confirmation-controls-v1/v2.2/seal.json",
+        "sha256": "569fe50a6032ac466a90203228c3a35d24bfe85998684e466a23f209ba9f9591"
+      },
+      "sha256": "05de34d8283dcc4f437709800c49e276e5b3c77fcc4886cf7041e9c357546ae3"
+    }
+  ],
+  "draws": 4000,
+  "estimand": "shared observations; fixed streams averaged within each side independently; paired percentile bootstrap",
+  "metrics": {
+    "drivable_area_compliance": {
+      "IL": 0.9701746642285137,
+      "IL_each_stream": [
+        0.9706160539756605,
+        0.9693549404123841,
+        0.9705529982974966,
+        0.97011160855035,
+        0.9702377199066776
+      ],
+      "arm": 0.9934422094709628,
+      "arm_each_stream": [
+        0.9934422094709628
+      ],
+      "ci95": [
+        0.012693279208046568,
+        0.03806288027818551
+      ],
+      "difference": 0.023267545242449082,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "driving_direction_compliance": {
+      "IL": 0.9983857746390062,
+      "IL_each_stream": [
+        0.9983920802068226,
+        0.9983605523677407,
+        0.998265968850495,
+        0.9985181915631502,
+        0.9983920802068226
+      ],
+      "arm": 0.9968156882527272,
+      "arm_each_stream": [
+        0.9968156882527272
+      ],
+      "ci95": [
+        -0.0031109290822801585,
+        -0.0003997540652355695
+      ],
+      "difference": -0.0015700863862790843,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "ego_progress": {
+      "IL": 0.8861688417084662,
+      "IL_each_stream": [
+        0.8861300939421046,
+        0.8860519640638167,
+        0.8863697757368921,
+        0.8860867979220216,
+        0.8862055768774928
+      ],
+      "arm": 0.9049362440880071,
+      "arm_each_stream": [
+        0.9049362440880071
+      ],
+      "ci95": [
+        0.004834809575143664,
+        0.029146471944961706
+      ],
+      "difference": 0.01876740237954079,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "history_comfort": {
+      "IL": 0.9837568573050003,
+      "IL_each_stream": [
+        0.9839208020682263,
+        0.983668579355571,
+        0.9837316350337348,
+        0.9837316350337348,
+        0.9837316350337348
+      ],
+      "arm": 0.9839208020682263,
+      "arm_each_stream": [
+        0.9839208020682263
+      ],
+      "ci95": [
+        -0.0014195824640287882,
+        0.0019285299649432755
+      ],
+      "difference": 0.00016394476322592852,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "lane_keeping": {
+      "IL": 0.9842991361372092,
+      "IL_each_stream": [
+        0.9841730247808815,
+        0.9847405258843559,
+        0.9848035815625197,
+        0.9835424679992434,
+        0.9842360804590453
+      ],
+      "arm": 0.9617882590327259,
+      "arm_each_stream": [
+        0.9617882590327259
+      ],
+      "ci95": [
+        -0.028833132849745396,
+        -0.017615357819837155
+      ],
+      "difference": -0.022510877104483257,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "no_at_fault_collisions": {
+      "IL": 0.9941232107951321,
+      "IL_each_stream": [
+        0.9938520713790276,
+        0.9943565168043382,
+        0.9940097105744372,
+        0.994072766252601,
+        0.9943249889652563
+      ],
+      "arm": 0.9894381739075604,
+      "arm_each_stream": [
+        0.9894381739075604
+      ],
+      "ci95": [
+        -0.009314144865765728,
+        0.00011638057250991566
+      ],
+      "difference": -0.0046850368875717245,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "score": {
+      "IL": 0.9097147370167251,
+      "IL_each_stream": [
+        0.9096038149531166,
+        0.9089348042910652,
+        0.9102457837234458,
+        0.9097582401674267,
+        0.9100310419485788
+      ],
+      "arm": 0.9205508999009929,
+      "arm_each_stream": [
+        0.9205508999009929
+      ],
+      "ci95": [
+        -0.0005039220986297382,
+        0.023225651140313924
+      ],
+      "difference": 0.010836162884267727,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "time_to_collision_within_bound": {
+      "IL": 0.9872249196040104,
+      "IL_each_stream": [
+        0.986443029194779,
+        0.9872627530109086,
+        0.9873888643672363,
+        0.9875780314017277,
+        0.9874519200454001
+      ],
+      "arm": 0.9841099691027178,
+      "arm_each_stream": [
+        0.9841099691027178
+      ],
+      "ci95": [
+        -0.007314699838439648,
+        0.00135939179992304
+      ],
+      "difference": -0.0031149505012926415,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "traffic_light_compliance": {
+      "IL": 0.9983605523677407,
+      "IL_each_stream": [
+        0.9984866637240684,
+        0.9980452739769217,
+        0.9982974966895769,
+        0.9985497194022321,
+        0.9984236080459046
+      ],
+      "arm": 0.998612775080396,
+      "arm_each_stream": [
+        0.998612775080396
+      ],
+      "ci95": [
+        -0.0007245445379723904,
+        0.0011342155009451795
+      ],
+      "difference": 0.00025222271265527455,
+      "eligible": 15859,
+      "valid_bootstrap_draws": 4000
+    },
+    "two_frame_extended_comfort": {
+      "IL": 0.8809855382967328,
+      "IL_each_stream": [
+        0.8808631111791262,
+        0.8816282806641671,
+        0.8814752467671589,
+        0.8804805264366057,
+        0.8804805264366057
+      ],
+      "arm": 0.7999846966102991,
+      "arm_each_stream": [
+        0.7999846966102991
+      ],
+      "ci95": [
+        -0.09554084517200281,
+        -0.06909241840915688
+      ],
+      "difference": -0.08100084168643355,
+      "eligible": 13069,
+      "valid_bootstrap_draws": 4000
+    }
+  },
+  "observations": 15859,
+  "scope": "tune-confirmation",
+  "seed": 20261202,
+  "sources": {
+    "panel": {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/evidence/native/tune-panels/confirmation.json",
+      "sha256": "f919af66cce70862da49b4688e23201882fff88c8340a705ce58c8f05174030d"
+    },
+    "population": {
+      "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/resources/DATA.json",
+      "sha256": "11121d17514faf862f2098acc04c8d3d4adeef6d943e9a340bc322c213a0bb54"
+    }
+  },
+  "status": "PASS",
+  "unit_type": "source recording (cluster bootstrap)",
+  "units": "fraction",
+  "units_count": 26,
+  "version": "v2.2"
+}

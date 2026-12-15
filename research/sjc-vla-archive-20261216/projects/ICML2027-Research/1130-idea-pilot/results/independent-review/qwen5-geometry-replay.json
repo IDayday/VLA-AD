@@ -1,0 +1,419 @@
+{
+  "mode": "sealed native bit replay; no fresh simulator calls or measured native strategy wall time",
+  "menu": "qwen5",
+  "plan_sha256": "7fc9c3efff8b8889f126e719c7419b9877e9f9dc8509f03daead7438d710e53b",
+  "acceptance_sha256": "314b341673b6e3da7409ac4c58fdbf5cb4fa7525a5779913d7a233e169a65458",
+  "native_labels_sha256": "f6440fde2f1a153a3acdcbf025cd536afc4efe1afcfe9e8355db249424eacecd",
+  "complete_cases": 12,
+  "unique_slots": 120,
+  "privileged_queries": 57,
+  "label_mismatches": 0,
+  "background_failures_revealed": 6,
+  "cases": [
+    {
+      "id": "gs-131f081c9168",
+      "group": "waymo/scene-106762673266",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-88f0c92b4336",
+      "group": "pandaset/scene-032",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-8b6da067e6c3",
+      "group": "kitti360/scene-5240_5440",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 1,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": true
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-604c849478ed",
+      "group": "nuscenes/scene-0411",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "fast",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-a2bc8da83778",
+      "group": "waymo/scene-102751446607",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-0148963698e3",
+      "group": "nuscenes/scene-0166",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 2,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "fast",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-dcfffaa9dc67",
+      "group": "nuscenes/scene-0930",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-b69ffd29298a",
+      "group": "kitti360/scene-250_450",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-0a814419e937",
+      "group": "waymo/scene-166085257829",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-41fc50509af2",
+      "group": "kitti360/scene-9540_9720",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 5,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": true
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": true
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": true
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": true
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": true
+        }
+      ]
+    },
+    {
+      "id": "gs-0438fa4c16da",
+      "group": "pandaset/scene-124",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "fast",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    },
+    {
+      "id": "gs-741a57900c96",
+      "group": "pandaset/scene-034",
+      "exhaustive_unique_slots": 10,
+      "privileged_queries": 5,
+      "bg_failures_revealed": 0,
+      "label_mismatches": 0,
+      "queried": [
+        {
+          "action": "native_il",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_065",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_025",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "native_rl",
+          "world": "slow",
+          "background_failed": false
+        },
+        {
+          "action": "retimed_alpha_040",
+          "world": "slow",
+          "background_failed": false
+        }
+      ]
+    }
+  ]
+}

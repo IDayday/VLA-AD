@@ -1,0 +1,563 @@
+{
+  "purpose": "Exploratory diagnosis after confirming the fixed models. Oracle substitutions cannot be deployed.",
+  "results": {
+    "constant-fold4": {
+      "cases": 38,
+      "groups": 14,
+      "physical_reversals": 9,
+      "learned_conditional_values_predict_reversal": 16,
+      "true_reversals_with_correct_conditional_signs": 4,
+      "raw_motion_threshold_split_pairs": 8,
+      "p_fast_history_median": 0.5668465021247564,
+      "p_slow_history_median": 0.1805115515873843,
+      "p_fast_minus_slow": [
+        0.23125070470287415,
+        0.17896087647861428,
+        0.2854768325466944
+      ],
+      "decomposition": {
+        "deployed": {
+          "score": [
+            73.17400531323447,
+            64.76672430287145,
+            82.03428678422199
+          ],
+          "minus_best_static": [
+            -1.3311964841698083,
+            -4.464570400060993,
+            1.600853205069027
+          ],
+          "minus_deployed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "switches": 8,
+          "both_right_on_reversal": 3
+        },
+        "oracle_class_fitted_values": {
+          "score": [
+            72.02435701077684,
+            63.87706166795931,
+            80.81303146834777
+          ],
+          "minus_best_static": [
+            -2.4808447866274523,
+            -5.16337702443735,
+            0.2809330495305998
+          ],
+          "minus_deployed": [
+            -1.1496483024576443,
+            -3.5287276633071936,
+            1.1859519390316018
+          ],
+          "switches": 16,
+          "both_right_on_reversal": 4
+        },
+        "learned_class_oracle_values": {
+          "score": [
+            75.8182114968209,
+            68.90489406431529,
+            83.21344736496192
+          ],
+          "minus_best_static": [
+            1.3130096994166138,
+            -0.1936598172756971,
+            3.0873977708234666
+          ],
+          "minus_deployed": [
+            2.644206183586422,
+            -0.3176732809238328,
+            6.041084654613881
+          ],
+          "switches": 4,
+          "both_right_on_reversal": 3
+        },
+        "both_oracles": {
+          "score": [
+            79.58279136348906,
+            74.30437620365083,
+            85.49437906936636
+          ],
+          "minus_best_static": [
+            5.077589566084791,
+            3.0075657541987906,
+            6.976952435031479
+          ],
+          "minus_deployed": [
+            6.408786050254599,
+            2.7569259065818663,
+            10.438434850948278
+          ],
+          "switches": 12,
+          "both_right_on_reversal": 9
+        }
+      }
+    },
+    "endpoints-all": {
+      "cases": 73,
+      "groups": 73,
+      "physical_reversals": 19,
+      "learned_conditional_values_predict_reversal": 29,
+      "true_reversals_with_correct_conditional_signs": 11,
+      "raw_motion_threshold_split_pairs": 5,
+      "p_fast_history_median": 0.45124717594919206,
+      "p_slow_history_median": 0.41671116307075395,
+      "p_fast_minus_slow": [
+        0.031721675538715424,
+        0.010818683011611242,
+        0.05379802833802945
+      ],
+      "decomposition": {
+        "deployed": {
+          "score": [
+            67.36098079588373,
+            60.01057491699888,
+            74.4115380727974
+          ],
+          "minus_best_static": [
+            -4.222394745150755,
+            -6.356857660551679,
+            -2.365175329319973
+          ],
+          "minus_deployed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "switches": 0,
+          "both_right_on_reversal": 0
+        },
+        "oracle_class_fitted_values": {
+          "score": [
+            71.60368073444326,
+            64.90390111412572,
+            77.99775379272273
+          ],
+          "minus_best_static": [
+            0.02030519340878675,
+            -2.865100080734873,
+            2.9003863757459705
+          ],
+          "minus_deployed": [
+            4.242699938559541,
+            1.3225500398592493,
+            7.24325624174069
+          ],
+          "switches": 29,
+          "both_right_on_reversal": 11
+        },
+        "learned_class_oracle_values": {
+          "score": [
+            69.60176465649776,
+            62.52274295059779,
+            76.26855463168492
+          ],
+          "minus_best_static": [
+            -1.9816108845367297,
+            -3.5718194601787094,
+            -0.6586236792136007
+          ],
+          "minus_deployed": [
+            2.240783860614025,
+            0.24309561197165197,
+            4.433569915437008
+          ],
+          "switches": 0,
+          "both_right_on_reversal": 0
+        },
+        "both_oracles": {
+          "score": [
+            77.16766075044028,
+            71.05634052812783,
+            82.88010170999776
+          ],
+          "minus_best_static": [
+            5.5842852094057935,
+            3.5443465578837907,
+            7.803485661513037
+          ],
+          "minus_deployed": [
+            9.806679954556548,
+            7.04413393646794,
+            12.821961002675533
+          ],
+          "switches": 29,
+          "both_right_on_reversal": 19
+        }
+      }
+    },
+    "endpoints-fold4": {
+      "cases": 14,
+      "groups": 14,
+      "physical_reversals": 3,
+      "learned_conditional_values_predict_reversal": 4,
+      "true_reversals_with_correct_conditional_signs": 1,
+      "raw_motion_threshold_split_pairs": 0,
+      "p_fast_history_median": 0.16517577832922026,
+      "p_slow_history_median": 0.1245316876354794,
+      "p_fast_minus_slow": [
+        0.03475966236982954,
+        0.017939272737039828,
+        0.052811703386484825
+      ],
+      "decomposition": {
+        "deployed": {
+          "score": [
+            71.7889466400297,
+            52.73715485036722,
+            89.28571428571429
+          ],
+          "minus_best_static": [
+            -4.683387666050728,
+            -9.947133390806005,
+            -0.5223912480867483
+          ],
+          "minus_deployed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "switches": 0,
+          "both_right_on_reversal": 0
+        },
+        "oracle_class_fitted_values": {
+          "score": [
+            75.51304257524059,
+            57.64655104525158,
+            91.33262419547194
+          ],
+          "minus_best_static": [
+            -0.9592917308398466,
+            -6.516619247412069,
+            4.106150019952632
+          ],
+          "minus_deployed": [
+            3.7240959352108822,
+            -4.011652045440465,
+            11.471652052476916
+          ],
+          "switches": 4,
+          "both_right_on_reversal": 1
+        },
+        "learned_class_oracle_values": {
+          "score": [
+            72.26550592855168,
+            53.93728759216847,
+            89.28571428571429
+          ],
+          "minus_best_static": [
+            -4.2068283775287565,
+            -9.53814139950127,
+            0.0
+          ],
+          "minus_deployed": [
+            0.4765592885219722,
+            -4.473221712531417,
+            5.435493613037231
+          ],
+          "switches": 0,
+          "both_right_on_reversal": 0
+        },
+        "both_oracles": {
+          "score": [
+            80.51114061038462,
+            65.7667685665959,
+            93.34902862292259
+          ],
+          "minus_best_static": [
+            4.038806304304178,
+            0.0,
+            8.612362289316914
+          ],
+          "minus_deployed": [
+            8.722193970354907,
+            2.6183055554414087,
+            15.303080875248185
+          ],
+          "switches": 5,
+          "both_right_on_reversal": 3
+        }
+      }
+    },
+    "native-constant-fold4": {
+      "cases": 38,
+      "groups": 14,
+      "physical_reversals": 13,
+      "learned_conditional_values_predict_reversal": 20,
+      "true_reversals_with_correct_conditional_signs": 9,
+      "raw_motion_threshold_split_pairs": 8,
+      "p_fast_history_median": 0.5668465021247564,
+      "p_slow_history_median": 0.1805115515873843,
+      "p_fast_minus_slow": [
+        0.23125070470287415,
+        0.17896087647861428,
+        0.2854768325466944
+      ],
+      "decomposition": {
+        "deployed": {
+          "score": [
+            69.17317707719216,
+            63.00258169526205,
+            76.55843014159821
+          ],
+          "minus_best_static": [
+            -3.1842941113960435,
+            -6.313511428799298,
+            -0.20528832394090904
+          ],
+          "minus_deployed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "switches": 6,
+          "both_right_on_reversal": 1
+        },
+        "oracle_class_fitted_values": {
+          "score": [
+            72.94204672867149,
+            66.87303108505607,
+            79.69295837934735
+          ],
+          "minus_best_static": [
+            0.5845755400832742,
+            -2.5703462745920462,
+            3.4630454538939386
+          ],
+          "minus_deployed": [
+            3.768869651479317,
+            0.445878375791154,
+            7.154236902928758
+          ],
+          "switches": 20,
+          "both_right_on_reversal": 9
+        },
+        "learned_class_oracle_values": {
+          "score": [
+            74.35384037579819,
+            68.47240445280984,
+            81.34563276566904
+          ],
+          "minus_best_static": [
+            1.9963691872099532,
+            0.0138027993126601,
+            4.109243579086132
+          ],
+          "minus_deployed": [
+            5.180663298605996,
+            1.4172489108675286,
+            8.827889340847184
+          ],
+          "switches": 4,
+          "both_right_on_reversal": 4
+        },
+        "both_oracles": {
+          "score": [
+            79.74425782754138,
+            74.78237817968113,
+            85.63459227997872
+          ],
+          "minus_best_static": [
+            7.386786638953143,
+            5.552548950053421,
+            9.09946151477619
+          ],
+          "minus_deployed": [
+            10.571080750349187,
+            7.47664356799487,
+            13.645959807718059
+          ],
+          "switches": 17,
+          "both_right_on_reversal": 13
+        }
+      }
+    },
+    "native-endpoints-all": {
+      "cases": 73,
+      "groups": 73,
+      "physical_reversals": 29,
+      "learned_conditional_values_predict_reversal": 32,
+      "true_reversals_with_correct_conditional_signs": 16,
+      "raw_motion_threshold_split_pairs": 5,
+      "p_fast_history_median": 0.45124717594919206,
+      "p_slow_history_median": 0.41671116307075395,
+      "p_fast_minus_slow": [
+        0.031721675538715424,
+        0.010818683011611242,
+        0.05379802833802945
+      ],
+      "decomposition": {
+        "deployed": {
+          "score": [
+            59.529613798334736,
+            53.561429595366995,
+            65.49843327219088
+          ],
+          "minus_best_static": [
+            -4.508717911314445,
+            -7.307305862298851,
+            -1.9470739431576738
+          ],
+          "minus_deployed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "switches": 2,
+          "both_right_on_reversal": 2
+        },
+        "oracle_class_fitted_values": {
+          "score": [
+            63.05294416360064,
+            56.674889404615804,
+            69.32956139641449
+          ],
+          "minus_best_static": [
+            -0.9853875460485467,
+            -4.561437481682187,
+            2.5176588437104592
+          ],
+          "minus_deployed": [
+            3.523330365265899,
+            0.280354759942494,
+            6.6809600831481815
+          ],
+          "switches": 32,
+          "both_right_on_reversal": 16
+        },
+        "learned_class_oracle_values": {
+          "score": [
+            62.63065526738741,
+            56.36894678918471,
+            68.8628261875714
+          ],
+          "minus_best_static": [
+            -1.4076764422617811,
+            -2.637802769764282,
+            -0.46638224233567466
+          ],
+          "minus_deployed": [
+            3.1010414690526646,
+            0.2145843741681739,
+            6.222122308425579
+          ],
+          "switches": 0,
+          "both_right_on_reversal": 0
+        },
+        "both_oracles": {
+          "score": [
+            72.99615554301766,
+            67.13440199013837,
+            78.65515643019693
+          ],
+          "minus_best_static": [
+            8.957823833368472,
+            6.4458245011985245,
+            11.428681289656659
+          ],
+          "minus_deployed": [
+            13.46654174468292,
+            10.329149149803738,
+            16.703209312093783
+          ],
+          "switches": 41,
+          "both_right_on_reversal": 29
+        }
+      }
+    },
+    "native-endpoints-fold4": {
+      "cases": 14,
+      "groups": 14,
+      "physical_reversals": 4,
+      "learned_conditional_values_predict_reversal": 7,
+      "true_reversals_with_correct_conditional_signs": 1,
+      "raw_motion_threshold_split_pairs": 0,
+      "p_fast_history_median": 0.16517577832922026,
+      "p_slow_history_median": 0.1245316876354794,
+      "p_fast_minus_slow": [
+        0.03475966236982954,
+        0.017939272737039828,
+        0.052811703386484825
+      ],
+      "decomposition": {
+        "deployed": {
+          "score": [
+            70.29481798125063,
+            56.29590631019937,
+            84.72616718608957
+          ],
+          "minus_best_static": [
+            -8.503859589230633,
+            -17.042385316102695,
+            -1.6052089994356975
+          ],
+          "minus_deployed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "switches": 0,
+          "both_right_on_reversal": 0
+        },
+        "oracle_class_fitted_values": {
+          "score": [
+            71.39804222782539,
+            56.433902467874,
+            84.13110637636548
+          ],
+          "minus_best_static": [
+            -7.400635342655881,
+            -14.446145066108073,
+            -0.5142490299524581
+          ],
+          "minus_deployed": [
+            1.1032242465747524,
+            -7.8591133803821975,
+            9.543146175289564
+          ],
+          "switches": 7,
+          "both_right_on_reversal": 1
+        },
+        "learned_class_oracle_values": {
+          "score": [
+            78.2319895209062,
+            64.41469420933663,
+            91.30563805850092
+          ],
+          "minus_best_static": [
+            -0.5666880495750617,
+            -1.4626406501949119,
+            0.0
+          ],
+          "minus_deployed": [
+            7.937171539655572,
+            0.8417967023338855,
+            16.619098976260847
+          ],
+          "switches": 0,
+          "both_right_on_reversal": 0
+        },
+        "both_oracles": {
+          "score": [
+            85.05215781449111,
+            72.78622776576323,
+            95.30128261875055
+          ],
+          "minus_best_static": [
+            6.25348024400983,
+            1.5617261355593226,
+            11.432555477254983
+          ],
+          "minus_deployed": [
+            14.757339833240463,
+            6.569187501059167,
+            23.26802619201386
+          ],
+          "switches": 5,
+          "both_right_on_reversal": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+PP-MobileSeg-Tiny (StrideFormer-Tiny) trained on ADE20K
+Copyright PaddlePaddle Authors. Apache License, Version 2.0 (see LICENSE).
+Upstream: https://github.com/PaddlePaddle/PaddleSeg/tree/release/2.10/configs/pp_mobileseg
+Source archive: https://bj.bcebos.com/paddleseg/dygraph/ade20k/pp_mobileseg_tiny/export_model.zip
+Archive SHA-256: 223e8ee24d29b7dac1db74f5d20caa58ec4f967f121a189b62f9c240773bbd7c
+
+FrameMate converted the inference graph with paddle2onnx 1.3.1 (opset 16).
+After the final resized argmax, the Paddle label-remapping loop is expressed as
+Gather(unique candidate class IDs, per-pixel argmax indices, axis=0).
+The resulting ONNX SHA-256 is 8d0ceb66cf4f767db2509fcf45fd277c40a6fc127bb29ea72b5b98222b5d89b4.
+Model input x: RGB float32 NCHW, 1x3x512x512 with ImageNet normalization.
+Model output semantic_ids: int64, 1x512x512, zero-based ADE20K category IDs.

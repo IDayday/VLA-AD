@@ -1,0 +1,52 @@
+\subsection{Which trajectory does a score describe?}
+\label{sec:proposal_support_transfer}
+
+A student can imitate a teacher's maneuver while placing the vehicle on the other side of a lane boundary. The simulator may score the teacher's trajectory exactly, yet assigning that score to the corresponding student proposal can reverse the decision. FlowR2A trains a selector on simulated proposals from its frozen decoder \citep{support_flowr2a}, and FPD-Drive evaluates the student's proposals while distilling matched teacher trajectories \citep{support_fpd}. We cross the source of a score with the physical trajectory it describes, holding every action available to the deployed student fixed.
+
+For a given scene, let $T_k$ be World4Scorer's trajectory in slot $k$ and $S_k$ the Edge student's trajectory in that slot \citep{w4s}. Both comprise eight future rear-axle poses. Each frozen generator produces 64 trajectories. We use the released Edge backbone and a NAVTRAIN-fine-tuned version (G2). For each backbone and each of two training seeds, we fit four copies of the same scoring head from identical initial weights. The label for slot $k$ comes from native simulation or the learned teacher, evaluated on $T_k$ or $S_k$. World4Scorer attends across proposals, so we query it on each complete set of 64. All heads receive the same 5,120 fitting scenes and training updates. At inference each picks the student trajectory with the highest mean of its two predicted protocol scores. Both evaluators then score that one command.
+
+\begin{table}[t]
+\caption{Execution scores on 1,536 confirmation scenes from 23 recordings. Each row changes only the training labels. V1 is PDMS and V2 is single-scene ePDMS without cross-frame comfort. Entries average two seeds.}
+\label{tab:support_transfer}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Release Edge} & \multicolumn{2}{c}{G2 Edge} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Score source & Action scored & V1 & V2 & V1 & V2 \\
+\midrule
+Simulator & Teacher & 77.24 & 74.45 & 81.59 & 79.50 \\
+Simulator & Student & 81.40 & 79.92 & 84.04 & 82.98 \\
+Soft teacher & Teacher & 83.57 & 82.39 & 86.37 & 85.45 \\
+Soft teacher & Student & 83.62 & 82.87 & 86.35 & 85.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Can a different correspondence repair the label?}
+For the same observation write $u_k=Q(T_k)$, $v_k=Q(S_k)$, and $A_u=\arg\max_k u_k$. The smallest loss any tie-breaker of the copied labels could achieve is
+\begin{equation}
+  \Delta_{\rm copy}=\max_j v_j-\max_{k\in A_u}v_k.
+  \label{eq:copygap}
+\end{equation}
+A loss greater than $\delta$ is unavoidable exactly when $A_u$ contains no $\delta$-optimal student action. This is the discrete counterpart of excluding the high-return cells in Eq.~\ref{eq:contchoice}. It uses the physically executed student commands, without a distance metric. Uniform tie-breaking additionally measures the cost of failing to identify the best slot within $A_u$. On V2, copying by slot incurs 12.02 points of regret for release Edge and 9.72 for G2 when averaging uniformly over tied maxima. Copying from the nearest teacher trajectory in position and heading reduces these losses to 9.09 and 7.68. Even an oracle that picks the best student action among the top-scoring teacher ties still loses 5.42 and 4.38 points with the original slot correspondence. Some ranking errors therefore survive perfect tie-breaking.
+
+On 5.16\% and 3.99\% of source menus, even favorable tie-breaking still loses more than 50 v2 points, averaging separately across the two seeds for each backbone (Fig.~\ref{fig:support}). The mean regret therefore includes a relatively small set of severe errors.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figures/scoring-current-actions.pdf}
+\caption{Left, for each training scene, choose among the teacher's highest-native-return slots using the best possible student return. The loss is the gap to the best actual student action. Right, independent recording groups measure the effect of changing the physical trajectory receiving a label during training. Each row compares two readouts of exactly the same candidate generator. Open markers are v1, filled markers are v2 without cross-frame comfort. Bars are 95\% paired recording-bootstrap intervals.}
+\label{fig:support}
+\end{figure*}
+
+\paragraph{Does the discrepancy survive training?}
+On the confirmation recordings, matching native labels to student actions raises V2 by 5.47 points for release Edge and 3.48 for G2 (Table~\ref{tab:support_transfer}). Matching soft scores raises it by only 0.48 and 0.37 points. The differences between these effects are 4.99 [2.72, 7.10] and 3.10 [1.77, 4.46], respectively (paired 95\% intervals by recording). Even on identical student actions, soft supervision leads native supervision by 2.95 and 2.85 points. A further control sorts the teacher-action soft values by the student's native return, averaging values inside each exact native tie. This retains the soft range and the native weak order up to ties. Its confirmation v2 scores are 73.59 and 77.18. The soft teacher queried directly on the student actions gains 9.28 $[6.41,11.66]$ and 8.65 $[5.86,11.14]$ over this control. Transplanting a score histogram alone thus fails to recover the soft chooser. This comparison also changes within-tie variation and the action on which the soft values were computed. Exhaustive confirmation replay gave V2 menu ceilings of 93.85--94.13 for release Edge and 95.22--95.65 for G2 across seeds.
+
+On 1,536 separate design scenes, both backbones selected a half-and-half mixture of teacher soft scores on $T_k$ and native scores on $S_k$. Relative to soft scores alone, its confirmation V2 gain was 0.02 [$-0.33$, 0.32] on release Edge and 0.34 [0.13, 0.53] on G2. In a follow-up defined after that confirmation, we held the soft half fixed and replaced only the native half with scores on $T_k$. Keeping scores on $S_k$ gained 0.93 [0.14, 1.70] and 0.85 [0.47, 1.35] points on the same recordings. These contrasts quantify the value of matching supervision to the executable action. Full-scale results below use a separate training cohort and selection rule.
+
+\paragraph{Is there information inside an exact simulator tie?}
+Ranking distillation transfers a teacher-defined order, while work on tied relevance labels addresses ambiguity in the training order \citep{rankdistil,tieambiguity}. We tested the contribution of the teacher within simulator ties after observing the preceding contrasts, reusing the confirmation recordings. For each protocol, sort the 64 soft scores computed on student actions. Assign these values in order of the student's native returns, breaking native ties by the teacher's soft ordering. Compare this with permuting the resulting \emph{pairs} of targets only among student actions with identical native returns under both protocols. The control preserves the complete two-dimensional soft target distribution in every scene, all between-group orders and the distribution of mean protocol scores. It changes which tied physical action receives a given pair. Keeping the teacher's identity assignment gains 1.58 PDMS $[0.58,2.81]$ and 1.81 ePDMS $[0.79,2.96]$ on release Edge, and 2.38 $[1.41,3.24]$ and 2.77 $[1.73,3.68]$ on G2. The better tie assignment still trails the unrestricted soft teacher by 5.59 and 4.08 ePDMS. Learning from the teacher within ties captures part of its advantage across recordings. It gives no distinction in the native return of the tied training actions themselves.
+
+We then froze all eight trained scorers and their generators before opening a new 2,048-scene panel spanning 32 source recordings disjoint from all three original groups. This development partition had been used by other policies and in the choice of the upstream G2 VLM. It had supplied no training or selection signal for these tie interventions. All eight submitted actions per scene were checked separately under each native protocol. Keeping the teacher assignment gains 1.55 PDMS $[1.03,2.17]$ and 1.73 ePDMS $[1.11,2.47]$ on release Edge, and 1.61 $[1.16,2.12]$ and 1.47 $[0.98,2.01]$ on G2. The direction therefore persists on new recordings after freezing the comparison.

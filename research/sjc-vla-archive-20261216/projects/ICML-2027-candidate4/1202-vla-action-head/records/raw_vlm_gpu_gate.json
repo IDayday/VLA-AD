@@ -1,0 +1,147 @@
+{
+  "passed": false,
+  "gpu": true,
+  "torch": "2.11.0",
+  "device": "PPU-ZW810E",
+  "peak_reserved_gib": 5.51953125,
+  "checkpoint_open_guard_through_python": true,
+  "cases": [
+    {
+      "token": "0002267a294e52a7",
+      "index": 1,
+      "tiles": 9,
+      "valid_start_original": 7,
+      "valid_start_modified": 6,
+      "image_span": [
+        298,
+        2602
+      ],
+      "same_padded_width": 2800,
+      "same_valid_causal_prefix": true,
+      "later_prompt_changed": true,
+      "same_preprocessed_pixels": true,
+      "gt_shape": [
+        8,
+        3
+      ],
+      "slot_check": {
+        "pool_vs_reference_max_abs": 1.9073486328125e-06,
+        "image_slots": 36,
+        "text_slots": 12,
+        "padding_is_zero": true,
+        "final_token_preserved": true,
+        "mask_exact": true
+      },
+      "forward_pool_seconds": 1.5135812329826877,
+      "direct_decoder_vs_published_internvl_wrapper": {
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "exact": true
+      },
+      "change_ego_history_and_command": {
+        "original_visual_tokens": {
+          "max_abs": 15.5,
+          "rms": 0.18420332670211792,
+          "exact": false
+        },
+        "pooled_visual_fp32": {
+          "max_abs": 0.58935546875,
+          "rms": 0.03119683638215065,
+          "exact": false
+        },
+        "stored_visual_bf16": {
+          "max_abs": 0.75,
+          "rms": 0.031704943627119064,
+          "exact": false
+        },
+        "pooled_text_fp32": {
+          "max_abs": 7.6821746826171875,
+          "rms": 0.3331732451915741,
+          "exact": false
+        }
+      },
+      "flip_image": {
+        "stored_visual_bf16": {
+          "max_abs": 16.0625,
+          "rms": 1.2511347532272339,
+          "exact": false
+        },
+        "same_aux_and_prompt": true
+      },
+      "zero_image": {
+        "stored_visual_bf16": {
+          "max_abs": 23.75,
+          "rms": 2.423902988433838,
+          "exact": false
+        },
+        "same_aux_and_prompt": true
+      }
+    },
+    {
+      "token": "00022b6fc91d554a",
+      "index": 2,
+      "tiles": 9,
+      "valid_start_original": 9,
+      "valid_start_modified": 8,
+      "image_span": [
+        300,
+        2604
+      ],
+      "same_padded_width": 2800,
+      "same_valid_causal_prefix": true,
+      "later_prompt_changed": true,
+      "same_preprocessed_pixels": true,
+      "gt_shape": [
+        8,
+        3
+      ],
+      "slot_check": {
+        "pool_vs_reference_max_abs": 3.814697265625e-06,
+        "image_slots": 36,
+        "text_slots": 12,
+        "padding_is_zero": true,
+        "final_token_preserved": true,
+        "mask_exact": true
+      },
+      "forward_pool_seconds": 0.2820305209897924,
+      "change_ego_history_and_command": {
+        "original_visual_tokens": {
+          "max_abs": 9.75,
+          "rms": 0.16347065567970276,
+          "exact": false
+        },
+        "pooled_visual_fp32": {
+          "max_abs": 0.560546875,
+          "rms": 0.030217790976166725,
+          "exact": false
+        },
+        "stored_visual_bf16": {
+          "max_abs": 0.75,
+          "rms": 0.03078206442296505,
+          "exact": false
+        },
+        "pooled_text_fp32": {
+          "max_abs": 8.828214645385742,
+          "rms": 0.43842369318008423,
+          "exact": false
+        }
+      },
+      "flip_image": {
+        "stored_visual_bf16": {
+          "max_abs": 26.0,
+          "rms": 1.2953917980194092,
+          "exact": false
+        },
+        "same_aux_and_prompt": true
+      },
+      "zero_image": {
+        "stored_visual_bf16": {
+          "max_abs": 44.75,
+          "rms": 2.443742036819458,
+          "exact": false
+        },
+        "same_aux_and_prompt": true
+      }
+    }
+  ]
+}

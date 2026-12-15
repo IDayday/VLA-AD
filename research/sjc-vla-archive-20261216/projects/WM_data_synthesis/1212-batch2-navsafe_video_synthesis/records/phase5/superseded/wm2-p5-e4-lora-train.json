@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "wm2-p5-e4-lora-train",
+  "group": "wm2-p5-e4-lora",
+  "priority": 100,
+  "submitted": "2026-12-15T15:01:06.788538+00:00",
+  "submitted_ns": 1797346866788549359,
+  "argv": [
+    "bash",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/run.sh",
+    "formal"
+  ],
+  "cwd": "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis",
+  "resources": {
+    "gpus": 16,
+    "cpus": 96,
+    "memory_gb": 700
+  },
+  "environment": {},
+  "after": [
+    "wm2-p5-e4-lora-smoke16"
+  ],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase5/smoke16/accepted.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/wm2-p3-navsafe-no-h51-20261214",
+    "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268/model.safetensors",
+    "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/records/phase5/data.json",
+    "/usr/local/PPU_SDK/envsetup.sh"
+  ],
+  "code_files": {
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/queue_jobs.py": "d43750b881391ca8cf16a94d9678e9fbd5472f1c00dfc8d67168bf0d0847f8fe",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/run.sh": "2035d1e803763d6f5d7ef85966ef698942ba9a652b2903f4e1f00b71e5097050",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/evaluate.py": "52ce70805ff1edfcb2603917a8fdce735cf1e72f1805c5b3ab56d6cd3df4340c",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/train.py": "efcff976841dbfbaefab14d24bfdf640a0ec17cfe9677666247be2dca1782391",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/common.py": "86ba5d8109415a5ff479aacafd400a14f286545cc3fc3bb6fd753f6e122d8328"
+  },
+  "exclusive": false,
+  "stall_seconds": 1800,
+  "timeout_seconds": 10800,
+  "allow_idle_fill": true
+}

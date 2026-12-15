@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "edge1210-s7-e07-s20261122-bench-hugsim-04",
+  "group": "edge1210-s7-e07-s20261122-bench",
+  "priority": 100,
+  "submitted": "2026-12-13T14:28:38.485020+00:00",
+  "submitted_ns": 1797172118485033901,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/entry.sh",
+    "run",
+    "hugsim",
+    "4",
+    "--attempt",
+    "1"
+  ],
+  "cwd": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122",
+  "resources": {
+    "gpus": 16,
+    "cpus": 160,
+    "memory_gb": 1250
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/records/dsw-hugsim.json",
+      "status": "PASS"
+    },
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/extension/formal/train/epoch-07.json",
+      "status": "PASS"
+    },
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/plan.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/mnt/data/hugsim/eval-ppu22/single"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/plan.json": "613e644c17e6f2411a7acc3d229880d27efd7b2013071e24e26c57ea005866dc",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/campaign.py": "a54c66d36c6dde28ff62d88c4907eceb1f07211050881b6036e79b68dba911c7",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/entry.sh": "6c87c279fceeb5556cf6c3df52b989f020cdc6cf47cd7185ea55ba2f04e82a12",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/manifests/hugsim-04.txt": "9dc17eca8a76248f206394a34fd5d44c8e690bebfde4e01ce414ca1797824371"
+  },
+  "exclusive": true,
+  "stall_seconds": null,
+  "timeout_seconds": 18000,
+  "allow_idle_fill": true
+}

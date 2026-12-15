@@ -1,0 +1,21 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S233",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S233/formal/segment05/weights.pt",
+    "sha256": "ddd0e4c9f2878a23f384822a7a971561067df99fa8e7aa1ecb7dcf5fb1483d86"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S233/REVIEW_s05.json",
+    "sha256": "6ff8105b7bacadfb0f1d400872089b7877cf10c09695d24dfcc7ff1409e9dbfd"
+  },
+  "decision_basis": "Last three complete TUNE values rise monotonically by 0.0508769; continue declared1536 updates before plateau judgment. No TEST used.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 1536,
+  "time": "2026-11-11T02:12:47.676467+00:00"
+}

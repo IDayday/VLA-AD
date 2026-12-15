@@ -1,0 +1,55 @@
+{
+  "phase": "verified",
+  "starts": 1,
+  "plan_sha": "818705bf90eafd549098e5a75eb13c30b01a11b357ad9621fc1029c999a0c4ab",
+  "layout": "1/1/1",
+  "devices": [
+    "0"
+  ],
+  "dispatch": [
+    "dispatch",
+    "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/dsw/alpasim-00/input/plan.json",
+    "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/dsw/alpasim-00/eval",
+    "--expect-cards",
+    "1",
+    "--port-base",
+    "26300",
+    "--layout",
+    "1/1/1"
+  ],
+  "metrics": {
+    "source": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/e07-s20261122/dsw/alpasim-00/checks/p00/metrics/results-summary.json",
+    "scenes": 1,
+    "rollouts": 1,
+    "Scene Score (0-1)": 1.0,
+    "At-fault Incident Distance (km)": null,
+    "At-fault Incident Distance std across repetitions (km)": null,
+    "observed_distance_km_all_repetitions": 0.0075270009005244795,
+    "rollouts_with_at_fault_incident": 0,
+    "rollouts_without_distance_metrics": 0
+  },
+  "timing": {
+    "start": 885517.858881833,
+    "end": 885697.188732702,
+    "startup": 48.471335273003206,
+    "phases": [
+      {
+        "phase": 0,
+        "layout": {
+          "lanes": 1,
+          "renderers": 1,
+          "drivers": 1
+        },
+        "count": 1,
+        "begin": 885566.330217106,
+        "end": 885666.998550548,
+        "wall": 100.66833344195038,
+        "peak": 1,
+        "refills": 0
+      }
+    ],
+    "status": [
+      0
+    ]
+  }
+}

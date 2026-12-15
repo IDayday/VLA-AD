@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "edge85-study-v009-dev2048",
+  "group": "edge85-dev2",
+  "priority": 4,
+  "submitted": "2026-11-26T08:36:08.362390+00:00",
+  "submitted_ns": 1795682168362406743,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/study_development.py"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 2,
+    "memory_gb": 8.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v009-original-large/dev2048/v2.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/records/v009-original-large/dev2048/inputs/MANIFEST.json": "6323f5b42e36de19c86d4b463d0d55e862a05e95f04855959e96a5b13584c12e",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/study_development.py": "eee4282e7e5d4c89bcb0581b729146955bc9735dd8cd5413a76dddf86486869b"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,418 @@
+{
+  "population": 12146,
+  "recordings": 44,
+  "linked_pairs": 10040,
+  "draws": 10000,
+  "seed": 271622,
+  "native_helper": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/planning/simulation/planner/pdm_planner/scoring/pdm_comfort_metrics.py",
+    "sha256": "883b606cc5f98285bd6ff917e9a4129c608b709d58fe6c2435f6b7bd27c2e6ce"
+  },
+  "mapping_and_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/planning/script/run_pdm_score_one_stage.py",
+    "sha256": "8c491eac2cda6c4dc320f21092553e28814cf25fad20022d9a2042289e8edb8c"
+  },
+  "v2_configuration": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/vendor/navsim_v2/navsim/planning/script/config/pdm_scoring/scorer/pdm_scorer.yaml",
+    "sha256": "7047ff088ad32bb9c747bdff3248e54c21f29c5ec9b19015f0a602557fe60d1d"
+  },
+  "signed_analysis": {
+    "path": "research/edge-reference-gain-components.md",
+    "sha256": "890ab095f76e19e9f79dd1c1f0a7a459eb4d7596c02c6bff7faced285a89f3be"
+  },
+  "scope": "Post-hoc within the selected complete native cohorts. Mixed adjacent plans define sensitivity diagnostics.",
+  "A_minus_same_six_v1_argmax": {
+    "left": {
+      "arm": "e10-a00",
+      "complete": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/initial/TEST/v1/complete.json",
+        "sha256": "2aa9e659066f31deb4d798227b60c4f486c45560f195d71cf3e907a525f2c143"
+      },
+      "decisions": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/initial/TEST/e10-a00.json",
+        "sha256": "6e36d7cf49e8ed74965f4e91a6bed786b68a0677d428dd902a78d53583de81fd"
+      },
+      "native_rows": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/initial/TEST/v1/e10-a00/per-scene.csv.gz",
+        "sha256": "882df8efb6a1ed080107279e4e9dcdfed5897d6aaa77ea868329a4b256a50eae"
+      }
+    },
+    "right": {
+      "arm": "six-v1-argmax-mean",
+      "complete": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/v1-argmax-control/v1/complete.json",
+        "sha256": "08b508e2e75fc107ef23d2a51551e173ae418692651c49cdbb610e1262b1eaf5"
+      },
+      "decisions": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/v1-argmax-control/six-v1-argmax-mean.json",
+        "sha256": "bcc9f068588f97ae534ba8931b1b14380c593f88ef60ede210c90105c656a957"
+      },
+      "native_rows": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/v1-argmax-control/v1/six-v1-argmax-mean/per-scene.csv.gz",
+        "sha256": "1046b5f2a504db266ada25ae53b9fd486898213213e1e2db0f5dad759660335b"
+      }
+    },
+    "left_score": 94.58727460040164,
+    "right_score": 94.63360068166855,
+    "decomposition_pp": {
+      "multiplicative_gate": {
+        "mean": 0.014209088251634885,
+        "ci95": [
+          -0.04779369126893288,
+          0.06917343714417026
+        ],
+        "scenes": 12146
+      },
+      "ego_progress": {
+        "mean": -0.07597235048345607,
+        "ci95": [
+          -0.09305757403208967,
+          -0.05776629653929848
+        ],
+        "scenes": 12146
+      },
+      "time_to_collision_within_bound": {
+        "mean": 0.015437180964926727,
+        "ci95": [
+          -0.01325929410904189,
+          0.04192181618021207
+        ],
+        "scenes": 12146
+      },
+      "comfort": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "scenes": 12146
+      },
+      "overall": {
+        "mean": -0.04632608126689446,
+        "ci95": [
+          -0.12006243980465457,
+          0.02019179708338334
+        ],
+        "scenes": 12146
+      }
+    },
+    "max_native_reconstruction_error": [
+      0.0,
+      0.0
+    ],
+    "identical_current_plans": 3417,
+    "current_plan_xy_difference_over_1cm": 8716,
+    "per_scene_score_greater_by_one_point": 53,
+    "per_scene_score_less_by_one_point": 200
+  },
+  "A_quarter_minus_A_hard": {
+    "left": {
+      "arm": "e10-a25",
+      "complete": {
+        "path": "runtime/edge-target-explore/human-a-v1-hug-only/TEST/v1/complete.json",
+        "sha256": "1954b92fef5f0aeae11240d89f0e0c592a25bd4fad8dd9d41528ea967f1390ff"
+      },
+      "decisions": {
+        "path": "runtime/edge-target-explore/human-a-v1-hug-only/TEST/e10-a25.json",
+        "sha256": "38c80db842b989ef78c64591a37e38e81d25e0306638e73668f4b05698f57df0"
+      },
+      "native_rows": {
+        "path": "runtime/edge-target-explore/human-a-v1-hug-only/TEST/v1/e10-a25/per-scene.csv.gz",
+        "sha256": "9ed55cfdac14f3403d07c8ba0772687eb7e011fdd120bf242e6cf5abdee383c9"
+      }
+    },
+    "right": {
+      "arm": "e10-a00",
+      "complete": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/initial/TEST/v1/complete.json",
+        "sha256": "2aa9e659066f31deb4d798227b60c4f486c45560f195d71cf3e907a525f2c143"
+      },
+      "decisions": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/initial/TEST/e10-a00.json",
+        "sha256": "6e36d7cf49e8ed74965f4e91a6bed786b68a0677d428dd902a78d53583de81fd"
+      },
+      "native_rows": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/initial/TEST/v1/e10-a00/per-scene.csv.gz",
+        "sha256": "882df8efb6a1ed080107279e4e9dcdfed5897d6aaa77ea868329a4b256a50eae"
+      }
+    },
+    "left_score": 94.19462981784083,
+    "right_score": 94.58727460040164,
+    "decomposition_pp": {
+      "multiplicative_gate": {
+        "mean": -0.023131668898345826,
+        "ci95": [
+          -0.12622613163338828,
+          0.07673213254583208
+        ],
+        "scenes": 12146
+      },
+      "ego_progress": {
+        "mean": -0.4563043755319487,
+        "ci95": [
+          -0.6607548406174356,
+          -0.2630130320814881
+        ],
+        "scenes": 12146
+      },
+      "time_to_collision_within_bound": {
+        "mean": 0.08404687414237884,
+        "ci95": [
+          0.004986915127328162,
+          0.15898201345759658
+        ],
+        "scenes": 12146
+      },
+      "comfort": {
+        "mean": 0.002744387727098084,
+        "ci95": [
+          0.0,
+          0.007540215794850983
+        ],
+        "scenes": 12146
+      },
+      "overall": {
+        "mean": -0.3926447825608176,
+        "ci95": [
+          -0.6045786375019562,
+          -0.1870812546805873
+        ],
+        "scenes": 12146
+      }
+    },
+    "max_native_reconstruction_error": [
+      0.0,
+      0.0
+    ],
+    "identical_current_plans": 0,
+    "current_plan_xy_difference_over_1cm": 12123,
+    "per_scene_score_greater_by_one_point": 554,
+    "per_scene_score_less_by_one_point": 2963
+  },
+  "B_minus_same_six_v2_argmax": {
+    "left": {
+      "arm": "v2-e40-a00",
+      "complete": {
+        "path": "runtime/edge-target-explore/human-v2-reactive-transfer/fixed-hard-v2/complete.json",
+        "sha256": "9d6f153633338105cdfa27f795571ab4ab79147df9fd3763339598e48e45dfbb"
+      },
+      "decisions": {
+        "path": "runtime/edge-target-explore/human-navhard-columns/TEST/v2-e40-a00.json",
+        "sha256": "57d920d9f20ae34a3f020e1df9c93ca228fade92a1266b2bd01ec2c2651599c2"
+      },
+      "native_rows": {
+        "path": "runtime/edge-target-explore/human-v2-reactive-transfer/fixed-hard-v2/v2-e40-a00/per-scene.csv.gz",
+        "sha256": "d0f462f0632a04f97a26e126024c43154babf695684e0d46ef8d24a3f011cdc0"
+      },
+      "states": {
+        "path": "runtime/edge-target-explore/human-v2-reactive-transfer/fixed-hard-v2/v2-e40-a00/states.npy",
+        "sha256": "0067f9951414a5687559be86de0c6d8574932396ba6c911aab25944c94f48543"
+      },
+      "tokens": {
+        "path": "runtime/edge-target-explore/human-v2-reactive-transfer/fixed-hard-v2/tokens.npy",
+        "sha256": "ab374aed91655c899f681a88a4b76d6340139e07facfb35ec4f5f3a05900fe3a"
+      }
+    },
+    "right": {
+      "arm": "v2-score-only-six-mean",
+      "complete": {
+        "path": "runtime/edge-target-explore/human-b-bounded-interpolation/TEST/v2/complete.json",
+        "sha256": "3ffa8899a7fa2afcb78e7f975244436e8e2a71962573026a48070ebf9965c665"
+      },
+      "decisions": {
+        "path": "runtime/edge-target-explore/human-b-bounded-interpolation/TEST/v2-score-only-six-mean.json",
+        "sha256": "7045a858571138bf7fd229aea1fbd7796a960398a38cb458879a3c916a29b26a"
+      },
+      "native_rows": {
+        "path": "runtime/edge-target-explore/human-b-bounded-interpolation/TEST/v2/v2-score-only-six-mean/per-scene.csv.gz",
+        "sha256": "1376785bb9a55397aa8e9e986593f1e6f8e779325e6a0575e274780cb99c1558"
+      },
+      "states": {
+        "path": "runtime/edge-target-explore/human-b-bounded-interpolation/TEST/v2/v2-score-only-six-mean/states.npy",
+        "sha256": "4c844ad9a37a1be5d0c997b2e2bb6e8bc17ec7e5e0c70eb86c17e782dcd48a67"
+      },
+      "tokens": {
+        "path": "runtime/edge-target-explore/human-b-bounded-interpolation/TEST/v2/tokens.npy",
+        "sha256": "ab374aed91655c899f681a88a4b76d6340139e07facfb35ec4f5f3a05900fe3a"
+      }
+    },
+    "left_score": 92.74668693165704,
+    "right_score": 92.41036999608014,
+    "decomposition_pp": {
+      "multiplicative_gate": {
+        "mean": 0.059866637374498634,
+        "ci95": [
+          -0.029275262330863944,
+          0.14662089091187577
+        ],
+        "scenes": 12146
+      },
+      "ego_progress": {
+        "mean": -0.1148087288729438,
+        "ci95": [
+          -0.1607538700883677,
+          -0.06954145493361324
+        ],
+        "scenes": 12146
+      },
+      "time_to_collision_within_bound": {
+        "mean": 0.00036755192773635066,
+        "ci95": [
+          -0.015285079022719248,
+          0.017173467099041995
+        ],
+        "scenes": 12146
+      },
+      "lane_keeping": {
+        "mean": 0.003822540048458046,
+        "ci95": [
+          -0.00845979541605995,
+          0.014178422374229777
+        ],
+        "scenes": 12146
+      },
+      "history_comfort": {
+        "mean": -0.0022053115664181036,
+        "ci95": [
+          -0.006250625130277828,
+          0.0
+        ],
+        "scenes": 12146
+      },
+      "two_frame_extended_comfort": {
+        "mean": 0.3892742466655689,
+        "ci95": [
+          0.3194263883488812,
+          0.4587590290676058
+        ],
+        "scenes": 12146
+      },
+      "overall": {
+        "mean": 0.33631693557690007,
+        "ci95": [
+          0.21636333145008121,
+          0.4718260915992753
+        ],
+        "scenes": 12146
+      }
+    },
+    "max_native_reconstruction_error": [
+      0.0,
+      0.0
+    ],
+    "identical_current_plans": 2062,
+    "current_plan_xy_difference_over_1cm": 10080,
+    "per_scene_score_greater_by_one_point": 638,
+    "per_scene_score_less_by_one_point": 617,
+    "identical_plan_state_arithmetic": {
+      "max_abs": 2.220446049250313e-15,
+      "scene_rows_with_any_floating_difference": 3,
+      "max_by_state_column": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        2.220446049250313e-15
+      ]
+    },
+    "ec_native_replays": {
+      "00": {
+        "mean": 83.47609561752988,
+        "ci95": [
+          81.96936799026277,
+          84.8566588060072
+        ],
+        "scenes": 10040
+      },
+      "10": {
+        "mean": 85.80677290836654,
+        "ci95": [
+          84.06503901841783,
+          87.27870332958615
+        ],
+        "scenes": 10040
+      },
+      "01": {
+        "mean": 84.85059760956176,
+        "ci95": [
+          83.29240166020116,
+          86.3130454092971
+        ],
+        "scenes": 10040
+      },
+      "11": {
+        "mean": 87.2808764940239,
+        "ci95": [
+          85.57658129213323,
+          88.75662681882655
+        ],
+        "scenes": 10040
+      }
+    },
+    "ec_score_decomposition_pp": {
+      "current_plan": {
+        "mean": 0.24390745924584226,
+        "ci95": [
+          0.1769483840657083,
+          0.3093656294169142
+        ],
+        "scenes": 12146
+      },
+      "previous_plan": {
+        "mean": 0.14536678741972667,
+        "ci95": [
+          0.10786009574014266,
+          0.1872135362622492
+        ],
+        "scenes": 12146
+      },
+      "effect_with_identical_current_command_over_all_rows": {
+        "mean": 0.0072040177836324715,
+        "ci95": [
+          -0.00125619387199974,
+          0.014581762714746153
+        ],
+        "scenes": 12146
+      },
+      "rows_identical_current_command_with_EC_flip": 18,
+      "both_margins_interaction_pp_on_EC": {
+        "mean": 0.099601593625498,
+        "ci95": [
+          -0.2565368444785742,
+          0.5002789203582266
+        ],
+        "scenes": 10040
+      }
+    },
+    "gain_without_extended_comfort": {
+      "mean": -0.06783187510836002,
+      "ci95": [
+        -0.1656938180652205,
+        0.046326093232264505
+      ],
+      "scenes": 12146
+    },
+    "separate_native_pdm_score_column_before_human_filter": {
+      "mean": -0.07584013846459962,
+      "ci95": [
+        -0.1772776188570845,
+        0.04170058829974509
+      ],
+      "scenes": 12146
+    },
+    "one_source_of_EC_CI": {
+      "mean": 3.804780876494024,
+      "ci95": [
+        3.140012306111963,
+        4.482975337733385
+      ],
+      "scenes": 10040
+    }
+  }
+}

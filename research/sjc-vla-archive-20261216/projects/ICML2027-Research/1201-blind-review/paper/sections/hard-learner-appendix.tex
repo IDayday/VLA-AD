@@ -1,0 +1,33 @@
+\section{Fixed-budget learner protocol}
+\label{app:hard-learner}
+\paragraph{Recordings and feedback.}
+The study adds 55 training and 67 confirmation menus to an earlier set of 73. The 35 earlier anchors belonging to the 13 original development recordings complete the 90-anchor training split. The 38 other earlier anchors are excluded from this learner and its evaluation. All 33 test recordings are disjoint from its 13 training recordings. The earlier 73-anchor study had seen other anchors from all 33; the new menus, predictions and outcome collection here are prospective. Each menu has eight Qwen-Drive and two Alpamayo candidates, replayed under six public relative-motion scripts. There are 5,400 training and 4,020 confirmation cells, with ten distinct controls per menu. The endpoint uses the native simulator's binary failure outcome. We freeze all 67 decisions and their progress-restricted alternatives from public packets before any target native rollout. The 4,020 new target cells were scored exhaustively after the prediction lock. We checked every terminal label against full-scene geometry and re-executed four controls per menu in paired reset/render checks. No confirmation feedback is supplied to any selector.
+
+\paragraph{Budget replay.}
+One purchase resolves one world--action cell. All methods receive initial logical certificates at every anchor. There are zero such cells on this board. The untruncated geometry prior gives equal mass to every cell and uses independent action background rates of $1/2$. It uses no previously completed tables. GBS queries the most uncertain joint bit. Action-local Bayes uses the same prior marginalized to each action and an optimal adaptive query tree for that action. These methods and exhaustive action-major order complete menus sequentially. Any paid labels and logical consequences in the partial last menu remain available. At each seed, we permute recording order and anchors within each recording, then interleave recordings round-robin. Spread paid-only cycles through the same anchor order, purchasing one available bit per anchor before the next pass. It favors underqueried worlds and actions within each menu and randomizes ties. Same-query paid-only takes the exact GBS purchases and discards its new certificates. Zero and full supervision use the same student and supply zero and 5,400 paid labels respectively.
+
+\paragraph{Learner and endpoints.}
+Features include rear-axle $(x,y,\mathrm{yaw})$ at 1--4\,s, step-speed summaries, lateral and yaw extrema, an early-speed proxy, eligibility, slot and family indicators, script displacements and speeds, relative forward distances and the per-world/action prior failure probability. Standardization uses all public training features. We minimize summed logistic loss plus $\|w\|_2^2/2$ with an unpenalized intercept. Empty or single-class label sets use an intercept-only estimate with a half-count in each class. Identifiers, true traffic geometry and future outcome scores are absent from the features. We choose the slot with least mean predicted failure across six worlds, breaking ties by greater 4\,s forward progress and then slot index. The source-fixed order uses complete training failure frequency, mean progress and slot index. The progress-floor analysis applies the same rankings after removing slots below 80\% of the fastest nonnegative end-$x$ within that menu. Every anchor has a feasible slot. The number of anchors with varying true failure counts falls from 52 to 21 after restriction. There are 402 chosen world outcomes per training order. We average the 16 orders within anchor and run 10,000 paired bootstraps over complete test recordings.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Anchor-weighted failure (\%) at secondary budgets, unrestricted and with the forward-progress floor.}
+\label{tab:hard-learner-budgets}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{384 queries} & \multicolumn{2}{c}{1,536 queries}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Training supervision & All & Floor & All & Floor\\
+\midrule
+Shared GBS & 21.83 & 51.80 & 21.18 & 50.92\\
+Action-local Bayes & 22.65 & 51.66 & 21.28 & 51.41\\
+Exhaustive order & 23.01 & 51.90 & 22.29 & 52.10\\
+Spread paid-only & 21.77 & 51.32 & 21.07 & 51.12\\
+Same GBS queries, paid-only & 23.90 & 52.13 & 21.91 & 51.29\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 768 purchases, GBS, local Bayes and spread paid-only reach means of 34.75, 25.19 and 90 paid anchors. GBS adds 1,286.44 hard certificates and local Bayes adds 712.94. All acquired hard labels agree with native outcomes across budgets. The unrestricted recording-equal failure rates are 22.91\% for GBS, 23.63\% for local Bayes, 22.01\% for spread paid-only, and 25.84\% for the source-fixed slot. With the progress floor, their respective rates are 50.39\%, 50.86\%, 49.68\%, and 50.17\%. The paired progress-restricted GBS differences against local Bayes and spread paid-only are $-0.48$ ($[-1.10,0.15]$) and $+0.30$ ($[-0.62,1.38]$) points. The anonymous numerical bundle reconstructs all acquisition masks, 242 fitted students, frozen choices and endpoints from the published binary responses.

@@ -1,0 +1,44 @@
+{
+  "mode": "REUSE_RCD",
+  "K": 32,
+  "dose": 1.0,
+  "seed": 20261027,
+  "epochs": 4,
+  "global_batch": 64,
+  "updates_per_epoch": 1341,
+  "total_updates": 5364,
+  "TRAIN_scenes": 85813,
+  "initialization": "Native Nav1 attention and six heads; original trajectory-position and ego frozen",
+  "attention_lr": 1e-05,
+  "heads_lr": 3e-05,
+  "adapter_lr": 1e-05,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "scheduler": "four-epoch cosine with 0.1 floor, continuous",
+  "sampling": "natural real TRAIN, same seed+epoch permutation and valid tail mask as formal core",
+  "component_weights": {
+    "NC": 10,
+    "DAC": 13,
+    "DDC": 6,
+    "TTC": 14,
+    "EP": 15,
+    "comfort": 2
+  },
+  "scene_tokens": 16,
+  "scene_width": 256,
+  "original_A_E4": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/workflow/runs/K32_MAIN_L1_S20261027/formal/epoch4/weights.pt",
+    "sha256": "115ea14a646636ce8109b7c2887582edf3c65609182ca44f16470fa3e452ac88"
+  },
+  "source_manifest": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_k32_visual_ablation_v1/manifests/SOURCES_V1.json",
+    "sha256": "829701e57dbfe73e48aae96db5399d0d6be8a1dfa5c69230db8f505a555c560c"
+  },
+  "name": "B16_VIS_REUSE_RCD_S20261027",
+  "GPU_priority": 40,
+  "CPU_priority": 39,
+  "workflow_root": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_k32_visual_ablation_v1/REUSE_RCD/workflow_v1",
+  "no_A_or_expert_training": true,
+  "no_CEM": true,
+  "no_synthetic": true
+}

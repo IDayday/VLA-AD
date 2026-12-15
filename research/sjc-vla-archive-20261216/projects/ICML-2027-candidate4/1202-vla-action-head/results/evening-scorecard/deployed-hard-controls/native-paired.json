@@ -1,0 +1,152 @@
+{
+  "recording_roster": {
+    "arm": "bc-mean-joint-a33",
+    "prediction_sha256": "15ff8fc2d6f1029a6b4a7caca122a0c0267edf3ce9b2f8d29103af1f66649eff",
+    "receipt": "runtime/edge-target-explore/anchor-probe/NAVTEST/v2/complete.json",
+    "receipt_sha256": "a92b101298219c2431cfb735ae2da2721d3e7fde725a6699dfeb8ac9f08f4b93"
+  },
+  "episodes": 12146,
+  "recordings": 44,
+  "bootstrap_draws": 10000,
+  "comparisons": {
+    "A/v1 minus v1-e25-a00": {
+      "left": {
+        "arm": "v1-e25-a33",
+        "prediction_sha256": "c2f9cdd87bf5267a1d7bc88272d180f2ba930adde3418deaee30b44b6deb1ba6",
+        "receipt": "runtime/edge-target-explore/NAVTEST/v1/complete.json",
+        "receipt_sha256": "10d5bfa95afc14acde2b9bc9ac17d5579f3ac052950770378fd07f69e8a462b7"
+      },
+      "right": {
+        "arm": "v1-e25-a00",
+        "prediction_sha256": "8a616e9b7354b9bdb9f4afbfd72135fcd13711b3bd6cc414128015569842003d",
+        "receipt": "runtime/edge-target-explore/NAVTEST/v1/complete.json",
+        "receipt_sha256": "10d5bfa95afc14acde2b9bc9ac17d5579f3ac052950770378fd07f69e8a462b7"
+      },
+      "absolute": [
+        94.47417267918826,
+        94.05553123666706
+      ],
+      "difference": 0.41864144252120405,
+      "ci95": [
+        0.25022971793046206,
+        0.6347808116547181
+      ]
+    },
+    "A/v1 minus v1-winner": {
+      "left": {
+        "arm": "v1-e25-a33",
+        "prediction_sha256": "c2f9cdd87bf5267a1d7bc88272d180f2ba930adde3418deaee30b44b6deb1ba6",
+        "receipt": "runtime/edge-target-explore/NAVTEST/v1/complete.json",
+        "receipt_sha256": "10d5bfa95afc14acde2b9bc9ac17d5579f3ac052950770378fd07f69e8a462b7"
+      },
+      "right": {
+        "arm": "v1-winner",
+        "prediction_sha256": "99a55e26330bf9a784044fcb8c9e52550cd674f1c735d8ef128e74eb3980b2f2",
+        "receipt": "runtime/edge-target-explore/NAVTEST/v1/complete.json",
+        "receipt_sha256": "10d5bfa95afc14acde2b9bc9ac17d5579f3ac052950770378fd07f69e8a462b7"
+      },
+      "absolute": [
+        94.47417267918826,
+        93.9603281728609
+      ],
+      "difference": 0.5138445063273673,
+      "ci95": [
+        0.3015321141160665,
+        0.7611007706004284
+      ]
+    },
+    "B/v1 minus anchor-bc-mean-hard-control": {
+      "left": {
+        "arm": "bc-mean-joint-a33",
+        "prediction_sha256": "15ff8fc2d6f1029a6b4a7caca122a0c0267edf3ce9b2f8d29103af1f66649eff",
+        "receipt": "runtime/edge-target-explore/anchor-probe/NAVTEST/v1/complete.json",
+        "receipt_sha256": "8f9649c9b12dd770f6292bbd9bbf95ab19bf45b8ae2a6bea49824a69e8eb7f11"
+      },
+      "right": {
+        "arm": "anchor-bc-mean-hard-control",
+        "prediction_sha256": "fb0a5530bb5a32a9e7cc2c0a62f2fc75114eb7a9f454fa7079b9bc00d53eb3d1",
+        "receipt": "runtime/edge-target-explore/bc-less-pull/NAVTEST/v1/complete.json",
+        "receipt_sha256": "74ea569b7b1d1d97d3a7aa5c1f7bc2adbe56c163c830b8e445d9f696088bb413"
+      },
+      "absolute": [
+        93.40363015419115,
+        93.53352213894304
+      ],
+      "difference": -0.12989198475190009,
+      "ci95": [
+        -0.3924068280352299,
+        0.1431950397582533
+      ]
+    },
+    "B/v1 minus bc-mean-joint-a16": {
+      "left": {
+        "arm": "bc-mean-joint-a33",
+        "prediction_sha256": "15ff8fc2d6f1029a6b4a7caca122a0c0267edf3ce9b2f8d29103af1f66649eff",
+        "receipt": "runtime/edge-target-explore/anchor-probe/NAVTEST/v1/complete.json",
+        "receipt_sha256": "8f9649c9b12dd770f6292bbd9bbf95ab19bf45b8ae2a6bea49824a69e8eb7f11"
+      },
+      "right": {
+        "arm": "bc-mean-joint-a16",
+        "prediction_sha256": "2f6f695cf9923cf634a7907e4ff5efdef15a8452f7b65ecb99c4871eb9468c6f",
+        "receipt": "runtime/edge-target-explore/bc-less-pull/NAVTEST/v1/complete.json",
+        "receipt_sha256": "74ea569b7b1d1d97d3a7aa5c1f7bc2adbe56c163c830b8e445d9f696088bb413"
+      },
+      "absolute": [
+        93.40363015419115,
+        93.5991288864993
+      ],
+      "difference": -0.19549873230816003,
+      "ci95": [
+        -0.3414464924255499,
+        -0.032012106346511034
+      ]
+    },
+    "B/v2 minus anchor-bc-mean-hard-control": {
+      "left": {
+        "arm": "bc-mean-joint-a33",
+        "prediction_sha256": "15ff8fc2d6f1029a6b4a7caca122a0c0267edf3ce9b2f8d29103af1f66649eff",
+        "receipt": "runtime/edge-target-explore/anchor-probe/NAVTEST/v2/complete.json",
+        "receipt_sha256": "a92b101298219c2431cfb735ae2da2721d3e7fde725a6699dfeb8ac9f08f4b93"
+      },
+      "right": {
+        "arm": "anchor-bc-mean-hard-control",
+        "prediction_sha256": "fb0a5530bb5a32a9e7cc2c0a62f2fc75114eb7a9f454fa7079b9bc00d53eb3d1",
+        "receipt": "runtime/edge-target-explore/bc-less-pull/NAVTEST/v2/complete.json",
+        "receipt_sha256": "d8ccf064ebdb9ad5d8fb1ac264dd5478b023466654f47a3621f50012fc56e1de"
+      },
+      "absolute": [
+        92.85091778473814,
+        92.27750077311605
+      ],
+      "difference": 0.5734170116221133,
+      "ci95": [
+        0.3545614788354082,
+        0.8170379668665004
+      ]
+    },
+    "B/v2 minus bc-mean-joint-a16": {
+      "left": {
+        "arm": "bc-mean-joint-a33",
+        "prediction_sha256": "15ff8fc2d6f1029a6b4a7caca122a0c0267edf3ce9b2f8d29103af1f66649eff",
+        "receipt": "runtime/edge-target-explore/anchor-probe/NAVTEST/v2/complete.json",
+        "receipt_sha256": "a92b101298219c2431cfb735ae2da2721d3e7fde725a6699dfeb8ac9f08f4b93"
+      },
+      "right": {
+        "arm": "bc-mean-joint-a16",
+        "prediction_sha256": "2f6f695cf9923cf634a7907e4ff5efdef15a8452f7b65ecb99c4871eb9468c6f",
+        "receipt": "runtime/edge-target-explore/bc-less-pull/NAVTEST/v2/complete.json",
+        "receipt_sha256": "d8ccf064ebdb9ad5d8fb1ac264dd5478b023466654f47a3621f50012fc56e1de"
+      },
+      "absolute": [
+        92.85091778473814,
+        92.7843625461365
+      ],
+      "difference": 0.06655523860164453,
+      "ci95": [
+        -0.06932870940142342,
+        0.22902391913483522
+      ]
+    }
+  },
+  "scope": "Pointwise recording intervals for the actual selected A/B policies. The candidate set, score margin, learned reference and selected slot are identical within each alpha contrast. v1-winner instead selects the highest predicted v1 score."
+}

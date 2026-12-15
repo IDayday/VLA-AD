@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "c4-1202-clean-raw-join",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T11:33:43.848303+00:00",
+  "submitted_ns": 1796211223848329048,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "/bin/bash",
+    "src/clean_actor.sh",
+    "assemble",
+    "--features",
+    "runtime/raw_vlm_causal_v1",
+    "--root",
+    "runtime/clean_actor_raw_data"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 6,
+    "memory_gb": 35.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-raw-vlm-full"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/clean_actor_data.py": "141a4006444e04f173008cd0355247f3d9f9f777a6191403e17ffef6acd72f92",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/clean_actor.sh": "e82b8d16038e73a93f155c8ae6b4664cc8e8196e5073175038e580655814152b"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

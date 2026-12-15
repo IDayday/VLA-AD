@@ -1,0 +1,17 @@
+{
+  "status": "REJECTED_FOR_TRAINING",
+  "sample_id": "C-2-639304ce59a6569f",
+  "cameras": [
+    "CAM_F0",
+    "CAM_R0"
+  ],
+  "reviewed_frames": [
+    44,
+    48,
+    52,
+    56
+  ],
+  "evidence": "work/dsw-cross-view-review/C-2-639304ce59a6569f.jpg",
+  "plan_evidence": "inputs/dsw-cross-view-scenes.json",
+  "observations": "前视只拍到车在右边缘的局部，能辨认蓝色，但该局部的尾部形状和右广角里的圆背小车难以对应。右广角单独能看见蓝车。原模板令车在整个训练观测窗保持同一个世界坐标，下游再安全的专家轨迹也不能替代缺失的早期横穿动作。新样本增加训练窗口内的位移硬条件。"
+}

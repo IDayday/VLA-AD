@@ -1,0 +1,3272 @@
+{
+  "full": {
+    "recordings_expected": 12,
+    "recordings_accepted": 12,
+    "native_target_cells": 504,
+    "methods": {
+      "stock": {
+        "counts": {
+          "queried": 504,
+          "guard_refusals": 0,
+          "cross_ego_certified": 0
+        },
+        "native_work": {},
+        "sum_per_scene_wall_s": 1069.490280660999
+      },
+      "prefix_incremental": {
+        "counts": {
+          "queried": 352,
+          "geometry": 152,
+          "local_fallback_worlds": 0,
+          "cross_action_worlds_certified": 0
+        },
+        "native_work": {
+          "setup_s": 0.08876457300220864,
+          "corridor_queries": 278275,
+          "corridor_pair_tests_native": 327769,
+          "corridor_wall_s": 35.729022136050844,
+          "transition_native_s": 0.2044047750223399,
+          "transition_native": 22578,
+          "solver_and_lookup_s": 1.5555713439375722,
+          "agent_propagation_s": 2.9410880570367226,
+          "agent_propagation_requests": 278275,
+          "footprint_native_s": 12.342542227020658,
+          "footprint_native": 21478,
+          "footprint_wall_s": 35.24349269193999,
+          "nearest_requests": 168623,
+          "nearest_indexed": 38767,
+          "nearest_wall_s": 10.48701321098224,
+          "exact_prefix_snapshots": 1348,
+          "exact_prefix_steps_hit": 3187,
+          "exact_prefix_restores": 340,
+          "geometry_exact_checks": 297257,
+          "same_corridor_with_source": 241045,
+          "geometry_identity_hits": 1128303,
+          "corridor_pair_tests_reused": 1128707,
+          "corridor_all_narrow_tests_reused": 215392,
+          "transition_cache_hits": 255697,
+          "footprint_cache_hits": 256797,
+          "nearest_cache_hits": 129856,
+          "nearest_tie_native": 1064
+        },
+        "sum_per_scene_wall_s": 221.8574314359994
+      },
+      "across": {
+        "counts": {
+          "queried": 170,
+          "certified": 182,
+          "geometry": 152,
+          "guard_refusals": 158,
+          "cross_ego_certified": 62
+        },
+        "native_work": {},
+        "sum_per_scene_wall_s": 399.52879030999975
+      },
+      "prefix_within": {
+        "counts": {
+          "queried": 182,
+          "certified": 170,
+          "geometry": 152,
+          "local_fallback_worlds": 106,
+          "cross_action_worlds_certified": 0
+        },
+        "native_work": {
+          "setup_s": 0.05984746600006474,
+          "corridor_queries": 171948,
+          "corridor_pair_tests_native": 315950,
+          "corridor_wall_s": 30.535997326085635,
+          "rich_trace_containers_s": 0.26978829895642775,
+          "transition_native_s": 0.1956610070019451,
+          "transition_native": 22578,
+          "solver_and_lookup_s": 1.0622858050610375,
+          "agent_propagation_s": 1.896712147863127,
+          "agent_propagation_requests": 171948,
+          "footprint_native_s": 12.361042809995524,
+          "footprint_native": 21478,
+          "footprint_wall_s": 26.232265015027224,
+          "nearest_requests": 113246,
+          "nearest_indexed": 34317,
+          "nearest_wall_s": 9.13878796691506,
+          "exact_prefix_snapshots": 1348,
+          "exact_prefix_steps_hit": 1182,
+          "exact_prefix_restores": 170,
+          "geometry_exact_checks": 182259,
+          "same_corridor_with_source": 135194,
+          "geometry_identity_hits": 613979,
+          "corridor_pair_tests_reused": 614375,
+          "corridor_all_narrow_tests_reused": 118506,
+          "transition_cache_hits": 149370,
+          "footprint_cache_hits": 150470,
+          "nearest_cache_hits": 78929,
+          "nearest_tie_native": 776
+        },
+        "sum_per_scene_wall_s": 178.29802899099923
+      },
+      "prefix_hybrid": {
+        "counts": {
+          "queried": 170,
+          "certified": 182,
+          "geometry": 152,
+          "local_fallback_worlds": 158,
+          "cross_action_worlds_certified": 62
+        },
+        "native_work": {
+          "setup_s": 0.059326554993731406,
+          "corridor_queries": 169116,
+          "corridor_pair_tests_native": 315773,
+          "corridor_wall_s": 30.457174283856602,
+          "rich_trace_containers_s": 0.2672061980565559,
+          "transition_native_s": 0.19663809905159724,
+          "transition_native": 22578,
+          "solver_and_lookup_s": 1.0583124500494705,
+          "agent_propagation_s": 1.8850183559188736,
+          "agent_propagation_requests": 169116,
+          "footprint_native_s": 12.388881114004562,
+          "footprint_native": 21478,
+          "footprint_wall_s": 26.135169063015383,
+          "nearest_requests": 112088,
+          "nearest_indexed": 34317,
+          "nearest_wall_s": 9.170469774036974,
+          "exact_prefix_snapshots": 1120,
+          "exact_prefix_steps_hit": 1170,
+          "exact_prefix_restores": 158,
+          "geometry_exact_checks": 179318,
+          "same_corridor_with_source": 132362,
+          "geometry_identity_hits": 608147,
+          "corridor_pair_tests_reused": 608537,
+          "corridor_all_narrow_tests_reused": 115851,
+          "transition_cache_hits": 146538,
+          "footprint_cache_hits": 147638,
+          "nearest_cache_hits": 77771,
+          "nearest_tie_native": 776
+        },
+        "sum_per_scene_wall_s": 181.01979110100046
+      }
+    },
+    "wall_comparisons": {
+      "prefix_hybrid_versus_prefix_incremental": {
+        "sum_ratio": 0.8159284542750166,
+        "median_paired_ratio": 0.6369233929150406
+      },
+      "across_versus_prefix_incremental": {
+        "sum_ratio": 1.8008357336691438,
+        "median_paired_ratio": 1.253616019420472
+      },
+      "prefix_hybrid_versus_prefix_within": {
+        "sum_ratio": 1.0152652394723816,
+        "median_paired_ratio": 1.0218372229245962
+      }
+    },
+    "records_hybrid_faster_than_incremental": 8,
+    "cross_action_queries_avoided": 12
+  },
+  "errors": {},
+  "per_scene": [
+    {
+      "token": "5c364f28b3b85aa4",
+      "recording": "2021.10.06.06.37.20_veh-53",
+      "stratum": "low",
+      "actors_t0": 3,
+      "methods": {
+        "stock": {
+          "wall_s": 25.552878671000144,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.4329998521134257e-06,
+            "envelope_s": 7.641999673069222e-06,
+            "regular_rollout_s": 25.495055266999316,
+            "scoring_s": 0.05730027900062851
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 3.9746999369999685,
+          "counts": {
+            "queried": 30,
+            "geometry": 12,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0025906939995365974,
+            "corridor_queries": 3513,
+            "corridor_pair_tests_native": 797,
+            "corridor_wall_s": 0.33560811399729573,
+            "transition_native_s": 0.002217903006112465,
+            "transition_native": 221,
+            "solver_and_lookup_s": 0.020611285991890327,
+            "agent_propagation_s": 0.037572872998680396,
+            "agent_propagation_requests": 3513,
+            "footprint_native_s": 0.13674208699967494,
+            "footprint_native": 221,
+            "footprint_wall_s": 0.44717981901249004,
+            "nearest_requests": 753,
+            "nearest_indexed": 53,
+            "nearest_wall_s": 0.01474339201240582,
+            "exact_prefix_snapshots": 91,
+            "exact_prefix_steps_hit": 279,
+            "exact_prefix_restores": 29,
+            "geometry_exact_checks": 3480,
+            "same_corridor_with_source": 3193,
+            "geometry_identity_hits": 7172,
+            "corridor_pair_tests_reused": 7176,
+            "corridor_all_narrow_tests_reused": 3047,
+            "transition_cache_hits": 3292,
+            "footprint_cache_hits": 3292,
+            "nearest_cache_hits": 700
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.005900867999116599,
+            "foreground_per_cell_s": 0.01588635499820157,
+            "initial_local_source_s": 3.9203205370013166,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.028272974999254075
+          }
+        },
+        "across": {
+          "wall_s": 1.9229900150003232,
+          "counts": {
+            "queried": 5,
+            "certified": 25,
+            "geometry": 12,
+            "guard_refusals": 4,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 6.539999048982281e-07,
+            "envelope_s": 0.001286793999497604,
+            "known_background_once_s": 0.0038178120003067306,
+            "foreground_geometry_s": 0.01527860299893291,
+            "rich_trace_build_s_included_in_rollout": 0.013060665005014016,
+            "audited_rollout_s": 0.3210697839999739,
+            "scoring_s": 0.004454993000308605,
+            "rich_trace_read_and_guard_s": 0.14893071100004818,
+            "scoring_transferred_geometry_s": 0.023209930000575696,
+            "fallback_rollout_s": 1.403127535999829
+          }
+        },
+        "prefix_within": {
+          "wall_s": 1.3268440059996465,
+          "counts": {
+            "queried": 5,
+            "certified": 25,
+            "geometry": 12,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.00047130800021477626,
+            "corridor_queries": 713,
+            "corridor_pair_tests_native": 773,
+            "corridor_wall_s": 0.2162919509942185,
+            "rich_trace_containers_s": 0.001512078000814654,
+            "transition_native_s": 0.0020111320022806467,
+            "transition_native": 221,
+            "solver_and_lookup_s": 0.006843637008387304,
+            "agent_propagation_s": 0.010540936000325019,
+            "agent_propagation_requests": 713,
+            "footprint_native_s": 0.14358890199673624,
+            "footprint_native": 221,
+            "footprint_wall_s": 0.2032869750005375,
+            "nearest_requests": 168,
+            "nearest_indexed": 53,
+            "nearest_wall_s": 0.014409032000003208,
+            "exact_prefix_snapshots": 91,
+            "exact_prefix_steps_hit": 4,
+            "exact_prefix_restores": 4,
+            "geometry_exact_checks": 656,
+            "same_corridor_with_source": 393,
+            "geometry_identity_hits": 1006,
+            "corridor_pair_tests_reused": 1010,
+            "corridor_all_narrow_tests_reused": 267,
+            "transition_cache_hits": 492,
+            "footprint_cache_hits": 492,
+            "nearest_cache_hits": 115
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.00523305899969273,
+            "foreground_per_cell_s": 0.01569541300068522,
+            "initial_local_source_s": 1.1321703230000821,
+            "extra_hook_reads_s_included_in_local_s": 0.011677259987209254,
+            "scoring_s": 0.004741078999813908,
+            "whole_guard_s": 0.1406303120006669,
+            "target_scoring_from_source_s": 0.023800219000804645
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 1.3156293480001295,
+          "counts": {
+            "queried": 5,
+            "certified": 25,
+            "geometry": 12,
+            "local_fallback_worlds": 4,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0004077789999428205,
+            "corridor_queries": 713,
+            "corridor_pair_tests_native": 773,
+            "corridor_wall_s": 0.21294327599525786,
+            "rich_trace_containers_s": 0.001405824004450551,
+            "transition_native_s": 0.0019708890054062067,
+            "transition_native": 221,
+            "solver_and_lookup_s": 0.006563537001511577,
+            "agent_propagation_s": 0.010092935002830927,
+            "agent_propagation_requests": 713,
+            "footprint_native_s": 0.1395166109987258,
+            "footprint_native": 221,
+            "footprint_wall_s": 0.19696902500390934,
+            "nearest_requests": 168,
+            "nearest_indexed": 53,
+            "nearest_wall_s": 0.013828098000431055,
+            "exact_prefix_snapshots": 91,
+            "exact_prefix_steps_hit": 4,
+            "exact_prefix_restores": 4,
+            "geometry_exact_checks": 656,
+            "same_corridor_with_source": 393,
+            "geometry_identity_hits": 1006,
+            "corridor_pair_tests_reused": 1010,
+            "corridor_all_narrow_tests_reused": 267,
+            "transition_cache_hits": 492,
+            "footprint_cache_hits": 492,
+            "nearest_cache_hits": 115
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.005036924999785697,
+            "foreground_per_cell_s": 0.015291083997908572,
+            "initial_local_source_s": 0.3250917049999771,
+            "extra_hook_reads_s_included_in_local_s": 0.011231313007101562,
+            "scoring_s": 0.004466769000373461,
+            "whole_guard_s": 0.16023007000239886,
+            "target_scoring_from_source_s": 0.025186929998653795,
+            "local_fallback_s": 0.77571707900006
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 142,
+          "first_source_native_solver_calls": 142,
+          "first_source_native_box_rebuilds": 142,
+          "compared_source_worlds": 29,
+          "compared_source_changed_actor_steps": 146,
+          "compared_source_native_solver_calls": 79,
+          "compared_source_native_box_rebuilds": 79
+        },
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 142,
+          "first_source_native_solver_calls": 142,
+          "first_source_native_box_rebuilds": 142,
+          "compared_source_worlds": 4,
+          "compared_source_changed_actor_steps": 146,
+          "compared_source_native_solver_calls": 79,
+          "compared_source_native_box_rebuilds": 79
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 142,
+          "first_source_native_solver_calls": 142,
+          "first_source_native_box_rebuilds": 142,
+          "compared_source_worlds": 4,
+          "compared_source_changed_actor_steps": 146,
+          "compared_source_native_solver_calls": 79,
+          "compared_source_native_box_rebuilds": 79
+        }
+      }
+    },
+    {
+      "token": "475b5923e4bc5ee2",
+      "recording": "2021.09.09.19.49.25_veh-39",
+      "stratum": "low",
+      "actors_t0": 4,
+      "methods": {
+        "stock": {
+          "wall_s": 28.705480893000185,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 3.390000529179815e-07,
+            "envelope_s": 4.618000275513623e-06,
+            "regular_rollout_s": 28.626016760999846,
+            "scoring_s": 0.07900702399865622
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 5.795554006000202,
+          "counts": {
+            "geometry": 20,
+            "queried": 22,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.002365211999403982,
+            "corridor_queries": 4500,
+            "corridor_pair_tests_native": 23129,
+            "corridor_wall_s": 1.4467223039960118,
+            "nearest_requests": 4395,
+            "nearest_indexed": 4150,
+            "nearest_wall_s": 0.7252743849894614,
+            "transition_native_s": 0.019970005999766727,
+            "transition_native": 2315,
+            "solver_and_lookup_s": 0.047179670005789376,
+            "agent_propagation_s": 0.07007366701100182,
+            "agent_propagation_requests": 4500,
+            "footprint_native_s": 1.151355453022461,
+            "footprint_native": 2249,
+            "footprint_wall_s": 1.390679748997627,
+            "exact_prefix_snapshots": 95,
+            "exact_prefix_steps_hit": 195,
+            "exact_prefix_restores": 21,
+            "geometry_exact_checks": 7404,
+            "same_corridor_with_source": 1535,
+            "geometry_identity_hits": 5525,
+            "corridor_pair_tests_reused": 5604,
+            "corridor_all_narrow_tests_reused": 76,
+            "nearest_cache_hits": 245,
+            "transition_cache_hits": 2185,
+            "footprint_cache_hits": 2251
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.005977017000077467,
+            "foreground_per_cell_s": 0.02487446899885981,
+            "initial_local_source_s": 5.720243410000421,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.03931495300048482
+          }
+        },
+        "across": {
+          "wall_s": 9.182904367999981,
+          "counts": {
+            "geometry": 20,
+            "queried": 22,
+            "guard_refusals": 21,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.2419995982781984e-06,
+            "envelope_s": 0.00026180200029557454,
+            "known_background_once_s": 0.023352449999947567,
+            "foreground_geometry_s": 0.028149212999778683,
+            "rich_trace_build_s_included_in_rollout": 0.092685962039468,
+            "audited_rollout_s": 0.45390395999993416,
+            "scoring_s": 0.03740785399986635,
+            "rich_trace_read_and_guard_s": 0.4299360670011083,
+            "fallback_rollout_s": 8.209096992999548
+          }
+        },
+        "prefix_within": {
+          "wall_s": 6.172559829999955,
+          "counts": {
+            "geometry": 20,
+            "queried": 22,
+            "local_fallback_worlds": 16,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.00237137899875961,
+            "corridor_queries": 4500,
+            "corridor_pair_tests_native": 23129,
+            "corridor_wall_s": 1.484749162013486,
+            "rich_trace_containers_s": 0.00870677498915029,
+            "nearest_requests": 4395,
+            "nearest_indexed": 4150,
+            "nearest_wall_s": 0.7390821589883672,
+            "transition_native_s": 0.019994745986878115,
+            "transition_native": 2315,
+            "solver_and_lookup_s": 0.04829432199903749,
+            "agent_propagation_s": 0.07184152099807761,
+            "agent_propagation_requests": 4500,
+            "footprint_native_s": 1.199822692001817,
+            "footprint_native": 2249,
+            "footprint_wall_s": 1.4506752049978786,
+            "exact_prefix_snapshots": 95,
+            "exact_prefix_steps_hit": 195,
+            "exact_prefix_restores": 21,
+            "geometry_exact_checks": 7404,
+            "same_corridor_with_source": 1535,
+            "geometry_identity_hits": 5525,
+            "corridor_pair_tests_reused": 5604,
+            "corridor_all_narrow_tests_reused": 76,
+            "nearest_cache_hits": 245,
+            "transition_cache_hits": 2185,
+            "footprint_cache_hits": 2251
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.005959085999165836,
+            "foreground_per_cell_s": 0.025065689000257407,
+            "initial_local_source_s": 2.0540497229999346,
+            "extra_hook_reads_s_included_in_local_s": 0.07252539401088143,
+            "scoring_s": 0.038937035001708864,
+            "whole_guard_s": 0.08885526699896218,
+            "local_fallback_s": 3.95503694999843
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 6.482891663000373,
+          "counts": {
+            "geometry": 20,
+            "queried": 22,
+            "local_fallback_worlds": 21,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.002210798999385588,
+            "corridor_queries": 4500,
+            "corridor_pair_tests_native": 23129,
+            "corridor_wall_s": 1.4990787590077161,
+            "rich_trace_containers_s": 0.008244311015914718,
+            "nearest_requests": 4395,
+            "nearest_indexed": 4150,
+            "nearest_wall_s": 0.7347852710067855,
+            "transition_native_s": 0.019823853990146745,
+            "transition_native": 2315,
+            "solver_and_lookup_s": 0.04873967601361073,
+            "agent_propagation_s": 0.07092039298686359,
+            "agent_propagation_requests": 4500,
+            "footprint_native_s": 1.2044668699827525,
+            "footprint_native": 2249,
+            "footprint_wall_s": 1.4492482680043395,
+            "exact_prefix_snapshots": 95,
+            "exact_prefix_steps_hit": 195,
+            "exact_prefix_restores": 21,
+            "geometry_exact_checks": 7404,
+            "same_corridor_with_source": 1535,
+            "geometry_identity_hits": 5525,
+            "corridor_pair_tests_reused": 5604,
+            "corridor_all_narrow_tests_reused": 76,
+            "nearest_cache_hits": 245,
+            "transition_cache_hits": 2185,
+            "footprint_cache_hits": 2251
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.005997133000619215,
+            "foreground_per_cell_s": 0.02514132700207483,
+            "initial_local_source_s": 0.42824285400001827,
+            "extra_hook_reads_s_included_in_local_s": 0.0710905180253576,
+            "scoring_s": 0.03828969799951665,
+            "whole_guard_s": 0.4058815150015107,
+            "local_fallback_s": 5.573291446999974
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240,
+          "compared_source_worlds": 21,
+          "compared_source_changed_actor_steps": 3118,
+          "compared_source_native_solver_calls": 2075,
+          "compared_source_native_box_rebuilds": 2009
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240,
+          "compared_source_worlds": 21,
+          "compared_source_changed_actor_steps": 3118,
+          "compared_source_native_solver_calls": 2075,
+          "compared_source_native_box_rebuilds": 2009
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240,
+          "compared_source_worlds": 21,
+          "compared_source_changed_actor_steps": 3118,
+          "compared_source_native_solver_calls": 2075,
+          "compared_source_native_box_rebuilds": 2009
+        }
+      }
+    },
+    {
+      "token": "e73595fa90a55e3f",
+      "recording": "2021.09.29.20.04.30_veh-28",
+      "stratum": "low",
+      "actors_t0": 4,
+      "methods": {
+        "stock": {
+          "wall_s": 29.89705121299994,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 4.2399960875627585e-07,
+            "envelope_s": 5.199000042921398e-06,
+            "regular_rollout_s": 29.768215272999896,
+            "scoring_s": 0.12836284300101397
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 5.838704835000044,
+          "counts": {
+            "queried": 39,
+            "geometry": 3,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.003430611999647226,
+            "corridor_queries": 7816,
+            "corridor_pair_tests_native": 717,
+            "corridor_wall_s": 0.38534383700289254,
+            "transition_native_s": 0.002185500992254674,
+            "transition_native": 240,
+            "solver_and_lookup_s": 0.03678147597020143,
+            "agent_propagation_s": 0.06893639101372173,
+            "agent_propagation_requests": 7816,
+            "footprint_native_s": 0.14629927299984047,
+            "footprint_native": 240,
+            "footprint_wall_s": 0.7962260450303802,
+            "nearest_requests": 2578,
+            "nearest_indexed": 76,
+            "nearest_wall_s": 0.0226385980017767,
+            "exact_prefix_snapshots": 134,
+            "exact_prefix_steps_hit": 386,
+            "exact_prefix_restores": 38,
+            "geometry_exact_checks": 7655,
+            "same_corridor_with_source": 7576,
+            "geometry_identity_hits": 17809,
+            "corridor_pair_tests_reused": 17809,
+            "corridor_all_narrow_tests_reused": 7423,
+            "transition_cache_hits": 7576,
+            "footprint_cache_hits": 7576,
+            "nearest_cache_hits": 2502
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.012140143000124226,
+            "foreground_per_cell_s": 0.021998669000367954,
+            "initial_local_source_s": 5.695142218997262,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.10454717500169863
+          }
+        },
+        "across": {
+          "wall_s": 1.0997878620000847,
+          "counts": {
+            "queried": 1,
+            "certified": 38,
+            "geometry": 3,
+            "guard_refusals": 0,
+            "cross_ego_certified": 33
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 4.249995981808752e-07,
+            "envelope_s": 0.00017699799991532927,
+            "known_background_once_s": 0.011842296000395436,
+            "foreground_geometry_s": 0.021439556999212073,
+            "rich_trace_build_s_included_in_rollout": 0.00391450998995424,
+            "audited_rollout_s": 0.441840506999597,
+            "scoring_s": 0.002660127000126522,
+            "rich_trace_read_and_guard_s": 0.5263181519990212,
+            "scoring_transferred_geometry_s": 0.09450426500052345
+          }
+        },
+        "prefix_within": {
+          "wall_s": 1.8863861890004046,
+          "counts": {
+            "queried": 7,
+            "certified": 32,
+            "geometry": 3,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0007439849996444536,
+            "corridor_queries": 1656,
+            "corridor_pair_tests_native": 717,
+            "corridor_wall_s": 0.15454741300482056,
+            "rich_trace_containers_s": 0.002412163995359151,
+            "transition_native_s": 0.002004899997245957,
+            "transition_native": 240,
+            "solver_and_lookup_s": 0.009730257993396663,
+            "agent_propagation_s": 0.016553028994621855,
+            "agent_propagation_requests": 1656,
+            "footprint_native_s": 0.1407591539996247,
+            "footprint_native": 240,
+            "footprint_wall_s": 0.26628215199707483,
+            "nearest_requests": 526,
+            "nearest_indexed": 76,
+            "nearest_wall_s": 0.018749819999356987,
+            "exact_prefix_snapshots": 134,
+            "exact_prefix_steps_hit": 6,
+            "exact_prefix_restores": 6,
+            "geometry_exact_checks": 1495,
+            "same_corridor_with_source": 1416,
+            "geometry_identity_hits": 3246,
+            "corridor_pair_tests_reused": 3246,
+            "corridor_all_narrow_tests_reused": 1263,
+            "transition_cache_hits": 1416,
+            "footprint_cache_hits": 1416,
+            "nearest_cache_hits": 450
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.011876299999585171,
+            "foreground_per_cell_s": 0.02144996599872684,
+            "initial_local_source_s": 1.4153041060003488,
+            "extra_hook_reads_s_included_in_local_s": 0.01974588500752361,
+            "scoring_s": 0.018428689999836934,
+            "whole_guard_s": 0.33778356099946905,
+            "target_scoring_from_source_s": 0.07730186400067396
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 1.0821848539999337,
+          "counts": {
+            "queried": 1,
+            "certified": 38,
+            "geometry": 3,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 33
+          },
+          "work": {
+            "setup_s": 0.00010264099955747952,
+            "corridor_queries": 240,
+            "corridor_pair_tests_native": 564,
+            "corridor_wall_s": 0.09844793599768309,
+            "rich_trace_containers_s": 0.00047713899812151794,
+            "transition_native_s": 0.002062364999346755,
+            "transition_native": 240,
+            "solver_and_lookup_s": 0.003605139999763196,
+            "agent_propagation_s": 0.004759760996876139,
+            "agent_propagation_requests": 240,
+            "footprint_native_s": 0.14530652099801955,
+            "footprint_native": 240,
+            "footprint_wall_s": 0.14756066200152418,
+            "nearest_requests": 76,
+            "nearest_indexed": 76,
+            "nearest_wall_s": 0.018357479999394855,
+            "exact_prefix_snapshots": 20
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.011939710999286035,
+            "foreground_per_cell_s": 0.02142020300061631,
+            "initial_local_source_s": 0.4250957799999924,
+            "extra_hook_reads_s_included_in_local_s": 0.0034210240087304555,
+            "scoring_s": 0.0024605329999758396,
+            "whole_guard_s": 0.522175664000315,
+            "target_scoring_from_source_s": 0.09321357200087732
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240,
+          "compared_source_worlds": 6,
+          "compared_source_changed_actor_steps": 0,
+          "compared_source_native_solver_calls": 0,
+          "compared_source_native_box_rebuilds": 0
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240,
+          "compared_source_worlds": 38,
+          "compared_source_changed_actor_steps": 0,
+          "compared_source_native_solver_calls": 0,
+          "compared_source_native_box_rebuilds": 0
+        }
+      }
+    },
+    {
+      "token": "acbbaf02b5e05b5b",
+      "recording": "2021.10.06.04.07.24_veh-49",
+      "stratum": "low",
+      "actors_t0": 4,
+      "methods": {
+        "stock": {
+          "wall_s": 22.755200883999805,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 2.1400001060101204e-07,
+            "envelope_s": 4.228999387123622e-06,
+            "regular_rollout_s": 22.69939483899816,
+            "scoring_s": 0.05538934700052778
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 3.1766439220000393,
+          "counts": {
+            "queried": 34,
+            "geometry": 8,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.00405524700136084,
+            "corridor_queries": 6944,
+            "corridor_pair_tests_native": 468,
+            "corridor_wall_s": 0.23700895502270214,
+            "transition_native_s": 0.0020208670034662646,
+            "transition_native": 240,
+            "solver_and_lookup_s": 0.03246802398325599,
+            "agent_propagation_s": 0.059334449989819404,
+            "agent_propagation_requests": 6944,
+            "footprint_native_s": 0.11341215900120005,
+            "footprint_native": 240,
+            "footprint_wall_s": 0.6483301689822838,
+            "nearest_requests": 3472,
+            "nearest_indexed": 120,
+            "nearest_wall_s": 0.020994463016904774,
+            "exact_prefix_snapshots": 134,
+            "exact_prefix_steps_hit": 304,
+            "exact_prefix_restores": 33,
+            "geometry_exact_checks": 6734,
+            "same_corridor_with_source": 6704,
+            "geometry_identity_hits": 12200,
+            "corridor_pair_tests_reused": 12206,
+            "corridor_all_narrow_tests_reused": 6680,
+            "transition_cache_hits": 6704,
+            "footprint_cache_hits": 6704,
+            "nearest_cache_hits": 3352
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.005435897000552359,
+            "foreground_per_cell_s": 0.02240354300101899,
+            "initial_local_source_s": 3.10202877400161,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.04196261300194237
+          }
+        },
+        "across": {
+          "wall_s": 0.8282494079999196,
+          "counts": {
+            "queried": 1,
+            "certified": 33,
+            "geometry": 8,
+            "guard_refusals": 0,
+            "cross_ego_certified": 29
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 2.7000032787327655e-07,
+            "envelope_s": 0.00020051499996043276,
+            "known_background_once_s": 0.0053090749997863895,
+            "foreground_geometry_s": 0.0220002029996067,
+            "rich_trace_build_s_included_in_rollout": 0.003936945004625159,
+            "audited_rollout_s": 0.3046120809999593,
+            "scoring_s": 0.001199752000047738,
+            "rich_trace_read_and_guard_s": 0.4515471179997803,
+            "scoring_transferred_geometry_s": 0.042437203001554735
+          }
+        },
+        "prefix_within": {
+          "wall_s": 1.229479566000009,
+          "counts": {
+            "queried": 7,
+            "certified": 27,
+            "geometry": 8,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0007150590008677682,
+            "corridor_queries": 1656,
+            "corridor_pair_tests_native": 468,
+            "corridor_wall_s": 0.08294901000363097,
+            "rich_trace_containers_s": 0.002233833993159351,
+            "transition_native_s": 0.002020612000251276,
+            "transition_native": 240,
+            "solver_and_lookup_s": 0.009143542012225225,
+            "agent_propagation_s": 0.014856115986276563,
+            "agent_propagation_requests": 1656,
+            "footprint_native_s": 0.11699939899926903,
+            "footprint_native": 240,
+            "footprint_wall_s": 0.23291239000991482,
+            "nearest_requests": 828,
+            "nearest_indexed": 120,
+            "nearest_wall_s": 0.01635362199294832,
+            "exact_prefix_snapshots": 134,
+            "exact_prefix_steps_hit": 6,
+            "exact_prefix_restores": 6,
+            "geometry_exact_checks": 1446,
+            "same_corridor_with_source": 1416,
+            "geometry_identity_hits": 2586,
+            "corridor_pair_tests_reused": 2592,
+            "corridor_all_narrow_tests_reused": 1392,
+            "transition_cache_hits": 1416,
+            "footprint_cache_hits": 1416,
+            "nearest_cache_hits": 708
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.005346334000478237,
+            "foreground_per_cell_s": 0.02153456699988965,
+            "initial_local_source_s": 0.881811665999976,
+            "extra_hook_reads_s_included_in_local_s": 0.020731504007017065,
+            "scoring_s": 0.008312389999900915,
+            "whole_guard_s": 0.27153055500002665,
+            "target_scoring_from_source_s": 0.03300974599960682
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 0.8461836890000995,
+          "counts": {
+            "queried": 1,
+            "certified": 33,
+            "geometry": 8,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 29
+          },
+          "work": {
+            "setup_s": 0.0002709339996727067,
+            "corridor_queries": 240,
+            "corridor_pair_tests_native": 444,
+            "corridor_wall_s": 0.042463216998839926,
+            "rich_trace_containers_s": 0.00048539499857724877,
+            "transition_native_s": 0.00207540200335643,
+            "transition_native": 240,
+            "solver_and_lookup_s": 0.003650018997632287,
+            "agent_propagation_s": 0.004983585998616036,
+            "agent_propagation_requests": 240,
+            "footprint_native_s": 0.11713674299653576,
+            "footprint_native": 240,
+            "footprint_wall_s": 0.11889294600086942,
+            "nearest_requests": 120,
+            "nearest_indexed": 120,
+            "nearest_wall_s": 0.015970690999438375,
+            "exact_prefix_snapshots": 20
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.02377992899982928,
+            "foreground_per_cell_s": 0.022127754000848654,
+            "initial_local_source_s": 0.2899940100001004,
+            "extra_hook_reads_s_included_in_local_s": 0.0038555670025743893,
+            "scoring_s": 0.0012431909999577329,
+            "whole_guard_s": 0.46115803999873606,
+            "target_scoring_from_source_s": 0.04308523400186459
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240,
+          "compared_source_worlds": 33,
+          "compared_source_changed_actor_steps": 0,
+          "compared_source_native_solver_calls": 0,
+          "compared_source_native_box_rebuilds": 0
+        },
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 240,
+          "first_source_native_solver_calls": 240,
+          "first_source_native_box_rebuilds": 240,
+          "compared_source_worlds": 6,
+          "compared_source_changed_actor_steps": 0,
+          "compared_source_native_solver_calls": 0,
+          "compared_source_native_box_rebuilds": 0
+        }
+      }
+    },
+    {
+      "token": "0a19dbb3cf7a5b78",
+      "recording": "2021.09.16.20.23.58_veh-45",
+      "stratum": "middle",
+      "actors_t0": 10,
+      "methods": {
+        "stock": {
+          "wall_s": 51.118764970999564,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 2.1189998733461834e-06,
+            "envelope_s": 1.1924000318686012e-05,
+            "regular_rollout_s": 50.912017200998434,
+            "scoring_s": 0.20607901800167383
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 12.925123907999932,
+          "counts": {
+            "queried": 29,
+            "geometry": 13,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.004982702000688732,
+            "corridor_queries": 14650,
+            "corridor_pair_tests_native": 36236,
+            "corridor_wall_s": 2.7961147929668186,
+            "transition_native_s": 0.018464851009866834,
+            "transition_native": 1993,
+            "solver_and_lookup_s": 0.09963301399284319,
+            "agent_propagation_s": 0.1867491919938402,
+            "agent_propagation_requests": 14650,
+            "footprint_native_s": 1.1262836029941354,
+            "footprint_native": 1962,
+            "footprint_wall_s": 2.3859268569749474,
+            "nearest_requests": 6714,
+            "nearest_indexed": 5441,
+            "nearest_wall_s": 1.0081801820001601,
+            "exact_prefix_snapshots": 115,
+            "exact_prefix_steps_hit": 275,
+            "exact_prefix_restores": 28,
+            "geometry_exact_checks": 19923,
+            "same_corridor_with_source": 9617,
+            "geometry_identity_hits": 48030,
+            "corridor_pair_tests_reused": 48093,
+            "corridor_all_narrow_tests_reused": 6436,
+            "transition_cache_hits": 12657,
+            "footprint_cache_hits": 12688,
+            "nearest_cache_hits": 1273
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.017520867999792245,
+            "foreground_per_cell_s": 0.019340485998782242,
+            "initial_local_source_s": 12.741635563000727,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.1421839990011904
+          }
+        },
+        "across": {
+          "wall_s": 24.055461325000124,
+          "counts": {
+            "queried": 25,
+            "certified": 4,
+            "geometry": 13,
+            "guard_refusals": 24,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 4.890002855972853e-07,
+            "envelope_s": 0.00020011899914607056,
+            "known_background_once_s": 0.017115341001044726,
+            "foreground_geometry_s": 0.01896159400075703,
+            "rich_trace_build_s_included_in_rollout": 0.2038547659735741,
+            "audited_rollout_s": 0.9311629290000383,
+            "scoring_s": 0.10626999300166062,
+            "rich_trace_read_and_guard_s": 0.6880659750054292,
+            "fallback_rollout_s": 22.273431095000888,
+            "scoring_transferred_geometry_s": 0.019092736999937188
+          }
+        },
+        "prefix_within": {
+          "wall_s": 12.01760186699994,
+          "counts": {
+            "queried": 25,
+            "certified": 4,
+            "geometry": 13,
+            "local_fallback_worlds": 19,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.004408558999784873,
+            "corridor_queries": 13050,
+            "corridor_pair_tests_native": 33171,
+            "corridor_wall_s": 2.5444588170003044,
+            "rich_trace_containers_s": 0.023185097014902567,
+            "transition_native_s": 0.01751725200574583,
+            "transition_native": 1993,
+            "solver_and_lookup_s": 0.08447454502856999,
+            "agent_propagation_s": 0.14963272099657843,
+            "agent_propagation_requests": 13050,
+            "footprint_native_s": 1.116414551996968,
+            "footprint_native": 1962,
+            "footprint_wall_s": 2.181581187964639,
+            "nearest_requests": 6025,
+            "nearest_indexed": 4885,
+            "nearest_wall_s": 0.8765917789764899,
+            "exact_prefix_snapshots": 115,
+            "exact_prefix_steps_hit": 195,
+            "exact_prefix_restores": 24,
+            "geometry_exact_checks": 17581,
+            "same_corridor_with_source": 8493,
+            "geometry_identity_hits": 41915,
+            "corridor_pair_tests_reused": 41970,
+            "corridor_all_narrow_tests_reused": 5638,
+            "transition_cache_hits": 11057,
+            "footprint_cache_hits": 11088,
+            "nearest_cache_hits": 1140
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.01698017799981244,
+            "foreground_per_cell_s": 0.019014147999314446,
+            "initial_local_source_s": 3.8327717699994537,
+            "extra_hook_reads_s_included_in_local_s": 0.158888637036398,
+            "scoring_s": 0.11517891700168548,
+            "whole_guard_s": 0.21176564799952757,
+            "local_fallback_s": 7.800059799001247,
+            "target_scoring_from_source_s": 0.0174709369998709
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 12.456743508999807,
+          "counts": {
+            "queried": 25,
+            "certified": 4,
+            "geometry": 13,
+            "local_fallback_worlds": 24,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.004296554000120523,
+            "corridor_queries": 13050,
+            "corridor_pair_tests_native": 33171,
+            "corridor_wall_s": 2.516230195994467,
+            "rich_trace_containers_s": 0.02319363199376312,
+            "transition_native_s": 0.01728549701283555,
+            "transition_native": 1993,
+            "solver_and_lookup_s": 0.08465443999830313,
+            "agent_propagation_s": 0.14963829204407375,
+            "agent_propagation_requests": 13050,
+            "footprint_native_s": 1.1013689279993741,
+            "footprint_native": 1962,
+            "footprint_wall_s": 2.1670776850182847,
+            "nearest_requests": 6025,
+            "nearest_indexed": 4885,
+            "nearest_wall_s": 0.8797062560138329,
+            "exact_prefix_snapshots": 115,
+            "exact_prefix_steps_hit": 195,
+            "exact_prefix_restores": 24,
+            "geometry_exact_checks": 17581,
+            "same_corridor_with_source": 8493,
+            "geometry_identity_hits": 41915,
+            "corridor_pair_tests_reused": 41970,
+            "corridor_all_narrow_tests_reused": 5638,
+            "transition_cache_hits": 11057,
+            "footprint_cache_hits": 11088,
+            "nearest_cache_hits": 1140
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.017216473001099075,
+            "foreground_per_cell_s": 0.019150966998495278,
+            "initial_local_source_s": 0.9362450039998294,
+            "extra_hook_reads_s_included_in_local_s": 0.1592603929557299,
+            "scoring_s": 0.11593838099952336,
+            "whole_guard_s": 0.6733364939973399,
+            "local_fallback_s": 10.668889070001114,
+            "target_scoring_from_source_s": 0.020993909000480926
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 600,
+          "first_source_native_solver_calls": 600,
+          "first_source_native_box_rebuilds": 600,
+          "compared_source_worlds": 28,
+          "compared_source_changed_actor_steps": 4905,
+          "compared_source_native_solver_calls": 1393,
+          "compared_source_native_box_rebuilds": 1362
+        },
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 600,
+          "first_source_native_solver_calls": 600,
+          "first_source_native_box_rebuilds": 600,
+          "compared_source_worlds": 24,
+          "compared_source_changed_actor_steps": 4303,
+          "compared_source_native_solver_calls": 1393,
+          "compared_source_native_box_rebuilds": 1362
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 600,
+          "first_source_native_solver_calls": 600,
+          "first_source_native_box_rebuilds": 600,
+          "compared_source_worlds": 24,
+          "compared_source_changed_actor_steps": 4303,
+          "compared_source_native_solver_calls": 1393,
+          "compared_source_native_box_rebuilds": 1362
+        }
+      }
+    },
+    {
+      "token": "05b988dad38b56b4",
+      "recording": "2021.08.30.16.54.42_veh-40",
+      "stratum": "middle",
+      "actors_t0": 10,
+      "methods": {
+        "stock": {
+          "wall_s": 68.03088057299965,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 4.110002009838354e-07,
+            "envelope_s": 4.5240008148539346e-06,
+            "regular_rollout_s": 67.77201577300002,
+            "scoring_s": 0.25826017300005333
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 11.878510813000048,
+          "counts": {
+            "queried": 26,
+            "geometry": 16,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.004607038001267938,
+            "corridor_queries": 13060,
+            "corridor_pair_tests_native": 26538,
+            "corridor_wall_s": 2.323226312988936,
+            "nearest_requests": 6590,
+            "nearest_indexed": 2594,
+            "nearest_wall_s": 0.6236540899781176,
+            "transition_native_s": 0.01377442400689688,
+            "transition_native": 1508,
+            "solver_and_lookup_s": 0.0793185679904127,
+            "agent_propagation_s": 0.13577191897502416,
+            "agent_propagation_requests": 13060,
+            "footprint_native_s": 0.8370683880007164,
+            "footprint_native": 1480,
+            "footprint_wall_s": 1.8684449410166053,
+            "exact_prefix_snapshots": 96,
+            "exact_prefix_steps_hit": 254,
+            "exact_prefix_restores": 25,
+            "geometry_exact_checks": 16151,
+            "same_corridor_with_source": 11566,
+            "geometry_identity_hits": 131737,
+            "corridor_pair_tests_reused": 131761,
+            "transition_cache_hits": 11552,
+            "footprint_cache_hits": 11580,
+            "corridor_all_narrow_tests_reused": 8510,
+            "nearest_cache_hits": 3996
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.02751170500096123,
+            "foreground_per_cell_s": 0.016156199000761262,
+            "initial_local_source_s": 11.667762145999859,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.16277582699922277
+          }
+        },
+        "across": {
+          "wall_s": 14.641268846000003,
+          "counts": {
+            "queried": 10,
+            "certified": 16,
+            "geometry": 16,
+            "guard_refusals": 9,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.244000031874748e-06,
+            "envelope_s": 0.00030304299980343785,
+            "known_background_once_s": 0.048115308999967965,
+            "foreground_geometry_s": 0.015794994001680607,
+            "rich_trace_build_s_included_in_rollout": 0.09836913301523964,
+            "audited_rollout_s": 1.4262264940002751,
+            "scoring_s": 0.05946421999988161,
+            "rich_trace_read_and_guard_s": 1.1081770420000794,
+            "scoring_transferred_geometry_s": 0.09051879200023905,
+            "fallback_rollout_s": 11.890863899000124
+          }
+        },
+        "prefix_within": {
+          "wall_s": 7.936073524000221,
+          "counts": {
+            "queried": 10,
+            "certified": 16,
+            "geometry": 16,
+            "local_fallback_worlds": 5,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0020884820000901527,
+            "corridor_queries": 5460,
+            "corridor_pair_tests_native": 24761,
+            "corridor_wall_s": 1.9128511059902849,
+            "rich_trace_containers_s": 0.011555298983694229,
+            "nearest_requests": 2790,
+            "nearest_indexed": 1577,
+            "nearest_wall_s": 0.3930665199873147,
+            "transition_native_s": 0.01343946599854462,
+            "transition_native": 1508,
+            "solver_and_lookup_s": 0.04470387698893319,
+            "agent_propagation_s": 0.07228812701941933,
+            "agent_propagation_requests": 5460,
+            "footprint_native_s": 0.8735070809971148,
+            "footprint_native": 1480,
+            "footprint_wall_s": 1.2598128109857498,
+            "exact_prefix_snapshots": 96,
+            "exact_prefix_steps_hit": 54,
+            "exact_prefix_restores": 9,
+            "geometry_exact_checks": 6774,
+            "same_corridor_with_source": 3966,
+            "geometry_identity_hits": 42745,
+            "corridor_pair_tests_reused": 42769,
+            "transition_cache_hits": 3952,
+            "footprint_cache_hits": 3980,
+            "corridor_all_narrow_tests_reused": 2687,
+            "nearest_cache_hits": 1213
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.027626828999927966,
+            "foreground_per_cell_s": 0.015789337997830444,
+            "initial_local_source_s": 4.779325564000374,
+            "extra_hook_reads_s_included_in_local_s": 0.07127781701137792,
+            "scoring_s": 0.060807137999745464,
+            "whole_guard_s": 1.028491982999185,
+            "target_scoring_from_source_s": 0.09107704200050648,
+            "local_fallback_s": 1.928419440000198
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 7.795488872000078,
+          "counts": {
+            "queried": 10,
+            "certified": 16,
+            "geometry": 16,
+            "local_fallback_worlds": 9,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0018704560002333892,
+            "corridor_queries": 5460,
+            "corridor_pair_tests_native": 24761,
+            "corridor_wall_s": 1.8277031730012823,
+            "rich_trace_containers_s": 0.009864111014394439,
+            "nearest_requests": 2790,
+            "nearest_indexed": 1577,
+            "nearest_wall_s": 0.382194227996024,
+            "transition_native_s": 0.013174150004488183,
+            "transition_native": 1508,
+            "solver_and_lookup_s": 0.043897376016502676,
+            "agent_propagation_s": 0.06777502501199706,
+            "agent_propagation_requests": 5460,
+            "footprint_native_s": 0.8439881750105087,
+            "footprint_native": 1480,
+            "footprint_wall_s": 1.2169358629766975,
+            "exact_prefix_snapshots": 96,
+            "exact_prefix_steps_hit": 54,
+            "exact_prefix_restores": 9,
+            "geometry_exact_checks": 6774,
+            "same_corridor_with_source": 3966,
+            "geometry_identity_hits": 42745,
+            "corridor_pair_tests_reused": 42769,
+            "transition_cache_hits": 3952,
+            "footprint_cache_hits": 3980,
+            "corridor_all_narrow_tests_reused": 2687,
+            "nearest_cache_hits": 1213
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.027578162999361666,
+            "foreground_per_cell_s": 0.01573492499983331,
+            "initial_local_source_s": 1.307266805999916,
+            "extra_hook_reads_s_included_in_local_s": 0.06903492600031313,
+            "scoring_s": 0.058474714999647404,
+            "whole_guard_s": 1.0891136110030857,
+            "target_scoring_from_source_s": 0.09038104999990537,
+            "local_fallback_s": 5.202169612000944
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 600,
+          "first_source_native_solver_calls": 600,
+          "first_source_native_box_rebuilds": 600,
+          "compared_source_worlds": 9,
+          "compared_source_changed_actor_steps": 972,
+          "compared_source_native_solver_calls": 908,
+          "compared_source_native_box_rebuilds": 880
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 600,
+          "first_source_native_solver_calls": 600,
+          "first_source_native_box_rebuilds": 600,
+          "compared_source_worlds": 9,
+          "compared_source_changed_actor_steps": 972,
+          "compared_source_native_solver_calls": 908,
+          "compared_source_native_box_rebuilds": 880
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 600,
+          "first_source_native_solver_calls": 600,
+          "first_source_native_box_rebuilds": 600,
+          "compared_source_worlds": 25,
+          "compared_source_changed_actor_steps": 972,
+          "compared_source_native_solver_calls": 908,
+          "compared_source_native_box_rebuilds": 880
+        }
+      }
+    },
+    {
+      "token": "cf3f6357d33b52f3",
+      "recording": "2021.09.16.20.30.08_veh-42",
+      "stratum": "middle",
+      "actors_t0": 10,
+      "methods": {
+        "stock": {
+          "wall_s": 46.381410469,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.8000000636675395e-06,
+            "envelope_s": 9.269000202039024e-06,
+            "regular_rollout_s": 46.27054495100083,
+            "scoring_s": 0.1102920469993478
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 10.936959719000242,
+          "counts": {
+            "queried": 34,
+            "geometry": 8,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.005391475999658724,
+            "corridor_queries": 15283,
+            "corridor_pair_tests_native": 6666,
+            "corridor_wall_s": 1.2108572299339357,
+            "nearest_requests": 10237,
+            "nearest_indexed": 1392,
+            "nearest_wall_s": 0.28776478600047994,
+            "transition_native_s": 0.015046934992369643,
+            "transition_native": 1714,
+            "solver_and_lookup_s": 0.08238976599841408,
+            "agent_propagation_s": 0.15316678300359854,
+            "agent_propagation_requests": 15283,
+            "footprint_native_s": 0.9575855589982893,
+            "footprint_native": 1714,
+            "footprint_wall_s": 2.075454254970282,
+            "exact_prefix_snapshots": 117,
+            "exact_prefix_steps_hit": 299,
+            "exact_prefix_restores": 33,
+            "geometry_exact_checks": 16092,
+            "same_corridor_with_source": 13119,
+            "geometry_identity_hits": 35070,
+            "corridor_pair_tests_reused": 35100,
+            "corridor_all_narrow_tests_reused": 11812,
+            "nearest_cache_hits": 8845,
+            "transition_cache_hits": 13569,
+            "footprint_cache_hits": 13569
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.006947937999484566,
+            "foreground_per_cell_s": 0.0219547530014097,
+            "initial_local_source_s": 10.818136194001454,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.08464233699987744
+          }
+        },
+        "across": {
+          "wall_s": 23.037625758000104,
+          "counts": {
+            "queried": 25,
+            "geometry": 8,
+            "certified": 9,
+            "guard_refusals": 24,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 5.540000529435929e-07,
+            "envelope_s": 0.0001927849993990094,
+            "known_background_once_s": 0.006743805999121832,
+            "foreground_geometry_s": 0.022152213999106607,
+            "rich_trace_build_s_included_in_rollout": 0.2030379160528355,
+            "audited_rollout_s": 0.8190278479996778,
+            "scoring_s": 0.05254589800006215,
+            "rich_trace_read_and_guard_s": 2.153484489996117,
+            "fallback_rollout_s": 19.96257536299936,
+            "scoring_transferred_geometry_s": 0.019324590999076463
+          }
+        },
+        "prefix_within": {
+          "wall_s": 11.142255918000046,
+          "counts": {
+            "queried": 25,
+            "geometry": 8,
+            "certified": 9,
+            "local_fallback_worlds": 18,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.004553893000320386,
+            "corridor_queries": 11724,
+            "corridor_pair_tests_native": 6358,
+            "corridor_wall_s": 1.0807182920170817,
+            "rich_trace_containers_s": 0.01712048501076424,
+            "nearest_requests": 7905,
+            "nearest_indexed": 1392,
+            "nearest_wall_s": 0.2817656090001037,
+            "transition_native_s": 0.014415972000278998,
+            "transition_native": 1714,
+            "solver_and_lookup_s": 0.06981787002132478,
+            "agent_propagation_s": 0.1245580419745238,
+            "agent_propagation_requests": 11724,
+            "footprint_native_s": 0.9620484689953628,
+            "footprint_native": 1714,
+            "footprint_wall_s": 1.8377294790097949,
+            "exact_prefix_snapshots": 117,
+            "exact_prefix_steps_hit": 168,
+            "exact_prefix_restores": 24,
+            "geometry_exact_checks": 12245,
+            "same_corridor_with_source": 9560,
+            "geometry_identity_hits": 25890,
+            "corridor_pair_tests_reused": 25920,
+            "corridor_all_narrow_tests_reused": 8561,
+            "nearest_cache_hits": 6513,
+            "transition_cache_hits": 10010,
+            "footprint_cache_hits": 10010
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.007198626000445074,
+            "foreground_per_cell_s": 0.0221678310012976,
+            "initial_local_source_s": 3.956518497000161,
+            "extra_hook_reads_s_included_in_local_s": 0.15260296603537427,
+            "scoring_s": 0.05991862499922718,
+            "whole_guard_s": 1.9456085489969155,
+            "local_fallback_s": 5.127820560999226,
+            "target_scoring_from_source_s": 0.018471259999842005
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 11.392816538000261,
+          "counts": {
+            "queried": 25,
+            "geometry": 8,
+            "certified": 9,
+            "local_fallback_worlds": 24,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0043841379988407425,
+            "corridor_queries": 11724,
+            "corridor_pair_tests_native": 6358,
+            "corridor_wall_s": 1.0903181009780383,
+            "rich_trace_containers_s": 0.017124947984939354,
+            "nearest_requests": 7905,
+            "nearest_indexed": 1392,
+            "nearest_wall_s": 0.28719210400458905,
+            "transition_native_s": 0.014666521999060933,
+            "transition_native": 1714,
+            "solver_and_lookup_s": 0.0685354899515005,
+            "agent_propagation_s": 0.12207218601406566,
+            "agent_propagation_requests": 11724,
+            "footprint_native_s": 0.9886118940003144,
+            "footprint_native": 1714,
+            "footprint_wall_s": 1.84699458799696,
+            "exact_prefix_snapshots": 117,
+            "exact_prefix_steps_hit": 168,
+            "exact_prefix_restores": 24,
+            "geometry_exact_checks": 12245,
+            "same_corridor_with_source": 9560,
+            "geometry_identity_hits": 25890,
+            "corridor_pair_tests_reused": 25920,
+            "corridor_all_narrow_tests_reused": 8561,
+            "nearest_cache_hits": 6513,
+            "transition_cache_hits": 10010,
+            "footprint_cache_hits": 10010
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.0068604250000134925,
+            "foreground_per_cell_s": 0.02171851400134983,
+            "initial_local_source_s": 0.8525965260000703,
+            "extra_hook_reads_s_included_in_local_s": 0.1501065919787834,
+            "scoring_s": 0.05995688099983454,
+            "whole_guard_s": 2.137968657995316,
+            "local_fallback_s": 8.28965597000024,
+            "target_scoring_from_source_s": 0.01851847300031295
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 527,
+          "first_source_native_solver_calls": 527,
+          "first_source_native_box_rebuilds": 527,
+          "compared_source_worlds": 24,
+          "compared_source_changed_actor_steps": 1847,
+          "compared_source_native_solver_calls": 1187,
+          "compared_source_native_box_rebuilds": 1187
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 527,
+          "first_source_native_solver_calls": 527,
+          "first_source_native_box_rebuilds": 527,
+          "compared_source_worlds": 24,
+          "compared_source_changed_actor_steps": 1847,
+          "compared_source_native_solver_calls": 1187,
+          "compared_source_native_box_rebuilds": 1187
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 527,
+          "first_source_native_solver_calls": 527,
+          "first_source_native_box_rebuilds": 527,
+          "compared_source_worlds": 33,
+          "compared_source_changed_actor_steps": 1847,
+          "compared_source_native_solver_calls": 1187,
+          "compared_source_native_box_rebuilds": 1187
+        }
+      }
+    },
+    {
+      "token": "86f31802ef94539a",
+      "recording": "2021.10.06.02.32.50_veh-53",
+      "stratum": "middle",
+      "actors_t0": 11,
+      "methods": {
+        "stock": {
+          "wall_s": 54.32254812800011,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 3.669997568067629e-07,
+            "envelope_s": 4.663999334297841e-06,
+            "regular_rollout_s": 54.070411564000096,
+            "scoring_s": 0.2515895749984338
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 9.237668614000086,
+          "counts": {
+            "queried": 25,
+            "geometry": 17,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.004571653999391856,
+            "corridor_queries": 13313,
+            "corridor_pair_tests_native": 7880,
+            "corridor_wall_s": 1.052685429000121,
+            "transition_native_s": 0.007912484006283194,
+            "transition_native": 862,
+            "solver_and_lookup_s": 0.06910184201979064,
+            "agent_propagation_s": 0.12783209697408893,
+            "agent_propagation_requests": 13313,
+            "footprint_native_s": 0.4754385249966617,
+            "footprint_native": 810,
+            "footprint_wall_s": 1.5751466549822908,
+            "nearest_requests": 4046,
+            "nearest_indexed": 589,
+            "nearest_wall_s": 0.26262409501259754,
+            "exact_prefix_snapshots": 99,
+            "footprint_cache_hits": 12503,
+            "nearest_tie_native": 72,
+            "transition_cache_hits": 12451,
+            "exact_prefix_steps_hit": 206,
+            "exact_prefix_restores": 24,
+            "geometry_exact_checks": 13145,
+            "same_corridor_with_source": 12033,
+            "geometry_identity_hits": 56515,
+            "corridor_pair_tests_reused": 56525,
+            "corridor_all_narrow_tests_reused": 11478,
+            "nearest_cache_hits": 3457
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.027537997000308678,
+            "foreground_per_cell_s": 0.01956041999937952,
+            "initial_local_source_s": 9.007519139999204,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.1783185929989486
+          }
+        },
+        "across": {
+          "wall_s": 6.696825977000117,
+          "counts": {
+            "queried": 6,
+            "certified": 19,
+            "geometry": 17,
+            "guard_refusals": 5,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 2.7199985197512433e-07,
+            "envelope_s": 0.0005445609999696899,
+            "known_background_once_s": 0.02628325599971504,
+            "foreground_geometry_s": 0.019123233002574125,
+            "rich_trace_build_s_included_in_rollout": 0.05019595298335844,
+            "audited_rollout_s": 1.0103351749999092,
+            "scoring_s": 0.034732405000340805,
+            "rich_trace_read_and_guard_s": 0.5016853979977896,
+            "scoring_transferred_geometry_s": 0.1097349229989959,
+            "fallback_rollout_s": 4.9926112940001985
+          }
+        },
+        "prefix_within": {
+          "wall_s": 4.069956474999799,
+          "counts": {
+            "queried": 6,
+            "certified": 19,
+            "geometry": 17,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0012404370008880505,
+            "corridor_queries": 3660,
+            "corridor_pair_tests_native": 7880,
+            "corridor_wall_s": 0.6994928279818851,
+            "rich_trace_containers_s": 0.005996637996304344,
+            "transition_native_s": 0.007482601002720912,
+            "transition_native": 862,
+            "solver_and_lookup_s": 0.02597888999935094,
+            "agent_propagation_s": 0.041843045985842764,
+            "agent_propagation_requests": 3660,
+            "footprint_native_s": 0.465697007001836,
+            "footprint_native": 810,
+            "footprint_wall_s": 0.7389671309883852,
+            "nearest_requests": 1128,
+            "nearest_indexed": 541,
+            "nearest_wall_s": 0.16065912799058424,
+            "exact_prefix_snapshots": 99,
+            "footprint_cache_hits": 2850,
+            "nearest_tie_native": 24,
+            "transition_cache_hits": 2798,
+            "exact_prefix_steps_hit": 5,
+            "exact_prefix_restores": 5,
+            "geometry_exact_checks": 3492,
+            "same_corridor_with_source": 2380,
+            "geometry_identity_hits": 11784,
+            "corridor_pair_tests_reused": 11794,
+            "corridor_all_narrow_tests_reused": 1825,
+            "nearest_cache_hits": 587
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.027708972000709764,
+            "foreground_per_cell_s": 0.01906156299810391,
+            "initial_local_source_s": 3.4453919630009295,
+            "extra_hook_reads_s_included_in_local_s": 0.043124831976456335,
+            "scoring_s": 0.03962778800041633,
+            "whole_guard_s": 0.4249109419988599,
+            "target_scoring_from_source_s": 0.10847844899853953
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 4.280661588999919,
+          "counts": {
+            "queried": 6,
+            "certified": 19,
+            "geometry": 17,
+            "local_fallback_worlds": 5,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.001799821999611595,
+            "corridor_queries": 3660,
+            "corridor_pair_tests_native": 7880,
+            "corridor_wall_s": 0.6864763340036006,
+            "rich_trace_containers_s": 0.006244088980565721,
+            "transition_native_s": 0.007543748005446105,
+            "transition_native": 862,
+            "solver_and_lookup_s": 0.02703212800588517,
+            "agent_propagation_s": 0.045933467010854656,
+            "agent_propagation_requests": 3660,
+            "footprint_native_s": 0.4562665319917869,
+            "footprint_native": 810,
+            "footprint_wall_s": 0.7335241310038327,
+            "nearest_requests": 1128,
+            "nearest_indexed": 541,
+            "nearest_wall_s": 0.15903642799821682,
+            "exact_prefix_snapshots": 99,
+            "footprint_cache_hits": 2850,
+            "nearest_tie_native": 24,
+            "transition_cache_hits": 2798,
+            "exact_prefix_steps_hit": 5,
+            "exact_prefix_restores": 5,
+            "geometry_exact_checks": 3492,
+            "same_corridor_with_source": 2380,
+            "geometry_identity_hits": 11784,
+            "corridor_pair_tests_reused": 11794,
+            "corridor_all_narrow_tests_reused": 1825,
+            "nearest_cache_hits": 587
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.0518273899997439,
+            "foreground_per_cell_s": 0.0200140899996768,
+            "initial_local_source_s": 1.0551409149998108,
+            "extra_hook_reads_s_included_in_local_s": 0.04399787599004412,
+            "scoring_s": 0.040332816000500316,
+            "whole_guard_s": 0.5254700010013948,
+            "target_scoring_from_source_s": 0.11352546899979643,
+            "local_fallback_s": 2.4695062250002593
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 616,
+          "first_source_native_solver_calls": 609,
+          "first_source_native_box_rebuilds": 557,
+          "compared_source_worlds": 5,
+          "compared_source_changed_actor_steps": 358,
+          "compared_source_native_solver_calls": 253,
+          "compared_source_native_box_rebuilds": 253
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 616,
+          "first_source_native_solver_calls": 609,
+          "first_source_native_box_rebuilds": 557,
+          "compared_source_worlds": 24,
+          "compared_source_changed_actor_steps": 358,
+          "compared_source_native_solver_calls": 253,
+          "compared_source_native_box_rebuilds": 253
+        },
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 616,
+          "first_source_native_solver_calls": 609,
+          "first_source_native_box_rebuilds": 557,
+          "compared_source_worlds": 5,
+          "compared_source_changed_actor_steps": 358,
+          "compared_source_native_solver_calls": 253,
+          "compared_source_native_box_rebuilds": 253
+        }
+      }
+    },
+    {
+      "token": "1125ccbe385f53ff",
+      "recording": "2021.06.03.14.16.46_veh-47",
+      "stratum": "high",
+      "actors_t0": 27,
+      "methods": {
+        "stock": {
+          "wall_s": 146.86192087999962,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.5250002434186172e-06,
+            "envelope_s": 1.2581999271787936e-05,
+            "regular_rollout_s": 146.53911899200057,
+            "scoring_s": 0.3220717650001461
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 36.39475665599957,
+          "counts": {
+            "queried": 28,
+            "geometry": 14,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.01093968500072151,
+            "corridor_queries": 38826,
+            "corridor_pair_tests_native": 64231,
+            "corridor_wall_s": 7.283691501035719,
+            "nearest_requests": 27659,
+            "nearest_indexed": 5936,
+            "nearest_wall_s": 1.7460420369429812,
+            "transition_native_s": 0.021593577011117304,
+            "transition_native": 2348,
+            "solver_and_lookup_s": 0.2141729779727939,
+            "agent_propagation_s": 0.42257509806904636,
+            "agent_propagation_requests": 38826,
+            "footprint_native_s": 1.3552187110039995,
+            "footprint_native": 2290,
+            "footprint_wall_s": 4.668412979003733,
+            "exact_prefix_snapshots": 117,
+            "exact_prefix_steps_hit": 235,
+            "exact_prefix_restores": 27,
+            "geometry_exact_checks": 39106,
+            "same_corridor_with_source": 32758,
+            "geometry_identity_hits": 144435,
+            "corridor_pair_tests_reused": 144457,
+            "transition_cache_hits": 36478,
+            "footprint_cache_hits": 36536,
+            "corridor_all_narrow_tests_reused": 30861,
+            "nearest_cache_hits": 21723
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.024619044999326434,
+            "foreground_per_cell_s": 0.02431455900068613,
+            "initial_local_source_s": 36.09712516800073,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.24405707499772689
+          }
+        },
+        "across": {
+          "wall_s": 92.5256164819998,
+          "counts": {
+            "queried": 27,
+            "geometry": 14,
+            "certified": 1,
+            "guard_refusals": 26,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 5.040001269662753e-07,
+            "envelope_s": 0.00023914499979582615,
+            "known_background_once_s": 0.023804379000011977,
+            "foreground_geometry_s": 0.023264545999609254,
+            "rich_trace_build_s_included_in_rollout": 0.670552850846434,
+            "audited_rollout_s": 3.3851226099995984,
+            "scoring_s": 0.1893025279991889,
+            "rich_trace_read_and_guard_s": 5.05811423899695,
+            "fallback_rollout_s": 83.83656097600078,
+            "scoring_transferred_geometry_s": 0.008055748000060703
+          }
+        },
+        "prefix_within": {
+          "wall_s": 42.75013749499976,
+          "counts": {
+            "queried": 27,
+            "geometry": 14,
+            "certified": 1,
+            "local_fallback_worlds": 20,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.011978939999607974,
+            "corridor_queries": 37722,
+            "corridor_pair_tests_native": 64128,
+            "corridor_wall_s": 7.864393552961701,
+            "rich_trace_containers_s": 0.05941982496460696,
+            "nearest_requests": 26873,
+            "nearest_indexed": 5895,
+            "nearest_wall_s": 1.757888102958077,
+            "transition_native_s": 0.020691030998023052,
+            "transition_native": 2348,
+            "solver_and_lookup_s": 0.20836288297596184,
+            "agent_propagation_s": 0.3933075459754036,
+            "agent_propagation_requests": 37722,
+            "footprint_native_s": 1.4027573890139138,
+            "footprint_native": 2290,
+            "footprint_wall_s": 4.650682869065804,
+            "exact_prefix_snapshots": 117,
+            "exact_prefix_steps_hit": 216,
+            "exact_prefix_restores": 26,
+            "geometry_exact_checks": 37899,
+            "same_corridor_with_source": 31654,
+            "geometry_identity_hits": 138367,
+            "corridor_pair_tests_reused": 138389,
+            "transition_cache_hits": 35374,
+            "footprint_cache_hits": 35432,
+            "corridor_all_narrow_tests_reused": 29860,
+            "nearest_cache_hits": 20978
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.024522866000097565,
+            "foreground_per_cell_s": 0.023425042001235852,
+            "initial_local_source_s": 14.872717454999474,
+            "extra_hook_reads_s_included_in_local_s": 0.4959031789699111,
+            "scoring_s": 0.2275225320008758,
+            "whole_guard_s": 4.601661510997474,
+            "local_fallback_s": 22.98837048600126,
+            "target_scoring_from_source_s": 0.007215725999685674
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 43.38677354899983,
+          "counts": {
+            "queried": 27,
+            "geometry": 14,
+            "certified": 1,
+            "local_fallback_worlds": 26,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.011746619999030372,
+            "corridor_queries": 37722,
+            "corridor_pair_tests_native": 64128,
+            "corridor_wall_s": 7.86567196900296,
+            "rich_trace_containers_s": 0.06041372805066203,
+            "nearest_requests": 26873,
+            "nearest_indexed": 5895,
+            "nearest_wall_s": 1.7643776250038172,
+            "transition_native_s": 0.020713433015316696,
+            "transition_native": 2348,
+            "solver_and_lookup_s": 0.21311471603576138,
+            "agent_propagation_s": 0.40229120593721746,
+            "agent_propagation_requests": 37722,
+            "footprint_native_s": 1.3922633280003538,
+            "footprint_native": 2290,
+            "footprint_wall_s": 4.714052291987173,
+            "exact_prefix_snapshots": 117,
+            "exact_prefix_steps_hit": 216,
+            "exact_prefix_restores": 26,
+            "geometry_exact_checks": 37899,
+            "same_corridor_with_source": 31654,
+            "geometry_identity_hits": 138367,
+            "corridor_pair_tests_reused": 138389,
+            "transition_cache_hits": 35374,
+            "footprint_cache_hits": 35432,
+            "corridor_all_narrow_tests_reused": 29860,
+            "nearest_cache_hits": 20978
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.025408096000774094,
+            "foreground_per_cell_s": 0.023272764001376345,
+            "initial_local_source_s": 3.3971226270000443,
+            "extra_hook_reads_s_included_in_local_s": 0.5049094760274784,
+            "scoring_s": 0.23042382799985717,
+            "whole_guard_s": 5.006537852993006,
+            "local_fallback_s": 34.69144468799959,
+            "target_scoring_from_source_s": 0.007223785999940446
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 1604,
+          "first_source_native_solver_calls": 1604,
+          "first_source_native_box_rebuilds": 1604,
+          "compared_source_worlds": 27,
+          "compared_source_changed_actor_steps": 2035,
+          "compared_source_native_solver_calls": 744,
+          "compared_source_native_box_rebuilds": 686
+        },
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 1604,
+          "first_source_native_solver_calls": 1604,
+          "first_source_native_box_rebuilds": 1604,
+          "compared_source_worlds": 26,
+          "compared_source_changed_actor_steps": 2035,
+          "compared_source_native_solver_calls": 744,
+          "compared_source_native_box_rebuilds": 686
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 1604,
+          "first_source_native_solver_calls": 1604,
+          "first_source_native_box_rebuilds": 1604,
+          "compared_source_worlds": 26,
+          "compared_source_changed_actor_steps": 2035,
+          "compared_source_native_solver_calls": 744,
+          "compared_source_native_box_rebuilds": 686
+        }
+      }
+    },
+    {
+      "token": "2820a9399e525b58",
+      "recording": "2021.06.28.17.56.29_veh-47",
+      "stratum": "high",
+      "actors_t0": 33,
+      "methods": {
+        "stock": {
+          "wall_s": 159.8600745359995,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.3779999790131114e-06,
+            "envelope_s": 5.675000011251541e-06,
+            "regular_rollout_s": 159.04847738100125,
+            "scoring_s": 0.81096540200042
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 25.900667963999695,
+          "counts": {
+            "queried": 25,
+            "geometry": 17,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.011634733999017044,
+            "corridor_queries": 41232,
+            "corridor_pair_tests_native": 48321,
+            "corridor_wall_s": 4.736674200056314,
+            "nearest_requests": 18127,
+            "nearest_indexed": 3085,
+            "nearest_wall_s": 0.5515545540224593,
+            "transition_native_s": 0.02101688001630464,
+            "transition_native": 2444,
+            "solver_and_lookup_s": 0.20445996102489516,
+            "agent_propagation_s": 0.39265468405210413,
+            "agent_propagation_requests": 41232,
+            "footprint_native_s": 1.168239414002528,
+            "footprint_native": 2087,
+            "footprint_wall_s": 4.452821128980304,
+            "exact_prefix_snapshots": 99,
+            "footprint_cache_hits": 39145,
+            "transition_cache_hits": 38788,
+            "exact_prefix_steps_hit": 216,
+            "exact_prefix_restores": 24,
+            "geometry_exact_checks": 43954,
+            "same_corridor_with_source": 36815,
+            "geometry_identity_hits": 261806,
+            "corridor_pair_tests_reused": 261884,
+            "nearest_cache_hits": 15042,
+            "corridor_all_narrow_tests_reused": 32100
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.10001733799981594,
+            "foreground_per_cell_s": 0.021044946000984055,
+            "initial_local_source_s": 25.280813117000434,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.4944062140002643
+          }
+        },
+        "across": {
+          "wall_s": 23.703200174999893,
+          "counts": {
+            "queried": 6,
+            "certified": 19,
+            "geometry": 17,
+            "guard_refusals": 5,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.3750000107393134e-06,
+            "envelope_s": 0.0011451729997133953,
+            "known_background_once_s": 0.12808588800089638,
+            "foreground_geometry_s": 0.021212625998941803,
+            "rich_trace_build_s_included_in_rollout": 0.1643385290299193,
+            "audited_rollout_s": 4.021347590999994,
+            "scoring_s": 0.11879883799929303,
+            "rich_trace_read_and_guard_s": 1.8050973330000488,
+            "scoring_transferred_geometry_s": 0.3476238160005778,
+            "fallback_rollout_s": 17.25716058399985
+          }
+        },
+        "prefix_within": {
+          "wall_s": 12.507726703999651,
+          "counts": {
+            "queried": 6,
+            "certified": 19,
+            "geometry": 17,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0038216640000428015,
+            "corridor_queries": 11439,
+            "corridor_pair_tests_native": 44023,
+            "corridor_wall_s": 3.0806072510490594,
+            "rich_trace_containers_s": 0.017364997014738037,
+            "nearest_requests": 5021,
+            "nearest_indexed": 2184,
+            "nearest_wall_s": 0.4153057810035534,
+            "transition_native_s": 0.020395877001192275,
+            "transition_native": 2444,
+            "solver_and_lookup_s": 0.07739637697841317,
+            "agent_propagation_s": 0.13193214301963962,
+            "agent_propagation_requests": 11439,
+            "footprint_native_s": 1.1805294590071753,
+            "footprint_native": 2087,
+            "footprint_wall_s": 2.015071512011218,
+            "exact_prefix_snapshots": 99,
+            "footprint_cache_hits": 9352,
+            "transition_cache_hits": 8995,
+            "exact_prefix_steps_hit": 5,
+            "exact_prefix_restores": 5,
+            "geometry_exact_checks": 10271,
+            "same_corridor_with_source": 7022,
+            "geometry_identity_hits": 41726,
+            "corridor_pair_tests_reused": 41804,
+            "corridor_all_narrow_tests_reused": 6505,
+            "nearest_cache_hits": 2837
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.09284358099966994,
+            "foreground_per_cell_s": 0.020377622000069096,
+            "initial_local_source_s": 10.15032469199923,
+            "extra_hook_reads_s_included_in_local_s": 0.12343277098398175,
+            "scoring_s": 0.1228616990001683,
+            "whole_guard_s": 1.7695859320006093,
+            "target_scoring_from_source_s": 0.34748410299926036
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 12.836728825000137,
+          "counts": {
+            "queried": 6,
+            "certified": 19,
+            "geometry": 17,
+            "local_fallback_worlds": 5,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.0035794149989669677,
+            "corridor_queries": 11439,
+            "corridor_pair_tests_native": 44023,
+            "corridor_wall_s": 3.113079235985424,
+            "rich_trace_containers_s": 0.01760386103114797,
+            "nearest_requests": 5021,
+            "nearest_indexed": 2184,
+            "nearest_wall_s": 0.41865789101802875,
+            "transition_native_s": 0.020148566004991153,
+            "transition_native": 2444,
+            "solver_and_lookup_s": 0.0774133759673532,
+            "agent_propagation_s": 0.13220498296868755,
+            "agent_propagation_requests": 11439,
+            "footprint_native_s": 1.1795101140010047,
+            "footprint_native": 2087,
+            "footprint_wall_s": 2.0324928880181687,
+            "exact_prefix_snapshots": 99,
+            "footprint_cache_hits": 9352,
+            "transition_cache_hits": 8995,
+            "exact_prefix_steps_hit": 5,
+            "exact_prefix_restores": 5,
+            "geometry_exact_checks": 10271,
+            "same_corridor_with_source": 7022,
+            "geometry_identity_hits": 41726,
+            "corridor_pair_tests_reused": 41804,
+            "corridor_all_narrow_tests_reused": 6505,
+            "nearest_cache_hits": 2837
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.09315627299974949,
+            "foreground_per_cell_s": 0.020342617996902845,
+            "initial_local_source_s": 3.1029777029998513,
+            "extra_hook_reads_s_included_in_local_s": 0.12583226702054162,
+            "scoring_s": 0.12168922099908741,
+            "whole_guard_s": 1.8014670709999336,
+            "target_scoring_from_source_s": 0.35110533299985036,
+            "local_fallback_s": 7.34149378399934
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 1936,
+          "first_source_native_solver_calls": 1880,
+          "first_source_native_box_rebuilds": 1523,
+          "compared_source_worlds": 5,
+          "compared_source_changed_actor_steps": 851,
+          "compared_source_native_solver_calls": 564,
+          "compared_source_native_box_rebuilds": 564
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 1936,
+          "first_source_native_solver_calls": 1880,
+          "first_source_native_box_rebuilds": 1523,
+          "compared_source_worlds": 5,
+          "compared_source_changed_actor_steps": 851,
+          "compared_source_native_solver_calls": 564,
+          "compared_source_native_box_rebuilds": 564
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 1936,
+          "first_source_native_solver_calls": 1880,
+          "first_source_native_box_rebuilds": 1523,
+          "compared_source_worlds": 24,
+          "compared_source_changed_actor_steps": 851,
+          "compared_source_native_solver_calls": 564,
+          "compared_source_native_box_rebuilds": 564
+        }
+      }
+    },
+    {
+      "token": "a42b38cf4d7354e5",
+      "recording": "2021.06.03.14.29.58_veh-16",
+      "stratum": "high",
+      "actors_t0": 35,
+      "methods": {
+        "stock": {
+          "wall_s": 198.1533294660003,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 1.7430002117180265e-06,
+            "envelope_s": 9.924000096361851e-06,
+            "regular_rollout_s": 197.2921249449996,
+            "scoring_s": 0.8605068489982841
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 50.94126414399989,
+          "counts": {
+            "queried": 32,
+            "geometry": 10,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.015911873001186905,
+            "corridor_queries": 55162,
+            "corridor_pair_tests_native": 89951,
+            "corridor_wall_s": 8.709439613019185,
+            "nearest_requests": 40344,
+            "nearest_indexed": 8532,
+            "nearest_wall_s": 3.01756281198368,
+            "transition_native_s": 0.044457623987909756,
+            "transition_native": 4662,
+            "solver_and_lookup_s": 0.3267083690234358,
+            "agent_propagation_s": 0.6186269649638234,
+            "agent_propagation_requests": 55162,
+            "footprint_native_s": 2.684837871005584,
+            "footprint_native": 4392,
+            "footprint_wall_s": 7.444497104055699,
+            "exact_prefix_snapshots": 127,
+            "nearest_tie_native": 539,
+            "footprint_cache_hits": 50770,
+            "transition_cache_hits": 50500,
+            "exact_prefix_steps_hit": 292,
+            "exact_prefix_restores": 31,
+            "geometry_exact_checks": 59297,
+            "same_corridor_with_source": 48766,
+            "geometry_identity_hits": 244788,
+            "corridor_pair_tests_reused": 244818,
+            "nearest_cache_hits": 31812,
+            "corridor_all_narrow_tests_reused": 42936
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.10269836799989207,
+            "foreground_per_cell_s": 0.023503732998960913,
+            "initial_local_source_s": 50.056964954999785,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.7533006899984684
+          }
+        },
+        "across": {
+          "wall_s": 144.65815434999968,
+          "counts": {
+            "queried": 32,
+            "geometry": 10,
+            "guard_refusals": 31,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 6.519999260490295e-07,
+            "envelope_s": 0.0002625359993544407,
+            "known_background_once_s": 0.10204830700058665,
+            "foreground_geometry_s": 0.023428578002040013,
+            "rich_trace_build_s_included_in_rollout": 0.9922923140211424,
+            "audited_rollout_s": 4.566429083999992,
+            "scoring_s": 0.6419198370008417,
+            "rich_trace_read_and_guard_s": 0.5116895699979978,
+            "fallback_rollout_s": 138.81109142800187
+          }
+        },
+        "prefix_within": {
+          "wall_s": 50.37377164999998,
+          "counts": {
+            "queried": 32,
+            "geometry": 10,
+            "local_fallback_worlds": 25,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.01884091899910345,
+            "corridor_queries": 55162,
+            "corridor_pair_tests_native": 89951,
+            "corridor_wall_s": 8.172953768046227,
+            "rich_trace_containers_s": 0.08236029704221437,
+            "nearest_requests": 40344,
+            "nearest_indexed": 8532,
+            "nearest_wall_s": 2.9081050859986135,
+            "transition_native_s": 0.04208003101302893,
+            "transition_native": 4662,
+            "solver_and_lookup_s": 0.3172412520088983,
+            "agent_propagation_s": 0.5892772189035895,
+            "agent_propagation_requests": 55162,
+            "footprint_native_s": 2.5954140099952383,
+            "footprint_native": 4392,
+            "footprint_wall_s": 7.305547648976699,
+            "exact_prefix_snapshots": 127,
+            "nearest_tie_native": 539,
+            "footprint_cache_hits": 50770,
+            "transition_cache_hits": 50500,
+            "exact_prefix_steps_hit": 292,
+            "exact_prefix_restores": 31,
+            "geometry_exact_checks": 59297,
+            "same_corridor_with_source": 48766,
+            "geometry_identity_hits": 244788,
+            "corridor_pair_tests_reused": 244818,
+            "nearest_cache_hits": 31812,
+            "corridor_all_narrow_tests_reused": 42936
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.10252976200081321,
+            "foreground_per_cell_s": 0.023730781001177093,
+            "initial_local_source_s": 17.520553618000122,
+            "extra_hook_reads_s_included_in_local_s": 0.7012688379809333,
+            "scoring_s": 0.7245387589991878,
+            "whole_guard_s": 0.1652452850003101,
+            "local_fallback_s": 31.83231403099944
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 51.44104190999997,
+          "counts": {
+            "queried": 32,
+            "geometry": 10,
+            "local_fallback_worlds": 31,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.01904980299877934,
+            "corridor_queries": 55162,
+            "corridor_pair_tests_native": 89951,
+            "corridor_wall_s": 8.339383580952926,
+            "rich_trace_containers_s": 0.08365987798060814,
+            "nearest_requests": 40344,
+            "nearest_indexed": 8532,
+            "nearest_wall_s": 2.947976888973699,
+            "transition_native_s": 0.04251540401128295,
+            "transition_native": 4662,
+            "solver_and_lookup_s": 0.31812848002482497,
+            "agent_propagation_s": 0.5846863669871709,
+            "agent_propagation_requests": 55162,
+            "footprint_native_s": 2.6451815110235657,
+            "footprint_native": 4392,
+            "footprint_wall_s": 7.383343512996817,
+            "exact_prefix_snapshots": 127,
+            "nearest_tie_native": 539,
+            "footprint_cache_hits": 50770,
+            "transition_cache_hits": 50500,
+            "exact_prefix_steps_hit": 292,
+            "exact_prefix_restores": 31,
+            "geometry_exact_checks": 59297,
+            "same_corridor_with_source": 48766,
+            "geometry_identity_hits": 244788,
+            "corridor_pair_tests_reused": 244818,
+            "nearest_cache_hits": 31812,
+            "corridor_all_narrow_tests_reused": 42936
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.10214070599931802,
+            "foreground_per_cell_s": 0.02375141800075653,
+            "initial_local_source_s": 4.170435586999702,
+            "extra_hook_reads_s_included_in_local_s": 0.6906362908271149,
+            "scoring_s": 0.7192720759999247,
+            "whole_guard_s": 0.5073415070041847,
+            "local_fallback_s": 45.9124645299994
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 2035,
+          "first_source_native_solver_calls": 2003,
+          "first_source_native_box_rebuilds": 1917,
+          "compared_source_worlds": 31,
+          "compared_source_changed_actor_steps": 4554,
+          "compared_source_native_solver_calls": 2659,
+          "compared_source_native_box_rebuilds": 2475
+        },
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 2035,
+          "first_source_native_solver_calls": 2003,
+          "first_source_native_box_rebuilds": 1917,
+          "compared_source_worlds": 31,
+          "compared_source_changed_actor_steps": 4554,
+          "compared_source_native_solver_calls": 2659,
+          "compared_source_native_box_rebuilds": 2475
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 2035,
+          "first_source_native_solver_calls": 2003,
+          "first_source_native_box_rebuilds": 1917,
+          "compared_source_worlds": 31,
+          "compared_source_changed_actor_steps": 4554,
+          "compared_source_native_solver_calls": 2659,
+          "compared_source_native_box_rebuilds": 2475
+        }
+      }
+    },
+    {
+      "token": "9ad43ca8758458d8",
+      "recording": "2021.06.28.18.44.16_veh-35",
+      "stratum": "high",
+      "actors_t0": 47,
+      "methods": {
+        "stock": {
+          "wall_s": 237.8507399770001,
+          "counts": {
+            "queried": 42,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 3.639997885329649e-07,
+            "envelope_s": 4.9240002226724755e-06,
+            "regular_rollout_s": 236.73235330700345,
+            "scoring_s": 1.117756229997667
+          }
+        },
+        "prefix_incremental": {
+          "wall_s": 44.85687691799967,
+          "counts": {
+            "queried": 28,
+            "geometry": 14,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.01828364600032728,
+            "corridor_queries": 63976,
+            "corridor_pair_tests_native": 22835,
+            "corridor_wall_s": 5.2116498470309125,
+            "nearest_requests": 43708,
+            "nearest_indexed": 6799,
+            "nearest_wall_s": 2.205979817021216,
+            "transition_native_s": 0.03574372298999151,
+            "transition_native": 4031,
+            "solver_and_lookup_s": 0.34274638996384965,
+            "agent_propagation_s": 0.6677939379919735,
+            "agent_propagation_requests": 63976,
+            "footprint_native_s": 2.1900611839955673,
+            "footprint_native": 3793,
+            "footprint_wall_s": 7.490372989933348,
+            "exact_prefix_snapshots": 124,
+            "nearest_tie_native": 453,
+            "footprint_cache_hits": 60183,
+            "transition_cache_hits": 59945,
+            "exact_prefix_steps_hit": 246,
+            "exact_prefix_restores": 27,
+            "geometry_exact_checks": 64316,
+            "same_corridor_with_source": 57363,
+            "geometry_identity_hits": 163216,
+            "corridor_pair_tests_reused": 163274,
+            "corridor_all_narrow_tests_reused": 54033,
+            "nearest_cache_hits": 36909
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.14533181100023285,
+            "foreground_per_cell_s": 0.024476779999531573,
+            "initial_local_source_s": 43.852895145999355,
+            "extra_hook_reads_s_included_in_local_s": 0,
+            "scoring_s": 0.8293623549993754
+          }
+        },
+        "across": {
+          "wall_s": 57.17670574399972,
+          "counts": {
+            "queried": 10,
+            "certified": 18,
+            "geometry": 14,
+            "guard_refusals": 9,
+            "cross_ego_certified": 0
+          },
+          "work": {},
+          "parts_s": {
+            "backend_preparation_s": 4.7399998948094435e-07,
+            "envelope_s": 0.00032088900024973555,
+            "known_background_once_s": 0.12808885699951134,
+            "foreground_geometry_s": 0.023315413000091212,
+            "rich_trace_build_s_included_in_rollout": 0.3924500059888487,
+            "audited_rollout_s": 5.300721672000236,
+            "scoring_s": 0.2657023339988882,
+            "rich_trace_read_and_guard_s": 5.1209065239991105,
+            "scoring_transferred_geometry_s": 0.46624348200020904,
+            "fallback_rollout_s": 45.869448526999804
+          }
+        },
+        "prefix_within": {
+          "wall_s": 26.885235766999813,
+          "counts": {
+            "queried": 10,
+            "certified": 18,
+            "geometry": 14,
+            "local_fallback_worlds": 3,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.008612841000740445,
+            "corridor_queries": 25206,
+            "corridor_pair_tests_native": 20591,
+            "corridor_wall_s": 3.2419841750229352,
+            "rich_trace_containers_s": 0.03792080995071956,
+            "nearest_requests": 17243,
+            "nearest_indexed": 4912,
+            "nearest_wall_s": 1.5568113280196485,
+            "transition_native_s": 0.033607386995754496,
+            "transition_native": 4031,
+            "solver_and_lookup_s": 0.16029835204653864,
+            "agent_propagation_s": 0.28008170200882887,
+            "agent_propagation_requests": 25206,
+            "footprint_native_s": 2.1635046959904685,
+            "footprint_native": 3793,
+            "footprint_wall_s": 4.089715654019528,
+            "exact_prefix_snapshots": 124,
+            "nearest_tie_native": 213,
+            "footprint_cache_hits": 21413,
+            "transition_cache_hits": 21175,
+            "exact_prefix_steps_hit": 36,
+            "exact_prefix_restores": 9,
+            "geometry_exact_checks": 23699,
+            "same_corridor_with_source": 18593,
+            "geometry_identity_hits": 54401,
+            "corridor_pair_tests_reused": 54459,
+            "corridor_all_narrow_tests_reused": 17496,
+            "nearest_cache_hits": 12331
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.12865844100042523,
+            "foreground_per_cell_s": 0.023319532000186882,
+            "initial_local_source_s": 16.551812184999562,
+            "extra_hook_reads_s_included_in_local_s": 0.31079532804869814,
+            "scoring_s": 0.27913890399986485,
+            "whole_guard_s": 5.1472475050004505,
+            "target_scoring_from_source_s": 0.47148735000064335,
+            "local_fallback_s": 4.279279367000072
+          }
+        },
+        "prefix_hybrid": {
+          "wall_s": 27.702646754999932,
+          "counts": {
+            "queried": 10,
+            "certified": 18,
+            "geometry": 14,
+            "local_fallback_worlds": 9,
+            "cross_action_worlds_certified": 0
+          },
+          "work": {
+            "setup_s": 0.00960759399958988,
+            "corridor_queries": 25206,
+            "corridor_pair_tests_native": 20591,
+            "corridor_wall_s": 3.1653785059384063,
+            "rich_trace_containers_s": 0.03848928200341106,
+            "nearest_requests": 17243,
+            "nearest_indexed": 4912,
+            "nearest_wall_s": 1.5483868130227165,
+            "transition_native_s": 0.03465826899991953,
+            "transition_native": 4031,
+            "solver_and_lookup_s": 0.1629780720368217,
+            "agent_propagation_s": 0.28966015495961983,
+            "agent_propagation_requests": 25206,
+            "footprint_native_s": 2.17526388700162,
+            "footprint_native": 3793,
+            "footprint_wall_s": 4.128077202006807,
+            "exact_prefix_snapshots": 124,
+            "nearest_tie_native": 213,
+            "footprint_cache_hits": 21413,
+            "transition_cache_hits": 21175,
+            "exact_prefix_steps_hit": 36,
+            "exact_prefix_restores": 9,
+            "geometry_exact_checks": 23699,
+            "same_corridor_with_source": 18593,
+            "geometry_identity_hits": 54401,
+            "corridor_pair_tests_reused": 54459,
+            "corridor_all_narrow_tests_reused": 17496,
+            "nearest_cache_hits": 12331
+          },
+          "parts_s": {
+            "whole_known_geometry_once_s": 0.15769823199980237,
+            "foreground_per_cell_s": 0.02485187099819086,
+            "initial_local_source_s": 4.954385673999695,
+            "extra_hook_reads_s_included_in_local_s": 0.3187896490453568,
+            "scoring_s": 0.27971852500013483,
+            "whole_guard_s": 5.25021556099955,
+            "target_scoring_from_source_s": 0.4801821879987074,
+            "local_fallback_s": 16.55094552700075
+          }
+        }
+      },
+      "native_target_cells": 42,
+      "proposal_errors": {},
+      "per_step_change_counts": {
+        "prefix_hybrid": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 2673,
+          "first_source_native_solver_calls": 2649,
+          "first_source_native_box_rebuilds": 2496,
+          "compared_source_worlds": 9,
+          "compared_source_changed_actor_steps": 2010,
+          "compared_source_native_solver_calls": 1382,
+          "compared_source_native_box_rebuilds": 1297
+        },
+        "prefix_incremental": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 2673,
+          "first_source_native_solver_calls": 2649,
+          "first_source_native_box_rebuilds": 2496,
+          "compared_source_worlds": 27,
+          "compared_source_changed_actor_steps": 2010,
+          "compared_source_native_solver_calls": 1382,
+          "compared_source_native_box_rebuilds": 1297
+        },
+        "prefix_within": {
+          "first_source_worlds": 1,
+          "first_source_changed_actor_steps": 2673,
+          "first_source_native_solver_calls": 2649,
+          "first_source_native_box_rebuilds": 2496,
+          "compared_source_worlds": 9,
+          "compared_source_changed_actor_steps": 2010,
+          "compared_source_native_solver_calls": 1382,
+          "compared_source_native_box_rebuilds": 1297
+        }
+      }
+    }
+  ],
+  "strata": {
+    "low": {
+      "recordings_expected": 4,
+      "recordings_accepted": 4,
+      "native_target_cells": 168,
+      "methods": {
+        "stock": {
+          "counts": {
+            "queried": 168,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 106.91061166100008
+        },
+        "prefix_incremental": {
+          "counts": {
+            "queried": 125,
+            "geometry": 43,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.012441764999948646,
+            "corridor_queries": 22773,
+            "corridor_pair_tests_native": 25111,
+            "corridor_wall_s": 2.404683210018902,
+            "transition_native_s": 0.02639427700160013,
+            "transition_native": 3016,
+            "solver_and_lookup_s": 0.13704045595113712,
+            "agent_propagation_s": 0.23591738101322335,
+            "agent_propagation_requests": 22773,
+            "footprint_native_s": 1.5478089720231765,
+            "footprint_native": 2950,
+            "footprint_wall_s": 3.282415782022781,
+            "nearest_requests": 11198,
+            "nearest_indexed": 4399,
+            "nearest_wall_s": 0.7836508380205487,
+            "exact_prefix_snapshots": 454,
+            "exact_prefix_steps_hit": 1164,
+            "exact_prefix_restores": 121,
+            "geometry_exact_checks": 25273,
+            "same_corridor_with_source": 19008,
+            "geometry_identity_hits": 42706,
+            "corridor_pair_tests_reused": 42795,
+            "corridor_all_narrow_tests_reused": 17226,
+            "transition_cache_hits": 19757,
+            "footprint_cache_hits": 19823,
+            "nearest_cache_hits": 6799
+          },
+          "sum_per_scene_wall_s": 18.785602700000254
+        },
+        "across": {
+          "counts": {
+            "queried": 29,
+            "certified": 96,
+            "geometry": 43,
+            "guard_refusals": 25,
+            "cross_ego_certified": 62
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 13.033931653000309
+        },
+        "prefix_within": {
+          "counts": {
+            "queried": 41,
+            "certified": 84,
+            "geometry": 43,
+            "local_fallback_worlds": 16,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.004301730999486608,
+            "corridor_queries": 8525,
+            "corridor_pair_tests_native": 25087,
+            "corridor_wall_s": 1.938537536016156,
+            "rich_trace_containers_s": 0.014864850978483446,
+            "transition_native_s": 0.026031389986655995,
+            "transition_native": 3016,
+            "solver_and_lookup_s": 0.07401175901304669,
+            "agent_propagation_s": 0.11379160197930105,
+            "agent_propagation_requests": 8525,
+            "footprint_native_s": 1.6011701469974469,
+            "footprint_native": 2950,
+            "footprint_wall_s": 2.1531567220054058,
+            "nearest_requests": 5917,
+            "nearest_indexed": 4399,
+            "nearest_wall_s": 0.7885946329806757,
+            "exact_prefix_snapshots": 454,
+            "exact_prefix_steps_hit": 211,
+            "exact_prefix_restores": 37,
+            "geometry_exact_checks": 11001,
+            "same_corridor_with_source": 4760,
+            "geometry_identity_hits": 12363,
+            "corridor_pair_tests_reused": 12452,
+            "corridor_all_narrow_tests_reused": 2998,
+            "transition_cache_hits": 5509,
+            "footprint_cache_hits": 5575,
+            "nearest_cache_hits": 1518
+          },
+          "sum_per_scene_wall_s": 10.615269591000015
+        },
+        "prefix_hybrid": {
+          "counts": {
+            "queried": 29,
+            "certified": 96,
+            "geometry": 43,
+            "local_fallback_worlds": 25,
+            "cross_action_worlds_certified": 62
+          },
+          "native_work": {
+            "setup_s": 0.002992152998558595,
+            "corridor_queries": 5693,
+            "corridor_pair_tests_native": 24910,
+            "corridor_wall_s": 1.852933187999497,
+            "rich_trace_containers_s": 0.010612669017064036,
+            "transition_native_s": 0.025932509998256137,
+            "transition_native": 3016,
+            "solver_and_lookup_s": 0.0625583720125178,
+            "agent_propagation_s": 0.09075667498518669,
+            "agent_propagation_requests": 5693,
+            "footprint_native_s": 1.6064267449760337,
+            "footprint_native": 2950,
+            "footprint_wall_s": 1.9126709010106424,
+            "nearest_requests": 4759,
+            "nearest_indexed": 4399,
+            "nearest_wall_s": 0.7829415400060498,
+            "exact_prefix_snapshots": 226,
+            "exact_prefix_steps_hit": 199,
+            "exact_prefix_restores": 25,
+            "geometry_exact_checks": 8060,
+            "same_corridor_with_source": 1928,
+            "geometry_identity_hits": 6531,
+            "corridor_pair_tests_reused": 6614,
+            "corridor_all_narrow_tests_reused": 343,
+            "transition_cache_hits": 2677,
+            "footprint_cache_hits": 2743,
+            "nearest_cache_hits": 360
+          },
+          "sum_per_scene_wall_s": 9.726889554000536
+        }
+      },
+      "wall_comparisons": {
+        "prefix_hybrid_versus_prefix_incremental": {
+          "sum_ratio": 0.5177842685877949,
+          "median_paired_ratio": 0.29868877437695185
+        },
+        "across_versus_prefix_incremental": {
+          "sum_ratio": 0.6938255780848667,
+          "median_paired_ratio": 0.3722692754140742
+        },
+        "prefix_hybrid_versus_prefix_within": {
+          "sum_ratio": 0.9163111186782598,
+          "median_paired_ratio": 0.8398966485558934
+        }
+      },
+      "records_hybrid_faster_than_incremental": 3,
+      "cross_action_queries_avoided": 12
+    },
+    "middle": {
+      "recordings_expected": 4,
+      "recordings_accepted": 4,
+      "native_target_cells": 168,
+      "methods": {
+        "stock": {
+          "counts": {
+            "queried": 168,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 219.85360414099932
+        },
+        "prefix_incremental": {
+          "counts": {
+            "queried": 114,
+            "geometry": 54,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.01955287000100725,
+            "corridor_queries": 56306,
+            "corridor_pair_tests_native": 77320,
+            "corridor_wall_s": 7.382883764889812,
+            "transition_native_s": 0.05519869401541655,
+            "transition_native": 6077,
+            "solver_and_lookup_s": 0.3304431900014606,
+            "agent_propagation_s": 0.6035199909465518,
+            "agent_propagation_requests": 56306,
+            "footprint_native_s": 3.396376074989803,
+            "footprint_native": 5966,
+            "footprint_wall_s": 7.904972707944125,
+            "nearest_requests": 27587,
+            "nearest_indexed": 10016,
+            "nearest_wall_s": 2.182223152991355,
+            "exact_prefix_snapshots": 427,
+            "exact_prefix_steps_hit": 1034,
+            "exact_prefix_restores": 110,
+            "geometry_exact_checks": 65311,
+            "same_corridor_with_source": 46335,
+            "geometry_identity_hits": 271352,
+            "corridor_pair_tests_reused": 271479,
+            "corridor_all_narrow_tests_reused": 38236,
+            "transition_cache_hits": 50229,
+            "footprint_cache_hits": 50340,
+            "nearest_cache_hits": 17571,
+            "nearest_tie_native": 72
+          },
+          "sum_per_scene_wall_s": 44.97826305400031
+        },
+        "across": {
+          "counts": {
+            "queried": 66,
+            "certified": 48,
+            "geometry": 54,
+            "guard_refusals": 62,
+            "cross_ego_certified": 0
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 68.43118190600035
+        },
+        "prefix_within": {
+          "counts": {
+            "queried": 66,
+            "certified": 48,
+            "geometry": 54,
+            "local_fallback_worlds": 42,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.012291371001083462,
+            "corridor_queries": 33894,
+            "corridor_pair_tests_native": 72170,
+            "corridor_wall_s": 6.237521042989556,
+            "rich_trace_containers_s": 0.05785751900566538,
+            "transition_native_s": 0.05285529100729036,
+            "transition_native": 6077,
+            "solver_and_lookup_s": 0.2249751820381789,
+            "agent_propagation_s": 0.38832193597636433,
+            "agent_propagation_requests": 33894,
+            "footprint_native_s": 3.4176671089912816,
+            "footprint_native": 5966,
+            "footprint_wall_s": 6.018090608948569,
+            "nearest_requests": 17848,
+            "nearest_indexed": 8395,
+            "nearest_wall_s": 1.7120830359544925,
+            "exact_prefix_snapshots": 427,
+            "exact_prefix_steps_hit": 422,
+            "exact_prefix_restores": 62,
+            "geometry_exact_checks": 40092,
+            "same_corridor_with_source": 24399,
+            "geometry_identity_hits": 122334,
+            "corridor_pair_tests_reused": 122453,
+            "corridor_all_narrow_tests_reused": 18711,
+            "transition_cache_hits": 27817,
+            "footprint_cache_hits": 27928,
+            "nearest_cache_hits": 9453,
+            "nearest_tie_native": 24
+          },
+          "sum_per_scene_wall_s": 35.165887784000006
+        },
+        "prefix_hybrid": {
+          "counts": {
+            "queried": 66,
+            "certified": 48,
+            "geometry": 54,
+            "local_fallback_worlds": 62,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.01235096999880625,
+            "corridor_queries": 33894,
+            "corridor_pair_tests_native": 72170,
+            "corridor_wall_s": 6.120727803977388,
+            "rich_trace_containers_s": 0.05642677997366263,
+            "transition_native_s": 0.05266991702183077,
+            "transition_native": 6077,
+            "solver_and_lookup_s": 0.22411943397219147,
+            "agent_propagation_s": 0.38541897008099113,
+            "agent_propagation_requests": 33894,
+            "footprint_native_s": 3.390235529001984,
+            "footprint_native": 5966,
+            "footprint_wall_s": 5.964532266995775,
+            "nearest_requests": 17848,
+            "nearest_indexed": 8395,
+            "nearest_wall_s": 1.7081290160126628,
+            "exact_prefix_snapshots": 427,
+            "exact_prefix_steps_hit": 422,
+            "exact_prefix_restores": 62,
+            "geometry_exact_checks": 40092,
+            "same_corridor_with_source": 24399,
+            "geometry_identity_hits": 122334,
+            "corridor_pair_tests_reused": 122453,
+            "corridor_all_narrow_tests_reused": 18711,
+            "transition_cache_hits": 27817,
+            "footprint_cache_hits": 27928,
+            "nearest_cache_hits": 9453,
+            "nearest_tie_native": 24
+          },
+          "sum_per_scene_wall_s": 35.925710508000066
+        }
+      },
+      "wall_comparisons": {
+        "prefix_hybrid_versus_prefix_incremental": {
+          "sum_ratio": 0.7987349459197242,
+          "median_paired_ratio": 0.8100151077333165
+        },
+        "across_versus_prefix_incremental": {
+          "sum_ratio": 1.5214278466876938,
+          "median_paired_ratio": 1.5468621260863409
+        },
+        "prefix_hybrid_versus_prefix_within": {
+          "sum_ratio": 1.021606811938522,
+          "median_paired_ratio": 1.0295144798571356
+        }
+      },
+      "records_hybrid_faster_than_incremental": 3,
+      "cross_action_queries_avoided": 0
+    },
+    "high": {
+      "recordings_expected": 4,
+      "recordings_accepted": 4,
+      "native_target_cells": 168,
+      "methods": {
+        "stock": {
+          "counts": {
+            "queried": 168,
+            "guard_refusals": 0,
+            "cross_ego_certified": 0
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 742.7260648589995
+        },
+        "prefix_incremental": {
+          "counts": {
+            "queried": 113,
+            "geometry": 55,
+            "local_fallback_worlds": 0,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.05676993800125274,
+            "corridor_queries": 199196,
+            "corridor_pair_tests_native": 225338,
+            "corridor_wall_s": 25.94145516114213,
+            "nearest_requests": 129838,
+            "nearest_indexed": 24352,
+            "nearest_wall_s": 7.521139219970337,
+            "transition_native_s": 0.12281180400532321,
+            "transition_native": 13485,
+            "solver_and_lookup_s": 1.0880876979849745,
+            "agent_propagation_s": 2.1016506850769474,
+            "agent_propagation_requests": 199196,
+            "footprint_native_s": 7.398357180007679,
+            "footprint_native": 12562,
+            "footprint_wall_s": 24.056104201973085,
+            "exact_prefix_snapshots": 467,
+            "exact_prefix_steps_hit": 989,
+            "exact_prefix_restores": 109,
+            "geometry_exact_checks": 206673,
+            "same_corridor_with_source": 175702,
+            "geometry_identity_hits": 814245,
+            "corridor_pair_tests_reused": 814433,
+            "transition_cache_hits": 185711,
+            "footprint_cache_hits": 186634,
+            "corridor_all_narrow_tests_reused": 159930,
+            "nearest_cache_hits": 105486,
+            "nearest_tie_native": 992
+          },
+          "sum_per_scene_wall_s": 158.09356568199883
+        },
+        "across": {
+          "counts": {
+            "queried": 75,
+            "geometry": 55,
+            "certified": 38,
+            "guard_refusals": 71,
+            "cross_ego_certified": 0
+          },
+          "native_work": {},
+          "sum_per_scene_wall_s": 318.0636767509991
+        },
+        "prefix_within": {
+          "counts": {
+            "queried": 75,
+            "geometry": 55,
+            "certified": 38,
+            "local_fallback_worlds": 48,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.04325436399949467,
+            "corridor_queries": 129529,
+            "corridor_pair_tests_native": 218693,
+            "corridor_wall_s": 22.359938747079923,
+            "rich_trace_containers_s": 0.19706592897227893,
+            "nearest_requests": 89481,
+            "nearest_indexed": 21523,
+            "nearest_wall_s": 6.6381102979798925,
+            "transition_native_s": 0.11677432600799875,
+            "transition_native": 13485,
+            "solver_and_lookup_s": 0.763298864009812,
+            "agent_propagation_s": 1.3945986099074617,
+            "agent_propagation_requests": 129529,
+            "footprint_native_s": 7.342205554006796,
+            "footprint_native": 12562,
+            "footprint_wall_s": 18.06101768407325,
+            "exact_prefix_snapshots": 467,
+            "exact_prefix_steps_hit": 549,
+            "exact_prefix_restores": 71,
+            "geometry_exact_checks": 131166,
+            "same_corridor_with_source": 106035,
+            "geometry_identity_hits": 479282,
+            "corridor_pair_tests_reused": 479470,
+            "transition_cache_hits": 116044,
+            "footprint_cache_hits": 116967,
+            "corridor_all_narrow_tests_reused": 96797,
+            "nearest_cache_hits": 67958,
+            "nearest_tie_native": 752
+          },
+          "sum_per_scene_wall_s": 132.5168716159992
+        },
+        "prefix_hybrid": {
+          "counts": {
+            "queried": 75,
+            "geometry": 55,
+            "certified": 38,
+            "local_fallback_worlds": 71,
+            "cross_action_worlds_certified": 0
+          },
+          "native_work": {
+            "setup_s": 0.04398343199636656,
+            "corridor_queries": 129529,
+            "corridor_pair_tests_native": 218693,
+            "corridor_wall_s": 22.483513291879717,
+            "rich_trace_containers_s": 0.2001667490658292,
+            "nearest_requests": 89481,
+            "nearest_indexed": 21523,
+            "nearest_wall_s": 6.679399218018261,
+            "transition_native_s": 0.11803567203151033,
+            "transition_native": 13485,
+            "solver_and_lookup_s": 0.7716346440647612,
+            "agent_propagation_s": 1.4088427108526957,
+            "agent_propagation_requests": 129529,
+            "footprint_native_s": 7.392218840026544,
+            "footprint_native": 12562,
+            "footprint_wall_s": 18.257965895008965,
+            "exact_prefix_snapshots": 467,
+            "exact_prefix_steps_hit": 549,
+            "exact_prefix_restores": 71,
+            "geometry_exact_checks": 131166,
+            "same_corridor_with_source": 106035,
+            "geometry_identity_hits": 479282,
+            "corridor_pair_tests_reused": 479470,
+            "transition_cache_hits": 116044,
+            "footprint_cache_hits": 116967,
+            "corridor_all_narrow_tests_reused": 96797,
+            "nearest_cache_hits": 67958,
+            "nearest_tie_native": 752
+          },
+          "sum_per_scene_wall_s": 135.36719103899986
+        }
+      },
+      "wall_comparisons": {
+        "prefix_hybrid_versus_prefix_incremental": {
+          "sum_ratio": 0.8562473143991673,
+          "median_paired_ratio": 0.8136947260354517
+        },
+        "across_versus_prefix_incremental": {
+          "sum_ratio": 2.011869840362612,
+          "median_paired_ratio": 1.908463122238798
+        },
+        "prefix_hybrid_versus_prefix_within": {
+          "sum_ratio": 1.0215091058839676,
+          "median_paired_ratio": 1.0237454666533083
+        }
+      },
+      "records_hybrid_faster_than_incremental": 2,
+      "cross_action_queries_avoided": 0
+    }
+  }
+}

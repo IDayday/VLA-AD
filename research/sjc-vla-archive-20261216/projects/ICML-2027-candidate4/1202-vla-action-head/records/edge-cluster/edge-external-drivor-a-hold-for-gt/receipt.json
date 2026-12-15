@@ -1,0 +1,72 @@
+{
+  "historical_only": {
+    "arm": "six-drivor-v1-e25-a17",
+    "fixed16_receipt": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/six-final-a/matched-gate/complete.json",
+    "fixed16_task": "c4-e4-navsafe-six-final-a-gate-v1"
+  },
+  "next_A_reference": "the exact same three recorded human-BC teachers and six generators as final B",
+  "protected_production_task_sha256": {
+    "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-hug-common-node-four-runs.json": "462de999a63c467cd23f43c5b2742aaaafa0e35517fceb3e3b67c406569cd3fc",
+    "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-hug-common-node-hard-full.json": "23c0bf3f99df82926ed6a1f1e84def712b8fb8508a23691452e5a05fd8cba848",
+    "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-navsafe-ensemble-final-b-matched-full-bc-control-v1.json": "4900ee8f6370b9b5ca59a8cfb1dd27957a4dcfd31ef9beed55b3c1957f171ef9",
+    "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-navsafe-ensemble-final-b-matched-full-v1.json": "6621364c2633849cff47bf89510954b85b513ec9f18f3ea6abb8e1b0f625681c",
+    "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-navsafe-ensemble-final-b-pooled-02-03-v1.json": "136aba19cffdef50c90290a062b27c776d0ccb33fc716508dfd276237cce76b9"
+  },
+  "remaining_264_release_marker_absent": true,
+  "scope": "fixed16 already running on h36; remove 264 and their aggregates only",
+  "shared_source_diagnostics_unmodified": true,
+  "status": "HISTORICAL_DRIVOR_A_LONG_CANCELLED_BEFORE_ANY_CLAIM",
+  "time": "2026-12-06T08:36:47.337506+00:00",
+  "unclaimed_task_archive": {
+    "c4-e4-navsafe-six-final-a-matched-full-v1": {
+      "former_dependencies": [
+        "c4-e4-navsafe-six-final-a-pooled-00-01-v1",
+        "c4-e4-navsafe-six-final-a-pooled-02-03-v1"
+      ],
+      "original_resources": {
+        "cpus": 20,
+        "gpus": 0,
+        "memory_gb": 72.0
+      },
+      "read_only_original_spec": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-drivor-a-hold-for-gt/c4-e4-navsafe-six-final-a-matched-full-v1.json",
+      "sha256": "2017a749da5100147e28226db1f72da1f3ec99bcf8dd8c32f1c8d717ee9c60ae"
+    },
+    "c4-e4-navsafe-six-final-a-matched-with-b-v1": {
+      "former_dependencies": [
+        "c4-e4-navsafe-six-final-a-matched-full-v1",
+        "c4-e4-navsafe-ensemble-final-b-matched-full-bc-control-v1"
+      ],
+      "original_resources": {
+        "cpus": 20,
+        "gpus": 0,
+        "memory_gb": 72.0
+      },
+      "read_only_original_spec": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-drivor-a-hold-for-gt/c4-e4-navsafe-six-final-a-matched-with-b-v1.json",
+      "sha256": "46eb34d0aa08dad0390df0f9175900b416a0d535ae789591f8fc6d54dfa59d76"
+    },
+    "c4-e4-navsafe-six-final-a-pooled-00-01-v1": {
+      "former_dependencies": [
+        "c4-e4-navsafe-six-final-a-gate-v1"
+      ],
+      "original_resources": {
+        "cpus": 112,
+        "gpus": 16,
+        "memory_gb": 420.0
+      },
+      "read_only_original_spec": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-drivor-a-hold-for-gt/c4-e4-navsafe-six-final-a-pooled-00-01-v1.json",
+      "sha256": "bc0b78dfdc2075c0949cd12d598e52f0b4d4b565f407a8e07adff72bf915c8e1"
+    },
+    "c4-e4-navsafe-six-final-a-pooled-02-03-v1": {
+      "former_dependencies": [
+        "c4-e4-navsafe-six-final-a-gate-v1"
+      ],
+      "original_resources": {
+        "cpus": 112,
+        "gpus": 16,
+        "memory_gb": 420.0
+      },
+      "read_only_original_spec": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-drivor-a-hold-for-gt/c4-e4-navsafe-six-final-a-pooled-02-03-v1.json",
+      "sha256": "902a8dc8fb6b39006099337360b1870b149794a89d4a2a72dad25e0445dd1195"
+    }
+  }
+}

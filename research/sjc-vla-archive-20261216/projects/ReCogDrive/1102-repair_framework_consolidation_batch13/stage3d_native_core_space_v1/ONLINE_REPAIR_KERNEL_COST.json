@@ -1,0 +1,54 @@
+{
+  "status": "PASS_B13_NATIVE_CORE_REPAIR_KERNEL_COST_AND_DELTA_PARITY",
+  "time": "2026-11-04T11:38:11.367689+00:00",
+  "CPU": "x86_64",
+  "host": "dlc1lmkqvfbiz3p7-master-0",
+  "torch_threads": 1,
+  "scenes": 128,
+  "repetitions": 5,
+  "same_frozen_panel": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage7_deployment/PROTOCOL.json",
+    "sha256": "78f9a38ed5ca7f24ee8fdfa20c4f9dd2c30409b319d4d77bdee6bd75ad9b100b"
+  },
+  "records": [
+    {
+      "library": "FORMAL_NATIVE_D48",
+      "rank": 48,
+      "conditional_MLPs": 2,
+      "conditional_parameters": 18720,
+      "calls": 640,
+      "warmup": 32,
+      "P50_ms": 1.4611155,
+      "P95_ms": 2.01965055,
+      "maximum_delta_error_vs_accepted_feedback": 2.384185791015625e-07
+    },
+    {
+      "library": "NATIVE_D64",
+      "rank": 64,
+      "conditional_MLPs": 2,
+      "conditional_parameters": 33152,
+      "calls": 640,
+      "warmup": 32,
+      "P50_ms": 1.4485009999999998,
+      "P95_ms": 1.5217473999999998,
+      "maximum_delta_error_vs_accepted_feedback": 0.0
+    },
+    {
+      "library": "NATIVE_FULL384",
+      "rank": 384,
+      "conditional_MLPs": 2,
+      "conditional_parameters": 394496,
+      "calls": 640,
+      "warmup": 32,
+      "P50_ms": 1.6507985,
+      "P95_ms": 1.7276568999999997,
+      "maximum_delta_error_vs_accepted_feedback": 0.0
+    }
+  ],
+  "includes": "valid original interface Token FP64 pooling, projection, selected two MLPs, RMS cap and nine repair vectors",
+  "excludes": "image preprocessing, VLM, I/O, tensor upload/broadcast, auxiliary model, scoring and original action generation",
+  "fixed_directions_precomputed_for_all_three_banks": true,
+  "not_raw_image_end_to_end": true,
+  "cannot_add_kernel_P50_to_existing_end_to_end_P50": true,
+  "no_weights_candidates_or_scores_changed": true
+}

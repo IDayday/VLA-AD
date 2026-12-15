@@ -1,0 +1,23 @@
+\subsection{Choosing between measured-speed and free cubic fits}
+\label{app:paired-choices}
+Table~\ref{tab:paired-choices} gives paired score differences (measured-speed clock minus comparator), with 95\% intervals from resampling whole recordings. NAVTEST uses 12,146 observations from 44 recordings per model. NAVHARD uses the 225 official groups from 34 recordings, with endpoint weights recomputed per policy.
+
+\begin{table*}[t]\centering
+\caption{Paired changes from each free fitted policy to the measured-speed clock. Intervals resample complete source recordings. A positive number favors the measured-speed clock on the stated metric.}\label{tab:paired-choices}
+\small
+\begin{tabular}{lrr}
+\toprule
+Cohort and metric & Free whole-pose cubic & Free clock \\
+\midrule
+Qwen NAVTEST PDMS & $-0.078$ [$-0.159$, 0.003] & $-0.057$ [$-0.137$, 0.021] \\
+Qwen NAVTEST ePDMS & $+0.030$ [$-0.096$, 0.157] & $+0.063$ [$-0.041$, 0.172] \\
+Qwen NAVHARD ePDMS & $+0.138$ [$-0.299$, 0.562] & $-0.159$ [$-0.700$, 0.327] \\
+Raw-camera ReCogDrive PDMS & $-0.104$ [$-0.235$, 0.036] & $-0.184$ [$-0.299$, $-0.046$] \\
+Raw-camera ReCogDrive ePDMS & $-1.217$ [$-1.493$, $-0.920$] & $-0.044$ [$-0.430$, 0.334] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+On Qwen turns, the median within-observation differences in tracked path deviation $D$ are $-0.098$ [$-0.103$, $-0.092$] m against free pose and $-0.090$ [$-0.100$, $-0.082$] m against the free clock. On raw-camera ReCogDrive turns they are $+0.248$ [0.193, 0.314] m and $+0.310$ [0.254, 0.377] m. Each turn subset spans 41 recordings (1,081 Qwen and 1,089 ReCogDrive observations). In ReCogDrive, the mean scene-level P95 of absolute longitudinal jerk in 10 Hz tracking is 0.920, 0.772 and 0.926 m/s$^3$ for the measured-speed clock, free pose and free clock. The paired differences are $+0.148$ [0.123, 0.171] and $-0.006$ [$-0.041$, 0.028] m/s$^3$.
+
+A constraint on the reference curve favors a clock-only fit. The measured-speed clock retains the original tracked path more closely on Qwen turns. For raw-camera ReCogDrive, the free clock tracks the original path more closely on turns, and the free pose fit produces higher ePDMS and lower tracked jerk than the measured-speed clock.

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "c4-1202-head-smoke-v1",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T10:51:59.545287+00:00",
+  "submitted_ns": 1796208719545309560,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/train_grid.py",
+    "--config",
+    "config/train-smoke.json",
+    "--output",
+    "runs/head-smoke-v1",
+    "--devices",
+    "16"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 80,
+    "memory_gb": 260.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/direct_actor.py": "1cce44d887bddece9bd9b600978bb4a3c763f5f42fab0e96f2663d99d2428593",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_pack.py": "34c0e4cef42b65ea416b433a51e8e73fde5984b4e05736314fa532ef3922adb2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/train_grid.py": "36ca14a1df185ee1194563d3d14f506f2f307ed5fc8d118c693f40b72980bc3d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/train-smoke.json": "af18542ebdd05841d1e12bf251e9c3a020edb347f0d02bcce56f04ca01926364",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/train_direct.py": "c65a6d5a41d46aff40e3378f5bc4797a6b557ec555d97735b4d2ec485d3fd305",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/matched_data.py": "e67d115a8b9853ab9cc55759ade8dec3676aff3ffefb7cdcf4b6ccd35cfc510f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/train_data.py": "4e2594535603f191354598578225cf204de48f068dda9ed15ce3289d4dca3874",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_targets.py": "8f94e7b2b37947c95825ae1a1b99da4171ffcef32466eedaed84190b414e8254",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_data.py": "7ac91795a55663b90359634a19e943d90266ed76f42cf2d7788d3c7ef159f723",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/action_head.py": "b7618ba6d9f6261f903fb10d2e336b641f4deb3852b97cfd63f43e64487e804e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

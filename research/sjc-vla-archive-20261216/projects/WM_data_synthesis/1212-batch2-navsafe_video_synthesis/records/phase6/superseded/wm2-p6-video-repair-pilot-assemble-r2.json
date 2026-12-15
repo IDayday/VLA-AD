@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "wm2-p6-video-repair-pilot-assemble-r2",
+  "group": "wm2-p6-video-repair",
+  "priority": 102,
+  "submitted": "2026-12-15T15:58:36.010841+00:00",
+  "submitted_ns": 1797350316010856885,
+  "argv": [
+    "bash",
+    "code/run.sh",
+    "phase6/qa",
+    "assemble",
+    "pilot",
+    "--workers",
+    "12"
+  ],
+  "cwd": "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis",
+  "resources": {
+    "gpus": 0,
+    "cpus": 36,
+    "memory_gb": 140
+  },
+  "environment": {},
+  "after": [
+    "wm2-p6-video-repair-pilot-render-r2"
+  ],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/work/phase6/pilot/run/complete.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/wm2-p3-navsafe-no-h51-20261214",
+    "/usr/local/PPU_SDK/envsetup.sh"
+  ],
+  "code_files": {
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase6/qa.py": "9939df49cbbe1a7fe43e53def236d349541ac35a7e6bd3b1ba178a24f2f6b768",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/run.sh": "70c72bafd24cca742b6c6bf1284d7f1516e6c61acb7b7f26b9a5b4c2adcbe0d1",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase6/prepare.py": "dc92b3f998c5f1b011330f6e6184fff3aa5bd1ea6e15a21cfbc955ed76e248fc",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/verify_index.py": "dc62536d6e1a39822ec29833da513f71b391c25bf45c5e9b782f4a834083c964",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/build_training.py": "ea118ee7a39543112b68b8d43bab381f859ad04caa9dc432bee3b1ca8dd7bbe8"
+  },
+  "exclusive": false,
+  "stall_seconds": 3600,
+  "timeout_seconds": 10800,
+  "allow_idle_fill": true
+}

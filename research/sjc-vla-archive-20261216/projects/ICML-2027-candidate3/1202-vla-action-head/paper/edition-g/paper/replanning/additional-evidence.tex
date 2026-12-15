@@ -1,0 +1,16 @@
+\paragraph{Preserving the decision at a lower physical evaluation cost.} In a second, interleaved timing experiment on the same 128 requests, dense and score-ordered evaluation gave identical commands and retained the same winning track to within $10^{-10}$. For a carried previous track, median time fell from 600 to 405 ms and the 95th percentile from 852 to 429 ms. The score-ordered version completed 100.0\% of requests within 500 ms and simulated 4.02 current candidates on average. For an independently reconstructed previous command, the corresponding medians were 987 and 791 ms. The latter executed 1.95 visual passes per request. This timing uses a cached plausible previous track in the online arm. The driving scores come from the separate run carrying the command actually issued on each branch.
+
+\paragraph{Current and preceding decisions.} On NAVTEST we retained the simulator's original tracked states, recomputed comfort for both ways of pairing the previous and current policies, and reproduced every native score when both commands came from the same policy. The changes in ePDMS attributable to substituting the current command alone, the previous command alone, and the additional effect of substituting both were 0.74, 0.01, -0.09 points for raw-window reconstruction and 0.84, -0.01, 0.21 for the persistent policy, in that order. These terms add to the observed aggregate improvement and refer to the logged single-stage evaluation.
+
+\begin{table*}[t]\centering\small
+\caption{Driving performance of the four-frame replay policies on 1,577 standard development requests. The operating point for each depth is selected on this panel with matched PDMS and non-EC score guards. These intervals are descriptive after selection.}\label{tab:four}
+\begin{tabular}{lrrrr}\toprule Previous menus and scores & No replay & One transition & Three transitions & Three minus one [95\% CI]\\\midrule
+Reconstructed histories & 89.749 & 90.506 & 90.480 & -0.03 [-0.16, 0.09]\\
+Local snapshot & 86.728 & 87.405 & 87.200 & -0.21 [-0.43, -0.05]\\
+\bottomrule\end{tabular}\end{table*}
+
+Table~\ref{tab:four} compares driving scores at deployment while varying the depth. Neither three-transition policy reached the prespecified 0.20-point development margin over its one-transition counterpart.
+
+\paragraph{Single-encoding generalization.} Across the six independent development recordings, three trained student policies averaged 90.357 ePDMS, compared with 89.758 for the fixed base and 90.119 for the strongest control selected on the disjoint training-domain validation recordings. The paired student-minus-control change was 0.24 [0.12, 0.30] points.
+
+\paragraph{Single-encoding students on independent confirmation.} The 26 confirmation recordings were unused for fitting the base or the students. Frozen students conditioned on their own preceding choice scored 92.480 ePDMS averaged over three seeds, compared with 92.153 for the visual base, 92.435 for soft-history supervision, and 92.437 for the hard teacher-reference control. The own-history change relative to the base is +0.33 [0.19, 0.43], and relative to the soft control it is +0.05 [-0.04, 0.13] points. Each student selects the current command in one vision pass.

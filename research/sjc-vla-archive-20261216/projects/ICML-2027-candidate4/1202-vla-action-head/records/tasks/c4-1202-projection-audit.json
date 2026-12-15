@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "c4-1202-projection-audit",
+  "group": "c4-vla1202",
+  "priority": 7,
+  "submitted": "2026-12-02T10:53:19.226358+00:00",
+  "submitted_ns": 1796208799226375234,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/geometry_audit.py",
+    "--pairs",
+    "2048",
+    "--edges",
+    "256",
+    "--output",
+    "results/geometry-audit"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 8,
+    "memory_gb": 28.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_training_labels.py": "7aefa61844e860dddac32689225017e8526268c63131c99d7de4e38ff1ad118b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/geometry_audit.py": "58ba048822bbd0a6f1c980ee69969486cf545f0625ab05ce75e5d76a22c9acc7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/train_data.py": "4e2594535603f191354598578225cf204de48f068dda9ed15ce3289d4dca3874",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_v1_pack.py": "e69bc0d9fef75443941fa40275f233c87d062ccd3992b78930981b4c91385232",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_pack.py": "34c0e4cef42b65ea416b433a51e8e73fde5984b4e05736314fa532ef3922adb2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

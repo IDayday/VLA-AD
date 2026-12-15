@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "c4-e4-alpa-paired-final-rpc-v3",
+  "group": "c4-vla1202-edge",
+  "priority": -13,
+  "submitted": "2026-12-04T14:10:01.505670+00:00",
+  "submitted_ns": 1796393401505685168,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlc1y655hnd6ohva",
+    "--",
+    "bash",
+    "src/edge_external/alpa_final_rpc.sh"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 20,
+    "memory_gb": 72.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-alpa-paired-aggregate-v1",
+    "c4-e4-alpa-paired-gate-v1-rpc",
+    "c4-e4-alpa-rpc-interleave-00-v3",
+    "c4-e4-alpa-rpc-interleave-01-v3",
+    "c4-e4-alpa-rpc-interleave-02-v3",
+    "c4-e4-alpa-rpc-interleave-03-v3",
+    "c4-e4-alpa-rpc-interleave-04-v3",
+    "c4-e4-alpa-rpc-interleave-05-v3",
+    "c4-e4-alpa-rpc-interleave-06-v3",
+    "c4-e4-alpa-rpc-interleave-07-v3",
+    "c4-e4-alpa-rpc-interleave-08-v3",
+    "c4-e4-alpa-rpc-interleave-09-v3",
+    "c4-e4-alpa-rpc-interleave-10-v3",
+    "c4-e4-alpa-rpc-interleave-11-v3",
+    "c4-e4-alpa-rpc-interleave-12-v3",
+    "c4-e4-alpa-rpc-interleave-13-v3",
+    "c4-e4-alpa-rpc-interleave-14-v3",
+    "c4-e4-alpa-rpc-interleave-15-v3"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/paired-aggregate-v1/complete.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/alpa_accept_rpc.py": "057220d02ca6841bbed008be6bdddadc3380cf7a4e3b0e8885621f9592903f26",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/interleave_campaigns.py": "3b34710acdacbba66f9afb0871792697cc9855e2948447691b7613a717654e05",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/alpa_runner.py": "d7d1a0f3b90fe292098f58054ad44d3383a43afe19599ef91dcbcd27b104fb33",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/policy.py": "12ba335d7f03ae8b5ea190aaeaed2ecc11ca1da7f66512906b2db9704b63ed29",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_runner.py": "83e73c0fcdd94a52f73506aab0240d1393e3cf424f94ae318f6103e87d20d99c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/alpa_final_rpc.sh": "a0a8fdd9855a9e7959f64dc99de9a408fa51ddeae8d5255e62fc67fd86fe3980",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_balanced.py": "62d178dbcbd8924008181cad6a4dc36c5c64dfe9078d8aef5a588bcd434e66be",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/promote_navsafe_balanced.py": "e61de796865a88c5f9a66e4fa0ac11a7335a09c01525c8e3a6628fa61a643361",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/alpa_final_rpc.py": "2e1f138eeb23fac2cc9c73837e773551d320ab020ccca3205c66d5bdf549946c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/submit_campaign.py": "47949b29d316977db0c6825bb0f400a62782c30668be899ada4bdcedf8b2c032"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,43 @@
+{
+  "status": "PASS_TUNE_ORIGINAL_IMAGE_LORA_EVAL_GATE",
+  "head_exact_four_real_TUNE": "runtime/lora_vlm_eval_head_gate/complete.json",
+  "adapted_visual_intervention_four_real_TUNE": "runtime/lora_vlm_eval_adapter_gate/complete.json",
+  "cli_paired_sharded_gate": "runtime/lora_vlm_eval_cli_gate/comparison.json",
+  "official_CPU_smoke_receipts": {
+    "v1": "runtime/lora_vlm_eval_cli_gate/score-v1/complete.json",
+    "v2": "runtime/lora_vlm_eval_cli_gate/score-v2/complete.json"
+  },
+  "formal_profile": {
+    "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/lora_vlm_eval_full_tune/profile.json",
+    "sha256": "dfaf84b96a0b887f8ed57d1848b253e5abea36b9b9c74e10cbb310d865d65df1"
+  },
+  "formal_scenes": 17475,
+  "formal_chunks": 137,
+  "gpus": 16,
+  "shard_rank_scene_counts": [
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1091,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024
+  ],
+  "registered_arm_weight_sha256": {
+    "adapted": "5b6e2e0917d21e3ca1db7c2dbcd64724dcc55b6808a82fcb5a0d569de34a3aa3",
+    "head": "a1b59cf950694036c53c0e178feb1f7df9faa0f01926ac6f09d2b23a7859931d",
+    "initial": "1dc09467bfa5f2a22dc07098dd0d6452bd318fc56fe7f399bb7cd515187779b5"
+  },
+  "training_exposures_same_each_epoch": true,
+  "formal_GPU_launch_performed": false,
+  "new_source_hashes_sha256": "d56d08e6e2f1383347585dbf5c118edfc88798dd6d1b834dae106d0366f21414"
+}

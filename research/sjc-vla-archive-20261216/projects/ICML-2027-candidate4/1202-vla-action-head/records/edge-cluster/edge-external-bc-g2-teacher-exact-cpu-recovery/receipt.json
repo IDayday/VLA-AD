@@ -1,0 +1,20 @@
+{
+  "archived_waiting_definitions": {
+    "c4-e4-bc-g2-teacher-continuation-stats": "9a66145651f8788363ae17b18b177276730a7901aaa4dc8b4c045af31c4d3fe5",
+    "c4-e4-bc-g2-teacher-continuation-v1": "67f40ffefce26b96078b3f0867cf7c283639ad1cb52257fa14ae3ba12841e9a9",
+    "c4-e4-bc-g2-teacher-continuation-v2": "8dd6b2595521325324c58016fe53ebfa636de4714d5c5376cdec947c7713e163",
+    "c4-e4-bc-g2-teacher-continuation-waymo": "bdf8b7888e3d6b129404fd0876daacc8725d7dfe9dd197b050d88d432401c3df"
+  },
+  "new_tasks": [
+    "c4-e4-bc-g2-teacher-continuation-launch",
+    "c4-e4-bc-g2-teacher-continuation-export-cpu-v2",
+    "c4-e4-bc-g2-teacher-continuation-v1-cpu-v2",
+    "c4-e4-bc-g2-teacher-continuation-v2-cpu-v2",
+    "c4-e4-bc-g2-teacher-continuation-waymo-cpu-v2",
+    "c4-e4-bc-g2-teacher-continuation-stats-cpu-v2"
+  ],
+  "previous_genuine_dlc_gpu_export_archive": "229b707cf0614305893705cfcc9174c576e8d424d05a097bccdd43dd8e4a4e59",
+  "reason": "Reference forecasts first generated on PPU differed up to 0.233 mm/sample on the actual CPU actor path. Recompute entire official NAVTEST using the online CPU backend and the exact original trained weights. No score or treatment was selected.",
+  "source_training_untouched": "fa5e9fcaf00f98e0602dfcef5a449b112c05b967d6e6c097de6e088e6ae32374",
+  "time": "2026-12-05T21:46:54.010695+00:00"
+}

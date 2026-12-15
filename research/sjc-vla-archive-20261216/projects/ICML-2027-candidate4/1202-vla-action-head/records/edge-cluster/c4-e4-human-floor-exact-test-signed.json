@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "c4-e4-human-floor-exact-test",
+  "group": "c4-e4-human-floor-exact",
+  "priority": -6,
+  "submitted": "2026-12-06T13:12:19.431125+00:00",
+  "submitted_ns": 1796562739431137750,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--",
+    "{python}",
+    "-Bu",
+    "src/edge_target_explore/human_floor_full_replay.py",
+    "TEST"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 9,
+    "memory_gb": 85.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-human-floor/exact-model-evidence.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_floor_full_replay.py": "ce9d164d507b93b8fd01b52504a4cdace4e9944eac9d3f4c1484f841fb8d2635",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-human-floor/models.json": "3409e77462938e243c7c956a41d200c0d4bde29a15a36cc7c5ebba463bd33773",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-human-floor/predict.py": "4a1b2a269276e497edb271c634f59ed4f1421a0899cd56b455b050d90cbade09",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/human_final_shared_release.py": "0bdcf4fbcc867a07d99f6eb0c575538cde270acb6d6fecd8d6adc2cb1fd91fff",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/delivery/edge-g2-ab-human/run_shared.py": "29010b83f8e1db002202c023e09a4393c57754800599a0852d445d8ab5cb54c9"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

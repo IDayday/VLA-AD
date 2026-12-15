@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "sample_token": "519608caafae5fdb",
+      "image_count": 22,
+      "camera_ids": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "future_shape": [
+        1,
+        64,
+        3
+      ],
+      "trajectory_xyz_matches_source": true,
+      "loss": 2.9053235054016113,
+      "expert_grad_norm": 4.8571977615356445,
+      "expert_gradient_tensors": 237,
+      "seconds": 4.52
+    },
+    {
+      "sample_token": "8aa1b58ce5275d3d",
+      "image_count": 22,
+      "camera_ids": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "future_shape": [
+        1,
+        64,
+        3
+      ],
+      "trajectory_xyz_matches_source": true,
+      "loss": 2.549510955810547,
+      "expert_grad_norm": 2.259660005569458,
+      "expert_gradient_tensors": 237,
+      "seconds": 2.1
+    },
+    {
+      "sample_token": "894eadd6f6025710",
+      "image_count": 22,
+      "camera_ids": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "future_shape": [
+        1,
+        64,
+        3
+      ],
+      "trajectory_xyz_matches_source": true,
+      "loss": 3.288602352142334,
+      "expert_grad_norm": 2.249833345413208,
+      "expert_gradient_tensors": 237,
+      "seconds": 1.96
+    }
+  ],
+  "model": "/mnt/workspace/Alpamayo/public/models/Alpamayo2-Edge",
+  "training_stage": "joint",
+  "source_config": "/mnt/workspace/Alpamayo/1127-batch4-edge-navsim-posttraining/configs/g2.yaml",
+  "index_dir": "/mnt/workspace/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/data/train/index",
+  "peak_allocated_bytes": 44811958272,
+  "device": "PPU-ZW810E",
+  "torch": "2.11.0"
+}

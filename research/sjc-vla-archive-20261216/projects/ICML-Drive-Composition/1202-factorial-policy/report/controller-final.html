@@ -1,0 +1,10 @@
+<details><summary>移除 50 毫秒求解时限之后的策略差异</summary><p>保留 100 次的最大迭代数和 10⁻⁶ 的收敛阈值，在四个数据源各取四个重建重复行驶。完整监督时钟相对同一无墙钟原生 RL 的全程 jerk 差为 −0.230 [−0.594, 0.144] m/s³，使用发布的墙钟限制时这 16 对为 −0.103 [−0.379, 0.167]。去时限后的差中差为 −0.127 [−0.391, 0.216]。小样本的效应方向与 81 组及 48 组一致，精度不足以确定时限的影响。两策略在无墙钟时均 5/16 无碰撞、5/16 完成路线。<a href="../../../1202-factorial-policy/logs/hug/uncapped-ba16-a1/ba-stopping-rule-effects.json">同场四个条件的效应</a></p><p>随后在 16/16 组上把两种移植策略绑到相同物理设备和同一 rank。只换节奏相对换完整时钟的全程 jerk 差为 +0.409 [0.017, 0.787] m/s³，按来源聚类的区间为 [−0.051, 0.758]；等长前缀上对应 +0.434 [0.173, 0.729]，来源组区间 [0.092, 0.727]。这项探索性对照在看到原 81 组的结果后冻结。<a href="../../../1202-factorial-policy/logs/hug/uncapped-bba16-a1/pace-stopping-rule-effects.json">三臂的回合、物理设备配对与指标</a></p></details>
+<h3>同一物理设备上的行程与节奏四格实验</h3>
+<p>第一轮内部审读指出，完整监督时钟同时改变了四秒行程和相对节奏。为分开两者，固定上述 16 个重建，每个重建的四种策略使用同一张物理卡、同一场景、随机种子和无墙钟求解器。补跑的原生 RL 共 860 次决策，其输入、噪声、两头计划及实际车辆和对象状态逐项复现；16 个完整物理状态文件与此前运行的 SHA-256 完全相同。</p>
+<div class="scroll"><table><thead><tr><th>四秒行程来源</th><th>归一化节奏来源</th><th>全回合 jerk</th><th>四臂等时长 jerk</th><th>HD-score</th><th>无碰撞</th><th>完成路线</th></tr></thead><tbody>
+<tr><td>监督头</td><td>监督头</td><td>1.996</td><td>1.905</td><td>0.349</td><td>5/16</td><td>5/16</td></tr>
+<tr><td>监督头</td><td>RL 头</td><td>1.810</td><td>1.784</td><td>0.378</td><td>6/16</td><td>6/16</td></tr>
+<tr><td>RL 头</td><td>监督头</td><td>2.405</td><td>2.290</td><td>0.265</td><td>4/16</td><td>3/16</td></tr>
+<tr><td>RL 头</td><td>RL 头</td><td>2.225</td><td>2.062</td><td>0.344</td><td>5/16</td><td>5/16</td></tr>
+</tbody></table></div>
+<p>四种策略都使用 RL 路径头。jerk 单位为 m/s³。无论采用监督节奏还是 RL 节奏，改用监督头选择的行程都降低了全程 jerk，分别降低 0.409 和 0.415。两种节奏等权平均后，行程效应是 −0.412 [−0.684, −0.126] m/s³，按 13 个来源组聚类为 [−0.649, −0.068]。四臂共同可比较的仿真时长内仍为 −0.331 [−0.595, −0.081]。全程交互为 +0.006 [−0.404, 0.406]。该探索性试验支持在这批场景中优先检查四秒行程决策；HD-score 与碰撞数不足以支持综合驾驶能力提高。<a href="../../../1202-factorial-policy/logs/hug/rankmatched-bab16-v1/rankmatched-factorial-effects.json">效应与组间不确定性</a> · <a href="../../../1202-factorial-policy/logs/hug/rankmatched-bab16-v1/rankmatched-four-cells.jsonl">逐个重建的四格数据</a> · <a href="../../../1202-factorial-policy/logs/hug/rankmatched-bb16-v1/native-repeat-identity.json">原生策略复现</a></p>

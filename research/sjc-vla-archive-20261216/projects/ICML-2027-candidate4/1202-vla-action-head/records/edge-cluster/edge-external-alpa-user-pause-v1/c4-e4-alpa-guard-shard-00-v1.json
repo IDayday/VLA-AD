@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "c4-e4-alpa-guard-shard-00-v1",
+  "group": "c4-vla1202-edge",
+  "priority": 11,
+  "submitted": "2026-12-04T12:46:35.801983+00:00",
+  "submitted_ns": 1796388395801997883,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlc1y655hnd6ohva",
+    "--",
+    "env",
+    "C4_EXTERNAL_EXTENSION_DOMAIN=alpasim",
+    "bash",
+    "src/edge_external/extension_alpa_runner.sh",
+    "full",
+    "runtime/edge-external/alpasim/source-b/guard-shard-00-v1",
+    "--shard",
+    "0",
+    "--shards",
+    "4",
+    "--arms",
+    "six-components-guard",
+    "drivor-mean"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 420.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-alpa-guard-gate-v1-rpc"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/source-b/guard-gate-v1/native-rpc-proof.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlc1y655hnd6ohva"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/actor_extension.py": "bfb720ef1de42d5852b99ce70df3890c709e169bb6836c99085e138a095b5041",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/extension_navsafe.sh": "1a488d5b36eb18f8f6621e44a65703a55c4d0d8e21180111e93fddc57eff6ccd",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/extension_actor.py": "dc7770f25ef63000a2dc908f5ac08a31a99414e6a9da28917390e89b21437d77",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/alpa.sh": "d10454c5a06f97017e1f0c97e177895787f29a310fb7730f24f621ba144de8bd",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/policy.py": "12ba335d7f03ae8b5ea190aaeaed2ecc11ca1da7f66512906b2db9704b63ed29",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/alpa_policy_server.py": "45fa75bd59e7794aa8055d30ca6e24fcdc974cac68846e8e5259784651a021a8",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/extension_alpa_python.sh": "6ed1da39f233d55dbe8147541e7e5f7bb7750c373f5701c766b678b81b5663df",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/extension_entry.py": "736dd11c64b496e2687b1a2c1963efd59874c03d5a8583dad435eaaff8295cb7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/alpa_runner.py": "d7d1a0f3b90fe292098f58054ad44d3383a43afe19599ef91dcbcd27b104fb33",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/extension_alpa_runner.sh": "3d2e34fdde84bba7150186110a171f6d2d2a56ee5c0f4e64ad6a6fc253b0c026",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/extension_navsafe_scene.py": "a400498368f2e19085e894b3d9920477a798e7ba13675602dcd506f561ad4fd6"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

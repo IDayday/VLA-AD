@@ -1,0 +1,3577 @@
+{
+  "as_of": "2026-12-02T19:52:25.661849+00:00",
+  "reservation_gpu_h": 137.5876164733039,
+  "reservation_cpu_core_h": 1051.8575199333827,
+  "scope": "Completed project-specific allocations. Excludes DSW, prebinding, idle fill, queued and in-flight time, and historical production of reused assets.",
+  "tasks": [
+    {
+      "task": "c4-1202-adaptive-metric-full",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 73.0
+      },
+      "submitted": "2026-12-02T13:46:16.674972+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:11:00.521702+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:11:47.164107+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.41459915584988066
+    },
+    {
+      "task": "c4-1202-adaptive-metric-proof",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 27.0
+      },
+      "submitted": "2026-12-02T13:46:16.934783+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:14:22.286931+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:15:58.801075+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.10723793771531846
+    },
+    {
+      "task": "c4-1202-admit-first-v1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 2,
+        "memory_gb": 1757.5
+      },
+      "submitted": "2026-12-02T10:24:49.060540+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:25:20.153641+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:25:35.180222+00:00",
+      "reservation_gpu_h": 0.06678480466206868,
+      "reservation_cpu_core_h": 0.008348100582758585
+    },
+    {
+      "task": "c4-1202-alpasim875-official",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 70.0
+      },
+      "submitted": "2026-12-02T14:12:38.037448+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-alpasim875-paired",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 16.0
+      },
+      "submitted": "2026-12-02T17:22:40.304920+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-alpasim875-part0",
+      "declared": {
+        "gpus": 16,
+        "cpus": 99,
+        "memory_gb": 640.0
+      },
+      "submitted": "2026-12-02T13:58:06.667365+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:53:15.794001+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:52:52.954927+00:00",
+      "reservation_gpu_h": 15.898493003845214,
+      "reservation_cpu_core_h": 98.37192546129226
+    },
+    {
+      "task": "c4-1202-alpasim875-part1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 99,
+        "memory_gb": 640.0
+      },
+      "submitted": "2026-12-02T13:58:06.912815+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T17:28:24.793428+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:29:08.608499+00:00",
+      "reservation_gpu_h": 16.194733649359808,
+      "reservation_cpu_core_h": 100.20491445541381
+    },
+    {
+      "task": "c4-1202-alpasim875-part2",
+      "declared": {
+        "gpus": 16,
+        "cpus": 99,
+        "memory_gb": 640.0
+      },
+      "submitted": "2026-12-02T13:58:07.186308+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-alpasim875-part3",
+      "declared": {
+        "gpus": 16,
+        "cpus": 99,
+        "memory_gb": 640.0
+      },
+      "submitted": "2026-12-02T13:58:07.467662+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-aux-16gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 72,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T15:54:01.738221+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T17:21:04.174647+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T17:21:19.357184+00:00",
+      "reservation_gpu_h": 0.06747794151306152,
+      "reservation_cpu_core_h": 0.30365073680877686
+    },
+    {
+      "task": "c4-1202-aux-confirm",
+      "declared": {
+        "gpus": 16,
+        "cpus": 100,
+        "memory_gb": 995.0
+      },
+      "submitted": "2026-12-02T15:54:02.033485+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T17:21:24.159296+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T17:28:02.820578+00:00",
+      "reservation_gpu_h": 1.7718279202779135,
+      "reservation_cpu_core_h": 11.07392450173696
+    },
+    {
+      "task": "c4-1202-aux-exposures",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 35.0
+      },
+      "submitted": "2026-12-02T15:54:02.317845+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T17:59:22.815910+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T17:59:37.988316+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.029501900474230448
+    },
+    {
+      "task": "c4-1202-aux-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 35.0
+      },
+      "submitted": "2026-12-02T15:54:02.859046+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:35:30.807406+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:35:45.955829+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.021039476328425934
+    },
+    {
+      "task": "c4-1202-aux-tune",
+      "declared": {
+        "gpus": 0,
+        "cpus": 83,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T15:54:02.588968+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:29:09.807304+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:35:29.525689+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 8.75461832039886
+    },
+    {
+      "task": "c4-1202-capacity-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 34,
+        "memory_gb": 135.0
+      },
+      "submitted": "2026-12-02T13:31:23.299759+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:32:07.198300+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:32:22.239019+00:00",
+      "reservation_gpu_h": 0.06684764014350043,
+      "reservation_cpu_core_h": 0.14205123530493843
+    },
+    {
+      "task": "c4-1202-capacity-score",
+      "declared": {
+        "gpus": 0,
+        "cpus": 69,
+        "memory_gb": 400.0
+      },
+      "submitted": "2026-12-02T13:31:23.853532+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:02:28.046180+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:10:10.389374+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 8.861577885150908
+    },
+    {
+      "task": "c4-1202-capacity-train",
+      "declared": {
+        "gpus": 16,
+        "cpus": 68,
+        "memory_gb": 810.0
+      },
+      "submitted": "2026-12-02T13:31:23.556512+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:32:26.636034+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:39:33.684733+00:00",
+      "reservation_gpu_h": 1.8979942173428006,
+      "reservation_cpu_core_h": 8.066475423706903
+    },
+    {
+      "task": "c4-1202-clean-geometry",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T10:57:16.116425+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:57:23.494534+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:57:38.532659+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.025063541730244956
+    },
+    {
+      "task": "c4-1202-clean-raw-join",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 35.0
+      },
+      "submitted": "2026-12-02T11:33:43.848303+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:02:05.988763+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:02:36.474759+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.05080999334653219
+    },
+    {
+      "task": "c4-1202-clean-raw-scores",
+      "declared": {
+        "gpus": 0,
+        "cpus": 44,
+        "memory_gb": 150.0
+      },
+      "submitted": "2026-12-02T11:34:44.651761+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:10:14.372097+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:10:54.645450+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.49222987122005885
+    },
+    {
+      "task": "c4-1202-clean-raw-train",
+      "declared": {
+        "gpus": 16,
+        "cpus": 72,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T11:33:55.327809+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:02:52.396037+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:03:41.776328+00:00",
+      "reservation_gpu_h": 0.21946795993381077,
+      "reservation_cpu_core_h": 0.9876058197021484
+    },
+    {
+      "task": "c4-1202-clean-sim-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 62,
+        "memory_gb": 240.0
+      },
+      "submitted": "2026-12-02T10:46:43.805300+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:47:02.421178+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:51:57.791169+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 5.086927619775136
+    },
+    {
+      "task": "c4-1202-command-swap-pilot",
+      "declared": {
+        "gpus": 0,
+        "cpus": 52,
+        "memory_gb": 160.0
+      },
+      "submitted": "2026-12-02T11:21:52.028853+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:22:04.596538+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:22:54.163247+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.7159635750452678
+    },
+    {
+      "task": "c4-1202-conditional-features",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T17:24:46.620514+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:49:55.507065+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:50:10.630590+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.033607833120558
+    },
+    {
+      "task": "c4-1202-conditional-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 12.0
+      },
+      "submitted": "2026-12-02T17:29:48.872244+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:50:12.073145+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:50:27.209518+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.016818192270067003
+    },
+    {
+      "task": "c4-1202-continuous-choice-0",
+      "declared": {
+        "gpus": 0,
+        "cpus": 22,
+        "memory_gb": 75.0
+      },
+      "submitted": "2026-12-02T15:57:48.115085+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:01:27.073718+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:02:17.628911+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.30894840134514706
+    },
+    {
+      "task": "c4-1202-continuous-choice-1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 22,
+        "memory_gb": 75.0
+      },
+      "submitted": "2026-12-02T15:57:48.641340+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:05:04.632058+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:05:54.999771+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.3078026918570201
+    },
+    {
+      "task": "c4-1202-continuous-choice-2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 22,
+        "memory_gb": 75.0
+      },
+      "submitted": "2026-12-02T15:57:49.241353+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:08:45.152995+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:09:32.056068+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.2866298895412021
+    },
+    {
+      "task": "c4-1202-continuous-choice-3",
+      "declared": {
+        "gpus": 0,
+        "cpus": 22,
+        "memory_gb": 75.0
+      },
+      "submitted": "2026-12-02T15:57:49.757769+00:00",
+      "state": "FAILED",
+      "started": "2026-12-02T16:12:22.049713+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:12:53.094187+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.18971623076332939
+    },
+    {
+      "task": "c4-1202-continuous-choice-reaggregate",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 80.0
+      },
+      "submitted": "2026-12-02T16:29:44.730099+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:33:27.656606+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:33:42.729610+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.029308618903160093
+    },
+    {
+      "task": "c4-1202-continuous-choice-reproof3",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T16:29:44.453984+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:30:37.045928+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:33:23.156186+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.23070869180891246
+    },
+    {
+      "task": "c4-1202-continuous-choice-retry3",
+      "declared": {
+        "gpus": 0,
+        "cpus": 24,
+        "memory_gb": 80.0
+      },
+      "submitted": "2026-12-02T16:29:44.151229+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:29:45.219262+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:30:36.025677+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.3387094338734945
+    },
+    {
+      "task": "c4-1202-continuous-choice-verify-0",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 55.0
+      },
+      "submitted": "2026-12-02T15:57:48.374032+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:02:18.503831+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:05:03.743832+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.22950000166893003
+    },
+    {
+      "task": "c4-1202-continuous-choice-verify-1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 55.0
+      },
+      "submitted": "2026-12-02T15:57:48.926836+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:05:55.863870+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:08:40.998978+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.22935431665844386
+    },
+    {
+      "task": "c4-1202-continuous-choice-verify-2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 55.0
+      },
+      "submitted": "2026-12-02T15:57:49.488172+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:09:32.909939+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:12:21.155829+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.23367484708627065
+    },
+    {
+      "task": "c4-1202-corpus-pilot",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 36.0
+      },
+      "submitted": "2026-12-02T10:39:55.169191+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:42:55.229634+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:43:25.703938+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.050790506601333614
+    },
+    {
+      "task": "c4-1202-corpus-projected-full",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T11:01:59.179937+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:11:48.749954+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:12:50.276461+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.13672557089063855
+    },
+    {
+      "task": "c4-1202-counter-local-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 32,
+        "memory_gb": 128.0
+      },
+      "submitted": "2026-12-02T13:30:31.603761+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:31:01.298666+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:31:16.469286+00:00",
+      "reservation_gpu_h": 0.06742497762044271,
+      "reservation_cpu_core_h": 0.13484995524088542
+    },
+    {
+      "task": "c4-1202-cross-menu-continuous",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 100.0
+      },
+      "submitted": "2026-12-02T17:02:45.731874+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T17:59:39.254634+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:01:03.556143+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.7493467479281956
+    },
+    {
+      "task": "c4-1202-cross-menu-finite",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 100.0
+      },
+      "submitted": "2026-12-02T17:02:46.050412+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:01:08.499367+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:04:32.268369+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.8112800174289279
+    },
+    {
+      "task": "c4-1202-cross-menu-reveal",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 48.0
+      },
+      "submitted": "2026-12-02T17:02:46.501265+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:04:36.999955+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:04:52.182199+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.033738320138719344
+    },
+    {
+      "task": "c4-1202-dense-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 32,
+        "memory_gb": 125.0
+      },
+      "submitted": "2026-12-02T13:07:37.475183+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:12:55.265700+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:13:10.466960+00:00",
+      "reservation_gpu_h": 0.06756115489535862,
+      "reservation_cpu_core_h": 0.13512230979071724
+    },
+    {
+      "task": "c4-1202-dense-grid",
+      "declared": {
+        "gpus": 16,
+        "cpus": 61,
+        "memory_gb": 640.0
+      },
+      "submitted": "2026-12-02T13:07:37.787129+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:24:42.896308+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:27:42.679592+00:00",
+      "reservation_gpu_h": 0.7990368175506591,
+      "reservation_cpu_core_h": 3.046327866911888
+    },
+    {
+      "task": "c4-1202-dense-probes-pack",
+      "declared": {
+        "gpus": 0,
+        "cpus": 11,
+        "memory_gb": 65.0
+      },
+      "submitted": "2026-12-02T12:53:59.936728+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:23:01.028463+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:23:31.954141+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.0944951272673077
+    },
+    {
+      "task": "c4-1202-dense-score",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 380.0
+      },
+      "submitted": "2026-12-02T13:07:38.317587+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:43:56.889330+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:51:56.831450+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 8.798938868045807
+    },
+    {
+      "task": "c4-1202-direction-probe",
+      "declared": {
+        "gpus": 0,
+        "cpus": 67,
+        "memory_gb": 220.0
+      },
+      "submitted": "2026-12-02T11:40:32.177128+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:40:46.276489+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:43:48.173699+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 3.385309183928702
+    },
+    {
+      "task": "c4-1202-equal32-control",
+      "declared": {
+        "gpus": 0,
+        "cpus": 12,
+        "memory_gb": 36.0
+      },
+      "submitted": "2026-12-02T15:31:01.323823+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:31:09.514179+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:31:24.592699+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.05026173353195191
+    },
+    {
+      "task": "c4-1202-executable-witness-2048",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 96.0
+      },
+      "submitted": "2026-12-02T19:08:48.478158+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:10:34.256596+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:15:08.652130+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 2.4390714115566676
+    },
+    {
+      "task": "c4-1202-executable-witness-512",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 96.0
+      },
+      "submitted": "2026-12-02T19:08:48.217621+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:09:08.759422+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:10:33.022275+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.7490031369527181
+    },
+    {
+      "task": "c4-1202-extra-corpus",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 190.0
+      },
+      "submitted": "2026-12-02T16:20:59.521287+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:29:27.519440+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:30:18.716977+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.11377230432298448
+    },
+    {
+      "task": "c4-1202-extra-students-16gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 68,
+        "memory_gb": 260.0
+      },
+      "submitted": "2026-12-02T16:20:59.189980+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T17:28:04.375341+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T17:28:19.565982+00:00",
+      "reservation_gpu_h": 0.06751396073235406,
+      "reservation_cpu_core_h": 0.28693433311250477
+    },
+    {
+      "task": "c4-1202-extra-students",
+      "declared": {
+        "gpus": 16,
+        "cpus": 110,
+        "memory_gb": 1050.0
+      },
+      "submitted": "2026-12-02T16:20:59.821964+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:30:20.028533+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:43:03.352810+00:00",
+      "reservation_gpu_h": 3.392552341885037,
+      "reservation_cpu_core_h": 23.32379735045963
+    },
+    {
+      "task": "c4-1202-extra-teacher-test-baseline",
+      "declared": {
+        "gpus": 16,
+        "cpus": 132,
+        "memory_gb": 620.0
+      },
+      "submitted": "2026-12-02T19:51:43.974553+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-extra-teacher-test-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 110.0
+      },
+      "submitted": "2026-12-02T19:51:44.201560+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-extra-teacher-test-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 28,
+        "memory_gb": 110.0
+      },
+      "submitted": "2026-12-02T19:51:44.477574+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-16gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 64,
+        "memory_gb": 220.0
+      },
+      "submitted": "2026-12-02T18:09:59.280589+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:29:09.930029+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:29:25.051581+00:00",
+      "reservation_gpu_h": 0.0672068977355957,
+      "reservation_cpu_core_h": 0.2688275909423828
+    },
+    {
+      "task": "c4-1202-fact-freeze",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 48.0
+      },
+      "submitted": "2026-12-02T18:10:00.247649+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-infer-navhard",
+      "declared": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 160.0
+      },
+      "submitted": "2026-12-02T18:10:00.808813+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-infer-test",
+      "declared": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 160.0
+      },
+      "submitted": "2026-12-02T18:10:00.515312+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-inputs",
+      "declared": {
+        "gpus": 0,
+        "cpus": 10,
+        "memory_gb": 72.0
+      },
+      "submitted": "2026-12-02T18:09:59.544326+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 12,
+        "memory_gb": 64.0
+      },
+      "submitted": "2026-12-02T18:10:01.871560+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-score-navhard",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "submitted": "2026-12-02T18:10:01.606314+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-score-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "submitted": "2026-12-02T18:10:01.083375+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-score-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "submitted": "2026-12-02T18:10:01.336256+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-fact-train",
+      "declared": {
+        "gpus": 16,
+        "cpus": 96,
+        "memory_gb": 1160.0
+      },
+      "submitted": "2026-12-02T18:09:59.959785+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-first24-infer-navhard",
+      "declared": {
+        "gpus": 16,
+        "cpus": 40,
+        "memory_gb": 120.0
+      },
+      "submitted": "2026-12-02T19:21:24.718189+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:29:43.899896+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:30:18.737696+00:00",
+      "reservation_gpu_h": 0.1548346667819553,
+      "reservation_cpu_core_h": 0.38708666695488825
+    },
+    {
+      "task": "c4-1202-first24-infer-test",
+      "declared": {
+        "gpus": 16,
+        "cpus": 40,
+        "memory_gb": 120.0
+      },
+      "submitted": "2026-12-02T19:21:24.466157+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:29:11.239144+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:29:42.642164+00:00",
+      "reservation_gpu_h": 0.13956897735595702,
+      "reservation_cpu_core_h": 0.34892244338989253
+    },
+    {
+      "task": "c4-1202-first24-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 30.0
+      },
+      "submitted": "2026-12-02T19:21:25.726888+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-first24-score-navhard",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 185.0
+      },
+      "submitted": "2026-12-02T19:21:25.447827+00:00",
+      "state": "running",
+      "started": "2026-12-02T19:36:08.640309+00:00",
+      "node": "dlc73kxsbupkbrtb"
+    },
+    {
+      "task": "c4-1202-first24-score-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 185.0
+      },
+      "submitted": "2026-12-02T19:21:24.949386+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:30:19.969348+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:32:01.389178+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.9015096007453071
+    },
+    {
+      "task": "c4-1202-first24-score-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 185.0
+      },
+      "submitted": "2026-12-02T19:21:25.184422+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:32:02.846445+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:36:07.201980+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 2.172049200269911
+    },
+    {
+      "task": "c4-1202-formal-navhard-lossless",
+      "declared": {
+        "gpus": 0,
+        "cpus": 56,
+        "memory_gb": 230.0
+      },
+      "submitted": "2026-12-02T14:19:01.980517+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:19:17.678443+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:34:53.295814+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 14.554047994613649
+    },
+    {
+      "task": "c4-1202-formal-navhard-predict",
+      "declared": {
+        "gpus": 16,
+        "cpus": 45,
+        "memory_gb": 105.0
+      },
+      "submitted": "2026-12-02T13:58:04.812775+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:11:16.259414+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:11:31.323856+00:00",
+      "reservation_gpu_h": 0.06695307625664605,
+      "reservation_cpu_core_h": 0.18830552697181702
+    },
+    {
+      "task": "c4-1202-formal-paired",
+      "declared": {
+        "gpus": 0,
+        "cpus": 3,
+        "memory_gb": 18.0
+      },
+      "submitted": "2026-12-02T14:34:51.587125+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:34:53.969292+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:35:09.015887+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.012538829247156779
+    },
+    {
+      "task": "c4-1202-formal-score-navhard",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T13:58:05.590482+00:00",
+      "state": "FAILED",
+      "started": "2026-12-02T14:14:03.109842+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:14:18.177552+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.276241348584493
+    },
+    {
+      "task": "c4-1202-formal-score-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T13:58:05.060801+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:11:47.718575+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:12:22.643771+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.6402952587604522
+    },
+    {
+      "task": "c4-1202-formal-score-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T13:58:05.348982+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:12:23.244065+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:14:02.501216+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.819714432954788
+    },
+    {
+      "task": "c4-1202-formal-test-predict",
+      "declared": {
+        "gpus": 16,
+        "cpus": 45,
+        "memory_gb": 105.0
+      },
+      "submitted": "2026-12-02T13:58:04.550081+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:11:00.405614+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:11:15.561572+00:00",
+      "reservation_gpu_h": 0.0673598141140408,
+      "reservation_cpu_core_h": 0.18944947719573973
+    },
+    {
+      "task": "c4-1202-freeze-primary",
+      "declared": {
+        "gpus": 0,
+        "cpus": 3,
+        "memory_gb": 20.0
+      },
+      "submitted": "2026-12-02T14:02:26.777776+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:10:11.018660+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:10:26.047909+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.012524374127388
+    },
+    {
+      "task": "c4-1202-fused-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 36,
+        "memory_gb": 100.0
+      },
+      "submitted": "2026-12-02T13:01:20.039523+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:09:51.746774+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:10:06.778627+00:00",
+      "reservation_gpu_h": 0.06680823538038466,
+      "reservation_cpu_core_h": 0.1503185296058655
+    },
+    {
+      "task": "c4-1202-fused-score",
+      "declared": {
+        "gpus": 0,
+        "cpus": 57,
+        "memory_gb": 320.0
+      },
+      "submitted": "2026-12-02T13:01:20.652570+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:30:12.775499+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:36:16.118590+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 5.752932274341584
+    },
+    {
+      "task": "c4-1202-fused-train",
+      "declared": {
+        "gpus": 16,
+        "cpus": 66,
+        "memory_gb": 800.0
+      },
+      "submitted": "2026-12-02T13:01:20.385165+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:10:10.612056+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:12:54.596689+00:00",
+      "reservation_gpu_h": 0.7288205909729004,
+      "reservation_cpu_core_h": 3.0063849377632144
+    },
+    {
+      "task": "c4-1202-head-smoke-v1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 80,
+        "memory_gb": 260.0
+      },
+      "submitted": "2026-12-02T10:51:59.545287+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:11:48.829534+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:12:19.312615+00:00",
+      "reservation_gpu_h": 0.13548035939534506,
+      "reservation_cpu_core_h": 0.6774017969767253
+    },
+    {
+      "task": "c4-1202-heldout-action-blind",
+      "declared": {
+        "gpus": 0,
+        "cpus": 12,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T15:20:14.599472+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:20:36.916140+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:20:51.991500+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.05025119940439861
+    },
+    {
+      "task": "c4-1202-heldout-action-evaluate",
+      "declared": {
+        "gpus": 0,
+        "cpus": 10,
+        "memory_gb": 65.0
+      },
+      "submitted": "2026-12-02T15:20:14.804443+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:20:52.720294+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:21:23.574711+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.08570671412679884
+    },
+    {
+      "task": "c4-1202-heldout-action-prepare",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 25.0
+      },
+      "submitted": "2026-12-02T15:20:14.389372+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:20:17.714927+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:20:32.784287+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.025115600029627483
+    },
+    {
+      "task": "c4-1202-high-low-witness-g0",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T18:36:50.170270+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:36:59.362812+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:37:14.528771+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.13480852339002822
+    },
+    {
+      "task": "c4-1202-high-low-witness-g1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T18:36:50.415648+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:37:16.000990+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:37:31.160610+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.13475217819213867
+    },
+    {
+      "task": "c4-1202-high-low-witness-g2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T18:36:50.682659+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:37:32.524666+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:37:47.669459+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.1346203825208876
+    },
+    {
+      "task": "c4-1202-high-low-witness-g3",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T18:36:50.939594+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:37:49.037509+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:38:04.171654+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.13452573352389866
+    },
+    {
+      "task": "c4-1202-high-low-witness-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 12.0
+      },
+      "submitted": "2026-12-02T18:36:51.188356+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:38:09.023550+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:38:24.171070+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.016830577850341796
+    },
+    {
+      "task": "c4-1202-high-return-graph",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 10.0
+      },
+      "submitted": "2026-12-02T18:59:31.132145+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:59:40.465655+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:59:55.568138+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.0167805364396837
+    },
+    {
+      "task": "c4-1202-hug-control-corrected",
+      "declared": {
+        "gpus": 16,
+        "cpus": 89,
+        "memory_gb": 500.0
+      },
+      "submitted": "2026-12-02T15:06:54.478424+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:29:26.629542+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:48:08.434938+00:00",
+      "reservation_gpu_h": 4.985801759295994,
+      "reservation_cpu_core_h": 27.733522286083964
+    },
+    {
+      "task": "c4-1202-hug-control-repeats",
+      "declared": {
+        "gpus": 16,
+        "cpus": 89,
+        "memory_gb": 500.0
+      },
+      "submitted": "2026-12-02T15:06:55.171374+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-hug-control-strict",
+      "declared": {
+        "gpus": 16,
+        "cpus": 89,
+        "memory_gb": 500.0
+      },
+      "submitted": "2026-12-02T13:58:06.155956+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:24:37.225505+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:38:10.649170+00:00",
+      "reservation_gpu_h": 3.61521628803677,
+      "reservation_cpu_core_h": 20.109640602204536
+    },
+    {
+      "task": "c4-1202-hug-own-baseline",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T14:34:51.386471+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:38:11.244818+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:38:26.351069+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.01678472333484226
+    },
+    {
+      "task": "c4-1202-hug-primary-corrected",
+      "declared": {
+        "gpus": 16,
+        "cpus": 89,
+        "memory_gb": 500.0
+      },
+      "submitted": "2026-12-02T13:58:06.413991+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:38:11.304752+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:57:05.895313+00:00",
+      "reservation_gpu_h": 5.0426247151692705,
+      "reservation_cpu_core_h": 28.049599978129066
+    },
+    {
+      "task": "c4-1202-hug-primary-repeats",
+      "declared": {
+        "gpus": 16,
+        "cpus": 89,
+        "memory_gb": 500.0
+      },
+      "submitted": "2026-12-02T15:06:54.801686+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-hug-primary-strict",
+      "declared": {
+        "gpus": 16,
+        "cpus": 89,
+        "memory_gb": 500.0
+      },
+      "submitted": "2026-12-02T13:58:05.902586+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:11:32.110334+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:24:36.488649+00:00",
+      "reservation_gpu_h": 3.4861258443196617,
+      "reservation_cpu_core_h": 19.391575009028116
+    },
+    {
+      "task": "c4-1202-il-frozen-navhard-predict",
+      "declared": {
+        "gpus": 16,
+        "cpus": 100,
+        "memory_gb": 385.0
+      },
+      "submitted": "2026-12-02T13:15:06.367504+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:21:38.105561+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:24:38.192073+00:00",
+      "reservation_gpu_h": 0.8003844981723361,
+      "reservation_cpu_core_h": 5.002403113577101
+    },
+    {
+      "task": "c4-1202-il-frozen-test-predict",
+      "declared": {
+        "gpus": 16,
+        "cpus": 100,
+        "memory_gb": 385.0
+      },
+      "submitted": "2026-12-02T13:15:06.074219+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:16:05.783105+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:21:37.360699+00:00",
+      "reservation_gpu_h": 1.4736781957414415,
+      "reservation_cpu_core_h": 9.21048872338401
+    },
+    {
+      "task": "c4-1202-isolated-extra-freeze",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 70.0
+      },
+      "submitted": "2026-12-02T16:21:02.075593+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-extra-infer-navhard",
+      "declared": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 165.0
+      },
+      "submitted": "2026-12-02T16:21:02.708818+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-extra-infer-test",
+      "declared": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 165.0
+      },
+      "submitted": "2026-12-02T16:21:02.382164+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-extra-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T16:21:03.859335+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-extra-score-navhard",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "submitted": "2026-12-02T16:21:03.546354+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-extra-score-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T16:21:03.016585+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-extra-score-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T16:21:03.301216+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-native-freeze-16n",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 70.0
+      },
+      "submitted": "2026-12-02T19:49:54.368002+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-native-infer-navhard-16n",
+      "declared": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 165.0
+      },
+      "submitted": "2026-12-02T19:49:54.609548+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-native-infer-test-16n",
+      "declared": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 165.0
+      },
+      "submitted": "2026-12-02T19:49:54.851453+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-native-report-16n",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T19:49:56.039545+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-native-score-navhard-16n",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 235.0
+      },
+      "submitted": "2026-12-02T19:49:55.113119+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-native-score-v1-16n",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T19:49:55.375760+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-isolated-native-score-v2-16n",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T19:49:55.660253+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-kinematic-cell-2048",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 92.0
+      },
+      "submitted": "2026-12-02T19:41:05.943613+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-kinematic-cell-512",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 92.0
+      },
+      "submitted": "2026-12-02T19:41:05.682627+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-labels-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 40,
+        "memory_gb": 140.0
+      },
+      "submitted": "2026-12-02T10:29:52.756875+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:29:53.795971+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:30:42.960086+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.5462679465611776
+    },
+    {
+      "task": "c4-1202-level-confirm-scores",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 370.0
+      },
+      "submitted": "2026-12-02T13:00:10.943200+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:23:35.866033+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:30:09.369433+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 7.21422899723053
+    },
+    {
+      "task": "c4-1202-level-confirm",
+      "declared": {
+        "gpus": 16,
+        "cpus": 66,
+        "memory_gb": 800.0
+      },
+      "submitted": "2026-12-02T13:00:10.600649+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:04:17.623528+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:09:50.988722+00:00",
+      "reservation_gpu_h": 1.4816230848100451,
+      "reservation_cpu_core_h": 6.111695224841436
+    },
+    {
+      "task": "c4-1202-level-head-smoke",
+      "declared": {
+        "gpus": 16,
+        "cpus": 64,
+        "memory_gb": 220.0
+      },
+      "submitted": "2026-12-02T12:37:03.662399+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:43:57.331817+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:44:27.857251+00:00",
+      "reservation_gpu_h": 0.13566859563191733,
+      "reservation_cpu_core_h": 0.5426743825276693
+    },
+    {
+      "task": "c4-1202-level-screen-tune",
+      "declared": {
+        "gpus": 0,
+        "cpus": 68,
+        "memory_gb": 380.0
+      },
+      "submitted": "2026-12-02T12:37:28.348556+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:48:33.655128+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:56:32.074929+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 9.03681846327252
+    },
+    {
+      "task": "c4-1202-level-screen",
+      "declared": {
+        "gpus": 16,
+        "cpus": 84,
+        "memory_gb": 770.0
+      },
+      "submitted": "2026-12-02T12:37:18.918130+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:44:28.304437+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:48:33.197675+00:00",
+      "reservation_gpu_h": 1.0884143914116753,
+      "reservation_cpu_core_h": 5.714175554911296
+    },
+    {
+      "task": "c4-1202-local-return-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 34,
+        "memory_gb": 120.0
+      },
+      "submitted": "2026-12-02T13:12:58.368474+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:13:11.264643+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:13:26.316504+00:00",
+      "reservation_gpu_h": 0.0668971602121989,
+      "reservation_cpu_core_h": 0.14215646545092264
+    },
+    {
+      "task": "c4-1202-local-return-score",
+      "declared": {
+        "gpus": 0,
+        "cpus": 67,
+        "memory_gb": 370.0
+      },
+      "submitted": "2026-12-02T13:12:59.013963+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:51:57.513419+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:00:15.393730+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 9.266105788283879
+    },
+    {
+      "task": "c4-1202-local-return-train",
+      "declared": {
+        "gpus": 16,
+        "cpus": 60,
+        "memory_gb": 360.0
+      },
+      "submitted": "2026-12-02T13:12:58.661167+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:13:53.507142+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:16:05.126520+00:00",
+      "reservation_gpu_h": 0.584975012673272,
+      "reservation_cpu_core_h": 2.19365629752477
+    },
+    {
+      "task": "c4-1202-lora-fulltune-adapted",
+      "declared": {
+        "gpus": 16,
+        "cpus": 62,
+        "memory_gb": 245.0
+      },
+      "submitted": "2026-12-02T12:46:19.390203+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:48:33.764752+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:56:32.098840+00:00",
+      "reservation_gpu_h": 2.1259292803870307,
+      "reservation_cpu_core_h": 8.237975961499744
+    },
+    {
+      "task": "c4-1202-lora-fulltune-head",
+      "declared": {
+        "gpus": 16,
+        "cpus": 62,
+        "memory_gb": 245.0
+      },
+      "submitted": "2026-12-02T12:46:19.651166+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:56:32.776648+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:04:16.830039+00:00",
+      "reservation_gpu_h": 2.0624595154656302,
+      "reservation_cpu_core_h": 7.992030622429317
+    },
+    {
+      "task": "c4-1202-lora-fulltune-score-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 29,
+        "memory_gb": 115.0
+      },
+      "submitted": "2026-12-02T12:46:20.326177+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:14:09.180228+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:16:20.816757+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.0604053722487556
+    },
+    {
+      "task": "c4-1202-lora-fulltune-score-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 29,
+        "memory_gb": 115.0
+      },
+      "submitted": "2026-12-02T12:46:20.614712+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:16:21.486282+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:19:56.463915+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.7317642658286625
+    },
+    {
+      "task": "c4-1202-lora-paircheck",
+      "declared": {
+        "gpus": 0,
+        "cpus": 3,
+        "memory_gb": 16.0
+      },
+      "submitted": "2026-12-02T12:46:19.959569+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:13:45.707105+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:14:08.535870+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.01902397096157074
+    },
+    {
+      "task": "c4-1202-menu-wide-part0",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 80.0
+      },
+      "submitted": "2026-12-02T18:15:27.976760+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:15:35.526572+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:16:27.445792+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.4615041775173611
+    },
+    {
+      "task": "c4-1202-menu-wide-part1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 80.0
+      },
+      "submitted": "2026-12-02T18:15:28.349923+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:16:28.749718+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:17:17.334225+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.43186228434244794
+    },
+    {
+      "task": "c4-1202-menu-wide-part2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 80.0
+      },
+      "submitted": "2026-12-02T18:15:28.680517+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:17:21.698758+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:18:10.180405+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.4309479734632704
+    },
+    {
+      "task": "c4-1202-menu-wide-part3",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 80.0
+      },
+      "submitted": "2026-12-02T18:15:29.009070+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:18:11.385116+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:19:04.091664+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.4685026486714681
+    },
+    {
+      "task": "c4-1202-menu-wide-reveal",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 48.0
+      },
+      "submitted": "2026-12-02T18:15:29.593253+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:19:22.048821+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:19:57.158644+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.07802182886335585
+    },
+    {
+      "task": "c4-1202-menu-wide-seal",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 48.0
+      },
+      "submitted": "2026-12-02T18:15:29.291088+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:19:05.432164+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:19:20.663340+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.02538529356320699
+    },
+    {
+      "task": "c4-1202-native-il-tune-scores",
+      "declared": {
+        "gpus": 0,
+        "cpus": 60,
+        "memory_gb": 170.0
+      },
+      "submitted": "2026-12-02T11:59:41.294944+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:18:00.149468+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:21:14.751285+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 3.243363618850708
+    },
+    {
+      "task": "c4-1202-native-il-tune-v2",
+      "declared": {
+        "gpus": 16,
+        "cpus": 108,
+        "memory_gb": 385.0
+      },
+      "submitted": "2026-12-02T11:54:39.871904+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:10:23.956117+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:17:59.530296+00:00",
+      "reservation_gpu_h": 2.024774129655626,
+      "reservation_cpu_core_h": 13.667225375175477
+    },
+    {
+      "task": "c4-1202-native-il-tune",
+      "declared": {
+        "gpus": 16,
+        "cpus": 108,
+        "memory_gb": 385.0
+      },
+      "submitted": "2026-12-02T11:23:31.169121+00:00",
+      "state": "FAILED",
+      "started": "2026-12-02T11:54:07.970533+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:54:23.001862+00:00",
+      "reservation_gpu_h": 0.0668059073554145,
+      "reservation_cpu_core_h": 0.4509398746490479
+    },
+    {
+      "task": "c4-1202-native-insertions",
+      "declared": {
+        "gpus": 0,
+        "cpus": 10,
+        "memory_gb": 62.0
+      },
+      "submitted": "2026-12-02T13:34:03.982490+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:43:41.260071+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:43:56.305739+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.04179352190759447
+    },
+    {
+      "task": "c4-1202-native-preference-feasibility",
+      "declared": {
+        "gpus": 0,
+        "cpus": 30,
+        "memory_gb": 65.0
+      },
+      "submitted": "2026-12-02T12:21:00.292126+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:21:15.329948+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:21:30.377285+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.1253944754600525
+    },
+    {
+      "task": "c4-1202-navsafe-double-16gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T18:08:37.844293+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:48:09.647123+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:14:49.015605+00:00",
+      "reservation_gpu_h": 7.108304363886515,
+      "reservation_cpu_core_h": 56.86643491109212
+    },
+    {
+      "task": "c4-1202-navsafe-ppu-environment",
+      "declared": {
+        "gpus": 0,
+        "cpus": 2,
+        "memory_gb": 4.0
+      },
+      "submitted": "2026-12-02T16:24:49.290946+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:24:58.378214+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:25:13.459610+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.008378553390502929
+    },
+    {
+      "task": "c4-1202-navsafe-s0-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T16:46:39.599675+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:54:02.162004+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T17:21:02.726268+00:00",
+      "reservation_gpu_h": 7.202507840262519,
+      "reservation_cpu_core_h": 57.62006272210015
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-0",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:19.421795+00:00",
+      "state": "running",
+      "started": "2026-12-02T19:45:40.650533+00:00",
+      "node": "dlc73kxsbupkbrtb"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:19.686587+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-2",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:19.983757+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-3",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:20.244122+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-4",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:20.538371+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-5",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:20.810976+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-6",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:21.068346+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-7",
+      "declared": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 512.0
+      },
+      "submitted": "2026-12-02T19:17:21.299076+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-navsafe-s0-two-lane-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 12,
+        "memory_gb": 64.0
+      },
+      "submitted": "2026-12-02T19:17:21.566502+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-observation-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 34,
+        "memory_gb": 132.0
+      },
+      "submitted": "2026-12-02T13:50:14.355681+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:50:35.345006+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:50:50.382941+00:00",
+      "reservation_gpu_h": 0.06683526674906413,
+      "reservation_cpu_core_h": 0.1420249418417613
+    },
+    {
+      "task": "c4-1202-observation-scores",
+      "declared": {
+        "gpus": 0,
+        "cpus": 63,
+        "memory_gb": 330.0
+      },
+      "submitted": "2026-12-02T13:50:14.901284+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-observation-train",
+      "declared": {
+        "gpus": 16,
+        "cpus": 65,
+        "memory_gb": 810.0
+      },
+      "submitted": "2026-12-02T13:50:14.636512+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:50:51.087323+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:58:51.379915+00:00",
+      "reservation_gpu_h": 2.1346337424384223,
+      "reservation_cpu_core_h": 8.67194957865609
+    },
+    {
+      "task": "c4-1202-offgrid-baseline-tune",
+      "declared": {
+        "gpus": 0,
+        "cpus": 52,
+        "memory_gb": 175.0
+      },
+      "submitted": "2026-12-02T12:44:52.622218+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:45:02.509726+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:45:48.460768+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.663737272421519
+    },
+    {
+      "task": "c4-1202-online-16gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 80,
+        "memory_gb": 230.0
+      },
+      "submitted": "2026-12-02T19:24:48.574601+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:43:04.827240+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:45:39.199832+00:00",
+      "reservation_gpu_h": 0.6861004087660048,
+      "reservation_cpu_core_h": 3.4305020438300238
+    },
+    {
+      "task": "c4-1202-online-adaptation-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 64,
+        "memory_gb": 360.0
+      },
+      "submitted": "2026-12-02T12:07:02.392260+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:07:29.847811+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:09:55.265996+00:00",
+      "reservation_gpu_h": 0.6463030444251167,
+      "reservation_cpu_core_h": 2.5852121777004666
+    },
+    {
+      "task": "c4-1202-online-clean-adapter",
+      "declared": {
+        "gpus": 16,
+        "cpus": 62,
+        "memory_gb": 430.0
+      },
+      "submitted": "2026-12-02T12:21:20.415346+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:22:36.764597+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:33:24.239593+00:00",
+      "reservation_gpu_h": 2.877666649288601,
+      "reservation_cpu_core_h": 11.15095826599333
+    },
+    {
+      "task": "c4-1202-online-clean-head",
+      "declared": {
+        "gpus": 16,
+        "cpus": 62,
+        "memory_gb": 430.0
+      },
+      "submitted": "2026-12-02T12:21:38.564350+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:33:24.730942+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:43:56.867685+00:00",
+      "reservation_gpu_h": 2.809496635860867,
+      "reservation_cpu_core_h": 10.886799463960859
+    },
+    {
+      "task": "c4-1202-online-clean-inputs",
+      "declared": {
+        "gpus": 0,
+        "cpus": 10,
+        "memory_gb": 40.0
+      },
+      "submitted": "2026-12-02T12:21:20.002392+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:21:30.976375+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:22:19.950186+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.13603836364216274
+    },
+    {
+      "task": "c4-1202-online-continue-1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 2,
+        "memory_gb": 8.0
+      },
+      "submitted": "2026-12-02T19:29:55.737082+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-gate-1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 10.0
+      },
+      "submitted": "2026-12-02T19:29:55.490022+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-head-rank-s1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 80,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T19:24:49.126173+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-head-single-s1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 80,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T19:24:49.625528+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-joint-rank-s1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 80,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T19:24:48.828434+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-joint-single-s1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 80,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T19:24:49.381172+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-levels-inputs",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 20.0
+      },
+      "submitted": "2026-12-02T19:11:23.642991+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:15:10.220928+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:15:58.345330+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.05347155782911513
+    },
+    {
+      "task": "c4-1202-online-s1-training-audit",
+      "declared": {
+        "gpus": 0,
+        "cpus": 3,
+        "memory_gb": 12.0
+      },
+      "submitted": "2026-12-02T19:24:49.874900+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-s1-tune-infer",
+      "declared": {
+        "gpus": 16,
+        "cpus": 48,
+        "memory_gb": 320.0
+      },
+      "submitted": "2026-12-02T19:29:54.682589+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-s1-tune-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 70.0
+      },
+      "submitted": "2026-12-02T19:29:54.968722+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-s1-tune-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 70.0
+      },
+      "submitted": "2026-12-02T19:29:55.218621+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-online-train-catalog",
+      "declared": {
+        "gpus": 0,
+        "cpus": 3,
+        "memory_gb": 20.0
+      },
+      "submitted": "2026-12-02T19:06:09.842357+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:06:14.674121+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:08:14.672537+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.09999868015448252
+    },
+    {
+      "task": "c4-1202-onpolicy-main-pack",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T12:51:40.075980+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:13:30.055657+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:13:45.101958+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.020897640453444586
+    },
+    {
+      "task": "c4-1202-onpolicy-main-prepare",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 40.0
+      },
+      "submitted": "2026-12-02T12:51:39.307655+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:56:32.711009+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:57:38.328204+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.09113499290413327
+    },
+    {
+      "task": "c4-1202-onpolicy-main-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 37,
+        "memory_gb": 140.0
+      },
+      "submitted": "2026-12-02T12:51:39.546995+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:57:38.935399+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:02:39.331775+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 3.0874071966939503
+    },
+    {
+      "task": "c4-1202-onpolicy-main-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 37,
+        "memory_gb": 140.0
+      },
+      "submitted": "2026-12-02T12:51:39.831397+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:02:39.990938+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:13:26.293809+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 6.642557285163138
+    },
+    {
+      "task": "c4-1202-onpolicy-response-diagnosis",
+      "declared": {
+        "gpus": 0,
+        "cpus": 3,
+        "memory_gb": 24.0
+      },
+      "submitted": "2026-12-02T13:15:06.651396+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:00:15.998178+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:00:31.067544+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.012557804981867473
+    },
+    {
+      "task": "c4-1202-onpolicy-transfer-diagnosis",
+      "declared": {
+        "gpus": 0,
+        "cpus": 3,
+        "memory_gb": 18.0
+      },
+      "submitted": "2026-12-02T13:15:06.930976+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:00:31.716940+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:00:46.756041+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.012532584269841513
+    },
+    {
+      "task": "c4-1202-onpolicy-transfer-pack",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T12:51:41.107747+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:22:45.225001+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:23:00.309698+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.0209509680668513
+    },
+    {
+      "task": "c4-1202-onpolicy-transfer-prepare",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 40.0
+      },
+      "submitted": "2026-12-02T12:51:40.335068+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:19:57.107759+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:20:12.155920+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.02090022365252177
+    },
+    {
+      "task": "c4-1202-onpolicy-transfer-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 37,
+        "memory_gb": 140.0
+      },
+      "submitted": "2026-12-02T12:51:40.600022+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:20:16.154738+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:21:02.711616+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.4785012470351325
+    },
+    {
+      "task": "c4-1202-onpolicy-transfer-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 37,
+        "memory_gb": 140.0
+      },
+      "submitted": "2026-12-02T12:51:40.872552+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:21:03.377355+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:22:44.424700+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.038542156153255
+    },
+    {
+      "task": "c4-1202-pair-map-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 30.0
+      },
+      "submitted": "2026-12-02T10:34:09.598952+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:34:14.355876+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:34:29.383447+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.02504595160484314
+    },
+    {
+      "task": "c4-1202-pilot-direct-v1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 86,
+        "memory_gb": 390.0
+      },
+      "submitted": "2026-12-02T11:06:53.491849+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:12:53.754774+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:14:13.625278+00:00",
+      "reservation_gpu_h": 0.3549800173441569,
+      "reservation_cpu_core_h": 1.9080175932248433
+    },
+    {
+      "task": "c4-1202-pilot-full-tune-infer",
+      "declared": {
+        "gpus": 16,
+        "cpus": 84,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T11:32:54.312792+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:53:33.705791+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:54:04.129630+00:00",
+      "reservation_gpu_h": 0.13521706263224284,
+      "reservation_cpu_core_h": 0.709889578819275
+    },
+    {
+      "task": "c4-1202-pilot-full-tune-scores",
+      "declared": {
+        "gpus": 0,
+        "cpus": 64,
+        "memory_gb": 310.0
+      },
+      "submitted": "2026-12-02T11:33:16.923939+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:56:38.178606+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:02:02.179777+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 5.760020815531413
+    },
+    {
+      "task": "c4-1202-pilot-native-scores",
+      "declared": {
+        "gpus": 0,
+        "cpus": 64,
+        "memory_gb": 240.0
+      },
+      "submitted": "2026-12-02T11:10:00.779024+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:14:14.030455+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:15:34.531764+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.4311343807644314
+    },
+    {
+      "task": "c4-1202-primary-host-marker-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 1,
+        "memory_gb": 1.0
+      },
+      "submitted": "2026-12-02T18:08:37.637570+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:09:32.029986+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:09:47.177585+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.00420766638384925
+    },
+    {
+      "task": "c4-1202-projection-audit",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 28.0
+      },
+      "submitted": "2026-12-02T10:53:19.226358+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:15:35.029815+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:15:50.065795+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.033413288858201766
+    },
+    {
+      "task": "c4-1202-proxy-cert-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 22,
+        "memory_gb": 105.0
+      },
+      "submitted": "2026-12-02T13:03:54.662357+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:36:16.770338+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:38:43.465227+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.8964687650733525
+    },
+    {
+      "task": "c4-1202-proxy-cert-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 22,
+        "memory_gb": 105.0
+      },
+      "submitted": "2026-12-02T13:03:54.943511+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:38:44.098950+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:43:21.871962+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.6975017409854467
+    },
+    {
+      "task": "c4-1202-proxy-native-counterexamples",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 38.0
+      },
+      "submitted": "2026-12-02T13:09:24.607754+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T13:43:25.459660+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T13:43:40.545327+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.016761852105458577
+    },
+    {
+      "task": "c4-1202-public-teacher-value512-score",
+      "declared": {
+        "gpus": 0,
+        "cpus": 22,
+        "memory_gb": 95.0
+      },
+      "submitted": "2026-12-02T15:49:38.262573+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:00:35.225279+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:01:26.102697+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.3109175532393985
+    },
+    {
+      "task": "c4-1202-public-teacher-value512",
+      "declared": {
+        "gpus": 16,
+        "cpus": 84,
+        "memory_gb": 300.0
+      },
+      "submitted": "2026-12-02T15:49:37.940460+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:50:23.048539+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:51:30.639689+00:00",
+      "reservation_gpu_h": 0.30040511131286624,
+      "reservation_cpu_core_h": 1.5771268343925477
+    },
+    {
+      "task": "c4-1202-qwen-catalog",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 47.0
+      },
+      "submitted": "2026-12-02T14:32:53.704672+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:57:06.581122+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:57:56.275796+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.08282445669174195
+    },
+    {
+      "task": "c4-1202-qwen-corpus",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T14:42:37.585036+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:34:29.785796+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:36:42.323258+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.2577117316590415
+    },
+    {
+      "task": "c4-1202-qwen-expert-infer",
+      "declared": {
+        "gpus": 16,
+        "cpus": 64,
+        "memory_gb": 256.0
+      },
+      "submitted": "2026-12-02T17:04:17.514850+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-expert-merge",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 48.0
+      },
+      "submitted": "2026-12-02T17:04:17.790216+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-expert-pair-16n",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 64.0
+      },
+      "submitted": "2026-12-02T19:49:56.300029+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-expert-score-navhard",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 128.0
+      },
+      "submitted": "2026-12-02T17:04:18.627583+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-expert-score-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 128.0
+      },
+      "submitted": "2026-12-02T17:04:18.075844+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-expert-score-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 128.0
+      },
+      "submitted": "2026-12-02T17:04:18.330020+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-final-freeze-grid",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 50.0
+      },
+      "submitted": "2026-12-02T15:13:53.193089+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:00:19.225723+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:00:34.318207+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.02515413999557495
+    },
+    {
+      "task": "c4-1202-qwen-final-freeze-scratch",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 50.0
+      },
+      "submitted": "2026-12-02T15:13:53.046502+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:00:03.152350+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:00:18.260515+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.025180275042851766
+    },
+    {
+      "task": "c4-1202-qwen-final-infer-navhard",
+      "declared": {
+        "gpus": 16,
+        "cpus": 34,
+        "memory_gb": 150.0
+      },
+      "submitted": "2026-12-02T15:13:53.503950+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:53:26.435317+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:54:00.993862+00:00",
+      "reservation_gpu_h": 0.15359353277418347,
+      "reservation_cpu_core_h": 0.32638625714513986
+    },
+    {
+      "task": "c4-1202-qwen-final-infer-test",
+      "declared": {
+        "gpus": 16,
+        "cpus": 34,
+        "memory_gb": 150.0
+      },
+      "submitted": "2026-12-02T15:13:53.340238+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:52:54.080257+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:53:25.322791+00:00",
+      "reservation_gpu_h": 0.13885570738050673,
+      "reservation_cpu_core_h": 0.2950683781835768
+    },
+    {
+      "task": "c4-1202-qwen-final-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 80.0
+      },
+      "submitted": "2026-12-02T15:13:54.128383+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T17:59:06.347827+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T17:59:21.522575+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.02529124657313029
+    },
+    {
+      "task": "c4-1202-qwen-final-score-navhard",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 220.0
+      },
+      "submitted": "2026-12-02T15:13:53.990459+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:59:29.171182+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T17:59:05.079687+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 41.7189325606823
+    },
+    {
+      "task": "c4-1202-qwen-final-score-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T15:13:53.671448+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:54:02.229072+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:55:42.887052+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 1.1743430995941162
+    },
+    {
+      "task": "c4-1202-qwen-final-score-v2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 42,
+        "memory_gb": 180.0
+      },
+      "submitted": "2026-12-02T15:13:53.861501+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T16:55:44.161781+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:59:24.783917+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 2.573924918572108
+    },
+    {
+      "task": "c4-1202-qwen-native-confirm-16n",
+      "declared": {
+        "gpus": 16,
+        "cpus": 112,
+        "memory_gb": 910.0
+      },
+      "submitted": "2026-12-02T19:49:53.822872+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-native-p1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 76,
+        "memory_gb": 280.0
+      },
+      "submitted": "2026-12-02T15:06:53.678784+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:51:31.696894+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:52:22.762658+00:00",
+      "reservation_gpu_h": 0.22695895195007323,
+      "reservation_cpu_core_h": 1.078055021762848
+    },
+    {
+      "task": "c4-1202-qwen-native-p2",
+      "declared": {
+        "gpus": 16,
+        "cpus": 95,
+        "memory_gb": 390.0
+      },
+      "submitted": "2026-12-02T15:06:54.078168+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:52:23.806564+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:53:14.846456+00:00",
+      "reservation_gpu_h": 0.22684396425882974,
+      "reservation_cpu_core_h": 1.3468860377868017
+    },
+    {
+      "task": "c4-1202-qwen-native-test-corpus",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 160.0
+      },
+      "submitted": "2026-12-02T15:13:55.651822+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-native-test-observations",
+      "declared": {
+        "gpus": 16,
+        "cpus": 96,
+        "memory_gb": 480.0
+      },
+      "submitted": "2026-12-02T15:13:55.423892+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-native-throughput",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 30.0
+      },
+      "submitted": "2026-12-02T15:13:54.415968+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:16:03.941900+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:16:19.070851+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.033619891272650824
+    },
+    {
+      "task": "c4-1202-qwen-native-train-corpus",
+      "declared": {
+        "gpus": 0,
+        "cpus": 1,
+        "memory_gb": 5.0
+      },
+      "submitted": "2026-12-02T18:50:15.356452+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-native-train-observations",
+      "declared": {
+        "gpus": 16,
+        "cpus": 96,
+        "memory_gb": 480.0
+      },
+      "submitted": "2026-12-02T15:13:54.636957+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-native-training-corpus",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 170.0
+      },
+      "submitted": "2026-12-02T15:13:54.825035+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-native-tune-16n",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 260.0
+      },
+      "submitted": "2026-12-02T19:49:54.114569+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-native-two-extra-tune",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 260.0
+      },
+      "submitted": "2026-12-02T19:49:57.223363+00:00",
+      "state": "queued"
+    },
+    {
+      "task": "c4-1202-qwen-observations",
+      "declared": {
+        "gpus": 16,
+        "cpus": 105,
+        "memory_gb": 490.0
+      },
+      "submitted": "2026-12-02T14:32:54.129837+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:58:47.030842+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:34:29.131524+00:00",
+      "reservation_gpu_h": 9.520447475645277,
+      "reservation_cpu_core_h": 62.47793655892213
+    },
+    {
+      "task": "c4-1202-qwen-throughput",
+      "declared": {
+        "gpus": 16,
+        "cpus": 101,
+        "memory_gb": 480.0
+      },
+      "submitted": "2026-12-02T14:32:53.905439+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:57:06.529849+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:58:46.415215+00:00",
+      "reservation_gpu_h": 0.4439349598354764,
+      "reservation_cpu_core_h": 2.8023394339614445
+    },
+    {
+      "task": "c4-1202-qwen-train-confirm",
+      "declared": {
+        "gpus": 16,
+        "cpus": 71,
+        "memory_gb": 910.0
+      },
+      "submitted": "2026-12-02T14:42:37.778794+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:40:38.021019+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:50:22.202981+00:00",
+      "reservation_gpu_h": 2.5963642756144205,
+      "reservation_cpu_core_h": 11.521366473038992
+    },
+    {
+      "task": "c4-1202-qwen-train-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 39,
+        "memory_gb": 145.0
+      },
+      "submitted": "2026-12-02T14:42:37.393928+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:40:02.345372+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:40:33.123517+00:00",
+      "reservation_gpu_h": 0.13679175588819717,
+      "reservation_cpu_core_h": 0.3334299049774806
+    },
+    {
+      "task": "c4-1202-qwen-tune-grid",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 250.0
+      },
+      "submitted": "2026-12-02T14:42:38.003400+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:50:22.965823+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:55:31.099178+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 5.649111510912577
+    },
+    {
+      "task": "c4-1202-qwen-tune-scratch",
+      "declared": {
+        "gpus": 0,
+        "cpus": 66,
+        "memory_gb": 250.0
+      },
+      "submitted": "2026-12-02T14:42:38.207727+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:55:32.085045+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T16:00:02.219931+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 4.95247290611267
+    },
+    {
+      "task": "c4-1202-ranking-decision-full",
+      "declared": {
+        "gpus": 0,
+        "cpus": 30,
+        "memory_gb": 70.0
+      },
+      "submitted": "2026-12-02T14:52:21.135341+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:52:28.111757+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:53:49.225074+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.6759443084398905
+    },
+    {
+      "task": "c4-1202-ranking-decision-proof",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 30.0
+      },
+      "submitted": "2026-12-02T14:52:21.341269+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:53:49.883874+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:55:44.891907+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.12778670337465076
+    },
+    {
+      "task": "c4-1202-raw-corpus-merge",
+      "declared": {
+        "gpus": 0,
+        "cpus": 10,
+        "memory_gb": 70.0
+      },
+      "submitted": "2026-12-02T11:23:20.538893+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:53:18.026721+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:55:29.478950+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.36514508061938816
+    },
+    {
+      "task": "c4-1202-raw-head-smoke",
+      "declared": {
+        "gpus": 16,
+        "cpus": 72,
+        "memory_gb": 230.0
+      },
+      "submitted": "2026-12-02T11:30:14.835010+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:53:18.090867+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:53:33.124528+00:00",
+      "reservation_gpu_h": 0.06681627061631945,
+      "reservation_cpu_core_h": 0.30067321777343753
+    },
+    {
+      "task": "c4-1202-raw-mechanism-tune",
+      "declared": {
+        "gpus": 0,
+        "cpus": 78,
+        "memory_gb": 400.0
+      },
+      "submitted": "2026-12-02T11:30:37.320371+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:02:52.317165+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:10:13.914957+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 9.567952163219452
+    },
+    {
+      "task": "c4-1202-raw-mechanism-v1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 84,
+        "memory_gb": 700.0
+      },
+      "submitted": "2026-12-02T11:30:22.891589+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:55:33.136750+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:02:51.883294+00:00",
+      "reservation_gpu_h": 1.9499846405453152,
+      "reservation_cpu_core_h": 10.237419362862905
+    },
+    {
+      "task": "c4-1202-raw-vlm-full",
+      "declared": {
+        "gpus": 16,
+        "cpus": 106,
+        "memory_gb": 360.0
+      },
+      "submitted": "2026-12-02T11:11:30.271701+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:14:14.080566+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:53:17.591032+00:00",
+      "reservation_gpu_h": 10.415602071550158,
+      "reservation_cpu_core_h": 69.00336372401979
+    },
+    {
+      "task": "c4-1202-raw-vlm-smoke",
+      "declared": {
+        "gpus": 16,
+        "cpus": 108,
+        "memory_gb": 384.0
+      },
+      "submitted": "2026-12-02T11:06:23.444485+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:12:19.775177+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:12:50.297077+00:00",
+      "reservation_gpu_h": 0.13565288861592611,
+      "reservation_cpu_core_h": 0.9156569981575012
+    },
+    {
+      "task": "c4-1202-reversal-audit-train",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 30.0
+      },
+      "submitted": "2026-12-02T10:38:16.059868+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:38:18.639832+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:38:33.670173+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.020875473486052617
+    },
+    {
+      "task": "c4-1202-smooth-choice-group0",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 144.0
+      },
+      "submitted": "2026-12-02T17:15:40.973568+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:05:10.029847+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:06:35.142569+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.7565575302971734
+    },
+    {
+      "task": "c4-1202-smooth-choice-group1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 144.0
+      },
+      "submitted": "2026-12-02T17:15:41.237273+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:06:36.513029+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:08:01.244934+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.7531724887424045
+    },
+    {
+      "task": "c4-1202-smooth-choice-group2",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 144.0
+      },
+      "submitted": "2026-12-02T17:15:41.504545+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:08:05.877011+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:09:30.749117+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.7544187185499404
+    },
+    {
+      "task": "c4-1202-smooth-choice-group3",
+      "declared": {
+        "gpus": 0,
+        "cpus": 32,
+        "memory_gb": 144.0
+      },
+      "submitted": "2026-12-02T17:15:41.766786+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:48:09.724670+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:49:33.884240+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.7480850664774576
+    },
+    {
+      "task": "c4-1202-smooth-choice-physical",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 32.0
+      },
+      "submitted": "2026-12-02T17:09:25.246409+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:04:53.596208+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:05:08.726807+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.03362355338202583
+    },
+    {
+      "task": "c4-1202-smooth-choice-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 8,
+        "memory_gb": 32.0
+      },
+      "submitted": "2026-12-02T17:15:42.033975+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T18:49:38.885827+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T18:49:54.006477+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.033601444562276206
+    },
+    {
+      "task": "c4-1202-student-attainment-prepare",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 38.0
+      },
+      "submitted": "2026-12-02T13:25:00.922200+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:00:47.804412+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:01:36.924455+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.08186673839886982
+    },
+    {
+      "task": "c4-1202-student-attainment-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 38,
+        "memory_gb": 120.0
+      },
+      "submitted": "2026-12-02T13:25:01.192515+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T14:01:37.533290+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T14:02:27.302558+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.5253422737121582
+    },
+    {
+      "task": "c4-1202-tail-confirm",
+      "declared": {
+        "gpus": 16,
+        "cpus": 115,
+        "memory_gb": 1120.0
+      },
+      "submitted": "2026-12-02T15:21:43.475698+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:34:45.615537+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:40:01.586781+00:00",
+      "reservation_gpu_h": 1.4043166404300267,
+      "reservation_cpu_core_h": 10.093525853090817
+    },
+    {
+      "task": "c4-1202-tail-exposure",
+      "declared": {
+        "gpus": 0,
+        "cpus": 6,
+        "memory_gb": 25.0
+      },
+      "submitted": "2026-12-02T15:21:43.705502+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:40:02.279870+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:40:17.404210+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.025207233428955082
+    },
+    {
+      "task": "c4-1202-tail-report",
+      "declared": {
+        "gpus": 0,
+        "cpus": 7,
+        "memory_gb": 60.0
+      },
+      "submitted": "2026-12-02T15:21:44.185704+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:46:31.890678+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:46:46.949345+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.029280741744571265
+    },
+    {
+      "task": "c4-1202-tail-train-gate",
+      "declared": {
+        "gpus": 16,
+        "cpus": 77,
+        "memory_gb": 350.0
+      },
+      "submitted": "2026-12-02T15:21:43.239337+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:34:29.842891+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:34:44.900545+00:00",
+      "reservation_gpu_h": 0.06692290623982747,
+      "reservation_cpu_core_h": 0.3220664862791697
+    },
+    {
+      "task": "c4-1202-tail-tune",
+      "declared": {
+        "gpus": 0,
+        "cpus": 85,
+        "memory_gb": 320.0
+      },
+      "submitted": "2026-12-02T15:21:43.943923+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T15:40:18.070228+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T15:46:30.962708+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 8.8044057753351
+    },
+    {
+      "task": "c4-1202-teacher-v1-export",
+      "declared": {
+        "gpus": 16,
+        "cpus": 141,
+        "memory_gb": 620.0
+      },
+      "submitted": "2026-12-02T16:20:58.463865+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:16:36.508547+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:29:09.846567+00:00",
+      "reservation_gpu_h": 3.348168977101644,
+      "reservation_cpu_core_h": 29.505739110708237
+    },
+    {
+      "task": "c4-1202-teacher-v1-scaling",
+      "declared": {
+        "gpus": 16,
+        "cpus": 141,
+        "memory_gb": 620.0
+      },
+      "submitted": "2026-12-02T16:20:58.181664+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:14:53.549919+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:16:35.354618+00:00",
+      "reservation_gpu_h": 0.4524653297000461,
+      "reservation_cpu_core_h": 3.987350717981656
+    },
+    {
+      "task": "c4-1202-teacher-v1-seal",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 55.0
+      },
+      "submitted": "2026-12-02T16:20:58.761799+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T19:29:11.088585+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T19:29:26.345540+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.021190215481652154
+    },
+    {
+      "task": "c4-1202-v1-labels-v1",
+      "declared": {
+        "gpus": 0,
+        "cpus": 4,
+        "memory_gb": 16.0
+      },
+      "submitted": "2026-12-02T10:39:39.003531+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:39:54.648648+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:42:54.779763+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.2001456832885742
+    },
+    {
+      "task": "c4-1202-visual-swap-eval",
+      "declared": {
+        "gpus": 0,
+        "cpus": 52,
+        "memory_gb": 175.0
+      },
+      "submitted": "2026-12-02T11:33:08.106526+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T11:55:33.072361+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:56:34.636816+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.8892643504672579
+    },
+    {
+      "task": "c4-1202-vlm-full-v1",
+      "declared": {
+        "gpus": 16,
+        "cpus": 112,
+        "memory_gb": 384.0
+      },
+      "submitted": "2026-12-02T10:31:32.415474+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:32:04.385175+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T11:11:44.943413+00:00",
+      "reservation_gpu_h": 10.580258835686578,
+      "reservation_cpu_core_h": 74.06181184980605
+    },
+    {
+      "task": "c4-1202-vlm-smoke-1a",
+      "declared": {
+        "gpus": 16,
+        "cpus": 64,
+        "memory_gb": 256.0
+      },
+      "submitted": "2026-12-02T10:28:16.662222+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:29:03.848913+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:29:53.193028+00:00",
+      "reservation_gpu_h": 0.2193071778615316,
+      "reservation_cpu_core_h": 0.8772287114461264
+    },
+    {
+      "task": "c4-1202-vlm-smoke-2a",
+      "declared": {
+        "gpus": 16,
+        "cpus": 112,
+        "memory_gb": 384.0
+      },
+      "submitted": "2026-12-02T10:28:30.801019+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T10:29:53.699925+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T10:30:24.244256+00:00",
+      "reservation_gpu_h": 0.13575258255004882,
+      "reservation_cpu_core_h": 0.9502680778503417
+    },
+    {
+      "task": "c4-1202-witness-geometry",
+      "declared": {
+        "gpus": 0,
+        "cpus": 5,
+        "memory_gb": 28.0
+      },
+      "submitted": "2026-12-02T12:22:16.100927+00:00",
+      "state": "COMPLETE",
+      "started": "2026-12-02T12:22:20.423782+00:00",
+      "node": "dlc73kxsbupkbrtb",
+      "finished": "2026-12-02T12:22:51.796608+00:00",
+      "reservation_gpu_h": 0.0,
+      "reservation_cpu_core_h": 0.043573369251357186
+    }
+  ]
+}

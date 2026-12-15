@@ -1,0 +1,23 @@
+{
+  "status": "ACTIVE_EXECUTION_BY_USER",
+  "time": "2026-11-06T09:10:29.496541+00:00",
+  "goal": "Determine/evaluate NEW K32, finish batch16",
+  "naming": "NEW K32 only; no OLD independent K8",
+  "priorities": {
+    "K32_critical_immutable": 55,
+    "new_K32_evaluation": 5,
+    "K32_ablations": 110
+  },
+  "priority_note": "Existing submitted K32 scripts/tasks are immutable; their55 is the highest ready GPU tier while all b16 OLD tasks150 and NEW110. Every scorer evaluates single-stage immediately inside the same task. Newly required navhard/HUGSIM final-winner work uses5. No old task is duplicated against its output directory.",
+  "resource_scope": "six currently authorized public-pool nodes, no fixed research/node binding",
+  "main_source": "/mnt/workspace/ReCogDrive/1106-il_v2_k32_cross_benchmark_evaluation/resources/FINAL_MODEL_V3.json",
+  "next": "K32 source/geometry and engine preparation; final lambda/seed wait eight-model acceptance; no further OLD task submission",
+  "cancelled": [
+    "OLD_K8_entire_route",
+    "OLD/NEW scoring visual memory ablation"
+  ],
+  "renumbering": "former A8 native actual trajectory scorer -> A7",
+  "branches": [
+    "NEW_K32_only"
+  ]
+}

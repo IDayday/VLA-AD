@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "c4-1202-native-il-tune",
+  "group": "c4-vla1202",
+  "priority": 10,
+  "submitted": "2026-12-02T11:23:31.169121+00:00",
+  "submitted_ns": 1796210611169144569,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/features_native_launch.py",
+    "--split",
+    "TUNE",
+    "--output",
+    "runtime/native-il-tune",
+    "--processes-per-device",
+    "2",
+    "--seed",
+    "20261008",
+    "--noise",
+    "0"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 108,
+    "memory_gb": 385.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_navhard.py": "9e0378762ac8ab95193ce1629918d29e159f39306d54e84f84483c866aac00bb",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_online.py": "99be98c25129f822852df0e4cbc84d09d2257474bee508e7b760f0fbefa6b5e3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_data.py": "7ac91795a55663b90359634a19e943d90266ed76f42cf2d7788d3c7ef159f723",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_native_il.py": "096c692986a628a7a831a5864a9f9356ced61a50a2c52f318797de4d2c942765",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/features_native_launch.py": "ef33746da48ad09257564d2e776f812e3852af8a94a99a8fa52806ab1fcf782f"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

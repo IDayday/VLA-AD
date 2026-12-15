@@ -1,0 +1,45 @@
+{
+  "cohort": "three TRAIN scenes from DA-WAM archive prefix probe",
+  "scenes": 3,
+  "actions_per_scene": 32,
+  "selection": "12 action indices spanning sorted donor score and 20 random without replacement, seed 270417",
+  "source_tokens": [
+    "41ec11a3d83359a9",
+    "9489fa1d85ce58ba",
+    "b89deedb55ba5c94"
+  ],
+  "source_pose_sampling": "DA-WAM shared vocab[:,4::5], 2 Hz exact action IDs",
+  "mean_signed_score_donor_minus_native": 7.408198929646607e-05,
+  "columns": {
+    "NC": {
+      "MAE": 0.0,
+      "max": 0.0,
+      "disagreement_gt_5e-4": 0
+    },
+    "DAC": {
+      "MAE": 0.0,
+      "max": 0.0,
+      "disagreement_gt_5e-4": 0
+    },
+    "EP": {
+      "MAE": 2.761144665899084e-05,
+      "max": 0.00024219563546312717,
+      "disagreement_gt_5e-4": 0
+    },
+    "TTC": {
+      "MAE": 0.0,
+      "max": 0.0,
+      "disagreement_gt_5e-4": 0
+    },
+    "comfort": {
+      "MAE": 0.0,
+      "max": 0.0,
+      "disagreement_gt_5e-4": 0
+    },
+    "score": {
+      "MAE": 0.000119517138033454,
+      "max": 0.00024355040583878829,
+      "disagreement_gt_5e-4": 0
+    }
+  }
+}

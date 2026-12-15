@@ -1,0 +1,320 @@
+{
+  "version": "v023-stock-rig-motion",
+  "acceptance_sha256": "1cc6ccfa283b5bede160d73ae7d0a5c9bba71d66d6be6c76b5ffdf944170636e",
+  "reference": "100 points; each seed equally weighted, valid results only",
+  "method": "1-M plus M*(1-weighted score); gate overlaps attributed in all permutation orders",
+  "metrics": {
+    "1": {
+      "valid": 36437,
+      "score": 78.90340220080694,
+      "points": {
+        "drivable_area_compliance": 9.440930596230832,
+        "no_at_fault_collisions": 3.7640503556394327,
+        "ego_progress": 5.584442238589158,
+        "time_to_collision_within_bound": 2.291622739327087,
+        "comfort": 0.015551869406342197
+      },
+      "gate_points": 13.204980951870118,
+      "gate_zero_pct": 13.049919994714001,
+      "zero_score_rows": 4755,
+      "zero_score_pct": 13.049919994714001,
+      "raw_below_one_pct": {
+        "drivable_area_compliance": 9.644020033375101,
+        "no_at_fault_collisions": 4.223744903590642,
+        "ego_progress": 72.11902028815462,
+        "time_to_collision_within_bound": 10.154522474162818,
+        "comfort": 0.10428921928349406
+      },
+      "routes": {
+        "左转": {
+          "score": 79.91997264031224,
+          "tokens": 2501,
+          "points": {
+            "drivable_area_compliance": 2.063825385896053,
+            "no_at_fault_collisions": 0.5324263024560225,
+            "ego_progress": 1.1941407478038983,
+            "time_to_collision_within_bound": 0.3430556215571954,
+            "comfort": 0.0013721938635490422
+          },
+          "total": 4.134820251576718,
+          "dac_fail_pct": 10.195867859904014
+        },
+        "直行": {
+          "score": 79.85709828821638,
+          "tokens": 8070,
+          "points": {
+            "drivable_area_compliance": 5.487547089298309,
+            "no_at_fault_collisions": 2.832304735909343,
+            "ego_progress": 3.4247897579151934,
+            "time_to_collision_within_bound": 1.6283813939385134,
+            "comfort": 0.010063093952146027
+          },
+          "total": 13.383086071013505,
+          "dac_fail_pct": 8.434868839351129
+        },
+        "右转": {
+          "score": 72.40279764306185,
+          "tokens": 1575,
+          "points": {
+            "drivable_area_compliance": 1.88955812103647,
+            "no_at_fault_collisions": 0.3993193172740666,
+            "ego_progress": 0.9655117328700672,
+            "time_to_collision_within_bound": 0.320185723831378,
+            "comfort": 0.004116581590647127
+          },
+          "total": 3.5786914766026285,
+          "dac_fail_pct": 14.962925207408686
+        }
+      }
+    },
+    "2": {
+      "valid": 36437,
+      "score": 77.14928401696592,
+      "points": {
+        "drivable_area_compliance": 9.11731340854364,
+        "no_at_fault_collisions": 3.6707382635733463,
+        "driving_direction_compliance": 1.4783530947703774,
+        "traffic_light_compliance": 0.4535206924235984,
+        "ego_progress": 4.12572325583067,
+        "time_to_collision_within_bound": 0.4561435635592015,
+        "lane_keeping": 0.4748671480202977,
+        "history_comfort": 0.15241551741415618,
+        "two_frame_extended_comfort": 2.921641038898425
+      },
+      "gate_points": 14.719925459310923,
+      "gate_zero_pct": 14.043415920083541,
+      "zero_score_rows": 5117,
+      "zero_score_pct": 14.043415920083541,
+      "raw_below_one_pct": {
+        "drivable_area_compliance": 9.6440200333751,
+        "no_at_fault_collisions": 4.221000741832069,
+        "driving_direction_compliance": 2.7581867210003463,
+        "traffic_light_compliance": 0.4994907686321613,
+        "ego_progress": 64.44001327700661,
+        "time_to_collision_within_bound": 5.62341947728012,
+        "lane_keeping": 5.996670218213963,
+        "history_comfort": 2.050111186682518,
+        "two_frame_extended_comfort": 34.33037713226753
+      },
+      "routes": {
+        "左转": {
+          "score": 74.73724999977374,
+          "tokens": 2501,
+          "points": {
+            "drivable_area_compliance": 1.9949854119616715,
+            "no_at_fault_collisions": 0.49994988959667486,
+            "driving_direction_compliance": 0.6557013500707914,
+            "traffic_light_compliance": 0.013722164604014674,
+            "ego_progress": 0.8748676002179638,
+            "time_to_collision_within_bound": 0.09391165112337331,
+            "lane_keeping": 0.1337673660886395,
+            "history_comfort": 0.05844208407515976,
+            "two_frame_extended_comfort": 0.8766837564401876
+          },
+          "total": 5.202031274178479,
+          "dac_fail_pct": 10.195867859904014
+        },
+        "直行": {
+          "score": 79.52856183445853,
+          "tokens": 8070,
+          "points": {
+            "drivable_area_compliance": 5.345749599472672,
+            "no_at_fault_collisions": 2.799027904875656,
+            "driving_direction_compliance": 0.4799383053956018,
+            "traffic_light_compliance": 0.3208725739915666,
+            "ego_progress": 2.5313775877905362,
+            "time_to_collision_within_bound": 0.2651339588461669,
+            "lane_keeping": 0.2723654287791324,
+            "history_comfort": 0.035947544951571514,
+            "two_frame_extended_comfort": 1.5509551056808464
+          },
+          "total": 13.601368009783755,
+          "dac_fail_pct": 8.434868839351129
+        },
+        "右转": {
+          "score": 68.78897812869684,
+          "tokens": 1575,
+          "points": {
+            "drivable_area_compliance": 1.7765783971092957,
+            "no_at_fault_collisions": 0.3717604691010149,
+            "driving_direction_compliance": 0.3427134393039843,
+            "traffic_light_compliance": 0.11892595382801711,
+            "ego_progress": 0.719478067822171,
+            "time_to_collision_within_bound": 0.09709795358966125,
+            "lane_keeping": 0.06873435315252578,
+            "history_comfort": 0.05802588838742492,
+            "two_frame_extended_comfort": 0.49400217677739106
+          },
+          "total": 4.047316699071487,
+          "dac_fail_pct": 14.96292520740869
+        }
+      }
+    },
+    "ReCogDrive_IL": {
+      "valid": 60730,
+      "score": 86.30030967783713,
+      "points": {
+        "drivable_area_compliance": 5.337971348592127,
+        "no_at_fault_collisions": 1.873044623744442,
+        "driving_direction_compliance": 0.5281574180800261,
+        "traffic_light_compliance": 0.20912234480487396,
+        "ego_progress": 3.8033399657807747,
+        "time_to_collision_within_bound": 0.23016101714850276,
+        "lane_keeping": 0.2800010585495519,
+        "history_comfort": 0.17996812589682665,
+        "two_frame_extended_comfort": 1.2579244195619956
+      },
+      "gate_points": 7.948295735221408,
+      "gate_zero_pct": 7.559690433064336,
+      "zero_score_rows": 4591,
+      "zero_score_pct": 7.559690433064336,
+      "raw_below_one_pct": {
+        "drivable_area_compliance": 5.466820352379383,
+        "no_at_fault_collisions": 2.0829902848674458,
+        "driving_direction_compliance": 1.011032438662934,
+        "traffic_light_compliance": 0.2157088753499094,
+        "ego_progress": 63.711509962127444,
+        "time_to_collision_within_bound": 2.725177013008397,
+        "lane_keeping": 2.899720072451835,
+        "history_comfort": 1.70426477852791,
+        "two_frame_extended_comfort": 13.8605577689243
+      },
+      "routes": {
+        "左转": {
+          "score": 80.4376866924427,
+          "tokens": 2501,
+          "points": {
+            "drivable_area_compliance": 1.872770184971732,
+            "no_at_fault_collisions": 0.2907678796860419,
+            "driving_direction_compliance": 0.24219221691640586,
+            "traffic_light_compliance": 0.008233163181294249,
+            "ego_progress": 0.7129321713839444,
+            "time_to_collision_within_bound": 0.07299581284843923,
+            "lane_keeping": 0.08169944249723601,
+            "history_comfort": 0.06892333748912045,
+            "two_frame_extended_comfort": 0.677589329820517
+          },
+          "total": 4.028103538794732,
+          "dac_fail_pct": 9.228308676529387
+        },
+        "直行": {
+          "score": 89.57205212407008,
+          "tokens": 8070,
+          "points": {
+            "drivable_area_compliance": 2.2814095175366367,
+            "no_at_fault_collisions": 1.3152478182117564,
+            "driving_direction_compliance": 0.17001481969372623,
+            "traffic_light_compliance": 0.16301663098962613,
+            "ego_progress": 2.450686593014516,
+            "time_to_collision_within_bound": 0.11327950412834327,
+            "lane_keeping": 0.13914045776387288,
+            "history_comfort": 0.03522617675425184,
+            "two_frame_extended_comfort": 0.26047670014819696
+          },
+          "total": 6.928498218240928,
+          "dac_fail_pct": 3.491945477075588
+        },
+        "右转": {
+          "score": 78.84599764318119,
+          "tokens": 1575,
+          "points": {
+            "drivable_area_compliance": 1.1837916460837583,
+            "no_at_fault_collisions": 0.2670289258466435,
+            "driving_direction_compliance": 0.11595038146989403,
+            "traffic_light_compliance": 0.037872550633953554,
+            "ego_progress": 0.6397212013823149,
+            "time_to_collision_within_bound": 0.04388570017172026,
+            "lane_keeping": 0.05916115828844299,
+            "history_comfort": 0.07581861165345441,
+            "two_frame_extended_comfort": 0.3198583895932817
+          },
+          "total": 2.7430885651234647,
+          "dac_fail_pct": 9.61269841269841
+        }
+      }
+    },
+    "ReCogDrive_RL": {
+      "valid": 60730,
+      "score": 82.60265620714553,
+      "points": {
+        "drivable_area_compliance": 2.222130742631318,
+        "no_at_fault_collisions": 1.8213815247818204,
+        "driving_direction_compliance": 1.5789148690927048,
+        "traffic_light_compliance": 0.27334101761896906,
+        "ego_progress": 3.0591651449736674,
+        "time_to_collision_within_bound": 0.2646741431629461,
+        "lane_keeping": 1.0387311519371456,
+        "history_comfort": 0.24578932511585233,
+        "two_frame_extended_comfort": 6.893215873538614
+      },
+      "gate_points": 5.895768154124821,
+      "gate_zero_pct": 5.430594434381705,
+      "zero_score_rows": 3298,
+      "zero_score_pct": 5.430594434381705,
+      "raw_below_one_pct": {
+        "drivable_area_compliance": 2.3497447719413795,
+        "no_at_fault_collisions": 1.9496130413304786,
+        "driving_direction_compliance": 2.2180141610406716,
+        "traffic_light_compliance": 0.2733410176189692,
+        "ego_progress": 58.90004939897908,
+        "time_to_collision_within_bound": 2.6477852791042307,
+        "lane_keeping": 9.306767660135023,
+        "history_comfort": 2.1966079367693063,
+        "two_frame_extended_comfort": 70.48406374501991
+      },
+      "routes": {
+        "左转": {
+          "score": 80.88749139075026,
+          "tokens": 2501,
+          "points": {
+            "drivable_area_compliance": 0.7850321093364067,
+            "no_at_fault_collisions": 0.311419397332455,
+            "driving_direction_compliance": 0.5485344969537294,
+            "traffic_light_compliance": 0.016466326362588497,
+            "ego_progress": 0.4666167371049261,
+            "time_to_collision_within_bound": 0.039254545882242246,
+            "lane_keeping": 0.19550822140151958,
+            "history_comfort": 0.09901848933217285,
+            "two_frame_extended_comfort": 1.473633294911905
+          },
+          "total": 3.9354836186179467,
+          "dac_fail_pct": 3.9824070371851255
+        },
+        "直行": {
+          "score": 83.74415022734878,
+          "tokens": 8070,
+          "points": {
+            "drivable_area_compliance": 0.850485756627696,
+            "no_at_fault_collisions": 1.3061913387123327,
+            "driving_direction_compliance": 0.7389263955211589,
+            "traffic_light_compliance": 0.20912234480487393,
+            "ego_progress": 2.1404807421263468,
+            "time_to_collision_within_bound": 0.18223224577168265,
+            "lane_keeping": 0.742543106490085,
+            "history_comfort": 0.060028580837900775,
+            "two_frame_extended_comfort": 4.570640540095505
+          },
+          "total": 10.800651050987584,
+          "dac_fail_pct": 1.3407682775712513
+        },
+        "右转": {
+          "score": 79.47743110414964,
+          "tokens": 1575,
+          "points": {
+            "drivable_area_compliance": 0.5866128766672153,
+            "no_at_fault_collisions": 0.20377078873703267,
+            "driving_direction_compliance": 0.2914539766178164,
+            "traffic_light_compliance": 0.047752346451506646,
+            "ego_progress": 0.45206766574239515,
+            "time_to_collision_within_bound": 0.0431873515090212,
+            "lane_keeping": 0.10067982404554114,
+            "history_comfort": 0.08674225494577872,
+            "two_frame_extended_comfort": 0.8489420385312039
+          },
+          "total": 2.6612091232475112,
+          "dac_fail_pct": 4.926984126984126
+        }
+      }
+    }
+  }
+}

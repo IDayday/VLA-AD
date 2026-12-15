@@ -1,0 +1,348 @@
+{
+  "case_count_in_population": 2180,
+  "cases": [
+    {
+      "dataset": "kitti360",
+      "load_HD_map": false,
+      "mode": "easy_00",
+      "noise": 0,
+      "reconstruction": "kitti360/0000_10320_10520",
+      "scenario_id": "kitti360/scene-10320_10520-easy-00",
+      "source": {
+        "path": "/mnt/data/hugsim/scenarios/compatible/kitti360/scene-10320_10520-easy-00.yaml",
+        "sha256": "ba560715998270d85804c33b8bac24db6ea36be58b51dc68f4ba0cf0ce0d5b8a"
+      }
+    }
+  ],
+  "controller": "corrected_heading_v1",
+  "dt": 0.25,
+  "engine": "HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e, r006",
+  "model": {
+    "actions": 8192,
+    "budget": 64,
+    "cells": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/cells256.npz",
+    "interval": 0.1,
+    "kind": "spatial_vlm",
+    "members": [
+      {
+        "epoch": 16,
+        "seed": 1202,
+        "sha256": "beff14ec6df8a33a02a20e5f6bb8dafd8dac86e13593da9f30dc4c2ccf60e3d3",
+        "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/spatial_vlm-full-v1/projected/seed-1202/epoch-016.pt"
+      },
+      {
+        "epoch": 16,
+        "seed": 1203,
+        "sha256": "6d95e54bd71a41fad39a4a101a6cd09920abdfa064d3797c14c70dd63d30eec2",
+        "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/spatial_vlm-full-v1/projected/seed-1203/epoch-016.pt"
+      },
+      {
+        "epoch": 16,
+        "seed": 1204,
+        "sha256": "7a82e7bdb488e39bfafa62f76f81992c87c55f0ccdd5e920b63e730a1d5c249b",
+        "weights": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/runs/spatial_vlm-full-v1/projected/seed-1204/epoch-016.pt"
+      }
+    ],
+    "name": "spatial_vlm-projected-ensemble",
+    "prior": 0.025,
+    "query_points_per_action": 24,
+    "read_geometry": "projected",
+    "selection_geometry": "executed",
+    "table": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/cache/tracking-native-v22"
+  },
+  "policies": [
+    "tracked",
+    "tracked-strict-history"
+  ],
+  "primary": "hdscore",
+  "release_calibration": {
+    "kitti360": {
+      "camera_yaml": {
+        "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/kitti360_camera.yaml",
+        "sha256": "97deeb9afb2add6b5ab6258d972f52151beadf8f7a37de07046e6e6910bfa862"
+      },
+      "height_m": [
+        1.55
+      ],
+      "reconstructions": 26,
+      "resolution_wh": [
+        800,
+        450
+      ]
+    },
+    "nuscenes": {
+      "camera_yaml": {
+        "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/nuscenes_camera.yaml",
+        "sha256": "f059629db1b1831e81e0a7b8f43bf9775b70684319859e8c1e4bc00bf2cb8e9a"
+      },
+      "height_m": [
+        1.4648114983859677,
+        1.4691195086990867,
+        1.471662680837775,
+        1.474936254926615,
+        1.479731944541844,
+        1.4858845536104428,
+        1.492299838866316,
+        1.4928469482358226,
+        1.4934937224190803,
+        1.4971967588276325,
+        1.4977164084374621,
+        1.5028209597726057,
+        1.508178515285937,
+        1.5092170548518593,
+        1.513776109946673,
+        1.5162271887103476,
+        1.530570930951353,
+        1.538689230428862
+      ],
+      "reconstructions": 18,
+      "resolution_wh": [
+        800,
+        450
+      ]
+    },
+    "pandaset": {
+      "camera_yaml": {
+        "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/pandaset_camera.yaml",
+        "sha256": "78824b3a8ea4cf0b389ced36369e51711ec0a1f65c69b5dcaf8b181bd21f2601"
+      },
+      "height_m": [
+        2.2
+      ],
+      "reconstructions": 15,
+      "resolution_wh": [
+        800,
+        450
+      ]
+    },
+    "waymo": {
+      "camera_yaml": {
+        "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/waymo_camera.yaml",
+        "sha256": "9dd141d1c629d7cdbab98844689aa251eb87251ffea8ba1affc73e5af58a4a7c"
+      },
+      "height_m": [
+        2.0381787601725057,
+        2.0723367628071916,
+        2.075156877152553,
+        2.075931224019216,
+        2.076079819274168,
+        2.080969353158267,
+        2.082197453374303,
+        2.082516724871328,
+        2.0862095075365827,
+        2.0881738254723428,
+        2.090803005553684,
+        2.0909980235746652,
+        2.0925308513848604,
+        2.092730359564417,
+        2.0950272908679777,
+        2.099625813027025,
+        2.104346653056397,
+        2.105836696942107,
+        2.108540640259933,
+        2.1109376015924575,
+        2.119483086254275,
+        2.135153478176067
+      ],
+      "reconstructions": 22,
+      "resolution_wh": [
+        800,
+        450
+      ]
+    }
+  },
+  "scope": "single",
+  "sources": [
+    {
+      "path": "/mnt/data/hugsim/configs/kitti360_base.yaml",
+      "sha256": "67682a892927a09063670f8bd20a81d4cdb32a0039c1f6d56b688b55dd684dfc"
+    },
+    {
+      "path": "/mnt/data/hugsim/configs/nuscenes_base.yaml",
+      "sha256": "569aa2a3963399e53c282c1a5da863b701c762a5794175bbb8b09abc4e04ad74"
+    },
+    {
+      "path": "/mnt/data/hugsim/configs/pandaset_base.yaml",
+      "sha256": "6c488742fc1efa5851b36919c0d8c9dedb8df1a2a6a1ead727c268e2997865b7"
+    },
+    {
+      "path": "/mnt/data/hugsim/configs/waymo_base.yaml",
+      "sha256": "11d87221ff92b59acafd2a899860e56fab2d0ffaad795e5d29f227cfc8d425b8"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1121-first-baselines/code/hugsim/nav_endpoint.py",
+      "sha256": "d5a2f24baf52d3837026fb9f120290fa6e76d944894c8f26db0621dd260cfdec"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1121-first-baselines/work/hugsim/population.json",
+      "sha256": "6886b110bdf90d556c05eea12d75249b9d8ff8c2edeae45d6351e366233251a7"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1121-first-baselines/work/hugsim/runtime/manifest.json",
+      "sha256": "d3b7bb8d6f905e4a45434e16928addf02fb7dba56f4e5e4db34355042f170943"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/configs/spatial_vlm-formal-v1/policy-specs.json",
+      "sha256": "b134ec896ef4e2a1eb67786533e0e82f4cc344ec86f7b35f22dfea6627937c8b"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/action_head.py",
+      "sha256": "6e29d56bf75d72b3ae6dd075f36e692c9aafeed94b62923cb5bf5c1ab308704f"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/credit_inertia.py",
+      "sha256": "9435b5dad56cd27e9ce4b9d41de3bf0cf2b0ee15c97ec6be5e937e2c1085c0de"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/credit_inertia_ec.py",
+      "sha256": "523ad89380d10a59ffae95c2fa7fd787861d4e2405729180028723818f939266"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/credit_inertia_history.py",
+      "sha256": "efb0b62f15fcc3ad363bc1ee59be0903245d08654dfab038d929e28493aae184"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/deploy_policy.py",
+      "sha256": "7606039c83ebb49ae42a5b954a1160a58ebf7e3161899c2e5deb88ab62488cbb"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/policy_credit_features.py",
+      "sha256": "65627ca687a7a7e5955dd2d5506280722503fc8b7daf721b0bac1559b166ef28"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm.py",
+      "sha256": "f6565f8a62a71daee2091875b3533037d79c8f69895ee8729d68fa916722ea76"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm_formal.py",
+      "sha256": "9d6f193d61429d5c2eb9f835c422431c15835e3a78523c492115630cde5a8951"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm_geometry.py",
+      "sha256": "696bc0ab2928638408a11ddc7c893ba31c08c7d3871ea78a7297a4e5d4c3537a"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm_head.py",
+      "sha256": "bc3417fd817cd60a408a09b70fa962a4d7a4b5c253e809675b90c434cc630106"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm_hug_actor.py",
+      "sha256": "29d8902a3ff9b6e05ee11e1b70915611094f45a5f504e70838a31ab2704fb831"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm_hug_geometry.py",
+      "sha256": "456b30a166a34856b9d770c15ab79cca3473cec12811213086b895f70892591b"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm_hug_run.py",
+      "sha256": "ab93a73acfa409ceec651490eca4defadf53fa8251983afdbd68e3e2bb4b2914"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/spatial_vlm_hug_run.sh",
+      "sha256": "89af91e5c9bcba806f49eb600f3f97124e9756b7850f43b1b11922687fac4288"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/tracking_geometry.py",
+      "sha256": "31096b9edd33de21fde6d44890b957474a66908d281c8a7e024453c2b1bb09a1"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/vlm_prefix.py",
+      "sha256": "f760658b843172a7b68f491c4d0ac266de1cbff8e682fec30676ee39c8d3529a"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/zero_hug_actor.py",
+      "sha256": "ff122f64a2f6e5fc1135612f91e70fdcdab1c3db9b0efe600c38a3183f672372"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/zero_hug_protocol.py",
+      "sha256": "ad28da4339a73bec4bbaf622f6a58338ded4dee2e5b7874983540c25d161b8ef"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/zero_hug_run.py",
+      "sha256": "bd78070b3e0df4ab3ba99b6b2df943c66f50ffc09bb7ffb7d34e9fe8d78038e6"
+    },
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate3/1202-vla-action-head/src/zero_hug_run.sh",
+      "sha256": "e31c6d112653cbabc87ff4b25e80da5375e9b5eeca95dd52641a91df454dd2c2"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1016-rl_representation_analysis/code/upstream/model/recogdrive_diffusion_planner.py",
+      "sha256": "caa18fd74454e21bcb8e0f6dba518c6f330bfd919ac2e9e108cbd24b612c26e8"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage4_v2/behavior_teacher/COMPLETE.json",
+      "sha256": "4fa073a7a465001bbdef9037594c26411485e0cdec3c8c2c1e77e2252a7ec731"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/frozen_code/r006/hg_common.py",
+      "sha256": "f70cf04db069d399240bd5561ea6aee6ddc096032d7c1bb6c670582e6d192286"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/frozen_code/r006/hg_controller_diagnosis.py",
+      "sha256": "f843adbe53c6b75e059895c3d024f099ed16f1539a164d4c76367f0e46b7bc78"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/frozen_code/r006/hg_observations.py",
+      "sha256": "5c0b2c06e82f9250045bceb6ccdd017ca25c56ae507c99b9184f0ea2dc85493a"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/resources/PROTOCOL.json",
+      "sha256": "3938639aa297868ebb1d795859f60999a3996c5c3b3a8c0b220f4e49ea63a21e"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/kinematic.yaml",
+      "sha256": "fc987ae8da2412ecca8e10b9e49daf2da366795151e970b139c3426ea9966c96"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/kitti360_camera.yaml",
+      "sha256": "97deeb9afb2add6b5ab6258d972f52151beadf8f7a37de07046e6e6910bfa862"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/nuscenes_camera.yaml",
+      "sha256": "f059629db1b1831e81e0a7b8f43bf9775b70684319859e8c1e4bc00bf2cb8e9a"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/pandaset_camera.yaml",
+      "sha256": "78824b3a8ea4cf0b389ced36369e51711ec0a1f65c69b5dcaf8b181bd21f2601"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/configs/sim/waymo_camera.yaml",
+      "sha256": "9dd141d1c629d7cdbab98844689aa251eb87251ffea8ba1affc73e5af58a4a7c"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/gaussian_renderer/__init__.py",
+      "sha256": "303918d0097d3759f960a663bd05255ecbb402009cf96117fe2e49ba9a225c22"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/scene/cameras.py",
+      "sha256": "8a1d10518fd282599e17d1ae3d91201124e2a357144968480c69acca283cfd1a"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/hugsim_env/envs/hug_sim.py",
+      "sha256": "c42ef368852754bdec76c81254b72dcda45eccef058dce015ea549c0b17c7d12"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/ilqr/lqr.py",
+      "sha256": "b32755c32de510e09ac726f5c77731d5f490df6a412e50a4d369d70bdef45faf"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/utils/score_calculator.py",
+      "sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac"
+    },
+    {
+      "path": "/mnt/workspace/ReCogDrive/1104-hugsim_core_workflow_evaluation/vendor/HUGSIM-62c690d39fd90020e68a196bd8bcc1c4d4191f2e/sim/utils/sim_utils.py",
+      "sha256": "36c2ba6a7dee38555f84dde95851ec00be5a699969d53de8906b3e67676792bc"
+    },
+    {
+      "path": "/mnt/yehr_workspace/ReCogDrive/ReCogDrive/recogdrive/ReCogDrive-VLM-2B/config.json",
+      "sha256": "6c7249180e5312db63e2279d06232a920f077157d56491bb59de319ed37c8656"
+    },
+    {
+      "path": "/mnt/yehr_workspace/ReCogDrive/ReCogDrive/recogdrive/ReCogDrive-VLM-2B/modeling_internvl_chat.py",
+      "sha256": "5d8f26ccfeb8434c0bcc295050725add4b2f2b0ffb4d1ab550c877a648386597"
+    }
+  ],
+  "status": "FROZEN_HUG_SPATIAL",
+  "step_cap": 12,
+  "strict_beta": 0.005
+}

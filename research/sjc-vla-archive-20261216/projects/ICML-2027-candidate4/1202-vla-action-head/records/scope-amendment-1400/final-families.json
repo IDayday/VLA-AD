@@ -1,0 +1,13 @@
+{
+  "families": [
+    {"campaign":"level-confirm","scores":"level-confirm-tune","candidates":["levels","rank-levels"],"controls":["single-level","all-high","structured","hard-regression","soft-reward"],"seeds":3},
+    {"campaign":"dense-grid","scores":"dense-grid-tune","candidates":["levels-m25","rank-levels","ball-r4"],"controls":["single","closest-high","structured","soft-reward-m4","center"],"seeds":2},
+    {"campaign":"capacity-screen","scores":"capacity-screen-tune","candidates":["levels-w192"],"controls":["single-level-w192","hard-regression-w192","distill-w192"],"seeds":2},
+    {"campaign":"capacity-screen","scores":"capacity-screen-tune","candidates":["levels-w320"],"controls":["single-level-w320","hard-regression-w320","distill-w320"],"seeds":2},
+    {"campaign":"local-return-grid","scores":"local-return-tune","candidates":["partial","native_levels"],"controls":["endpoint","all_best","half_target","min_half","weighted","weighted_cold","native_single","es"],"seeds":2},
+    {"campaign":"counter-screen","scores":"counter-screen-tune","candidates":["false_only","all_low"],"controls":["static","both","separate","all_high","matched_consistent","single"],"seeds":2}
+  ],
+  "training_scope": "Checked TRAIN recipes and each family's final update",
+  "selection": "Highest mean complete TUNE v2 score, then mean TUNE v1 score; family point uses highest TUNE v2 then v1 then earliest seed",
+  "additional_baselines": ["runs/raw-mechanism-v1/ordinary-s1/weights.pt"]
+}

@@ -1,0 +1,34 @@
+\section{What can the measured actions rule out on a second menu?}
+\label{app:crossmenu}
+Learning from smaller menus has a simple baseline. Fix a point $z$ and order $K$ distinct actions by increasing distance, resolving ties by their registered IDs. If $m$ actions are drawn uniformly without replacement, then the probability that action $i$ is nearest in the sample is
+\begin{equation}
+ w_i=\binom{K-i}{m-1}\big/\binom K m.
+\end{equation}
+The sample must include $i$ and choose every other member from the $K-i$ sites behind it. Thus the expected sampled-menu regret is $\mathbb E[\max_{j\in M}q_j]-\sum_i w_i q_i$. The first term is independent of $z$. This is the rank weighting of a bagged nearest-neighbor estimate \citep{biau}. If the training target is the highest-return command of a sampled menu and a per-target imitation loss is averaged, the same counting argument gives weights on the \emph{return} ranks. These identities distinguish ordinary thinning from a simultaneous geometric requirement.
+
+For the geometric test, hold out 32 of the 64 actions in a TRAIN scene as the decision set $D$. The other 32 form the evidence set $E$. We test one pooled evidence menu, and two disjoint, hash-assigned menus of 16 each. In each menu $M$, let $H_M$ contain actions within 0.05 return of its own maximum. The region $F_E$ contains points in the original box for which at least one $h\in H_M$ is no farther away than every $\ell\in M\setminus H_M$, simultaneously for every evidence menu. This allows all favorable ties. Before reading the decision scores, we record
+\begin{equation}
+ A_D=\{d\in D:F_E\cap C_d(D)\ne\varnothing\}.
+\end{equation}
+Here $C_d(D)$ is the closed nearest-action cell of $d$ among $D$ only. Different $d$ may have different feasible points. A feasible witness establishes membership. To exclude $d$, the solver enumerates one possible high site per evidence menu and certifies infeasibility for every resulting set of halfspaces using nonnegative dual multipliers. Numerical uncertainty leaves $d$ in the conservative outer set. We repeat the calculation with centers restricted to the 64 actual commands, and compare with a uniform subset of $D$ of the same size. The restricted and continuous domains answer different questions.
+
+After sealing all decision sets, the maximum and minimum true returns in each nonempty $A_D$ give the two extremes of compatible regret. Its width compares the best and worst outcomes still possible under the evidence constraints, including favorable ties. We report empty sets separately. The two action partitions and two cross-fitting directions follow Appendix~\ref{app:holdout}. The full continuous calculation was conditional on a prespecified 256-scene computational check and used the same score-blind prediction algorithm. The earlier finite-center study and the 256-scene check had already revealed their decision scores.
+
+\begin{table}[h]
+\centering
+\caption{Actions compatible with both 16-action evidence menus in the continuous box. Each row includes 4,096 scene--folds in 2,048 scenes. The reported regrets are means on the nonempty sets in benchmark points. Ties favor any compatible action.}
+\label{tab:cross-menu}
+\begin{tabular}{llrrrrr}
+\toprule
+Held-out partition & Score & Mean $|A_D|$ of 32 & Empty & Best regret & Worst regret & All near-best$^\dagger$\\
+\midrule
+Random ID & v1 & 24.80 & 21 & 0.59 & 97.25 & 23\\
+Random ID & v2 & 25.43 & 27 & 0.66 & 96.73 & 27\\
+Geometric block & v1 & 26.66 & 20 & 0.95 & 89.56 & 229\\
+Geometric block & v2 & 27.18 & 21 & 0.69 & 89.49 & 257\\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize $^\dagger$Number of scene--folds with a verified nonempty compatible set in which every possible decision is within five points of the true held-out best.\end{flushleft}
+\end{table}
+
+Of 131,072 possible decision memberships per row, one in random v1 and two in random v2 remained numerically unresolved. They stayed in the reported outer sets. The lower and upper bounds on both mean regret extremes agree to the precision shown. Restricting centers to the 64 physical sites reduces the mean random-v1 set to 4.35 actions but gives an empty set in 13.5\% of scene--folds; its nonempty worst regret is 51.15 points. Excluding the whole 256-scene early panel leaves 1,792 scenes, with mean random-v1 continuous size 24.89 and worst compatible regret 97.33 points. The continuous evidence constraints often admit a nearly best new action and a severely inferior new action in the same setting.

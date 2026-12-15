@@ -1,0 +1,21 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S231",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S231/formal/segment05/weights.pt",
+    "sha256": "d54667b462aa0d01d55e626430683bd4259445f003e24eee7b2c338940759b9b"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S231/REVIEW_s05.json",
+    "sha256": "1d95095c366df1854c86a8315a969021198f7432bd1af18605ae98a8fa9182e3"
+  },
+  "decision_basis": "Initial6 complete; latest fullTUNE91.865410 is new course best, earlier91.849511 then91.707692 dip. Net last3+0.015899 is small and not monotone; finite3-segment confirmation rather than claim sustained convergence. Same GT/jointLoRA+P+G/H50, preserved opt/RNG, no TEST used.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "time": "2026-11-11T09:11:02.881014+00:00"
+}

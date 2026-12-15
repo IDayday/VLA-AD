@@ -1,0 +1,92 @@
+{
+  "common_reference": "three NAVTRAIN recorded human-future regressors, no teacher loss in the bc training branch",
+  "seeds": [
+    {
+      "seed": 270991,
+      "rows": 72075,
+      "epochs": 12,
+      "width": 192,
+      "steps": 27036,
+      "receipt": {
+        "path": "runtime/edge-full-controls/trained-v1/sft-g2/bc-270991/complete.json",
+        "sha256": "dc9cb988d9bf0689e7aeab3edc8235e9b7bb451ec2eb13c01e71b1c5b9bc1c15"
+      },
+      "weights": {
+        "path": "runtime/edge-full-controls/trained-v1/sft-g2/bc-270991/weights.pt",
+        "sha256": "a5fbb7c0c45335b2af5bd22a73436137b05a38e2155c862b7eef1a6bae9ef02b"
+      }
+    },
+    {
+      "seed": 270992,
+      "rows": 72075,
+      "epochs": 12,
+      "width": 192,
+      "steps": 27036,
+      "receipt": {
+        "path": "runtime/edge-full-controls/trained-v1/sft-g2/bc-270992/complete.json",
+        "sha256": "dab93fe0388dd8a12222e7d4ddc24e8d9a1e607668e794f235822474dfaf980b"
+      },
+      "weights": {
+        "path": "runtime/edge-full-controls/trained-v1/sft-g2/bc-270992/weights.pt",
+        "sha256": "b43f99b1af3e73583319071fa7bdb3eaf1eb8515c7fce8e4f7e94985773bbf4e"
+      }
+    },
+    {
+      "seed": 270993,
+      "rows": 72075,
+      "epochs": 12,
+      "width": 192,
+      "steps": 27036,
+      "receipt": {
+        "path": "runtime/edge-full-controls/trained-v1/sft-g2/bc-270993/complete.json",
+        "sha256": "9626c8e199ca87ce19957b51319d083ebb8a5d029bf344fefdf0558a32f38c57"
+      },
+      "weights": {
+        "path": "runtime/edge-full-controls/trained-v1/sft-g2/bc-270993/weights.pt",
+        "sha256": "7bfb4811e38bae6c214a7526ff1651cc0ab3dd9db0f6431ecba65c1d510ac55e"
+      }
+    }
+  ],
+  "target": {
+    "path": "runtime/edge-full-controls/source-v1/gt.npy",
+    "sha256": "b8425158a95b3e57030b8279e5b3304bd7786f4c9e9acb640f9a3e4e0312ca44"
+  },
+  "source_binding": {
+    "path": "runtime/edge-full-controls/source-v1/complete.json",
+    "sha256": "530f22e4de97e8b88c0c5087549243d4772ac3eb7a2b7533ad628fa1489aeed7"
+  },
+  "source_roles": {
+    "confirm": [
+      6895,
+      23
+    ],
+    "design": [
+      6843,
+      22
+    ],
+    "fit": [
+      72075,
+      85
+    ]
+  },
+  "training_code": [
+    {
+      "path": "src/edge_full_controls/fit.py",
+      "sha256": "6b5e5930adb416f5f2c361d1c428d0f5ee49afdb661794bdb48beba9ed77d403"
+    },
+    {
+      "path": "src/edge_full_controls/source.py",
+      "sha256": "c051b8bc4693601996522b3ecdcb5632a089e53ec84b7fb2d31d348826bf0cbd"
+    },
+    {
+      "path": "src/edge_student/model.py",
+      "sha256": "dcc5937a4e99e1bd4abc89475cb27045c3af5ea493603c2a8a823bb5db04410d"
+    },
+    {
+      "path": "src/edge_student/train.py",
+      "sha256": "8fa0490bb7aaf184cf6fd59fccebb3c2dfa22527a890f0ab43647bad0bdd5710"
+    }
+  ],
+  "frozen_B": "proposal-ensemble-se2-mean",
+  "separate_from_reference": "Six proposal heads share the same offline score and proposal training assets in both roles."
+}

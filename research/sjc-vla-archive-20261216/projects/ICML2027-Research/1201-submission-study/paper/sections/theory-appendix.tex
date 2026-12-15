@@ -1,0 +1,67 @@
+\section{Proofs, computational details, and counterexamples}
+\label{app:cert-theory}
+
+\subsection{Rivals and physically valid bounds}
+
+Fix a realizable target table $y$ and a set $Q$ of observed coordinates. For a surviving component $h$, write $S_{ha}(Q)$ for the local columns agreeing with $y$ on $Q$. The component survives precisely when every $S_{ha}(Q)$ is nonempty. If a complete-table rival exists, it belongs to one such product and differs from $y$ in at least one local column. Conversely, a differing admissible column in a surviving product extends to a full rival by choosing any admissible column for each other action. The argument also permits a component that excludes $y$ itself.
+
+For a decision rival write $c=g(y)$. In any table with a different winner there is some $b$ that outranks $c$ under the risk and priority ordering. If $b$ has higher public priority, a tied risk suffices. Otherwise it must have at least one fewer failure. These two cases give Eq.~\eqref{eq:cert-rival}. Within a component satisfying the inequality, choose a lowest-risk column for $b$ and a highest-risk one for $c$. Fill in each other action independently. The resulting table either makes $b$ win or permits a third action to rank even higher. Both results refute the reference winner. This proof also explains why the per-action baseline admits separate feasible layouts when it constructs counterexamples.
+
+For each rival $z$, let $D(z,y)$ be the coordinates where it differs from $y$. The integer program selects coordinates using binary variables $x_q$, with constraints $\sum_{q\in D(z,y)}x_q\ge1$ and objective $\min\sum_qx_q$. Begin with a subset of constraints, solve it, and search the full product support for a rival agreeing on the selected coordinates. Every new rival excludes the current solution. Since the number of coordinate subsets is finite, the procedure terminates. The final test set separates all rivals, and the restricted optimum already lower-bounds every valid solution. Storing the rival columns makes each added inequality independently checkable.
+
+The inclusions in Eq.~\eqref{eq:cert-sandwich} imply nested sets of rivals for the same target. Each additional rival can only add a constraint. In the controlled single-vehicle geometry, a concrete inner witness supplies a gap, width, length and a compatible set of background bits. An outer cell uses the range of contacts possible over these dimensions. Taking independent bit completions inside a boundary cell can enlarge the set beyond what one continuous pose realizes. Thus the optimum for the outer family upper-bounds the physical minimum. When using the inner optimum as a bound we check that the realized target belongs to the inner family. All bounds describe the stipulated foreground motion and allowed backgrounds. A concrete foreground coordinate and a logical background-bit vector do not establish that a particular reconstructed road contains that background.
+
+\subsection{The shared and local gate construction}
+
+Give each action a separate parallel lane with centerline four meters from the next. At a crossing, place a rectangular gate in each closed lane. Vehicle and gate half-widths of one half meter ensure that only the matching lane can collide. The latent layout specifies which single lane can open and in which intervention it opens. For $a<A$, include a layout for each of its $W$ openings. For $a=A=s$, include only its opening in world $1$. Every other gate stays closed. Under each layout, independently setting an action's background bit to one removes its sole potential pass. All tests have unit cost.
+
+On the realized target, the only pass occurs at $(1,s)$. With shared geometry that pass identifies the unique layout. Every competing action hits foreground in all worlds regardless of its background, so $s$ wins. The all-failure table is also feasible before the test and selects a higher-priority action. Hence one query is necessary and sufficient. In the product of the same per-action marginal supports, for each of the $W(A-1)$ rival coordinates there exists a table agreeing with the target everywhere except for a pass there. That rival action ties $s$ on failure count and has higher priority. There is also a table that differs only by masking the pass of $s$. All of these single-coordinate differences must be queried. Querying those positions also suffices, since the remaining entries of $s$ are known foreground failures. With $W=6$ and $A=8$, exact finite-support optimization returns 1 and 43.
+
+\subsection{What changes when only the winner is required?}
+
+\paragraph{Closed-form certificate on the binary cube.}
+Let $c$ be the actual winner, let $r=r_c$, and let $k=|\{b:\pi_b<\pi_c\}|$. Suppose $l$ passes of $c$ have been seen. Its largest possible failure count is $u=W-l$, irrespective of how many failures of $c$ have also been observed. For each rival $b$, its smallest possible failure count is the number of observed failures in its own column. The cube permits these extremes simultaneously, so certifying $c$ requires at least $u+1[\pi_b<\pi_c]$ observed failures of $b$. The total is at least
+\[
+ W-u+(A-1)u+k=W+(A-2)u+k.
+\]
+Since $u\ge r$ and $A\ge2$, this is minimized at $u=r$. To achieve equality query all $W-r$ passes of $c$ and the required number of failures of each rival. Those failures exist because $c$ wins the target. For $A=1$ the decision is public and costs zero.
+
+The minimum Hamming distance to a table with another winner is
+\[
+   \min_{b\ne c}\{r_b-r_c+1[\pi_c<\pi_b]\}.
+\]
+Each flipped bit can reduce the pairwise gap by at most one. Flipping passes of $c$ to failures or failures of a challenger to passes attains the threshold. The set of available flips has sufficient size because its cardinality is $W-r_c+r_b$ and $W\ge1$. A small margin identifies a decision vulnerable to a scoring error even when most entries would keep the same winner.
+
+\paragraph{An online worst case.}
+For $A=2$ with public priority favoring action 1, its winning condition is $r_1\le r_2$. Complement the first column. The condition becomes a threshold of $W$ on $2W$ free bits. Along any deterministic decision tree an adversary can return exactly $W-1$ ones in its first $2W-1$ queries, leaving the final coordinate pivotal. Testing every bit achieves this worst case. Independent exhaustive decision trees for $W=1,\ldots,5$ have depths $2,4,6,8,10$. The distinction between a short certificate for a specified target and the depth needed to find the answer online is present even for two actions.
+
+\paragraph{A public ranking can predict without certifying.}
+At the root of Eq.~\eqref{eq:cert-or}, choosing all $B_a=1$ makes the highest-priority candidate win. If any other candidate has a possible pass in a surviving layout, setting its background bit to zero and masking all others makes that other candidate win. Thus without further measurements a unique hard winner exists exactly when every lower-priority candidate must fail in every world. In an actually clear scene, the highest-progress shortcut can nevertheless predict the winner from its rank alone. For example, with $W=6$, $A=8$ and known clear foreground, all eight public ranks can win while the private background bits are unknown. If the highest-priority action passes one test, it passes all six and is certified. The whole table still costs one query per action. If a richer interface also proves all backgrounds clear, the public ranking determines the answer immediately.
+
+\subsection{Computing the test utilities}
+
+For planning, suppose the posterior is a finite mixture with component weights $p_h$ and conditionally independent local column distributions. Define $P_{ha}(r)=\Pr(r_a=r\mid h)$ and $T_{ha}(u)=\Pr(r_a\ge u\mid h)$ on the current transcript. The winner mass is
+\begin{equation}
+  m(a)=\sum_h p_h\sum_{r=0}^{W}
+       P_{ha}(r)\prod_{b\ne a}T_{hb}(r+\delta_{ba}).
+\end{equation}
+This factors the event that $a$ has count $r$ and every rival loses the risk/priority comparison. For query $q=(w,j)$ and observed value $v$, replace the local factor for $j$ with its joint mass with $Y_{wj}=v$. This gives $m_q(v,a)=\Pr(Y_q=v,g(Y)=a)$ for each possible winner. Summing over $a$ gives $p_q(v)$. Mutual information follows directly from the joint distribution. The expected uncut weight between different winner classes after testing $q$ is
+\[
+ \frac{1}{2}\sum_v p_q(v)
+ \left[p_q(v)^2-\sum_a m_q(v,a)^2\right].
+\]
+Minimizing this quantity performs the greedy EC$^2$ test \citep{certGolovin2010}. All masses above are relative to the current transcript. The expression in brackets counts ordered pairs of surviving hypotheses with different winners; the factor of one half converts to unordered pairs. Exact evaluation of the criterion does not make a greedy policy optimal. The table's logical stopping rule uses every surviving component even when its planning probability is very small.
+
+Enumerating $2^W$ words per action costs exponentially in the number of worlds. The direct calculation for all winner and test masses takes $O(HA2^W W^2+HA^2W^2)$ operations for $H$ mixture components. On small constructed instances we separately enumerated all complete tables, compared their winner classes, and counted inter-class pairs explicitly. Across 54 model instances and 420 partial transcripts, the largest absolute error in a winner or query--winner mass was $4.45\times10^{-16}$ or less. Enumeration of every test subset agreed with all 108 optimized target certificate sizes. These checks use constructed finite instances.
+
+\subsection{Limits of sparse table recovery}
+
+For an all-failure target under Eq.~\eqref{eq:cert-or}, a full-table certificate decomposes across actions. Collect, for each action, the nonempty sets of worlds in which its foreground can pass under some layout. A proposed set of queries in that action must intersect every such set. Otherwise an alternative can realize one missed pass set and mask every other action. Conversely, hitting all sets and observing only failures rules out all possible passes. Summing the minimum hitting numbers gives the exact certificate size on that target. With known background-equivalence blocks the same argument applies separately to each block. With the exact foreground known everywhere, a single clear-world test recovers each block that can pass, and a block with no such world is already fully determined.
+
+For a complementary expected-cost example, let a single uniformly random world be foreground-clear for every action, and let the other worlds always fail. Each action is masked independently with probability $p\in(0,1)$. Within a single action, every world ordering has expected cost $pW+(1-p)(W+1)/2$. Joint recovery tests worlds in rounds until the first pass reveals the clear world, then queries only that world for the remaining actions. Before the first pass, every deterministic strategy follows its sequence of failures. Conditional on clear world $i$, a test in another world costs one query above the necessary $A$ with probability $p^{n_i}$, where $n_i$ counts earlier tests in $i$. Interchanging adjacent tests at two different worlds $i,j$ changes expected excess cost for $i$-first minus $j$-first by $(1-p)(p^{n_j}-p^{n_i})/W$. An optimal ordering therefore keeps the counts balanced, consistent with classical discrete search ordering \citep{certWegener1980}. Summing the costs of complete rounds and the final partial round gives the exact joint optimum
+\[
+ A+(W-1)(1-p^A)\left(\frac{p}{1-p}+\frac12\right).
+\]
+For $A=12$, $W=6$ and $p=1/2$, the independent optimum is 57 and the joint optimum is approximately 19.50 queries. The all-failure target still requires 72. This example quantifies the value of the shared latent variable in the constructed family.
+
+Finally, suppose arbitrary single-entry changes to every modeled table are allowed. On any modeled target $y$, an unqueried coordinate could then be the only changed entry. A universally correct whole-table policy must query every coordinate on $y$. The preceding Hamming-distance formula explains why a decision can survive some such changes. A policy that only tests entries with two modeled outcomes always retains at least one completion regardless of the reply. Detecting model violations therefore requires independent evidence, such as checking predicted entries against native executions, or proving that the restricted physical interface applies.

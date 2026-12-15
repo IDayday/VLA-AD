@@ -1,0 +1,214 @@
+{
+  "analyzer_sha256": "543cdc48ee794a292700ae6cd2ebddd7a28ef02ba5870ebe890ee0428fcd6781",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -B src/conditional_supervision_analyze.py --run --hash-workers 4",
+  "contract_sha256": "181acc638277fd58f3fc4e03cb393268e47a7b15916664bbb25ac814ad8501ee",
+  "created_utc": "2026-12-02T17:28:40.194333+00:00",
+  "elapsed_seconds": 5.321080709982198,
+  "expected_resources": {
+    "cpu": 4,
+    "memory_gib": 4,
+    "real_pre_reveal_source_bytes_approx": 4100000000
+  },
+  "metadata_only": {
+    "actual_outcome_data_rows_opened": false,
+    "fresh_TUNE_predictions_opened": false,
+    "frozen_pure_scores_headers": {
+      "v1": {
+        "hard-regression-s1": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "comfort",
+          "driving_direction_compliance"
+        ],
+        "hard-regression-s2": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "comfort",
+          "driving_direction_compliance"
+        ],
+        "hard-regression-s3": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "comfort",
+          "driving_direction_compliance"
+        ],
+        "rank-levels-s1": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "comfort",
+          "driving_direction_compliance"
+        ],
+        "rank-levels-s2": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "comfort",
+          "driving_direction_compliance"
+        ],
+        "rank-levels-s3": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "comfort",
+          "driving_direction_compliance"
+        ]
+      },
+      "v2": {
+        "hard-regression-s1": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "driving_direction_compliance",
+          "traffic_light_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "lane_keeping",
+          "history_comfort",
+          "two_frame_extended_comfort",
+          "pdm_score",
+          "log_name",
+          "start_time"
+        ],
+        "hard-regression-s2": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "driving_direction_compliance",
+          "traffic_light_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "lane_keeping",
+          "history_comfort",
+          "two_frame_extended_comfort",
+          "pdm_score",
+          "log_name",
+          "start_time"
+        ],
+        "hard-regression-s3": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "driving_direction_compliance",
+          "traffic_light_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "lane_keeping",
+          "history_comfort",
+          "two_frame_extended_comfort",
+          "pdm_score",
+          "log_name",
+          "start_time"
+        ],
+        "rank-levels-s1": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "driving_direction_compliance",
+          "traffic_light_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "lane_keeping",
+          "history_comfort",
+          "two_frame_extended_comfort",
+          "pdm_score",
+          "log_name",
+          "start_time"
+        ],
+        "rank-levels-s2": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "driving_direction_compliance",
+          "traffic_light_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "lane_keeping",
+          "history_comfort",
+          "two_frame_extended_comfort",
+          "pdm_score",
+          "log_name",
+          "start_time"
+        ],
+        "rank-levels-s3": [
+          "token",
+          "score",
+          "no_at_fault_collisions",
+          "drivable_area_compliance",
+          "driving_direction_compliance",
+          "traffic_light_compliance",
+          "ego_progress",
+          "time_to_collision_within_bound",
+          "lane_keeping",
+          "history_comfort",
+          "two_frame_extended_comfort",
+          "pdm_score",
+          "log_name",
+          "start_time"
+        ]
+      }
+    },
+    "matched_train_receipts_checked": [
+      "rank-levels-s1",
+      "rank-levels-s2",
+      "rank-levels-s3",
+      "hard-regression-s1",
+      "hard-regression-s2",
+      "hard-regression-s3"
+    ],
+    "real_smoke_panel_npz_keys_checked": [
+      "native48",
+      "native64",
+      "public48"
+    ]
+  },
+  "planned_output": "results/conditional-supervision/complete.json",
+  "status": "PASS_SYNTHETIC_AND_REAL_HEADERS_ONLY",
+  "synthetic": {
+    "formal_denominator_mock_rows": 17475,
+    "native_menu_rows": 512,
+    "passed_checks": [
+      "real_smoke_seal_rejected_before_score_read",
+      "tampered_panel_sha_rejected_before_score_read",
+      "tampered_source_sha_rejected_before_score_read",
+      "all_mock_score_reads_follow_written_reveal_receipt",
+      "complete_32_recording_fourfold_24_8_fit",
+      "recording_permutation_reorder_invariance",
+      "ridge_closed_form_and_constant_covariate",
+      "pp_score_extraction_ignores_v2_pdm_score",
+      "independent16963_overlap_excluded",
+      "privileged_pair_directions_match_closed_form",
+      "five_thousand_paired_recording_cluster_replicates",
+      "positive_continuation_and_reversed_stop",
+      "continuation_cannot_authorize_training_or_do_EC"
+    ],
+    "score_files_read": 12,
+    "successful_end_to_end_seconds": 2.267518021981232
+  }
+}

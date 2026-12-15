@@ -1,0 +1,133 @@
+{
+  "status": "FROZEN_B19_TWO_FINAL_SINGLE_SEED_MODELS",
+  "time": "2026-11-10T07:36:08.329781+00:00",
+  "models": [
+    {
+      "branch": "SFT_H50",
+      "training_seed": 20261027,
+      "K": 32,
+      "D": 48,
+      "lambda_fixed": 1.0,
+      "native_alpha": 2.0,
+      "native_cap_D0": 2.0,
+      "D0": 0.17159127268060292,
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/configs/SFT_H50_K32_L1_S20261027.json",
+        "sha256": "5e647946ca5af9ed505355432f0069aeb8d9367e2c2c37020220cc3beb7d8ba9"
+      },
+      "Base": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/base/COMPLETE.json",
+        "sha256": "70e6f9e35b826ada9125bf3ed3c95f916db923a636a8ec8da49c6713b797e7ed"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/base/NATIVE_G.pt",
+        "sha256": "fb33fc0b872cb048b910386acf60d60f93b67f01968f56fb61eae4a939f9d240"
+      },
+      "updated_projector": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/base/PROJECTOR.json",
+        "sha256": "693df7580274b6d29fe3011fc11ad739e9bf169b52d3d8699f5292c9717e5c44"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/library/COMPLETE.json",
+        "sha256": "93c289ba31031bd50da8d7cdc6913c925f5a771053bafa6002b8127e891be103"
+      },
+      "library_arrays": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/library/LIBRARY.npz",
+        "sha256": "3cb87eedc8fad54d4dd307d948628a827c34f651325093944bd211255be05c3c"
+      },
+      "auxiliary": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/workflow/runs/B19_SFT_H50_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "a77993ae2a203f4891853b3a286ac834fc3a1b790e171fff3e86e9df21180122"
+      },
+      "scorer": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/workflow/scorers/B19_SFT_H50_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "9ba29988c832058af480f500dfd3f45fb43503a13b867e743ac40676c81d280b"
+      },
+      "scorer_TUNE_selection": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/workflow/scorers/B19_SFT_H50_K32_L1_S20261027/formal/SELECTION.json",
+        "sha256": "dce2abc10d42e24190572a4b4d8e21decf7668a526fd8be7da2fc447cf61fa9f"
+      },
+      "scorer_initialization": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/workflow/scorers/B19_SFT_H50_K32_L1_S20261027/formal/INITIALIZATION.json",
+        "sha256": "733f9f86dd5554ef2316392f3f4541cfe2898248c910257e4c247899ce956a01"
+      },
+      "TEST_ePDMS": 91.17109030896638,
+      "gain_to_own_Base": 3.425848654022797,
+      "full_acceptance": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/SFT_H50/acceptance/FULL_RESULTS_V1.json",
+        "sha256": "2ac7bc110544d6377f0b12fbd337a9df109184ca7c3f32853fe82c3a538b454e"
+      }
+    },
+    {
+      "branch": "GRPO_H50",
+      "training_seed": 20261027,
+      "K": 32,
+      "D": 48,
+      "lambda_fixed": 1.0,
+      "native_alpha": 2.0,
+      "native_cap_D0": 2.0,
+      "D0": 0.22756931578510703,
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/configs/GRPO_H50_K32_L1_S20261027.json",
+        "sha256": "a4051670b2fd30cc72681e63503baeb0878c875c2a5623d0e2748adcfd11bb24"
+      },
+      "Base": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/base/COMPLETE.json",
+        "sha256": "48835529e84a3e245378d2c5c63a600d9f7f476ef839985e13c10ec2860ac731"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/base/NATIVE_G.pt",
+        "sha256": "baf1a4c7477528b952d0b8a060f3bfff62a1b38a9cedcca87fd84441f90b1c41"
+      },
+      "updated_projector": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/base/PROJECTOR.json",
+        "sha256": "6471b907afc4bc02049a481321e8d2dc1a7f0231a8e61dad50666836c47762ed"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/library/COMPLETE.json",
+        "sha256": "ae5d8d5bd21ddff7638d802a5503fa79544cbf6ea5e8900664783feb3fe74665"
+      },
+      "library_arrays": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/library/LIBRARY.npz",
+        "sha256": "c70aa15babf554c914bd33e6d820c8a65d6a9822c3658c83972176e32a572c09"
+      },
+      "auxiliary": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/workflow/runs/B19_GRPO_H50_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "c7aa5484cf6f73ed6f99b5372f20c89816d4923a3ca6be63bf42a7da3c7d2d52"
+      },
+      "scorer": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/workflow/scorers/B19_GRPO_H50_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "1458ddaa8837426ca8e8b40d46cfd5e562acbd5ced409a67eae7145d73ceac42"
+      },
+      "scorer_TUNE_selection": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/workflow/scorers/B19_GRPO_H50_K32_L1_S20261027/formal/SELECTION.json",
+        "sha256": "59b2cb427afd3d32628ec5c4052a6e98d671d3874b952ac436173a7822dd907c"
+      },
+      "scorer_initialization": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/workflow/scorers/B19_GRPO_H50_K32_L1_S20261027/formal/INITIALIZATION.json",
+        "sha256": "df154906ac88c05579d9f840da36893e5a9a45bdf03d8979207cdd99e45e7333"
+      },
+      "TEST_ePDMS": 90.72249625455017,
+      "gain_to_own_Base": 2.692734984192474,
+      "full_acceptance": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage1/GRPO_H50/acceptance/FULL_RESULTS_V1.json",
+        "sha256": "fcecee24143f1f89236edd3f84af922a286e14574dbaf624633879e9a8015b6e"
+      }
+    }
+  ],
+  "frozen_original_VLM": {
+    "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+    "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+  },
+  "runtime_source": {
+    "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+    "sha256": "206654373e4d8f4f4717c414c26d0b4eeeaa2dcf0cdf0db5e7416480b04b4ca7"
+  },
+  "native_loader": {
+    "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/code/b19_model_v1.py",
+    "sha256": "b6c671fbbc56ef264a60a1dd01bbdd1488f20b8454e07be05e7f5073aae4d67b"
+  },
+  "ordinary_protocol": "S0-only auxiliary predictions; one scenario-fixed expert used for all S0-S4; final full original own G5",
+  "source_G_unchanged_during_repair": true,
+  "no_extra_formal_training_seeds": true
+}

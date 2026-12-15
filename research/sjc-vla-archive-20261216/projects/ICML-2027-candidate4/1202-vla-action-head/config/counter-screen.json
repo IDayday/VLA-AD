@@ -1,0 +1,242 @@
+{
+  "common": {
+    "corpus": "runtime/corpus-raw",
+    "pack": "runtime/dense-probes",
+    "native": "runtime/onpolicy-main-16384-packed",
+    "projection": "runtime/offgrid-gradient-main",
+    "init": "runs/level-confirm/levels-s1/weights.pt",
+    "steps": 4200,
+    "batch": 112,
+    "lr": 0.0001,
+    "weight_decay": 0.015,
+    "seed": 270756,
+    "margin": 0.2,
+    "pref_weight": 0.12
+  },
+  "trials": [
+    {
+      "name": "static-s1",
+      "method": "static",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "false_only-s1",
+      "method": "false_only",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "all_low-s1",
+      "method": "all_low",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "both-s1",
+      "method": "both",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "all_high-s1",
+      "method": "all_high",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "separate-s1",
+      "method": "separate",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "matched_false-s1",
+      "method": "matched_false",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "matched_consistent-s1",
+      "method": "matched_consistent",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "shuffled-s1",
+      "method": "shuffled",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "single-s1",
+      "method": "single",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "both_false-s1",
+      "method": "both_false",
+      "seed": 270757,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "false_x2-s1",
+      "method": "false_only",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "static_x2-s1",
+      "method": "static",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "both_x2-s1",
+      "method": "both",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "all_low_x2-s1",
+      "method": "all_low",
+      "seed": 270757,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "teacher-s1",
+      "method": "static",
+      "seed": 270757,
+      "pref_weight": 0,
+      "init": "runs/level-confirm/levels-s1/weights.pt"
+    },
+    {
+      "name": "static-s2",
+      "method": "static",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "false_only-s2",
+      "method": "false_only",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "all_low-s2",
+      "method": "all_low",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "both-s2",
+      "method": "both",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "all_high-s2",
+      "method": "all_high",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "separate-s2",
+      "method": "separate",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "matched_false-s2",
+      "method": "matched_false",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "matched_consistent-s2",
+      "method": "matched_consistent",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "shuffled-s2",
+      "method": "shuffled",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "single-s2",
+      "method": "single",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "both_false-s2",
+      "method": "both_false",
+      "seed": 270758,
+      "pref_weight": 0.12,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "false_x2-s2",
+      "method": "false_only",
+      "seed": 270758,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "static_x2-s2",
+      "method": "static",
+      "seed": 270758,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "both_x2-s2",
+      "method": "both",
+      "seed": 270758,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "all_low_x2-s2",
+      "method": "all_low",
+      "seed": 270758,
+      "pref_weight": 0.24,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    },
+    {
+      "name": "teacher-s2",
+      "method": "static",
+      "seed": 270758,
+      "pref_weight": 0,
+      "init": "runs/level-confirm/levels-s2/weights.pt"
+    }
+  ]
+}

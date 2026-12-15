@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "choices": {
+    "command-hausdorff": {
+      "constrained": {
+        "name": "command-hausdorff-l0050",
+        "lambda": 0.005
+      },
+      "metric-first": {
+        "name": "command-hausdorff-l0050",
+        "lambda": 0.005
+      }
+    },
+    "tracked-ade": {
+      "constrained": {
+        "name": "tracked-ade-l0400",
+        "lambda": 0.04
+      },
+      "metric-first": {
+        "name": "tracked-ade-l0400",
+        "lambda": 0.04
+      }
+    },
+    "ec-command-hausdorff": {
+      "constrained": {
+        "name": "ec-command-hausdorff-l0050",
+        "lambda": 0.005
+      },
+      "metric-first": {
+        "name": "ec-command-hausdorff-l0050",
+        "lambda": 0.005
+      }
+    },
+    "ec-tracked-ade": {
+      "constrained": {
+        "name": "ec-tracked-ade-l0050",
+        "lambda": 0.005
+      },
+      "metric-first": {
+        "name": "ec-tracked-ade-l0050",
+        "lambda": 0.005
+      }
+    }
+  },
+  "stronger_pure_geometry": {
+    "constrained": "tracked-ade",
+    "metric-first": "tracked-ade"
+  },
+  "native": "f22408d9aedd8cb1cade325ed8e6e472fbee879dca5168312a99b85597443da0",
+  "registration": "5919c0e85fcd3138f91411ed536d9dd657e377bacdca381eee4431d2549a2786"
+}

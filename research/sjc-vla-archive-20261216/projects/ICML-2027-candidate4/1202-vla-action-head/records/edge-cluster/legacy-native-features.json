@@ -1,0 +1,219 @@
+{
+  "checked_at": "2026-12-04T03:43:00.724181+00:00",
+  "splits": {
+    "TRAIN": {
+      "planned_blocks": 671,
+      "planned_rows": 85813,
+      "complete_blocks": 32,
+      "complete_rows": 4096,
+      "remaining_rows": 81717,
+      "input_shape_dtype_format": [
+        2560,
+        "bfloat16",
+        "qwen-drive-4b-native-direct-3x4-grid2x2-v1"
+      ],
+      "complete_payload_bytes": 1344413696,
+      "incomplete_existing": []
+    },
+    "TUNE": {
+      "planned_blocks": 137,
+      "planned_rows": 17475,
+      "complete_blocks": 0,
+      "complete_rows": 0,
+      "remaining_rows": 17475,
+      "input_shape_dtype_format": [
+        2560,
+        "bfloat16",
+        "qwen-drive-4b-native-direct-3x4-grid2x2-v1"
+      ],
+      "complete_payload_bytes": 0,
+      "incomplete_existing": []
+    },
+    "TEST": {
+      "planned_blocks": 95,
+      "planned_rows": 12146,
+      "complete_blocks": 0,
+      "complete_rows": 0,
+      "remaining_rows": 12146,
+      "input_shape_dtype_format": [
+        2560,
+        "bfloat16",
+        "qwen-drive-4b-native-direct-3x4-grid2x2-v1"
+      ],
+      "complete_payload_bytes": 0,
+      "incomplete_existing": []
+    },
+    "NAVHARD": {
+      "planned_blocks": 47,
+      "planned_rows": 5912,
+      "complete_blocks": 0,
+      "complete_rows": 0,
+      "remaining_rows": 5912,
+      "input_shape_dtype_format": [
+        2560,
+        "bfloat16",
+        "qwen-drive-4b-native-direct-3x4-grid2x2-v1"
+      ],
+      "complete_payload_bytes": 0,
+      "incomplete_existing": []
+    }
+  },
+  "baseline_benchmark": {
+    "passed": true,
+    "parity": {
+      "dsw_p1": {
+        "keys": 7,
+        "array_comparisons": 56,
+        "bitwise": true,
+        "mismatch": {}
+      },
+      "dsw_p2": {
+        "keys": 7,
+        "array_comparisons": 56,
+        "bitwise": true,
+        "mismatch": {}
+      },
+      "p1_p2": {
+        "keys": 256,
+        "array_comparisons": 2048,
+        "bitwise": true,
+        "mismatch": {}
+      }
+    },
+    "p1": {
+      "receipt": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/qwen_native_tiles_bench_p1/launch-d28cc9c84f/complete.json",
+      "sha256": "e282a88546dcba434ea461bb13663cfaf76aae35d14d35ab9126ee2f71cb3636",
+      "status": "complete",
+      "profile": "bench",
+      "splits": [
+        "TRAIN"
+      ],
+      "blocks": 64,
+      "rows": 256,
+      "rank_rows": {
+        "0": 16,
+        "1": 16,
+        "2": 16,
+        "3": 16,
+        "4": 16,
+        "5": 16,
+        "6": 16,
+        "7": 16,
+        "8": 16,
+        "9": 16,
+        "10": 16,
+        "11": 16,
+        "12": 16,
+        "13": 16,
+        "14": 16,
+        "15": 16
+      },
+      "devices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "processes": 1,
+      "resumed_blocks": 0,
+      "seconds": 41.80579998099711,
+      "warm_rows": 240,
+      "warm_seconds": 23.085741986000357,
+      "warm_throughput_rows_s": 10.396027129885653,
+      "median_warm_worker_seconds": 1.4095479955012706,
+      "peak_reserved_gib": 10.2421875,
+      "peak_allocated_gib": 9.726701259613037
+    },
+    "p2": {
+      "receipt": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/qwen_native_tiles_bench_p2/launch-2d72fc0cf9/complete.json",
+      "sha256": "d49d474f4d51ef4760ed517dad66b73844a184418eec54b26ec8dfe27617810a",
+      "status": "complete",
+      "profile": "bench",
+      "splits": [
+        "TRAIN"
+      ],
+      "blocks": 64,
+      "rows": 256,
+      "rank_rows": {
+        "0": 8,
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 8,
+        "11": 8,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 8,
+        "17": 8,
+        "18": 8,
+        "19": 8,
+        "20": 8,
+        "21": 8,
+        "22": 8,
+        "23": 8,
+        "24": 8,
+        "25": 8,
+        "26": 8,
+        "27": 8,
+        "28": 8,
+        "29": 8,
+        "30": 8,
+        "31": 8
+      },
+      "devices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "processes": 2,
+      "resumed_blocks": 0,
+      "seconds": 35.6903395929985,
+      "warm_rows": 224,
+      "warm_seconds": 14.458033530001558,
+      "warm_throughput_rows_s": 15.493116649313503,
+      "median_warm_worker_seconds": 1.8352199594992271,
+      "peak_reserved_gib": 10.2421875,
+      "peak_allocated_gib": 9.726701259613037
+    },
+    "warm_p2_over_p1": 1.490292056354408,
+    "chosen_processes": 2
+  },
+  "old_task": "c4-1202-qwen-native-train-observations",
+  "rank_traceback": "runtime/qwen_native_tiles_features/launch-d2b8bf78e7/rank-018.log",
+  "traceback": "Unexpected non-atomic block: TRAIN/chunk00021",
+  "current_chunk_writer_rank": 21,
+  "current_chunk_hashes_verified": true
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "edge1210-s7-fixed-loss-a1",
+  "group": "edge1210-s7-fixed-loss",
+  "priority": -1200,
+  "submitted": "2026-12-13T08:43:00.708334+00:00",
+  "submitted_ns": 1797151380708347438,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/loss/entry.sh"
+  ],
+  "cwd": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/loss",
+  "resources": {
+    "gpus": 16,
+    "cpus": 128,
+    "memory_gb": 1100
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/records/train-complete.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/environment.sh": "a5a1b55de910b54fb368559490e0a05f123689b1c2178c31eee99ae5f08f852a",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/code/joint.py": "9ee6404f2e243465f301622502874fe814def416fe3ecaec4b5868507cdcd37c",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/loss/measure.py": "bd02964e868ebaaab5ffeeec72448b64807605fa1cf80ecbf71546e1ea2ed829",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/code/campaign_stage7_v2.py": "8fc0f51feb827549780994d0a4da7c0c2eb226d798fe002dbf61ce09762bcdb0",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/loss/data.json": "f3403061632ccbaa662dd985cc3c978e966c24a7478aef3fe2792c5179f28aa1",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/loss/entry.sh": "bb2db6d5bf8be8be2fe1b7527a8af86977aa05348a4b543bdf32ade91e3b5d1e",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/runs/navtrain-b64-e06/config.yaml": "f75c948a7a19d1eb9ca929990865378fc4bcfccb28ad7d4a478766182edae0e0",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/loss/launch.py": "9d76d0a5d02e162d16ccf4c46666729617259a9e1c9d38572212739410bd390a"
+  },
+  "exclusive": true,
+  "stall_seconds": 1200,
+  "timeout_seconds": 7200,
+  "allow_idle_fill": true
+}

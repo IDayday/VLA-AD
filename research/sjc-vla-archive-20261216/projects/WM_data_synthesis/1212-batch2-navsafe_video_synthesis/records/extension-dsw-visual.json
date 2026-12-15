@@ -1,0 +1,32 @@
+{
+  "status": "SMOKE_ONLY",
+  "sample_id": "V-6-5a1863f3f2ed567er1a846ed75714",
+  "camera": "CAM_F0",
+  "frames_reviewed": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56
+  ],
+  "history": [
+    44,
+    48,
+    52,
+    56
+  ],
+  "facts": [
+    "训练窗原片的自车道前方为空，生成后可见红色 SUV，四个时刻车身轮廓和后窗可辨。",
+    "抽查的预热时刻到决策点车辆逐渐接近。高位刹车灯在观察窗内已经较亮，脚本中前车减速起点在决策后约 0.90 秒。"
+  ],
+  "limit": "仅检查这一条样本的跟车关系和训练接口。未据此确认车灯与制动时刻精确一致，也未放入正式 7,000 条清单。",
+  "comparison": "records/extension-v6-comparison.mp4",
+  "training": "work/extension/pilot/edge.json"
+}

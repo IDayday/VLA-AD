@@ -1,0 +1,531 @@
+{
+  "scope": "Sensitivity on the same completed LQR trajectories, native current and follow-up scores, and stored 225 linked groups. Only the endpoint used by the Gaussian branch kernel changes. The tracked-endpoint calculation is nonofficial.",
+  "official_kernel": "variance .1 m^2; uniform if the native unnormalized weight sum is close to zero",
+  "group_count": 225,
+  "parent_frames": 450,
+  "recordings": 34,
+  "draws": 10000,
+  "seed": 271834,
+  "source_summary_sha256": "b4020d7d384fb612132c65361b49f9f94c4fbc86854809e1026ce3f171c36f74",
+  "native_recovery_scores_fixed": true,
+  "full_token_order_sha256": "ed85560673bf977179bab29aacf7ea9784f80d214a30fbcdfb0a91698bbf5ff9",
+  "policies": {
+    "human-v2-e40-a33": {
+      "official": 43.83409663546953,
+      "tracked_endpoint_sensitivity": 43.875669425253946,
+      "mean_endpoint_tracking_error_m": 0.5174724260332085,
+      "mean_weight_TV_points": 25.207741014691855,
+      "uniform_fallback_submitted_parents": 63,
+      "uniform_fallback_tracked_parents": 66,
+      "official_kernel_max_abs_error": 3.3306690738754696e-16,
+      "fixed_width_index_shortened_identifiers": 5462,
+      "native_row_order_verified_against_full_cohort_and_unique_serialized_prefix": true,
+      "state_file_sha256": "171de7031820b22c22e72415162937454302aad6c44d23c395385fc713dfb714",
+      "commands_sha256": "151a83b5d155ba5335d87daf714dadb4c432f6f72ddcb44eddf9ac3088da3ccb"
+    },
+    "v2-e40-a00": {
+      "official": 46.18369609190278,
+      "tracked_endpoint_sensitivity": 45.27885250256059,
+      "mean_endpoint_tracking_error_m": 0.5444228735062875,
+      "mean_weight_TV_points": 22.675465545791134,
+      "uniform_fallback_submitted_parents": 65,
+      "uniform_fallback_tracked_parents": 62,
+      "official_kernel_max_abs_error": 3.3306690738754696e-16,
+      "fixed_width_index_shortened_identifiers": 5462,
+      "native_row_order_verified_against_full_cohort_and_unique_serialized_prefix": true,
+      "state_file_sha256": "da8c7e135ef52e0c78941ab0a07a0529dc643cec871c895eef2b98c6afe740f2",
+      "commands_sha256": "1edc13881c64a2d489a936fa1050d494588d8a9d65012a0b8285253503b075d8"
+    },
+    "human-v2-e40-a08": {
+      "official": 45.378578083702834,
+      "tracked_endpoint_sensitivity": 44.55692865756001,
+      "mean_endpoint_tracking_error_m": 0.5371729537899735,
+      "mean_weight_TV_points": 24.405068624077256,
+      "uniform_fallback_submitted_parents": 64,
+      "uniform_fallback_tracked_parents": 64,
+      "official_kernel_max_abs_error": 3.3306690738754696e-16,
+      "fixed_width_index_shortened_identifiers": 5462,
+      "native_row_order_verified_against_full_cohort_and_unique_serialized_prefix": true,
+      "state_file_sha256": "b5160c27351252397f7a542bd69038469898e719e755b59710f8220704458bae",
+      "commands_sha256": "4163507e7388aa21b6e537654b26b0f4c1301d3d699d567aea239b3ce66a3ce0"
+    },
+    "human-v2-e40-r25": {
+      "official": 45.310380270865785,
+      "tracked_endpoint_sensitivity": 44.56440186514706,
+      "mean_endpoint_tracking_error_m": 0.5367105617366176,
+      "mean_weight_TV_points": 24.834815551663926,
+      "uniform_fallback_submitted_parents": 64,
+      "uniform_fallback_tracked_parents": 69,
+      "official_kernel_max_abs_error": 2.220446049250313e-16,
+      "fixed_width_index_shortened_identifiers": 5462,
+      "native_row_order_verified_against_full_cohort_and_unique_serialized_prefix": true,
+      "state_file_sha256": "d3944520575862fa1f7685dcbc7fc9a621751308131b38a56fa93a040151c881",
+      "commands_sha256": "d3c9103b639a420d96427f69ea66de0d279187c45ae43ac27e1c763be3471a8a"
+    },
+    "human-v2-e40-r75": {
+      "official": 44.264726172924156,
+      "tracked_endpoint_sensitivity": 44.03529150051067,
+      "mean_endpoint_tracking_error_m": 0.5277504061764157,
+      "mean_weight_TV_points": 26.71648380225093,
+      "uniform_fallback_submitted_parents": 66,
+      "uniform_fallback_tracked_parents": 63,
+      "official_kernel_max_abs_error": 3.3306690738754696e-16,
+      "fixed_width_index_shortened_identifiers": 5462,
+      "native_row_order_verified_against_full_cohort_and_unique_serialized_prefix": true,
+      "state_file_sha256": "68db1a30d5f85bdb4a7c87886899dbebeec806328fe226812d4cab57a0b25f7e",
+      "commands_sha256": "20b68b188343edfd8f5434bf7f40397889d26e2b4770900cf2ed8267c02c2bf8"
+    },
+    "v2-score-only-six-mean": {
+      "official": 45.74733274260302,
+      "tracked_endpoint_sensitivity": 44.96236147410593,
+      "mean_endpoint_tracking_error_m": 0.555573830284035,
+      "mean_weight_TV_points": 23.022486414309412,
+      "uniform_fallback_submitted_parents": 62,
+      "uniform_fallback_tracked_parents": 67,
+      "official_kernel_max_abs_error": 3.3306690738754696e-16,
+      "fixed_width_index_shortened_identifiers": 5462,
+      "native_row_order_verified_against_full_cohort_and_unique_serialized_prefix": true,
+      "state_file_sha256": "d1c21cf6ce06bfa995484ece16c0d538ad22bdfb2489a238e6f184ffbe16915b",
+      "commands_sha256": "2b4b8abd16d8f8e3cca14d7d5f3f09894ac2e2b815ab4c684442658ccd3a2739"
+    },
+    "human-v2-e40-endpoint-fixed": {
+      "official": 45.6054154142033,
+      "tracked_endpoint_sensitivity": 44.94944910909317,
+      "mean_endpoint_tracking_error_m": 0.5313731791182096,
+      "mean_weight_TV_points": 22.334222435519955,
+      "uniform_fallback_submitted_parents": 65,
+      "uniform_fallback_tracked_parents": 62,
+      "official_kernel_max_abs_error": 3.3306690738754696e-16,
+      "fixed_width_index_shortened_identifiers": 5462,
+      "native_row_order_verified_against_full_cohort_and_unique_serialized_prefix": true,
+      "state_file_sha256": "bf70647182d8f357521baf21df6a48360eeac24332774b290d622cb2a84803e0",
+      "commands_sha256": "d71d2d75e7f28852fdd83120eda4daa58750f230234248c8875a356edd43cf3c"
+    }
+  },
+  "paired_contrasts": {
+    "human-v2-e40-a08 minus v2-e40-a00": {
+      "official": {
+        "points": -0.8051180081999513,
+        "ci95": [
+          -1.5520461498730178,
+          -0.0388604740256229
+        ]
+      },
+      "tracked_endpoint": {
+        "points": -0.7219238450005814,
+        "ci95": [
+          -1.6350146174283937,
+          0.02497653856063508
+        ]
+      },
+      "tracked_minus_official_contrast": {
+        "points": 0.08319416319936981,
+        "ci95": [
+          -1.001095702360225,
+          0.9338715887944274
+        ]
+      }
+    },
+    "human-v2-e40-r25 minus v2-e40-a00": {
+      "official": {
+        "points": -0.8733158210370024,
+        "ci95": [
+          -2.1765041925110573,
+          0.44823740724727845
+        ]
+      },
+      "tracked_endpoint": {
+        "points": -0.7144506374135352,
+        "ci95": [
+          -1.7624727170180692,
+          0.07808260996523848
+        ]
+      },
+      "tracked_minus_official_contrast": {
+        "points": 0.1588651836234676,
+        "ci95": [
+          -1.2672521072657355,
+          1.3857714638751266
+        ]
+      }
+    },
+    "human-v2-e40-r75 minus v2-e40-a00": {
+      "official": {
+        "points": -1.91896991897863,
+        "ci95": [
+          -3.9403645271868974,
+          0.10296772183733581
+        ]
+      },
+      "tracked_endpoint": {
+        "points": -1.2435610020499335,
+        "ci95": [
+          -3.300442613809863,
+          0.5308526312325355
+        ]
+      },
+      "tracked_minus_official_contrast": {
+        "points": 0.6754089169286964,
+        "ci95": [
+          -0.7498622244866744,
+          2.0186899131850926
+        ]
+      }
+    },
+    "human-v2-e40-endpoint-fixed minus v2-e40-a00": {
+      "official": {
+        "points": -0.5782806776994892,
+        "ci95": [
+          -1.5208224913252009,
+          0.2143579600011174
+        ]
+      },
+      "tracked_endpoint": {
+        "points": -0.3294033934674164,
+        "ci95": [
+          -1.1985197724543757,
+          0.48078246458298535
+        ]
+      },
+      "tracked_minus_official_contrast": {
+        "points": 0.24887728423207295,
+        "ci95": [
+          -0.08035896637000767,
+          0.7243950035557521
+        ]
+      }
+    },
+    "human-v2-e40-endpoint-fixed minus human-v2-e40-a33": {
+      "official": {
+        "points": 1.7713187787337668,
+        "ci95": [
+          -0.42516303345458484,
+          3.9482534162741616
+        ]
+      },
+      "tracked_endpoint": {
+        "points": 1.073779683839231,
+        "ci95": [
+          -0.7767369120807229,
+          3.2417593154572457
+        ]
+      },
+      "tracked_minus_official_contrast": {
+        "points": -0.6975390948945357,
+        "ci95": [
+          -2.1436646756974596,
+          0.9296069495382013
+        ]
+      }
+    },
+    "v2-e40-a00 minus v2-score-only-six-mean": {
+      "official": {
+        "points": 0.43636334929975445,
+        "ci95": [
+          -0.9910993190541318,
+          1.8577097789333203
+        ]
+      },
+      "tracked_endpoint": {
+        "points": 0.3164910284546587,
+        "ci95": [
+          -0.6749706132742461,
+          1.3491028162798766
+        ]
+      },
+      "tracked_minus_official_contrast": {
+        "points": -0.11987232084509572,
+        "ci95": [
+          -0.8885989496503487,
+          0.7055944104515324
+        ]
+      }
+    }
+  },
+  "illustrative_case": {
+    "chosen_by": "nearest observed 75th percentile of total variation in the two hard readouts; outcomes never consulted",
+    "token": "ce8a292cbd7f54d5",
+    "weight_TV": 0.9090909088197447,
+    "population_q75": 0.9079870988686233,
+    "first_actor": "human-v2-e40-endpoint-fixed",
+    "second_actor": "human-v2-e40-a33",
+    "endpoint_fixed": {
+      "starts_in_parent": [
+        [
+          21.972493155940466,
+          -0.0802525298602319
+        ],
+        [
+          22.110766655245655,
+          0.65316054248858
+        ],
+        [
+          26.37339172237455,
+          0.21511359750197556
+        ],
+        [
+          27.50415874093008,
+          0.3295417551371589
+        ],
+        [
+          34.72208722192996,
+          0.2016891919025472
+        ],
+        [
+          33.19428343113613,
+          0.9180569878401492
+        ],
+        [
+          33.14034824809192,
+          1.1137535563620844
+        ],
+        [
+          36.504218317971194,
+          0.4293292603501371
+        ],
+        [
+          38.636631907057826,
+          0.3310840561571915
+        ],
+        [
+          39.80782536368814,
+          0.07190932261716654
+        ],
+        [
+          42.212858911400225,
+          0.5671901005085935
+        ]
+      ],
+      "submitted_local": [
+        [
+          4.096321105957031,
+          -0.004601942375302315
+        ],
+        [
+          8.10522174835205,
+          -0.013981915079057217
+        ],
+        [
+          12.0023832321167,
+          -0.02155613899230957
+        ],
+        [
+          15.74304485321045,
+          -0.02118779346346855
+        ],
+        [
+          19.302852630615234,
+          -0.017442984506487846
+        ],
+        [
+          22.66001319885254,
+          -0.008940092287957668
+        ],
+        [
+          25.835933685302734,
+          0.002292290795594454
+        ],
+        [
+          28.913354873657227,
+          0.010504749603569508
+        ]
+      ],
+      "tracked_endpoint": [
+        29.289218832945757,
+        -0.09158193079695387
+      ],
+      "followup_tokens": [
+        "10da8689597a01351",
+        "6cc12f84e2df62aee",
+        "fe36ce4fe80f5c45b",
+        "68bca311e7f195048",
+        "f35bd9cd53bff0ecd",
+        "6206155cd12c2d3af",
+        "7db120c56ed98be5a",
+        "3be7098579628f9d1",
+        "7d5a7137f0e5a166a",
+        "c4a089c490ce6eb9e",
+        "2cc556c9db9fd5088"
+      ],
+      "official_weights": [
+        8.006028314266056e-101,
+        1.4159222382817507e-97,
+        2.711643021001558e-10,
+        0.9999999997288357,
+        1.5324201226041369e-69,
+        8.902422262876473e-38,
+        1.2344007399468528e-37,
+        1.0701288086249216e-121,
+        1.0338179249297797e-201,
+        6.224023148628705e-254,
+        0.0
+      ],
+      "tracked_endpoint_weights": [
+        1.1361935130480668e-109,
+        1.5981683895162572e-106,
+        4.3466052652153806e-12,
+        0.9999999999956534,
+        1.057533530007722e-57,
+        9.481948577543728e-29,
+        8.79104955252717e-29,
+        4.747880060016017e-107,
+        1.5343500937181104e-183,
+        9.823441535330025e-234,
+        0.0
+      ],
+      "followup_scores": [
+        0.875,
+        0.7115997707628712,
+        0.8600591595001379,
+        0.8601709801306854,
+        1.0,
+        0.875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_score": 0.9321396208030788
+    },
+    "one_third": {
+      "starts_in_parent": [
+        [
+          21.972493155940466,
+          -0.0802525298602319
+        ],
+        [
+          22.110766655245655,
+          0.65316054248858
+        ],
+        [
+          26.37339172237455,
+          0.21511359750197556
+        ],
+        [
+          27.50415874093008,
+          0.3295417551371589
+        ],
+        [
+          34.72208722192996,
+          0.2016891919025472
+        ],
+        [
+          33.19428343113613,
+          0.9180569878401492
+        ],
+        [
+          33.14034824809192,
+          1.1137535563620844
+        ],
+        [
+          36.504218317971194,
+          0.4293292603501371
+        ],
+        [
+          38.636631907057826,
+          0.3310840561571915
+        ],
+        [
+          39.80782536368814,
+          0.07190932261716654
+        ],
+        [
+          42.212858911400225,
+          0.5671901005085935
+        ]
+      ],
+      "submitted_local": [
+        [
+          4.096990585327148,
+          -0.004697814118117094
+        ],
+        [
+          8.111285209655762,
+          -0.015423018485307693
+        ],
+        [
+          12.030529975891113,
+          -0.02785825915634632
+        ],
+        [
+          15.83789348602295,
+          -0.03778225556015968
+        ],
+        [
+          19.541601181030273,
+          -0.04868514463305473
+        ],
+        [
+          23.14269256591797,
+          -0.057564493268728256
+        ],
+        [
+          26.651153564453125,
+          -0.06331121176481247
+        ],
+        [
+          30.080442428588867,
+          -0.06677300482988358
+        ]
+      ],
+      "tracked_endpoint": [
+        30.416946686984495,
+        -0.12297051569167827
+      ],
+      "followup_tokens": [
+        "10da8689597a01351",
+        "6cc12f84e2df62aee",
+        "fe36ce4fe80f5c45b",
+        "68bca311e7f195048",
+        "f35bd9cd53bff0ecd",
+        "6206155cd12c2d3af",
+        "7db120c56ed98be5a",
+        "3be7098579628f9d1",
+        "7d5a7137f0e5a166a",
+        "c4a089c490ce6eb9e",
+        "2cc556c9db9fd5088"
+      ],
+      "official_weights": [
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091
+      ],
+      "tracked_endpoint_weights": [
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091
+      ],
+      "followup_scores": [
+        0.8479067339350592,
+        0.7292739215671586,
+        0.884626610749792,
+        0.8846437609064947,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_score": 0.9415564539888241
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "epoch": 3,
+  "step": 3951,
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage2/runs/train/checkpoint-3951",
+  "node": "dlc1eyurd7t0qa1g-master-0",
+  "accepted_at": "2026-12-10T17:24:39.363302+00:00",
+  "audit": {
+    "status": "PASS",
+    "parameter_counts": {
+      "vlm.model.language_model.": 1686226944,
+      "vlm.lm_head.": 276824064,
+      "expert.": 198769666,
+      "vlm.model.visual.": 412649712,
+      "vlm.model.projector.": 76692992
+    },
+    "optimizer_tensors": 464,
+    "world_size": 16,
+    "optimizer_step": 2635,
+    "changed": [
+      "vlm.model.language_model.layers.0.input_layernorm.weight",
+      "vlm.lm_head.weight",
+      "expert.action_out_proj.weight"
+    ],
+    "isolated_expert_backward": null,
+    "frozen_gradients": 0
+  },
+  "frozen": {
+    "status": "PASS",
+    "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage2/runs/train/checkpoint-3951",
+    "frozen_tensors": {
+      "vlm.model.projector.": 6,
+      "vlm.model.visual.": 437
+    }
+  }
+}

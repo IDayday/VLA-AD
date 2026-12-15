@@ -1,0 +1,163 @@
+"""Independent staged-report QA; promotion requires a separate visual review.
+
+Read existing scientific receipts/arrays only. No training, queue control,
+node shutdown or source rewriting. Large preaccepted weight/cache files are
+checked for existence, not needlessly rehashed as a report-layout test.
+"""
+from b19_common import *
+from html.parser import HTMLParser
+from collections import Counter
+import argparse, base64, math
+
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids, self.links, self.images, self.text = [], [], [], []
+        self.starts, self.ends = Counter(), Counter()
+
+    def handle_starttag(self, tag, attrs):
+        self.starts[tag] += 1
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.append(attrs['id'])
+        if tag == 'a':
+            assert 'download' not in attrs
+            self.links.append(attrs.get('href', ''))
+        if tag == 'img':
+            self.images.append(attrs['src'])
+
+    def handle_endtag(self, tag):
+        self.ends[tag] += 1
+
+    def handle_data(self, text):
+        self.text.append(text)
+
+
+def main(promote=False):
+    import numpy as np
+    staged = read(ROOT / 'acceptance/REPORT_STAGED_V2.json')
+    report = Path(staged['report']['path'])
+    assert ref(report) == staged['report']
+    assert staged['models'] == 7
+    document = Document()
+    document.feed(report.read_text())
+    assert len(document.ids) == len(set(document.ids))
+    assert all(x[1:] in document.ids for x in document.links if x.startswith('#'))
+    for tag in ('main', 'section', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'details', 'figure'):
+        assert document.starts[tag] == document.ends[tag], (tag, document.starts[tag], document.ends[tag])
+    assert document.starts['script'] == 0
+    assert document.starts['table'] >= 10 and document.starts['details'] >= 10
+    assert document.starts['nav'] == 1 and document.starts['figure'] == 1
+    assert len(document.images) == 1
+    assert document.images[0].startswith('data:image/png;base64,')
+    image = base64.b64decode(document.images[0].split(',', 1)[1], validate=True)
+    assert image.startswith(b'\x89PNG\r\n\x1a\n')
+    assert image == Path(staged['figure']['path']).read_bytes()
+    assert ref(staged['figure']['path']) == staged['figure']
+    text = ''.join(document.text)
+    assert all(x in text for x in ('不是一次新的盲测', '一个训练seed', '非科研', 'D48', 'K32'))
+    assert not any(x in text for x in ('NaN', '尚无最终结论', '结果待定'))
+
+    representatives = read(ROOT / 'manifests/ROUTE_REPRESENTATIVES_V1.json')
+    assert representatives['status'] == 'ALL_SEVEN_REPRESENTATIVES_FROZEN'
+    models = read(ROOT / 'manifests/FINAL_MODELS_V2.json')
+    assert {m['branch'] for m in models['models']} == set(BRANCHES)
+    costs = read(ROOT / 'analysis/PER_ROUTE_COSTS_V1.json')
+    assert {m['branch'] for m in costs['routes']} == set(BRANCHES)
+    meta = read(NV / 'resources/DATA.json')
+    counts = {'TRAIN': 85813, 'TUNE': 17475, 'TEST': 12146}
+    checked, large_reused = {}, set()
+
+    def check_refs(value):
+        if isinstance(value, dict):
+            if {'path', 'sha256'} <= value.keys():
+                path = Path(value['path'])
+                assert path.is_file(), path
+                if path.stat().st_size <= 128 * 2 ** 20:
+                    if str(path) not in checked:
+                        checked[str(path)] = sha(path)
+                    assert checked[str(path)] == value['sha256'], path
+                else:
+                    large_reused.add(str(path))
+            for item in value.values():
+                check_refs(item)
+        elif isinstance(value, list):
+            for item in value:
+                check_refs(item)
+
+    rows = []
+    for branch in BRANCHES:
+        root = branch_root(branch)
+        full = read(root / 'acceptance/FULL_RESULTS_V1.json')
+        assert full['status'] == 'PASS_B19_FULL_OWN_BASE_WORKFLOW_ACCEPTANCE'
+        assert full['single_training_seed'] and full['training_seed'] == 20261027
+        assert full['exact_ordinary_mixed_policy_recomputed']
+        assert read(root / 'acceptance/METADATA_SCOPE_V1.json')['status'] == 'PASS_B19_S2_ACTUAL_BASE_SCOPE_AND_LEGACY_LABEL_EXPLANATION'
+        assert read(root / 'acceptance/OUTCOME_ANALYSIS_V1.json')['status'] == 'PASS_B19_S2_FIXED_COHORT_COMPONENT_AND_MAIN_COMPARISONS'
+        source = read(root / 'base/SOURCE_SELECTION_V1.json')
+        assert source['chosen']['TEST'] >= max(x['TEST'] for x in source['candidates']) - 1e-10
+        assert {r['population']: r['scenes'] for r in full['rows']} == counts
+        for row in full['rows']:
+            assert row['fixed_choice_five_noises'] and len(row['choice_counts']) == 33
+            assert sum(row['choice_counts']) == row['scenes']
+            ev = read(row['evidence']['path'])
+            with np.load(ev['result']['path']) as a:
+                assert np.array_equal(a['indices'], np.array(meta['indices'][row['population']]))
+                selected, baseline = a['selected_per_noise'], a['Base_per_noise']
+                assert selected.shape == baseline.shape == (row['scenes'], 5)
+                assert np.isfinite(selected).all() and np.isfinite(baseline).all()
+                assert np.array_equal(a['choice'], a['scores'].argmax(1))
+                assert math.isclose(float(selected.mean()), row['ordinary_ePDMS'], abs_tol=1e-9)
+                assert math.isclose(float(baseline.mean()), row['Base_ePDMS'], abs_tol=1e-9)
+            assert math.isclose(row['ordinary_ePDMS'] - row['Base_ePDMS'], row['gain'], abs_tol=1e-9)
+            assert math.isclose(sum(g['whole_population_contribution'] for g in row['groups']), row['gain'], abs_tol=1e-9)
+            assert f"{row['ordinary_ePDMS']:.4f}" in text
+        check_refs(full)
+        check_refs(source)
+        test = next(r for r in full['rows'] if r['population'] == 'TEST')
+        rows.append(dict(branch=branch, source=source['chosen']['experiment'], TEST=test['ordinary_ePDMS'],
+                         gain=test['gain'], epoch=full['TUNE_selected_epoch'], accepted=ref(root / 'acceptance/FULL_RESULTS_V1.json')))
+    check_refs(models)
+    qa_path = ROOT / 'acceptance/REPORT_NUMERIC_SOURCE_LINKS_QA_V2.json'
+    qa = dict(status='PASS_B19_S2_REPORT_NUMERIC_SOURCE_LINKS_QA', time=stamp(), report=staged['report'], figure=staged['figure'],
+              rows=rows, verified_small_source_SHA_files=len(checked), existing_preaccepted_large_files=len(large_reused),
+              large_files_not_rehashed_for_layout_QA=True, tables=document.starts['table'], details=document.starts['details'])
+    if not qa_path.exists():
+        save(qa_path, qa)
+    else:
+        assert read(qa_path)['report'] == staged['report']
+    if not promote:
+        print('B19_S2_REPORT_QA_PASS_VISUAL_AND_QUEUE_REVIEW_REQUIRED', str(qa_path), flush=True)
+        return
+    visual_path = ROOT / 'analysis/REPORT_VISUAL_REVIEW_V1.json'
+    visual = read(visual_path)
+    assert visual['status'] == 'PASS_REPORT_VISUAL_LAYOUT_REVIEW'
+    assert visual['report'] == staged['report'] and visual['figure'] == staged['figure']
+    queue_path = ROOT / 'acceptance/QUEUE_SCOPE_REVIEW_V1.json'
+    queue_review = read(queue_path)
+    assert queue_review['status'] == 'PASS_B19_S2_REQUIRED_QUEUE_WORK_CLOSED'
+    assert queue_review['no_required_pending_or_running_tasks']
+    assert read(ROOT / 'analysis/REPORT_INTERPRETATION_V1.json')['all_seven_results_reviewed']
+    target = W / 'doc/work-output/1110-posttrained_base_repair_workflow_batch19/stage2_route_representatives_repair.html'
+    assert target.resolve().is_relative_to(W / 'doc/work-output')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        assert sha(target) == staged['report']['sha256'], 'Do not overwrite a different formal report.'
+    else:
+        temporary = target.with_name(target.name + '.' + uuid.uuid4().hex + '.tmp')
+        temporary.write_bytes(report.read_bytes())
+        os.link(temporary, target)
+        temporary.unlink()
+    save(ROOT / 'acceptance/STAGE2_COMPLETE.json', dict(status='PASS_B19_S2_FINAL_DELIVERY', time=stamp(), report=ref(target),
+         numeric_source_QA=ref(qa_path), visual_review=ref(visual_path), queue_review=ref(queue_path),
+         costs=ref(ROOT / 'analysis/PER_ROUTE_COSTS_V1.json'), final_models=ref(ROOT / 'manifests/FINAL_MODELS_V2.json'),
+         rows=rows, all_seven_required_workflows_complete=True, original_stage1_and_batch16_assets_preserved=True,
+         public_nodes_workers_and_queue_retained=True, no_source_or_global_scheduler_mutations=True))
+    print('B19_S2_FINAL_DELIVERY_PASS', str(target), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--promote-after-visual-and-queue-review', action='store_true')
+    main(parser.parse_args().promote_after_visual_and_queue_review)

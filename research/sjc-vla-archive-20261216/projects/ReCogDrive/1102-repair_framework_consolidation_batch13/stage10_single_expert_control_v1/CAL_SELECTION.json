@@ -1,0 +1,145 @@
+{
+  "status": "FROZEN_B13_K1_PARAMETERS_BY_ORIGINAL_CAL",
+  "time": "2026-11-05T07:28:05.136695+00:00",
+  "selected": {
+    "ot": {
+      "operator": "ot_0p01",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.48658519694812896,
+      "slot": 3
+    },
+    "mlp256": {
+      "operator": "mlp256_S2026110502_U16000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.7384211856486813,
+      "slot": 11,
+      "seed": 2026110502,
+      "updates": 16000
+    },
+    "mlp512": {
+      "operator": "mlp512_S2026110501_U8000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.7605671499105308,
+      "slot": 13,
+      "seed": 2026110501,
+      "updates": 8000
+    }
+  },
+  "rows": [
+    {
+      "operator": "mean",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.159957812806524,
+      "slot": 1
+    },
+    {
+      "operator": "centroid",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.6029460783504177,
+      "slot": 2
+    },
+    {
+      "operator": "ot_0p01",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.48658519694812896,
+      "slot": 3
+    },
+    {
+      "operator": "ot_0p05",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.4801052417727779,
+      "slot": 4
+    },
+    {
+      "operator": "ot_0p2",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.4491645019627786,
+      "slot": 5
+    },
+    {
+      "operator": "mlp256_S2026110501_U2000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.5289994712603365,
+      "slot": 6
+    },
+    {
+      "operator": "mlp256_S2026110501_U8000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.6414905867767442,
+      "slot": 7
+    },
+    {
+      "operator": "mlp256_S2026110501_U16000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.6485427688316152,
+      "slot": 8
+    },
+    {
+      "operator": "mlp256_S2026110502_U2000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.5640433946632877,
+      "slot": 9
+    },
+    {
+      "operator": "mlp256_S2026110502_U8000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.7291723677617201,
+      "slot": 10
+    },
+    {
+      "operator": "mlp256_S2026110502_U16000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.7384211856486813,
+      "slot": 11
+    },
+    {
+      "operator": "mlp512_S2026110501_U2000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.707865117457015,
+      "slot": 12
+    },
+    {
+      "operator": "mlp512_S2026110501_U8000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.7605671499105308,
+      "slot": 13
+    },
+    {
+      "operator": "mlp512_S2026110501_U16000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.7585382582165178,
+      "slot": 14
+    },
+    {
+      "operator": "mlp512_S2026110502_U2000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.6207934918208602,
+      "slot": 15
+    },
+    {
+      "operator": "mlp512_S2026110502_U8000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.7425993970259075,
+      "slot": 16
+    },
+    {
+      "operator": "mlp512_S2026110502_U16000",
+      "dose": 1.5,
+      "weighted_K1_Oracle_gain": 0.753813781365797,
+      "slot": 17
+    }
+  ],
+  "source": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage10_single_expert_control_v1/CAL_MATRIX.npz",
+    "sha256": "2ae02a9cf73eeb51a7287e2460985ebd8a8bb0c4414e9b5f5aa6087432fc7df4"
+  },
+  "calibration_scenes": 2021,
+  "calibration_noise_indices": [
+    0,
+    1,
+    2
+  ],
+  "selection_dose": 1.5,
+  "no_TUNE_TEST_used": true,
+  "no_calibration_teacher_in_gradient": true
+}

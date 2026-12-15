@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "validated_at": "2026-12-11T05:47:59.967394+00:00",
+  "navsafe_commit": "64f2a772c9b73bb3be3c7220b5bfadb3f8f3af9b",
+  "py123d": "0.5.1",
+  "source": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/work/navsafe-source",
+  "source_digests": {
+    "navsafe/cli/eval_entry.py": "29dc00cf2c0226a152e9b948a1bfca594043bd2fb7b41138f38bc9b10693531a",
+    "navsafe/evaluation/evaluator.py": "f29e2cf241f8bd99836f88f6efdb5314ad3ee5bf43e0f41d52eec6935bf1a73a",
+    "navsafe/render/nurec_grpc.py": "950939a8be28ea2dfcaa3f8389f28fc24b85e3a4449cd646ddccb631815a5d43"
+  },
+  "overlay_packages": {
+    "ray": "2.31.0",
+    "protobuf": "5.29.6",
+    "DracoPy": "2.0.0",
+    "laspy": "2.7.0",
+    "trimesh": "4.11.1",
+    "mapbox_earcut": "2.0.0",
+    "pyquaternion": "0.9.9",
+    "toml": "0.10.2",
+    "colorama": "0.4.6",
+    "msgpack": "1.1.2"
+  },
+  "renderer": "team /mnt/data/alpasim/0.197.0-ppu22 NuRec 26.10 PPU",
+  "proto_message_pairs_verified": 39,
+  "insert_dims_offset": [
+    0,
+    0,
+    0
+  ],
+  "harmonizer": false,
+  "controller": "lqr",
+  "seed": 20261121,
+  "smokes": {
+    "plain": {
+      "summary": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/records/dsw-navsafe-plain-20261121.json",
+      "scenes": {
+        "00185dab0ba153b9": {
+          "accepted": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/runs/dsw-navsafe/plain/20261121/00185dab0ba153b9/accepted.json",
+          "frames": 109,
+          "terminal": "contact_at_fault"
+        },
+        "03b66343e1ac5d68": {
+          "accepted": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/runs/dsw-navsafe/plain/20261121/03b66343e1ac5d68/accepted.json",
+          "frames": 44,
+          "terminal": "contact_at_fault"
+        }
+      },
+      "coc": null
+    },
+    "coc": {
+      "summary": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/records/dsw-navsafe-coc-20261121.json",
+      "scenes": {
+        "00185dab0ba153b9": {
+          "accepted": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/runs/dsw-navsafe/coc/20261121/00185dab0ba153b9/accepted.json",
+          "frames": 107,
+          "terminal": "contact_at_fault"
+        },
+        "03b66343e1ac5d68": {
+          "accepted": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/runs/dsw-navsafe/coc/20261121/03b66343e1ac5d68/accepted.json",
+          "frames": 36,
+          "terminal": "contact_at_fault"
+        }
+      },
+      "coc": {
+        "steps": 30,
+        "nonempty": 30,
+        "at_budget": 0
+      }
+    }
+  },
+  "inventory": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage4/records/navsafe-inventory.json"
+}

@@ -1,0 +1,29 @@
+{
+  "status": "ACTIVATED_TRAIN_FULL_TUNE_CONTINUATION",
+  "experiment": "S240",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S240/formal/segment05/weights.pt",
+    "sha256": "74ea76bdd16b0220d5377e9bebc5e92cde964dd317fb6d3a7903f3d74a1612d5"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S240/REVIEW_s05.json",
+    "sha256": "2e00da3c4a834773b29a6a4f4f072dfa8d0245bda6cf8be18171da09557e8f77"
+  },
+  "decision_basis": "Original full-language GT NAT six fullTUNE=87.4753,88.5365,89.7410,89.7805,90.2653,90.6036; latest is newbest, last3=[89.78047367890318, 90.26531619894004, 90.60363294721063] rise0.8231593. Still0.0821 below E0 but clearly recovering; cannot call converged/failed after early drift. Finite3-segment continuation, no TEST, unchanged data/target/init lineage; full-language DSW and actual16 state-resume proofs already passed.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "full_language_DSW": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/FULL_LANGUAGE_TAIL_DSW_V1.json",
+    "sha256": "68be97f7bb6b0d65104b17c5e927b8fbba55dab125be04357c8a96853c9dea5a"
+  },
+  "full_actual16_proof": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/FULL_LANGUAGE_TAIL_ACTUAL16_CHECKPOINT128_V1.json",
+    "sha256": "0ec0ade23c1fca6c0c3a281f7a8844e5ae2db6c2fd9a564acb07612d55f3f040"
+  },
+  "time": "2026-11-11T11:13:11.863736+00:00"
+}

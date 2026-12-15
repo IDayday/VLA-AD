@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "edge85-rd2-v010-original-visual-fulltest-direct16",
+  "group": "edge85-final",
+  "priority": 5,
+  "submitted": "2026-11-26T09:20:33.527771+00:00",
+  "submitted_ns": 1795684833527788578,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/final_direct.py",
+    "v010-original-visual"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 512.0
+  },
+  "environment": {
+    "EDGE85_POLICY": "v010-original-visual"
+  },
+  "after": [
+    "edge85-rd2-v010-original-visual-fulltest-a1",
+    "edge85-rd2-v010-original-visual-fulltest-a2"
+  ],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v010-original-visual/fulltest/v1.json",
+      "status": "accepted"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v010-original-visual/fulltest/v2.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/records/v010-original-visual/fulltest/FREEZE.json": "f614422dfa3bb59dd0c81e69cc8ac3e5946b8a278da441b133587b46493dd024",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/final_direct.py": "95692835f5047d68edfb2024682f1e04ddbe746f9e6d70dfd374d3d71456dd71",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/v010-original-visual/fulltest/direct32.json": "3baae2f6b342a0b8ae8293957a1471c594074e7786d720e9d094e0c2bebd97b6",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v010-original-visual/CHECKPOINT.json": "b5380c53dac8376badbfc2e37d729c8d5deb3a61baacd7baba0d36757794999f"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

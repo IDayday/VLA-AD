@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "c4-1202-observation-train",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T13:50:14.636512+00:00",
+  "submitted_ns": 1796219414636532051,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/launch_verified_grid.py",
+    "--gate",
+    "runs/observation-smoke",
+    "--reference",
+    "runtime/observation-dsw-reference",
+    "--trial",
+    "matched_donor-levels-w320-s1",
+    "--receipt",
+    "records/observation-16-gate.json",
+    "--grid",
+    "config/observation-screen.json",
+    "--out",
+    "runs/observation-screen",
+    "--trainer",
+    "src/observation_train.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 65,
+    "memory_gb": 810.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-observation-gate"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_train.py": "e5b2d670a426f7b0886cd237981dcef582b0e6935da4bef6e1914cfe0d9663c8",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_train.py": "c64c35f427a1f56b16b3555f5819fa60ef4778a0da5fa0fbfbb485774e7f0ed0",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/observation_train.py": "7986e18f102cda184249c20dd81cc7b3ae384a87af104490e5d24d84a2286fd4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/launch_verified_grid.py": "4570ea2e8e9680b1db19057c31e6624be99a536d46f7fdeebabb475f35c6a7da",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/observation-screen.json": "5d86128e73ad2038cc7a04b08f702cc2c210c5085034e26662eb3555cc0b37c4"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "c4-shared-scorers-ablation-v2",
+  "group": "c4-shared-generator-scorers",
+  "priority": -80,
+  "submitted": "2026-12-07T03:19:40.976586+00:00",
+  "submitted_ns": 1796613580976600830,
+  "argv": [
+    "{python}",
+    "-Bu",
+    "{workspace}/ICML-2027-candidate4/1207-shared-generator-scorers/code/open_pipeline.py",
+    "score",
+    "ablation",
+    "v2"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1207-shared-generator-scorers",
+  "resources": {
+    "gpus": 0,
+    "cpus": 32,
+    "memory_gb": 100.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "project": "icml-candidate4-dec07"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-dec07/dlcjguzuzzb9f98u",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/dlc-rotation-dec07/admission/dlcjguzuzzb9f98u/admission-ready.json",
+    "/mnt/workspace/ICML-2027-candidate4/1207-shared-generator-scorers/results/ablation/TEST/input.json",
+    "/mnt/workspace/ICML-2027-candidate4/1207-shared-generator-scorers/results/ablation/TEST/chunks/000.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1207-shared-generator-scorers/code/open_pipeline.py": "3e8545266622e339af610a159294f32fa17fa72b957e1be8b3cab01935c810dd",
+    "{workspace}/ICML-2027-candidate4/1207-ranked-head-selection/code/selected_actor.py": "648676d8f523d2faf5c0c945a1b62f8dbe11cb4edd15ac29b918a8e3ab4cea7a",
+    "{workspace}/ICML-2027-candidate4/1207-shared-generator-scorers/code/scorer_actor.py": "9aa02d288b42f53fdb2af93ce60cf3171d4cd704cdd1f98253489eb42ff9c947"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

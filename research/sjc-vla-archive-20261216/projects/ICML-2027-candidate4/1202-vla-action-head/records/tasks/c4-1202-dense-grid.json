@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "c4-1202-dense-grid",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T13:07:37.787129+00:00",
+  "submitted_ns": 1796216857787153484,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/launch_verified_grid.py",
+    "--gate",
+    "runs/dense-smoke",
+    "--reference",
+    "runtime/dense-dsw-reference",
+    "--trial",
+    "levels-m12-s1",
+    "--receipt",
+    "records/dense-16-gate.json",
+    "--grid",
+    "config/dense-grid.json",
+    "--out",
+    "runs/dense-grid",
+    "--trainer",
+    "src/dense_train.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 61,
+    "memory_gb": 640.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-dense-gate",
+    "c4-1202-dense-probes-pack"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/dense_decision.py": "4d93a427de9527e7df8decd3b49c6d6e94549131ab70a8161fce215c28fbeefa",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/dense_train.py": "edc0209677528f634a5a7a0d33de66dcfcf16f71bd0a454915f8e4f5d89f3db7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/launch_verified_grid.py": "4570ea2e8e9680b1db19057c31e6624be99a536d46f7fdeebabb475f35c6a7da",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/dense-grid.json": "19d53bc227f6368c74900f460abc89ca829e962eb2137df15e42e709e96540ba",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/direct_finetune.py": "c7083da75dbf31c485fe69eb28b875604167218eaf909ef7192b0ce98e0bce44",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

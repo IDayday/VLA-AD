@@ -1,0 +1,97 @@
+{
+  "checkpoint_sha256": "828d965e28e11ace1df4c93a8bdc386d24d063a7c9aa493783ae9743d140bd47",
+  "cpu_prediction_shape": [
+    8,
+    3
+  ],
+  "masked_placeholders_and_unconsumed_text_invariant": true,
+  "matched_exposure": {
+    "arms": 4,
+    "labels": "static-bank",
+    "native_format": "qwen-drive-4b-native-direct-3x4-grid2x2-v1",
+    "signatures": {
+      "270781": [
+        [
+          "2c86d591a5ca0ba7268504b2ba3fc01318646fab969815a8c543a86fba7ae9a4",
+          "6175320e871cb9cf65040f26d15134978e30dc532397c0d76226be53d0d4561a",
+          8
+        ],
+        [
+          "2c86d591a5ca0ba7268504b2ba3fc01318646fab969815a8c543a86fba7ae9a4",
+          "6175320e871cb9cf65040f26d15134978e30dc532397c0d76226be53d0d4561a",
+          8
+        ],
+        [
+          "2c86d591a5ca0ba7268504b2ba3fc01318646fab969815a8c543a86fba7ae9a4",
+          "6175320e871cb9cf65040f26d15134978e30dc532397c0d76226be53d0d4561a",
+          8
+        ],
+        [
+          "2c86d591a5ca0ba7268504b2ba3fc01318646fab969815a8c543a86fba7ae9a4",
+          "6175320e871cb9cf65040f26d15134978e30dc532397c0d76226be53d0d4561a",
+          8
+        ]
+      ]
+    }
+  },
+  "p1": {
+    "blocks": 10,
+    "devices": [
+      "0"
+    ],
+    "median_warm_worker_seconds": 1.3782305759959854,
+    "peak_allocated_gib": 9.726701259613037,
+    "peak_reserved_gib": 10.2421875,
+    "processes": 1,
+    "profile": "dsw",
+    "rank_rows": {
+      "0": 10
+    },
+    "resumed_blocks": 0,
+    "rows": 10,
+    "seconds": 33.48445579499821,
+    "splits": [
+      "TRAIN",
+      "TUNE"
+    ],
+    "status": "complete",
+    "warm_rows": 9,
+    "warm_seconds": 14.551131902990164,
+    "warm_throughput_rows_s": 0.6185085847617502
+  },
+  "p2": {
+    "blocks": 10,
+    "devices": [
+      "0"
+    ],
+    "median_warm_worker_seconds": 1.9257265899941558,
+    "peak_allocated_gib": 9.726701259613037,
+    "peak_reserved_gib": 10.2421875,
+    "processes": 2,
+    "profile": "dsw",
+    "rank_rows": {
+      "0": 5,
+      "1": 5
+    },
+    "resumed_blocks": 0,
+    "rows": 10,
+    "seconds": 27.856975803995738,
+    "splits": [
+      "TRAIN",
+      "TUNE"
+    ],
+    "status": "complete",
+    "warm_rows": 8,
+    "warm_seconds": 8.512328395008808,
+    "warm_throughput_rows_s": 0.9398133658342868
+  },
+  "parity": {
+    "bitwise_all_arrays": true,
+    "blocks": 10,
+    "discrepancies": {},
+    "rows": 10
+  },
+  "real_tok": "0000be0b1dc65be3",
+  "reference_input_aux_exact": true,
+  "zeroing_first_image_quadrants_max_abs_plan_change": 0.07206281274557114
+}

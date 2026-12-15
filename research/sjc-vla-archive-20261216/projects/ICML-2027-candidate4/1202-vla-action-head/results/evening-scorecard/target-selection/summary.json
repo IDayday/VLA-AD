@@ -1,0 +1,83 @@
+{
+  "action_files_rehashed": true,
+  "families": [
+    "Behavior reference replacements",
+    "Clearance of the executed command",
+    "Common human reference, complementary v2 on v2-only hard policies",
+    "Common human reference, joint score with intermediate interpolation",
+    "Common human reference, selected A complementary v2",
+    "Common human reference, v1-only six-head settings",
+    "Common human reference, v2-only or joint hard selection",
+    "Common human reference, v2-only selection and interpolation",
+    "Complementary protocol on released A/B",
+    "Complementary v2 scoring of the highest v1 six-generator actor",
+    "Component-supervised near-tie ranking",
+    "Continued imitation of G2 or matched recordings",
+    "Crossed reference for slot choice and final correction",
+    "DrivoR reference with the same one-fifth readout",
+    "Endpoint-preserving correction with identical v2 winner selection",
+    "Equal planar displacement control for v1 temporal correction",
+    "Expanded training source and matched replay",
+    "GTRS student readouts",
+    "Higher interpolation of the imitation reference",
+    "Imitation on the reference or issued command",
+    "Initial protocol readouts",
+    "Intensities of executed-action imitation",
+    "Lower interpolation of the imitation reference",
+    "Matched source offset demonstrations",
+    "Multiple generators",
+    "Narrow v1 eligibility at fixed one-third human correction",
+    "Native shifted-state or recorded-error supervision of four complete commands",
+    "Permutation of proposal scores and masks",
+    "Physical interpolation bounds and matched six-head v2 argmax",
+    "Pure native labels at two source sizes, matched seeds",
+    "Reference mixture and eligibility crossed at fixed six-generator hard execution",
+    "Six-generator hard mean with the same reference",
+    "Six-generator raw v1 argmax as a matched control",
+    "Source recovery references",
+    "Source support and imitation fallback",
+    "Source-fitted and uniform slot orders at fixed eligible count",
+    "Source-reactive six-generator DrivoR readouts",
+    "Source-trained visual selector, one exploratory target readout",
+    "Strong v1 correction with a fixed endpoint, paired with uniform correction",
+    "Students of three matched teachers",
+    "Two scorer replacements on the same six hard proposals",
+    "V1-only human reference with stronger transfer interpolation"
+  ],
+  "protocols": {
+    "v1": {
+      "distinct_forecasts": 139,
+      "highest_observed": {
+        "arm": "six-v1-argmax-mean",
+        "coverage": 12146,
+        "family": "Six-generator raw v1 argmax as a matched control",
+        "forecast_file": "runtime/edge-target-explore/human-same-anchor-ab/v1-argmax-control/six-v1-argmax-mean.json",
+        "forecast_sha256": "bcc9f068588f97ae534ba8931b1b14380c593f88ef60ede210c90105c656a957",
+        "protocol": "v1",
+        "receipt": "runtime/edge-target-explore/human-same-anchor-ab/v1-argmax-control/v1/complete.json",
+        "receipt_sha256": "08b508e2e75fc107ef23d2a51551e173ae418692651c49cdbb610e1262b1eaf5",
+        "score": 94.63360068166855,
+        "valid_ec": null
+      },
+      "native_evaluations": 142
+    },
+    "v2": {
+      "distinct_forecasts": 100,
+      "highest_observed": {
+        "arm": "human-six-joint-a17",
+        "coverage": 12146,
+        "family": "Common human reference, joint score with intermediate interpolation",
+        "forecast_file": "runtime/edge-target-explore/human-anchor-alpha/TEST/human-six-joint-a17.json",
+        "forecast_sha256": "7cec34f18193bbab0e54282e7773e8fbde00488bd7c0ab30258f882fdc57edff",
+        "protocol": "v2",
+        "receipt": "runtime/edge-target-explore/human-anchor-alpha/TEST/v2/complete.json",
+        "receipt_sha256": "4b29f3b876645024358c495ce0ccc33dc3fa1a8e0f3d22256fcc4b7ca90a08fd",
+        "score": 93.12054191129047,
+        "valid_ec": 10040
+      },
+      "native_evaluations": 103
+    }
+  },
+  "scope": "Post-authorization NAVTEST studies in the listed families. Distinct forecast counts use the SHA-256 of the serialized submission file. Evaluations count one complete arm and protocol. Cross-benchmark identity additionally requires the deployed weights and readout.",
+  "table_sha256": "ea1e893aa38200cf6f0769e795d9bdf806c06e5d51873f0feb5d08d8acf6e714"
+}

@@ -1,0 +1,46 @@
+{
+  "JobId": "dlc1eyurd7t0qa1g",
+  "Status": "Running",
+  "JobType": "PyTorchJob",
+  "WorkspaceId": "245760",
+  "StartTime": null,
+  "FinishTime": null,
+  "JobMaxRunningTimeMinutes": 4320,
+  "JobSpecs": [
+    {
+      "Type": "Worker",
+      "Image": "acr-df-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ppu/df-sjc:sjc-alpamayo",
+      "PodCount": 1,
+      "ResourceConfig": {
+        "CPU": "176",
+        "GPU": "16",
+        "GPUType": "",
+        "Memory": "1758Gi",
+        "SharedMemory": "64Gi"
+      }
+    }
+  ],
+  "DataSources": [
+    {
+      "MountPath": "/mnt/yehr_workspace"
+    },
+    {
+      "MountPath": "/mnt/data"
+    },
+    {
+      "MountPath": "/mnt/sjc_workspace"
+    },
+    {
+      "MountPath": "/mnt/LLM_weight"
+    },
+    {
+      "MountPath": "/mnt/workspace"
+    },
+    {
+      "MountPath": "/mnt/zhangt_workspace"
+    },
+    {
+      "MountPath": "/mnt/data_and_weight"
+    }
+  ]
+}

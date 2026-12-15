@@ -1,0 +1,175 @@
+{
+  "time": "2026-12-14T06:25:50.536157+00:00",
+  "training": {
+    "g5": {
+      "id": "edge1214-drivor-b2-formal-g5",
+      "group": "edge1214-drivor-b2",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g5",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.9900272090017097,
+        "phases": {
+          "input": 0.00031531699642073363,
+          "forward": 0.29199785600212635,
+          "online_wait": 1.184313988997019,
+          "backward": 0.18328456100425683
+        },
+        "loss": 0.41380560398101807,
+        "generation": 0.12061263620853424,
+        "peak_gib": 51.070690631866455
+      },
+      "step_age_seconds": 629.9809355735779,
+      "mean_seconds": 3.7839425614001083,
+      "means": {
+        "input": 0.5138100284589018,
+        "forward": 1.190202600590128,
+        "online_wait": 0.6188219054992805,
+        "backward": 0.7463032455096982
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    },
+    "g2v2": {
+      "id": "edge1214-drivor-b2-formal-g2v2",
+      "group": "edge1214-drivor-b2",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g2v2",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.9812860080055543,
+        "phases": {
+          "input": 0.0003739710009540431,
+          "forward": 0.28729047299566446,
+          "online_wait": 1.1726854369990178,
+          "backward": 0.17774483199900715
+        },
+        "loss": 0.3010880947113037,
+        "generation": 0.14496904611587524,
+        "peak_gib": 51.082608222961426
+      },
+      "step_age_seconds": 506.7061688899994,
+      "mean_seconds": 3.741736499080289,
+      "means": {
+        "input": 0.47381288330085225,
+        "forward": 1.173007411600338,
+        "online_wait": 0.6273528450997401,
+        "backward": 0.7253871646596963
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    },
+    "g1": {
+      "id": "edge1214-drivor-b2-formal-g1-a2",
+      "group": "edge1214-drivor-b2",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g1",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.1908476499957033,
+        "phases": {
+          "input": 0.00028765299066435546,
+          "forward": 0.2931817119970219,
+          "online_wait": 0.6770553620008286,
+          "backward": 0.1798332319885958
+        },
+        "loss": 0.48463255167007446,
+        "generation": 0.1539393961429596,
+        "peak_gib": 51.05659818649292
+      },
+      "step_age_seconds": 12167.866229772568,
+      "mean_seconds": 2.7446653576890823,
+      "means": {
+        "input": 0.47698811902999294,
+        "forward": 1.1834585610391515,
+        "online_wait": 0.11715741351974429,
+        "backward": 0.7427051638897683
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    },
+    "g2": {
+      "id": "edge1214-drivor-b2-formal-g2-a2",
+      "group": "edge1214-drivor-b2",
+      "priority": 1,
+      "resources": {
+        "gpus": 16,
+        "cpus": 128,
+        "memory_gb": 384
+      },
+      "status": "COMPLETE",
+      "last": {
+        "group": "g2",
+        "epoch": 10,
+        "step": 13170,
+        "seconds": 1.126401254994562,
+        "phases": {
+          "input": 0.0003495599958114326,
+          "forward": 0.2919121130107669,
+          "online_wait": 0.5120530540007167,
+          "backward": 0.17555126899969764
+        },
+        "loss": 0.44065287709236145,
+        "generation": 0.14732685685157776,
+        "peak_gib": 51.07142353057861
+      },
+      "step_age_seconds": 12484.463231086731,
+      "mean_seconds": 2.705058708070137,
+      "means": {
+        "input": 0.4455472148903937,
+        "forward": 1.1590876802487764,
+        "online_wait": 0.11460181280082907,
+        "backward": 0.7186184683813189
+      },
+      "timing_steps": [
+        13071,
+        13170
+      ],
+      "accepted_epochs": 10
+    }
+  },
+  "evaluation": {
+    "COMPLETE": 40
+  },
+  "evaluation_validation": {
+    "edge1214-drivor-b2-smoke16-g2v2": "COMPLETE"
+  },
+  "accepted_seed_evaluations": {
+    "g5": 10,
+    "g2v2": 10,
+    "g1": 10,
+    "g2": 10
+  },
+  "alerts": [],
+  "complete": true
+}

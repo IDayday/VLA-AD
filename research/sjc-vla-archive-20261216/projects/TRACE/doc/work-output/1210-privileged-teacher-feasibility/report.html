@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRACE · 特权教师与仿真接口可行性</title>
+  <style>
+    :root { color-scheme: light; --ink: #18282e; --muted: #485d64; --brand: #11635e; --line: #d9e5e3; --paper: #fff; --bg: #f2f7f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 16px/1.75 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; max-width: 82rem; padding: 1.8rem; margin: auto; }
+    nav { position: sticky; top: 1.8rem; align-self: start; border-left: 2px solid var(--line); padding: 0.5rem 1rem; font-size: 0.91rem; }
+    nav strong, nav a { display: block; padding: 0.22rem 0; }
+    main { min-width: 0; }
+    header, section { background: var(--paper); border: 1px solid var(--line); border-radius: 0.9rem; padding: clamp(1rem, 3vw, 2.2rem); margin-bottom: 1.1rem; }
+    header { background: #e7f3ef; }
+    h1, h2, h3 { line-height: 1.35; }
+    h1 { margin: 0.36rem 0 0.7rem; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    h2 { margin: 0 0 0.8rem; font-size: 1.45rem; }
+    h3 { font-size: 1.1rem; }
+    p { margin: 0.65rem 0; }
+    a { color: var(--brand); text-underline-offset: 0.2em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    .meta, .sources { color: var(--muted); font-size: 0.91rem; }
+    .decision { font-weight: 650; font-size: 1.13rem; }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: 0.93rem; }
+    th, td { padding: 0.6rem 0.72rem; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: #eef6f4; }
+    .center { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    code { font: 0.9em ui-monospace, "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
+    li { padding-bottom: 0.4rem; }
+    details { border-top: 1px solid var(--line); padding: 0.75rem 0; }
+    summary { cursor: pointer; font-weight: 650; }
+    pre { overflow-x: auto; padding: 0.75rem; border-radius: 0.45rem; background: #eef6f4; }
+    pre code { overflow-wrap: normal; }
+    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; list-style: none; padding: 0; margin: 1rem 0; }
+    .flow li { display: grid; align-content: center; padding: 0.65rem; text-align: center; background: #eef6f4; border-radius: 0.45rem; }
+    @media (max-width: 48rem) { .layout { display: block; padding: 0.85rem; } nav { position: static; margin-bottom: 0.8rem; } nav a { display: inline-block; margin-right: 0.8rem; } }
+    @media print { .layout { display: block; padding: 0; } nav { display: none; } header, section { break-inside: auto; border: 0; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav aria-label="报告目录">
+      <strong>TRACE</strong>
+      <a href="#verdict">结论</a>
+      <a href="#interfaces">两边的结构化接口</a>
+      <a href="#driverl">DriveRL 如何适配</a>
+      <a href="#precedents">公开先例和候选教师</a>
+      <a href="#handoff">关键步接管与验收</a>
+      <a href="#evidence">证据与复核</a>
+    </nav>
+    <main>
+      <header id="verdict">
+        <div class="meta">2026-12-10 · TRACE 可行性调研</div>
+        <h1>结构化特权教师能否接入闭环仿真？</h1>
+        <p class="decision">两个平台都能提供训练或接管所需的结构化状态。建议用 NavSafe-∞ 的 PDM-Closed 做首个接管基线，同时优先适配小米已发布的 DriveRL 权重。AlpaSim 适合作为学生摄像头闭环和后续接管采集的主平台。</p>
+        <p>AlpaSim 有实时向量观察，但 DriveRL 还需要车道语义、与车道关联的逐帧灯态、后轴参考系和与其动力学一致的动作展开。NavSafe-∞ 已有原生特权规划器，nuPlan 地图和逐帧灯态更接近 DriveRL 的输入格式，适合作为交叉验证平台。批量从零训练适合在轻量状态仿真中完成，随后将教师接入渲染闭环。<span class="sources"> <a href="https://github.com/NVlabs/alpasim/blob/58d2559aa66eed40aca43cb463d866816766f341/src/grpc/alpasim_grpc/v0/egodriver.proto">AlpaSim 驾驶器协议</a> · <a href="https://github.com/VAIL-UCLA/NavSafe-infty/blob/main/navsafe/policy/state/pdm_closed.py">NavSafe PDM-Closed</a> · <a href="https://arxiv.org/html/2611.37909v1#S4.SS1">Pisco Sour 教师训练</a></span></p>
+        <p class="meta">证据范围为源码、公开论文与小样场景文件。跨平台权重表现和在线接管效果仍待实景验证。</p>
+      </header>
+
+      <section id="interfaces">
+        <h2>两边的结构化接口</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>DriveRL 需要的状态</th><th>团队版 AlpaSim 0.197.0</th><th>NavSafe-∞</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">自车运动和执行历史</th><td><code>submit_egomotion_observation</code> 发姿态、速度、加速度、角速度等估计值。特权教师可从 Runtime 取物理真值，补实际转向角或明确记录其估计来源。</td><td><code>env.get_ego_state()</code> 读当前自车状态。评估器向规划器补控制器转向角和路线上下文。</td></tr>
+              <tr><th scope="row">动态参与者</th><td>开启 <code>runtime.simulation_config.send_vectorized_observation</code> 后，<code>submit_vectorized_observation</code> 发送真值车体坐标下的 ID、类别、尺寸及截至当前时刻的位姿历史。速度、加速度等需从真实状态读出或因果差分。</td><td><code>env.agent_states</code> 或评估器注入的 <code>_execution_agent_states</code> 可取当前执行状态，包含半反应式交通更新。适配器应持续按 track ID 缓存历史。</td></tr>
+              <tr><th scope="row">地图、限速和灯态</th><td>默认向量包发送车道左右线和道路边界。车道中心线、限速、道路拓扑、停止线及信号绑定需从场景地图或额外数据提取。逐帧信号状态按场景核验。</td><td><code>scenario_data.map_features</code>、<code>dynamic_map_states</code> 和路线 lane IDs 可用。仓库的 <code>training_schema.py</code> 还有带拓扑、可选限速、逐帧灯态的结构定义。日志提取器可用于离线数据，在线标签接当前仿真状态。</td></tr>
+              <tr><th scope="row">路线和执行</th><td><code>submit_route</code> 发路线点，团队版默认路线生成器只看约 80 m。<code>DriveResponse.trajectory</code> 可回传带时间戳姿态，由仿真控制器跟踪。</td><td><code>prepare_input(images, ego_state, scenario_data, frame_id)</code> 后接 <code>run_inference</code>、<code>parse_output</code>，沿现有轨迹跟踪路径执行。底层 <code>env.step</code> 的动作是转向与加速度。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sources"><a href="https://github.com/NVlabs/alpasim/blob/58d2559aa66eed40aca43cb463d866816766f341/src/runtime/alpasim_runtime/events/policy.py#L125-L161">AlpaSim 逐步观测发送</a> · <a href="https://github.com/NVlabs/alpasim/blob/58d2559aa66eed40aca43cb463d866816766f341/src/runtime/alpasim_runtime/route_generator.py#L18-L32">AlpaSim 路线范围</a> · <a href="https://github.com/VAIL-UCLA/NavSafe-infty/blob/main/navsafe/evaluation/evaluator.py">NavSafe 评估器</a> · <a href="https://github.com/VAIL-UCLA/NavSafe-infty/blob/main/navsafe/scenario/training_schema.py">NavSafe 训练数据结构</a></p>
+        <p>当前 NavSafe 代码提供逐步执行、奖励和终止信号，具备封装成状态强化学习环境的条件，批量采样、奖励设计和训练器需要衔接。团队 AlpaGym 已有 Alpamayo 的闭环 GRPO 路径。结构化 DriveRL 风格教师由独立的状态环境与 PPO 等训练器更新，也可复用 AlpaSim 的环境、控制和评分组件。</p>
+        <p class="sources"><a href="https://github.com/VAIL-UCLA/NavSafe-infty/blob/main/navsafe/env/navsafe_env.py">NavSafe 环境</a> · <a href="https://github.com/NVlabs/alpagym">AlpaGym</a></p>
+      </section>
+
+      <section id="driverl">
+        <h2>DriveRL 如何适配</h2>
+        <p>小米已发布基线教师 <code>checkpoint_2400.pt</code>、自博弈教师 <code>checkpoint_3800.pt</code>、模型配置和 nuPlan 推理、特征构建、动力学代码。建议先用基线权重、关闭测试时搜索，校验纯策略移植。公开包提供推理和评测入口，原训练规模和训练环境应视为论文参照。</p>
+        <p class="sources"><a href="https://github.com/XiaomiAutoL3/DriveZero/blob/73f4cd3bdc2afe3ea042b3dd276b025cdc5d83f4/DriveRL/release/driverl_checkpoints.yaml">发布权重清单</a> · <a href="https://github.com/XiaomiAutoL3/DriveZero/blob/73f4cd3bdc2afe3ea042b3dd276b025cdc5d83f4/DriveRL/docs/driverl_repro_eval.md">评测和测试时搜索</a></p>
+        <ol class="flow" aria-label="适配数据流">
+          <li>读取学生当前仿真状态</li>
+          <li>转换成 DriveRL 输入</li>
+          <li>用原动力学展开短轨迹</li>
+          <li>交回原平台控制器执行</li>
+        </ol>
+        <ol>
+          <li><strong>统一参考点和时钟。</strong>按 DriveRL 后轴坐标对齐自车、地图、目标和参与者，将历史重采样为 5 Hz 的 5 帧。AlpaSim 的向量数据在物理车体坐标系，默认路线和运动估计用估计车体坐标系。启用定位误差时要显式换算。补齐前轮转角、角速度、尺寸、类型、速度来源和缺失掩码，并保持原模型的排序和归一化。</li>
+          <li><strong>从任务路线生成两个目标点。</strong>按公开部署公式沿当前路线选近、远锚点。举例，自车 10 m/s 时，远锚点在剩余路线足够的情况下为 120 m。AlpaSim 常规 80 m 的路线 RPC 需要加长或用车道图续接。地图输入要保留线段类别、中心线、限速和车道连接段的灯态。缺字段单独记录并做行为测试，特别区分灯态未知和确认无信号控制。</li>
+          <li><strong>复用动作展开。</strong>DriveRL 在 5 Hz 输出纵向 jerk 与前轮转角变化率。用公开的自行车动力学从当前后轴状态闭环滚动，例如 2 s，将位置和航向按平台时钟输出为带时间戳轨迹。NavSafe 的转向列、横纵轴约定与 AlpaSim 的 gRPC 位姿应分别核对。第一轮验收需同时留教师计划和控制器实际执行轨迹，避免将跟踪误差记成教师决策错误。</li>
+        </ol>
+        <p class="sources"><a href="https://arxiv.org/html/2609.06055#A1.SS2">DriveZero 附录 A.2–A.3</a> · <a href="https://github.com/XiaomiAutoL3/DriveZero/blob/73f4cd3bdc2afe3ea042b3dd276b025cdc5d83f4/DriveRL/src/driverl/nuplan/feature_builder.py">公开特征构建器</a> · <a href="https://github.com/XiaomiAutoL3/DriveZero/blob/73f4cd3bdc2afe3ea042b3dd276b025cdc5d83f4/DriveRL/src/driverl/nuplan/tensor_rollout.py">动作展开代码</a></p>
+      </section>
+
+      <section id="precedents">
+        <h2>公开先例和候选教师</h2>
+        <p><strong>Pisco Sour 是最接近的 AlpaSim 先例。</strong>作者在轻量状态仿真里用 nuPlan 和 NuRec 的地图、框等数据训练 PPO 教师，再将 AlpaSim 中学生真实访问的状态送给教师，展开 2 秒轨迹做监督。主教师约 620 万参数。论文还接入从结构化状态工作的 CaRL 和公开 PufferDrive 3.0 权重。三种教师在同一 Val441 协议下的 AlpaSim 分数分别为 89.9、87.1 和 87.7。其展开使用其他车辆记录中的未来运动，作为 TRACE 的因果主对照时需替换成只看当前与历史的预测，或单列为可见未来的上界。论文把每个学生访问步纳入蒸馏，为关键步选取提供了自然的稠密对照。<span class="sources"> <a href="https://arxiv.org/html/2611.37909v1#S5.SS2">Pisco Sour 表 2</a> · <a href="https://danieldauner.github.io/pisco-sour/static/pdf/Dauner2026ARXIV_supplementary.pdf#page=2">共仿真与公开 PufferDrive 权重</a></span></p>
+        <p><strong>NavSafe-∞ 的直接先例是原生 PDM-Closed。</strong>官网 v0.2.0 协议有 280 场景、3 个种子，特权规则参考为 DS 88.09、成功率 82.86%，其中 Traffic Incidents 类能力分 56.67。平均分说明可用，复杂事件仍需逐类验证。查到 Argus+ 在两平台报告闭环结果，结构化 raster 教师的 RL 来自独立自博弈及日志仿真，公开结果并未直接证明在 NavSafe-∞ 内从零训练结构化教师的效果。<span class="sources"> <a href="https://navsafe-vail.github.io/">NavSafe 官方榜单</a> · <a href="https://valeoai.github.io/Argus/">Argus 训练与评测</a></span></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>候选</th><th>适合承担的角色</th><th>优先核对</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DriveRL</th><td>首选学习式特权教师。NavSafe 复用较近的 nuPlan 风格字段，AlpaSim 用专用输入适配。</td><td>同输入推理对拍、地图语义缺失、动态交通与追踪器下的关键步挽救率。</td></tr>
+              <tr><th scope="row">PDM-Closed</th><td>NavSafe 原生的规则教师和接管基线。AlpaSim 可复用其候选生成与打分思路，映射地图与交通状态。</td><td>目标车道封堵时是否能绕行，以及任何评分、刹车或预测分支是否读取日志未来。</td></tr>
+              <tr><th scope="row">PDM-Lite</th><td>CARLA 的规则教师。可复用 IDM、短窗预测、碰撞检测及路线偏移思路。</td><td>CARLA 专属地图、actor API 和场景触发需要重写，优先采用 NavSafe 已集成的 PDM-Closed 测基线。</td></tr>
+              <tr><th scope="row">PufferDrive 3.0 / CaRL</th><td>已有 AlpaSim 同协议先例的结构化学习式替补。PufferDrive 可先验证公开权重，CaRL 可自训 BEV 状态策略。</td><td>论文使用不同训练域及展轨设置，停车保守性、信号灯和跨场景回放需复核。</td></tr>
+              <tr><th scope="row">Alpamayo 2 Edge</th><td>团队已有 AlpaSim 集成的视觉 VLA 教师。可提供轨迹并在适用样本上提供 CoC。</td><td>摄像头与导航适配、同类感知错误和关键步上的真实优势。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sources"><a href="https://www.cvlibs.net/publications/Sima2024ECCV.pdf#page=34">PDM-Lite 算法</a> · <a href="https://github.com/autonomousvision/CaRL">CaRL</a> · <a href="https://github.com/NVlabs/alpasim/blob/main/docs/model_notes/ALPAMAYO2EDGE.md">AlpaSim 中的 Edge</a></p>
+      </section>
+
+      <section id="handoff">
+        <h2>关键步接管与验收</h2>
+        <p>首选同会话接管。在 AlpaSim 的同一个 Egodriver 会话路由学生或教师的 <code>DriveResponse</code>，或在 NavSafe 的评估器重规划回调中切换适配器。这样教师从学生实际走到的位置、速度和同一套周围交通接管。AlpaSim 的 <code>policy_start_us</code> 和 <code>RolloutSpec.ego_history</code> 可用于从学生姿态历史建立分支，协议只显式携带自车历史。反应式交通的内部状态和随机性要实测能否重现，也可用同初始种子重放完整前缀并核对接管帧。<span class="sources"> <a href="https://github.com/NVlabs/alpasim/blob/58d2559aa66eed40aca43cb463d866816766f341/src/grpc/alpasim_grpc/v0/runtime.proto#L20-L36">AlpaSim 分支字段</a></span></p>
+        <p>先用切入、前车急刹、行人横穿及障碍绕行检验。学生短时预计碰撞或压出可行驶区域，且教师在同状态的短时轨迹能规避时，把该帧及其前后有可见证据的窗口作为候选。保留触发原因、当步学生计划、教师计划、执行轨迹与结果。灯态未知、教师只预测到不可规避的碰撞或双方都错的片段仍可用于诊断，不能当作有效纠正样本。NVIDIA 的 CoC 自动标注可以帮助找行为切换，RoG-DAgger 的可解性判断能覆盖学生该刹车却没有动作变化的情况。<span class="sources"> <a href="https://github.com/NVlabs/alpamayo-coc-autolabeler">NVIDIA CoC 关键帧</a> · <a href="https://arxiv.org/abs/2608.24525">RoG-DAgger</a> · <a href="https://arxiv.org/abs/2603.14972">TakeVLA</a></span></p>
+        <p>判断教师能否用作标注，应先看同一批触发状态里它实际救回多少、引入多少新的失败，以及普通片段中是否出现误接管。验证稀疏监督的收益时，用同一教师、起始学生、场景与监督预算比较关键步、随机步、稠密逐步监督，并保留原设定的整段专家轨迹基线。最终分别看 NAVSIM navtest、navhard 和 HUGSIM。NavSafe 的公开 280 场景宜保留诊断或测试用途，自训和选参使用独立训练或开发场景。</p>
+      </section>
+
+      <section id="evidence">
+        <h2>证据与复核</h2>
+        <details open>
+          <summary>共享数据字段抽样</summary>
+          <p>只读检查了两份 NuRec 26.01 USDZ 和一份 NavSafe 场景的 Arrow schema。两份 NuRec 都有 <code>sequence_tracks.json</code> 和 <code>map.xodr</code>。第一份 OpenDRIVE 有 194 条道路和 116 个 <code>signal</code> 元素，第二份有 96 条道路和 23 个 <code>signal</code> 元素。第二份还包含 <code>clipgt/lane.parquet</code>、<code>traffic_light.parquet</code>、<code>wait_line.parquet</code>。其中灯具表的内容是类别、位置、尺寸和朝向，未提供时间戳及红绿灯状态。</p>
+          <p>NavSafe 的 <code>traffic_light_detections.arrow</code> 明确有 <code>timestamp_us</code>、<code>lane_id</code> 和 <code>status</code>，还抽查了 ego 动力学、带轨迹 ID 和速度的车辆框及地图文件。覆盖率按训练/验证场景另测。</p>
+          <ul>
+            <li>NuRec <code>000ea9db-962f-4d6d-8dcb-f1058fc32f09</code> · <code>003417eb-3de4-4294-bc99-3ea6aefbc663</code>，根目录 <code>/mnt/data/alpasim/datasets/NuRec-26.01/all-usdzs/</code>。</li>
+            <li>NavSafe <code>00185dab0ba153b9</code>，根目录 <code>/mnt/data/NavSafe/full_test/</code>。</li>
+          </ul>
+        </details>
+        <details open>
+          <summary>两份真实 NuRec 场景的向量观察生成</summary>
+          <p>在团队 CPU 环境中，用同一份原生观察构建函数对两场景各生成一个记录中间帧的 protobuf。两帧均得到车道线、道路边界和参与者历史，参与者未来位姿计数均为 0。这里抽检的是从记录资产生成的载荷，在线调度和学生状态接管尚待实跑。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>场景前缀</th><th class="center">地图源</th><th class="center">时间戳（µs）</th><th class="center">车道线</th><th class="center">道路边界</th><th class="center">参与者</th><th class="center">最长历史</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>000ea9db</code></th><td class="center">xodr</td><td class="center">1572971900157</td><td class="center">506</td><td class="center">188</td><td class="center">93</td><td class="center">16</td></tr>
+                <tr><th scope="row"><code>003417eb</code></th><td class="center">clipgt</td><td class="center">11997400076</td><td class="center">184</td><td class="center">139</td><td class="center">21</td><td class="center">16</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>复核时使用团队 <code>alpasim-common/bin/python</code>，按团队入口设置其 <code>torch/lib</code> 动态库路径，将临时目录设在调用者工作区内。对上列场景与时间戳调用同一原生观察构建器即可复核计数。</p>
+          <pre><code>from alpasim_runtime.vectorized_observation import vectorized_observation_from_usdz
+
+obs = vectorized_observation_from_usdz(usdz_path, timestamp_us=timestamp_us)
+print(len(obs.lane_lines), len(obs.road_boundaries), len(obs.obstacles))
+print(max(len(actor.trajectory.poses) for actor in obs.obstacles))
+assert all(pose.timestamp_us &lt;= obs.timestamp_us
+           for actor in obs.obstacles
+           for pose in actor.trajectory.poses)</code></pre>
+        </details>
+        <details>
+          <summary>核对版本与验收范围</summary>
+          <ul>
+            <li>团队 AlpaSim 0.197.0 / Runtime 3.1.0，提交 <code>58d2559aa66eed40aca43cb463d866816766f341</code>。</li>
+            <li>NavSafe 本地参考提交 <code>64f2a772c9b73bb3be3c7220b5bfadb3f8f3af9b</code>。公开 main 的 PDM 与评估器相关字段也已对照。</li>
+            <li>DriveZero 发布仓库提交 <code>73f4cd3bdc2afe3ea042b3dd276b025cdc5d83f4</code>。本轮读了权重清单、特征、部署规划器和动作展开源码。</li>
+            <li>后续上线前用同一帧的原始 DriveRL 特征和转接后的特征对拍，然后在同一控制器下同步校验短轨迹和真实执行。报告中的分数是公开结果，跨平台接管效果待验证。</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

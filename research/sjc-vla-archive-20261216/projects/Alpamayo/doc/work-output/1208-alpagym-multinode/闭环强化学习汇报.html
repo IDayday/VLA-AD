@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlpaSim × AlpaGym 闭环强化学习汇报</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { color-scheme: light; --ink: #1b2d32; --muted: #50666b; --accent: #115e59; --line: #d5e2df; --wash: #edf5f2; }
+  body { margin: 0; color: var(--ink); background: #f8faf8; font: 16px/1.72 "Noto Sans CJK SC", "PingFang SC", system-ui, sans-serif; }
+  main { max-width: 1230px; margin: auto; padding: 3rem clamp(1rem, 4vw, 3.3rem); display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; }
+  nav { position: sticky; top: 2rem; align-self: start; border-left: 2px solid var(--line); padding-left: 1rem; font-size: .93rem; }
+  nav a { display: block; margin: .35rem 0; }
+  a { color: var(--accent); text-underline-offset: .19em; }
+  h1, h2, h3 { line-height: 1.3; }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.025em; margin: 0 0 1rem; }
+  h2 { margin: 0 0 1rem; font-size: 1.55rem; }
+  h3 { margin: 1.55rem 0 .5rem; font-size: 1.13rem; }
+  section { padding-top: 1.6rem; margin-top: 2rem; border-top: 1px solid var(--line); }
+  section, h3 { scroll-margin-top: 1rem; }
+  p { margin: .55rem 0 .85rem; }
+  .lead { font-size: 1.08rem; max-width: 48rem; }
+  .flow { margin: 1rem 0; padding: .7rem 1rem; background: var(--wash); border-radius: .55rem; font-weight: 600; color: var(--accent); }
+  .notes { color: var(--muted); font-size: .93rem; }
+  .pending { color: #79511a; }
+  .sources { color: var(--muted); font-size: .85rem; }
+  .table-wrap { overflow-x: auto; margin: .8rem 0 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; background: white; font-variant-numeric: tabular-nums; }
+  th, td { padding: .58rem .7rem; text-align: center; border-bottom: 1px solid var(--line); }
+  th { background: var(--wash); font-weight: 650; }
+  td:first-child, th:first-child, .routes td:nth-child(2), .routes th:nth-child(2) { text-align: left; }
+  .metric th:nth-child(n+3), .metric td:nth-child(n+3) { white-space: nowrap; }
+  ul { padding-left: 1.35rem; }
+  li { margin: .32rem 0; }
+  details { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .7rem; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  @media (max-width: 760px) {
+    main { display: block; padding-top: 1.3rem; }
+    nav { position: static; display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-bottom: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="目录">
+    <a href="#why">一、为什么要重建</a>
+    <a href="#what">二、打通了什么</a>
+    <a href="#speed">三、性能怎么样</a>
+    <a href="#sources">取数与复核</a>
+  </nav>
+  <article>
+    <header>
+      <h1>AlpaSim × AlpaGym 闭环强化学习汇报</h1>
+      <p class="lead">我们在团队版 AlpaSim 上打通了从模拟驾驶到模型更新的完整循环。2 Edge 的 VLM 和动作头都已完成单机和双机实跑。</p>
+      <p class="flow">相机出图 → 模型开车 → 给整趟驾驶打分 → 更新模型 → 用新权重再开</p>
+      <p class="notes">使用 NVIDIA 原始 Alpamayo 2 Edge 权重。Alpamayo 1.5-10B 也完成了双节点 VLM 闭环验收。下文的性能对照使用 2 Edge。</p>
+    </header>
+
+    <section id="why">
+      <h2>一、为什么要重建这套设施</h2>
+      <p><strong>旧版</strong>基于 AlpaSim <strong>0.89.0</strong>，该版本号对应 NVIDIA 2026 年 6 月 6 日公开同步的快照（UTC）。<strong>新版</strong>基于团队 AlpaSim <strong>0.197.0-ppu22</strong>，对应 NVIDIA 2026 年 11 月 19 日公开的 0.197.0 源码。两者的中间版本号相差 108。新版沿用上游 AlpaSim 和 AlpaGym 的公开实现，在团队 PPU 环境里接通了新版仿真、评分和训练。<span class="sources"><a href="https://github.com/NVlabs/alpasim/commit/196d21ab86593af121b055995d0185bb786d1f70">旧版对应的上游快照</a> · <a href="https://github.com/NVlabs/alpasim/commit/58d2559aa66eed40aca43cb463d866816766f341">新版上游快照</a></span></p>
+
+      <h3>1. 新版可以指定起点和随机种子</h3>
+      <p>旧版训练入口按场景 ID 选片段。新版还可以指定<strong>模型接管时刻和随机种子</strong>。同一个路口可以在进路口前接管，也可以进入路口后再接管，给模型不同的驾驶练习。固定种子便于复跑。</p>
+      <p>本次样本的片段中位时长是 20 秒。按当前短程设置，每隔 0.1 秒选一点，一个 20 秒片段约有 <strong>175 个候选起点</strong>。接管后开得越久，可选起点越少。</p>
+
+      <h3>2. 二者评价协议不同</h3>
+      <p>旧版在发生<strong>有责任的碰撞</strong>或<strong>驶出可行驶区域</strong>时把场景分记为零。其余按行驶进度给分。新版增加一项，<strong>横向偏离参考路线达到 4 米</strong>也记零分。</p>
+      <p>比如导航和参考路线都要求右转，模型却左转。即使车一直在路上、也没有碰撞，旧版仍可能给进度分。新版在车横向偏离参考路线达到 4 米时记零分。</p>
+
+      <h3>3. 二者训练奖励不同</h3>
+      <p>旧版训练只按轨迹偏差扣分。新版采用 NVIDIA 的 <code>progress_safety</code> 示例配方，把下表四项相加作为整趟奖励。<span class="sources"><a href="https://developer.nvidia.com/blog/how-to-post-train-autonomous-vehicle-models-in-closed-loop-with-nvidia-alpamayo/">NVIDIA 闭环训练指南</a></span></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">奖罚项</th><th scope="col">旧版</th><th scope="col">新版</th></tr></thead>
+        <tbody>
+          <tr><td>沿参考路线前进</td><td>—</td><td>进度 × 1，走完参考路线得 1 分</td></tr>
+          <tr><td>发生任何碰撞</td><td>—</td><td>整趟扣 10 分</td></tr>
+          <tr><td>驶出可行驶区域</td><td>—</td><td>整趟扣 5 分</td></tr>
+          <tr><td>偏离真实驾驶轨迹</td><td>每米扣 0.01 分</td><td>每米扣 0.01 分</td></tr>
+        </tbody>
+      </table></div>
+      <p class="notes">轨迹偏差按平面位置的均方根误差计算。训练配方重点惩罚碰撞和出界。横向出走廊用于场景评分。</p>
+    </section>
+
+    <section id="what">
+      <h2>二、打通了什么</h2>
+
+      <h3>0. 同一套闭环可分别训练 VLM 和动作头</h3>
+      <p>两种训练都让同一起点的几趟驾驶相互比较，根据整趟的得分调整模型。得分高的那趟，模型以后更倾向于作出类似的选择。这也是更新后的模型要再回到仿真开车的原因。</p>
+      <ul>
+        <li><strong>训练整个 VLM，冻结动作头。</strong> VLM 生成离散轨迹 token，可以理解为用一组编号描述将来怎么开。把这些编号解码成轨迹交给仿真。训练时重算这趟实际抽中的 token 的概率，用驾驶奖励调整 VLM。这个做法沿用了 NVIDIA 1.x 公开 RL 配方的离散动作思路。</li>
+        <li><strong>训练整个连续动作头，冻结 VLM。</strong> 动作头直接生成连续轨迹。训练时重放当时真正选中的随机动作生成步骤，用奖励调整这些步骤的概率，梯度更新动作头。两种训练的梯度都留在模型内部。NVIDIA 公开的 1.x 配方明确以 RL 更新 VLM，并另有动作专家的监督训练阶段。本项目还在 2 Edge 上验收了连续动作头的闭环强化学习。<span class="sources"><a href="https://github.com/NVlabs/alpamayo-recipes/tree/main/recipes/alpamayo1_x_rl">NVIDIA 1.x RL 配方</a> · <a href="https://github.com/NVlabs/alpamayo-recipes/tree/main/recipes/alpamayo1_5_sft">1.5 动作专家监督训练配方</a></span></li>
+      </ul>
+
+      <h3>1. 场景起点、每组趟数、更新频率都能单独设</h3>
+      <p>一个组合由<strong>一个场景和一个接管起点</strong>组成。默认同一个组合用不同种子开两趟，可改成三趟、四趟或更多。场景清单、每组合趟数、收多少组合更新一次可以分别指定。比如清单里有 64 个组合，每组两趟，总共开 128 趟。可以收齐了更新一次，也可以每收 16 个组合更新一次。</p>
+
+      <h3>2. 可以适配任意节点数量</h3>
+      <p>同一训练任务可通过统一作业的节点配置启动，也可让两份独立作业加入同一次训练。实际用两台独立 DLC 节点验证，两台各自开车、读取本机回放，共同更新同一个模型，并确认下一轮用的是同一版新权重。也在这两台机器验证了按统一作业格式读取节点配置的启动路径。节点增加后，同一轮还是要等最后一组跑完。组合太少时，有些卡在本轮分不到活。更多节点上只做了分配检查，实机性能验证覆盖一台和两台。<span class="sources"><a href="../../../1208-alpagym-multinode/evidence/verified-training.json">双机训练验收</a></span></p>
+
+      <h3>3. 同起点资产复用</h3>
+      <ul>
+        <li><strong>共用渲染进程。</strong> 从同一个起点出发的几辆模拟车共用场景和渲染服务。各辆车仍各自开、各自请求画面。场景只需常驻一份，主要收益是少占显存，从而容纳更多并发。</li>
+        <li><strong>复用画面缓存。</strong> 同一时刻、同一相机、车和周围交通状态都一致时，直接拿已经画好的图。车开始走出不同轨迹，就按各自的状态重新画。这个优化减少重复出图，收益取决于实际命中次数。</li>
+      </ul>
+
+      <p data-measurement="cpu-scoring"><strong>评分和开车并行。</strong> 单趟闭环结束后，独立 CPU 进程读取实际回放和评测指标，其他车辆可以继续开。训练仍等本轮全部回合的奖励齐备。四卡对照使用 8 个 CPU 评分进程，预热后有 91/96 趟在最后一辆车开完前已经打好分，比全部开完再评分的组合吞吐高 3.7%。<span class="sources"><a href="report.html#cpu-scoring">评分方式与进程数的实测</a></span></p>
+
+      <h3>4. 渲染器可以沿两条路径接入</h3>
+      <p data-measurement="l3"><strong>NuRec 和 L3 都已通过 2 Edge 六相机闭环。</strong> L3 使用 Tang 的真实重建场景和固定 T3 标定，每路 576×320。双节点上分别完成整个 VLM 和整个动作专家的训练，合计 24 趟、72 次有效驾驶决策。两台都贡献回放、共同更新，并用同一版新权重继续开车。<span class="sources"><a href="report.html#l3">L3 四项实测和验收记录</a></span></p>
+    </section>
+
+    <section id="speed">
+      <h2>三、性能怎么样</h2>
+      <p><strong>主对照用 64 个场景起点，每个起点开两趟，收齐 128 趟更新一次。</strong> 分工筛选用 32 个组合，单机每卡起点数对照用 192 个组合、384 趟，全部采完后更新一次。吞吐包含开车、打分、模型更新和新权重交接。指标均取预热后，显存峰值取所有卡中最高的单卡采样值。</p>
+
+      <h3>1. 单机原始基线与优化结果</h3>
+      <p>基线是 16 卡一起开车、一起训练，每卡两辆车从同一起点同时出发，各有自己的驾驶和渲染进程。两套渲染服务各画各的，也各自保存场景。优化后的 <strong>2+2</strong> 表示每卡同时跑两个起点，每个起点各开两趟。组内共用场景和同样的画面。最终配方按相同 64 起点的闭环吞吐选定。</p>
+      <div class="table-wrap"><table class="metric">
+        <thead><tr><th scope="col">单机配置</th><th scope="col">更新范围</th><th scope="col">组合/小时</th><th scope="col">平均算力使用率</th><th scope="col">平均显存 GiB/卡</th><th scope="col">峰值显存 GiB/卡</th></tr></thead>
+        <tbody>
+          <tr><td>原始 32 路，独立渲染</td><td>VLM</td><td>1,451</td><td>39.21%</td><td>65.95</td><td>74.64</td></tr>
+          <tr><td>最终配方（共享场景和画面，每卡 2+2）<br>原分工的 1.79 倍</td><td>VLM</td><td>2,593</td><td>60.19%</td><td>77.04</td><td>83.46</td></tr>
+          <tr><td>原始 32 路，独立渲染</td><td>动作头</td><td>2,032</td><td>20.23%</td><td>35.49</td><td>38.57</td></tr>
+          <tr><td>最终配方（共享场景和画面，每卡 2+2）<br>原分工的 2.18 倍</td><td>动作头</td><td>4,434</td><td>32.95%</td><td>46.02</td><td>46.82</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>2. 四种分工怎么比</h3>
+      <p>先在单机上用同一批 <strong>32 个场景起点</strong>筛选，每个起点两趟。各路线取在这批输入下最快的已完成配置，比较相同的两次热态更新。四路均完成了同一批起点和种子的对照。</p>
+      <h4 id="roles-vlm">VLM</h4>
+      <div class="table-wrap"><table class="routes" aria-labelledby="roles-vlm">
+        <thead><tr><th scope="col">路线</th><th scope="col">代表分工</th><th scope="col">组合/小时</th><th scope="col">平均算力使用率</th><th scope="col">平均显存 GiB/卡</th><th scope="col">峰值显存 GiB/卡</th></tr></thead>
+        <tbody>
+          <tr><td>采训分卡</td><td>12 卡渲染并开车，4 卡只训练</td><td>1,152</td><td>26.42%</td><td>35.87</td><td>45.75</td></tr>
+          <tr><td>三者分卡</td><td>3 卡渲染、11 卡开车、2 卡训练</td><td>800</td><td>17.88%</td><td>29.47</td><td>52.87</td></tr>
+          <tr><td>全卡采样，部分卡训练</td><td>16 卡开车，其中 4 卡训练</td><td>1,465</td><td>31.23%</td><td>42.62</td><td>77.06</td></tr>
+          <tr><td>全卡采样，全卡训练</td><td>16 卡先开车，再一起训练</td><td>2,029</td><td>62.88%</td><td>72.30</td><td>80.35</td></tr>
+        </tbody>
+      </table></div>
+      <h4 id="roles-expert">动作头</h4>
+      <div class="table-wrap"><table class="routes" aria-labelledby="roles-expert">
+        <thead><tr><th scope="col">路线</th><th scope="col">代表分工</th><th scope="col">组合/小时</th><th scope="col">平均算力使用率</th><th scope="col">平均显存 GiB/卡</th><th scope="col">峰值显存 GiB/卡</th></tr></thead>
+        <tbody>
+          <tr><td>采训分卡</td><td>12 卡渲染并开车，4 卡只训练</td><td>2,151</td><td>17.00%</td><td>26.98</td><td>33.64</td></tr>
+          <tr><td>三者分卡</td><td>3 卡渲染、11 卡开车、2 卡训练</td><td>1,535</td><td>11.27%</td><td>23.93</td><td>33.86</td></tr>
+          <tr><td>全卡采样，部分卡训练</td><td>16 卡开车，其中 4 卡训练</td><td>2,984</td><td>19.01%</td><td>33.92</td><td>42.81</td></tr>
+          <tr><td>全卡采样，全卡训练</td><td>16 卡先开车，再一起训练</td><td>4,716</td><td>26.08%</td><td>42.58</td><td>44.32</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3. 从一台加到两台有多快</h3>
+      <p>单节点和双节点分别选出各自最快的配置。统一使用相同的 64 个场景起点和随机种子，每个起点开两趟，收齐后更新一次。多节点以双节点为代表。</p>
+      <h4 id="node-scaling-expert">动作头</h4>
+      <div class="table-wrap"><table class="metric" aria-labelledby="node-scaling-expert">
+        <thead><tr><th scope="col">节点</th><th scope="col">最终配置</th><th scope="col">组合/小时</th><th scope="col">平均算力使用率</th><th scope="col">平均显存 GiB/卡</th><th scope="col">峰值显存 GiB/卡</th></tr></thead>
+        <tbody>
+          <tr><td>单节点 16 卡</td><td>每机 16 卡采样、16 卡训练，每卡 2 个起点</td><td>4,434</td><td>32.95%</td><td>46.02</td><td>46.82</td></tr>
+          <tr><td>双节点 32 卡</td><td>每机 16 卡采样、16 卡训练，每卡 2 个起点（单机的 1.92 倍）</td><td>8,507</td><td>27.00%</td><td>42.32</td><td>44.56</td></tr>
+        </tbody>
+      </table></div>
+      <h4 id="node-scaling-vlm">VLM</h4>
+      <div class="table-wrap"><table class="metric" aria-labelledby="node-scaling-vlm">
+        <thead><tr><th scope="col">节点</th><th scope="col">最终配置</th><th scope="col">组合/小时</th><th scope="col">平均算力使用率</th><th scope="col">平均显存 GiB/卡</th><th scope="col">峰值显存 GiB/卡</th></tr></thead>
+        <tbody>
+          <tr><td>单节点 16 卡</td><td>每机 16 卡采样、16 卡训练，每卡 2 个起点</td><td>2,593</td><td>60.19%</td><td>77.04</td><td>83.46</td></tr>
+          <tr><td>双节点 32 卡</td><td>每机 16 卡采样、16 卡训练，每卡 2 个起点（单机的 1.62 倍）</td><td>4,190</td><td>56.77%</td><td>71.48</td><td>77.25</td></tr>
+        </tbody>
+      </table></div>
+      <p>前期固定每卡 2+2 的对照中，两台分摊开车，采样部分实测超过两倍速，整条闭环的提速较小。开完后还要等最后的回合交齐，训练时两台要同步梯度，更新完还要让驾驶进程加载同一份权重。整个 VLM 的权重较大，权重交接的开销更明显。由各台已同步的训练副本直接把权重交给本机驾驶进程，双机 VLM 吞吐比从共享盘交接提高约 <strong>13%</strong>。更多物理节点尚待实测。</p>
+
+      <h3 id="single-start">4. 同一个起点最多能同时开几趟</h3>
+      <p>在 DLC 上用一张卡同时负责驾驶和训练，训练模型和优化器全程常驻显卡。开启共享渲染进程和画面缓存后，同一场景、同一起点的稳定并发上限已实测。每趟使用不同种子，通过档位都连续跑完三轮训练。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">更新范围</th><th scope="col">同一起点最多同时开的趟数</th><th scope="col">再加一趟</th></tr></thead>
+        <tbody>
+          <tr><td>动作头</td><td><strong>12 趟</strong></td><td>13 趟，训练时显存不足</td></tr>
+          <tr><td>VLM</td><td><strong>4 趟</strong></td><td>5 趟，训练时显存不足</td></tr>
+        </tbody>
+      </table></div>
+      <p class="notes">上表用单卡同时承担采样和完整训练来测容量。另在固定 64 个组合、每个起点两趟的 16 卡对照中，常驻比采样期间移到主存的吞吐高约 4%–5%。<span class="sources"><a href="../../../1208-alpagym-multinode/evidence/confirmed-bounds/expert-combined-single.json">动作头上限回执</a> · <a href="../../../1208-alpagym-multinode/evidence/confirmed-bounds/vlm-combined-single.json">VLM 上限回执</a> · <a href="../../../1208-alpagym-multinode/evidence/fixed-work-comparisons.json">常驻与搬运对照</a></span></p>
+
+      <h3 id="single-node-concurrency">5. 单机每卡同时开几个起点</h3>
+      <p>在同一台 16 卡机器上，用同一份 <strong>192 个场景起点</strong>的清单，每个起点开两趟，共 384 趟。对照每卡同时开 2、3、4 个起点。所有批次用同一版模型，384 趟全部采完并评分后只更新一次。</p>
+      <div class="table-wrap"><table class="metric">
+        <thead><tr><th scope="col">更新范围</th><th scope="col">每卡同时开的起点数</th><th scope="col">每批起点数</th><th scope="col">采样批数</th><th scope="col">组合/小时</th><th scope="col">平均算力使用率</th><th scope="col">平均显存 GiB/卡</th><th scope="col">峰值显存 GiB/卡</th></tr></thead>
+        <tbody>
+          <tr><td>VLM</td><td>2（单机选用）</td><td>32</td><td>6</td><td>2,354</td><td>53.87%</td><td>80.09</td><td>87.38</td></tr>
+          <tr><td>VLM</td><td>3</td><td>48</td><td>4</td><td>设备显存不足</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>VLM</td><td>4</td><td>64</td><td>3</td><td>设备显存不足</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>动作头</td><td>2（单机选用）</td><td>32</td><td>6</td><td>3,329</td><td>26.73%</td><td>48.30</td><td>50.74</td></tr>
+          <tr><td>动作头</td><td>3</td><td>48</td><td>4</td><td>2,847</td><td>24.33%</td><td>65.99</td><td>69.78</td></tr>
+          <tr><td>动作头</td><td>4</td><td>64</td><td>3</td><td>2,192</td><td>17.10%</td><td>83.02</td><td>86.25</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>动作头的主要瓶颈在训练。</strong> 同样用 1,152 次有效驾驶决策更新一次，每卡从 2 个起点加到 3 个，采样从 171 秒缩到 146 秒，训练却从 35 秒增到 96 秒。加到 4 个时，采样用 209 秒，训练用 104 秒，两段都变慢。以上为预热后三轮的平均值。<span class="sources"><a href="../../../1208-alpagym-multinode/evidence/balanced192-diagnosis.json">阶段耗时对照</a></span></p>
+      <p><strong>采样变慢主要体现在单趟普遍变慢。</strong> 每卡开 4 个起点时，单趟用时中位数从约 27 秒涨到 63 秒。完成 95% 的回合后，到最后一趟开完的等待，在 2、3、4 个起点三档分别约为 5、3、2 秒。整轮尾部等待随并发增加反而缩短。</p>
+      <p><strong>VLM 在更高并发下先遇到显存上限。</strong> 每卡 3 个和 4 个起点两档都在训练阶段因显存不足退出。<span class="sources"><a href="../../../1208-alpagym-multinode/evidence/balanced192-failures.json">VLM 显存记录</a></span></p>
+      <p data-measurement="balanced192">192 起点的默认配方中，VLM选每卡 2 个起点，动作头选每卡 2 个起点。<span class="sources"><a href="report.html">完整四项指标和显存失败记录</a></span></p>
+      <div data-measurement="grpo-k34"><h3 id="grpo-k34">每起点三趟、四趟的整机对照</h3><p>固定 192 个场景起点，每轮处理完整清单并更新一次。各档都在原对照节点运行，统计预热后的三个完整轮次。同一趟数的配方使用相同种子，起点开两、三、四趟分别产生 384、576、768 条回合。每卡排法 3+3 表示同时开两个起点，各开三趟，4+4 同理。</p><div class="table-wrap"><table><thead><tr><th>更新范围</th><th>每卡排法</th><th>单机分工</th><th>每起点趟数</th><th>每轮回合</th><th>组合/小时</th><th>平均算力使用率 %</th><th>平均显存 GiB/卡</th><th>显存峰值 GiB/卡</th></tr></thead><tbody><tr><td>整个动作专家</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-expert-g2/result.json">2+2</a></td><td>16 卡采训共用</td><td>2</td><td>384</td><td>3,329</td><td>26.73</td><td>48.30</td><td>50.74</td></tr><tr><td>整个动作专家</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k3-expert-g1-joint/throughput-status.json">3</a></td><td>16 卡采训共用</td><td>3</td><td>576</td><td>1,739</td><td>22.00</td><td>36.91</td><td>38.98</td></tr><tr><td>整个动作专家</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k3-expert-g2-joint/throughput-status.json">3+3</a></td><td>16 卡采训共用</td><td>3</td><td>576</td><td>1,813</td><td>21.60</td><td>60.83</td><td>63.23</td></tr><tr><td>整个动作专家</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k4-expert-g1-joint/throughput-status.json">4</a></td><td>16 卡采训共用</td><td>4</td><td>768</td><td>1,311</td><td>20.69</td><td>43.03</td><td>45.17</td></tr><tr><td>整个动作专家</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k4-expert-g2-joint/throughput-status.json">4+4</a></td><td>16 卡采训共用</td><td>4</td><td>768</td><td>1,209</td><td>17.21</td><td>73.15</td><td>75.21</td></tr><tr><td>整个 VLM</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-vlm-g2/result.json">2+2</a></td><td>16 卡采训共用</td><td>2</td><td>384</td><td>2,354</td><td>53.87</td><td>80.09</td><td>87.38</td></tr><tr><td>整个 VLM</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k3-vlm-g1-joint/throughput-status.json">3</a></td><td>16 卡采训共用</td><td>3</td><td>576</td><td>1,416</td><td>48.18</td><td>67.98</td><td>74.42</td></tr><tr><td>整个 VLM</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k3-vlm-g2-joint/throughput-status.json">3+3</a></td><td>16 卡采训共用</td><td>3</td><td>576</td><td>1,880</td><td>61.04</td><td>91.80</td><td>95.30</td></tr><tr><td>整个 VLM</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k4-vlm-g1-joint/throughput-status.json">4</a></td><td>16 卡采训共用</td><td>4</td><td>768</td><td>1,242</td><td>53.68</td><td>74.85</td><td>81.04</td></tr><tr><td>整个 VLM</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k4-vlm-g2-joint/throughput-status.json">4+4</a></td><td>16 卡采训共用</td><td>4</td><td>768</td><td>训练显存不足</td><td>—</td><td>—</td><td>—</td></tr><tr><td>整个 VLM</td><td><a href="../../../1208-alpagym-multinode/evidence/balanced192-k4-vlm-g2-split/throughput-status.json">4+4</a></td><td>8 卡采样、8 卡训练</td><td>4</td><td>768</td><td>947</td><td>38.09</td><td>54.39</td><td>68.95</td></tr></tbody></table></div><p>整个动作专家每起点 3 趟时，3+3 的吞吐为每卡一个起点的 1.04 倍。整个 VLM每起点 3 趟时，3+3 的吞吐为每卡一个起点的 1.33 倍。</p><p><a href="../../../1208-alpagym-multinode/evidence/balanced192-k34-throughput.json">配对验收、实际并发和失败阶段</a></p></div><!-- grpo-k34 -->
+    </section>
+
+    <details id="sources">
+      <summary>取数与复核</summary>
+      <ul>
+        <li>旧版的版本、接口和验收以实际使用的本地 AlpaSim 及已解析的 AlpaGym 配置为准。上游公开同步跳过部分中间版本号，108 是版本号差。6 月快照标题按 6 月 5 日命名，GitHub 提交时间在 UTC 已进入 6 月 6 日。<span class="sources"><a href="/mnt/data_and_weight/WM_Group/tang-workspace/alpagym/ppu/runs/renderer-smoke/20261112T080739Z-440024ea2c5c4cc2a1ad2512a48ddf9c/resolved_config.yaml">旧版训练配置</a> · <a href="../../../1208-alpagym-multinode/evidence/team-runtime.json">新版版本记录</a></span></li>
+        <li>场景时长读取 63 份 NuRec USDZ 的时间范围。20 秒示例按 25×0.1 秒仿真、2.2 秒真值预热和 0.03 秒相机曝光推算。起点按 0.1 秒取整，并预留接管后的仿真窗口。每个场景是否能用某个候选起点仍取决于实际采样边界。<span class="sources"><a href="../../../1208-alpagym-multinode/scenes.json">64 起点清单</a> · <a href="../../../1208-alpagym-multinode/evidence/dsw-smoke.json">同场景两个起点验收</a></span></li>
+        <li>旧、新版场景分均按进度给分。新版将横向参考走廊纳入硬失败。旧版短程训练验收关闭了场景评测，因此右转例子来自两版评分代码的规则对照。<span class="sources"><a href="/mnt/data_and_weight/WM_Group/tang-workspace/alpasim/src/eval/src/eval/aggregation/scene_score.py">旧版场景分</a> · <a href="/mnt/data/alpasim/0.197.0-ppu22/public/alpasim/src/eval/src/eval/aggregation/scene_score.py">新版场景分</a> · <a href="/mnt/data/alpasim/0.197.0-ppu22/alpagym/upstream/progress_safety.yaml">新版训练奖励</a></span></li>
+        <li>短程闭环每趟实测三次有效驾驶决策。64 组合对照在预热后统计三次完整更新。算力和平均显存按卡及观测时长加权，峰值为任一卡在窗口中的最大采样值。四种分工表固定取匹配的两次更新。数据用于比较设施效率。<span class="sources"><a href="../../../1208-alpagym-multinode/evidence/fixed-work-comparisons.json">同输入、种子和更新量对照</a> · <a href="../../../1208-alpagym-multinode/evidence/verified-training.json">各节点决策覆盖及权重回执</a> · <a href="report.html">详细实验报告</a></span></li>
+      </ul>
+    </details>
+  </article>
+</main>
+</body>
+</html>

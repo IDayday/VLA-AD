@@ -1,0 +1,374 @@
+{
+  "status": "accepted",
+  "seed_bootstrap": 20261202,
+  "replicates": 4000,
+  "interval": "95% paired percentile bootstrap that resamples whole acquisition recordings and keeps every observation in sampled recordings.",
+  "scores": {
+    "qwen-navtest-v1": {
+      "n": 12146,
+      "raw_observations_per_arm": 12146,
+      "recordings": 44,
+      "units": "PDMS points",
+      "paired": {
+        "anchored": {
+          "mean": 90.3926188711816,
+          "lo": 89.12369759636992,
+          "hi": 91.74227684097346
+        },
+        "free_rl": {
+          "mean": 90.47091145624405,
+          "lo": 89.20409120413987,
+          "hi": 91.81389194299014
+        },
+        "free_clock": {
+          "mean": 90.4491798140797,
+          "lo": 89.16469358587233,
+          "hi": 91.81309599393371
+        },
+        "anchored_minus_free_rl": {
+          "mean": -0.07829258506247441,
+          "lo": -0.1591822740571266,
+          "hi": 0.003363317339326923
+        },
+        "anchored_minus_free_clock": {
+          "mean": -0.05656094289810422,
+          "lo": -0.1371032564628294,
+          "hi": 0.020673995053916455
+        }
+      },
+      "sources": {
+        "anchored": {
+          "file": "results/projection/clock-v1-test/anchored.csv.gz",
+          "file_sha256": "e7b7afc5c0338353fcae72721c750dc63883b55bef07deddb99aa3e94429f266",
+          "protocol_sha256": "61a2c5660a3790585fef4f8c0bc590eca7ee2685c14edd0c5c0fec2afc6619f5",
+          "official_value": 90.39261887118158
+        },
+        "free_rl": {
+          "file": "results/projection/projection-v1-test/free_rl.csv.gz",
+          "file_sha256": "45c383ed295825092a77e9c5f6690798c8cfac475cafbc1b7c51a3ed4fa361aa",
+          "protocol_sha256": "9324e15070d18f08e825922718c7e8dcb24279fe408e1232a53f06ab0be80a4e",
+          "official_value": 90.47091145624407
+        },
+        "free_clock": {
+          "file": "results/projection/clock-v1-test/free_clock.csv.gz",
+          "file_sha256": "a4dcf25518114b10b9dc3b9c0147eadf6c3c5ec66d5640230aca1e3f04d2ad8f",
+          "protocol_sha256": "61a2c5660a3790585fef4f8c0bc590eca7ee2685c14edd0c5c0fec2afc6619f5",
+          "official_value": 90.44917981407968
+        }
+      }
+    },
+    "qwen-navtest-v2": {
+      "n": 12146,
+      "raw_observations_per_arm": 12146,
+      "recordings": 44,
+      "units": "ePDMS points",
+      "paired": {
+        "anchored": {
+          "mean": 89.96817058896426,
+          "lo": 88.81182515325835,
+          "hi": 91.23515941515721
+        },
+        "free_rl": {
+          "mean": 89.93843949226046,
+          "lo": 88.76505315094697,
+          "hi": 91.22845938320783
+        },
+        "free_clock": {
+          "mean": 89.90563889823711,
+          "lo": 88.75243448750719,
+          "hi": 91.16992468009744
+        },
+        "anchored_minus_free_rl": {
+          "mean": 0.02973109670381806,
+          "lo": -0.0955162367275074,
+          "hi": 0.1570559028431591
+        },
+        "anchored_minus_free_clock": {
+          "mean": 0.06253169072714503,
+          "lo": -0.04142944147175835,
+          "hi": 0.17167838054210902
+        }
+      },
+      "sources": {
+        "anchored": {
+          "file": "results/projection/clock-v2-test/anchored.csv.gz",
+          "file_sha256": "de089db2ff9c8a01c1c95adba5526f5cfffaa4ba3f761ac74d97388eca41b2b0",
+          "protocol_sha256": "452b542a7c8e3e7adf43115b519869457aa7e5553ef1c6a1ac3d3a4f1e9d1f23",
+          "official_value": 89.96817058896426
+        },
+        "free_rl": {
+          "file": "results/projection/projection-v2-test/free_rl.csv.gz",
+          "file_sha256": "13dbf736f8de06006f3bdb5513ea6433fe7553351759d724941c160cae90d0c6",
+          "protocol_sha256": "29deb5d5a7dcf6d95b83eda8282e902e22f2ceb87db16acd6dd3c51724c9c219",
+          "official_value": 89.93843949226044
+        },
+        "free_clock": {
+          "file": "results/projection/clock-v2-test/free_clock.csv.gz",
+          "file_sha256": "4612d93f13042344d972aed79ba17e88de7250cf30ab1bd8d25f194b584c16f7",
+          "protocol_sha256": "452b542a7c8e3e7adf43115b519869457aa7e5553ef1c6a1ac3d3a4f1e9d1f23",
+          "official_value": 89.90563889823711
+        }
+      }
+    },
+    "recog-raw-navtest-v1": {
+      "n": 12146,
+      "raw_observations_per_arm": 12146,
+      "recordings": 44,
+      "units": "PDMS points",
+      "paired": {
+        "anchored": {
+          "mean": 90.14366744141861,
+          "lo": 88.75175169433118,
+          "hi": 91.66887782430186
+        },
+        "free_rl": {
+          "mean": 90.24748062197025,
+          "lo": 88.93540352365305,
+          "hi": 91.71765000457643
+        },
+        "free_clock": {
+          "mean": 90.32743746371054,
+          "lo": 89.00656996000805,
+          "hi": 91.80008840859486
+        },
+        "anchored_minus_free_rl": {
+          "mean": -0.10381318055165092,
+          "lo": -0.23458558304917632,
+          "hi": 0.036261483187703454
+        },
+        "anchored_minus_free_clock": {
+          "mean": -0.1837700222919105,
+          "lo": -0.2993832190898406,
+          "hi": -0.046207309851803546
+        }
+      },
+      "sources": {
+        "anchored": {
+          "file": "results/public_recog/dlc-raw-score-v1/anchored.csv.gz",
+          "file_sha256": "09d130372f14c3c88f55f6608fad7e13e521a65edc59182c29e91ec8ad942e01",
+          "protocol_sha256": "b7e844a3a4d117b176747a9ed99546227deb60cf99369c9c2c8a649d522901af",
+          "official_value": 90.14366744141861
+        },
+        "free_rl": {
+          "file": "results/public_recog/dlc-raw-score-v1/free_rl.csv.gz",
+          "file_sha256": "84abb455e027d78e9c8db61dc3b8ce4353fe7b77c78822b32f59fba8124533ea",
+          "protocol_sha256": "b7e844a3a4d117b176747a9ed99546227deb60cf99369c9c2c8a649d522901af",
+          "official_value": 90.24748062197027
+        },
+        "free_clock": {
+          "file": "results/public_recog/dlc-raw-score-v1/free_clock.csv.gz",
+          "file_sha256": "e08320fa76acf082851bb348823c3e80e79cb8d6c9eeb795661246a9e2a766df",
+          "protocol_sha256": "b7e844a3a4d117b176747a9ed99546227deb60cf99369c9c2c8a649d522901af",
+          "official_value": 90.32743746371051
+        }
+      }
+    },
+    "recog-raw-navtest-v2": {
+      "n": 12146,
+      "raw_observations_per_arm": 12146,
+      "recordings": 44,
+      "units": "ePDMS points",
+      "paired": {
+        "anchored": {
+          "mean": 86.3329075991018,
+          "lo": 84.72968473460202,
+          "hi": 88.20472327096077
+        },
+        "free_rl": {
+          "mean": 87.55017191469776,
+          "lo": 86.00292814191944,
+          "hi": 89.32337309542484
+        },
+        "free_clock": {
+          "mean": 86.37732471914444,
+          "lo": 84.91538471311647,
+          "hi": 88.00219489512891
+        },
+        "anchored_minus_free_rl": {
+          "mean": -1.2172643155959584,
+          "lo": -1.4931393380280698,
+          "hi": -0.9199675546332359
+        },
+        "anchored_minus_free_clock": {
+          "mean": -0.044417120042660914,
+          "lo": -0.4300507126454801,
+          "hi": 0.33444403314601256
+        }
+      },
+      "sources": {
+        "anchored": {
+          "file": "results/public_recog/dlc-raw-score-v2/anchored.csv.gz",
+          "file_sha256": "8996c5492a1c7e42307a4f28a904147c884a07dbd0b71436ad01470a2953d3ac",
+          "protocol_sha256": "f14b527c6306495c684785febd2931028f82ffeb522dc1881a1d70e416f06531",
+          "official_value": 86.33290759910179
+        },
+        "free_rl": {
+          "file": "results/public_recog/dlc-raw-score-v2/free_rl.csv.gz",
+          "file_sha256": "9443d926b473328a55a6360622e09ac7140bfbf5ef11e5c5935c98c8bc5fd088",
+          "protocol_sha256": "f14b527c6306495c684785febd2931028f82ffeb522dc1881a1d70e416f06531",
+          "official_value": 87.55017191469776
+        },
+        "free_clock": {
+          "file": "results/public_recog/dlc-raw-score-v2/free_clock.csv.gz",
+          "file_sha256": "d39c0a7ba917f17b0c4b3d25ad55ade4073872bead9299b39cb46f65b8d66489",
+          "protocol_sha256": "f14b527c6306495c684785febd2931028f82ffeb522dc1881a1d70e416f06531",
+          "official_value": 86.37732471914445
+        }
+      }
+    },
+    "qwen-navhard-v2": {
+      "n": 225,
+      "raw_observations_per_arm": 5912,
+      "recordings": 34,
+      "units": "ePDMS points",
+      "paired": {
+        "anchored": {
+          "mean": 33.02122542334326,
+          "lo": 29.700037868191092,
+          "hi": 36.14455162322277
+        },
+        "free_rl": {
+          "mean": 32.883225859064105,
+          "lo": 29.65179172821828,
+          "hi": 35.928600754096095
+        },
+        "free_clock": {
+          "mean": 33.17983732836933,
+          "lo": 29.991860378627447,
+          "hi": 36.21086373293156
+        },
+        "anchored_minus_free_rl": {
+          "mean": 0.13799956427915547,
+          "lo": -0.2988393151591262,
+          "hi": 0.5615785178868776
+        },
+        "anchored_minus_free_clock": {
+          "mean": -0.15861190502606742,
+          "lo": -0.7001925537070423,
+          "hi": 0.3272055597009887
+        }
+      },
+      "sources": {
+        "anchored": {
+          "file": "results/projection/clock-v2-navhard/anchored.csv.gz",
+          "file_sha256": "00d80d38bb762e90a90ad76d084c89fcc58d4493a54d62cb0e3f65554fafed8c",
+          "protocol_sha256": "cc4393e7e21ea1acbf72f56e89814bbfd4009c0b7777683b171218991df0bc53",
+          "official_value": 33.02122542334327
+        },
+        "free_rl": {
+          "file": "results/projection/projection-v2-navhard/free_rl.csv.gz",
+          "file_sha256": "c2e536eb4044a9bb12be76d238f10c9f4202840e65cc62c54497fc958ac943fe",
+          "protocol_sha256": "7c4b764d6c1005f9f046638a687d11a350d3fba9fa68742ebac9dea5a9957849",
+          "official_value": 32.883225859064105
+        },
+        "free_clock": {
+          "file": "results/projection/clock-v2-navhard/free_clock.csv.gz",
+          "file_sha256": "407f6f36c2782102d52b2338492c263e2edc73a474a3b8d3884b559614ccde33",
+          "protocol_sha256": "cc4393e7e21ea1acbf72f56e89814bbfd4009c0b7777683b171218991df0bc53",
+          "official_value": 33.179837328369324
+        }
+      },
+      "navhard_mapping_sha256": "cdffb92112c54b8b5da3849e58188065d5eed7947fe24164818df5a890a89257",
+      "weighting": "Official per-arm endpoint weights within each synthetic branch, multiplied by parent original score, average of the two branches. Bootstrap whole recordings of the 225 equally weighted group-level scores."
+    }
+  },
+  "turning_tracked_path": {
+    "qwen": {
+      "n": 1081,
+      "recordings": 41,
+      "units": "meters",
+      "estimand": "Median of paired per-observation differences in maximum normalized-arc separation to native RL.",
+      "individual_medians": {
+        "anchored": 0.060528352991046,
+        "free_rl": 0.1622465763093949,
+        "free_clock": 0.1559974212838521
+      },
+      "paired_medians": {
+        "anchored_minus_free_rl": {
+          "median": -0.0975600875303111,
+          "lo": -0.10343512294471455,
+          "hi": -0.0919146275547526
+        },
+        "anchored_minus_free_clock": {
+          "median": -0.0896339163588948,
+          "lo": -0.0996578998097162,
+          "hi": -0.08180712628472099
+        }
+      },
+      "sources": {
+        "file": "results/path-preservation/qwen-scenes.csv.gz",
+        "sha256": "dc0c747ec5728de2406441d38598ccfb13b31ea2ea51a90b2251e6c7234ee599"
+      }
+    },
+    "recog-raw": {
+      "n": 1089,
+      "recordings": 41,
+      "units": "meters",
+      "estimand": "Median of paired per-observation differences in maximum normalized-arc separation to native RL.",
+      "individual_medians": {
+        "anchored": 0.3792496403300487,
+        "free_rl": 0.1320429789229854,
+        "free_clock": 0.0757098733878399
+      },
+      "paired_medians": {
+        "anchored_minus_free_rl": {
+          "median": 0.24796304505586841,
+          "lo": 0.19251387731236955,
+          "hi": 0.31354966769459297
+        },
+        "anchored_minus_free_clock": {
+          "median": 0.3096734284656762,
+          "lo": 0.2535655237372752,
+          "hi": 0.37688998165192167
+        }
+      },
+      "sources": {
+        "file": "results/path-preservation/recog-raw-scenes.csv.gz",
+        "sha256": "8ce4d45a95ca037596960d0a921ec7f1ba2e4248ef040470b85f426dc0cada78"
+      }
+    }
+  },
+  "sources_sha256": {
+    "src/paired_choices.py": "d477323a04dc96266a5c388c80f0d2cfaa4e878db2e920d8bd46538d886163d2"
+  },
+  "recog_raw_tracker_jerk": {
+    "n": 12146,
+    "recordings": 44,
+    "units": "m/s^3",
+    "estimand": "Mean across observations of per-observation P95 absolute finite-difference longitudinal acceleration at 10 Hz; omit shared initial state before differencing.",
+    "paired": {
+      "anchored": {
+        "mean": 0.9195767158467241,
+        "lo": 0.884065222394591,
+        "hi": 0.9605327740761115
+      },
+      "bb": {
+        "mean": 1.7939068572629775,
+        "lo": 1.6903781953636152,
+        "hi": 1.8989039187801708
+      },
+      "free_clock": {
+        "mean": 0.9257550659252611,
+        "lo": 0.8703333264825992,
+        "hi": 0.9850365157586224
+      },
+      "free_rl": {
+        "mean": 0.7717989306216906,
+        "lo": 0.7440242395926335,
+        "hi": 0.8021710301935773
+      },
+      "anchored_minus_free_rl": {
+        "mean": 0.14777778522503351,
+        "lo": 0.12315168429759847,
+        "hi": 0.17117345838733733
+      },
+      "anchored_minus_free_clock": {
+        "mean": -0.00617835007853712,
+        "lo": -0.041337079671947705,
+        "hi": 0.028253647193400074
+      }
+    },
+    "raw_shards_validated": 507,
+    "source_protocol_sha256": "f14b527c6306495c684785febd2931028f82ffeb522dc1881a1d70e416f06531"
+  }
+}

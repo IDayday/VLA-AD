@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "wm1211-batch1-vace-camera-edits",
+  "group": "wm1211-batch1",
+  "priority": 1,
+  "submitted": "2026-12-11T05:44:10.676324+00:00",
+  "submitted_ns": 1796967850676348884,
+  "argv": [
+    "/bin/bash",
+    "code/run.sh",
+    "vace-parallel",
+    "--run",
+    "dlc-vace",
+    "--manifest",
+    "inputs/vace-all.jsonl",
+    "--seeds",
+    "42",
+    "1211",
+    "2026",
+    "8191"
+  ],
+  "cwd": "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis",
+  "resources": {
+    "gpus": 16,
+    "cpus": 96,
+    "memory_gb": 960.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/inputs/vace-all.jsonl",
+    "/usr/local/PPU_SDK/envsetup.sh",
+    "/mnt/data_and_weight/WM_Group/taoweirun_workspace/Output/vace_object_edit_57f_480p/run/checkpoints/step-1000.safetensors",
+    "{workspace}/Alpamayo/1127-batch4-edge-navsim-posttraining/work/ppu-venv/bin/python"
+  ],
+  "code_files": {
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/run_vace.py": "7df33ac9908f6f67db8b6c59e0ec272686574f9123cfffeda5435c12e9f50956",
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/run.sh": "6ac8f5f81bf56ca2845ad6913db47a200ea145367d2ace6eb69972130d23b136",
+    "{workspace}/WM_data_synthesis/1211-batch1-edge_six_view_synthesis/code/parallel_vace.py": "35009490d5b0f788c21e521e72f01d6680537ebaca4c57530d5e31a6b4bfad47"
+  },
+  "exclusive": false,
+  "stall_seconds": 2100.0,
+  "timeout_seconds": 5400.0,
+  "allow_idle_fill": true
+}

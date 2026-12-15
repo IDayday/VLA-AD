@@ -1,0 +1,1121 @@
+{
+  "status": "USER_PAUSED_ALPASIM_GPU_CLAIMS",
+  "time_utc": "2026-12-05T10:37:13.754326+00:00",
+  "active_alpa_gpu_at_boundary": [],
+  "active_or_completed_definitions_untouched": true,
+  "paused_unclaimed_alpasim_gpu": 40,
+  "entries": {
+    "c4-e4-alpa-extra-gate-v1": {
+      "sha256": "3b0d8e9f09be8b8c3722ca27c5574f7ecb6bbe9a3c3d898a48b684047b2b6ff9",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-extra-gate-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-extra-gate-v1.json",
+      "priority": 12,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-paired-aggregate-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/alpa.sh",
+        "gate",
+        "runtime/edge-external/alpasim/extra-gate-v1",
+        "--arms",
+        "teacher-native-soft-mix",
+        "expert"
+      ]
+    },
+    "c4-e4-alpa-extra-shard-00-v1": {
+      "sha256": "119ec682e4276930764389f50736d0ac735e25983be40b509b7614d25edbda8e",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-extra-shard-00-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-extra-shard-00-v1.json",
+      "priority": 13,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/alpa.sh",
+        "full",
+        "runtime/edge-external/alpasim/extra-shard-00-v1",
+        "--shard",
+        "0",
+        "--shards",
+        "4",
+        "--arms",
+        "teacher-native-soft-mix",
+        "expert"
+      ]
+    },
+    "c4-e4-alpa-extra-shard-01-v1": {
+      "sha256": "f6c3f554df7b622646d1df27a5259e48d1b4c63c476ae80b326d70faf13295df",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-extra-shard-01-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-extra-shard-01-v1.json",
+      "priority": 13,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/alpa.sh",
+        "full",
+        "runtime/edge-external/alpasim/extra-shard-01-v1",
+        "--shard",
+        "1",
+        "--shards",
+        "4",
+        "--arms",
+        "teacher-native-soft-mix",
+        "expert"
+      ]
+    },
+    "c4-e4-alpa-extra-shard-02-v1": {
+      "sha256": "bb5300b291b41577c7aab1e5de110d9c8c2e7f1667929168aa923442a00ca9ac",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-extra-shard-02-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-extra-shard-02-v1.json",
+      "priority": 13,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/alpa.sh",
+        "full",
+        "runtime/edge-external/alpasim/extra-shard-02-v1",
+        "--shard",
+        "2",
+        "--shards",
+        "4",
+        "--arms",
+        "teacher-native-soft-mix",
+        "expert"
+      ]
+    },
+    "c4-e4-alpa-extra-shard-03-v1": {
+      "sha256": "f2962974a6bc579a50abe97c2cd66c1f5cb646ed7d3d4b3622ef7df3a74eb969",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-extra-shard-03-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-extra-shard-03-v1.json",
+      "priority": 13,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/alpa.sh",
+        "full",
+        "runtime/edge-external/alpasim/extra-shard-03-v1",
+        "--shard",
+        "3",
+        "--shards",
+        "4",
+        "--arms",
+        "teacher-native-soft-mix",
+        "expert"
+      ]
+    },
+    "c4-e4-alpa-guard-gate-v1": {
+      "sha256": "20c568d64ff1e6fc69516875f3d77deb22d0b7e95a17a7cdcd3320607ca060a6",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-guard-gate-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-guard-gate-v1.json",
+      "priority": 10,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-paired-aggregate-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "env",
+        "C4_EXTERNAL_EXTENSION_DOMAIN=alpasim",
+        "bash",
+        "src/edge_external/extension_alpa_runner.sh",
+        "gate",
+        "runtime/edge-external/alpasim/source-b/guard-gate-v1",
+        "--arms",
+        "six-components-guard",
+        "drivor-mean"
+      ]
+    },
+    "c4-e4-alpa-guard-shard-00-v1": {
+      "sha256": "4a07bb3ba46ae53223fc85dd6f341905bfa0d1e32b04559a5caf154de5bffd3e",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-guard-shard-00-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-guard-shard-00-v1.json",
+      "priority": 11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "env",
+        "C4_EXTERNAL_EXTENSION_DOMAIN=alpasim",
+        "bash",
+        "src/edge_external/extension_alpa_runner.sh",
+        "full",
+        "runtime/edge-external/alpasim/source-b/guard-shard-00-v1",
+        "--shard",
+        "0",
+        "--shards",
+        "4",
+        "--arms",
+        "six-components-guard",
+        "drivor-mean"
+      ]
+    },
+    "c4-e4-alpa-guard-shard-01-v1": {
+      "sha256": "486de7f3b6eacd20879de7d6f622a5c68b07b08131810df391275821a784d382",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-guard-shard-01-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-guard-shard-01-v1.json",
+      "priority": 11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "env",
+        "C4_EXTERNAL_EXTENSION_DOMAIN=alpasim",
+        "bash",
+        "src/edge_external/extension_alpa_runner.sh",
+        "full",
+        "runtime/edge-external/alpasim/source-b/guard-shard-01-v1",
+        "--shard",
+        "1",
+        "--shards",
+        "4",
+        "--arms",
+        "six-components-guard",
+        "drivor-mean"
+      ]
+    },
+    "c4-e4-alpa-guard-shard-02-v1": {
+      "sha256": "ca452771128802a73a9140890844a9b046e1d4cdadc3bd4bd8de801c0aeac43e",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-guard-shard-02-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-guard-shard-02-v1.json",
+      "priority": 11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "env",
+        "C4_EXTERNAL_EXTENSION_DOMAIN=alpasim",
+        "bash",
+        "src/edge_external/extension_alpa_runner.sh",
+        "full",
+        "runtime/edge-external/alpasim/source-b/guard-shard-02-v1",
+        "--shard",
+        "2",
+        "--shards",
+        "4",
+        "--arms",
+        "six-components-guard",
+        "drivor-mean"
+      ]
+    },
+    "c4-e4-alpa-guard-shard-03-v1": {
+      "sha256": "b1282f4b68aded42477df36855f9555dd2045ad4728bcdcd66fda298503c122c",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-guard-shard-03-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-guard-shard-03-v1.json",
+      "priority": 11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "env",
+        "C4_EXTERNAL_EXTENSION_DOMAIN=alpasim",
+        "bash",
+        "src/edge_external/extension_alpa_runner.sh",
+        "full",
+        "runtime/edge-external/alpasim/source-b/guard-shard-03-v1",
+        "--shard",
+        "3",
+        "--shards",
+        "4",
+        "--arms",
+        "six-components-guard",
+        "drivor-mean"
+      ]
+    },
+    "c4-e4-alpa-paired-interleave-10-v4": {
+      "sha256": "5a7da54b68f105eb5847a94bb0690be636ba7cf4cf8f5783ee4497d5f136e50d",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-paired-interleave-10-v4.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-paired-interleave-10-v4.json",
+      "priority": -13,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-alpa-two-lane-gate-port-retry-v4"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/alpa_two_lane_port_retry.sh",
+        "full",
+        "--shard",
+        "10"
+      ]
+    },
+    "c4-e4-alpa-paired-interleave-12-v4": {
+      "sha256": "a43362d907211d7e7ba7e631c8436084adf830f64ee7a081f46be3dac68981c4",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-paired-interleave-12-v4.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-paired-interleave-12-v4.json",
+      "priority": -13,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-alpa-two-lane-gate-port-retry-v4"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/alpa_two_lane_port_retry.sh",
+        "full",
+        "--shard",
+        "12"
+      ]
+    },
+    "c4-e4-alpa-paired-interleave-14-v4": {
+      "sha256": "697be96bb2d23ca4a54f3a5861830ca4ce42ea491739ff7072e47b008f4e5753",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-alpa-paired-interleave-14-v4.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-alpa-paired-interleave-14-v4.json",
+      "priority": -13,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-alpa-two-lane-gate-port-retry-v4"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/alpa_two_lane_port_retry.sh",
+        "full",
+        "--shard",
+        "14"
+      ]
+    },
+    "c4-e4-lc-alpa-gate-v1-p12": {
+      "sha256": "5c94de09d75ec1f3bc3d2f0270e42df92063def34db3ac8c6b86db982a6b0d49",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-gate-v1-p12.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-gate-v1-p12.json",
+      "priority": -12,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-paired-aggregate-v1",
+        "c4-e4-navsafe-paired-aggregate-v1",
+        "c4-e4-heading-winner-full-maincmp-p12",
+        "c4-e4-hug-local-hard-behavior-corrected_heading_v1-maincmp-p12",
+        "c4-e4-hug-local-nominee-corrected_heading_v1-maincmp-p12",
+        "c4-e4-matchedpoint-corrected_heading_v1-maincmp-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/local_c4_alpa.sh",
+        "gate",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/local-consensus/paired-gate-v1",
+        "--arms",
+        "behavior-pull-e80-r400",
+        "hard-behavior"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-00-v1-p12-lanes": {
+      "sha256": "f56be9981344624d1f22f705f73728c9a4b684c27f40567706a319516e9194fd",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-00-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-00-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "0"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-01-v1-p12-lanes": {
+      "sha256": "c3cb8e23afd01504ff0fa09ce9850ab292da94be9f1ec6aed630fefabb17b495",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-01-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-01-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "1"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-02-v1-p12-lanes": {
+      "sha256": "4a61d5907ec80d85a426b191283d4afb5e0725172d6c6d0ef9e24232fc2807c8",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-02-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-02-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "2"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-03-v1-p12-lanes": {
+      "sha256": "5e3ea7a0999b12e87442359f71bcef79142f8349f359a9401e12f78e4c9d488f",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-03-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-03-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "3"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-04-v1-p12-lanes": {
+      "sha256": "98e155a0f627ff482519589c289e30456d145493e5324d79edcae81a9557faa8",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-04-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-04-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "4"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-05-v1-p12-lanes": {
+      "sha256": "a089084ac0a88bd457192a1948ac2ccd2bd02689f094892e09f6189daaf9527a",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-05-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-05-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "5"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-06-v1-p12-lanes": {
+      "sha256": "de0fc254fa714a0b7e2b62e40acecc1ed39c19e1a8cbf1492084c662555502f9",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-06-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-06-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "6"
+      ]
+    },
+    "c4-e4-lc-alpa-shard-07-v1-p12-lanes": {
+      "sha256": "58c3e5cdb5cf09f0e299a5d56ffdaa6bfadac6ba4410415fd6841c130af1cf7f",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-shard-07-v1-p12-lanes.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-shard-07-v1-p12-lanes.json",
+      "priority": -12,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "full",
+        "--shard",
+        "7"
+      ]
+    },
+    "c4-e4-lc-alpa-two-lane-check-v1": {
+      "sha256": "21489332786b5047b9e13dc634692156d9b0b0282503f32d9981f3992b0036b4",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-lc-alpa-two-lane-check-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-lc-alpa-two-lane-check-v1.json",
+      "priority": -13,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-lc-alpa-gate-rpc-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/local_alpa_lanes.sh",
+        "gate"
+      ]
+    },
+    "c4-e4-ungated-alpasim-gate-v1": {
+      "sha256": "28bd7b7035689b0156a950c885e4876dfeaa8088e56d9f2de9e9db509cd7a03b",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-gate-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-gate-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-alpa-paired-final-rpc-v3",
+        "c4-e4-lc-alpa-aggregate-v1-p12"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "gate",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/paired-gate-v1",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-00-v1": {
+      "sha256": "47df1050dc3919286fa9c396b4aca6a5bcc0c4bb76d06a0053f9d7b422e37d3b",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-00-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-00-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-00-v1",
+        "--shard",
+        "0",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-01-v1": {
+      "sha256": "68dcc645996fac194d90c6ef2513870e4264982951dac4378a2a6540e4534bc6",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-01-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-01-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-01-v1",
+        "--shard",
+        "1",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-02-v1": {
+      "sha256": "907577d273a6aec5eea53254e372e129104c83502d98cdaea7f1e1e1f7cabd9b",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-02-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-02-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-02-v1",
+        "--shard",
+        "2",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-03-v1": {
+      "sha256": "6dc7322aa808d76e149a434fd2a50a8e39e11cb5fdce30d61064eb98f96a752d",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-03-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-03-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-03-v1",
+        "--shard",
+        "3",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-04-v1": {
+      "sha256": "ba43c29b79993d790a303f8b8aa825db4ca16f49697cad0710ea08f02d35d8f1",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-04-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-04-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-04-v1",
+        "--shard",
+        "4",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-05-v1": {
+      "sha256": "0d7d13f47aeb98a361f8d134b83ead3a30d28f5e9d0b6db348fd14cefc1b0819",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-05-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-05-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-05-v1",
+        "--shard",
+        "5",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-06-v1": {
+      "sha256": "97a2fa8e3a837d497ebfa080330a5f5406ba3a58b98732a13c4e482c10f250f8",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-06-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-06-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-06-v1",
+        "--shard",
+        "6",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-07-v1": {
+      "sha256": "4a8916b6bdc9017a6925de6b83e4e10a59b0e2522f419472e4f55ec7f9b0013e",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-07-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-07-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-07-v1",
+        "--shard",
+        "7",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-08-v1": {
+      "sha256": "1d5e4b6bf98692f3811812f4f6a72a8d8d98ca12cc46bfa520f589e39368b4e7",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-08-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-08-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-08-v1",
+        "--shard",
+        "8",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-09-v1": {
+      "sha256": "76de44b27a7bbef1385b451077c6fb6fc3dd2626367d293430f9742ee41ac587",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-09-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-09-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-09-v1",
+        "--shard",
+        "9",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-10-v1": {
+      "sha256": "fbb3b026d31bad71858882296e5a2214c50980983a99adf7ecd8525c8f344062",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-10-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-10-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-10-v1",
+        "--shard",
+        "10",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-11-v1": {
+      "sha256": "21688f41c8811ca69bab55a47b39e9a71f41fbb8d614868b7f7cac2623bbe873",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-11-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-11-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-11-v1",
+        "--shard",
+        "11",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-12-v1": {
+      "sha256": "8c12ff0ae64b5369c1b14454a295c24df44ad698bcaa683b1ec3117efd75750f",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-12-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-12-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-12-v1",
+        "--shard",
+        "12",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-13-v1": {
+      "sha256": "5267c7ab51ce8e7667ac392b83f0d138a57c359cd83e79244f041405da47cbce",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-13-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-13-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-13-v1",
+        "--shard",
+        "13",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-14-v1": {
+      "sha256": "a8f37fe51841d28f87fa380d53066aa2be959cb4bf35274096f05f3d8585851e",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-14-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-14-v1.json",
+      "priority": -11,
+      "job": "dlch36bkb1sl1c3u",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlch36bkb1sl1c3u",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-14-v1",
+        "--shard",
+        "14",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    },
+    "c4-e4-ungated-alpasim-shard-15-v1": {
+      "sha256": "9519f9c2031d2e881ddaa6b3dd0625df0e86bf9e76dd31fd58235421004583c7",
+      "archived_file": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/edge-cluster/edge-external-alpa-user-pause-v1/c4-e4-ungated-alpasim-shard-15-v1.json",
+      "former_live_path": "/mnt/workspace/compute-pool/pools/main/tasks/c4-e4-ungated-alpasim-shard-15-v1.json",
+      "priority": -11,
+      "job": "dlc1y655hnd6ohva",
+      "after": [
+        "c4-e4-ungated-alpasim-gate-native-v1"
+      ],
+      "execution_argv": [
+        "{python}",
+        "-B",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+        "run",
+        "--job",
+        "dlc1y655hnd6ohva",
+        "--",
+        "bash",
+        "src/edge_external/ungated_alpa.sh",
+        "full",
+        "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/alpasim/ungated/shard-15-v1",
+        "--shard",
+        "15",
+        "--shards",
+        "16",
+        "--arms",
+        "local-same-epsilon-ungated"
+      ]
+    }
+  },
+  "node_release": false,
+  "cpu_native_audits_preserved": true,
+  "navsafe_dependency": "Completed NavSafe retry artifact and its full native comparison do not depend on pending Alpa tasks"
+}

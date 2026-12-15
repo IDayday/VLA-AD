@@ -1,0 +1,203 @@
+{
+  "seed": 20261121,
+  "epoch": 4,
+  "navtest": {
+    "coverage": 12146,
+    "continuous": 12095,
+    "identities": [
+      {
+        "group": "edge-frozen-vision",
+        "epoch": 4,
+        "optimizer_step": 5268,
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+        "split": "TEST",
+        "seed": 20261121,
+        "candidates": 1,
+        "observation_sha": "c288ad6acf9a03807472ac993a4e4ab80de031c5b674d5d0165ee95b2fe5e42a"
+      },
+      {
+        "group": "edge-frozen-vision",
+        "epoch": 4,
+        "optimizer_step": 6184,
+        "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage5/runs/40-40-20-b384-m2-e05/train/checkpoint-6184",
+        "split": "TEST",
+        "seed": 20261121,
+        "candidates": 1,
+        "observation_sha": "c288ad6acf9a03807472ac993a4e4ab80de031c5b674d5d0165ee95b2fe5e42a"
+      }
+    ],
+    "turns": {
+      "baseline": {
+        "count": 12095,
+        "above_5_mps_pct": 49.425382389417116,
+        "jump_pct": 5.1756924348904505,
+        "turning": 2532,
+        "history_deg": 5.412647724151611,
+        "following_deg": 6.494968891143799,
+        "turn_jump_pct": 16.982622432859397
+      },
+      "mixed": {
+        "count": 12095,
+        "above_5_mps_pct": 49.425382389417116,
+        "jump_pct": 5.250103348491112,
+        "turning": 2532,
+        "history_deg": 5.412647724151611,
+        "following_deg": 6.379500389099121,
+        "turn_jump_pct": 17.25908372827804
+      }
+    },
+    "v1": {
+      "baseline": {
+        "score": 86.93368943247293,
+        "zero": 833,
+        "offroad": 704,
+        "lateral_error_m": 0.36581599712371826,
+        "lateral_over_2m": 138
+      },
+      "mixed": {
+        "score": 84.6782143954814,
+        "zero": 1131,
+        "offroad": 931,
+        "lateral_error_m": 0.4665473401546478,
+        "lateral_over_2m": 291
+      },
+      "delta": -2.25547503699151,
+      "new_zeros": 461,
+      "recovered": 163,
+      "new_zeros_offroad": 360,
+      "both_positive_points": -0.09618891016491739,
+      "sessions_down": 38,
+      "sessions": 44,
+      "speed_mps": {
+        "(-1,2]": {
+          "count": 2607,
+          "delta": 0.3254344054092512,
+          "points": 0.06985077349760563
+        },
+        "(2,5]": {
+          "count": 3534,
+          "delta": -2.043678367667288,
+          "points": -0.5946286309349741
+        },
+        "(5,10]": {
+          "count": 5171,
+          "delta": -3.0697992520423942,
+          "points": -1.3069267192747587
+        },
+        "(10,inf]": {
+          "count": 834,
+          "delta": -6.171601931119159,
+          "points": -0.42377046027938237
+        }
+      }
+    },
+    "v2": {
+      "baseline": {
+        "score": 86.78713593310582,
+        "zero": 864,
+        "offroad": 704,
+        "lateral_error_m": 0.36581599712371826,
+        "lateral_over_2m": 138
+      },
+      "mixed": {
+        "score": 84.63743082565894,
+        "zero": 1170,
+        "offroad": 931,
+        "lateral_error_m": 0.4665473401546478,
+        "lateral_over_2m": 291
+      },
+      "delta": -2.1497051074468727,
+      "new_zeros": 472,
+      "recovered": 166,
+      "new_zeros_offroad": 360,
+      "both_positive_points": 0.14317684297128802,
+      "sessions_down": 34,
+      "sessions": 44,
+      "speed_mps": {
+        "(-1,2]": {
+          "count": 2607,
+          "delta": 0.2611680112355473,
+          "points": 0.05605672692994169
+        },
+        "(2,5]": {
+          "count": 3534,
+          "delta": -1.7830829382461164,
+          "points": -0.5188057882234296
+        },
+        "(5,10]": {
+          "count": 5171,
+          "delta": -2.963074028830361,
+          "points": -1.26148985699669
+        },
+        "(10,inf]": {
+          "count": 834,
+          "delta": -6.196297761987069,
+          "points": -0.4254661891566949
+        }
+      }
+    }
+  },
+  "navhard": {
+    "baseline": {
+      "score": 31.35284537220258,
+      "stage1": 75.00691232883688,
+      "stage2": 41.63190733231362,
+      "dac": 60.72347698880362,
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+      "stage2_unweighted": {
+        "count": 5462,
+        "above_5_mps_pct": 37.95313072134749,
+        "jump_pct": 12.577810325887953,
+        "turning": 1450,
+        "history_deg": 5.04331636428833,
+        "following_deg": 5.156300067901611,
+        "turn_jump_pct": 29.724137931034484
+      }
+    },
+    "mixed": {
+      "score": 25.87051262175377,
+      "stage1": 69.21920153954817,
+      "stage2": 35.463137397097626,
+      "dac": 47.85719820612886,
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage5/runs/40-40-20-b384-m2-e05/train/checkpoint-6184",
+      "stage2_unweighted": {
+        "count": 5462,
+        "above_5_mps_pct": 37.95313072134749,
+        "jump_pct": 23.343097766385938,
+        "turning": 1450,
+        "history_deg": 5.04331636428833,
+        "following_deg": 2.095745801925659,
+        "turn_jump_pct": 50.41379310344828
+      }
+    }
+  },
+  "labels": {
+    "navsim6": {
+      "count": 101393,
+      "above_5_mps_pct": 42.12815480358605,
+      "jump_pct": 1.6440977187774306,
+      "turning": 24592,
+      "history_deg": 5.064722061157227,
+      "following_deg": 5.076885223388672,
+      "turn_jump_pct": 3.9850357839947947
+    },
+    "pdm": {
+      "count": 4096,
+      "above_5_mps_pct": 27.1484375,
+      "jump_pct": 24.31640625,
+      "turning": 1032,
+      "history_deg": 4.468319892883301,
+      "following_deg": -0.17670126259326935,
+      "turn_jump_pct": 72.77131782945736
+    },
+    "recovery": {
+      "count": 4096,
+      "above_5_mps_pct": 36.03515625,
+      "jump_pct": 22.0947265625,
+      "turning": 1083,
+      "history_deg": 4.676218509674072,
+      "following_deg": 0.19975288212299347,
+      "turn_jump_pct": 72.85318559556787
+    }
+  }
+}

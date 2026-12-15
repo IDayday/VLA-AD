@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "c4-heads-selection-forward-test",
+  "group": "c4-ranked-head-selection",
+  "priority": -90,
+  "submitted": "2026-12-07T00:55:29.327179+00:00",
+  "submitted_ns": 1796604929327192557,
+  "argv": [
+    "{python}",
+    "-Bu",
+    "{workspace}/ICML-2027-candidate4/1207-ranked-head-selection/code/pipeline.py",
+    "produce",
+    "selection",
+    "TEST"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1207-ranked-head-selection",
+  "resources": {
+    "gpus": 16,
+    "cpus": 96,
+    "memory_gb": 560.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "project": "icml-candidate4-dec07"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-dec07/dlcxixhcbhkobgqd",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/records/dlc-rotation-dec07/admission/dlcxixhcbhkobgqd/admission-ready.json",
+    "/mnt/workspace/ICML-2027-candidate4/1207-ranked-head-selection/results/selection/TEST/input.json",
+    "/mnt/workspace/ICML-2027-candidate4/1207-ranked-head-selection/records/numeric-smoke.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1207-ranked-head-selection/code/device_actor.py": "f978e2b98203869b8b001f1b1eb4fedcba6922d2697612b504331e92b473e94b",
+    "{workspace}/ICML-2027-candidate4/1207-ranked-head-selection/code/pipeline.py": "b42c84d607e1519239db2f9eb0c1417ed1c9f96077f77f6245ac265dbed1ed88",
+    "{workspace}/ICML-2027-candidate4/1207-ranked-head-selection/code/selected_actor.py": "648676d8f523d2faf5c0c945a1b62f8dbe11cb4edd15ac29b918a8e3ab4cea7a"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

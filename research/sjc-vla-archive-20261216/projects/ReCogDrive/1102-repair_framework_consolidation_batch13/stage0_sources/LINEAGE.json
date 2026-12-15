@@ -1,0 +1,71 @@
+{
+  "status": "B13_HISTORICAL_REFERENCE_LINEAGE_BOUNDARY",
+  "time": "2026-11-02T13:44:09.629530+00:00",
+  "historical_examples": [
+    {
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-single_front_repair_advancement_batch12/configs/native_scaffold_cached/SCAFFOLD_FAST_NATIVE_SYN_RANDOM_P20261027_R20261103.json",
+        "sha256": "7c5dfb45962e5a02ffb92b6fcf86e9bcafb9ae00e3d3b13f3cd533b5000b6768"
+      },
+      "name": "SCAFFOLD_FAST_NATIVE_SYN_RANDOM_P20261027_R20261103",
+      "configuration": {
+        "seed": 20261027,
+        "arm": "SYN_RANDOM",
+        "family": "P1",
+        "library": "DOUBLE",
+        "epochs": 2,
+        "memory_mode": "NATIVE",
+        "training_seed": 20261103,
+        "drop_memory_at_evaluation": true,
+        "cached_parent_scene": true
+      }
+    },
+    {
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-single_front_repair_advancement_batch12/configs/task_aware/TASK_DOUBLE_HT_S20261027.json",
+        "sha256": "1711f8b2b4510d510f4b8c932c02aaba8ea993573454c0ff683d7465e878983d"
+      },
+      "name": "TASK_DOUBLE_HT_S20261027",
+      "configuration": {
+        "seed": 20261027,
+        "library": "DOUBLE",
+        "mode": "HT",
+        "parent_scorer": {
+          "path": "/mnt/workspace/ReCogDrive/1102-single_front_repair_advancement_batch12/stage2/bank_heads/runs/DOUBLE_ANCHORED_S20261027/formal/epoch1/weights.pt",
+          "sha256": "c6aacae92ca4c1ee787b0c4d026a728fc28f29443b6cf87485a907d576a52759"
+        },
+        "train_subset": {
+          "path": "/mnt/workspace/ReCogDrive/1102-single_front_repair_advancement_batch12/stage4/task_aware/TRAIN_SUBSET.json",
+          "sha256": "5a2c3523cbfb6674678ff29ead457bf057b2fa071baf524951d71e75b282617a"
+        },
+        "epochs": 2
+      }
+    },
+    {
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1101-repair_selection_integration_batch11/configs/three_span/A_THREE_SPAN_S20261027.json",
+        "sha256": "3c1e4dadb4b98d1863a8ece1cec610a03471c0011a985582b5196a4114ad808a"
+      },
+      "name": "A_THREE_SPAN_S20261027",
+      "configuration": {
+        "seed": 20261027,
+        "epochs": 2,
+        "arm": "TFW",
+        "teacher_cache": "/mnt/workspace/ReCogDrive/1101-repair_selection_integration_batch11/stage4/teacher32/COMPLETE.json",
+        "resume_parent": {
+          "path": "/mnt/workspace/ReCogDrive/1101-repair_selection_integration_batch11/stage3/aux/runs/A_E0_FOUR_H0_S20261027/formal/epoch2/weights.pt",
+          "sha256": "7fcd1628ead5af2614b8c2680ac5afd05d5d43cee449ca5f2ee59734c8b2c436"
+        },
+        "training_init": "same E0 H0-TUNE frozen parent; AdamW reset; natural teacher32 two epochs"
+      }
+    }
+  ],
+  "historical_module_scope": {
+    "path": "/mnt/workspace/ReCogDrive/1102-representation_repair_briefing_batch12/analysis/MODULE_SCOPE.json",
+    "sha256": "61e38fae0340bfd7d2ef1b4832ed742108b39cc9f9c66fa02d1c7356d23fbf30"
+  },
+  "new_workflow_does_not_load_these_weights": true,
+  "old_92_4967_has_synthetic_training_auxiliary": true,
+  "CEM_92_6671_supplementary_only": true,
+  "scope": "Verified named dependency segments; not an exhaustive rerun of all historical explorations"
+}

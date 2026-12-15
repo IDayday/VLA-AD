@@ -1,0 +1,64 @@
+{
+  "status": "PASS_B13_NATIVE_CORRECTED_D64_FULL384_FORMAL_FIRST_PROGRESS",
+  "time": "2026-11-04T10:27:32.478324+00:00",
+  "rows": [
+    {
+      "name": "NATIVE_D64_S20261028",
+      "live": {
+        "time": "2026-11-04T10:27:31.852665+00:00",
+        "epoch": 1,
+        "calls": 3,
+        "step": 900,
+        "total": 1024,
+        "loss": 0.0001966548734344542,
+        "gradient": 0.32681775093078613,
+        "learning_rate": 6.3575863966911375e-06,
+        "seconds": 340.77451899298467
+      },
+      "global_batch32_verified": true,
+      "logs": [
+        {
+          "rank": 0,
+          "last_characters": "r-0][470564:471692][0][ext_kernel.cc:141] NCCL INFO ExtKernel/Plugin: Using extKernel plugin CustomAllReduce\n[dlcg0b217zbpjr8j-master-0][470564:471692][0][tuning.cc:564] NCCL INFO threadThresholds 8/8/64/64/64/64/64 | 128/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64\n[dlcg0b217zbpjr8j-master-0][470564:471692][0][init.cc:1843] NCCL INFO ncclCommInitRank comm 0x5593aac61bc0 rank 0 nranks 16 hggcDev 0 hgmlDev 0 busId 3c000 commHash 54e840bf85f24bfa - Init COMPLETE\n"
+        },
+        {
+          "rank": 15,
+          "last_characters": "-0][470579:471774][0][ext_kernel.cc:141] NCCL INFO ExtKernel/Plugin: Using extKernel plugin CustomAllReduce\n[dlcg0b217zbpjr8j-master-0][470579:471774][0][tuning.cc:564] NCCL INFO threadThresholds 8/8/64/64/64/64/64 | 128/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64\n[dlcg0b217zbpjr8j-master-0][470579:471774][0][init.cc:1843] NCCL INFO ncclCommInitRank comm 0x563a04a00010 rank 15 nranks 16 hggcDev 0 hgmlDev 15 busId 6000 commHash 54e840bf85f24bfa - Init COMPLETE\n"
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/native_core_space_v1/NATIVE_D64_S20261028.json",
+        "sha256": "e7e34c6c94cc39917035081bfdbc5a3e3c192e5100ccc8d61115ac46efb4de6c"
+      }
+    },
+    {
+      "name": "NATIVE_FULL384_S20261026",
+      "live": {
+        "time": "2026-11-04T10:27:31.302232+00:00",
+        "epoch": 1,
+        "calls": 3,
+        "step": 540,
+        "total": 1024,
+        "loss": 8.274867286672816e-05,
+        "gradient": 0.026044396683573723,
+        "learning_rate": 8.547499765617312e-06,
+        "seconds": 211.3162807119952
+      },
+      "global_batch32_verified": true,
+      "logs": [
+        {
+          "rank": 0,
+          "last_characters": "r-0][723709:725309][0][ext_kernel.cc:141] NCCL INFO ExtKernel/Plugin: Using extKernel plugin CustomAllReduce\n[dlc1lmkqvfbiz3p7-master-0][723709:725309][0][tuning.cc:564] NCCL INFO threadThresholds 8/8/64/64/64/64/64 | 128/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64\n[dlc1lmkqvfbiz3p7-master-0][723709:725309][0][init.cc:1843] NCCL INFO ncclCommInitRank comm 0x56428b44c820 rank 0 nranks 16 hggcDev 0 hgmlDev 0 busId 3c000 commHash 1e6aba069db5be49 - Init COMPLETE\n"
+        },
+        {
+          "rank": 15,
+          "last_characters": "-0][723724:725508][0][ext_kernel.cc:141] NCCL INFO ExtKernel/Plugin: Using extKernel plugin CustomAllReduce\n[dlc1lmkqvfbiz3p7-master-0][723724:725508][0][tuning.cc:564] NCCL INFO threadThresholds 8/8/64/64/64/64/64 | 128/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64 | 8/8/64/64/64/64/64\n[dlc1lmkqvfbiz3p7-master-0][723724:725508][0][init.cc:1843] NCCL INFO ncclCommInitRank comm 0x55eacbc00010 rank 15 nranks 16 hggcDev 0 hgmlDev 15 busId 6000 commHash 1e6aba069db5be49 - Init COMPLETE\n"
+        }
+      ],
+      "config": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/configs/native_core_space_v1/NATIVE_FULL384_S20261026.json",
+        "sha256": "3575338cb3afc32da8d4ed8d89adc926829ff8d96aeb9a04d757e9cb763f0418"
+      }
+    }
+  ]
+}

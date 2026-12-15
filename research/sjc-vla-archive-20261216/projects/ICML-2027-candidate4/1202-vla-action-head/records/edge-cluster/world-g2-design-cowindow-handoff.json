@@ -1,0 +1,69 @@
+{
+  "status": "UNCLAIMED_PROJECT_TASKS_SUPERSEDED",
+  "time": "2026-12-04T06:24:24.583570+00:00",
+  "continuation": "c4-edge-1204-world-cpu-pipeline-after-cowindow-v1",
+  "continuation_gate": "runtime/edge-proposal-transfer/full/evaluation-v1/priority-cpu-window-released.json",
+  "tasks": [
+    {
+      "task": "c4-edge-1204-world-design-sft-g2-v1",
+      "archive": "/mnt/workspace/compute-pool/pools/main/archive/c4-1204-world-g2-design-cowindow/c4-edge-1204-world-design-sft-g2-v1.json",
+      "sha256": "46985aa7284382b5a5e4b62665eb238fa78a13f6bc4e4e0cc7db02490a8468a8",
+      "original_after": [
+        "c4-edge-1204-world-point-sft-g2",
+        "c4-edge-1204-full-controls-design-sft-g2-v1"
+      ],
+      "after_archive_claim": false,
+      "after_archive_result": false,
+      "replacement": "c4-edge-1204-world-cpu-pipeline-after-cowindow-v1"
+    },
+    {
+      "task": "c4-edge-1204-world-design-sft-g2-v2",
+      "archive": "/mnt/workspace/compute-pool/pools/main/archive/c4-1204-world-g2-design-cowindow/c4-edge-1204-world-design-sft-g2-v2.json",
+      "sha256": "40e5c8967184f56d5a59050fad63a8528e62c8b1889e7e9c7f7ee3d94b50085a",
+      "original_after": [
+        "c4-edge-1204-world-point-sft-g2",
+        "c4-edge-1204-full-controls-design-sft-g2-v2"
+      ],
+      "after_archive_claim": false,
+      "after_archive_result": false,
+      "replacement": "c4-edge-1204-world-cpu-pipeline-after-cowindow-v1"
+    },
+    {
+      "task": "c4-edge-1204-world-design-sft-g2-v3",
+      "archive": "/mnt/workspace/compute-pool/pools/main/archive/c4-1204-world-g2-design-cowindow/c4-edge-1204-world-design-sft-g2-v3.json",
+      "sha256": "c52dea0e28843f800ea81f420a00213ea7178b82d491efcf5252d503fe5378e0",
+      "original_after": [],
+      "after_archive_claim": false,
+      "after_archive_result": false,
+      "replacement": "c4-edge-1204-world-cpu-pipeline-after-cowindow-v1"
+    },
+    {
+      "task": "c4-edge-1204-world-freeze-v1",
+      "archive": "/mnt/workspace/compute-pool/pools/main/archive/c4-1204-world-g2-design-cowindow/c4-edge-1204-world-freeze-v1.json",
+      "sha256": "d3baf65968309ebb491444a21a066b57636c6d61a5534067ee4a750220f4d139",
+      "original_after": [
+        "c4-edge-1204-world-design-release-v1",
+        "c4-edge-1204-world-design-sft-g2-v1"
+      ],
+      "after_archive_claim": false,
+      "after_archive_result": false,
+      "replacement": "c4-edge-1204-world-freeze-v3"
+    },
+    {
+      "task": "c4-edge-1204-world-freeze-v2",
+      "archive": "/mnt/workspace/compute-pool/pools/main/archive/c4-1204-world-g2-design-cowindow/c4-edge-1204-world-freeze-v2.json",
+      "sha256": "e278d77b636c96665551207e4f64485d5c675fec077a849982cbd375782e9671",
+      "original_after": [
+        "c4-edge-1204-world-design-release-v1",
+        "c4-edge-1204-world-design-sft-g2-v2"
+      ],
+      "after_archive_claim": false,
+      "after_archive_result": false,
+      "replacement": "c4-edge-1204-world-freeze-v3"
+    }
+  ],
+  "prime": "c4-edge-1204-scale-teacher-release-cowindow-v2",
+  "prime_task_sha256": "053003aba04cc805f01e967c90c24400272f77a223d8e935ac2497850286c46f",
+  "prime_scientific_cpu": "World4Scorer frozen G2 design to jointly nominated NAVTEST v1/v2",
+  "native_controls_g2_test": "c4-edge-1204-full-controls-sft-g2-test-score-v3"
+}

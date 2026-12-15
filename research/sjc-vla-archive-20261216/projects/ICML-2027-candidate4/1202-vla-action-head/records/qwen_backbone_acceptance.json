@@ -1,0 +1,82 @@
+{
+  "status": "PASS_QWEN_VLM_FRONT_GATE_AND_STATIC_POLICY_COMPARISONS",
+  "representation": "front_only_published_qwen_drive_vlm",
+  "official_multi_view_planner_used": false,
+  "revision": "28484089a7cc8c335cf5089fb0745cf7c49b6eaa",
+  "weights_sha256": "b9de4bf448f57485fdaa45c60b1eea8e41a4b6ae82ec0cee8855a1e0301caccc",
+  "frozen_exposure_grid": {
+    "common_warm_trials": 3,
+    "rank_primary_with_controls": 12,
+    "from_scratch_trials": 10
+  },
+  "new_DSW_train_gates": {
+    "warm": {
+      "path": "runtime/qwen_backbone_dsw_warm_v2/matched-exposure.json",
+      "trials": 1,
+      "same_signatures": true
+    },
+    "compare": {
+      "path": "runtime/qwen_backbone_dsw_compare_v2/matched-exposure.json",
+      "trials": 4,
+      "same_signatures": true
+    },
+    "scratch": {
+      "path": "runtime/qwen_backbone_dsw_scratch_v2/matched-exposure.json",
+      "trials": 5,
+      "same_signatures": true
+    }
+  },
+  "gpu_extraction_DSW": {
+    "rows": 14,
+    "warm_images_per_card_s": 2.151264969441401,
+    "peak_reserved_gib": 8.986328125,
+    "splits": {
+      "TRAIN": {
+        "rows": 7,
+        "peak_reserved_gib": 8.986328125,
+        "receipt": "runtime/qwen_backbone_dsw/TRAIN/chunk00000/complete.json"
+      },
+      "TUNE": {
+        "rows": 3,
+        "peak_reserved_gib": 8.986328125,
+        "receipt": "runtime/qwen_backbone_dsw/TUNE/chunk00000/complete.json"
+      },
+      "TEST": {
+        "rows": 2,
+        "peak_reserved_gib": 8.986328125,
+        "receipt": "runtime/qwen_backbone_dsw/TEST/chunk00000/complete.json"
+      },
+      "NAVHARD": {
+        "rows": 2,
+        "peak_reserved_gib": 8.986328125,
+        "receipt": "runtime/qwen_backbone_dsw/NAVHARD/chunk00000/complete.json"
+      }
+    }
+  },
+  "full_native_sample_alignment": {
+    "TRAIN": 85813,
+    "TUNE": 17475
+  },
+  "formal_throughput_manifest": {
+    "status": "frozen",
+    "rows": 256,
+    "blocks": 64,
+    "logs": 32,
+    "selection_seed": 270839,
+    "shared_plan_sha256": "1e64fcd0c403702bf7c937bb112d921bdf2e129010e9e36acc0913aca70115ac",
+    "core_pack_sha256": "875304839c05de565796cc6c280e18235f016ddaf718d707d1400875c6ddb637",
+    "dsw_root": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/qwen_backbone_dsw",
+    "dsw_plan_sha256": "0212e6de6c2172215e6961a467e775f5f3babac66fc12099417b21f944f23eac",
+    "dsw_tokens": [
+      "000714e6b66651d9",
+      "002aad888ed15aaa",
+      "0002d40d9c7753d8",
+      "0002317e1f755ca1",
+      "0002267a294e52a7",
+      "001bc6d0ea9c564b",
+      "00022b6fc91d554a"
+    ]
+  },
+  "protected_core_sha": "875304839c05de565796cc6c280e18235f016ddaf718d707d1400875c6ddb637",
+  "source_sha256": "b4a9ccead64e205699730a69201721c039841423de8b5a352e1bb1ac1b69b8f0"
+}

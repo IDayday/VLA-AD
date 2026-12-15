@@ -1,0 +1,21 @@
+{
+  "profile": "sdk22",
+  "sdk_root": "/usr/local/PPU_SDK/CUDA_SDK",
+  "sdk_cudart_majors": [
+    13
+  ],
+  "gsplat_core": "/mnt/workspace/Alpamayo/work/cache/gsplat-sdk22/install/gsplat/lib/libgsplat_core.so",
+  "driver_python": "/mnt/workspace/Alpamayo/1121-first-baselines/work/recogdrive/env/bin/python",
+  "torch": "2.11.0",
+  "torch_built_cuda": "13.0",
+  "torchvision": "0.26.0",
+  "policy_module": "policy",
+  "policy_feature_width": 384,
+  "incompatible_raw_width_rejection": "policy.DrivingPolicy must expose from_features with width 1536. Declared width: 384, from_features: True",
+  "common_packages": {
+    "alpasim_eval": "1.36.0",
+    "alpasim-runtime": "3.1.0",
+    "alpasim-controller": "1.24.0",
+    "alpasim-grpc": "0.56.0"
+  }
+}

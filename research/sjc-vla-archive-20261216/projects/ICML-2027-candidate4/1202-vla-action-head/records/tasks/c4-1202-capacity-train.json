@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "c4-1202-capacity-train",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T13:31:23.556512+00:00",
+  "submitted_ns": 1796218283556529306,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/launch_verified_grid.py",
+    "--gate",
+    "runs/capacity-smoke",
+    "--reference",
+    "runtime/capacity-dsw-reference",
+    "--trial",
+    "levels-w320-s1",
+    "--receipt",
+    "records/capacity-16-gate.json",
+    "--grid",
+    "config/capacity-screen.json",
+    "--out",
+    "runs/capacity-screen",
+    "--trainer",
+    "src/level_train.py"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 68,
+    "memory_gb": 810.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-capacity-gate"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/continuous_train.py": "e5b2d670a426f7b0886cd237981dcef582b0e6935da4bef6e1914cfe0d9663c8",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_loss.py": "a405ff588256c7c8779801b4b2d7742bf116698df4814ab8abea70f9c3d2da2c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/capacity-screen.json": "d5cd9fef9cb317ebeab5f28eeb70b80b1b3d1a1d6f41ae08657f74a47c05cd3d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/launch_verified_grid.py": "4570ea2e8e9680b1db19057c31e6624be99a536d46f7fdeebabb475f35c6a7da",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/level_train.py": "c64c35f427a1f56b16b3555f5819fa60ef4778a0da5fa0fbfbb485774e7f0ed0"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

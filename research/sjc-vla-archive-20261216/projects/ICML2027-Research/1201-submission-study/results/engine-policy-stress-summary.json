@@ -1,0 +1,144 @@
+{
+  "cases": 4,
+  "valid_cases": 4,
+  "errors": {},
+  "cities": {
+    "us-nv-las-vegas-strip": 3,
+    "us-pa-pittsburgh-hazelwood": 1
+  },
+  "proposal_errors": {},
+  "oracle": {
+    "total_cells": 96,
+    "geometry_cells": 26,
+    "uncertain_cells": 70,
+    "unique_ordinary_exact_input_cells": 70,
+    "repeated_ordinary_input_cells": 0,
+    "oracle_min_within_action_sources": 64,
+    "oracle_min_across_action_sources": 64,
+    "oracle_extra_sources_possible_to_save": 0
+  },
+  "methods": {
+    "stock": {
+      "counts": {
+        "queried": 96,
+        "guard_refusals": 0,
+        "cross_ego_certified": 0
+      },
+      "per_scene_wall_sum_s": 276.95544129099994,
+      "parts_sum_s": {
+        "backend_preparation_s": 3.5479999951348873e-06,
+        "envelope_s": 1.9090000250798767e-05,
+        "regular_rollout_s": 276.05229078800016,
+        "scoring_s": 0.9015450719994078
+      },
+      "work": {},
+      "hard_positive_without_native": 0
+    },
+    "memo": {
+      "counts": {
+        "queried": 70,
+        "guard_refusals": 0,
+        "cross_ego_certified": 0,
+        "geometry": 26
+      },
+      "per_scene_wall_sum_s": 150.7653588679998,
+      "parts_sum_s": {
+        "backend_preparation_s": 0.01363167499971496,
+        "envelope_s": 0.0005756929999733984,
+        "known_background_once_s": 0.08480921199998193,
+        "foreground_geometry_s": 0.041171523000457455,
+        "regular_rollout_s": 149.98052407800174,
+        "scoring_s": 0.6436940609992234
+      },
+      "work": {
+        "native_steps": 3527,
+        "snapshot_writes": 251,
+        "memo_hits": 673
+      },
+      "hard_positive_without_native": 0
+    },
+    "within": {
+      "counts": {
+        "queried": 64,
+        "guard_refusals": 51,
+        "cross_ego_certified": 0,
+        "geometry": 26,
+        "certified": 6
+      },
+      "per_scene_wall_sum_s": 189.50620747999983,
+      "parts_sum_s": {
+        "backend_preparation_s": 1.2660000265896088e-06,
+        "envelope_s": 0.0005744259999573842,
+        "known_background_once_s": 0.08368391400040309,
+        "foreground_geometry_s": 0.04104824400178586,
+        "rich_trace_build_s_included_in_rollout": 1.7374968749816162,
+        "audited_rollout_s": 35.19415371299942,
+        "scoring_s": 0.6106097850006336,
+        "rich_trace_read_and_guard_s": 0.9759117180012709,
+        "fallback_rollout_s": 152.56290686100033,
+        "scoring_transferred_geometry_s": 0.022473770999567932
+      },
+      "work": {},
+      "hard_positive_without_native": 6
+    },
+    "across": {
+      "counts": {
+        "queried": 64,
+        "guard_refusals": 60,
+        "cross_ego_certified": 0,
+        "geometry": 26,
+        "certified": 6
+      },
+      "per_scene_wall_sum_s": 190.62324370200008,
+      "parts_sum_s": {
+        "backend_preparation_s": 1.7630000002100132e-06,
+        "envelope_s": 0.0006358850002925465,
+        "known_background_once_s": 0.10977909799930785,
+        "foreground_geometry_s": 0.0412522210001498,
+        "rich_trace_build_s_included_in_rollout": 1.724004935899984,
+        "audited_rollout_s": 11.802094774000352,
+        "scoring_s": 0.6199442140002702,
+        "rich_trace_read_and_guard_s": 1.3354917870008194,
+        "fallback_rollout_s": 176.67828761300052,
+        "scoring_transferred_geometry_s": 0.022152105000259326
+      },
+      "work": {},
+      "hard_positive_without_native": 6,
+      "native_sources_saved_vs_within": 0
+    }
+  },
+  "comparisons": {
+    "across_vs_within": {
+      "ratio_of_sum": 1.0058944571624027,
+      "bootstrap_95pct_recording": [
+        0.9915340713293556,
+        1.0120081004246735
+      ],
+      "median_paired_ratio": 0.9984185575707891
+    },
+    "across_vs_memo": {
+      "ratio_of_sum": 1.2643703111461913,
+      "bootstrap_95pct_recording": [
+        1.0236531438821157,
+        1.3258068328550394
+      ],
+      "median_paired_ratio": 1.314956542867186
+    },
+    "within_vs_memo": {
+      "ratio_of_sum": 1.2569612071558094,
+      "bootstrap_95pct_recording": [
+        1.0241535579876493,
+        1.320555380383837
+      ],
+      "median_paired_ratio": 1.307654886718288
+    },
+    "memo_vs_stock": {
+      "ratio_of_sum": 0.5443668417028467,
+      "bootstrap_95pct_recording": [
+        0.4104076690236468,
+        0.6760458103641876
+      ],
+      "median_paired_ratio": 0.45271593864182114
+    }
+  }
+}

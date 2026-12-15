@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "c4-1202-isolated-native-infer-navhard-16n",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T19:49:54.609548+00:00",
+  "submitted_ns": 1796240994609563087,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-u",
+    "-B",
+    "src/qwen_isolated_final.py",
+    "infer",
+    "--family",
+    "native",
+    "--split",
+    "NAVHARD",
+    "--devices",
+    "16"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 48,
+    "memory_gb": 165.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-isolated-native-freeze-16n",
+    "c4-1202-qwen-native-test-corpus"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/infer_policies.py": "57a0552bab4da375389bb7a33a9f956d30b10a40fd6b4a887fd11a98ad902e37",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_policies.py": "e6dafe4e0640c582cdee12098855510b949a458942318432edc100b84b7f9ca7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_final_score.py": "94522eac6c6e0c17cbfdeb11565ce3a321ba634ff886f298708d19db9f6e24e1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_isolated_final.py": "702fcd22787346b3a1c8edac5ca803f4c4912800a82bc633ff9f4facbc9f609e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_isolated_final_report.py": "6b5d007796f16fd9b6375490488274a5d332e7f00fccc9067147ebcb0a169919"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

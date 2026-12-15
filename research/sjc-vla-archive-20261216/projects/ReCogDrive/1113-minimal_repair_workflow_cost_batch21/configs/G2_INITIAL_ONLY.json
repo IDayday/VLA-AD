@@ -1,0 +1,30 @@
+{
+  "feedback": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/G2_INITIAL_ONLY/feedback/merged_v1/COMPLETE.json",
+  "delta_path": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/G2_INITIAL_ONLY/feedback/merged_v1/delta.npy",
+  "name": "B21_G2_INITIAL_ONLY",
+  "K": 32,
+  "base_family": "IL_V2",
+  "course": "DIRECT3",
+  "seed": 20261027,
+  "epochs": 4,
+  "global_batch": 32,
+  "learning_rate": 1e-05,
+  "reset_optimizer_at": [
+    1,
+    3
+  ],
+  "lambda_fixed": 1.0,
+  "workflow_root": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/G2_INITIAL_ONLY/workflow_v1",
+  "behavior_teacher": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/G2_INITIAL_ONLY/feedback/merged_v1/COMPLETE.json",
+  "driver_conditions": "/mnt/workspace/ReCogDrive/1113-minimal_repair_workflow_cost_batch21/shared_prefix/raw_v2/COMPLETE.json",
+  "native_head_source": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/behavior_teacher/COMPLETE.json",
+  "teacher_count": 32768,
+  "view": "current front only",
+  "no_CEM": true,
+  "no_synthetic": true,
+  "source_protocol": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/MULTI_SPEC.json",
+    "sha256": "8b355275f65db20745bbbd710d94c5c5604c770b9f90aac74cb1f47a87836476"
+  },
+  "initialization": "declared native current Base G plus zero noise adapter; native DrivoR attention and six heads"
+}

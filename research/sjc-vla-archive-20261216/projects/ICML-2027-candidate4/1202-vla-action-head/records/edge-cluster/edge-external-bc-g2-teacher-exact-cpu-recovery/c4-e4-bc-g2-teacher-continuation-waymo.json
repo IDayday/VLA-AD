@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-e4-bc-g2-teacher-continuation-waymo",
+  "group": "c4-vla1202-edge",
+  "priority": -18,
+  "submitted": "2026-12-05T21:12:57.982932+00:00",
+  "submitted_ns": 1796505177982946278,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--",
+    "bash",
+    "src/edge_external/bc_g2_teacher_continue.sh",
+    "waymo"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 15,
+    "memory_gb": 64.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-bc-g2-teacher-continuation-export"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/bc-g2-teacher-continuation/official/TEST/online-bridge.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_evening/official.py": "57ca49af085e50cf69f8f3741835629bf10d8cb700b9782f49bf8b46abf5d98e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_policies.py": "e6dafe4e0640c582cdee12098855510b949a458942318432edc100b84b7f9ca7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/bc_g2_teacher_evaluate.py": "59a347bfee4b135828b55f27006079b3b4e2378caad4fb5e06345fcc8e42348d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/bc_expand.py": "0419a9ede4b61015fefcdafcb1e4728d49fb79dd4c90c3562a379ce8c7d57505",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/bc_g2_teacher_training.py": "4a0a8d4a54b9edcd5c6e54f402f76f784c87ecc2acd0670cbdb82f9632b66194",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_waymo/extension_heads.py": "cae2a6c4c73224882f06d9b4ba29df4c33f3165bb731dfadc06e31b9a96e70c3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/anchor_actor.py": "9d442516e533a6d339feaa00ca44777b9198d84c13b3c0c7c150b14809959ac2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/bc_g2_teacher_source.py": "3682886028a21688629877220e4da419f0bb6b73ce4c07976ce96efa87a77f8e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/bc_g2_teacher_continue.sh": "dff5d710ceb437395f319ba269345c7098c20d8436f98fc576d177c2f3459a20",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_student/train.py": "8fa0490bb7aaf184cf6fd59fccebb3c2dfa22527a890f0ab43647bad0bdd5710",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_full_controls/features.py": "ed4b2eb6ec6a1926c0163a6f109ae6c740436265df11db8b596f54964b59f6c1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/edge-external-bc-g2-teacher-continuation.md": "e1c7a0b484b0062ef15079c926126fbe5823dc28411dca917a1c17e83fe5c4ac",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/readout.py": "24ede6d06a4335e38eb06eb4de1d916b0f4abce36fd0b544ee77aed0fe795434"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

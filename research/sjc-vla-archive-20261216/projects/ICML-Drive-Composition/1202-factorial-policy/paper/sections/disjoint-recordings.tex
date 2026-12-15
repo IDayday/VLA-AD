@@ -1,0 +1,5 @@
+\subsection{Transfer to disjoint recordings}
+\label{app:disjoint-recordings}
+We applied the unchanged Qwen cubic to all 17,475 NAVTRAIN validation observations (TUNE). TUNE contains 32 source recordings and shares zero recordings, tokens or queries with NAVTEST. The cubic was specified after the NAVTEST swaps and frozen before its TUNE evaluation. It fits each current plan using its waypoints and measured speed, without split-level estimation. The separate learned horizon-bias model uses TUNE for calibration.
+
+On single-stage v2, ePDMS rises from 88.56 to 93.64, a gain of 5.08 [4.89, 5.25] points with a paired 95\% recording-bootstrap interval. Two-frame comfort passes on 12,138 of 14,386 pairs versus 5,121 under native RL. Two no-at-fault collision subscores worsen, one from 1 to 0 and one from 1 to 0.5. All others are unchanged. The mean scene-level 95th percentile of tracked absolute longitudinal jerk falls from 1.547 to 0.588 m/s$^3$ (change $-0.959$ [$-1.042$,$-0.893$] m/s$^3$). Mean longitudinal speed changes by $+0.003$ [0.002, 0.004] m/s.

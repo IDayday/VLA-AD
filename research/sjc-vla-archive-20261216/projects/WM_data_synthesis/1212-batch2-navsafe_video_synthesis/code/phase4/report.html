@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NavSafe 驾驶数据合成 · 第二批</title>
+<style>
+:root{--ink:#152e3c;--teal:#116e67;--amber:#e3b35c;--red:#b15444;--muted:#536877}
+*{box-sizing:border-box}
+body{color:var(--ink);font:16px/1.8 system-ui,sans-serif;background:#f6f7f4;margin:0}
+main{width:min(1110px,calc(100% - 255px));margin:36px 30px 80px max(214px,calc(50vw - 480px))}
+nav{position:fixed;top:55px;left:26px;display:grid;gap:10px;font-size:14px}
+nav a{color:#34545c;text-decoration:none}nav b{letter-spacing:.07em}a{color:var(--teal);text-underline-offset:4px}
+header{padding:32px 36px;border-radius:14px;background:#153a46;color:white}
+header p{color:#e4efed}header small{color:#a9dfd3;letter-spacing:.12em}
+h1{margin:8px 0 14px;font-size:clamp(26px,3.1vw,40px);line-height:1.35}
+h2{font-size:24px;margin:42px 0 10px;scroll-margin:18px}
+h3{font-size:18px;margin:18px 0 4px}p{margin:9px 0}
+small,figcaption{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;background:white;margin:12px 0}
+th,td{white-space:nowrap;text-align:center;padding:8px 12px;border-bottom:1px solid #dae4e1}
+td:first-child,th:first-child{text-align:left}th{background:#dce9e6}
+.scroll{overflow:auto}.summary tr:last-child{font-weight:700}
+.bar{display:flex;min-width:84px;height:12px;overflow:hidden;border-radius:2px}
+.RETAIN{background:var(--teal)}.CHECK{background:var(--amber)}.ISOLATE{background:var(--red)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}
+.summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.summary-row div,details{background:white;border:1px solid #dbe4df;padding:14px 18px;border-radius:10px}
+.summary-row div{border-top:4px solid var(--teal)}
+.summary-row div:nth-child(2){border-top-color:var(--amber)}
+.summary-row div:nth-child(3){border-top-color:var(--red)}
+.summary-row b{display:block;font-size:32px;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details{margin:10px 0}img{display:block;width:100%;margin:12px 0;border-radius:5px}li{margin:7px 0}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{border:1px solid #a5bcb6;border-radius:6px;background:white;padding:6px 10px;cursor:pointer;color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white}
+strong{color:#164943}
+@media(max-width:880px){nav{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:12px 4vw}nav b{display:none}main{width:92%;margin:10px auto}header{padding:18px}.summary-row{gap:5px}.summary-row div{padding:5px 9px}.summary-row b{font-size:23px}td,th{padding:7px}details{padding:10px}.summary-row small{display:none}}
+</style>
+<nav><b>NavSafe · 第二批</b><a href="#top">阶段结论</a><a href="#qa">告警去向</a><a href="#validation">独立抽检</a><a href="#trial">条件复验</a><a href="#distribution">分场景覆盖</a><a href="#methods">核查方法</a><a href="#cost">资源与复现</a></nav>
+<main>
+<header id="top"><small>ALPAMAYO 2 EDGE　 /　 NAVSAFE　 /　 第四阶段</small>
+<h1>哪些合成画面值得进入驾驶训练候选集？</h1>
+<p>4,074 条视频编辑中，4,066 条通过装配和 nCoC 解码。结合自动复核与少量目视判断，保留 1,927 条候选。原告警中找回了 241 条，原无告警中有 212 条建议隔离。骑行与会车朝向是最明显的漏检来源。</p>
+</header>
+<div class="summary-row"><div>保留候选<b>1,927</b><small>47.4% · 有画面支持</small></div><div>待复核<b>1,642</b><small>40.4% · 证据不足或冲突</small></div><div>建议隔离<b>497</b><small>12.2% · 存在明显风险</small></div></div>
+<p>研究目标是检验合成数据能否提升 Alpamayo 2 Edge 在 NavSafe 上的表现。原始无 CoC 第四轮权重在种子 20261121 的 280 个回合中 DS 为 55.73。本阶段只验收视频与标签的匹配程度。正式训练、实际样本消耗和新权重复测仍待开展。</p>
+<p><a href="@@ROOT@@records/phase4/disposition.csv">4,074 条明细表</a>　<a href="@@ROOT@@records/phase4/retain.json">保留候选 ID</a>　<a href="@@ROOT@@records/phase4/check.json">待复核 ID</a>　<a href="@@ROOT@@records/phase4/isolate.json">建议隔离 ID</a></p>
+<h2 id="qa">哪些告警可以回收？</h2>
+<p>旧脚本只看目标框内最像哪类物体。部分施工占道被误报，同时一些迎面骑手能通过自行车类别检查。现在还检查目标是否在观察窗内持续出现，以及姿态能否解释专家的驾驶动作。</p>
+<div class="scroll"><table class="summary"><tr><th>原始语义检查</th><th>通过解码</th><th>保留候选</th><th>待复核</th><th>建议隔离</th></tr>@@ROUTING@@</table></div>
+<p>原始 1,107 条告警中，3 条与装配失败重合。1,104 条通过解码的告警中，241 条保留、578 条待复核、285 条建议隔离。保留的 241 条包括 112 条仅分数未提高、93 条仅护栏与锥桶错分和 36 条其他识别不确定。其余强告警组本次没有直接回收。</p>
+<details><summary>看三种典型错误及原片</summary>
+<p>左边上排为原始输入，下排为编辑后的四个训练时刻，右边为抽帧和环境概览。</p>
+<h3>施工占道有效，类别检索却报警</h3><img src="@@GOOD@@" alt="施工场景的锥桶围挡和工人">
+<h3>识别出了自行车，骑手朝向与跟骑任务相反</h3><img src="@@BAD@@" alt="本应背向的骑手正对自车">
+<h3>第一个镜头画错行人，错误参考传播到相邻镜头</h3><img src="@@FAIL@@" alt="行人位置出现带灯的箱状物">
+<a href="@@ROOT@@records/phase3/video-audit/index.html">查看第三阶段抽检的 56 条视频样本及 12 条骑行专项</a></details>
+<h2 id="validation">独立抽检发现了多少误放与误隔离？</h2>
+<p>已有 56 条视频判断用于校准。另按采集时段隔离 16 条，覆盖 8 条无告警、4 条识别不确定、4 条强告警。看原片、训练帧和轨迹时隐藏自动结论。以下比较使用覆盖目视判断前的自动结果。原筛查按无告警保留、REVIEW 待定、HOLD 隔离进行比较。</p>
+<div class="scroll"><table><tr><th>样本与方法</th><th>坏片放行</th><th>好片隔离</th><th>好片保留</th><th>存疑片放行</th><th>待定数</th></tr>@@MATRIX@@</table></div>
+<p>独立抽检的两条明显问题中，一条会车视频把对向皮卡画成了车尾，另一条将路障画成扁平车辆。融合复核隔离一条、暂缓一条。仍有两条目视存疑的画面被自动保留，已退回待复核。已知坏片只有两条，当前数据不足以推断全量漏检率。</p>
+<details><summary>查看独立抽检的两张对照表</summary>
+<p>每格上排为原片、中排为编辑后画面、下排为相邻镜头或道路环境。</p>
+<img src="@@B0@@" alt="独立抽检 B01 至 B08"><img src="@@B8@@" alt="独立抽检 B09 至 B16">
+<a href="@@ROOT@@records/phase4/blind.json">逐条观察记录</a></details>
+<h2 id="trial">修订输入条件能纠正哪些问题？</h2>
+<p>@@PAIRNOTE@@</p>
+<p>Qwen 在 8 路修订后的跟骑画面上均回答背向。原片中它只检出 6 路迎面特征中的 5 路，漏掉了 D12。两路会车的自动判断均从车尾变为车头。自动判断只作佐证，落点和变形仍需结合原画面观察。</p>
+<p>16 路为定向试验，每条只重新生成原来最先编辑的镜头。同一条内固定底片、轨迹、遮罩、57 帧编辑权重、30 步和种子 1212。跟骑换成背向参考并明确朝向，机器人强化轮子和接地描述，路口车辆强化左右方向，两条会车同时换成正面车辆参考。示例布局上排为原生成、下排为修订生成。试验结果单独保存。结论仅适用于抽到的镜头和条件组合。</p>
+<details><summary>展开 16 路配对结果</summary>@@PAIRS@@</details>
+<h2 id="distribution">候选覆盖是否均衡？</h2>
+<p>全量清单包含 21 个编辑类别，另 7 类优先使用实拍数据。原 7,000 条候选池与第三阶段 7,063 条实拍画面样本单独保存。倒车场景暂时缺少可信候选，路口横向来车与自行车也损失较多。表中历史 DS 用于说明优先级，每类 10 个测试回合。</p>
+<div class="controls"><span class="legend"><i class="RETAIN"></i>保留　<i class="CHECK"></i>待复核　<i class="ISOLATE"></i>隔离</span>
+<button data-column="1" aria-pressed="true">按历史 DS</button><button data-column="7" aria-pressed="false">按保留率</button><button data-column="4" aria-pressed="false">按待复核量</button></div>
+<div class="scroll"><table><thead><tr><th>二级场景</th><th>历史 DS</th><th>解码</th><th>保留</th><th>待复核</th><th>隔离</th><th>占比</th><th>保留率</th></tr></thead><tbody id="cats">@@CASES@@</tbody></table></div>
+<h2 id="methods">复核方法与局限</h2>
+<ol>
+<li>像素变化按每个目标独立区域计算，比较第 44、48、52、56 帧原始图像与训练 PNG。用双向光流检查编辑区域内的特征是否跟随预期投影，用 DINOv2 检查时序和重叠镜头外观。底部像素变化只作接地线索。</li>
+<li>双尺度 CLIP 对比原片与成片，施工设施按占道作用归组。初筛保留 1,698 条、暂缓 2,126 条、隔离 242 条。低风险复核与专题核查均保留原始分数。</li>
+<li>本地 Qwen3-VL-8B-Instruct 检查了 1,511 条，1,461 条参与决策，另 50 条用于校准或对照。目标放大后，20 条目视良好的单目标样本中，类别命中从 16 条增至 19 条。缺陷字段在 1,511 条中全部回答正常，因此只使用物体和朝向字段。仅被分配为对照的问答不改变该样本判定。</li>
+<li>Alpamayo 2 Super 以单路四张局部图进入 VQA 入口。289 条骑行回答中 134 条指向正面、64 条背面、91 条无法判读。独立的 12 条既有骑行方向记录中，4 条正面分别被原方向脚本、双尺度语义脚本、Qwen 和 Super 检出 2、3、3、4 条。4 条明确背面中，Super 有 1 条回答无效。该项仅评估局部方向。</li>
+<li>光流和标志比对最后复核。车型或朝向有冲突时不靠运动稳定直接放行。对禁止掉头牌，额外比较红圈及斜杠、灰度图案和支撑结构。新增 57 条候选，6 条跟踪矛盾退回。已记录的目视存疑或隔离意见可以收紧判定。</li>
+</ol>
+<p>接地和多视角一致性仍依赖代理信号。形态稳定的错误物体、错误灯态和过早反应仍可能漏检。待复核样本中 608 条经自动检查仍有疑点，未采用生成式模型作最终裁决。所有待复核及隔离 ID 均排除在保留清单之外。</p>
+<h2 id="cost">计算成本与复现</h2>
+<p>公共池自动复核共用 @@QA@@ PPU·小时，条件修订试验另用 @@TRIAL@@ PPU·小时。按任务起止时间和实际分配卡数记账，包含进程启动和加载，排队时间与 DSW 小样本调试单列在计算范围之外。模型使用团队盘本地权重。</p>
+<details><summary>查看逐项实测和千条折算</summary>
+<div class="scroll"><table><tr><th>任务</th><th>条数</th><th>分配</th><th>耗时秒</th><th>PPU·时</th><th>千条 PPU·时</th></tr>@@COSTS@@</table></div>
+<p>千条折算按本批任务时长线性换算，小批任务受模型加载影响较大。CPU 的两个任务分别为像素和光流，均使用 32 个处理进程。16 路复验每个样本只含一个生成镜头。</p></details>
+<p><a href="@@ROOT@@PLAN.md">阶段记录</a> · <a href="@@ROOT@@records/phase4/summary.json">汇总</a> · <a href="@@ROOT@@records/phase4/review.jsonl">逐条证据</a> · <a href="@@ROOT@@records/phase4/verified.json">验收</a> · <a href="@@ROOT@@records/phase4/resources.json">公共池计量</a> · <a href="@@ROOT@@records/phase4/paired.json">复验回执</a></p>
+<p><a href="@@ROOT@@code/phase4/screen.py">初筛</a> · <a href="@@ROOT@@code/phase4/track.py">光流与标志</a> · <a href="@@ROOT@@code/phase4/focus.py">Qwen 问答</a> · <a href="@@ROOT@@code/phase4/super_probe.py">Super 方向专项</a> · <a href="@@ROOT@@code/phase4/decide.py">融合与清单</a> · <a href="@@ROOT@@code/phase4/retry.py">条件修订</a></p>
+</main>
+<script>
+const body=document.querySelector('#cats');
+const buttons=document.querySelectorAll('button');
+for(const button of buttons){
+  button.addEventListener('click',()=>{
+    const col=Number(button.dataset.column);
+    const value=row=>parseFloat(row.cells[col].textContent);
+    const sorted=[...body.rows].sort((a,b)=>(value(a)-value(b))*(col===4?-1:1));
+    body.append(...sorted);
+    for(const choice of buttons)choice.setAttribute('aria-pressed',String(choice===button));
+  });
+}
+</script>
+</html>

@@ -1,0 +1,1295 @@
+{
+  "token": "65b6c34adaa25435",
+  "recording": "2021.08.23.16.51.29_veh-42",
+  "seed": 20261201,
+  "errors": {},
+  "horizons": {
+    "0.5": {
+      "route": {
+        "nuplan_idm_initial": {
+          "drivable": true,
+          "progress_ratio": 1.0,
+          "progress": true,
+          "all_corners_on_road": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "nuplan_simple": {
+          "drivable": true,
+          "progress_ratio": 1.0,
+          "progress": true,
+          "all_corners_on_road": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "nuplan_log_future": {
+          "drivable": true,
+          "progress_ratio": 1.0,
+          "progress": true,
+          "all_corners_on_road": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "strategies": {
+        "consumed": {
+          "nuplan_idm_initial": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 3.4069882149924524,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.9570708429964725,
+            "network_s_including_inference_audit": 2.2746995609923033,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 2.2746995609923033
+              }
+            ],
+            "geometry_sha256": "0eb84c80662f95bb5f7b1f42f3594515a622ca0094ad1f9bc3949582277b1c69",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_simple": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.699770766994334,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.6327296920062508,
+            "network_s_including_inference_audit": 2.0204093950014794,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 2.0204093950014794
+              }
+            ],
+            "geometry_sha256": "bf8c526cc153ef67db9243f3d5d8f5fe061806de872c95cdf0c86571d4ae63c5",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_log_future": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.631168556996272,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.716186817997368,
+            "network_s_including_inference_audit": 1.8990385760116624,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.8990385760116624
+              }
+            ],
+            "geometry_sha256": "e6d88f1fc7e4d4fa13820002fe41457617dc932549174dbd79a0db86af7319a9",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          }
+        },
+        "early": {
+          "nuplan_idm_initial": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.367114770997432,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.5652453850052552,
+            "network_s_including_inference_audit": 1.7674464769952465,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.7674464769952465
+              }
+            ],
+            "geometry_sha256": "0eb84c80662f95bb5f7b1f42f3594515a622ca0094ad1f9bc3949582277b1c69",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_simple": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.539857146999566,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.6151974430104019,
+            "network_s_including_inference_audit": 1.8782620870042592,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.8782620870042592
+              }
+            ],
+            "geometry_sha256": "bf8c526cc153ef67db9243f3d5d8f5fe061806de872c95cdf0c86571d4ae63c5",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_log_future": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.5615471310011344,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.5633079069957603,
+            "network_s_including_inference_audit": 1.9750868270057254,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.9750868270057254
+              }
+            ],
+            "geometry_sha256": "e6d88f1fc7e4d4fa13820002fe41457617dc932549174dbd79a0db86af7319a9",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          }
+        },
+        "first": {
+          "nuplan_idm_initial": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.6194705450034235,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.734521656006109,
+            "network_s_including_inference_audit": 1.833902088998002,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.833902088998002
+              }
+            ],
+            "geometry_sha256": "0eb84c80662f95bb5f7b1f42f3594515a622ca0094ad1f9bc3949582277b1c69",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_simple": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 0.8588105269882362,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.8114367839880288,
+            "network_s_including_inference_audit": 0.00027854299696628004,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": true,
+                "reused_effective_input": false,
+                "elapsed_s": 0.00027854299696628004
+              }
+            ],
+            "geometry_sha256": "bf8c526cc153ef67db9243f3d5d8f5fe061806de872c95cdf0c86571d4ae63c5",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_log_future": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 0.6871038889948977,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.6683678240078734,
+            "network_s_including_inference_audit": 0.00035441700310911983,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": true,
+                "reused_effective_input": false,
+                "elapsed_s": 0.00035441700310911983
+              }
+            ],
+            "geometry_sha256": "e6d88f1fc7e4d4fa13820002fe41457617dc932549174dbd79a0db86af7319a9",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          }
+        },
+        "key": {
+          "nuplan_idm_initial": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.518080430003465,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.5725581550068455,
+            "network_s_including_inference_audit": 1.8953360940067796,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.8953360940067796
+              }
+            ],
+            "geometry_sha256": "0eb84c80662f95bb5f7b1f42f3594515a622ca0094ad1f9bc3949582277b1c69",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_simple": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.3045468209893443,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.8679270569991786,
+            "network_s_including_inference_audit": 0.37765000700892415,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.37765000700892415
+              }
+            ],
+            "geometry_sha256": "bf8c526cc153ef67db9243f3d5d8f5fe061806de872c95cdf0c86571d4ae63c5",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_log_future": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.025285048992373,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.6147566639992874,
+            "network_s_including_inference_audit": 0.3920916499919258,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.3920916499919258
+              }
+            ],
+            "geometry_sha256": "e6d88f1fc7e4d4fa13820002fe41457617dc932549174dbd79a0db86af7319a9",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          }
+        },
+        "circle": {
+          "nuplan_idm_initial": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.4970411420072196,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.6240696159948129,
+            "network_s_including_inference_audit": 1.8366373070020927,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.8366373070020927
+              }
+            ],
+            "geometry_sha256": "0eb84c80662f95bb5f7b1f42f3594515a622ca0094ad1f9bc3949582277b1c69",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [
+              {
+                "pre_forward_sha256": "1a2884951fe0d292dbab2ffc928fa8e78536279f31a0b350369d351032991ae5",
+                "tick": 1,
+                "actors": 38,
+                "contacts_certified": null,
+                "elapsed_s": 0.002161812997655943
+              }
+            ],
+            "qualified": true
+          },
+          "nuplan_simple": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.0090648860059446,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.5904199369979324,
+            "network_s_including_inference_audit": 0.3727804280060809,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.3727804280060809
+              }
+            ],
+            "geometry_sha256": "bf8c526cc153ef67db9243f3d5d8f5fe061806de872c95cdf0c86571d4ae63c5",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_log_future": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.0483523739967495,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.5777965820016107,
+            "network_s_including_inference_audit": 0.45078159899276216,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.45078159899276216
+              }
+            ],
+            "geometry_sha256": "e6d88f1fc7e4d4fa13820002fe41457617dc932549174dbd79a0db86af7319a9",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          }
+        },
+        "aabb": {
+          "nuplan_idm_initial": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.7446210810012417,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.7641761690028943,
+            "network_s_including_inference_audit": 1.940889605000848,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 1.940889605000848
+              }
+            ],
+            "geometry_sha256": "0eb84c80662f95bb5f7b1f42f3594515a622ca0094ad1f9bc3949582277b1c69",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [
+              {
+                "pre_forward_sha256": "1a2884951fe0d292dbab2ffc928fa8e78536279f31a0b350369d351032991ae5",
+                "tick": 1,
+                "actors": 38,
+                "contacts_certified": null,
+                "elapsed_s": 0.004277202999219298
+              }
+            ],
+            "qualified": true
+          },
+          "nuplan_simple": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.0858157709881198,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.6233468019927386,
+            "network_s_including_inference_audit": 0.39756798700545914,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.39756798700545914
+              }
+            ],
+            "geometry_sha256": "bf8c526cc153ef67db9243f3d5d8f5fe061806de872c95cdf0c86571d4ae63c5",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_log_future": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.1968084700056352,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.7241978340025526,
+            "network_s_including_inference_audit": 0.44620252899767365,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.44620252899767365
+              }
+            ],
+            "geometry_sha256": "e6d88f1fc7e4d4fa13820002fe41457617dc932549174dbd79a0db86af7319a9",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          }
+        },
+        "token": {
+          "nuplan_idm_initial": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 2.8311263840005267,
+            "fresh_network_calls": 1,
+            "feature_calls": 1,
+            "feature_s": 0.7217323140066583,
+            "network_s_including_inference_audit": 2.0724559810041683,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": false,
+                "elapsed_s": 2.0724559810041683
+              }
+            ],
+            "geometry_sha256": "0eb84c80662f95bb5f7b1f42f3594515a622ca0094ad1f9bc3949582277b1c69",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [
+              {
+                "pre_forward_sha256": "1a2884951fe0d292dbab2ffc928fa8e78536279f31a0b350369d351032991ae5",
+                "tick": 1,
+                "actors": 38,
+                "contacts_certified": null,
+                "elapsed_s": 0.10389039201254491
+              }
+            ],
+            "qualified": true
+          },
+          "nuplan_simple": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.026862593003898,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.5877736790134804,
+            "network_s_including_inference_audit": 0.39296187000581995,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.39296187000581995
+              }
+            ],
+            "geometry_sha256": "bf8c526cc153ef67db9243f3d5d8f5fe061806de872c95cdf0c86571d4ae63c5",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          },
+          "nuplan_log_future": {
+            "vehicle_contact": false,
+            "stop_reason": "completed",
+            "stop_tick": 5,
+            "outer_loop_s": 1.0795530819887063,
+            "fresh_network_calls": 0,
+            "feature_calls": 1,
+            "feature_s": 0.5963710039941361,
+            "network_s_including_inference_audit": 0.4660571410058765,
+            "blocks": [
+              {
+                "block": 0,
+                "frame_ctr_in_observer": 1,
+                "seed": 14264731080343182151,
+                "feature_sha256": "14b7aae578a5fa5c8514bde92bdbecb96fa2c6931d6a7d0bc1391fdcebc67fb5",
+                "consumed_prediction_sha256": "298df7640cb5ef34dc4a9f4297835d2e9dba56043dda53db055290b86065af5f",
+                "effective": {
+                  "track_ids": "31c65d1614ae9d46a4ccdf13cb886e6c774fb45ce5a855fc578c3881e9f79e03",
+                  "token_index": "8ded84a7b82b330e88ed78725cb1810addf9c49b7801366453f03f374d541b94",
+                  "token_pose_history_xy": "0035adcef20f7502a9c9b39b4aa7c7335ffa3ee69aa0bdf8e9be6d0579cd730c",
+                  "token_pose_history_heading": "7f89f16afdf7fd5f13889bb1e3d545acbafed4a65c040c1c792d7de47d796cb6",
+                  "token_pose_future_shape": [
+                    18,
+                    2
+                  ],
+                  "category_type_and_shape": "670ea2565ddd87348e32bee48c3aa0f47838acd58d0042b3b51d1685ee1e450a",
+                  "current_validity": "4918316a7aacc3259df14f664c66b5bfc1674fb4aedc52cb10202befa91f7de9",
+                  "history_token_validity": "5135f3cfca9c6992bf40ae80853d6c8c68c602c78146f6675ae9fa727256942c",
+                  "batch": "be42c76f69fe7a131a932cc3a51a637edd52478d8b7f0924ca5444c76fa5f05c",
+                  "predict_mask_first_five": "c5e400a6c01b26467fe51de21a47bd22a3337b476024b9fb0d6a781134f5c161",
+                  "map_tokens": "07100f86eb71f1882c7a5fd83a48faa7bf6834d4effeba3b7f32dc7238b6b20c",
+                  "map_light_and_topology": "988d510df97e9b5683ba48e186934000f1c328bb7e7d8db05a91f6f3ff507eda",
+                  "map_edges": "d9afe8d906e7896644c0d7d4a20f42105e5bdd07bc56a2fed70c9762881bf7fe",
+                  "encoded_map_outputs": "acd899198106b4ff0a3235464b4e84112469dd0aed03eb5e08bb689a52c56c74",
+                  "build_temporal_edge": "b38f566c6753d0fac2b564e7083adaba0337f477e644d6b69bc0c99f6993d5f8",
+                  "build_map2agent_edge": "9d4064e122ca23e49619fa1920c6968bdbf341e7740c41c485bd80401f221b1e",
+                  "build_interaction_edge": "a28fce66793a3632e4b9108a7b5f23d89c4d536c53efd7785bfbb6844cfa8302"
+                },
+                "effective_input_sha256": "37876ab4505e0e08bd2258cf5fd3a8248d590a0ff3be10092b840947533af5e3",
+                "prediction_steps_computed": 5,
+                "actor_count": 39,
+                "actor_index_sha256": "dab8ba11c5cde093211d16b41db95ec3d2fec40aaf9dd02a002bec9d7bfc8ffe",
+                "reused_only_first_five": false,
+                "reused_effective_input": true,
+                "elapsed_s": 0.4660571410058765
+              }
+            ],
+            "geometry_sha256": "e6d88f1fc7e4d4fa13820002fe41457617dc932549174dbd79a0db86af7319a9",
+            "contacts": {
+              "front": [],
+              "static": [],
+              "other_dynamic": []
+            },
+            "terminal_proofs": [],
+            "qualified": true
+          }
+        }
+      },
+      "matches_exhaustive": {
+        "consumed/nuplan_idm_initial": true,
+        "consumed/nuplan_simple": true,
+        "consumed/nuplan_log_future": true,
+        "early/nuplan_idm_initial": true,
+        "early/nuplan_simple": true,
+        "early/nuplan_log_future": true,
+        "first/nuplan_idm_initial": true,
+        "first/nuplan_simple": true,
+        "first/nuplan_log_future": true,
+        "key/nuplan_idm_initial": true,
+        "key/nuplan_simple": true,
+        "key/nuplan_log_future": true,
+        "circle/nuplan_idm_initial": true,
+        "circle/nuplan_simple": true,
+        "circle/nuplan_log_future": true,
+        "aabb/nuplan_idm_initial": true,
+        "aabb/nuplan_simple": true,
+        "aabb/nuplan_log_future": true,
+        "token/nuplan_idm_initial": true,
+        "token/nuplan_simple": true,
+        "token/nuplan_log_future": true
+      }
+    }
+  },
+  "action_sha256": {
+    "nuplan_idm_initial": "de86900dd5b289b6aa08738e9969a8bee85c969cdb4e0b36797929091d649035",
+    "nuplan_simple": "071da1cbce6081981167cef6ad2c48ffd024ce45eb4607c9994d3470633e93c0",
+    "nuplan_log_future": "8bb43d4ccf000cf41bf467dc985f39ccc724a0d797533b44a0ded1baa2cc66c8"
+  }
+}

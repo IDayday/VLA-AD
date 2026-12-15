@@ -1,0 +1,159 @@
+{
+  "status": "accepted",
+  "utc": "2026-11-26T11:18:38.089937+00:00",
+  "selected_on_development": "v023-stock-rig-motion",
+  "reported": "v023-stock-rig-motion",
+  "recommended": "v023-stock-rig-motion",
+  "complete_tested": [
+    "v018-stock-wide",
+    "v023-stock-rig-motion"
+  ],
+  "threshold_met": false,
+  "full_paired_vs_reference": {
+    "1": {
+      "seed": 20261121,
+      "endpoints": 12146,
+      "reference": 77.50577183929562,
+      "candidate": 78.56805500218344,
+      "delta": 1.062283162887831,
+      "session_ci": [
+        0.08241876552975559,
+        2.1108830742138434
+      ],
+      "by_route": {
+        "左转": {
+          "scenes": 2501,
+          "first_batch": 44.829481674448715,
+          "reference": 72.19585610989252,
+          "final": 78.75018848678992,
+          "paired_delta": 6.554332376897401
+        },
+        "直行": {
+          "scenes": 8070,
+          "first_batch": 82.16059536794454,
+          "reference": 81.46513097446795,
+          "final": 79.96107305140949,
+          "paired_delta": -1.504057923058471
+        },
+        "右转": {
+          "scenes": 1575,
+          "first_batch": 47.06235262828833,
+          "reference": 65.65057883510286,
+          "final": 71.14127944519623,
+          "paired_delta": 5.490700610093371
+        }
+      }
+    },
+    "2": {
+      "seed": 20261121,
+      "endpoints": 12146,
+      "reference": 75.56278486466245,
+      "candidate": 76.64276079220853,
+      "delta": 1.0799759275460807,
+      "session_ci": [
+        0.08825810332589791,
+        2.1313567188066855
+      ],
+      "by_route": {
+        "左转": {
+          "scenes": 2501,
+          "first_batch": 42.340093527048936,
+          "reference": 66.44687182824673,
+          "final": 73.71572742561952,
+          "paired_delta": 7.2688555973727995
+        },
+        "直行": {
+          "scenes": 8070,
+          "first_batch": 81.7574860841373,
+          "reference": 80.79842799637397,
+          "final": 79.34775466912699,
+          "paired_delta": -1.4506733272469854
+        },
+        "右转": {
+          "scenes": 1575,
+          "first_batch": 44.6141233363838,
+          "reference": 63.21183783682991,
+          "final": 67.43083054656228,
+          "paired_delta": 4.218992709732379
+        }
+      }
+    }
+  },
+  "paired_seeds": [
+    20261121
+  ],
+  "reference_seeds": [
+    20261121
+  ],
+  "final_seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "final_scores": {
+    "1": 78.90340220080715,
+    "2": 77.14928401696629
+  },
+  "produced_trajectories": 36437,
+  "native_missing": 1,
+  "coverage": {
+    "1": {
+      "20261121": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261122": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261123": {
+        "requested": 12146,
+        "valid": 12145,
+        "no_output": [
+          "cb50b764d69557b9"
+        ],
+        "missing_ec_predecessor": []
+      }
+    },
+    "2": {
+      "20261121": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261122": {
+        "requested": 12146,
+        "valid": 12146,
+        "no_output": [],
+        "missing_ec_predecessor": []
+      },
+      "20261123": {
+        "requested": 12146,
+        "valid": 12145,
+        "no_output": [
+          "cb50b764d69557b9"
+        ],
+        "missing_ec_predecessor": [
+          "01da0653d99c5903"
+        ]
+      }
+    }
+  },
+  "fixed_denominator_bounds": {
+    "1": [
+      78.90124186506583,
+      78.90398625279293
+    ],
+    "2": [
+      77.14456826774811,
+      77.15005704320231
+    ]
+  },
+  "full_audit": "9d1fbaf91e0dc7b83536ddfad7141c45bcb038c3ee8405faacdf77a5ee307462",
+  "resource_change": "db0dcefc78c5af82834e3420653d85853069d0e95c4092a1665811fcaf1c964c"
+}

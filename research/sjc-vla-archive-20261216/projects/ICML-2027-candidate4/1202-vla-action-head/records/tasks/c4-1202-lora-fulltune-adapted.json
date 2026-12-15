@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "c4-1202-lora-fulltune-adapted",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T12:46:19.390203+00:00",
+  "submitted_ns": 1796215579390221771,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "src/lora_vlm_eval.sh",
+    "launch",
+    "--root",
+    "runtime/lora_vlm_eval_full_tune",
+    "--arm",
+    "adapted"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 62,
+    "memory_gb": 245.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_eval.py": "e286a87d86b53c6accbe7693560deef67931967547693e57126458448903fedb",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_eval_model.py": "f77c8c713b763d7ad7467a35e3fff65a5253b5e008dd8855c2edb537ea0ac62c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/lora_vlm_eval_full_tune/profile.json": "dfaf84b96a0b887f8ed57d1848b253e5abea36b9b9c74e10cbb310d865d65df1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_eval_input.py": "2ca400fee1fddaa12be8539aa2a083a783794cbd0859012c65c2d77dbf986ddf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_eval.sh": "1112d0b1db60a933d97b62e47353afdebb0643b9f12eff86e204a12c73786365"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

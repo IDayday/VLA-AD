@@ -1,0 +1,855 @@
+{
+  "status": "FROZEN_SEVEN_ROUTE_REPAIRED_MODELS",
+  "models": [
+    {
+      "branch": "R1_LORA_SFT",
+      "source": {
+        "experiment": "S227",
+        "segment": 9,
+        "completed_updates": 13410,
+        "TRAIN": 93.22618281597919,
+        "TUNE": 91.74837975346682,
+        "TEST": 87.8685373782662,
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/configs/S227.json",
+          "sha256": "ecbca9e15992c028bceebfb7b7a7ac6acc57df6b20a77a7b1c1ec17635021519"
+        },
+        "weights": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S227/formal/segment09/weights.pt",
+          "sha256": "75279befce6a083aab599231d68fda6a729c8ad75c212e172f288fd94d73100a"
+        },
+        "source_model": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S227/formal/segment09/COMPLETE.json",
+          "sha256": "54076cf8e80f292cb971c9820af2431b2c7e005037a2244c42aa2d3b04f563c3"
+        },
+        "full_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S227_FULL_V1.json",
+          "sha256": "8a549f06319eb14c0fa8a6f4c844158d2faba2e1fa64ac7dc9135b2effa7d078"
+        },
+        "quality_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/S227_QUALITY_V2.json",
+          "sha256": "c9ce12c59b76ec4bdad2139fc78fd6462a32ab6567a2b2942170c2f01bd0adad"
+        },
+        "independent_population_acceptance": [
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S227_s09_TRAIN_V1.json",
+            "sha256": "d5649a0b1fb05b72f7de2ab8e1df426261bca7bf742142ba2260d8c17448df25"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S227_s09_TUNE_V1.json",
+            "sha256": "58a577229c23777d85dac2cca7c2a65a115e9f68926b6dc8df134645472f362c"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S227_s09_TEST_V1.json",
+            "sha256": "2a9562d71b5ff93a3f4bc73b5c770d6dd82e728be59f45b3f90bcb8d9d16a9ef"
+          }
+        ],
+        "selection": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S227/BEST_TUNE.json",
+          "sha256": "73ac47d5c6151d9f5a241e6f479dd10d12fb6c9d37fba44d53f1a9b150d95d01"
+        },
+        "seed": 20261027,
+        "full_population_sources": {
+          "TRAIN": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S227/segment09/TRAIN/COMPLETE.json",
+            "sha256": "6d68d501bbf745266ae57c8b4f9e85859d1fef516ed252919ae2b775e9d834ef"
+          },
+          "TUNE": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S227/segment09/TUNE/COMPLETE.json",
+            "sha256": "b6344ee37b5f721bad186121b6bd833c9df45176ebe69b6f0951c2170f51d1a0"
+          },
+          "TEST": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S227/segment09/TEST/COMPLETE.json",
+            "sha256": "8423e19e4fd9e340eb11b6ece7da53e5f2a18fd0b7a27ee7ee76076e3d6578d7"
+          }
+        }
+      },
+      "original_IL": {
+        "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+        "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/base/COMPLETE.json",
+        "sha256": "d75a143fdc5e8b255370eda18dc592553db490a51319310fa16c82a57164d5a2"
+      },
+      "post_conditions": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/input_cache_post/v1/COMPLETE.json",
+        "sha256": "f2f6f3e5058f5400f2c9400d101a5e6e8421546dcdc936eaf635a533671cc704"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/library/COMPLETE.json",
+        "sha256": "5e9c76668fc4cbbff3ebf6b0d4e4470d51bdfe7d8b5ad0f054bf177bc88da44f"
+      },
+      "A3": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/workflow/runs/B19_S2_R1_LORA_SFT_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "5b119d56efdc0f6b561dc9c2e6cc37df7ccec4d65457bc7ced273c688fcdd931"
+      },
+      "F": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/workflow/scorers/B19_S2_R1_LORA_SFT_K32_L1_S20261027/formal/epoch3/weights.pt",
+        "sha256": "e54c21f59b1c9e696c16fb3c64da4787e03b9ce3b3251daa18a03bacff449f57"
+      },
+      "F_epoch": 3,
+      "configuration": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/configs/R1_LORA_SFT_K32_L1_S20261027.json",
+        "sha256": "1f2e925ed7bede83e4d0a2522d130cf6b259b096b4e012c105d61ae473b097d6"
+      },
+      "source_code": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+        "sha256": "c730f39d056aefd593a4452fe827edefbf28949aa449b6607a77f38fabf9bce2"
+      },
+      "submitted_initial_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/resources/INITIAL_WORKFLOW_TASKS_V1.json",
+        "sha256": "ffc24996a696f318cfd83c961e1a44465b71b4236e1a672dceed15da718ede5c"
+      },
+      "submitted_A64_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/resources/A64_WORKFLOW_TASKS_V1.json",
+        "sha256": "a5b2cb10c13c1734418ec23869da07a727934a3befb3c296f7d56ddab9a2b3b6"
+      },
+      "submitted_feedback_and_training": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/resources/FEEDBACK_WORKFLOW_TASKS_V1.json",
+        "sha256": "a7c44b2ddad0e9452765ddd96432dd57d0e546cfbbcd9a0a9efeb04924ef571e"
+      },
+      "metadata_scope": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/acceptance/METADATA_SCOPE_V1.json",
+        "sha256": "8768330bd4bd11a73cfc848d636106c8dc152e7bdfcf68c5acd89c55a48cea69"
+      },
+      "behavior_diagnosis": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R1_LORA_SFT/acceptance/A3_BEHAVIOR_DIAGNOSIS_V1.json",
+        "sha256": "e171a83b35095533951341fb803618a3022619c630da9b9026ed9fbfeeef67f2"
+      },
+      "resource_policy": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/GT_PACKING_POLICY_V1.json",
+        "sha256": "7174fed2d09b339060bed41ae9142908cb15b8db27ad872db4c1a7a17f8eccfe"
+      }
+    },
+    {
+      "branch": "R2_LORA_GRPO",
+      "source": {
+        "experiment": "S228",
+        "segment": 3,
+        "completed_updates": 2048,
+        "TRAIN": 92.98747791738967,
+        "TUNE": 92.46689846075928,
+        "TEST": 88.54511033807789,
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/configs/S228.json",
+          "sha256": "a99a3a27efa13c432586b767937f0b1b417557125055ef91f3d34d5e3f44e536"
+        },
+        "weights": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S228/formal/segment03/weights.pt",
+          "sha256": "eafa12b4ebfa55a98aff622fc9f0507cd8d3ac485d81d13544dd7cdfcea6289c"
+        },
+        "source_model": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S228/formal/segment03/COMPLETE.json",
+          "sha256": "73a104ba78149a234be1eabe7759c769aa3a0ee37635ede43cebdedad4c56705"
+        },
+        "full_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S228_FULL_V1.json",
+          "sha256": "7e040228f57066b17daca28e5939d2939987c74f003d8a86c2d0bfc40cb8eef7"
+        },
+        "quality_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/S228_QUALITY_V2.json",
+          "sha256": "c358f085df6fd1d7c3a5e7077cb13b58cfe4dca925ab853c6cb55e70270b542e"
+        },
+        "independent_population_acceptance": [
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S228_s03_TRAIN_V1.json",
+            "sha256": "91dd09f2426f24c3dd6260025eed1c080433391f21468ed51a1a3a0b00e713ea"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S228_s03_TUNE_V1.json",
+            "sha256": "14c738be622138540df2e39447d7e9e33200134a0cd1cc5517034d0408b220f9"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S228_s03_TEST_V1.json",
+            "sha256": "dc1813e84b62466f8cd4a1e659a4c6a329fe508ba04760e25a5f814930330b3a"
+          }
+        ],
+        "selection": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S228/BEST_TUNE.json",
+          "sha256": "b6ab913f3fb7c7e49ab6ec946420e5e2106ddf6332bd69980a47047b7209da44"
+        },
+        "seed": 20261027,
+        "full_population_sources": {
+          "TRAIN": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S228/segment03/TRAIN/COMPLETE.json",
+            "sha256": "477dfc91b2dbf0e1884ab7e599feba7b5c5a62bac22fedbc76d7ed5b95082063"
+          },
+          "TUNE": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S228/segment03/TUNE/COMPLETE.json",
+            "sha256": "d5155ad028413df5387146b726ddb7c925e70b8e466c8161e3312dd2c0b2f393"
+          },
+          "TEST": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S228/segment03/TEST/COMPLETE.json",
+            "sha256": "94d59645180634af01e7feea55e5cc4e2796c573de239a05f3aef0196e309f6e"
+          }
+        }
+      },
+      "original_IL": {
+        "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+        "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/base/COMPLETE.json",
+        "sha256": "94ed23aa49a190b05b5f3c06021ac5150c3d53b6e617520484545133abe31053"
+      },
+      "post_conditions": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/input_cache_post/v1/COMPLETE.json",
+        "sha256": "85038579c52069f0f00e86217a1de3c90641ad90d0684a25b588201c72cec561"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/library/COMPLETE.json",
+        "sha256": "f5bd0ec0d6df10645ac38a4f6b1c1d51fa1a343b3ed0536b8c5d9ec49796e844"
+      },
+      "A3": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/workflow/runs/B19_S2_R2_LORA_GRPO_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "b8291d332da6c1b0a20fb45028612e3eb15a000502800d48daa6a5e749a66ef1"
+      },
+      "F": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/workflow/scorers/B19_S2_R2_LORA_GRPO_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "e6d39c2e084a43c5aa298de9113438840aad3f1b4706bbde2683203be0ce8315"
+      },
+      "F_epoch": 4,
+      "configuration": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/configs/R2_LORA_GRPO_K32_L1_S20261027.json",
+        "sha256": "9413c1333f86e20c9a0170c9350cdaaad736f8a487763213ccceb555c55fd7a6"
+      },
+      "source_code": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+        "sha256": "c730f39d056aefd593a4452fe827edefbf28949aa449b6607a77f38fabf9bce2"
+      },
+      "submitted_initial_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/resources/INITIAL_WORKFLOW_TASKS_V1.json",
+        "sha256": "dd0ecf4b9b4b973a608122b0798cebfe91819905489b1702fb782fe4c6539d47"
+      },
+      "submitted_A64_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/resources/A64_WORKFLOW_TASKS_V1.json",
+        "sha256": "b7e4c2d9b9aa025aec19049f6f16139e3c664f40a64807f35274af9b056c7506"
+      },
+      "submitted_feedback_and_training": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/resources/FEEDBACK_WORKFLOW_TASKS_V1.json",
+        "sha256": "71f2305508ad357281be7f06df640d18f614273c8ac1cb944f984f68f6d55c8c"
+      },
+      "metadata_scope": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/acceptance/METADATA_SCOPE_V1.json",
+        "sha256": "14a2a2a26f98d5566c60fe47422f3e1dec5e7c4fad2f16a93ef71c132cfed847"
+      },
+      "behavior_diagnosis": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R2_LORA_GRPO/acceptance/A3_BEHAVIOR_DIAGNOSIS_V1.json",
+        "sha256": "1fcefa7981d0c90508a2eda3405a27840e5f9875792ad12577ba3cc0d232061c"
+      },
+      "resource_policy": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/GT_PACKING_POLICY_V1.json",
+        "sha256": "7174fed2d09b339060bed41ae9142908cb15b8db27ad872db4c1a7a17f8eccfe"
+      }
+    },
+    {
+      "branch": "R3_JOINT_SFT",
+      "source": {
+        "experiment": "S231",
+        "segment": 7,
+        "completed_updates": 10728,
+        "TRAIN": 93.37573508456032,
+        "TUNE": 92.01908927366864,
+        "TEST": 88.0636944597915,
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/configs/S231.json",
+          "sha256": "bd09032b22c606d4e3d25b47b112c59850e3344250e92b7079a305a1cafa6085"
+        },
+        "weights": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S231/formal/segment07/weights.pt",
+          "sha256": "9aafa98abe2b9b42477beb883217d2e581367cac71df43c2bf539add9b7a9146"
+        },
+        "source_model": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S231/formal/segment07/COMPLETE.json",
+          "sha256": "cd26c0120b6eb373e90eba708ff296b7a5202e1d0ab42c8d0bd25c78b90ecb60"
+        },
+        "full_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S231_FULL_V1.json",
+          "sha256": "f91aecd15cd456daccd0f1e7b7c770fe943608d96f18b048573bfb20ee5c17fa"
+        },
+        "quality_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/S231_QUALITY_V2.json",
+          "sha256": "298418883b33b725eabeffb2ca77eefeff7b71923e404b8e3bc2a54c623e81cf"
+        },
+        "independent_population_acceptance": [
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S231_s07_TRAIN_V1.json",
+            "sha256": "9c847d79a3227e633a7c6873f83c97f89bb865c49fa6c61be17f8e4966aa0de3"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S231_s07_TUNE_V1.json",
+            "sha256": "2cb021f0cd5d20686e16f18faecb2cd2de157e59aaff9e1ece33304fa8cf5556"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S231_s07_TEST_V1.json",
+            "sha256": "1fcc1e54007aa46fec394aebb279f245cab00f9e8cec1c7386d2b975c8bc9f53"
+          }
+        ],
+        "selection": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S231/BEST_TUNE.json",
+          "sha256": "72931479e81986a30ab4c4f2c1fa2d4d055e45d068ce1ebe8f307321fc5c60c3"
+        },
+        "seed": 20261027,
+        "full_population_sources": {
+          "TRAIN": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S231/segment07/TRAIN/COMPLETE.json",
+            "sha256": "dd7a781b2d4ea70921ab06606b19099be52bc19ca512dbaf1af49ad26f2644cd"
+          },
+          "TUNE": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S231/segment07/TUNE/COMPLETE.json",
+            "sha256": "6b4d90dfa6e329c5bfc24387541a3b9000f79c37b1ea13438798e10f4e2c2a42"
+          },
+          "TEST": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S231/segment07/TEST/COMPLETE.json",
+            "sha256": "d5b53209d651fae026b233987a268d0f6a6af66859157acda0eac1f98f3bc7b6"
+          }
+        }
+      },
+      "original_IL": {
+        "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+        "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/base/COMPLETE.json",
+        "sha256": "98d83e9ffb26fcfc32cf0af802a78509a48b548836ba5e3e3aade3689e4b0e46"
+      },
+      "post_conditions": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/input_cache_post/v1/COMPLETE.json",
+        "sha256": "f617503a4eae64cd9a6834ee7f18e07abbd0c8d4529e75efd243b97e080038f6"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/library/COMPLETE.json",
+        "sha256": "e2c9e380d590b89a49ed145bf353cee5f6a07bfb816c6580b7f047923b333844"
+      },
+      "A3": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/workflow/runs/B19_S2_R3_JOINT_SFT_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "f4f704f9602bb18f0476edbfab197fc53c12802a01feccda12e7e033913951b5"
+      },
+      "F": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/workflow/scorers/B19_S2_R3_JOINT_SFT_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "a399ee329a993053efe69a0d1827425c9b6dd570d87280b465c0658db69a2a1f"
+      },
+      "F_epoch": 4,
+      "configuration": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/configs/R3_JOINT_SFT_K32_L1_S20261027.json",
+        "sha256": "d48632042bd319c4b9df4b21138b326afb45e8172131905092ef7bb2f4cdaaed"
+      },
+      "source_code": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+        "sha256": "c730f39d056aefd593a4452fe827edefbf28949aa449b6607a77f38fabf9bce2"
+      },
+      "submitted_initial_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/resources/INITIAL_WORKFLOW_TASKS_V1.json",
+        "sha256": "8094866059cca6cf1bf5e8ce5911b2577721c220948560fe394f6fda7c31db83"
+      },
+      "submitted_A64_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/resources/A64_WORKFLOW_TASKS_V1.json",
+        "sha256": "55d91306fe49cd52e56fb1de811f705b29a06c3074e1f913be7223aee9ed5626"
+      },
+      "submitted_feedback_and_training": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/resources/FEEDBACK_WORKFLOW_TASKS_V1.json",
+        "sha256": "851b2c33ef35aa367a8fd3facba59640a829737fe3eb9a3c4cbd31ea04a4e709"
+      },
+      "metadata_scope": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/acceptance/METADATA_SCOPE_V1.json",
+        "sha256": "06a894aaee2ec8a3f5faf8190297c46ef31d73de858b77581ecf8ce1fe08b60b"
+      },
+      "behavior_diagnosis": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R3_JOINT_SFT/acceptance/A3_BEHAVIOR_DIAGNOSIS_V1.json",
+        "sha256": "b4c545e4ac458aa9f4a3bfaa21d0418122d606317ba9b5c6365af914ed746657"
+      },
+      "resource_policy": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/GT_PACKING_POLICY_V1.json",
+        "sha256": "7174fed2d09b339060bed41ae9142908cb15b8db27ad872db4c1a7a17f8eccfe"
+      }
+    },
+    {
+      "branch": "R4_JOINT_GRPO",
+      "source": {
+        "experiment": "S233",
+        "segment": 0,
+        "completed_updates": 512,
+        "TRAIN": 91.90322349705711,
+        "TUNE": 91.25762075931638,
+        "TEST": 87.84902087200572,
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/configs/S233.json",
+          "sha256": "1cc34be4930ca787e498dfeafd0c5553b83cfad9c4ada764242f664893ef8795"
+        },
+        "weights": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S233/formal/segment00/weights.pt",
+          "sha256": "4b7143a24425a119fbddda3558beced7ccd271f75755a8e761df3ba1311bb706"
+        },
+        "source_model": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S233/formal/segment00/COMPLETE.json",
+          "sha256": "55bdc3a2d4cad6ffe2f860d224ac06b299913fe0a491125b577999bc6f427f7e"
+        },
+        "full_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S233_FULL_V1.json",
+          "sha256": "910200a81e122c3e7d68ff1afdbe1d64847a763ff4cb2317475019f5d29b7a76"
+        },
+        "quality_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/S233_QUALITY_V2.json",
+          "sha256": "9250aba45dfa7db490fb41b35473810fd4079d7af8c1dede06403b6c9ef7f50b"
+        },
+        "independent_population_acceptance": [
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S233_s00_TRAIN_V1.json",
+            "sha256": "b812d526d056b378025c37d52b04ca2a3088a543b5b732d79644ca0a8fff91f7"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S233_s00_TUNE_V1.json",
+            "sha256": "470049734a60b9d5473f46675ef78638b607f22a75eb04a2d054179176d59014"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S233_s00_TEST_V1.json",
+            "sha256": "a688cb299985ec95be1c537a90adfb14dc74f183caf1a43a88fda5eacbf6089a"
+          }
+        ],
+        "selection": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S233/BEST_TUNE.json",
+          "sha256": "edf16925f6890f15e84eda991a3b671862f43564e377f9c914e209790e0db2e8"
+        },
+        "seed": 20261027,
+        "full_population_sources": {
+          "TRAIN": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S233/segment00/TRAIN/COMPLETE.json",
+            "sha256": "98a2b91e905a834a194512dd91d7e7287dc351ed3c612ac4a3129dd059e4ef2c"
+          },
+          "TUNE": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S233/segment00/TUNE/COMPLETE.json",
+            "sha256": "f423f7ff02c279d751dea37176afc80f2222971153784bceeeb57b352314d8d0"
+          },
+          "TEST": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S233/segment00/TEST/COMPLETE.json",
+            "sha256": "93d24d826bd856d7ccb08bd79c9d6c96d480dc5e239e7eff2567aa360c07f7e7"
+          }
+        }
+      },
+      "original_IL": {
+        "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+        "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/base/COMPLETE.json",
+        "sha256": "0fdcbb9eabbb11b8a7d4f07b8992d612ef87b62bcbd8a56686f17fd7a20a3379"
+      },
+      "post_conditions": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/input_cache_post/v1/COMPLETE.json",
+        "sha256": "859b203d17297401ad47791ca870210f68215174bd1aa0ead6ca2250fb7acbca"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/library/COMPLETE.json",
+        "sha256": "73df486b5585de62d1cbdf523fc70b64ababde69fcbd06558355c0dcfd261ded"
+      },
+      "A3": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/workflow/runs/B19_S2_R4_JOINT_GRPO_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "32cc7f5a96a05e1e949d7289e8109f3fb05d9bcfa458f00fdf73aab84463a09a"
+      },
+      "F": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/workflow/scorers/B19_S2_R4_JOINT_GRPO_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "45d164f291860a6fc5582d53eb3f2c5e6ca5db89f9400a7416720d8955cd0560"
+      },
+      "F_epoch": 4,
+      "configuration": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/configs/R4_JOINT_GRPO_K32_L1_S20261027.json",
+        "sha256": "e6a98c230b597e11b21c0a821d91b8cad02865fd4dd541eb2004ff2638331e8d"
+      },
+      "source_code": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+        "sha256": "c730f39d056aefd593a4452fe827edefbf28949aa449b6607a77f38fabf9bce2"
+      },
+      "submitted_initial_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/resources/INITIAL_WORKFLOW_TASKS_V1.json",
+        "sha256": "1f8c67f80cdaeefcfdbcf7daae255b22190a6a980119b30f8d64c9eaa3d02034"
+      },
+      "submitted_A64_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/resources/A64_WORKFLOW_TASKS_V1.json",
+        "sha256": "37554e697e9d2e8fbc3a65a604f6196b427f83cebd417099961722131a8bc516"
+      },
+      "submitted_feedback_and_training": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/resources/FEEDBACK_WORKFLOW_TASKS_V1.json",
+        "sha256": "a971617443761a25fef8c1b503b41b6f175810ee545f556d267657d8f07fd40c"
+      },
+      "metadata_scope": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/acceptance/METADATA_SCOPE_V1.json",
+        "sha256": "1b0a3e185f0c425ee5c08615f7f435bb9e25bb85c77350086c30fffa5ae3b499"
+      },
+      "behavior_diagnosis": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R4_JOINT_GRPO/acceptance/A3_BEHAVIOR_DIAGNOSIS_V1.json",
+        "sha256": "23dd8dab4dbc8575107957fdc93e93760ff39b30bd15b5c3ade016d25f2f0b33"
+      },
+      "resource_policy": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/GT_PACKING_POLICY_V1.json",
+        "sha256": "7174fed2d09b339060bed41ae9142908cb15b8db27ad872db4c1a7a17f8eccfe"
+      }
+    },
+    {
+      "branch": "R5_FULL_SFT",
+      "source": {
+        "experiment": "S241",
+        "segment": 7,
+        "completed_updates": 10728,
+        "TRAIN": 92.76958932254445,
+        "TUNE": 91.3322932874744,
+        "TEST": 88.35416286609129,
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/configs/S241.json",
+          "sha256": "ab8c313fa0aacee01acd726ba2b99b82c28cd20340a5f9fddcd0746770b4e9a8"
+        },
+        "weights": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S241/formal/segment07/weights.pt",
+          "sha256": "c30d36e3f019cb052ecd79c2a648c7c9a26c2226fce482c83d482e13c7f4f448"
+        },
+        "source_model": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S241/formal/segment07/COMPLETE.json",
+          "sha256": "50846cad6633a46b95627d483aaee2eb7f424fa7eb3df9b0e6c584c0da269827"
+        },
+        "full_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S241_FULL_V1.json",
+          "sha256": "d58aea2ef32f30616404bd248d9280ea427012223eee8a7f6775ca61d4db1dba"
+        },
+        "quality_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/S241_QUALITY_V2.json",
+          "sha256": "555719fa6765d061c8a4bb109d9dd02ee941eef9f4fe16152c620fb5ec6ee6da"
+        },
+        "independent_population_acceptance": [
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S241_s07_TRAIN_V1.json",
+            "sha256": "b3d26c5e9d3662135d34c29d8262f3ce49f087388c3576668888dfe5515431e4"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S241_s07_TUNE_V1.json",
+            "sha256": "f5fe7eca09d2f80a69ac7cfb4640de901924e5b0a6efaf3a46dbb381f784179c"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S241_s07_TEST_V1.json",
+            "sha256": "c71c4bef01c9277e1dd515715a2c83a35238a5d2d0ccdc1ba0a84efc6d8e811c"
+          }
+        ],
+        "selection": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S241/BEST_TUNE.json",
+          "sha256": "57a51b8cd6fc871122194d6d631975ef1869ca9329359ab96ff209b4ad7d379a"
+        },
+        "seed": 20261027,
+        "full_population_sources": {
+          "TRAIN": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S241/segment07/TRAIN/COMPLETE.json",
+            "sha256": "2f0a52ac44f623c31cdd07fbe51453d0eb89c2a06b8013e07ca83595b45ccd3f"
+          },
+          "TUNE": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S241/segment07/TUNE/COMPLETE.json",
+            "sha256": "e3c7dbbcc137a6830a7bca3056593e49de74fd3b4e29d97958907f8d71c3368a"
+          },
+          "TEST": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S241/segment07/TEST/COMPLETE.json",
+            "sha256": "afaaae6e390d00464dcf29f01c2bdcd2134b5484c07da95d84f4224d7340eccb"
+          }
+        }
+      },
+      "original_IL": {
+        "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+        "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/base/COMPLETE.json",
+        "sha256": "17ef5a96b59c967502a7d51b3124ab267d92683d1b6f89f2c43b8e12db088e93"
+      },
+      "post_conditions": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/input_cache_post/v1/COMPLETE.json",
+        "sha256": "9d80aa9c926995b3df0f730b0c70f10cae451f65f755f96772718cc6e816ed8b"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/library/COMPLETE.json",
+        "sha256": "e806c8db3565a753ee9e4f9a5707f2af0b2e7fe8825870a3cd5d27ad8b918a08"
+      },
+      "A3": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/workflow/runs/B19_S2_R5_FULL_SFT_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "f923c9b7a5c00ffc3a49fb5126aea5171e64bdc14ec761cce09c98a688c3a04f"
+      },
+      "F": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/workflow/scorers/B19_S2_R5_FULL_SFT_K32_L1_S20261027/formal/epoch3/weights.pt",
+        "sha256": "f2cf93b40e15c0fdf06e8743d99530a42c67283d4df1cde68ad6d356460693bd"
+      },
+      "F_epoch": 3,
+      "configuration": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/configs/R5_FULL_SFT_K32_L1_S20261027.json",
+        "sha256": "fd558d4a823b163801162eae9b61a914191f7b5d7042b272cff71b5d95f772e3"
+      },
+      "source_code": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+        "sha256": "c730f39d056aefd593a4452fe827edefbf28949aa449b6607a77f38fabf9bce2"
+      },
+      "submitted_initial_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/resources/INITIAL_WORKFLOW_TASKS_V1.json",
+        "sha256": "f6536dd338749d8c567583004a17cc8e5d63b9ca1cb0e84a252db18584e60cbc"
+      },
+      "submitted_A64_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/resources/A64_WORKFLOW_TASKS_V1.json",
+        "sha256": "f2740271bafb1f03d8b2f532ac146597483fcd19acc9c8fc12c1621d2b284998"
+      },
+      "submitted_feedback_and_training": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/resources/FEEDBACK_WORKFLOW_TASKS_V1.json",
+        "sha256": "92f907402c1420d0dc6edf47f87719044056a901fce5da3bab216583b9cd6bfe"
+      },
+      "metadata_scope": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/acceptance/METADATA_SCOPE_V1.json",
+        "sha256": "5b86d84765176642d5cb2c07d5cab8d89ccd28944429ee3cecff133dc79db375"
+      },
+      "behavior_diagnosis": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R5_FULL_SFT/acceptance/A3_BEHAVIOR_DIAGNOSIS_V1.json",
+        "sha256": "d5d6e65efc2d06caad00bf28218c71f77f705818af537d63171ae11cc7e05312"
+      },
+      "resource_policy": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/GT_PACKING_POLICY_V1.json",
+        "sha256": "7174fed2d09b339060bed41ae9142908cb15b8db27ad872db4c1a7a17f8eccfe"
+      }
+    },
+    {
+      "branch": "R6_LORA_DISTILL",
+      "source": {
+        "experiment": "S237",
+        "segment": 2,
+        "completed_updates": 4023,
+        "TRAIN": 94.66977809522908,
+        "TUNE": 92.47302386874863,
+        "TEST": 88.1662101137413,
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/configs/S237.json",
+          "sha256": "1ad485970d3f14a13ef841f787c667d20e630287d704053e416b1448c711bfab"
+        },
+        "weights": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S237/formal/segment02/weights.pt",
+          "sha256": "ba69280cd951edc28b94f48e23339a0f9f1ed5035bf2fa41292633cda0706bf1"
+        },
+        "source_model": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S237/formal/segment02/COMPLETE.json",
+          "sha256": "6aa8af7eb5c412d6614ad66bd7f99790683290e10394cc9e3abe41fcf4621210"
+        },
+        "full_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S237_FULL_V1.json",
+          "sha256": "72646490fff5ea79cf5bbf214ff8995ae8413e86640d241b737ad25123207325"
+        },
+        "quality_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/S237_QUALITY_V2.json",
+          "sha256": "f2d3568676dc526a8d153936930e672bbe5bbdfdc336a692c6f233bbfe1f1ec5"
+        },
+        "independent_population_acceptance": [
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S237_s02_TRAIN_V1.json",
+            "sha256": "6c5879199088757605cf8a9925f80ed66cc11dd4c39e9103084d825d37c4ab23"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S237_s02_TUNE_V1.json",
+            "sha256": "43b38a8d8ef22b36d2a964a27a986cf14c1093e6f7951039103caabed2f76da1"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S237_s02_TEST_V1.json",
+            "sha256": "ab49cb74ff0cfec82aae2c3033891946f9fb3a41ceddc6fbce6c1846bc336691"
+          }
+        ],
+        "selection": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S237/BEST_TUNE.json",
+          "sha256": "978515ceb1cc5f0057d88b3b05cbfed1644fc1d2a1b5121976c8ec315e7f5a0b"
+        },
+        "seed": 20261027,
+        "full_population_sources": {
+          "TRAIN": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S237/segment02/TRAIN/COMPLETE.json",
+            "sha256": "ec77be8965104454d9daadc1d63585c90bd6c7de2febc73956c5780ade86621c"
+          },
+          "TUNE": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S237/segment02/TUNE/COMPLETE.json",
+            "sha256": "1bbdf971acdb00991aedb3f6bdaa5d164d67b593214db94b1b58fbae0fc7a06b"
+          },
+          "TEST": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S237/segment02/TEST/COMPLETE.json",
+            "sha256": "afde89edd21cf02f91fee4d42744a525cd775327bb756140df3b5a8ec315c291"
+          }
+        }
+      },
+      "original_IL": {
+        "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+        "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/base/COMPLETE.json",
+        "sha256": "41c9d755ad442056ea475118327a62d8aeadfc973ee79baa31bcb7f38e3e03ad"
+      },
+      "post_conditions": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/input_cache_post/v1/COMPLETE.json",
+        "sha256": "c61640411009bd96127a790bfce96000ce0763688893387bb9e1d1941e666a54"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/library/COMPLETE.json",
+        "sha256": "548bc53f92d0963fc9c712e7a77ce6ba1010349d491cfd8715c55d90986b445a"
+      },
+      "A3": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/workflow/runs/B19_S2_R6_LORA_DISTILL_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "00176fb8808bbeb5ef5fee058521765cd2c1a87abae827da1e95afac886c50ff"
+      },
+      "F": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/workflow/scorers/B19_S2_R6_LORA_DISTILL_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "324ec05cdb42e7650efe1a2ade15f66eb24d3ccb16587f6b50452d16aa913f95"
+      },
+      "F_epoch": 4,
+      "configuration": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/configs/R6_LORA_DISTILL_K32_L1_S20261027.json",
+        "sha256": "f6ae27435d88f8538b49391a2c9decf5c08c64bd034aeb45e61dc6822cbf4ea5"
+      },
+      "source_code": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+        "sha256": "c730f39d056aefd593a4452fe827edefbf28949aa449b6607a77f38fabf9bce2"
+      },
+      "submitted_initial_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/resources/INITIAL_WORKFLOW_TASKS_V1.json",
+        "sha256": "db6b949c5e8ea86dc7dcff16faaac17c71e818fa0e885c74fae721c8452a6685"
+      },
+      "submitted_A64_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/resources/A64_WORKFLOW_TASKS_V1.json",
+        "sha256": "cf9fa9a68e6a4d3202ac644b4d013fe34662c5bf348467b5043cf7cfc2e0802a"
+      },
+      "submitted_feedback_and_training": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/resources/FEEDBACK_WORKFLOW_TASKS_V1.json",
+        "sha256": "db2e68a8897fd3d0374caa3f820a4d3cc80a01926745f79081d7946f9c92961e"
+      },
+      "metadata_scope": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/acceptance/METADATA_SCOPE_V1.json",
+        "sha256": "4071adfb8ad26dbcd07a4df992ab3dcec218a2b58d61a7ad810870fc8af1223a"
+      },
+      "behavior_diagnosis": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R6_LORA_DISTILL/acceptance/A3_BEHAVIOR_DIAGNOSIS_V1.json",
+        "sha256": "e1e2700ed272b6dc8fb9a5325518af3debf6d0e5e3ea326045bb5f89991650a1"
+      },
+      "resource_policy": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/GT_PACKING_POLICY_V1.json",
+        "sha256": "7174fed2d09b339060bed41ae9142908cb15b8db27ad872db4c1a7a17f8eccfe"
+      }
+    },
+    {
+      "branch": "R7_FULL_T",
+      "source": {
+        "experiment": "S243",
+        "segment": 3,
+        "completed_updates": 5364,
+        "TRAIN": 94.6954480475215,
+        "TUNE": 92.25567530368872,
+        "TEST": 88.87921902167736,
+        "config": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/configs/S243.json",
+          "sha256": "f2f51202fb62fd1009aa0b448fdbef17537b02072a49c5f7cd4855937db44bb5"
+        },
+        "weights": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S243/formal/segment03/weights.pt",
+          "sha256": "7312ac4c923af04d8dd6e1e007242032e413846d8c629629acfeeafd4d97176e"
+        },
+        "source_model": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S243/formal/segment03/COMPLETE.json",
+          "sha256": "f074136d03aa441d63de08cb1d2d9ffcdd282951040c406eead2957dd959e294"
+        },
+        "full_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/S243_FULL_V1.json",
+          "sha256": "1ee8e5158548642bf8f0afb07dfcce222f28e34db729e20c41f4f08972349d58"
+        },
+        "quality_acceptance": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/analysis/S243_QUALITY_V2.json",
+          "sha256": "4c1348b4878d2e8f34ce2848587a1541f3db7f2bc6c2261fca094d275b1fb5a7"
+        },
+        "independent_population_acceptance": [
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S243_s03_TRAIN_V1.json",
+            "sha256": "9d7a3ec2265dc00c5869e322f1d2075e648a5f892afd8e2bfca6433ca17cecdd"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S243_s03_TUNE_V1.json",
+            "sha256": "64cbacc0bd6b54d14e7e7a13a94a212fa3fbaccc7378748f69237fdbd2689983"
+          },
+          {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/acceptance/independent_populations/S243_s03_TEST_V1.json",
+            "sha256": "b6e89bd8f21bf4d672bffd17afe8a952411d57e1ac4c308a2881ca895969aa3b"
+          }
+        ],
+        "selection": {
+          "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S243/BEST_TUNE.json",
+          "sha256": "97b8fc896d31b6a516a86a6e5c4bbfb70a7a4a591c06b2b7b5efd7d98d081b8d"
+        },
+        "seed": 20261027,
+        "full_population_sources": {
+          "TRAIN": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S243/segment03/TRAIN/COMPLETE.json",
+            "sha256": "389ef63bbb999a42b3bc138ea8f15bb134b3301daab1142c3998f62745096187"
+          },
+          "TUNE": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S243/segment03/TUNE/COMPLETE.json",
+            "sha256": "c520ca421617bf2bc78384e3d46605ae62f02509b979c0f863f29807c401abb4"
+          },
+          "TEST": {
+            "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/evaluation/S243/segment03/TEST/COMPLETE.json",
+            "sha256": "42507e624a95d0b775fe5d74b1635cd4ac53add34fc6114b2d3672b698ce7e38"
+          }
+        }
+      },
+      "original_IL": {
+        "path": "/mnt/workspace/ReCogDrive/1102-navsim_v2_epdms_evaluation/il_baseline/resources/MODEL.json",
+        "sha256": "768417e9036c5034d51bba44192c6e0dee70175caa7b930fc0508979e99b3720"
+      },
+      "native_G": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/base/COMPLETE.json",
+        "sha256": "e97be1b13ad366e418a44cf9b4180b5110408f98abb44a563f2ea09e1a43e57e"
+      },
+      "post_conditions": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/input_cache_post/v1/COMPLETE.json",
+        "sha256": "4ecc5f534737a04fb706a5db84bd0d455066a5a31c29acd206605b86b9155168"
+      },
+      "library": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/library/COMPLETE.json",
+        "sha256": "add33c883fc68965105d7ff010520c550267996ec66083b3731b6a82fd486019"
+      },
+      "A3": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/workflow/runs/B19_S2_R7_FULL_T_K32_L1_S20261027/formal/epoch4/weights.pt",
+        "sha256": "863021ed68b089afce89ead9675b1c875949330d394aef66274c0660adf58795"
+      },
+      "F": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/workflow/scorers/B19_S2_R7_FULL_T_K32_L1_S20261027/formal/epoch3/weights.pt",
+        "sha256": "2dc1f9357155d74b3d2cd5a8aae30b6f71f1f194a80867f1f826b31131936a11"
+      },
+      "F_epoch": 3,
+      "configuration": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/configs/R7_FULL_T_K32_L1_S20261027.json",
+        "sha256": "a6a915a7035c7431972776d52c73b86680dce805ea6dd76ba5cd02bff62d8daa"
+      },
+      "source_code": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/WORKFLOW_RUNTIME_BUILD_V1.json",
+        "sha256": "c730f39d056aefd593a4452fe827edefbf28949aa449b6607a77f38fabf9bce2"
+      },
+      "submitted_initial_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/resources/INITIAL_WORKFLOW_TASKS_V1.json",
+        "sha256": "ebe671a5c6ea806e2fbd35feaa26195b428ee4070619e730c7316b366d962a3d"
+      },
+      "submitted_A64_workflow": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/resources/A64_WORKFLOW_TASKS_V1.json",
+        "sha256": "9c80647b08f2feda6297aeaed593e9dfe67f3999906e3f2425873a488249bdd2"
+      },
+      "submitted_feedback_and_training": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/resources/FEEDBACK_WORKFLOW_TASKS_V1.json",
+        "sha256": "7bacf4c4aeb0c3b32df04f8bed1c8bfef7c94408575e925d21f99b19ac06b4b6"
+      },
+      "metadata_scope": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/acceptance/METADATA_SCOPE_V1.json",
+        "sha256": "672e56f31b9db691602b277577962a7dc19cd21ded65bb4227286f8729f49c82"
+      },
+      "behavior_diagnosis": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/R7_FULL_T/acceptance/A3_BEHAVIOR_DIAGNOSIS_V1.json",
+        "sha256": "8c802519690046b395e09c92841e0114047fbe351f590f0624a323d9c8fe7125"
+      },
+      "resource_policy": {
+        "path": "/mnt/workspace/ReCogDrive/1110-posttrained_base_repair_workflow_batch19/stage2/resources/GT_PACKING_POLICY_V1.json",
+        "sha256": "7174fed2d09b339060bed41ae9142908cb15b8db27ad872db4c1a7a17f8eccfe"
+      }
+    }
+  ],
+  "original_assets_still_required": true,
+  "not_a_merged_standalone_package": true,
+  "time": "2026-11-13T08:17:53.191004+00:00"
+}

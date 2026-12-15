@@ -1,0 +1,53 @@
+{
+  "dry_run": true,
+  "model_turns": 0,
+  "forbidden_project_markers": [],
+  "neutral_marker_count": 1,
+  "roles": [
+    [
+      "additional_tools",
+      "developer"
+    ],
+    [
+      "message",
+      "developer"
+    ],
+    [
+      "message",
+      "developer"
+    ],
+    [
+      "message",
+      "developer"
+    ],
+    [
+      "message",
+      "developer"
+    ],
+    [
+      "message",
+      "user"
+    ],
+    [
+      "message",
+      "user"
+    ]
+  ],
+  "cwd_prefix": "neutral_tmpfs",
+  "tools": [
+    "functions.exec",
+    "functions.wait",
+    "functions.request_user_input",
+    "functions.request_user_input_async",
+    "functions.send_message_to_user_async",
+    "clock.sleep",
+    "collaboration.followup_task",
+    "collaboration.interrupt_agent",
+    "collaboration.list_agents",
+    "collaboration.send_message",
+    "collaboration.spawn_agent",
+    "collaboration.wait_agent"
+  ],
+  "utf8_bytes": 63411,
+  "bundled_skill_sources_in_context": true
+}

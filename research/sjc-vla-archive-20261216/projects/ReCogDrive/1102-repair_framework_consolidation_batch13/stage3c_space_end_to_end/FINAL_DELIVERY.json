@@ -1,0 +1,91 @@
+{
+  "status": "PASS_B13_SPACE_CONTROLS_FULL_DELIVERY_AND_USER_GENERALIZATION_SCOPE",
+  "time": "2026-11-04T05:58:57.157144+00:00",
+  "full_behavior_and_model_acceptance": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end/FINAL_ACCEPTANCE.json",
+    "sha256": "89254b387fe5f54f764081d66d31b8d00bd03f7a10d807fbf5afaa44bb30ae46"
+  },
+  "matched_dimension_complete_table": [
+    {
+      "space": "D48",
+      "population": "TRAIN",
+      "Oracle": 97.22952345362991,
+      "ordinary_three_seed_mean": 95.87590801829674,
+      "ordinary_delta_Base": 0.9595925034445543
+    },
+    {
+      "space": "D48",
+      "population": "TUNE",
+      "Oracle": 97.27105865004425,
+      "ordinary_three_seed_mean": 95.67692560763496,
+      "ordinary_delta_Base": 0.9814603964693163
+    },
+    {
+      "space": "D48",
+      "population": "TEST",
+      "Oracle": 95.86499134972745,
+      "ordinary_three_seed_mean": 92.20463403771716,
+      "ordinary_delta_Base": 1.7253215631714625
+    },
+    {
+      "space": "D64",
+      "population": "TRAIN",
+      "Oracle": 97.19761825271938,
+      "ordinary_three_seed_mean": 95.88531082534597,
+      "ordinary_delta_Base": 0.9689953104937814
+    },
+    {
+      "space": "D64",
+      "population": "TUNE",
+      "Oracle": 97.2106939579961,
+      "ordinary_three_seed_mean": 95.62972961507467,
+      "ordinary_delta_Base": 0.934264403909026
+    },
+    {
+      "space": "D64",
+      "population": "TEST",
+      "Oracle": 95.73847342541946,
+      "ordinary_three_seed_mean": 92.17832689893471,
+      "ordinary_delta_Base": 1.69901442438902
+    },
+    {
+      "space": "FULL384",
+      "population": "TRAIN",
+      "Oracle": 97.23857305123948,
+      "ordinary_three_seed_mean": 95.88269753838892,
+      "ordinary_delta_Base": 0.9663820235367382
+    },
+    {
+      "space": "FULL384",
+      "population": "TUNE",
+      "Oracle": 97.2622944888456,
+      "ordinary_three_seed_mean": 95.65180245300401,
+      "ordinary_delta_Base": 0.9563372418383693
+    },
+    {
+      "space": "FULL384",
+      "population": "TEST",
+      "Oracle": 95.98171251538517,
+      "ordinary_three_seed_mean": 92.18367477295487,
+      "ordinary_delta_Base": 1.7043622984091797
+    }
+  ],
+  "per_cluster_diagnostics": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end/generalization_audit_v1/COMPLETE.json",
+    "sha256": "4ddd9a00c6a32f59659b7666a2da7efa23583e8c64b7a74d61d6a8eb765acb9c"
+  },
+  "orthogonal_error_decomposition": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end/projection_error_decomposition_v1/COMPLETE.json",
+    "sha256": "62479b9d6ef921f127546baba1af3bd1f7cb105d71be4c2ab0bf1621d4c87320"
+  },
+  "matched_all_population_Oracle": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end/ALL_THREE_DIMENSION_ORACLE_AUDIT.json",
+    "sha256": "d3d5c419eac4feefba43c117c9ce2c1b261ab0f652ec3af563c3c14690ef12d9"
+  },
+  "conclusion": "Learned orientation beats random orientation. D48/D64/full384 ordinary performance is close; no demonstrated D48 generalization advantage. Full384 has slightly higher held TEST Oracle despite worse coordinate prediction error.",
+  "report": {
+    "path": "/mnt/workspace/ReCogDrive/doc/work-output/1102-repair_framework_consolidation_batch13/stage3c_space_end_to_end.html",
+    "sha256": "66b13a5163c9a10aa73250919219580f90559b9ec69f7bcf748ac315b953b348"
+  },
+  "HTML_anchors_checked": true
+}

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-26T08:30:15.203745+00:00",
+  "anchor": "v008-original-residual",
+  "candidates": [
+    "v009-original-large",
+    "v010-original-visual",
+    "v011-original-mirror"
+  ],
+  "selection": "Complete both independent TUNE cohorts, with each of four deltas versus v008 positive; rank descending on minimum delta then mean delta. Prefer four gains >=1.5, otherwise advance best positive once at round end.",
+  "test": "Freeze the winning policy before constructing its full-test scoring; same 12146, three seeds, official v1.1 and v2.2.",
+  "cohorts": [
+    "dev2048",
+    "confirm3072"
+  ]
+}

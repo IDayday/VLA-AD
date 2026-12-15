@@ -1,0 +1,32 @@
+\subsection{Held-out driving with a full-scale Edge student}
+\label{sec:edge_full}
+Does the observation-conditioned student remain competitive when it must produce and choose every command itself? We train on all 72,075 source scenes and select each policy family on 6,843 design scenes, before evaluating 12,146 NAVTEST scenes. The 64-slot head uses 132 image-region features and an observation query from a frozen Alpamayo 2 Edge VLM \citep{edgeofficial}. Each slot attends to the current image features and to the other proposals. An ego-conditioned template and a learned residual generate eight poses. During training, we regress the two teacher winners, one per protocol, and distill scores on all 64 slots. At deployment a single forward pass chooses the highest mean predicted protocol score. No scene labels or teacher are needed. A matched single-trajectory student learns directly from DrivoR and logged actions \citep{drivor}. Appendix~\ref{app:edge_full} gives the upstream exposure and independent selection rules.
+
+\begin{table}[t]
+\caption{Native results. Both NAVTEST columns evaluate identical model outputs on the same 12,146 observations. V2 includes cross-frame comfort. NavHard uses all 225 two-stage groups. Representative seeds were fixed before testing.}
+\label{tab:edgefull}
+\centering\small
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrr}
+\toprule
+G2 Edge action head & PDMS & ePDMS & NavHard \\
+\midrule
+Demonstration, mean of 3 & 88.53 & 88.93 & 29.99 \\
+Single trajectory, representative & 93.03 & 91.28 & 33.08 \\
+Single trajectory, mean of 3 & 93.04 & 91.15 & 34.27 \\
+64 proposals, representative & 93.48 & 91.41 & 40.77 \\
+64 proposals, second seed & 93.02 & 90.86 & 42.34 \\
+64 proposals, mean of 2 & 93.25 & 91.14 & 41.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to single-trajectory distillation, the 64-proposal policy averages $+0.21$ PDMS and $-0.02$ ePDMS across the fixed training seeds (Table~\ref{tab:edgefull}). The paired 95\% intervals across 44 source drives are $[-0.15,0.55]$ and $[-0.45,0.37]$. Against demonstration learning, the gains are $4.72$ $[3.67,5.74]$ and $2.21$ $[1.27,3.10]$. As an additional control specified after seeing those scores, we select a direct student of World4Scorer by the same internal design criterion over three point-distillation variants. All three seeds of the selected v2-target student average 92.09/90.95. The proposal-minus-point difference with this common teacher is $1.16$ $[0.58,1.73]$ PDMS and $0.19$ $[-0.42,0.81]$ ePDMS. The proposed trajectory set, score supervision and capacity still change together. The deployed proposal student uses only learned teacher scores in this full-scale comparison. The improvement caused by realigning native labels was measured in the fixed-generator study (Table~\ref{tab:support_transfer}). World4Scorer itself reports 94.0 PDMS and 91.4 ePDMS in its standard configuration \citep{w4s}.
+
+On two-stage NavHard the proposal student gains $7.28$ over the DrivoR student ($[4.38,10.18]$, resampling 225 paired two-stage groups). Stage-one scores differ by 3.66 and stage-two scores by 7.47. The final metric multiplies linked stages before aggregating. The matched-teacher point student scores 37.51 on NavHard. The 64-proposal gain of 4.04 survives clustering by either 225 groups $[0.99,7.05]$ or 34 source recordings $[0.88,6.81]$. The DrivoR contrast changes the source teacher, decoder and choice rule together.
+
+\paragraph{Realigning a full-scale student's scores.}
+We freeze both complete 72,075-scene proposal generators, then refit their scoring heads on the same 5,120 training observations. The primary treatment gives equal weight to the learned teacher score on its own action and the simulated return of the student's actual action. A matched treatment preserves the soft half and simulates the teacher's corresponding trajectory for the other half. Both heads start from identical weights and use identical actions and training updates. Their only difference is the command receiving the simulated label. Before external evaluation we locked both treatments, the unmodified proposer and the smaller seed as representative.
+
+On NAVTEST, realignment scores 93.77/91.41 and 93.52/91.17 for the two seeds. The average gains over the original proposer are $0.393$ PDMS $[0.277,0.505]$ and $0.150$ ePDMS $[0.047,0.260]$. Against the identically refitted mixture with teacher-action labels, the gains are $0.071$ $[0.014,0.128]$ and $0.111$ $[0.056,0.174]$. All intervals pair the same fixed seeds and resample 44 source drives. The v1 interval becomes $[-0.001,0.142]$ when resampling the 136 shorter log segments. On the reused internal confirmation panel, the corresponding matched differences are $0.035$ $[-0.228,0.227]$ and $0.062$ $[-0.221,0.299]$. Most of the improvement compared with leaving the original head untouched is reproducible by a matched refit in v1; direct score realignment contributes a small additional effect.
+
+The single-stage gain does not extend to NavHard. Actual-action calibration scores 39.44 and 37.86 across the two seeds, averaging 38.65 against the original 41.55. The paired difference is $-2.90$ $[-3.80,-1.86]$ across 34 source recordings. Moving the native half of the mixture between teacher and student trajectories changes NavHard by $-0.07$ $[-0.82,0.62]$. These training labels come from ordinary single-scene traffic and omit the cross-frame term. They do not address the distribution of linked reactive stages in NavHard.

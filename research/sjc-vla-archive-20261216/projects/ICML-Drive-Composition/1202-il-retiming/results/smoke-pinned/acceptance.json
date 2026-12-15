@@ -1,0 +1,2087 @@
+{
+  "acquisition_sessions": 1,
+  "at_utc": "2026-12-02T06:56:37.107469+00:00",
+  "bootstrap": {
+    "estimate": "scene-equally weighted paired effects",
+    "interval": "95% percentile",
+    "replicates": 4000,
+    "sampling": "equal-probability acquisition sessions",
+    "seed": 20261202
+  },
+  "ec_neighbor_pairs_per_arm": 7,
+  "endpoint_validation": {
+    "qwen": {
+      "arms": {
+        "free_clock": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 4.336808689942018e-19,
+          "max_heading_token": "1d037ee2ffda5d69",
+          "max_xy_m": 0.0
+        },
+        "measured_speed_cubic": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 4.336808689942018e-19,
+          "max_heading_token": "1d037ee2ffda5d69",
+          "max_xy_m": 0.0
+        },
+        "native": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 0.0,
+          "max_heading_token": null,
+          "max_xy_m": 0.0
+        },
+        "retime": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 4.336808689942018e-19,
+          "max_heading_token": "1d037ee2ffda5d69",
+          "max_xy_m": 1.776370391875708e-15
+        }
+      },
+      "speed_constraint_clamped": 0
+    },
+    "recog_camera": {
+      "arms": {
+        "free_clock": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 8.673617379884035e-19,
+          "max_heading_token": "449baff4aece5ab3",
+          "max_xy_m": 0.0
+        },
+        "measured_speed_cubic": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 8.673617379884035e-19,
+          "max_heading_token": "449baff4aece5ab3",
+          "max_xy_m": 0.0
+        },
+        "native": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 0.0,
+          "max_heading_token": null,
+          "max_xy_m": 0.0
+        },
+        "retime": {
+          "changed_heading_rows": 0,
+          "max_heading_rad": 8.673617379884035e-19,
+          "max_heading_token": "449baff4aece5ab3",
+          "max_xy_m": 1.776387332324631e-15
+        }
+      },
+      "speed_constraint_clamped": 0
+    }
+  },
+  "log_segments": 1,
+  "models": {
+    "qwen": {
+      "arm_means": {
+        "free_clock": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 81.09200224071118,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 93.80513183358352,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 7.117921731686845,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 1.837424194546961,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 1.837424194546961,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.49050459235328725,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.29525316892379205,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        },
+        "measured_speed_cubic": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 81.14413573025324,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 93.82090620789737,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 7.108044731002263,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 1.8351929616922573,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 1.8351929616922573,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.4990816333646467,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.3017068577480285,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        },
+        "native": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 81.24816784613085,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 93.85777816417682,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 7.128212390666095,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 1.839915644558105,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 1.839915644558105,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.5055763128018611,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.3096583081154685,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        },
+        "retime": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 81.21269394723058,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 93.84469570178774,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 7.119765386166391,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 1.8377811938551516,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 1.8377811938551516,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.5078884397257494,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.2973318595277604,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        }
+      },
+      "paired_session_deltas": {
+        "free_clock_minus_native": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": -0.15616560541967875,
+            "lo": -0.15616560541967875,
+            "mean": -0.15616560541967875,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": -0.05264633059328949,
+            "lo": -0.05264633059328949,
+            "mean": -0.05264633059328949,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": -0.010290658979250522,
+            "lo": -0.010290658979250522,
+            "mean": -0.010290658979250522,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": -0.002491450011144175,
+            "lo": -0.002491450011144175,
+            "mean": -0.002491450011144175,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": -0.002491450011144175,
+            "lo": -0.002491450011144175,
+            "mean": -0.002491450011144175,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": -0.01507172044857388,
+            "lo": -0.01507172044857388,
+            "mean": -0.01507172044857388,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": -0.014405139191676377,
+            "lo": -0.014405139191676377,
+            "mean": -0.014405139191676377,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "measured_speed_cubic_minus_free_clock": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": 0.05213348954206179,
+            "lo": 0.05213348954206179,
+            "mean": 0.05213348954206179,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": 0.015774374313828887,
+            "lo": 0.015774374313828887,
+            "mean": 0.015774374313828887,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": -0.009877000684580917,
+            "lo": -0.009877000684580917,
+            "mean": -0.009877000684580917,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": -0.0022312328547037796,
+            "lo": -0.0022312328547037796,
+            "mean": -0.0022312328547037796,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": -0.0022312328547037796,
+            "lo": -0.0022312328547037796,
+            "mean": -0.0022312328547037796,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": 0.008577041011359528,
+            "lo": 0.008577041011359528,
+            "mean": 0.008577041011359528,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": 0.006453688824236407,
+            "lo": 0.006453688824236407,
+            "mean": 0.006453688824236407,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "measured_speed_cubic_minus_native": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": -0.10403211587761696,
+            "lo": -0.10403211587761696,
+            "mean": -0.10403211587761696,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": -0.036871956279460605,
+            "lo": -0.036871956279460605,
+            "mean": -0.036871956279460605,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": -0.02016765966383144,
+            "lo": -0.02016765966383144,
+            "mean": -0.02016765966383144,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": -0.004722682865847955,
+            "lo": -0.004722682865847955,
+            "mean": -0.004722682865847955,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": -0.004722682865847955,
+            "lo": -0.004722682865847955,
+            "mean": -0.004722682865847955,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": -0.006494679437214351,
+            "lo": -0.006494679437214351,
+            "mean": -0.006494679437214351,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": -0.00795145036743997,
+            "lo": -0.00795145036743997,
+            "mean": -0.00795145036743997,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "measured_speed_cubic_minus_retime": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": -0.06855821697732759,
+            "lo": -0.06855821697732759,
+            "mean": -0.06855821697732759,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": -0.023789493890383206,
+            "lo": -0.023789493890383206,
+            "mean": -0.023789493890383206,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": -0.01172065516412829,
+            "lo": -0.01172065516412829,
+            "mean": -0.01172065516412829,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": -0.0025882321628941524,
+            "lo": -0.0025882321628941524,
+            "mean": -0.0025882321628941524,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": -0.0025882321628941524,
+            "lo": -0.0025882321628941524,
+            "mean": -0.0025882321628941524,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": -0.008806806361102645,
+            "lo": -0.008806806361102645,
+            "mean": -0.008806806361102645,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": 0.004374998220268111,
+            "lo": 0.004374998220268111,
+            "mean": 0.004374998220268111,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "retime_minus_native": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": -0.035473898900289375,
+            "lo": -0.035473898900289375,
+            "mean": -0.035473898900289375,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": -0.013082462389077398,
+            "lo": -0.013082462389077398,
+            "mean": -0.013082462389077398,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": -0.008447004499703148,
+            "lo": -0.008447004499703148,
+            "mean": -0.008447004499703148,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": -0.0021344507029538023,
+            "lo": -0.0021344507029538023,
+            "mean": -0.0021344507029538023,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": -0.0021344507029538023,
+            "lo": -0.0021344507029538023,
+            "mean": -0.0021344507029538023,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": 0.0023121269238882934,
+            "lo": 0.0023121269238882934,
+            "mean": 0.0023121269238882934,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": -0.01232644858770808,
+            "lo": -0.01232644858770808,
+            "mean": -0.01232644858770808,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        }
+      },
+      "score_transitions": {
+        "free_clock": {
+          "declined": 4,
+          "improved": 1,
+          "unchanged": 3
+        },
+        "measured_speed_cubic": {
+          "declined": 3,
+          "improved": 2,
+          "unchanged": 3
+        },
+        "retime": {
+          "declined": 3,
+          "improved": 2,
+          "unchanged": 3
+        }
+      }
+    },
+    "recog_camera": {
+      "arm_means": {
+        "free_clock": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 9.141826377813192,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 2.371544222926134,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 2.371544222926134,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.7654283999109575,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.47768705928886973,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        },
+        "measured_speed_cubic": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 9.12262466583477,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 2.3672065340069475,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 2.3672065340069475,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.7769853002574281,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.4838746024459988,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        },
+        "native": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 9.074599702247824,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 2.351350952998259,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 2.351350952998259,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.7779704133118216,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.500836773362485,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        },
+        "retime": {
+          "drivable_area_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "driving_direction_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "ego_progress": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "history_comfort": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "lane_keeping": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "no_at_fault_collisions": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "score": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "time_to_collision_within_bound": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "tracker_distance": {
+            "mean": 9.064797834904574,
+            "n": 8
+          },
+          "tracker_mean_long_velocity": {
+            "mean": 2.348593077128947,
+            "n": 8
+          },
+          "tracker_mean_speed": {
+            "mean": 2.348593077128947,
+            "n": 8
+          },
+          "tracker_p95_abs_long_jerk": {
+            "mean": 0.716746078743571,
+            "n": 8
+          },
+          "tracker_rms_long_jerk": {
+            "mean": 0.4634464941920605,
+            "n": 8
+          },
+          "traffic_light_compliance": {
+            "mean": 100.0,
+            "n": 8
+          },
+          "two_frame_extended_comfort": {
+            "mean": 100.0,
+            "n": 7
+          }
+        }
+      },
+      "paired_session_deltas": {
+        "free_clock_minus_native": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": 0.0672266755653691,
+            "lo": 0.0672266755653691,
+            "mean": 0.0672266755653691,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": 0.02019326992787479,
+            "lo": 0.02019326992787479,
+            "mean": 0.02019326992787479,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": 0.02019326992787479,
+            "lo": 0.02019326992787479,
+            "mean": 0.02019326992787479,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": -0.012542013400864152,
+            "lo": -0.012542013400864152,
+            "mean": -0.012542013400864152,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": -0.02314971407361526,
+            "lo": -0.02314971407361526,
+            "mean": -0.02314971407361526,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "measured_speed_cubic_minus_free_clock": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": -0.019201711978421798,
+            "lo": -0.019201711978421798,
+            "mean": -0.019201711978421798,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": -0.004337688919186539,
+            "lo": -0.004337688919186539,
+            "mean": -0.004337688919186539,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": -0.004337688919186539,
+            "lo": -0.004337688919186539,
+            "mean": -0.004337688919186539,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": 0.011556900346470611,
+            "lo": 0.011556900346470611,
+            "mean": 0.011556900346470611,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": 0.006187543157129001,
+            "lo": 0.006187543157129001,
+            "mean": 0.006187543157129001,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "measured_speed_cubic_minus_native": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": 0.0480249635869473,
+            "lo": 0.0480249635869473,
+            "mean": 0.0480249635869473,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": 0.015855581008688252,
+            "lo": 0.015855581008688252,
+            "mean": 0.015855581008688252,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": 0.015855581008688252,
+            "lo": 0.015855581008688252,
+            "mean": 0.015855581008688252,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": -0.000985113054393541,
+            "lo": -0.000985113054393541,
+            "mean": -0.000985113054393541,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": -0.01696217091648626,
+            "lo": -0.01696217091648626,
+            "mean": -0.01696217091648626,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "measured_speed_cubic_minus_retime": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": 0.05782683093019514,
+            "lo": 0.05782683093019514,
+            "mean": 0.05782683093019514,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": 0.018613456878001006,
+            "lo": 0.018613456878001006,
+            "mean": 0.018613456878001006,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": 0.018613456878001006,
+            "lo": 0.018613456878001006,
+            "mean": 0.018613456878001006,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": 0.060239221513857064,
+            "lo": 0.060239221513857064,
+            "mean": 0.060239221513857064,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": 0.02042810825393828,
+            "lo": 0.02042810825393828,
+            "mean": 0.02042810825393828,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        },
+        "retime_minus_native": {
+          "drivable_area_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "driving_direction_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "ego_progress": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "history_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "lane_keeping": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "no_at_fault_collisions": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "score": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "time_to_collision_within_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_distance": {
+            "hi": -0.009801867343247839,
+            "lo": -0.009801867343247839,
+            "mean": -0.009801867343247839,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_long_velocity": {
+            "hi": -0.0027578758693127536,
+            "lo": -0.0027578758693127536,
+            "mean": -0.0027578758693127536,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_mean_speed": {
+            "hi": -0.0027578758693127536,
+            "lo": -0.0027578758693127536,
+            "mean": -0.0027578758693127536,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_p95_abs_long_jerk": {
+            "hi": -0.061224334568250605,
+            "lo": -0.061224334568250605,
+            "mean": -0.061224334568250605,
+            "n": 8,
+            "sessions": 1
+          },
+          "tracker_rms_long_jerk": {
+            "hi": -0.03739027917042454,
+            "lo": -0.03739027917042454,
+            "mean": -0.03739027917042454,
+            "n": 8,
+            "sessions": 1
+          },
+          "traffic_light_compliance": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "sessions": 1
+          },
+          "two_frame_extended_comfort": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7,
+            "sessions": 1
+          }
+        }
+      },
+      "score_transitions": {
+        "free_clock": {
+          "declined": 0,
+          "improved": 0,
+          "unchanged": 8
+        },
+        "measured_speed_cubic": {
+          "declined": 0,
+          "improved": 0,
+          "unchanged": 8
+        },
+        "retime": {
+          "declined": 0,
+          "improved": 0,
+          "unchanged": 8
+        }
+      }
+    }
+  },
+  "native_parity": {
+    "qwen": {
+      "independent_native_panel": {
+        "max_error": {
+          "drivable_area_compliance": 0.0,
+          "driving_direction_compliance": 0.0,
+          "ego_progress": 0.0,
+          "history_comfort": 0.0,
+          "lane_keeping": 0.0,
+          "no_at_fault_collisions": 0.0,
+          "score": 0.0,
+          "time_to_collision_within_bound": 0.0,
+          "traffic_light_compliance": 0.0,
+          "two_frame_extended_comfort": 0.0
+        },
+        "path": "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/work/sdk20-rerun/nav-score/v2-single/v2-TEST/summary/il-20261122.csv.gz",
+        "sha256": "177ce109ebc406796d5270f8c695350cc1a63cbd4359478fdeb0649b3d71ed49"
+      },
+      "original_method_panel": {
+        "max_error": {
+          "drivable_area_compliance": 0.0,
+          "driving_direction_compliance": 0.0,
+          "ego_progress": 0.0,
+          "history_comfort": 0.0,
+          "lane_keeping": 0.0,
+          "no_at_fault_collisions": 0.0,
+          "score": 0.0,
+          "time_to_collision_within_bound": 0.0,
+          "traffic_light_compliance": 0.0,
+          "two_frame_extended_comfort": 0.0
+        },
+        "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/projection/clock-v2-test/aa.csv.gz",
+        "portable_max_error": 0.0,
+        "sha256": "940c8f7ee0f9d614e07f14ca688df2adeecff11723a055645b6f74d08c150737"
+      },
+      "verified_scenes": 8
+    },
+    "recog_camera": {
+      "independent_native_panel": {
+        "max_error": {
+          "drivable_area_compliance": 0.0,
+          "driving_direction_compliance": 0.0,
+          "ego_progress": 0.0,
+          "history_comfort": 0.0,
+          "lane_keeping": 0.0,
+          "no_at_fault_collisions": 0.0,
+          "score": 0.0,
+          "time_to_collision_within_bound": 0.0,
+          "traffic_light_compliance": 0.0,
+          "two_frame_extended_comfort": 0.0
+        },
+        "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/dlc-raw-native-pace-v2/aa.csv.gz",
+        "sha256": "0563193fbc40db0d2a9618276306739f210b6e30651ed79152e1370d0a7360fa"
+      },
+      "original_method_panel": {
+        "max_error": {
+          "drivable_area_compliance": 0.0,
+          "driving_direction_compliance": 0.0,
+          "ego_progress": 0.0,
+          "history_comfort": 0.0,
+          "lane_keeping": 0.0,
+          "no_at_fault_collisions": 0.0,
+          "score": 0.0,
+          "time_to_collision_within_bound": 0.0,
+          "traffic_light_compliance": 0.0,
+          "two_frame_extended_comfort": 0.0
+        },
+        "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/dlc-raw-score-v2/aa.csv.gz",
+        "portable_max_error": 0.0,
+        "sha256": "0563193fbc40db0d2a9618276306739f210b6e30651ed79152e1370d0a7360fa"
+      },
+      "verified_scenes": 8
+    }
+  },
+  "navsim": "v2.2",
+  "navtest_scenes": 8,
+  "previous_reinforced_results": {
+    "qwen": {
+      "full_previous_panel": {
+        "free_clock": {
+          "epdms": 89.90563889823711,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 98.08167297875843,
+            "driving_direction_compliance": 99.54717602502882,
+            "ego_progress": 88.20328430083407,
+            "history_comfort": 98.29573522147209,
+            "lane_keeping": 95.92458422525935,
+            "no_at_fault_collisions": 98.48509797464186,
+            "time_to_collision_within_bound": 98.05697348921456,
+            "traffic_light_compliance": 99.81887041001153,
+            "two_frame_extended_comfort": 84.01394422310757
+          }
+        },
+        "measured_speed_cubic": {
+          "epdms": 89.96817058896426,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 98.10637246830231,
+            "driving_direction_compliance": 99.56775893298206,
+            "ego_progress": 87.88258096079645,
+            "history_comfort": 98.27926889510951,
+            "lane_keeping": 95.93281738844064,
+            "no_at_fault_collisions": 98.56331302486416,
+            "time_to_collision_within_bound": 98.24633624238433,
+            "traffic_light_compliance": 99.83533673637412,
+            "two_frame_extended_comfort": 84.04382470119522
+          }
+        },
+        "reinforced": {
+          "epdms": 84.87655229576681,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 98.12283879466491,
+            "driving_direction_compliance": 99.5554091882101,
+            "ego_progress": 87.94129868158511,
+            "history_comfort": 97.66178165651243,
+            "lane_keeping": 95.93281738844064,
+            "no_at_fault_collisions": 98.57154618804545,
+            "time_to_collision_within_bound": 98.14753828420879,
+            "traffic_light_compliance": 99.85180306273669,
+            "two_frame_extended_comfort": 33.23705179282869
+          }
+        },
+        "retime": {
+          "epdms": 89.28283408789397,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 98.09813930512102,
+            "driving_direction_compliance": 99.5554091882101,
+            "ego_progress": 88.10326659280214,
+            "history_comfort": 98.27103573192821,
+            "lane_keeping": 95.94105055162193,
+            "no_at_fault_collisions": 98.52214720895768,
+            "time_to_collision_within_bound": 98.09813930512102,
+            "traffic_light_compliance": 99.82710357319282,
+            "two_frame_extended_comfort": 77.2211155378486
+          }
+        },
+        "supervised": {
+          "epdms": 88.4911402340129,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 96.4268071793183,
+            "driving_direction_compliance": 99.65832372797628,
+            "ego_progress": 86.95537041771836,
+            "history_comfort": 98.16400461057138,
+            "lane_keeping": 97.49711839288655,
+            "no_at_fault_collisions": 98.41511608760085,
+            "time_to_collision_within_bound": 97.83467808331962,
+            "traffic_light_compliance": 99.85180306273669,
+            "two_frame_extended_comfort": 86.97211155378486
+          }
+        }
+      },
+      "portable_outcomes": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/delivery/replication/outcomes/qwen_navtest_v2.csv.gz",
+      "replication_panels": {
+        "free_clock": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/projection/clock-v2-test/free_clock.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "4612d93f13042344d972aed79ba17e88de7250cf30ab1bd8d25f194b584c16f7"
+        },
+        "measured_speed_cubic": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/projection/clock-v2-test/anchored.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "de089db2ff9c8a01c1c95adba5526f5cfffaa4ba3f761ac74d97388eca41b2b0"
+        },
+        "reinforced": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/projection/clock-v2-test/bb.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "a581b47d5a7d5a977b8a21ca037b9a37e4258e2284562eec0a05efd3305d3985"
+        },
+        "retime": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/projection/clock-v2-test/retime.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "6c5cc4dc0f1fc377d7cd94b8d3aa9eda18c24495a4f796365914843cda824ce1"
+        },
+        "supervised": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/projection/clock-v2-test/aa.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "940c8f7ee0f9d614e07f14ca688df2adeecff11723a055645b6f74d08c150737"
+        }
+      }
+    },
+    "recog_camera": {
+      "full_previous_panel": {
+        "free_clock": {
+          "epdms": 86.37732471914445,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 97.56298369833691,
+            "driving_direction_compliance": 98.36983369010373,
+            "ego_progress": 90.04818781937279,
+            "history_comfort": 98.22986991602174,
+            "lane_keeping": 90.82002305285691,
+            "no_at_fault_collisions": 98.03639058126133,
+            "time_to_collision_within_bound": 97.37362094516713,
+            "traffic_light_compliance": 99.69537296229211,
+            "two_frame_extended_comfort": 67.90836653386454
+          }
+        },
+        "measured_speed_cubic": {
+          "epdms": 86.33290759910179,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 97.52181788243043,
+            "driving_direction_compliance": 98.40688292441956,
+            "ego_progress": 89.46833562469475,
+            "history_comfort": 98.17223777375268,
+            "lane_keeping": 90.97645315330149,
+            "no_at_fault_collisions": 98.15165486579944,
+            "time_to_collision_within_bound": 97.56298369833691,
+            "traffic_light_compliance": 99.76123826774247,
+            "two_frame_extended_comfort": 67.10159362549801
+          }
+        },
+        "reinforced": {
+          "epdms": 82.61089541240958,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 97.63708216696855,
+            "driving_direction_compliance": 98.33278445578792,
+            "ego_progress": 89.9318228153615,
+            "history_comfort": 97.82644492013833,
+            "lane_keeping": 90.71299193150008,
+            "no_at_fault_collisions": 98.11048904989296,
+            "time_to_collision_within_bound": 97.35715461880454,
+            "traffic_light_compliance": 99.70360612547341,
+            "two_frame_extended_comfort": 29.691235059760956
+          }
+        },
+        "retime": {
+          "epdms": 84.66459138121783,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 97.61238267742468,
+            "driving_direction_compliance": 98.39041659805697,
+            "ego_progress": 89.79631589357528,
+            "history_comfort": 97.94994236785773,
+            "lane_keeping": 90.75415774740655,
+            "no_at_fault_collisions": 98.1393051210275,
+            "time_to_collision_within_bound": 97.33245512926067,
+            "traffic_light_compliance": 99.7118392886547,
+            "two_frame_extended_comfort": 50.10956175298805
+          }
+        },
+        "supervised": {
+          "epdms": 86.34519825491483,
+          "metric_counts": {
+            "drivable_area_compliance": 12146,
+            "driving_direction_compliance": 12146,
+            "ego_progress": 12146,
+            "history_comfort": 12146,
+            "lane_keeping": 12146,
+            "no_at_fault_collisions": 12146,
+            "time_to_collision_within_bound": 12146,
+            "traffic_light_compliance": 12146,
+            "two_frame_extended_comfort": 10040
+          },
+          "metric_values": {
+            "drivable_area_compliance": 94.46731434217025,
+            "driving_direction_compliance": 99.42779515890004,
+            "ego_progress": 87.24308114404751,
+            "history_comfort": 98.30396838465339,
+            "lane_keeping": 97.18425819199736,
+            "no_at_fault_collisions": 98.07343981557715,
+            "time_to_collision_within_bound": 97.258356660629,
+            "traffic_light_compliance": 99.79417092046764,
+            "two_frame_extended_comfort": 86.28486055776892
+          }
+        }
+      },
+      "portable_outcomes": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/delivery/replication/outcomes/recog_camera_navtest_v2.csv.gz",
+      "replication_panels": {
+        "free_clock": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/dlc-raw-score-v2/free_clock.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "d39c0a7ba917f17b0c4b3d25ad55ade4073872bead9299b39cb46f65b8d66489"
+        },
+        "measured_speed_cubic": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/dlc-raw-score-v2/anchored.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "8996c5492a1c7e42307a4f28a904147c884a07dbd0b71436ad01470a2953d3ac"
+        },
+        "reinforced": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/dlc-raw-score-v2/bb.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "d7eb5c09462f63ba12ea62c8da9f22d269c3f8143b3ae601806a672a6d30d5fc"
+        },
+        "retime": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/dlc-raw-score-v2/retime.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "a56c9463b44534ef40c79821128509354c2697c69a49ac7aede19db9e5bb76a1"
+        },
+        "supervised": {
+          "path": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/dlc-raw-score-v2/aa.csv.gz",
+          "portable_max_error": 0.0,
+          "sha256": "0563193fbc40db0d2a9618276306739f210b6e30651ed79152e1370d0a7360fa"
+        }
+      }
+    }
+  },
+  "protocol_sha256": "05585cffd61e827876b721acbd71df6d19bc2a39521de5eea9d713868af25aa6",
+  "scene_scores_sha256": "b96b82421b4ae57ad8b38465b443b39134845813c3ef823448569d4e5739937d",
+  "score_unit": "0\u2013100 points",
+  "scoring_seconds": 14.825843985017855,
+  "singleton_calls": 64,
+  "smoke": true,
+  "split": "NAVTEST",
+  "status": "accepted"
+}

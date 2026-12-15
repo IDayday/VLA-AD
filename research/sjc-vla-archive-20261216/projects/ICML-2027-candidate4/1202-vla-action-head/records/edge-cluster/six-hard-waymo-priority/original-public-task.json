@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "c4-e4-six-hard-closure-wod",
+  "group": "c4-e4-six-hard-closure",
+  "priority": -33,
+  "submitted": "2026-12-06T03:25:49.597597+00:00",
+  "submitted_ns": 1796527549597621659,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--",
+    "bash",
+    "src/edge_target_explore/six_hard_closure_wod.sh",
+    "/usr/local/bin/python3.12"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 10,
+    "memory_gb": 36.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/six-hard-closure/frozen.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-target-explore/six-hard-closure/hug-proofs/six-hard-mean.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_hugsim/run.py": "692e2bc0bb8b7d156625548ab82e2ab9f7a0fd16cd863f6f931cd9e333985ef5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/six_hard_closure_wod.sh": "8732d0a24ac38c1b8e3e2f50378bb13360a7675d7a55d945270cf6c7993c9789",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_hugsim/actor.py": "3608f3fd0984f9e3dedd1115e5a941c89083549648b9ff35f2f4cb0465c41a8f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/recording_selection.py": "3bf8d00e338681c8341041cbf107f42b34cde9ea6e98d53592d13b92d7b44756",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/proposal_ensemble_actor.py": "d3993bcc5122ac1f32248e05b3374c8b2a6469af41d46da40053303c263b2caf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/anchor_hug.py": "aded885649ac09f4809e4be0730c8e50e1384a151f408d367ebe322e596e6a03",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/score_policies.py": "e6dafe4e0640c582cdee12098855510b949a458942318432edc100b84b7f9ca7",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/six_hard_closure_wod.py": "296cf5b5f227cfc743b99ce23c8dcdec4abd71be08376744e8a409388b4e902d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/six_hard_mean_actor.py": "73e61f660826292008d8bb744f9ffb1bb130bc8d831c0bc3be3ddd01861d1bee",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_target_explore/six_hard_closure.py": "5a7f89f95ac39a528120f392d69d6a01d520b7faf1c0891e6e5a57ca0ff2382c",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_waymo/extension_heads.py": "cae2a6c4c73224882f06d9b4ba29df4c33f3165bb731dfadc06e31b9a96e70c3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_evening/hug.py": "8e2c8b653a31cc305f10b4fcbf5394c5eb9161b4219c38594bcd93a70bcdbb75",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/edge-six-proposal-matched-closure.md": "94c2074e2d9fab1817ab89774ad0db50fc01248b0aa7d39e4f0662346d499eca"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

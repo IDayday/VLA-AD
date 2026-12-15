@@ -1,0 +1,100 @@
+# 第一批执行交接
+
+- 从 [PLAN](PLAN.md) 核对阶段和正式基线口径。已经冻结三种子与 913／875 清单。四个用户授权 JobId 见 PLAN。模型作业只写本任务包的 `work/`，通用配置与资产路径见 [基础设施手册](../README.md#dlc-接入与正式评测)。
+- 下载从 [原任务状态](../runs/nurec-26.01-public913-EAKI01FU/status.json) 查看。主动下载和断点续传由 `bin/fetch-suite` 管理。使用 `work/monitor/current` 指到当前等待目录，`pids.json` 记录下载监控及四个公共等待器，按各自 `STATE.json`、`RESULT.json` 与进程身份核验。已将这些等待进程放在独立的本地进程会话中，Codex 重连后读取落盘事件并接回当前提醒。
+- `work/dsw-edge-v1` 在工具会话断线时中断。`work/dsw-edge-v2` 跑完 198 个有效仿真步，评分因缺少 `run_metadata.yaml` 中断。两次运行的首帧、第一条轨迹与实际种子均一致。已补齐运行元数据，由 [分片入口](code/run_batch.py) 统一生成，失败补算使用新输出目录。完整 1.5 和 45 步 Edge 评分链路复验由 `work/dsw-alpa-recovery.log` 跟踪。45 步只用于 DSW 排障。[Edge 首帧与首条轨迹复测](work/edge-first-plan-repro.json) · [故障处置](work/dsw-edge-v2/recovery.json)
+- DSW 的四个模型均通过实景、实际种子和官方评分验收。1.5 使用完整时窗，Edge、IL、RL 使用 45 步。成绩属于对应单场景冒烟。[1.5 验收](work/acceptance/dsw-alpa15-v1/acceptance.json) · [Edge 验收](work/acceptance/dsw-edge-short-v3/acceptance.json) · [IL 验收](work/acceptance/dsw-recog-il-short-v4/acceptance.json) · [RL 验收](work/acceptance/dsw-recog-rl-short-v4/acceptance.json)
+- 四个模型均以相同 16 个真实场景与种子挂入公共队列，组名 `alpamayo-1121-eval`。1.5 的在队入口为 `alpa1121-smoke16-alpa15-v3`，其余为 `alpa1121-smoke16-edge-v1`、`alpa1121-smoke16-recog-il-v1`、`alpa1121-smoke16-recog-rl-v1`。1.5 前两版均在领取前被替换。v2 用 Bash 入口保留 venv 启动路径，v3 冻结 Slang 并发发布补丁。四个 DLC 用官方等待器接续实际 JobId。共享池若存在其他节点告警，按本批任务和本批四个实际节点筛选状态。[队列回执](work/stages/) · [并发 CPU 自检](work/performance/slang-publication-cpu.json)
+- 用户确认 ReCogDrive 使用官方 IL／RL 和共用 VLM。两个动作头均核对了 347 项推理权重和实际 DDIM 时间表，RL 的 checkpoint 另含 GRPO 训练参考子模型。两者已实测从真实 NuRec RGB 与车体状态生成 8 个轨迹点，同种子重复一致。IL 旧 NAVSIM 记录对照的最大平面坐标差为约 3.8 微米。Hydra 字段及相机校验 API 的两处错误修复后，短实景闭环用 `work/dsw-recog-closed-smokes.log` 跟踪。[真实回放证据](work/recogdrive/real-policy-probe.json) · [驾驶适配](recogdrive/recog_model.py)
+- 用户确认 875 用 V5 录制导航、额外 38 用 AlpaSim 几何导航。正式提交和聚合均有逐场景核验，首批已下载场景优先进入 V5 阶段。几何导航已用一条现有场景通过短程链路和评分验收。[几何导航验收](work/acceptance/dsw-geometry-short/acceptance.json)
+- 性能验证证据在 `work/performance/`。Slang 补丁后实景热启动复用同一源文件和编译产物。Edge 经单卡同场景 A/B，117.00 秒降至 75.29 秒，RGB、候选、选中轨迹和官方两项评分逐项一致。补丁已纳入项目 SDK 和 Driver，应用后的版本通过 16 卡验收。[Slang 热缓存](work/performance/edge-slang-after.json) · [Edge A/B 结果](work/performance/edge-ppu-ab.json)
+- 1.5 优先排查已完成六个真实请求的单卡回放，CUDA Graph 与 eager 的候选、选中轨迹和推理文本均与原 ASL 一致。现有 CUDA Graph 将策略耗时缩短约 0.152 秒，取相同请求的配对中位数。改写四槽准入策略的整段收益受场景分布影响，现阶段保留官方实现。[1.5 分段测量](work/performance/alpa15-ppu-replay-summary.json)
+- 首个 DLC `dlcdaki6jfuswd6g` 已核验 16 张 PPU-ZW810E、PPU PyTorch 2.11 及共享资产，显式绑定 `dlcdaki6jfuswd6g-master-0`。1.5 的 16 卡任务由该容器领取。[设备核验](work/dlc-wait/dlcdaki6jfuswd6g-connect-probe.json) · [实际绑定](work/dlc-wait/dlcdaki6jfuswd6g-binding.json)
+- 1.5 已交付真实 16 卡冒烟回执，包含 16 个不同设备、16 条 ASL 的首帧、规划及种子、逐条评分与官方汇总。同节点随后领取 IL 冒烟。[16 卡验收](work/acceptance/dlc-alpa15-v3/acceptance.json)
+- 1.5 同场同种子 DSW 与 DLC 的 796 幅相机图像、176 次规划和全部官方数值指标一致。16 卡闭环中位 335.00 秒，经完整执行的四个连续平台分钟平均利用率 75.91%，另按占卡区间累计。[跨环境一致性](work/performance/alpa15-dsw-dlc-asl.json) · [逐卡耗时](work/performance/alpa15-dlc-rank-timing.json)
+- 公共累计利用率后台的旧宿主心跳过期。当前只对四个已授权节点读取同版平台指标，并把数据写到 `work/utilization/`。其中占卡均值采用公共设施的采样口径，正式分析另按科学任务的活动区间检查。[批次采集入口](code/collect_utilization.py)
+- 四模型的 16 卡验收均通过。另在 DSW 同一驻留服务内验证了三个种子和跨场景切换。[IL 16 卡](work/acceptance/dlc-recog-il-v1/acceptance.json) · [RL 16 卡](work/acceptance/dlc-recog-rl-v1/acceptance.json) · [Edge 16 卡](work/acceptance/dlc-edge-v1/acceptance.json) · [驻留服务验收](work/acceptance/dsw-resident-short/acceptance.json)
+- 正式一轮为四模型 × 三种子 × 共用 64 个 V5 场景。任务 ID 为 `alpa1121-1.5-f02aba67ac37`、`alpa1121-recog-il-fd032ba5b89b`、`alpa1121-recog-rl-4675745e0478`、`alpa1121-edge-e9fc915329d1`。用 [增量提交入口](code/dispatch_ready.py) 续接就绪场景，按 [聚合入口](code/aggregate_campaign.py)复核四模型共同覆盖。[首批固定组合](work/stages/v5-first-formal-cases.json) · [正式任务目录](work/formal/)
+- 四个 DLC 均已按实际 JobId 接入，并分别领取首轮 1.5、IL、RL 和 Edge。每个节点核对了 16 张 PPU-ZW810E、同版 PPU PyTorch 与挂载路径。集群的下一次接手以实际作业、公共心跳和任务状态为准。[设备核验与绑定回执](work/dlc-wait/)
+- 首轮之后已提交至第 9 轮。四模型使用相同的 576 个 V5 场景和三个种子，合计 6,912 条已提交回合。新增场景从下载状态与清单重新计算。最终合并前读每条 ASL 的实际驾驶种子，核对逐批冻结计划摘要和实际 RPC 版本。[增量提交记录](work/stages/) · [验收聚合](code/aggregate_campaign.py)
+- 早期聚合已在 16 个共同场景上跑通，同一组四模型、三个种子。该次验收读取 514 条在途或已完成回执的实际 ASL 种子，使用完整成组的 192 条回合核对双指标和逐种子汇总。临时结果仅用于检验聚合流程。[早期聚合回执](work/aggregation/provisional-early-panel/campaign-metrics.json)
+- 首轮 64 个共同场景的四模型评测已全部结束。768 条回合逐条核对了实际驾驶种子，统一评分汇总包含双指标和逐种子结果。1.5 另逐条核对 RGB 与轨迹，16 设备、192 条回合通过。[首轮汇总](work/aggregation/provisional-first-64/campaign-metrics.json) · [1.5 正式批次验收](work/acceptance/formal-first-1.5/acceptance.json)
+- 2026-11-21 00:10 UTC 后，师兄线路的四个下载连接先后遇到 HTTP/2 reset 并续传。四路合计约 0.3～0.5 MB/s。相同线路的 NuRec HTTP/1.1、HTTP/2 有界请求和 Cloudflare 下载对照均慢，出口预检通过。八个并发范围小样均在 22 秒超时，小样合计约 0.12 MB/s，因此保留原四路并发和监控。已将可用的其余 43 个场景提交为第 10 轮，四模型共同覆盖 619 个已确认场景。新增线路须沿用用户确认的授权范围。[第 10 轮提交记录](work/stages/)
+- 用户确认继续当前师兄线路。下载监控遇到 CPFS `ESTALE` 后已加短重试并恢复，下载进程持续推进。第 11、12 轮分别追加 6 和 2 个场景。第 12 轮尝试半机放置时，四个节点的实际 `HELLO` 均按整机注册，因此在领取前作废对应回执，照常用 16 卡批次重提。[放置记录](work/stages/formal-wave-12-eight-superseded.json)
+- 按用户要求重启下载进程，保持原师兄线路。627 个已验收场景和 4 个 `.part` 均保留，4 路从原偏移继续。按有效写入字节计，重启前长窗口为 0.424 MB/s，重启后约 5 分钟窗口为 0.432 MB/s。监控保持原进程。[重连回执](../runs/nurec-26.01-public913-EAKI01FU/download-restart-20261121T091922Z.json) · [测速采样](../runs/nurec-26.01-public913-EAKI01FU/download-restart-20261121T091922Z-rate.json)
+- 后续续跑按约 64 个共同场景成批。1.5 的九批正式结果可用于尾部调度重放，共 1,728 条实际耗时。卡完成时间中位数比最晚卡早约 287 秒，换成按场景 FIFO 调度的中位收益约 −0.28%。只在队尾跨卡补领未开始的种子，给切换场景加 30 秒的重放收益约 0.65%。先保留原分片，集中验证同卡多条闭环。[尾部重放](work/performance/alpa15-scheduling-replay.json)
+- 已提交的 48 个正式批次全部成功结束。四模型对齐 627 个 V5 场景和三个种子，7,524 条回合均从实际 ASL 核验种子并通过官方聚合。阶段报告含双指标、逐种子结果和平台利用率。剩余部分按下载推进，完整范围仍为 875 个 V5 加 38 个几何导航场景。[阶段报告](work/aggregation/checkpoint-627/interim_report.html)
+- 同一空闲 16 卡节点的 1.5 并发对照结束。每卡 1 条和 2 条各完成 32 个固定用例。端到端有效回合／卡时从 7.480 到 10.305，稳定段平台利用率从 76.354% 到 94.719%。逐条对照有 9 个 Scene Score 改变，2 个回合的责任事件判定改变。正式评测继续每卡一套闭环服务。测试进程已退出，节点由公共池继续管理。[并发证据](work/performance/concurrency/runs/alpa1121-perf15-density-ab-v1/comparison.json) · [差异起点](work/performance/concurrency/runs/alpa1121-perf15-density-ab-v1/first-divergence-onset.json)
+- 用户授权个人线路先用 200 GB，达到上限后停下并询问。个人线路从缺失 V5 场景的另一端开始，和师兄线路共用逐场景锁及 LFS 校验。个人用量按本次本地代理连接的双向字节计算，包括失败重试，达到上限前预留缓冲。用磁盘上两路通过校验的合计场景判断后续评测批次。[个人额度状态](../runs/nurec-personal-200GB-20261121T151313Z/status.json) · [师兄线路状态](../runs/nurec-26.01-public913-EAKI01FU/status.json)
+- 两路合计达到 691 个已校验 V5 场景后，冻结新增的 64 场景和三个种子。四模型已分别在一台已绑定的 16 卡节点开始运行，共 768 条回合。[共同批次输入与任务 ID](work/stages/v5-common-after627.json)
+- 新一批四模型各 192 条回合成功。累计四模型对齐 691 个 V5 场景，8,292 条回合的实际 ASL 种子和官方双指标已核验。[691 场景阶段报告](work/aggregation/checkpoint-691/interim_report.html)
+- 首次个人线路在本地计量 199,991,613,039 字节时退出，进程组无活动下载进程。个人新增 102 个通过校验的场景，两路合计 734 个。已询问后续追加上限。师兄线路四路持续运行，下一轮基线等待共同场景积累到 755。[额度停止记录](../runs/nurec-personal-200GB-20261121T151313Z/status.json)
+- 用户另授权个人线路追加 70 GB，达到上限后停下并再次询问。合计达到 755 个已校验 V5 场景后，四模型已在原四台 16 卡节点领取下一批共同场景，共 768 条回合。[追加额度状态](../runs/nurec-personal-70GB-20261121T185839Z/status.json) · [共同批次输入与任务 ID](work/stages/v5-common-after691.json)
+- 用户随后取消个人线路下载限额。只接续个人下载进程，保留了切换时两条在传场景的分片。个人线路继续计量实际用量，师兄线路保持原进程并行下载。[分片交接记录](../runs/nurec-personal-70GB-20261121T185839Z/handoff-unlimited.json) · [不限额下载状态](../runs/nurec-personal-unlimited-20261121T220525Z/status.json)
+- 再续评测的四模型各 192 条回合成功。累计四模型对齐 755 个 V5 场景，9,060 条回合的实际 ASL 种子和官方双指标已核验。下一轮按 819 个就绪 V5 场景唤醒。[755 场景阶段报告](work/aggregation/checkpoint-755/interim_report.html)
+- 819 个 V5 场景就绪后，使用对齐批次入口冻结新增 64 场景。四模型均由原四个节点实际领取，共 768 回合。[对齐提交入口](code/submit_matched_v5.py) · [共同批次输入与任务 ID](work/stages/v5-common-after755.json)
+- 四模型完成上述批次，累计对齐 819 个 V5 场景和 9,828 条回合，实际种子和官方双指标均验收。剩余 V5 在 875 齐备后提交一批 56 场景，另外 38 场景按已经确认的几何导航口径评测。[819 场景阶段报告](work/aggregation/checkpoint-819/interim_report.html)
+- 用户要求最后三个 V5 场景改走个人线路，并明确 875 个场景文件下齐后即可继续附加场景下载。两条旧下载会话只在这个交接期间暂停，分片已保存。个人线路当前仅续传 V5。875 文件齐备后恢复附加场景下载，并行补跑 V5 评测。[场景顺序交接记录](work/stages/download-v5-before-geometry.json)
+- 最后三个 V5 场景经个人线路续传并通过校验，875 个 V5 文件齐备。个人与师兄线路已经继续下载附加场景。四模型最后 56 个 V5 场景分别由原四个节点领取，共 672 条回合。[V5 下载回执](../runs/nurec-personal-v5-priority-20261122T091300Z/status.json) · [尾批共同输入](work/stages/v5-common-after819.json)
+- 用户要求附加场景最后四个改用个人线路。交接保留约 2.94 GB 分片，四个文件续传后逐个通过 LFS 校验。913 个场景文件均已就绪，已冻结 38 个附加场景的几何导航计划，每模型 114 条回合。[下载交接](work/stages/geometry-tail-to-personal.json) · [完整数据回执](work/stages/suite-ready-913.json) · [几何导航批次](work/stages/geometry-common-final.json)
+- 四模型已完成 875 个 V5 场景、10,500 条回合的双指标和实际种子验收。按已冻结的同一组 38 个场景，在验收后为四模型提交几何导航批次。[875 场景阶段报告](work/aggregation/checkpoint-875/interim_report.html) · [几何导航任务 ID](work/stages/geometry-common-final.json)
+- 额外场景的 Edge 原始几何导航有非空文本依赖。AlpaSim 在几何路点不可用时按官方规则发送空指令，首个已追溯失败的回合在 179 条导航中最后一条才变空，随后 Edge 拒绝 RPC。875 个 V5 结果已经完整。在用户确认恢复口径前，保留原任务的有效结果并继续其他模型。[失败回合 ASL 核对](work/acceptance/edge-geometry-original-missing-nav.json)
+- 用户确认仅在 2 Edge 的几何导航空指令处填入 `Continue straight`，用相同种子补跑失败项。DSW 已用同一场景和种子验收，第一次回退与旧错误时间戳一致，随后闭环和正式评分完成。[单卡验收](work/acceptance/dsw-edge-geometry-fallback-v1/acceptance.json)
+- 2 Edge 的原始附加场景批次保留 55 条有效回合。其余 59 条均因空指令失败，已按原场景和种子提交补跑，由一台 16 卡 DLC 领取。其余三个模型各 114 条几何导航回合已完成。[补跑配置](work/formal/alpa1121-edge-048c88dda558/plan.json) · [提交回执](work/stages/formal-geometry-edge-repair-submit.log)
+- Edge 的 59 条补跑均完成，计 1,557 个空指令回退步。四模型合计 10,956 条正式回合通过实际 ASL 种子、评分输入和场景口径核验。最终汇总与已验收的 875 场景数字一致。四节点保留给公共池，空闲填充已恢复。[回退复核](work/acceptance/edge-geometry-remediation.json) · [完整指标](work/aggregation/final-913/campaign-metrics.json) · [正式报告](../doc/work-output/1121-first-baselines/baseline_report.html)
+- 用户释放原四个 DLC 后，已核对云端终态并退休旧绑定。四个替补节点各完成一次定向 16 卡任务领取，验证 64 张独立 PPU 及 1.5 权重目录的只读挂载。另在一台替补节点验收 1.5 实景短闭环。四台已开放 Alpamayo 任务领取，空闲填充运行。新节点的利用率由本项目采集，状态与本次接入证据一同保存。[接入回执](work/node-rotation-20261122T1521Z/attachment.json) · [逐节点任务验收](work/node-rotation-20261122T1521Z/allocation-proofs.json) · [实景验收](work/node-rotation-20261122T1521Z/alpa15-smoke-check/acceptance.json)
+
+## 第四阶段的表征缓存
+
+- 用户已授权采集。两份来源清单共 5,478 个回合，已逐条与原评测回执核对 UUID、场景、种子、导航和 Edge 空指令回退。按本批原始 ASL 复现每步驾驶输入。[Edge 来源](work/representations/source-edge.json) · [1.5 来源](work/representations/source-1.5.json)
+- 原两项 16 卡验收已退出，未发布缓存。用新任务 ID 重跑，每模型 16 条全时长回合通过，逐候选轨迹与 ASL 完全一致。1.5 观察到 6 个生成序列没有动作起始 token，保留有效性掩码。两次验收的 32 个回合计入正式覆盖。[Edge 验收](work/representations/batches/alpa1121-anchor-edge-gate-v2/acceptance.json) · [1.5 验收](work/representations/batches/alpa1121-anchor-1.5-gate-v2/acceptance.json)
+- 其余 5,446 个回合已划入 44 个正式分片，四个替补节点已各领取一个 16 卡任务。计算池任务组为 `alpamayo-1121-anchors`。以各分片的计算池终态、缓存和验收回执追踪。最后使用 `anchor_summary.py final` 核验完整覆盖并生成索引，再用 `render_report.py --anchor-summary` 将结果整合到原报告。[提交记录](work/representations/formal-submit.log) · [逐分片计划](work/representations/plans/)
+- 全部 46 个采集任务及收尾任务均已通过。5,478 个缓存逐一核验 UUID、来源、种子、时间戳和有效性掩码，共 15.85 GB。Edge 的 2,888,874 个候选位全部有有效向量，1.5 的 481,479 个候选位有 481,054 个有效向量，另外 425 个未生成动作起始 token。两模型所有回放候选轨迹和选中结果均与原 ASL 一致。[完整汇总](work/representations/summary.json) · [逐回合索引](work/representations/cache-index.json) · [正式报告](../doc/work-output/1121-first-baselines/baseline_report.html#representations)
+
+## 第五阶段的 HUGSIM 闭环
+
+- HUGSIM 的主基线采用 Edge 单候选和 1.5 单候选，Edge 六选一作为同模型对照。三种配置覆盖小写数据根的 436 个发布配置、两种控制器和 AlpaSim 的三个固定种子，合计 7,848 个回合。冻结 r006 提供仿真设施与控制器。[阶段计划](PLAN.md#五hugsim-闭环评测) · [冻结场景](work/hugsim/population.json)
+- HUGSIM 原生渲染扩展已针对 Python 3.12 和本 PPU 运行时构建。地图缓存和系统库放在项目私有目录。单卡直线及弯道诊断验证原版与航向轴修正的实际输出。[运行时来源及哈希](work/hugsim/runtime/manifest.json) · [控制器几何检查](work/hugsim/controller-check/receipt.json)
+- 2 Edge 和 1.5 使用正式种子在 DSW 跑通两套控制器，并发布官方评分与验收。[Edge 单卡验收](work/hugsim/batches/dsw-edge-v2/acceptance.json) · [1.5 单卡验收](work/hugsim/batches/dsw-1.5-v2/acceptance.json)
+- Edge 首次 16 卡验收遇到 PyArrow 与 NumPy ABI 冲突。任务专用环境固定兼容的 PyArrow 后实读 nuScenes 地图。第二次验收确认地图已能用于闭环，另遇到一个候选到原推理预算仍未生成动作标记。按计划增加只对该候选生效的确定性回退，并记录触发。DSW 使用相同场景、控制器、种子复跑完成。[地图核查](work/hugsim/map-check/receipt.json) · [问题用例单卡复跑](work/hugsim/batches/dsw-edge-missing-marker-v1/acceptance.json)
+- 两项 `gate-v3` 均通过真实 16 卡验收，每模型 32 条回合，覆盖四域、两套控制器和三个种子。Edge 的原问题场景在 DLC 触发一次动作标记回退并跑完，选中的候选在原预算内自行生成了动作标记。[Edge 16 卡验收](work/hugsim/batches/alpa1121-hugsim-edge-gate-v3/acceptance.json) · [1.5 16 卡验收](work/hugsim/batches/alpa1121-hugsim-1.5-gate-v3/acceptance.json)
+- 两个通过验收的任务计入覆盖，其余 5,168 条分为 42 个正式分片。继续通过计算池任务组 `alpamayo-1121-hugsim` 对照队列终态、分片计划和逐回合结果。正式计入两项 `gate-v3` 和分片 `00` 至 `20`，早期失败验收仅留作诊断。收尾任务等待全部分片后核验 5,232 条配对回合，再更新第一批报告。[分片计划](work/hugsim/plans/) · [收尾任务](work/hugsim/finalization.submission.json)
+- 两个模型的首批正式产出各抽取一个 128 回合分片做逐条复核。两个分片实际均覆盖 16 卡，每套控制器 64 回合，三个种子均有结果。复核通过逐回合的种子序列、轨迹哈希与官方分项。[Edge 正式分片验收](work/hugsim/batches/alpa1121-hugsim-edge-00-v1/acceptance.json) · [1.5 正式分片验收](work/hugsim/batches/alpa1121-hugsim-1.5-01-v1/acceptance.json)
+- 1.5 分片 13 已结束，128 条中保留 122 条有效输出。上游加密路线点时保留了末点坐标，却漏掉末点指令。已核查 81 个重建场景源文件均有完整指令，补跑恢复原有末点指令，其余配置与原计划一致。先在 DSW 复跑触发场景，原分片继续运行。合并时只重提缺项，改用新的收尾任务身份。[失败分片](work/hugsim/batches/alpa1121-hugsim-1.5-13-v1/) · [末点指令恢复](code/hugsim/nav_endpoint.py)
+- 原 44 项验收和分片保留 5,190 条有效回合。DSW 用原场景、原种子验证了末点指令恢复。1.5 的 19 条与 Edge 六选一的 23 条补跑均通过官方评分和验收，原两种配置完整覆盖 5,232 条。旧收尾依赖已失败，完整汇总使用新的任务身份。[1.5 补跑验收](work/hugsim/batches/alpa1121-hugsim-1.5-repair-23441efc1c/acceptance.json) · [Edge 六选一补跑验收](work/hugsim/batches/alpa1121-hugsim-edge-repair-e4f36c8917/acceptance.json)
+- Edge 单候选新增 2,616 条回合，沿用既有 Edge 权重、六路图像和观测处理。DSW 两套控制器核验 134 次规划，候选数均为 1，选中索引均为 0。已提交专用的 16 卡验收，通过后分片运行剩余回合。[单卡验收](work/hugsim/batches/dsw-edge-single-v1/acceptance.json) · [驾驶器实现](code/hugsim/actor.py)
+- Edge 单候选已通过 16 卡验收，32 条回合共核验 3,009 次规划。其余 2,584 条以 21 个独立分片入队，计划核对完整的 2,616 个组合。新的收尾等待 HUGSIM 单候选及原分片补跑、AlpaSim 单候选汇总，再发布两套仿真均以单候选为主表的正式报告。[16 卡验收](work/hugsim/batches/alpa1121-hugsim-edge-single-gate-v1/acceptance.json) · [联合收尾任务](work/hugsim/extended-finalization.submission.json)
+
+## AlpaSim 基线补充的 Edge 单候选
+
+- 用户已授权执行同权重单候选主基线。运行计划和每卡配置在新变体上启用一条轨迹和 `ALWAYS_FIRST`。历史 Edge 的 19 份正式分片计划所用共用配置哈希，均与单候选使用的源配置一致。[主基线计划](PLAN.md#alpamayo-单候选主基线) · [实现入口](code/edge_single.py)
+- DSW 的 V5 与几何导航全时长闭环均通过。ASL 分别核验 175 和 176 次规划，所有实际返回的轨迹都等于唯一候选。几何导航触发 22 次原空指令回退。两场景的实际服务版本与旧基线一致。[V5 回执](work/edge-single/dsw-recorded-v1/acceptance/single-candidate.json) · [几何回执](work/edge-single/dsw-geometry-v1/acceptance/single-candidate.json)
+- 两项 16 卡验收通过，各有 16 条回合，共核验 5,628 次规划。验收结果计入正式覆盖。另 2,707 条以 15 个正式分片提交，提交计划的场景和种子已验证合计恰好 2,739 条。任务组为 `alpamayo-1121-edge-single`，前台监控追踪本组实际任务。CPU 收尾等待完整覆盖，并逐条检查候选、种子与原基线的服务版本，再用原 Evaluator 汇总双指标。[V5 16 卡验收](work/edge-single/dlc/alpa1121-edge-single-gate-recorded-v1/acceptance/single-candidate.json) · [几何 16 卡验收](work/edge-single/dlc/alpa1121-edge-single-gate-geometry-v1/acceptance/single-candidate.json) · [收尾任务](work/edge-single/finalization.submission.json)
+- 首批四个正式分片退出成功，加验收共发布 784 条回合。已实读首批正式 ASL 核对种子和唯一候选，候选 0 与下发轨迹逐步一致。完整配对汇总沿用同版 Evaluator。[分片登记](work/edge-single/dlc/)
+- 全部 2,739 条 AlpaSim 单候选回合通过核验，ASL 中 481,479 次规划的候选数与实际下发轨迹一致。同版 Evaluator 已按 875、38 和 913 三个范围及各种子出分。HUGSIM 的三种驾驶配置覆盖两控制器、三种子和 436 个配置，7,848 条成绩与逐回合索引全部核验。联合收尾已发布正式报告。[AlpaSim 汇总](work/edge-single/summary-v1/summary.json) · [HUGSIM 汇总](work/hugsim/summary.json) · [HUGSIM 逐回合索引](work/hugsim/episode-index.json) · [正式报告](../doc/work-output/1121-first-baselines/baseline_report.html)
+
+## 第六阶段的 NAVSIM 评测
+
+- 以两个单候选模型及三个固定种子覆盖 NAVTEST 12,146、TRAIN 85,813、TUNE 17,475，并追加 NAVHARD 两阶段 5,912。单阶段预测供 v1.1 PDMS 与 v2.2 ePDMS 共用，NAVHARD 使用 v2.2 反应式 IDM，按 225 个官方配对组汇总。读取 ReCogDrive 的冻结场景、两版指标缓存与评分代码。相机及位姿仅使用截至规划时刻的观测。[阶段计划](PLAN.md#六navsim-v11-与-v22) · [资产契约](code/navsim/contract.py)
+- 两模型的 DSW 单卡已分别完成 4 个单阶段样本的双版评分，以及 1 个 NAVHARD 原始、1 个合成样本的反应式交通评分。单阶段聚合也用真实预测核对了相邻帧舒适度。CPU 评分与汇总显式使用 `/usr/local/bin/python3` 以及任务私有依赖，模型继续用项目 PPU 驾驶环境。加载项目 `env.sh` 后，裸 `python3` 会进入 AlpaSim 环境，并曾触发 Torch ABI 错误。[单阶段验收](work/navsim/dsw/single-acceptance.json) · [NAVHARD 单卡验收](work/navsim/dsw/navhard-acceptance.json) · [评分依赖与来源](work/navsim/provenance.json)
+- 另用一个完整的 NAVHARD 官方配对组核验两模型的原始观测、合成观测、反应式评分和阶段一／阶段二汇总。每模型覆盖同一组 12 个场景，使用第一个固定种子。该回执用于验收两阶段汇总链路。[配对组验收](work/navsim/dsw/navhard-group-acceptance.json)
+- 本池的 `alpamayo-1121-navsim` 组以优先级 0 登记 4 项 16 卡验收、62 项正式推理、62 项对应评分和 1 项汇总发布。两模型逐场景一致，覆盖 728,076 次单轨迹预测。64 个不同的验收场景均已核对相机历史、导航和相应评分缓存路径。训练侧待同模型 NAVTEST 评分通过后领取。正式分片必须读取同模型、同协议的真实 16 卡验收回执。[冻结计划和任务回执](work/navsim/submission.json) · [输入预检](work/navsim/dsw/gate-input-preflight.json) · [收尾依赖](work/navsim/finalization-submission.json)
+- 本池的 22:53（北京时间）快照有 4 项待领取、125 项等待依赖。四台替补节点仍为 `DRAINED`，在师兄池最近核对均为 `COMPUTING`。用 `compute-pool/bin/pool status --group alpamayo-1121-navsim` 核对领取和依赖，按既定工作流完成节点移交或绑定。公共等待器会同时报告与本组无关的历史节点心跳，按实际节点与任务 ID 复核。[队列快照](work/navsim/status-updated.json) · [等待器回执](work/navsim/watch.log)
+- 用户授权暂用同一组四台 DLC，等待师兄在途任务自然结束后逐台交接，NAVSIM 验收和正式汇总完成后交还。两池 worker 和原有绑定均已核实。交接先在旧池停止新领取，等待空闲填充退出、在途任务终态及节点 `DRAINED` 后才开放另一池。DSW 上的交接监控按实际 JobId 切换接单权，监控器独立运行，前台跟踪阶段和异常。实时阶段和控制回执见[交接账本](work/navsim/node-handoff/state.json)。[交接入口](code/navsim/handoff.py) · [监控日志](work/navsim/node-handoff/supervisor.log)
+- 首台 `dlck7tiiz5wwidro` 已确认师兄任务为 `COMPLETE` 并由本池接单。两模型的单阶段及 NAVHARD 共四项 16 卡验收通过。每项覆盖 16 个独立设备、32 个场景、96 条预测。12 条 DSW 对照轨迹在 DLC 的平面坐标和航向均与原回执逐点一致。该节点随即领取 1.5 的首个正式 NAVTEST 分片，启动后约 6 分钟确认 16 个工作进程均持续落盘。[四项真实 16 卡回执](work/navsim/gates/) · [正式分片早期检查](work/navsim/node-handoff/early-formal-check.json)
+- 首个 NAVTEST 正式分片完成 4,048 个场景的 12,144 条预测，16 卡推理用时 26 分 57 秒。完整落在该分片内的 26 个平台分钟样本平均使用率 63.50%。[平台采样](work/navsim/node-handoff/first-formal-utilization.json)
+- 23:48 后师兄池重新开放四台，并在 `dlck7tiiz5wwidro` 领取一项新评测，和本池已经启动的 NAVTEST 第二分片重叠。本池先停止该节点的新领取。用户明确继续原交接后，已重新排空师兄池的四台并恢复前台监控。发生重叠的节点要等两池现有任务都完成并确认排空再开放本池。[变更前证据](work/navsim/node-handoff/before-authorized-redrain.json) · [最新交接状态](work/navsim/node-handoff/state.json)
+- DriveExpert 侧依据另一条接单授权在 23:54 再次恢复这四台。双方等待统一的接单指令，本池四台继续停领，前台跟踪在途任务。另对重叠时段产出的 6 个场景、18 条轨迹进行了独立 DSW 复跑，逐点坐标、航向和动作标记回退一致。[重叠期样本复核](work/navsim/node-handoff/overlap-replay/comparison.json) · [前台观察日志](work/navsim/node-handoff/foreground.log)
+- 用户确认交接优先后，最新授权已写入四台的接单控制并逐台回读。师兄侧任务关联的辅助矩阵填充在排空后自行停止。交接继续等待各台现有任务及辅助进程结束，并保留前台监控。[本次排空授权与范围](work/navsim/node-handoff/authorized-hold.json)
+- 2026-11-25 01:05（北京时间）已核对四台均接入本池，各领取一项 16 卡 NAVTEST 推理，师兄侧四台均确认排空。归还仍以正式汇总验收和本池排空为准。[交接账本](work/navsim/node-handoff/state.json) · [前台日志](work/navsim/node-handoff/foreground.log)
+- Edge 第三个正式分片触发了共享盘瞬时 `ESTALE`，错误发生在启动器读取进度文件时。已逐条验证本分片此前落盘的 762 份三种子结果。恢复版继承原始输入、种子、模型和指标，实现 CPFS 瞬时读写重试，并让进度读取异常保留上一有效计数。DSW 四个实景样本的双版本原始评分与恢复前逐项一致。[检查点验收](work/navsim/recovery-r2/failed-shard-checkpoints.json) · [恢复版评分对照](work/navsim/recovery-r2/parity/ACCEPTED.json)
+- 未领取的旧任务按原队列约定标记为已被替换，历史回执保留，四项在途工作和已完成结果继续计入。后续推理申请 64 个主机 CPU 核，使同节点的 32 核评分能与 16 卡推理并行。新任务使用原计划和共享检查点。前台监控、全量汇总及归还均按当前 manifest 中的 129 个任务身份核验。[当前提交清单](work/navsim/submission-r2.json) · [替换记录](work/navsim/recovery-r2/replacement-map.json) · [恢复收尾入口](work/navsim/finalization-r2.json)
+- 两个模型已各自完成 12,146 个 NAVTEST 场景、三种子及两版评分。对整个测试切分独立核对 token 唯一性、逐种子覆盖和官方跨帧汇总。各节点的快路径心跳可能暂缺恢复字段，交接监控已处理这种记录并继续识别真正的恢复告警。[NAVTEST 早期汇总核验](work/navsim/recovery-r2/navtest-audit/) · [前台日志](work/navsim/node-handoff/foreground.log)
+- 两模型的 5,912 个 NAVHARD 场景已全部通过三种子和 225 个官方配对组核验。Edge 的一个评分工作进程提前退出，其他 15 个 rank 的 2,772 个场景已保留。新评分任务补齐缺失的 184 个场景，使用相同轨迹、缓存和评分版本。[评分补跑回执](work/navsim/recovery-r2/alpa1121-navsim-edge-single-navhard-001-v1-score-r3-receipt.json) · [完整 NAVHARD 汇总核验](work/navsim/recovery-r2/navhard-audit/)
+- 从 62 项完成的正式推理任务取完整平台分钟，剔除已知的跨池重叠时间。按 GPU 秒加权，1.5 使用率为 63.58%，Edge 为 38.93%，采样覆盖分别为 100% 和 99.85%。[正式推理利用率及分片数据](work/navsim/node-handoff/formal-utilization.json)
+- NAVSIM 正式汇总已验收，当前清单 129 项全部成功。按两个模型、三个种子核对了 728,076 次预测和 1,420,680 条逐场景评分。2026-11-25 07:23（北京时间）确认四台均归还师兄池，本池已排空，师兄池已恢复接单。[正式报告](../doc/work-output/1121-first-baselines/baseline_report.html#navsim) · [正式汇总](work/navsim/summary/summary.json) · [归还回执](work/navsim/node-handoff/state.json)
+- NAVSIM v2 训练侧的文本补采使用 2 Edge 单候选和主种子 `20261122`。20,631 条零分样本已按原基线轨迹逐条验收。[补采报告章节](../doc/work-output/1121-first-baselines/baseline_report.html#navsim-text) · [逐样本索引](work/navsim-text/index.jsonl)
+
+## 2026-12-08 存储清理
+
+本任务的 AlpaSim 原始回合日志保留原版 Alpamayo 2 Edge 单候选 2,741 份。已清理其他模型及六候选的 `rollout.asl`，以及 HUGSIM 回合目录内生成的场景和地面点云。逐场评分、已有表征、轨迹和历史回执保留。再次采集六候选或 1.5 的历史表征时，先按冻结配方补跑对应回合。 [保留清单、执行回执与复现说明](../../workspace-storage/reports/2026-12-08/cleanup-original-edge-hugsim/REPRODUCTION.md)

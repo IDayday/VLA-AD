@@ -1,0 +1,3 @@
+{
+  "section": "<details><summary>起初考虑的另一条路线，短时驾驶动作的排序是否依赖后续驾驶器</summary><div><p class=\"\">在四个重建上按相同初态和前缀，用 IL 或 RL 动作头短时驾车，然后分别交给 IL 或 RL 续驾。每个重建有两个独立续驾种子。同一数值控制用于对齐分支，比较交接前的相机、自车状态和动作噪声。该项是对最初探索方向的小样本复核。</p><p class=\"\">两种续驾共 32 个原生回合，全部 8 个“重建／种子”组结果齐备。在两边都确实进入续驾的 8 组中，有 2 组短时动作头的 HD-Score 排序随后续驾驶器反转。两个种子均出现相同方向反转的重建为 1 个，来自 KITTI-360。实际 2,376 个原生执行步中，IL 续驾为 962 步，RL 续驾为 1,414 步。四个重建均在两种子下实际进入了续驾交接。<a href=\"../../../1130-idea-pilot/results/qwen-hugsim-forks-rl-continuation/contrasts-final.json\">逐重建、种子的匹配与分差</a> · <a href=\"../../../1130-idea-pilot/results/qwen-hugsim-forks-rl-continuation/acceptance.json\">16 个 RL 续驾原生回合</a> · <a href=\"../../../1130-idea-pilot/results/qwen-hugsim-forks-replay/acceptance.json\">16 个 IL 续驾原生回合</a></p></div></details>"
+}

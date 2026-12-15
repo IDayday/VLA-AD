@@ -1,0 +1,435 @@
+{
+  "scenes": 436,
+  "reconstructions": 81,
+  "draws": 10000,
+  "seed": 271160,
+  "scope": "Only complete native run pairs with identical initial camera, pose, scenario and seeds. Later visited states differ.",
+  "pairs": {
+    "bounded_B": {
+      "actor": "human-v2-e40-r25",
+      "hard_control": "human-v2-e40-a00",
+      "sources": {
+        "human-v2-e40-r25": {
+          "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-v2-e40-r25/full/complete.json",
+          "sha256": "079951207f964e512a93bc4e63c65a0bf6230e745e08f4d920c6369d0da9d7a6"
+        },
+        "human-v2-e40-a00": {
+          "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-v2-e40-a00/full/complete.json",
+          "sha256": "70acf3c61a83e17c63ec68477844276af642d605103e594276edd0775fc8a90e"
+        }
+      },
+      "episode_proofs": {
+        "path": "results/evening-scorecard/closed-deployment/closed-reference-strength/bounded_B-episodes.json",
+        "sha256": "4b0af465d47f2921b917371db801813e45580225ce840bf8f9edc3b101f1961e"
+      },
+      "first_observation_parity": {
+        "max_waypoint_delta_m": 0.25000295524436045,
+        "max_4s_endpoint_delta_m": 0.25000295524436045,
+        "max_abs_4s_endpoint_heading_rad": 0.10110780596733093
+      },
+      "contrasts": {
+        "hdscore": {
+          "candidate": 0.42481677998128736,
+          "hard": 0.4020878373046019,
+          "delta": 0.02272894267668558,
+          "ci95": [
+            0.009949069176594891,
+            0.03627793869803626
+          ]
+        },
+        "rc": {
+          "candidate": 0.5053700108769349,
+          "hard": 0.48439674542805744,
+          "delta": 0.020973265448877423,
+          "ci95": [
+            0.008575703296136336,
+            0.03440042456676414
+          ]
+        },
+        "pdms": {
+          "candidate": 0.6208520270795793,
+          "hard": 0.6154226185755078,
+          "delta": 0.005429408504071438,
+          "ci95": [
+            -0.0043903050624930435,
+            0.01568463456372462
+          ]
+        },
+        "nc": {
+          "candidate": 0.706169380520983,
+          "hard": 0.7101672313204536,
+          "delta": -0.003997850799470603,
+          "ci95": [
+            -0.01281692005889163,
+            0.004864906786965191
+          ]
+        },
+        "ttc": {
+          "candidate": 0.6334578958338756,
+          "hard": 0.6342856311967169,
+          "delta": -0.0008277353628414429,
+          "ci95": [
+            -0.012210863936396915,
+            0.011380628263752173
+          ]
+        },
+        "rearward_command_steps": {
+          "candidate": 0.11323853810695456,
+          "hard": 0.15148818205824768,
+          "delta": -0.038249643951293134,
+          "ci95": [
+            -0.0498251576251203,
+            -0.02723916222891082
+          ]
+        },
+        "stopped_steps": {
+          "candidate": 0.2819684510590722,
+          "hard": 0.3092442457548816,
+          "delta": -0.02727579469580934,
+          "ci95": [
+            -0.04195565448029353,
+            -0.013533739504320557
+          ]
+        },
+        "observed_distance_m": {
+          "candidate": 51.87939482785207,
+          "hard": 49.60889941708687,
+          "delta": 2.2704954107652013,
+          "ci95": [
+            0.7554762717121074,
+            3.9270651100798344
+          ]
+        },
+        "completed_90p": {
+          "candidate": 0.40825688073394495,
+          "hard": 0.3761467889908257,
+          "delta": 0.03211009174311927,
+          "ci95": [
+            0.012684989429175475,
+            0.05311834075264138
+          ]
+        },
+        "terminal_collision": {
+          "candidate": 0.43577981651376146,
+          "hard": 0.43119266055045874,
+          "delta": 0.0045871559633027525,
+          "ci95": [
+            -0.011904761904761904,
+            0.021277856206514047
+          ]
+        },
+        "first_forward_waypoint_m": {
+          "candidate": 0.4947049787285131,
+          "hard": 0.4891260222557488,
+          "delta": 0.005578956472764321,
+          "ci95": [
+            0.0043352610719865296,
+            0.007048434967113351
+          ]
+        },
+        "first_control_acceleration_mps2": {
+          "candidate": 0.9160301087180668,
+          "hard": 0.9251487609461375,
+          "delta": -0.009118652228070633,
+          "ci95": [
+            -0.014578854400266706,
+            -0.0031965361370448323
+          ]
+        },
+        "first_second_observed_m": {
+          "candidate": 2.2327896053971945,
+          "hard": 2.2459895576781093,
+          "delta": -0.013199952280914903,
+          "ci95": [
+            -0.02177793755819112,
+            -0.0041454167100076
+          ]
+        }
+      }
+    },
+    "endpoint_B": {
+      "actor": "human-v2-e40-endpoint-fixed",
+      "hard_control": "human-v2-e40-a00",
+      "sources": {
+        "human-v2-e40-endpoint-fixed": {
+          "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-v2-e40-endpoint-fixed/full/complete.json",
+          "sha256": "6ea0e588d6a0081f50ea52b36570cf1560553d26f5ffac104b1d2b77dea3cd30"
+        },
+        "human-v2-e40-a00": {
+          "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-v2-e40-a00/full/complete.json",
+          "sha256": "70acf3c61a83e17c63ec68477844276af642d605103e594276edd0775fc8a90e"
+        }
+      },
+      "episode_proofs": {
+        "path": "results/evening-scorecard/closed-deployment/closed-reference-strength/endpoint_B-episodes.json",
+        "sha256": "570f41f24afb81d48d384d2f712a2d5e45cf0b2af5c8a5325f479118ed5b1d81"
+      },
+      "first_observation_parity": {
+        "max_waypoint_delta_m": 0.39788961336910317,
+        "max_4s_endpoint_delta_m": 0.0,
+        "max_abs_4s_endpoint_heading_rad": 0.0
+      },
+      "contrasts": {
+        "hdscore": {
+          "candidate": 0.4270983755555854,
+          "hard": 0.4020878373046019,
+          "delta": 0.025010538250983504,
+          "ci95": [
+            0.008264651930811561,
+            0.04301207988302189
+          ]
+        },
+        "rc": {
+          "candidate": 0.5093246955833308,
+          "hard": 0.48439674542805744,
+          "delta": 0.024927950155273347,
+          "ci95": [
+            0.0073093580891561575,
+            0.044034803019610394
+          ]
+        },
+        "pdms": {
+          "candidate": 0.6279575076705016,
+          "hard": 0.6154226185755078,
+          "delta": 0.012534889094993734,
+          "ci95": [
+            0.0014482739272393614,
+            0.024132744874463326
+          ]
+        },
+        "nc": {
+          "candidate": 0.7078163121842117,
+          "hard": 0.7101672313204536,
+          "delta": -0.0023509191362419252,
+          "ci95": [
+            -0.010065089749895737,
+            0.005346947539632275
+          ]
+        },
+        "ttc": {
+          "candidate": 0.6432036323682615,
+          "hard": 0.6342856311967169,
+          "delta": 0.008918001171544482,
+          "ci95": [
+            -0.0013788513428223102,
+            0.01962200334109004
+          ]
+        },
+        "rearward_command_steps": {
+          "candidate": 0.058916644960297394,
+          "hard": 0.15148818205824768,
+          "delta": -0.09257153709795031,
+          "ci95": [
+            -0.11429294850755907,
+            -0.07301240335731914
+          ]
+        },
+        "stopped_steps": {
+          "candidate": 0.2671853001715138,
+          "hard": 0.3092442457548816,
+          "delta": -0.04205894558336776,
+          "ci95": [
+            -0.058402896436362164,
+            -0.025956705509403488
+          ]
+        },
+        "observed_distance_m": {
+          "candidate": 52.10334734518399,
+          "hard": 49.60889941708687,
+          "delta": 2.4944479280971192,
+          "ci95": [
+            0.2981428446802809,
+            4.813941270510176
+          ]
+        },
+        "completed_90p": {
+          "candidate": 0.4059633027522936,
+          "hard": 0.3761467889908257,
+          "delta": 0.02981651376146789,
+          "ci95": [
+            0.002298587548331098,
+            0.05952380952380952
+          ]
+        },
+        "terminal_collision": {
+          "candidate": 0.48853211009174313,
+          "hard": 0.43119266055045874,
+          "delta": 0.05733944954128441,
+          "ci95": [
+            0.024774774774774775,
+            0.0917436589314625
+          ]
+        },
+        "first_forward_waypoint_m": {
+          "candidate": 0.5032001898512928,
+          "hard": 0.4891260222557488,
+          "delta": 0.014074167595543993,
+          "ci95": [
+            0.012141328434778494,
+            0.016082163612964797
+          ]
+        },
+        "first_control_acceleration_mps2": {
+          "candidate": 0.9225420644431052,
+          "hard": 0.9251487609461375,
+          "delta": -0.0026066965030323067,
+          "ci95": [
+            -0.011665917845411081,
+            0.007225687481321129
+          ]
+        },
+        "first_second_observed_m": {
+          "candidate": 2.2503917214767664,
+          "hard": 2.2459895576781093,
+          "delta": 0.00440216379865676,
+          "ci95": [
+            -0.0076860127747407705,
+            0.017735411595133435
+          ]
+        }
+      }
+    },
+    "quarter_A": {
+      "actor": "human-six-e10-a25",
+      "hard_control": "human-six-e10-a00",
+      "sources": {
+        "human-six-e10-a25": {
+          "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-six-e10-a25/full/complete.json",
+          "sha256": "35b9197281944aaf264dbc41593f409a5ad3ad823f339d6528788295faf4ac7c"
+        },
+        "human-six-e10-a00": {
+          "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-six-e10-a00/full/complete.json",
+          "sha256": "84d572bbffd7d133b961863355bd90bb4be23b63a1760cc5ca8aecfc28e54c69"
+        }
+      },
+      "episode_proofs": {
+        "path": "results/evening-scorecard/closed-deployment/closed-reference-strength/quarter_A-episodes.json",
+        "sha256": "0c6feca1516d95721e81087f10f496e9205330719a5d97fb0393e1a6cbfb08fc"
+      },
+      "first_observation_parity": {
+        "max_waypoint_delta_m": 1.9495054975088162,
+        "max_4s_endpoint_delta_m": 1.9495054975088162,
+        "max_abs_4s_endpoint_heading_rad": 0.09251773357391357
+      },
+      "contrasts": {
+        "hdscore": {
+          "candidate": 0.43674856121854605,
+          "hard": 0.39617553622685847,
+          "delta": 0.04057302499168757,
+          "ci95": [
+            0.018571885547290577,
+            0.06442747110091594
+          ]
+        },
+        "rc": {
+          "candidate": 0.5377536842943593,
+          "hard": 0.4922073186635153,
+          "delta": 0.045546365630844014,
+          "ci95": [
+            0.021640414728467602,
+            0.07179677240066674
+          ]
+        },
+        "pdms": {
+          "candidate": 0.5985208634127168,
+          "hard": 0.600900678272615,
+          "delta": -0.0023798148598980135,
+          "ci95": [
+            -0.015581488203040018,
+            0.011519055015425212
+          ]
+        },
+        "nc": {
+          "candidate": 0.6765332673492828,
+          "hard": 0.7015887410381816,
+          "delta": -0.025055473688898933,
+          "ci95": [
+            -0.037054847384772105,
+            -0.013887004599315333
+          ]
+        },
+        "ttc": {
+          "candidate": 0.5973914720981007,
+          "hard": 0.6171541444676406,
+          "delta": -0.01976267236954001,
+          "ci95": [
+            -0.0320146278497684,
+            -0.008137888412766957
+          ]
+        },
+        "rearward_command_steps": {
+          "candidate": 0.028560191344224918,
+          "hard": 0.13197998702861286,
+          "delta": -0.10341979568438793,
+          "ci95": [
+            -0.1302214029137026,
+            -0.08008282056984709
+          ]
+        },
+        "stopped_steps": {
+          "candidate": 0.1733001280606804,
+          "hard": 0.2844353612461763,
+          "delta": -0.11113523318549585,
+          "ci95": [
+            -0.138868126224542,
+            -0.08643767998555418
+          ]
+        },
+        "observed_distance_m": {
+          "candidate": 55.87995463733471,
+          "hard": 50.92457623382128,
+          "delta": 4.955378403513429,
+          "ci95": [
+            1.9424852558576782,
+            8.33839224930904
+          ]
+        },
+        "completed_90p": {
+          "candidate": 0.4288990825688073,
+          "hard": 0.38073394495412843,
+          "delta": 0.0481651376146789,
+          "ci95": [
+            0.015485870987907558,
+            0.08292711825222518
+          ]
+        },
+        "terminal_collision": {
+          "candidate": 0.518348623853211,
+          "hard": 0.4426605504587156,
+          "delta": 0.07568807339449542,
+          "ci95": [
+            0.044183483515890576,
+            0.10975682519355026
+          ]
+        },
+        "first_forward_waypoint_m": {
+          "candidate": 0.5103083784700534,
+          "hard": 0.502844632423799,
+          "delta": 0.007463746046254395,
+          "ci95": [
+            0.005935307227684462,
+            0.009084130269906055
+          ]
+        },
+        "first_control_acceleration_mps2": {
+          "candidate": 0.9957668412868153,
+          "hard": 1.0457997618297856,
+          "delta": -0.05003292054297028,
+          "ci95": [
+            -0.06913836023954056,
+            -0.0295722771241902
+          ]
+        },
+        "first_second_observed_m": {
+          "candidate": 2.4154729003992452,
+          "hard": 2.4385463502074716,
+          "delta": -0.023073449808225874,
+          "ci95": [
+            -0.04405266395498002,
+            -0.0007553317287121302
+          ]
+        }
+      }
+    }
+  }
+}

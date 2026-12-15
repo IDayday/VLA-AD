@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "edge85-raw-wide-dev2048-p00",
+  "group": "edge85-wide",
+  "priority": 12,
+  "submitted": "2026-11-26T09:08:31.348372+00:00",
+  "submitted_ns": 1795684111348385345,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/wide_sample.py",
+    "dev2048",
+    "0"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 112,
+    "memory_gb": 512.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/records/v000-wide/smoke.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/round2-cohorts/dev2048/MANIFEST.json": "6323f5b42e36de19c86d4b463d0d55e862a05e95f04855959e96a5b13584c12e",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/wide_sample.py": "1faddcd74ab7a70a16aa0c1484bad1dac20d4e572da261c4ee9c1ec500e6662b",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/round2-cohorts/dev2048/part-00.json": "89dc8a5120e9e88c85b32f02655055bcc64d10893929c3fd5b65a25291674205",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v000-wide/CHECKPOINT.json": "494e9820da1c5c34ef79f964a471fa7ab8cdfd2f39e5f49f3b1319c1ab4b15c7"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

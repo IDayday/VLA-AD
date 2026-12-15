@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-1202-qwen-expert-score-navhard",
+  "group": "c4-vla1202",
+  "priority": 3,
+  "submitted": "2026-12-02T17:04:18.627583+00:00",
+  "submitted_ns": 1796231058627599547,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "{python}",
+    "-B",
+    "src/qwen_expert_score.py",
+    "score",
+    "--protocol",
+    "navhard",
+    "--workers",
+    "32"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 32,
+    "memory_gb": 128.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [
+    "c4-1202-qwen-expert-merge"
+  ],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_expert_direct.py": "9f411160e460ba970d3e34c7ddde039e6cc727ea71c0ebb864641ba12a2c20c2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_isolated_final_report.py": "6b5d007796f16fd9b6375490488274a5d332e7f00fccc9067147ebcb0a169919",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_expert_score.py": "7ce754ea27c796905f69a941fe088da887834ffdb68c99e22fdbbde2846eec01",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_expert_pack.py": "aaacab750dffaa397896c4272513894062807be5f59bff05468fa63c9ef2e1fb",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/qwen_isolated_final.py": "702fcd22787346b3a1c8edac5ca803f4c4912800a82bc633ff9f4facbc9f609e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/qwen-native-expert-baseline.md": "11984a7390aa58b4b762dc4c3675fd1981c618b97497b6f6a73db526fc1950c2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/qwen_expert_native_v1/binding.json": "d431796f441b58a70c75275824511d9c41d154ecdaec921e81b965e4c2d16c94"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

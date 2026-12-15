@@ -1,0 +1,39 @@
+{
+  "coverage": {
+    "TRAIN": {
+      "real_gpu_scenes": 2,
+      "source_plan_count": 85813,
+      "source_blocks": 671,
+      "mask_aux_and_supervised_gt_exact": true
+    },
+    "TUNE": {
+      "real_gpu_scenes": 2,
+      "source_plan_count": 17475,
+      "source_blocks": 137,
+      "mask_aux_and_supervised_gt_exact": true
+    },
+    "TEST": {
+      "real_gpu_scenes": 2,
+      "source_plan_count": 12146,
+      "source_blocks": 95,
+      "mask_aux_and_supervised_gt_exact": true
+    },
+    "NAVHARD": {
+      "real_gpu_scenes": 2,
+      "source_plan_count": 5912,
+      "source_blocks": 47,
+      "mask_aux_and_supervised_gt_exact": true
+    }
+  },
+  "hug_observation_bridge": {
+    "current_camera": true,
+    "four_causal_states": 4,
+    "front_RGB_shape": [
+      450,
+      800,
+      3
+    ],
+    "cold_history_oldest_position_m": -4.5,
+    "cpu_fixture_only": true
+  }
+}

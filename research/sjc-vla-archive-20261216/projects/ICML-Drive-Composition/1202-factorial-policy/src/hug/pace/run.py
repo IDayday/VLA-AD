@@ -1,0 +1,43 @@
+"""Run normalized-pace exchange under the official wall-clock-capped HUGSIM protocol."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import os
+import shutil
+import sys
+
+HERE=Path(__file__).resolve().parent
+SRC=HERE.parents[1]
+ROOT=SRC.parent
+PROJECTION=HERE.parent/"projection"
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+if __name__=="__main__":
+    if len(sys.argv)<2 or Path(sys.argv[1]).name!=sys.argv[1] or sys.argv[1] in (".","..",""):
+        raise SystemExit("Specify an output directory name")
+    frozen=ROOT/"logs/hug"/sys.argv[1]/"frozen-code"
+    frozen.mkdir(parents=True,exist_ok=True)
+    sources={SRC/"operators.py":"operators.py"}
+    for original,name in sources.items():
+        dest=frozen/name
+        if not dest.exists():
+            shutil.copy2(original,dest)
+    os.environ.update(HUG_FACTOR_FROZEN=str(frozen),HUG_PROJECTION_FROZEN=str(frozen))
+    spec=importlib.util.spec_from_file_location("projection_runner",PROJECTION/"run.py")
+    runner=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    runner.HERE=HERE
+    runner.__file__=__file__
+    runner.METHOD=SRC/"operators.py"
+    runner.ARMS=("bba","aab")
+    previous=runner.base.protocol
+    def protocol(cases):
+        value=previous(cases)
+        value["frozen_clock"]="Normalized 4s cumulative progress from the other head on the recipient geometry using its own 4s length; every requested knot stays within support, and the native terminal pose is restored. A zero-length donor uses linear normalized progress."
+        value["hashes"].update({str(p):sha(frozen/name) for p,name in sources.items()})
+        value["hashes"].update({str(p):sha(p) for p in (PROJECTION/"actor.py",PROJECTION/"run.py")})
+        return value
+    runner.base.protocol=protocol
+    runner.main()

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE 第一批 · 闭环驾驶基线</title>
+<style>
+:root { color-scheme: light; --ink: #172a31; --muted: #4c6168; --accent: #14635c; --line: #d5e4e1; --paper: #fff; }
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: #eef6f4; font: 16px/1.7 system-ui, "PingFang SC", sans-serif }
+.page { max-width: 82rem; margin: auto; padding: 2rem; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem }
+nav { position: sticky; top: 2rem; align-self: start; border-left: 2px solid var(--line); padding: .2rem 1rem }
+nav a { display: block; margin: .65rem 0 }
+a { color: var(--accent); text-underline-offset: .18em }
+header, section { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1rem }
+header { background: #e3f3ee }
+h1, h2 { line-height: 1.3; margin: .25rem 0 .75rem }
+h1 { font-size: clamp(1.7rem, 4vw, 2.55rem) }
+.lead { font-size: 1.1rem; font-weight: 650 }
+.muted { color: var(--muted) }
+.table { overflow: auto }
+table { border-collapse: collapse; width: 100%; margin: .35rem 0; font-size: .93rem; min-width: 38rem }
+th, td { padding: .62rem .55rem; text-align: center; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap }
+thead th { background: #edf6f3 }
+th:first-child { text-align: left }
+summary { cursor: pointer; font-weight: 650 }
+details + details { margin-top: .75rem }
+code { font-family: ui-monospace, monospace; overflow-wrap: anywhere }
+@media(max-width: 45rem) { .page { display: block; padding: .8rem } nav { position: static; margin-bottom: 1rem } nav a { display: inline-block; margin: .15rem .7rem .15rem 0 } }
+@media print { .page { display: block; padding: 0 } nav { display: none } }
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="报告目录">
+<strong>TRACE · 第一批</strong>
+<a href="#result">评测结果</a>
+<a href="#alpasim">AlpaSim eval875</a>
+<a href="#navsafe">NavSafe-∞</a>
+<a href="#edge">原始 Edge 闭环</a>
+<a href="#review">复核材料</a>
+</nav>
+<main>
+<header id="result">
+<p class="muted">2026-12-10 · TRACE 第一批</p>
+<h1>闭环驾驶基线</h1>
+<p class="lead">PufferDrive 3.0 在团队 AlpaSim eval875 的 Scene Score 为 0.6199，责任事件间距为 1.295 公里。PDM-Closed 在团队 NavSafe-∞ 的 Driving Score 为 88.41，成功率为 82.50%。</p>
+<p>AlpaSim 覆盖 875 场景、3 个种子和 2,625 个回合。NavSafe 覆盖 full_test 的 280 场景和 seed 0。各策略独立完成闭环，关键决策时刻的学生状态接管效果待实测。</p>
+</header>
+<section id="alpasim">
+<h2>AlpaSim eval875 · PufferDrive 3.0</h2>
+<div class="table"><table>
+<thead><tr><th>策略</th><th>Scene Score</th><th>责任事件间距（km）</th><th>横向越出录制走廊</th><th>驶出路面</th><th>责任碰撞</th></tr></thead>
+<tbody><tr><th scope="row">PufferDrive 3.0</th><td>0.6199</td><td>1.295</td><td>438</td><td>150</td><td>90</td></tr></tbody>
+</table></div>
+<p>失败列为官方主失败原因，分母为 2,625 个回合。平均截断路线进度为 69.16%。以满分为参照，进度项扣 21.18 分，责任碰撞、驶出路面和横向离开走廊共同清零了另 16.83 分。</p>
+<p>使用 Pisco Sour 指定的 <code>k_scaled_0036_1000</code>，并对所有回合核验了 1.7 秒接管。教师在两秒展开中逐帧读取其他参与者的记录轨迹，也读取自车状态、导航路线和地图几何。825／875 个场景提供可核实的车道限速，553／875 个场景提供与车道关联的静态停车或让行标志。动态灯色缺省。团队 V5 导航、控制器和评测器用于闭环执行及计分。</p>
+<p>Pisco Sour 表 2 的 87.7 分来自 Val441。按 clip ID、场景 UUID 和起点匹配，eval875 只覆盖其中 173 个场景。使用相同的团队配置，这部分 519 个回合的 Scene Score 是 0.5867。分数差仍包含论文与团队运行的地图转换、导航、执行器和评分配置差异，现有证据不足以量化各项的单独影响。<a href="https://arxiv.org/html/2611.37909v1#S5.SS2">Pisco Sour 表 2</a></p>
+</section>
+<section id="navsafe">
+<h2>NavSafe-∞ · PDM-Closed</h2>
+<div class="table"><table>
+<thead><tr><th>范围</th><th>计分／计划</th><th>DS</th><th>SR</th><th>DE（%）</th><th>Comfort</th></tr></thead>
+<tbody>
+<tr><th scope="row">团队全量</th><td>280／280</td><td>88.41</td><td>82.50%</td><td>287.53</td><td>85.50%</td></tr>
+<tr><th scope="row">应用事件编辑</th><td>62／62</td><td>59.81</td><td>46.77%</td><td>232.18</td><td>75.60%</td></tr>
+<tr><th scope="row">原始场景</th><td>218／218</td><td>96.54</td><td>92.66%</td><td>297.82</td><td>88.28%</td></tr>
+<tr><th scope="row">官网 v0.2.0 参考</th><td>280 × 3</td><td>88.09</td><td>82.86%</td><td>283.53</td><td>84.93%</td></tr>
+</tbody></table></div>
+<p>分项能力分数为 TC 93.00%、VRUC 75.00%、TV 82.73%、TI 56.67%，按各大类内事件类型成功率等权汇总。总体 DE 对 134 个定义了相对效率的回合取均值。终止记录为 budget_expired 1、contact_at_fault 10、contact_not_at_fault 7、deadlock 22、goal_reached 235、hold_satisfied 3、off_drivable 2。编辑组和原始组由不同场景组成。</p>
+<p>PDM-Closed 使用 NavSafe 原生规则规划器和上游评分代码，依照团队资产运行 LQR 和半反应式背景交通。上游 recipe 为 62 个场景启用事件编辑，编辑场景使用 <code>navsafe</code> 交通模式。团队运行使用 NuRec 26.10 和 seed 0，公开参考使用 3 个种子及发布协议。<a href="https://navsafe-vail.github.io/#leaderboard">NavSafe 榜单</a></p>
+</section>
+
+<section id="edge">
+<h2>NavSafe-∞ · 原始 Alpamayo 2 Edge（旧版评测已失效）</h2>
+<p id="edge-navsafe-legacy"><strong>旧版评测 · 已失效。</strong> 本节为原始 NVIDIA Alpamayo 2 Edge 在 TRACE 旧协议（种子 0）下的成绩。全量分数、分组成绩与逐场明细仅作历史留档，不计入当前成绩或基线比较。 <a href="../../../../Alpamayo/doc/work-output/1214-navsafe-official-eval-optimization/report.html">新版 NavSafe-∞ 评测协议</a></p>
+<div class="table"><table>
+<thead><tr><th>范围</th><th>计分／计划</th><th>DS</th><th>SR</th><th>DE（%）</th><th>Comfort</th></tr></thead>
+<tbody>
+<tr><th scope="row">团队全量（历史）</th><td>280／280</td><td>52.92</td><td>36.79%</td><td>201.88</td><td>83.03%</td></tr>
+<tr><th scope="row">应用事件编辑</th><td>62／62</td><td>33.67</td><td>17.74%</td><td>190.14</td><td>79.31%</td></tr>
+<tr><th scope="row">原始场景</th><td>218／218</td><td>58.39</td><td>42.20%</td><td>204.25</td><td>84.07%</td></tr>
+</tbody></table></div>
+<p>原始 NVIDIA 权重通过发布版 SDK 推理。闭环使用六路 NuRec 虚拟相机、原版的 22 张图像时序、20 帧自车历史和 NavSafe 路线指令。以相同的 280 场景、seed 0、控制器和事件配方评测。共执行 9,198 次决策，其中 840 次有开局图像补齐，840 次有开局自车历史补齐。</p>
+<p>总体 DE 对 131 个定义了相对效率的回合取均值。终止记录为 contact_at_fault 45、contact_not_at_fault 10、goal_reached 102、off_drivable 123。</p>
+<p><a href="../../../1210-batch1-pufferdrive_teacher/output/navsafe-edge/dlc-full280/ACCEPTANCE.json">验收 JSON</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/navsafe-edge/dlc-full280/report.tsv">逐场景评分</a> · <a href="../../../1210-batch1-pufferdrive_teacher/code/navsafe_edge_policy.py">视觉适配与相机配置</a></p>
+</section>
+
+<section id="review">
+<h2>复核材料</h2>
+<details open>
+<summary>清单、原始结果与复跑入口</summary>
+<ul>
+<li>路径与共享资产。<a href="../../../README.md">TRACE README</a> · <a href="../../../1210-batch1-pufferdrive_teacher/PLAN.md">任务包</a></li>
+<li>AlpaSim 全量及单种子回执。<a href="../../../1210-batch1-pufferdrive_teacher/output/privileged875/scored/ACCEPTANCE.json">验收 JSON</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/privileged875/scored/official/results-summary.json">逐回合评分</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/privileged875/scored/map-inventory.json">地图输入清单</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/privileged875/scored/split-diagnostics.json">与 Val441 重合场景的评分</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/privileged875/dlc-gate-scored/ACCEPTANCE.json">DLC 验收</a></li>
+<li>NavSafe 场景、评分与对拍。<a href="../../../1210-batch1-pufferdrive_teacher/output/navsafe/ops/inventory.json">280 场景清单</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/navsafe/dlc-native-full280/ACCEPTANCE.json">验收 JSON</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/navsafe/dlc-native-full280/report.tsv">逐场景评分</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/navsafe/ops/dsw-dlc-parity.json">DSW／DLC 对拍</a></li>
+<li>运行入口。<a href="../../../1210-batch1-pufferdrive_teacher/code/run_team.sh">AlpaSim</a> · <a href="../../../1210-batch1-pufferdrive_teacher/code/navsafe_eval.py">NavSafe</a> · <a href="../../../1210-batch1-pufferdrive_teacher/code/navsafe_score.py">NavSafe 汇总</a></li>
+</ul>
+</details>
+<details>
+<summary>接入与执行口径</summary>
+<p>DLC <code>dlc1eyurd7t0qa1g</code> 按公共池核实身份并绑定，AlpaSim 使用 48 个 CPU 仿真进程，NavSafe 使用 16 条 NuRec 服务与评测流水。NavSafe 适配将旧 RPC 服务名映射为团队 NuRec 服务名，并沿用上游状态策略的 RGB 省略开关。两个跨 DSW 与 DLC 对拍用例的自车状态与分数一致，16 个 NavSafe 冒烟场景与全量运行的分数及终止判据一致。<a href="../../../1210-batch1-pufferdrive_teacher/output/ops/bind-dlc1eyurd7t0qa1g.log">绑定回执</a> · <a href="../../../1210-batch1-pufferdrive_teacher/output/navsafe/ops/nurec-26.10-namespace.patch">RPC 适配</a></p>
+</details>
+</section>
+</main>
+</div>
+</body>
+</html>

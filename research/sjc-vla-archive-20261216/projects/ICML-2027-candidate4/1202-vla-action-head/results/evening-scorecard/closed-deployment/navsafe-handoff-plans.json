@@ -1,0 +1,104 @@
+{
+  "scope": "Post hoc measurement of the first active control period, before the next replan. All runs have the same three visual observations and physical handoff pose. Distance after early termination is zero. The later episode score also depends on subsequent decisions and traffic.",
+  "scenes": 280,
+  "recordings": 43,
+  "seed": 271762,
+  "bootstrap_draws": 10000,
+  "official_score_pair_sha256": "6d39d113d60ebb39f10a57ae5a3024d5eb394ff341fcddd2c7572f9c74bc14f0",
+  "per_scene_csv_sha256": "c87c689b9b10a5a66c6f6f4b5c071df1c2c2d91ce9f6aa3c3205d21f01961b99",
+  "earlier_than_half_second_termination": {
+    "proposal-ensemble-se2-mean": 0,
+    "bc-mean-joint-a33": 0,
+    "winner": 0,
+    "expert": 0
+  },
+  "joint_minus_reference": {
+    "bc-mean-joint-a33": {
+      "plan_4s_arc_m": {
+        "joint": 21.31534559804857,
+        "control": 21.499693216315524,
+        "difference": -0.18434761826695026,
+        "recording_ci95": [
+          -0.327076726967579,
+          -0.02868599545360937
+        ]
+      },
+      "plan_first_05s_m": {
+        "joint": 2.350134280418234,
+        "control": 2.353268956481389,
+        "difference": -0.003134676063154682,
+        "recording_ci95": [
+          -0.006573761776477587,
+          -5.128274301618637e-05
+        ]
+      },
+      "controller_first_05s_m": {
+        "joint": 2.2618095469083763,
+        "control": 2.265030397601097,
+        "difference": -0.0032208506927205493,
+        "recording_ci95": [
+          -0.005529959108265811,
+          -0.000664653407940306
+        ]
+      }
+    },
+    "winner": {
+      "plan_4s_arc_m": {
+        "joint": 21.31534559804857,
+        "control": 21.31884418380728,
+        "difference": -0.00349858575870452,
+        "recording_ci95": [
+          -0.40104026798182557,
+          0.34631473404235635
+        ]
+      },
+      "plan_first_05s_m": {
+        "joint": 2.350134280418234,
+        "control": 2.367919225993578,
+        "difference": -0.017784945575343637,
+        "recording_ci95": [
+          -0.033948763588286315,
+          -0.0034510811572502713
+        ]
+      },
+      "controller_first_05s_m": {
+        "joint": 2.2618095469083763,
+        "control": 2.2583416993540872,
+        "difference": 0.003467847554289152,
+        "recording_ci95": [
+          -0.0010781600520292209,
+          0.008012940285764523
+        ]
+      }
+    },
+    "expert": {
+      "plan_4s_arc_m": {
+        "joint": 21.31534559804857,
+        "control": 21.208518020650978,
+        "difference": 0.10682757739759506,
+        "recording_ci95": [
+          -0.5086543099540486,
+          0.8122616632093738
+        ]
+      },
+      "plan_first_05s_m": {
+        "joint": 2.350134280418234,
+        "control": 2.3578307070622317,
+        "difference": -0.00769642664399705,
+        "recording_ci95": [
+          -0.037813381057752796,
+          0.03194930304364506
+        ]
+      },
+      "controller_first_05s_m": {
+        "joint": 2.2618095469083763,
+        "control": 2.2614701651581948,
+        "difference": 0.0003393817501813687,
+        "recording_ci95": [
+          -0.00788936835075074,
+          0.010171026400922684
+        ]
+      }
+    }
+  }
+}

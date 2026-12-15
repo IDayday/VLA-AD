@@ -1,0 +1,41 @@
+{
+  "status": "PASS_B13_V1_CORE_DECLARED_INPUTS",
+  "time": "2026-11-02T13:19:10.422931+00:00",
+  "native_head": {
+    "path": "/mnt/workspace/ReCogDrive/1031-latent_selection_bottleneck_batch10/shared_assets/driver_head/COMPLETE.json",
+    "sha256": "c24c79996ac15b18626fb8d575585eb82b3da0ee1911a22c536acab58d50ba18"
+  },
+  "checkpoint": {
+    "path": "/mnt/yehr_workspace/ReCogDrive/ReCogDrive/recogdrive/ReCogDrive-2B-RL/ReCogDrive_Diffusion_Planner_2B_RL.ckpt",
+    "sha256": "23fb949b10387efeff87e093703d5faf41b61b9e5ead16d4076661e3c7c08a20"
+  },
+  "behavior_teacher": {
+    "path": "/mnt/workspace/ReCogDrive/1101-repair_selection_integration_batch11/stage4/teacher32/COMPLETE.json",
+    "sha256": "140531a85791740d6fbec497bccc4ce9967473242eb52f544a97a7b16625368f"
+  },
+  "driver_conditions": {
+    "path": "/mnt/workspace/ReCogDrive/1031-latent_selection_bottleneck_batch10/shared_assets/driver_z/COMPLETE.json",
+    "sha256": "7d89f763fdd05d968201d9e4db77e039fe4cea2dc08e883089e3e94266ac1770"
+  },
+  "original_expert_program": {
+    "path": "/mnt/workspace/ReCogDrive/1024-representation_distillation_diagnosis_batch5/stage2/offline_library/full_six_evaluation/preparation/v2/programs/D_C8_original.json",
+    "sha256": "f667651eda092b2bba4aa0ecdf586b91eb9364e5cd5fafba4ff8067b813687e5"
+  },
+  "source_statistics": {
+    "teacher32": {
+      "scenes": 32768,
+      "Base_PDMS": 94.85240575904734,
+      "failure_fraction": 0.021484375,
+      "mid_fraction": 0.110015869140625
+    },
+    "TRAIN": {
+      "scenes": 85813,
+      "Base_PDMS": 94.91631551485219,
+      "failure_fraction": 0.020766084392807617,
+      "mid_fraction": 0.10948224627970121
+    }
+  },
+  "no_historical_learned_initialization": true,
+  "no_synthetic_examples": true,
+  "teacher32_train_only": true
+}

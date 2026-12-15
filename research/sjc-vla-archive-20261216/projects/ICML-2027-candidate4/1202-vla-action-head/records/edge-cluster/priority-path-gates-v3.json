@@ -1,0 +1,314 @@
+{
+  "checked_at": "2026-12-04T06:01:46.771941+00:00",
+  "new": {
+    "hugsim-formal-freeze": {
+      "active": "c4-edge-1204-hugsim-formal-freeze-v3",
+      "priority": -15,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        }
+      ]
+    },
+    "hugsim-formal-s0": {
+      "active": "c4-edge-1204-hugsim-formal-s0-v3",
+      "priority": 0,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-hugsim/formal-v1/frozen-ready.json",
+          "status": "FULL_G2_HUGSIM_PROTOCOL_FROZEN"
+        }
+      ]
+    },
+    "full-controls-confirm-release": {
+      "active": "c4-edge-1204-full-controls-confirm-release-v3",
+      "priority": -11,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        }
+      ]
+    },
+    "full-controls-confirm-sft-g2": {
+      "active": "c4-edge-1204-full-controls-confirm-sft-g2-v3",
+      "priority": -11,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        }
+      ]
+    },
+    "full-controls-release-test-bind": {
+      "active": "c4-edge-1204-full-controls-release-test-bind-v3",
+      "priority": -13,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        }
+      ]
+    },
+    "full-controls-release-test-score": {
+      "active": "c4-edge-1204-full-controls-release-test-score-v3",
+      "priority": -12,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/benchmark-v1/TEST/release/input-binding.json",
+          "status": "FROZEN_BENCHMARK_OBSERVATION_COVERAGE_VERIFIED"
+        }
+      ]
+    },
+    "full-controls-release-navhard-bind": {
+      "active": "c4-edge-1204-full-controls-release-navhard-bind-v3",
+      "priority": -13,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        }
+      ]
+    },
+    "full-controls-release-navhard-score": {
+      "active": "c4-edge-1204-full-controls-release-navhard-score-v3",
+      "priority": -12,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/benchmark-v1/NAVHARD/release/input-binding.json",
+          "status": "FROZEN_BENCHMARK_OBSERVATION_COVERAGE_VERIFIED"
+        }
+      ]
+    },
+    "full-controls-sft-g2-navhard-bind": {
+      "active": "c4-edge-1204-full-controls-sft-g2-navhard-bind-v3",
+      "priority": -13,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        }
+      ]
+    },
+    "full-controls-sft-g2-navhard-score": {
+      "active": "c4-edge-1204-full-controls-sft-g2-navhard-score-v3",
+      "priority": -12,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/confirmation-lock.json",
+          "status": "FULL_DESIGN_FROZEN_FOR_CONFIRMATION"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/benchmark-v1/NAVHARD/sft-g2/input-binding.json",
+          "status": "FROZEN_BENCHMARK_OBSERVATION_COVERAGE_VERIFIED"
+        }
+      ]
+    },
+    "world-design-release": {
+      "active": "c4-edge-1204-world-design-release-v3",
+      "priority": -9,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/trained/release/point-complete.json",
+          "status": "FULL_WORLD_GRID_FROZEN"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/trained/release/sets-complete.json",
+          "status": "FULL_WORLD_GRID_FROZEN"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/design/release/complete.json",
+          "status": "FULL_EDGE_NATIVE_PANEL_COMPLETE"
+        }
+      ]
+    },
+    "world-design-sft-g2": {
+      "active": "c4-edge-1204-world-design-sft-g2-v3",
+      "priority": -9,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/trained/sft-g2/point-complete.json",
+          "status": "FULL_WORLD_GRID_FROZEN"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/trained/sft-g2/sets-complete.json",
+          "status": "FULL_WORLD_GRID_FROZEN"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-full-controls/native-v1/design/sft-g2/complete.json",
+          "status": "FULL_EDGE_NATIVE_PANEL_COMPLETE"
+        }
+      ]
+    },
+    "world-freeze": {
+      "active": "c4-edge-1204-world-freeze-v3",
+      "priority": -14,
+      "requires_status": [
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/evaluation-v1/design/release/complete.json",
+          "status": "FULL_WORLD4S_NATIVE_PANEL_COMPLETE"
+        },
+        {
+          "path": "{workspace}/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-proposal-transfer/full/evaluation-v1/design/sft-g2/complete.json",
+          "status": "FULL_WORLD4S_NATIVE_PANEL_COMPLETE"
+        }
+      ]
+    }
+  },
+  "earlier_versions": {
+    "c4-edge-1204-hugsim-formal-freeze-v1": {
+      "priority": -11,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-hugsim-formal-freeze-v2": {
+      "priority": -11,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-hugsim-formal-s0-v1": {
+      "priority": 0,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-hugsim-formal-s0-v2": {
+      "priority": 0,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-confirm-release-v1": {
+      "priority": 2,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-confirm-release-v2": {
+      "priority": 2,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-confirm-sft-g2-v1": {
+      "priority": 2,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-confirm-sft-g2-v2": {
+      "priority": 2,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-test-bind-v1": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-test-bind-v2": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-test-score-v1": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-test-score-v2": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-navhard-bind-v1": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-navhard-bind-v2": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-navhard-score-v1": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-release-navhard-score-v2": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-sft-g2-navhard-bind-v1": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-sft-g2-navhard-bind-v2": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-sft-g2-navhard-score-v1": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-sft-g2-navhard-score-v2": {
+      "priority": 4,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-world-design-release-v1": {
+      "priority": 3,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-world-design-sft-g2-v1": {
+      "priority": 3,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-world-design-sft-g2-v2": {
+      "priority": 3,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-world-freeze-v1": {
+      "priority": -11,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-world-freeze-v2": {
+      "priority": -11,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-design-sft-g2-v1": {
+      "priority": 2,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-design-sft-g2-v2": {
+      "priority": 2,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-freeze-v1": {
+      "priority": -11,
+      "claimed": false,
+      "terminal": false
+    },
+    "c4-edge-1204-full-controls-freeze-v2": {
+      "priority": -11,
+      "claimed": false,
+      "terminal": false
+    }
+  }
+}

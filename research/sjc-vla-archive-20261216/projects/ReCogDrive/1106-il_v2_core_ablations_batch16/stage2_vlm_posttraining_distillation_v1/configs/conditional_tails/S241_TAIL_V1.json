@@ -1,0 +1,21 @@
+{
+  "status": "ACTIVATED_SUBJECT_TO_SINGLECARD_FULL_TAIL_RESTORE_CHECK",
+  "experiment": "S241",
+  "start_segment": 6,
+  "segments": 3,
+  "start_factor": 0.1,
+  "end_factor": 0.01,
+  "predecessor_weights": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/runs/S241/formal/segment05/weights.pt",
+    "sha256": "cc4fc81f3e332cc23ada40838b29029ade94065715dd05e8b835500964894dfb"
+  },
+  "prior_review": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_vlm_posttraining_distillation_v1/selection/S241/REVIEW_s05.json",
+    "sha256": "3e0f4cc4b8ee627822d55e8b20cd81bd4315d52d9806937c76e4a61d31fa9fba"
+  },
+  "decision_basis": "Full-language GT H50 sixth fullTUNE is newbest91.177919; last3=[90.94161794898446, 91.10298559072636, 91.17791879015348] rise+0.2363008, finite3-segment confirmation warranted. DSW full-optimizer restore check precedes formal16; no TEST read.",
+  "preserve_optimizer_scaler_each_rank_RNG": true,
+  "same_target_data_sampling_architecture": true,
+  "additional_updates": 4023,
+  "time": "2026-11-11T09:21:59.495025+00:00"
+}

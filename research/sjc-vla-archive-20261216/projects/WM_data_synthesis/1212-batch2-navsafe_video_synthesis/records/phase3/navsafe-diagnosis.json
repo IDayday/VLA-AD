@@ -1,0 +1,507 @@
+{
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268",
+  "seed": 20261121,
+  "overall": {
+    "n": 280,
+    "DS": 55.733289285714285,
+    "loss_share_pct": 99.99999999999999,
+    "terminations": {
+      "contact_at_fault": 53,
+      "off_drivable": 106,
+      "goal_reached": 103,
+      "contact_not_at_fault": 16,
+      "budget_expired": 2
+    },
+    "full_2s": 279,
+    "heading_span_gt30": 3,
+    "matched": 280,
+    "max_lat_gt_05": 0,
+    "median_max_lat_m": 0.018052883513015323
+  },
+  "ended": {
+    "budget_expired": {
+      "n": 2,
+      "DS": 99.765,
+      "loss_share_pct": 0.0037919497552134983,
+      "terminations": {
+        "budget_expired": 2
+      },
+      "full_2s": 2,
+      "heading_span_gt30": 0,
+      "matched": 2,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.01588600777009533
+    },
+    "contact_at_fault": {
+      "n": 53,
+      "DS": 23.22116981132076,
+      "loss_share_pct": 32.83084620424619,
+      "terminations": {
+        "contact_at_fault": 53
+      },
+      "full_2s": 53,
+      "heading_span_gt30": 2,
+      "matched": 53,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.029039771244750164
+    },
+    "contact_not_at_fault": {
+      "n": 16,
+      "DS": 29.715687499999998,
+      "loss_share_pct": 9.072836819735306,
+      "terminations": {
+        "contact_not_at_fault": 16
+      },
+      "full_2s": 15,
+      "heading_span_gt30": 0,
+      "matched": 16,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.021222659599183204
+    },
+    "goal_reached": {
+      "n": 103,
+      "DS": 99.97994174757281,
+      "loss_share_pct": 0.01666844296653429,
+      "terminations": {
+        "goal_reached": 103
+      },
+      "full_2s": 103,
+      "heading_span_gt30": 0,
+      "matched": 103,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.007398258333448593
+    },
+    "off_drivable": {
+      "n": 106,
+      "DS": 32.09135849056604,
+      "loss_share_pct": 58.07585658329675,
+      "terminations": {
+        "off_drivable": 106
+      },
+      "full_2s": 106,
+      "heading_span_gt30": 1,
+      "matched": 106,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.05919228906141436
+    }
+  },
+  "categories": {
+    "I-3": {
+      "n": 10,
+      "DS": 12.8065,
+      "loss_share_pct": 7.034752574068276,
+      "terminations": {
+        "contact_at_fault": 6,
+        "off_drivable": 4
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.03596547971410973
+    },
+    "C-2": {
+      "n": 10,
+      "DS": 17.9329,
+      "loss_share_pct": 6.6211557394911145,
+      "terminations": {
+        "off_drivable": 10
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.08598118867467443
+    },
+    "C-10": {
+      "n": 10,
+      "DS": 21.1099,
+      "loss_share_pct": 6.364836071995088,
+      "terminations": {
+        "contact_at_fault": 3,
+        "off_drivable": 7
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 1,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.10426405382945243
+    },
+    "V-2": {
+      "n": 10,
+      "DS": 29.2808,
+      "loss_share_pct": 5.70560964104032,
+      "terminations": {
+        "off_drivable": 8,
+        "contact_at_fault": 1,
+        "goal_reached": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.045913421188139986
+    },
+    "R-3": {
+      "n": 10,
+      "DS": 31.084699999999998,
+      "loss_share_pct": 5.560071382243946,
+      "terminations": {
+        "off_drivable": 4,
+        "goal_reached": 2,
+        "contact_not_at_fault": 2,
+        "contact_at_fault": 2
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.04315560270232331
+    },
+    "R-2": {
+      "n": 10,
+      "DS": 33.306,
+      "loss_share_pct": 5.380857382429992,
+      "terminations": {
+        "off_drivable": 6,
+        "contact_at_fault": 3,
+        "contact_not_at_fault": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.036707499233648425
+    },
+    "V-11": {
+      "n": 10,
+      "DS": 37.8809,
+      "loss_share_pct": 5.0117554476400725,
+      "terminations": {
+        "contact_at_fault": 5,
+        "goal_reached": 1,
+        "off_drivable": 4
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 1,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.07944614791864663
+    },
+    "R-4": {
+      "n": 10,
+      "DS": 40.8828,
+      "loss_share_pct": 4.769562809976765,
+      "terminations": {
+        "contact_at_fault": 4,
+        "off_drivable": 3,
+        "goal_reached": 3
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.10368216404231079
+    },
+    "C-9": {
+      "n": 10,
+      "DS": 45.493700000000004,
+      "loss_share_pct": 4.3975564030339145,
+      "terminations": {
+        "off_drivable": 8,
+        "goal_reached": 2
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.07635808808127725
+    },
+    "V-10": {
+      "n": 10,
+      "DS": 47.013799999999996,
+      "loss_share_pct": 4.274915066376467,
+      "terminations": {
+        "goal_reached": 3,
+        "contact_not_at_fault": 4,
+        "contact_at_fault": 3
+      },
+      "full_2s": 9,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.03676507175639705
+    },
+    "C-7": {
+      "n": 10,
+      "DS": 51.0951,
+      "loss_share_pct": 3.94563667199449,
+      "terminations": {
+        "goal_reached": 3,
+        "contact_at_fault": 2,
+        "off_drivable": 4,
+        "contact_not_at_fault": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.12161404483486032
+    },
+    "V-1": {
+      "n": 10,
+      "DS": 52.1586,
+      "loss_share_pct": 3.859833723810032,
+      "terminations": {
+        "goal_reached": 4,
+        "off_drivable": 5,
+        "contact_not_at_fault": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.029237105489621284
+    },
+    "C-5": {
+      "n": 10,
+      "DS": 53.2966,
+      "loss_share_pct": 3.7680201318646493,
+      "terminations": {
+        "off_drivable": 5,
+        "goal_reached": 4,
+        "contact_at_fault": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.018479329522862464
+    },
+    "C-6": {
+      "n": 10,
+      "DS": 55.366600000000005,
+      "loss_share_pct": 3.6010129830712034,
+      "terminations": {
+        "off_drivable": 6,
+        "contact_at_fault": 1,
+        "goal_reached": 3
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.02069374968842844
+    },
+    "V-8": {
+      "n": 10,
+      "DS": 56.5625,
+      "loss_share_pct": 3.504528031746526,
+      "terminations": {
+        "contact_at_fault": 3,
+        "off_drivable": 6,
+        "contact_not_at_fault": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 1,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.07004793641613785
+    },
+    "R-1": {
+      "n": 10,
+      "DS": 60.693,
+      "loss_share_pct": 3.1712801920888793,
+      "terminations": {
+        "off_drivable": 3,
+        "contact_at_fault": 2,
+        "goal_reached": 5
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.01789555982361689
+    },
+    "C-4": {
+      "n": 10,
+      "DS": 65.90620000000001,
+      "loss_share_pct": 2.750680352431878,
+      "terminations": {
+        "off_drivable": 3,
+        "goal_reached": 4,
+        "contact_not_at_fault": 1,
+        "contact_at_fault": 2
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.011807469835732748
+    },
+    "V-4": {
+      "n": 10,
+      "DS": 66.17999999999999,
+      "loss_share_pct": 2.7285902281132093,
+      "terminations": {
+        "off_drivable": 5,
+        "goal_reached": 5
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.024502997858659288
+    },
+    "C-8": {
+      "n": 10,
+      "DS": 66.6158,
+      "loss_share_pct": 2.6934299791063565,
+      "terminations": {
+        "goal_reached": 5,
+        "off_drivable": 3,
+        "contact_not_at_fault": 1,
+        "contact_at_fault": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.016271444948287833
+    },
+    "I-2": {
+      "n": 10,
+      "DS": 71.5146,
+      "loss_share_pct": 2.298195862918273,
+      "terminations": {
+        "goal_reached": 4,
+        "budget_expired": 1,
+        "contact_at_fault": 3,
+        "contact_not_at_fault": 2
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.009953916032169156
+    },
+    "V-7": {
+      "n": 10,
+      "DS": 75.2479,
+      "loss_share_pct": 1.9969940326812823,
+      "terminations": {
+        "goal_reached": 6,
+        "off_drivable": 4
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.007980848737268599
+    },
+    "C-3": {
+      "n": 10,
+      "DS": 75.27059999999999,
+      "loss_share_pct": 1.995162601629296,
+      "terminations": {
+        "off_drivable": 1,
+        "contact_not_at_fault": 2,
+        "goal_reached": 6,
+        "contact_at_fault": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.007546609187152789
+    },
+    "V-6": {
+      "n": 10,
+      "DS": 78.3389,
+      "loss_share_pct": 1.7476128264394744,
+      "terminations": {
+        "goal_reached": 6,
+        "off_drivable": 1,
+        "contact_at_fault": 3
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.007807041523926606
+    },
+    "V-9": {
+      "n": 10,
+      "DS": 78.6017,
+      "loss_share_pct": 1.726410179723089,
+      "terminations": {
+        "contact_at_fault": 2,
+        "off_drivable": 1,
+        "goal_reached": 7
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.009679842813516637
+    },
+    "I-1": {
+      "n": 10,
+      "DS": 79.8611,
+      "loss_share_pct": 1.6248020622397725,
+      "terminations": {
+        "contact_at_fault": 3,
+        "goal_reached": 7
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.007932083972161243
+    },
+    "C-1": {
+      "n": 10,
+      "DS": 81.1604,
+      "loss_share_pct": 1.5199748214536253,
+      "terminations": {
+        "goal_reached": 7,
+        "off_drivable": 3
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.009759374122040065
+    },
+    "V-5": {
+      "n": 10,
+      "DS": 86.4911,
+      "loss_share_pct": 1.0898951074085903,
+      "terminations": {
+        "goal_reached": 8,
+        "off_drivable": 2
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.008251228200058587
+    },
+    "V-3": {
+      "n": 10,
+      "DS": 89.3794,
+      "loss_share_pct": 0.8568676929834166,
+      "terminations": {
+        "goal_reached": 7,
+        "contact_at_fault": 2,
+        "budget_expired": 1
+      },
+      "full_2s": 10,
+      "heading_span_gt30": 0,
+      "matched": 10,
+      "max_lat_gt_05": 0,
+      "median_max_lat_m": 0.007066623489634199
+    }
+  },
+  "caveat": "Last up to two seconds after handoff. A 0.5 s plan/execution difference also reflects replanning, reference frames and controller effects. End reasons do not identify the initial mistake."
+}

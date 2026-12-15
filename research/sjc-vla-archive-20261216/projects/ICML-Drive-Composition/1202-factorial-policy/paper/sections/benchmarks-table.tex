@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrrr}\toprule
+& \multicolumn{3}{c}{Qwen-Drive} & \multicolumn{2}{c}{ReCogDrive} & \multicolumn{2}{c}{Qwen in HUGSIM}\\
+Policy & PDMS & ePDMS & Hard & PDMS & ePDMS & HD & Jerk $\downarrow$ \\ \midrule
+Supervised & 87.96 & 88.49 & 31.00 & 86.06 & 86.35 & 0.425 & 2.106 \\
+Reinforced & 90.50 & 84.88 & 29.48 & 90.52 & 82.61 & 0.397 & 2.355 \\
+Supervised clock on RL route & 89.69 & 89.55 & 34.08 & 89.00 & 86.62 & 0.424 & 2.026 \\
+Supervised pace at RL distance & 90.14 & 89.85 & -- & 89.71 & 86.41 & 0.389 & 2.779 \\
+Local speed smoothing & 90.46 & 89.28 & 32.18 & 90.54 & 84.66 & 0.414 & 2.354 \\
+Projected two-head update & 90.07 & 90.06 & 30.97 & 89.77 & 87.76 & 0.397 & 2.456 \\
+Endpoint-only two-head update & 89.38 & 89.69 & 29.88 & 88.85 & 88.50 & -- & -- \\
+Direct whole-pose cubic & 89.88 & 89.87 & 30.28 & 89.41 & 87.62 & 0.406 & 2.375 \\
+Free cubic clock & 90.45 & 89.91 & 33.18 & 90.33 & 86.38 & 0.416 & 2.312 \\
+\textbf{Measured-speed cubic clock} & 90.39 & 89.97 & 33.02 & 90.14 & 86.33 & 0.412 & 2.432 \\
+Fitted horizon bias & 90.40 & 89.32 & 32.58 & 90.29 & 84.28 & 0.382 & 2.438 \\
+\bottomrule\end{tabular}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "c4-1202-online-adaptation-gate",
+  "group": "c4-vla1202",
+  "priority": 2,
+  "submitted": "2026-12-02T12:07:02.392260+00:00",
+  "submitted_ns": 1796213222392282037,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "/bin/bash",
+    "src/lora_vlm_16gate.sh"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 16,
+    "cpus": 64,
+    "memory_gb": 360.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_16gate.sh": "c27239db8b8fb005fc8bb26789071df310fb40aef0cf7087fe5f88c4ada880f1",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/config/lora-vlm-gate.json": "1186529427a8ed7b3bc886512125bf8360f3e19c0e2cc875a4e0a3e538db1a75",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm.py": "8f0bec7c02cafa4bcddb115d73497bd958cab2c2cad9cbc9c2e085fa4c65df0b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm_train.py": "3c04bf74b2f48bb5313299659c9431acb779b83fd7b0afcc6db7a918cc0491f5",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/lora_vlm.sh": "6a5bf583db3c637289053c7eb29b1a0e559db5ef82990fe2332e2d2831af8127",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

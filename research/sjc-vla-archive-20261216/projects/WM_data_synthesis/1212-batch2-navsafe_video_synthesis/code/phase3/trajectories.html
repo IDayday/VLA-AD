@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三阶段 · 驾驶轨迹复核</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f8;color:#152b43;margin:0 auto;max-width:1230px;padding:28px;font:16px/1.6 system-ui,sans-serif}
+small{color:#526774}h1{font-size:clamp(21px,3vw,34px);margin:5px 0}header p{margin:3px 0 22px}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px}article,aside{background:white;border:1px solid #dce4ea;border-radius:16px;padding:15px}
+button{display:block;font:inherit;background:none;text-align:left;border:0;color:inherit;width:100%;padding:9px;cursor:pointer;border-radius:8px}
+button:hover{background:#eef4fa}button.active{background:#113952;color:white}button b{display:inline-block;min-width:52px}
+svg{display:block;background:#f0f6f3;border-radius:10px;width:100%;height:auto}
+label{display:flex;gap:16px;font-weight:bold;align-items:center}input{flex:1;accent-color:#007868}
+.bar{display:flex;flex-wrap:wrap;gap:12px 23px;margin:9px 0;font-size:14px}.bar span{border-bottom:3px solid var(--c)}
+#numbers{font-variant-numeric:tabular-nums;display:flex;gap:13px;flex-wrap:wrap;font-size:15px;padding:13px 0}
+#key{overflow-wrap:anywhere}footer{font-size:14px;margin-top:18px;color:#51636f}
+@media(max-width:800px){section{grid-template-columns:1fr}aside{display:flex;overflow:auto;gap:5px}button{width:auto;white-space:nowrap}body{padding:12px}article{padding:10px}}
+.stats{margin:20px 0}.stats h2{font-size:20px;margin:12px 0}.stats p{margin:0 0 18px}.stats small{display:block;margin-top:14px}
+table{width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{text-align:center;padding:7px 10px;border-bottom:1px solid #e0e7ea}td:first-child,th:first-child{text-align:left}
+th{background:#133850;color:white}tbody tr:nth-child(2n){background:#f3f7f8}td:last-child{font-weight:650;color:#006b61}
+tbody tr:nth-child(9),tbody tr:nth-child(21){border-top:2px solid #66829a}tbody tr:hover{background:#dbf3f0}
+</style>
+<header><small>世界模型合成数据　／　第二批　／　第三阶段</small><h1>驾驶轨迹复核</h1><p>选择场景，拖动时间轴，检查障碍出现后自车在哪里减速、转向或停车。</p></header>
+<section><aside id="nav"></aside><article>
+<small id="key"></small>
+<div class="bar"><span style="--c:#647b91">实录路径</span><span style="--c:#b24d58" id="prev">原专家</span><span style="--c:#007868">新专家</span><span style="--c:#d18420">编辑对象</span></div>
+<svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" id="map"></svg>
+<label>决策后 <input type="range" min="0" max="64" value="28" id="seek"><output id="t"></output></label>
+<div id="numbers"></div><small id="note"></small></article></section>
+<footer>按地图坐标等比绘制，起点向右为车头方向。图中只显示新增对象、道路和自车轨迹，省略原车流。灰色路径用于比较。没有原专家曲线的场景为新增编辑。导航评分使用 4 秒原生 PDM，完整轨迹为 6.4 秒。这些例子由程序按驾驶行为选取，仅用于检查候选方案。视频质检与 NavSafe 训练后复测另行完成。</footer>
+<!--STATS-->
+<script>
+const rows=/*DATA*/,el=id=>document.getElementById(id)
+let selected=0
+const path=(p,col,w=2,dash='',fill='none')=>'<polyline points="'+p.map(v=>v[0]+','+(-v[1])).join(' ')+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>'
+function draw(){
+ const r=rows[selected],i=+el('seek').value
+ const poses=[...r.raw,...r.now,...(r.prev||[])]
+ const xs=poses.map(p=>p[0]),ys=poses.map(p=>-p[1])
+ const x=Math.min(...xs)-5,y=Math.min(...ys)-8
+ const w=Math.max(...xs)+9-x,h=Math.max(...ys)+8-y
+ const scale=Math.min(872/w,406/h)
+ const ox=(880-w*scale)/2-x*scale,oy=(410-h*scale)/2-y*scale
+ let body='<g transform="translate('+ox+' '+oy+') scale('+scale+')">'
+ for(const p of r.connectors)body+=path(p,'none',0,'','#dce4e9')
+ for(const p of r.lanes)body+=path(p,'#aec0cc',.09,'','#dce4e9')
+ function box(p,l,b,c,offset=0){
+  const x=p[0]+offset*Math.cos(p[2]),y=-p[1]-offset*Math.sin(p[2])
+  return '<g transform="translate('+x+' '+y+') rotate('+(-p[2]*180/Math.PI)+')"><rect x="'+(-l/2)+'" y="'+(-b/2)+'" width="'+l+'" height="'+b+'" rx=".16" stroke="#ffffff" stroke-width=".1" fill="'+c+'"/><path d="M '+(.23*l)+' 0 h '+(.2*l)+'" stroke="white" stroke-width=".17"/></g>'
+ }
+ for(const obj of r.objects){body+=path(obj.poses,'#cb882a',.1,'.26 .27');body+=box(obj.poses[i],...obj.size,'#cb8126')}
+ body+=path(r.raw,'#647b91',.20,'.54 .35')
+ if(r.prev)body+=path(r.prev,'#b24d58',.24,'.33 .18')
+ body+=path(r.now,'#007868',.18)+path(r.now.slice(0,i+1),'#007868',.34)
+ for(const [p,c] of [[r.raw,'#647b91'],[r.prev,'#b24d58']])if(p)body+='<circle cx="'+p[i][0]+'" cy="'+(-p[i][1])+'" r=".38" fill="'+c+'"/>'
+ body+=box(r.now[i],5.176,2.297,'#007868',1.461)+'</g>'
+ el('map').innerHTML=body+'<path d="M 21 384 h '+5*scale+'" stroke="#153553" stroke-width="3"/><text x="21" y="376" fill="#153553" font-size="13">5 m</text>'
+ el('key').textContent=r.map+'　'+r.id
+ el('prev').hidden=!r.prev
+ el('t').textContent=(i/10).toFixed(1)+' 秒'
+ const metrics=['行程 '+r.progress+' m','末速 '+r.end+' m/s','净转向 '+r.turn+'°','最小间距 '+r.clearance+' m','PDM '+r.score,'车道保持 '+r.keeper]
+ el('numbers').innerHTML=metrics.map(x=>'<strong>'+x+'</strong>').join('')
+ el('note').textContent=r.keeper===0?'车道保持项扣分。检查偏移是否由避障所需，正式入选仍需复查。':'原生安全硬项通过。间距按插入对象与自车包围框计算。'
+ Array.from(el('nav').children).forEach((b,j)=>b.classList.toggle('active',j===selected))
+}
+rows.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+r.code+'</b>'+r.title;b.onclick=()=>{selected=i;draw()};el('nav').appendChild(b)})
+el('seek').oninput=draw;draw()
+</script></html>

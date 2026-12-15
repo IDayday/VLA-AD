@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "edge85-f007-visual-fit",
+  "group": "edge85-surround",
+  "priority": 4,
+  "submitted": "2026-11-26T09:05:24.791109+00:00",
+  "submitted_ns": 1795683924791124354,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f007-three-views/train.py"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 16,
+    "memory_gb": 64.0
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "8"
+  },
+  "after": [
+    "edge85-f007-sides-development",
+    "edge85-f003-vision-development"
+  ],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/f007-fit-smoke/ACCEPTED.json",
+      "status": "accepted"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/f007-sides/development/ACCEPTED.json",
+      "status": "accepted"
+    },
+    {
+      "path": "/mnt/workspace/Alpamayo/1126-edge-single-85/work/f003-vision/development/ACCEPTED.json",
+      "status": "accepted"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f007-three-views/train.py": "813f2ec3e8dc62b06ae2fb5f9e6b01edb0afd8cb8b30336ab3ef811de7db4232",
+    "{workspace}/Alpamayo/1126-edge-single-85/records/f007-three-views/SOURCE.json": "6798070ed6ff8c5adf9639ce7727a11017fdfbf3ca659f0c39c8a2e0a16edef6",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f007-three-views/side_features.py": "54e5b52b322c37c3d994cee26c0fd8dce873beb686118fe79a37ba170e6eb032",
+    "{workspace}/Alpamayo/1126-edge-single-85/fits/f007-three-views/visual_head.py": "c1de7db7f7478834c714850d514ae95dad0e0e6fbb919f7bc708b3b8b777632b",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v009-original-large/CHECKPOINT.json": "85e0725cc54d51ce5242cfe7228dbf66b1cac5316fc4847289ad7e1b3e8fac82"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

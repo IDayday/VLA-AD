@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "accepted_at": "2026-12-10T23:36:01.632854+00:00",
+  "train_projector": false,
+  "audit": {
+    "status": "PASS",
+    "parameter_counts": {
+      "vlm.model.language_model.": 1686226944,
+      "vlm.lm_head.": 276824064,
+      "expert.": 198769666,
+      "vlm.model.visual.": 412649712,
+      "vlm.model.projector.": 76692992
+    },
+    "optimizer_tensors": 901,
+    "world_size": 1,
+    "train_projector": false,
+    "optimizer_step": 1,
+    "changed": [
+      "vlm.model.language_model.layers.0.input_layernorm.weight",
+      "vlm.lm_head.weight",
+      "expert.action_out_proj.weight",
+      "vlm.model.visual.embeddings.patch_embedding.weight"
+    ],
+    "isolated_expert_backward": {
+      "llm_grad": false,
+      "lm_head_grad": false,
+      "expert_grad": true,
+      "vit_grad": false,
+      "projector_grad": false
+    },
+    "frozen_gradients": 0
+  },
+  "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage3/runs/dsw-vit-only/checkpoint-2",
+  "weights": {
+    "checked_tensors": [
+      "vlm.model.visual.embeddings.patch_embedding.weight",
+      "vlm.model.projector.linear_fc1.bias",
+      "vlm.model.projector.linear_fc1.weight",
+      "vlm.model.projector.linear_fc2.bias",
+      "vlm.model.projector.linear_fc2.weight",
+      "vlm.model.projector.norm.bias",
+      "vlm.model.projector.norm.weight"
+    ],
+    "changed_tensors": [
+      "vlm.model.visual.embeddings.patch_embedding.weight"
+    ]
+  },
+  "navtest": {
+    "identity": {
+      "group": "edge1210-coc-vit",
+      "epoch": 0,
+      "optimizer_step": 2,
+      "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/stage3/runs/dsw-vit-only/checkpoint-2",
+      "split": "TEST",
+      "seed": 20261121,
+      "candidates": 1,
+      "observation_sha": "c288ad6acf9a03807472ac993a4e4ab80de031c5b674d5d0165ee95b2fe5e42a"
+    },
+    "v1": {
+      "split": "TEST",
+      "metric": "PDMS",
+      "coverage": 3,
+      "seed": 20261121,
+      "value": 95.6007785704609
+    },
+    "v2": {
+      "split": "TEST",
+      "metric": "ePDMS",
+      "coverage": 3,
+      "seed": 20261121,
+      "value": 96.52918166241834
+    },
+    "seconds": 50.313698053359985,
+    "observed_scoring_overlap": false,
+    "gpu_processes_per_card": 1,
+    "cpu_scorers_total": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "population": "TRAIN",
+  "condition_names": ["random_id", "geometry_block"],
+  "parent_pair_seed": 270481,
+  "prior_shuffled_pair_prefix": 128,
+  "split_e_sha_seed": 270942,
+  "bootstrap_seed": 270943,
+  "bootstrap_replicates": 2000,
+  "high_band": 0.05,
+  "distance_normalization": "signed squared-distance difference divided by twice the unweighted phi length; only exact duplicate coordinates omit tautologies",
+  "scale_ulp_guard_min": 3e-8,
+  "positive_exclusion_tolerance": 1e-5,
+  "finite_probe": "D+E original 64 action centers inside the exact physical box",
+  "point_predictor": "highest E return, then smallest E bank ID; nearest D, then smallest D bank ID",
+  "random_calibration": "analytic uniform subset order statistics and hypergeometric hit probabilities",
+  "splitting_order": "ascending SHA-256 bytes of pair_id|condition|fold|270942|bank_id; alternate by parity",
+  "wide_box_skip_full_minimum": 0.95
+}

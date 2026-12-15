@@ -1,0 +1,1722 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第22批：冷启动动作头后训练与表征修复的成本、效果对照</title>
+<style>:root{--ink:#162e39;--muted:#536874;--line:#dce6eb;--accent:#177b73}*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font:16px/1.75 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}nav{position:fixed;left:24px;top:32px;width:218px;padding:20px;border:1px solid var(--line);border-radius:14px;background:white}nav a{display:block;color:var(--muted);text-decoration:none;padding:7px 0;font-size:14px}nav b{display:block;margin-bottom:12px;color:var(--accent)}main{max-width:1250px;margin:35px 40px 80px 275px}section,header{background:white;border:1px solid var(--line);padding:28px 32px;border-radius:16px;margin-bottom:22px}h1{font-size:29px;line-height:1.4;margin:6px 0 15px}h2{font-size:22px;margin:0 0 16px}p{margin:12px 0}.muted{color:var(--muted)}.notice{background:#edf7f5;border-left:4px solid var(--accent);padding:14px 18px}.tag{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.06em}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0}th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:center;vertical-align:top}th{background:#edf4f6;font-weight:600}table.methods td:first-child,table.methods th:first-child,table.methods td:last-child,table.methods th:last-child,table.sources td,table.sources th{text-align:left}code{font-size:12px;overflow-wrap:anywhere}details{margin-top:16px;border:1px solid var(--line);padding:13px 17px;border-radius:9px}summary{cursor:pointer;font-weight:600;color:var(--accent)}.flow{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.flow div{flex:1;min-width:170px;background:#f0f6f8;padding:16px;border-radius:9px}.flow strong{color:var(--accent)}.small{font-size:13px}@media(max-width:1050px){nav{position:static;margin:20px;width:auto}nav a{display:inline-block;margin-right:16px}main{margin:20px}section,header{padding:22px}}svg{display:block;width:100%;height:auto}</style>
+<nav><b>第22批 · 独立成本对照</b><a href="#question">比较什么</a><a href="#budget-delivery">同预算独立交付</a><a href="#reference">冻结参照与结果</a><a href="#accepted-outcomes">完整终评与群体变化</a><a href="#stage2-s0">S0反馈与新成本</a><a href="#design">四条后训练路线</a><a href="#selection">学习率与正式选模</a><a href="#formal-curves">完整验证曲线</a><a href="#formal-signal">正式RL信号统计</a><a href="#EC">奖励与真实学习信号</a><a href="#accepted-costs">已验收费用与训练规模</a><a href="#cost">成本如何计算</a><a href="#engineering">工程验收</a><a href="#evidence">复查入口</a></nav>
+<main><header><div class="tag">NAVSIM v2 · 原始IL起点 · 当前单前视</div><h1>直接后训练原动作头，还是冻结原模型、学习表征修复？</h1><p class="muted">第22批：完全冷启动、完整验证选模与计算成本对照</p><div class="notice"><b>训练已按用户要求搁置。</b>已验收的同预算与第二阶段结果保留；两组RL已保存完整状态，SFT及第三阶段相关短测已停止，自动接续已关闭。第三阶段正式优化SFT长训尚未启动，不能视为充分训练完成。</div><p class="small muted">更新时间：2026-11-16T11:35:54.086732+00:00（UTC）。本批单独报告，不覆盖第16／21批已验收结果。</p></header><section id="user-training-hold"><h2>当前执行状态：训练搁置</h2><p>2026年11月16日，用户先后要求搁置RL与SFT。本批正在运行的SFT相关短测已停止，其任务进程组退出已经核验；正式优化SFT长训尚未启动。已落盘检查点、优化器与随机状态（已有完整快照的路线）、配置、代码和日志均保留，不自动恢复。此前已完成的原始SFT课程及其结果不受影响。</p><p>停止属于用户调度决定，不代表数值失败或充分收敛。节点、公共启动器、填充与利用率监控保留。复核入口：<code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage3_optimized_sft_v1/resources/SFT_STOP_ACK_V1.json</code>；RL全状态记录：<code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/resources/USER_RL_PAUSE_DELIVERY_V1.json</code>。</p></section>
+<section id="question"><h2>比较什么</h2><p>从同一个公开IL驾驶模型出发，一条方法保留原动作头，另训三步行为预览与选择模块；另一条直接更新原动作头。本批比较后者的SFT和DiffGRPO，两者各有自然采样与困难样本均衡两种数据策略。</p><p>重点是<b>完成一套方法到底花多少计算，以及这些计算能带来多少真实ePDMS</b>。不能只对比可训练参数数量，也不能只给修复方法的辅助参数训练时间、忽略其配对优化和候选监督。</p><div class="flow"><div><strong>原始数据与公开IL</strong><br>各路线重建必要条件</div><div><strong>同等有限LR搜索</strong><br>固定整log面板选学习率</div><div><strong>重新开始正式训练</strong><br>持续更新、完整TUNE异步评价</div><div><strong>冻结两个代表</strong><br>预算内最佳与充分训练最佳</div></div><details><summary>结论适用范围</summary><p>这是四条明确后训练路线的对照，不是所有后训练算法的上限。修复方法还使用公开DrivoR预训练初始化，这是额外先验；公开预训练成本单列为外部来源，不纳入本次后训练账。不能把两边说成完全相同的模型先验。</p></details></section>
+<section id="budget-delivery"><h2>同预算结果独立交付：TEST 4／4，三集合 4／4</h2><p><b>这张表不等待充分训练收尾。</b>按照既定规则，以必要冷启动、训练及规定完整TUNE累计达到199.9401 GPU-h的首个越界检查点为边界，完整验证齐全后立即冻结预算代表，并优先完成TEST和TRAIN终评。两条充分课程仍连续进行，后续权重不能回改本表代表。</p><table><tr><th>路线</th><th>预算候选截止</th><th>实际构建＋选模／GPU-h</th><th>构建计算量／PFLOPs</th><th>TUNE选中轮次</th><th>TRAIN</th><th>TUNE</th><th>TEST</th><th>交付状态</th></tr><tr><td>G1表征修复</td><td>冻结参照</td><td>199.9401</td><td>2,462.9392</td><td>—</td><td>93.9679</td><td>93.5450</td><td>91.0302</td><td>已交付</td></tr><tr><td>B22-SFT-NAT</td><td>E66.00</td><td>202.8379</td><td>2,140.3357</td><td>E46.00</td><td>91.7095</td><td>91.0086</td><td>86.7493</td><td>三集合已交付</td></tr><tr><td>B22-SFT-BAL</td><td>E65.00</td><td>201.0287</td><td>2,137.7715</td><td>E12.00</td><td>92.7690</td><td>91.7486</td><td>87.6439</td><td>三集合已交付</td></tr><tr><td>B22-GRPO-NAT</td><td>E4.00</td><td>226.4694</td><td>2,331.5508</td><td>E0.25</td><td>92.4275</td><td>91.9916</td><td>87.9075</td><td>三集合已交付</td></tr><tr><td>B22-GRPO-BAL</td><td>E4.00</td><td>214.3494</td><td>2,336.3293</td><td>E0.25</td><td>91.9956</td><td>91.4954</td><td>87.8831</td><td>三集合已交付</td></tr></table><p class="notice">保留事前“首个越界点允许参与”的规则；实际超过200的部分如实报告，不能称精确等预算。LR搜索、工程和冻结后的终评另外列账，不用选中早期权重的前缀替代选模总成本。TEST仍为12,146场景、S0—S4及完整官方邻帧重聚合，只在TUNE冻结之后评价；TEST不控制充分训练的课程、学习率和收尾。</p></section><section id="reference"><h2>冻结参照与结果</h2><p>修复参照直接引用第21批G1完整重建，不重跑。成绩与成本必须来自同一份G1工作流，不能将另一历史最佳权重的成绩与G1成本拼接。</p><div class="table"><table><tr><th>方法</th><th>TRAIN</th><th>TUNE</th><th>TEST</th><th>构建＋正式TUNE／GPU-h</th><th>计算量／PFLOPs</th></tr><tr><td>G1表征修复</td><td>93.9679</td><td>93.5450</td><td>91.0302</td><td>199.9401</td><td>2,462.9392</td></tr><tr><td>四组动作头后训练</td><td colspan="5">全批仍在推进；已验收路线见完整终评表，其余不填虚拟结果</td></tr></table></div><p class="small muted">均为S0—S4平均ePDMS。G1最终TRAIN／TEST另耗3.0929 GPU-h，构建加终评合计203.0330 GPU-h。已有IL Base为86.3003 TEST ePDMS，仅作公开共同参照。</p></section>
+<section id="frozen-current"><h2>已冻结的验证集代表</h2><p>以下学习率与代表只由完整TUNE和预声明成本／收尾规则确定。成本包含为选出代表而完成的整个候选前缀，不能只给最终选中权重所在早期轮次的成本；不含另列搜索、工程与终评。</p><table><tr><th>路线</th><th>口径</th><th>选中名义轮次</th><th>完整TUNE</th><th>构建＋选模／GPU-h</th><th>终评</th></tr><tr><td>B22-SFT-NAT</td><td>预算口径</td><td>46.00</td><td>91.0086</td><td>202.8379</td><td>三集合已验收，见结果表</td></tr><tr><td>B22-SFT-NAT</td><td>充分训练口径</td><td>46.00</td><td>91.0086</td><td>208.9302</td><td>三集合已验收，见结果表</td></tr><tr><td>B22-SFT-BAL</td><td>预算口径</td><td>12.00</td><td>91.7486</td><td>201.0287</td><td>三集合已验收，见结果表</td></tr><tr><td>B22-SFT-BAL</td><td>充分训练口径</td><td>12.00</td><td>91.7486</td><td>215.6196</td><td>三集合已验收，见结果表</td></tr></table><p class="small muted">预算参照B=199.9401 GPU-h，允许首个实际越界点，其实际超额如实显示；预算与充分课程可共享同一物理前缀，不把二者成本相加。</p></section><section id="accepted-outcomes"><h2>完整终评：已验收2／4条后训练路线</h2><p>只填写已经完成三集合独立验收的模型；缺少任一集合就保留待完成。预算和充分课程即使选中同一权重也分别标口径，群体表对同一权重只展示一次。以下是单训练种子结果。</p><table><tr><th>方法</th><th>口径</th><th>选中轮次</th><th>TRAIN</th><th>TUNE</th><th>TEST</th><th>TEST相对Base</th><th>TEST相对G1</th></tr><tr><td>原始IL Base</td><td>公开参照</td><td>0</td><td>91.1201</td><td>90.6857</td><td>86.3003</td><td>0.0000</td><td>—</td></tr><tr><td>G1表征修复</td><td>已冻结工作流</td><td>原参照</td><td>93.9679</td><td>93.5450</td><td>91.0302</td><td>+4.7299</td><td>0.0000</td></tr><tr><td>B22-SFT-NAT</td><td>预算口径</td><td>46.00</td><td>91.7095</td><td>91.0086</td><td>86.7493</td><td>+0.4490</td><td>-4.2808</td></tr><tr><td>B22-SFT-NAT</td><td>充分训练口径</td><td>46.00</td><td>91.7095</td><td>91.0086</td><td>86.7493</td><td>+0.4490</td><td>-4.2808</td></tr><tr><td>B22-SFT-BAL</td><td>预算口径</td><td>12.00</td><td>92.7690</td><td>91.7486</td><td>87.6439</td><td>+1.3436</td><td>-3.3863</td></tr><tr><td>B22-SFT-BAL</td><td>充分训练口径</td><td>12.00</td><td>92.7690</td><td>91.7486</td><td>87.6439</td><td>+1.3436</td><td>-3.3863</td></tr><tr><td>B22-GRPO-NAT</td><td colspan="7">完整TRAIN／TUNE／TEST独立验收尚未完成</td></tr><tr><td>B22-GRPO-BAL</td><td colspan="7">完整TRAIN／TUNE／TEST独立验收尚未完成</td></tr></table><p class="notice">分数验收与成本验收分开。选中早期权重的训练前缀，不等于找到它所花的完整课程；完整费用仍按构建、规定TUNE、搜索、工程与终评逐项核算。后训练结果不能概括所有可行的后训练方法上限。</p><details><summary>B22-SFT-NAT · 预算口径：收益来自哪些场景</summary><p>按原始Base的五噪声均分固定分组，与BAL训练时S0＜70的名单区别。变化是模型相对Base的真实ePDMS；贡献已乘场景占比，三组相加等于总体变化。</p><table><tr><th>范围</th><th>Base质量组</th><th>场景</th><th>占比</th><th>组内变化</th><th>总体贡献</th><th>下降场景比例</th></tr><tr><td>TRAIN</td><td>Base&lt;70</td><td>4234</td><td>4.93%</td><td>+15.9744</td><td>+0.7882</td><td>14.34%</td></tr><tr><td>TRAIN</td><td>70&lt;=Base&lt;=90</td><td>17277</td><td>20.13%</td><td>+0.3102</td><td>+0.0625</td><td>37.69%</td></tr><tr><td>TRAIN</td><td>Base&gt;90</td><td>64302</td><td>74.93%</td><td>-0.3485</td><td>-0.2611</td><td>35.11%</td></tr><tr><td>TUNE</td><td>Base&lt;70</td><td>976</td><td>5.59%</td><td>+11.5645</td><td>+0.6459</td><td>15.57%</td></tr><tr><td>TUNE</td><td>70&lt;=Base&lt;=90</td><td>3594</td><td>20.57%</td><td>+0.0301</td><td>+0.0062</td><td>39.57%</td></tr><tr><td>TUNE</td><td>Base&gt;90</td><td>12905</td><td>73.85%</td><td>-0.4458</td><td>-0.3292</td><td>34.38%</td></tr><tr><td>TEST</td><td>Base&lt;70</td><td>1251</td><td>10.30%</td><td>+9.0905</td><td>+0.9363</td><td>14.55%</td></tr><tr><td>TEST</td><td>70&lt;=Base&lt;=90</td><td>2643</td><td>21.76%</td><td>-0.4060</td><td>-0.0884</td><td>40.67%</td></tr><tr><td>TEST</td><td>Base&gt;90</td><td>8252</td><td>67.94%</td><td>-0.5871</td><td>-0.3989</td><td>34.10%</td></tr></table><p>TEST相对Base的会话配对bootstrap 95%区间：[+0.1525, +0.7575]。这是场景会话抽样不确定性，不能当作训练种子稳定性；每条路线仅一个正式训练种子。</p><p class="small muted">独立验收：<code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/B22-SFT-NAT/FINAL_SCORES_V1.json</code>。模型由TUNE冻结后才取得TEST，不能据此重新选择LR、权重或收尾。</p></details><details><summary>B22-SFT-BAL · 预算口径：收益来自哪些场景</summary><p>按原始Base的五噪声均分固定分组，与BAL训练时S0＜70的名单区别。变化是模型相对Base的真实ePDMS；贡献已乘场景占比，三组相加等于总体变化。</p><table><tr><th>范围</th><th>Base质量组</th><th>场景</th><th>占比</th><th>组内变化</th><th>总体贡献</th><th>下降场景比例</th></tr><tr><td>TRAIN</td><td>Base&lt;70</td><td>4234</td><td>4.93%</td><td>+41.5817</td><td>+2.0516</td><td>8.15%</td></tr><tr><td>TRAIN</td><td>70&lt;=Base&lt;=90</td><td>17277</td><td>20.13%</td><td>+0.2542</td><td>+0.0512</td><td>40.65%</td></tr><tr><td>TRAIN</td><td>Base&gt;90</td><td>64302</td><td>74.93%</td><td>-0.6057</td><td>-0.4539</td><td>33.83%</td></tr><tr><td>TUNE</td><td>Base&lt;70</td><td>976</td><td>5.59%</td><td>+28.3819</td><td>+1.5852</td><td>10.86%</td></tr><tr><td>TUNE</td><td>70&lt;=Base&lt;=90</td><td>3594</td><td>20.57%</td><td>-0.2503</td><td>-0.0515</td><td>43.43%</td></tr><tr><td>TUNE</td><td>Base&gt;90</td><td>12905</td><td>73.85%</td><td>-0.6376</td><td>-0.4708</td><td>33.17%</td></tr><tr><td>TEST</td><td>Base&lt;70</td><td>1251</td><td>10.30%</td><td>+22.3962</td><td>+2.3067</td><td>12.07%</td></tr><tr><td>TEST</td><td>70&lt;=Base&lt;=90</td><td>2643</td><td>21.76%</td><td>-1.0278</td><td>-0.2237</td><td>45.21%</td></tr><tr><td>TEST</td><td>Base&gt;90</td><td>8252</td><td>67.94%</td><td>-1.0885</td><td>-0.7395</td><td>35.99%</td></tr></table><p>TEST相对Base的会话配对bootstrap 95%区间：[+1.0057, +1.6496]。这是场景会话抽样不确定性，不能当作训练种子稳定性；每条路线仅一个正式训练种子。</p><p class="small muted">独立验收：<code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/B22-SFT-BAL/FINAL_SCORES_V1.json</code>。模型由TUNE冻结后才取得TEST，不能据此重新选择LR、权重或收尾。</p></details></section><section id="stage2-s0"><h2>第二阶段：TRAIN候选反馈只保留S0，能否降低构建成本？</h2>
+<p>只减少<strong>TRAIN真实候选反馈的噪声轴</strong>。专家库、辅助三步课程、评分器初始化与训练预算保持不变；TUNE和最终TRAIN／TEST仍为完整五噪声，按S0摘要选择一个固定专家，再用于S0—S4。成本阈值在新模型TEST之前冻结。</p>
+<table><tr><th>修复工作流</th><th>TRAIN</th><th>TUNE</th><th>TEST</th><th>构建＋规定TUNE／GPU-h</th><th>PFLOPs</th></tr><tr><td>原五噪声G1</td><td>93.9679</td><td>93.5450</td><td>91.0302</td><td>199.9401</td><td>2,462.9392</td></tr><tr><td>TRAIN仅S0反馈，匹配F重新训练</td><td>93.9553</td><td>93.5674</td><td>91.0055</td><td>97.6726</td><td>2,260.9018</td></tr></table>
+<p>构建＋验证卡时减少<strong>102.2674 GPU-h（51.15%）</strong>；声明范围内算术估计减少8.20%。二者比例不同：原图VLM、GT配对、辅助模型训练仍然需要执行，不能把整套旧工作流成本直接除以五。</p>
+<details><summary>为何可以复用A，又为什么F必须重训？</summary><p>重新制作85,813例×33候选×单S0真实反馈。32,768例辅助教师的每个轨迹末端坐标均与原G1逐元素一致；训练条件、干预、初始化及课程身份也相同，因此复用原A和TRAIN／TUNE摘要。完整单方法账仍计入原A训练与摘要的原始实测费用，本次增量支出另列。F的真实分项与收益标签已经从五噪声均值变为S0，所以从公开Nav1初始化重新训练4轮，并完整评价E0—E4的TUNE后选定E4。没有复制S0标签冒充五次反馈。</p><p>CPU仿真、几何、I/O、RNG与通信不包含在神经网络FLOPs中，CPU时间按实际进程增量或明确下界另记。最终TRAIN／TEST、工程检查与超参数搜索不混入构建阈值。</p></details>
+<h3>四条原后训练曲线按新阈值重选</h3>
+<p>固定阈值为97.6726 GPU-h。先只依据成本冻结候选前缀，再读完整TUNE选权重；允许首个越界检查点，无超额百分比上限。因此实际支付可高于阈值，下面直接报告实际费用。原199.9401口径和充分训练结果全部保留。</p>
+<table><tr><th>原训练路线／S0COST</th><th>选中轮次</th><th>TUNE</th><th>TEST</th><th>实际构建＋选模／GPU-h</th><th>PFLOPs</th></tr><tr><td>B22-SFT-NAT</td><td>29.000</td><td>90.9637</td><td>86.5596</td><td>100.4147</td><td>1,843.1863</td></tr><tr><td>B22-SFT-BAL</td><td>12.000</td><td>91.7486</td><td>87.6439</td><td>98.9872</td><td>1,840.6239</td></tr><tr><td>B22-GRPO-NAT</td><td>0.251</td><td>91.9916</td><td>87.9075</td><td>120.9851</td><td>1,961.8174</td></tr><tr><td>B22-GRPO-BAL</td><td>0.251</td><td>91.4954</td><td>87.8831</td><td>115.5384</td><td>1,967.1676</td></tr></table>
+<p class="small muted">未重训这四条原曲线，也未根据TEST更改学习率或候选集。同一权重SHA、输入与评价协议严格一致的完整TEST可复用；新权重独立终评。历史TEST已查看，本阶段不称为新的盲测。第三阶段还会从公开IL重新训练两条工程优化SFT曲线，分别按新阈值、原阈值及充分训练选模。</p>
+<details><summary>第二阶段证据与复查入口</summary><table class="sources"><tr><th>内容</th><th>路径</th></tr><tr><td>事前协议</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/PLAN.md</code></td></tr><tr><td>S0预算及未读取TEST声明</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/BUDGET_REFERENCE_S0_V1.json</code></td></tr><tr><td>逐项新执行与复用原始卡时</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/costs/CONSTRUCTION_STAGE_LEDGER_V1.json</code></td></tr><tr><td>实际调用数与图公式</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/costs/CONSTRUCTION_FLOPS_V1.json</code></td></tr><tr><td>完整教师逐元素核查与A复用</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/acceptance/A_REUSE_DECISION_V1.json</code></td></tr><tr><td>独立成本及TUNE冻结复核</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/acceptance/COST_FREEZE_INDEPENDENT_V1.json</code></td></tr><tr><td>匹配修复三集合独立验收</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/stage2_s0_feedback_v1/acceptance/REPAIR_S0_FULL_MODEL_V1.json</code></td></tr></table></details></section><section id="design"><h2>四条路线：只更新原动作头</h2><p>视觉、语言骨干、词嵌入、接口投影和eta保持冻结。原去噪网络与其时间／自车状态模块参与训练，实际可训练参数为<b>33,739,011</b>。不使用修复专家、修复轨迹、表征MSE、合成数据或LoRA。</p><div class="table"><table class="methods"><tr><th>路线</th><th>算法</th><th>采样</th><th>困难挖掘</th><th>学习率</th><th>当前状态</th></tr><tr><td>B22-SFT-NAT</td><td>SFT</td><td>自然</td><td>无</td><td>3e-06</td><td>三集合分数已独立验收；费用范围见已审计表</td></tr><tr><td>B22-SFT-BAL</td><td>SFT</td><td>困难／非困难各50%</td><td>需要，计入本组成本</td><td>1e-05</td><td>三集合分数已独立验收；费用范围见已审计表</td></tr><tr><td>B22-GRPO-NAT</td><td>GRPO</td><td>自然</td><td>无</td><td>1e-05</td><td>按用户要求保存全状态并搁置，更新8576；未判定充分训练</td></tr><tr><td>B22-GRPO-BAL</td><td>GRPO</td><td>困难／非困难各50%</td><td>需要，计入本组成本</td><td>1e-05</td><td>按用户要求保存全状态并搁置，更新8384；未判定充分训练</td></tr></table></div><p class="notice"><b>NAT不承担用不到的困难挖掘。</b>BAL需独立生成TRAIN Base S0、重算官方EC并筛出ePDMS&lt;70的困难池，这项计算进入BAL构建成本。NAT仅为最终分组分析使用的Base分数属于共同分析，不能挤占其训练预算。</p><details><summary>数据、抽样与冷启动边界</summary><p>TRAIN 85,813、TUNE 17,475、TEST 12,146，保持正式划分及真实评价人口。BAL采用互斥的困难／非困难各50%，并非“困难50%＋自然全体50%”。不以重要性权重还原自然分布。</p><p>每组从原图、车辆状态及公开权重独立重建所需条件；SFT的GT来自原始场景。历史动作头导出、特征、GT数组、困难名单与策略评分均不作为免费输入。静态官方地图／评价缓存按G1相同边界声明为共同评价设施，其原始构建成本不伪称已重新实测。</p></details></section>
+<section id="selection"><h2>学习率与正式选模分两步</h2><table><tr><th>算法</th><th>LR候选</th><th>每候选预算</th><th>评价点</th></tr><tr><td>SFT</td><td>3e−6／1e−5／3e−5</td><td>2,682次global64更新</td><td>E1、E2</td></tr><tr><td>DiffGRPO</td><td>1e−5／3e−5／1e−4</td><td>672次global64更新</td><td>U336、U672</td></tr></table><p>NAT／BAL得到同算法相同的机会。LR面板在读取候选成绩前冻结为44个完整log、4,831个TUNE场景，保留其邻帧关系；按五噪声真实ePDMS最高选LR，并列优先较小LR、较早检查点。工程梯度、KL和吞吐只能发现异常，不能替代质量选择。</p><p>随后从公开IL重新开始正式课程，完整17,475例TUNE选出两个代表：①包含必要冷启动和规定验证的约199.94 GPU-h预算代表，允许首个越界点；②充分训练代表。正式检查点逐轮保存，训练继续推进，验证异步完成；TEST不控制LR或停止。</p><details><summary>充分训练与可复现恢复</summary><p>SFT至少20个名义epoch，DiffGRPO至少10个，不作为硬上限。平台要求连续5个完整验证点最好值提高不足0.05，再观察两次各至少3epoch的低LR阶段；曲线改善则延长。验证缺失不能叫收敛。</p><p>保存模型、AdamW、scaler、逐rank CPU／GPU RNG、采样游标、学习率课程和累计调用数。checkpoint原子发布后供验证读取，不使用不断变化的latest权重。实际预算资格先只读更新和成本冻结，再读取TUNE值选代表。</p></details></section>
+<section id="lr-observed"><h2>已完成的学习率筛选</h2><details><summary>B22-SFT-NAT：全部六个固定面板结果</summary><table class="methods"><tr><th>路线</th><th>初始LR</th><th>更新</th><th>面板ePDMS</th><th>说明</th></tr><tr><td>B22-SFT-NAT</td><td>3e-06</td><td>1341</td><td>90.9324</td><td>选中学习率的最佳点</td></tr><tr><td>B22-SFT-NAT</td><td>3e-06</td><td>2682</td><td>90.7228</td><td></td></tr><tr><td>B22-SFT-NAT</td><td>1e-05</td><td>1341</td><td>90.6083</td><td></td></tr><tr><td>B22-SFT-NAT</td><td>1e-05</td><td>2682</td><td>90.7451</td><td></td></tr><tr><td>B22-SFT-NAT</td><td>3e-05</td><td>1341</td><td>89.8218</td><td></td></tr><tr><td>B22-SFT-NAT</td><td>3e-05</td><td>2682</td><td>90.9024</td><td></td></tr></table><p>这是44个完整log、4831例的固定面板，完整TUNE和TEST须另行评价。正式课程从公开IL重置，不继承这些pilot权重。</p></details><details><summary>B22-SFT-BAL：全部六个固定面板结果</summary><table class="methods"><tr><th>路线</th><th>初始LR</th><th>更新</th><th>面板ePDMS</th><th>说明</th></tr><tr><td>B22-SFT-BAL</td><td>3e-06</td><td>1341</td><td>91.0051</td><td></td></tr><tr><td>B22-SFT-BAL</td><td>3e-06</td><td>2682</td><td>91.0248</td><td></td></tr><tr><td>B22-SFT-BAL</td><td>1e-05</td><td>1341</td><td>90.9362</td><td></td></tr><tr><td>B22-SFT-BAL</td><td>1e-05</td><td>2682</td><td>91.0472</td><td>选中学习率的最佳点</td></tr><tr><td>B22-SFT-BAL</td><td>3e-05</td><td>1341</td><td>90.5808</td><td></td></tr><tr><td>B22-SFT-BAL</td><td>3e-05</td><td>2682</td><td>91.0250</td><td></td></tr></table><p>这是44个完整log、4831例的固定面板，完整TUNE和TEST须另行评价。正式课程从公开IL重置，不继承这些pilot权重。</p></details><details><summary>B22-GRPO-NAT：全部六个固定面板结果</summary><table class="methods"><tr><th>路线</th><th>初始LR</th><th>更新</th><th>面板ePDMS</th><th>说明</th></tr><tr><td>B22-GRPO-NAT</td><td>1e-05</td><td>336</td><td>91.9614</td><td>选中学习率的最佳点</td></tr><tr><td>B22-GRPO-NAT</td><td>1e-05</td><td>672</td><td>91.8919</td><td></td></tr><tr><td>B22-GRPO-NAT</td><td>3e-05</td><td>336</td><td>90.3036</td><td></td></tr><tr><td>B22-GRPO-NAT</td><td>3e-05</td><td>672</td><td>90.0668</td><td></td></tr><tr><td>B22-GRPO-NAT</td><td>0.0001</td><td>336</td><td>88.4740</td><td></td></tr><tr><td>B22-GRPO-NAT</td><td>0.0001</td><td>672</td><td>88.4614</td><td></td></tr></table><p>这是44个完整log、4831例的固定面板，完整TUNE和TEST须另行评价。正式课程从公开IL重置，不继承这些pilot权重。</p></details><details><summary>B22-GRPO-BAL：全部六个固定面板结果</summary><table class="methods"><tr><th>路线</th><th>初始LR</th><th>更新</th><th>面板ePDMS</th><th>说明</th></tr><tr><td>B22-GRPO-BAL</td><td>1e-05</td><td>336</td><td>91.1982</td><td>选中学习率的最佳点</td></tr><tr><td>B22-GRPO-BAL</td><td>1e-05</td><td>672</td><td>90.8975</td><td></td></tr><tr><td>B22-GRPO-BAL</td><td>3e-05</td><td>336</td><td>90.5184</td><td></td></tr><tr><td>B22-GRPO-BAL</td><td>3e-05</td><td>672</td><td>89.6822</td><td></td></tr><tr><td>B22-GRPO-BAL</td><td>0.0001</td><td>336</td><td>87.7668</td><td></td></tr><tr><td>B22-GRPO-BAL</td><td>0.0001</td><td>672</td><td>87.3219</td><td></td></tr></table><p>这是44个完整log、4831例的固定面板，完整TUNE和TEST须另行评价。正式课程从公开IL重置，不继承这些pilot权重。</p></details></section><section id="formal-curves"><h2>正在形成的完整验证曲线</h2><p>每一点均为本检查点完整17,475场景、S0—S4平均ePDMS。下图是实际记录的学习率；横轴是85,813次有效抽样的名义轮次，均衡采样会重复困难场景，不代表独立场景数。</p><div style="max-width:100%;overflow:auto"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684pt" height="468pt" viewBox="0 0 684 468" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-16T16:31:43.974308</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}svg{display:block;width:100%;height:auto}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 468 
+L 684 468 
+L 684 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.72 293.422857 
+L 673.2 293.422857 
+L 673.2 26.88 
+L 47.72 26.88 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 76.144852 293.422857 
+L 76.144852 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m8af775e9c6" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8af775e9c6" x="76.144852" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 157.376886 293.422857 
+L 157.376886 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="157.376886" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 238.60892 293.422857 
+L 238.60892 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="238.60892" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 319.840954 293.422857 
+L 319.840954 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="319.840954" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 401.072988 293.422857 
+L 401.072988 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="401.072988" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 482.305023 293.422857 
+L 482.305023 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="482.305023" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 563.537057 293.422857 
+L 563.537057 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="563.537057" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 644.769091 293.422857 
+L 644.769091 26.88 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="644.769091" y="293.422857" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_17">
+      <path d="M 47.72 283.475721 
+L 673.2 283.475721 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <defs>
+       <path id="m27fa0d330a" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="283.475721" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="287.27494" transform="rotate(-0 40.72 287.27494)">88</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_19">
+      <path d="M 47.72 239.385638 
+L 673.2 239.385638 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="239.385638" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="243.184856" transform="rotate(-0 40.72 243.184856)">89</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_21">
+      <path d="M 47.72 195.295555 
+L 673.2 195.295555 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="195.295555" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="199.094773" transform="rotate(-0 40.72 199.094773)">90</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_23">
+      <path d="M 47.72 151.205471 
+L 673.2 151.205471 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="151.205471" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="155.00469" transform="rotate(-0 40.72 155.00469)">91</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_25">
+      <path d="M 47.72 107.115388 
+L 673.2 107.115388 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="107.115388" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="110.914607" transform="rotate(-0 40.72 110.914607)">92</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_27">
+      <path d="M 47.72 63.025305 
+L 673.2 63.025305 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="63.025305" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="66.824524" transform="rotate(-0 40.72 66.824524)">93</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="21.915313" y="160.151429" transform="rotate(-90 21.915313 160.151429)">Full TUNE ePDMS</text>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <path d="M 84.268055 163.589018 
+L 92.391258 161.512126 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 92.391258 161.512126 
+L 100.514462 168.613586 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_31">
+    <path d="M 100.514462 168.613586 
+L 108.637665 165.073997 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_32">
+    <path d="M 108.637665 165.073997 
+L 116.760869 165.34874 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_33">
+    <path d="M 116.760869 165.34874 
+L 124.884072 174.885092 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_34">
+    <path d="M 124.884072 174.885092 
+L 133.007275 170.540806 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_35">
+    <path d="M 133.007275 170.540806 
+L 141.130479 157.685758 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_36">
+    <path d="M 141.130479 157.685758 
+L 149.253682 169.73951 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_37">
+    <path d="M 149.253682 169.73951 
+L 157.376886 160.955382 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_38">
+    <path d="M 157.376886 160.955382 
+L 165.500089 169.585783 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 165.500089 169.585783 
+L 173.623293 165.128849 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_40">
+    <path d="M 173.623293 165.128849 
+L 181.746496 158.273848 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_41">
+    <path d="M 181.746496 158.273848 
+L 189.869699 163.376849 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_42">
+    <path d="M 189.869699 163.376849 
+L 197.992903 163.136296 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_43">
+    <path d="M 197.992903 163.136296 
+L 206.116106 154.264765 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_44">
+    <path d="M 206.116106 154.264765 
+L 214.23931 160.060516 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_45">
+    <path d="M 214.23931 160.060516 
+L 222.362513 166.843467 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_46">
+    <path d="M 222.362513 166.843467 
+L 230.485716 157.727591 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_47">
+    <path d="M 230.485716 157.727591 
+L 238.60892 162.575675 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_48">
+    <path d="M 238.60892 162.575675 
+L 246.732123 159.073403 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_49">
+    <path d="M 246.732123 159.073403 
+L 254.855327 161.744516 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_50">
+    <path d="M 254.855327 161.744516 
+L 262.97853 159.15712 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_51">
+    <path d="M 262.97853 159.15712 
+L 271.101734 165.473983 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_52">
+    <path d="M 271.101734 165.473983 
+L 279.224937 162.551185 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_53">
+    <path d="M 279.224937 162.551185 
+L 287.34814 166.040941 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_54">
+    <path d="M 287.34814 166.040941 
+L 295.471344 158.51499 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_55">
+    <path d="M 295.471344 158.51499 
+L 303.594547 163.431509 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_56">
+    <path d="M 303.594547 163.431509 
+L 311.717751 152.804459 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_57">
+    <path d="M 311.717751 152.804459 
+L 319.840954 171.914019 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_58">
+    <path d="M 319.840954 171.914019 
+L 327.964158 153.573626 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_59">
+    <path d="M 327.964158 153.573626 
+L 336.087361 159.992479 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_60">
+    <path d="M 336.087361 159.992479 
+L 344.210564 158.577153 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_61">
+    <path d="M 344.210564 158.577153 
+L 352.333768 161.874756 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_62">
+    <path d="M 352.333768 161.874756 
+L 360.456971 155.370906 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_63">
+    <path d="M 360.456971 155.370906 
+L 368.580175 154.421395 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_64">
+    <path d="M 368.580175 154.421395 
+L 376.703378 158.630301 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_65">
+    <path d="M 376.703378 158.630301 
+L 384.826581 151.280337 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_66">
+    <path d="M 384.826581 151.280337 
+L 392.949785 157.127801 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_67">
+    <path d="M 392.949785 157.127801 
+L 401.072988 163.611882 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_68">
+    <path d="M 401.072988 163.611882 
+L 409.196192 160.703751 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_69">
+    <path d="M 409.196192 160.703751 
+L 417.319395 154.446144 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_70">
+    <path d="M 417.319395 154.446144 
+L 425.442599 155.994983 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_71">
+    <path d="M 425.442599 155.994983 
+L 433.565802 158.8114 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_72">
+    <path d="M 433.565802 158.8114 
+L 441.689005 157.532216 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_73">
+    <path d="M 441.689005 157.532216 
+L 449.812209 150.826853 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_74">
+    <path d="M 449.812209 150.826853 
+L 457.935412 158.380353 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_75">
+    <path d="M 457.935412 158.380353 
+L 466.058616 153.827754 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_76">
+    <path d="M 466.058616 153.827754 
+L 474.181819 158.068933 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_77">
+    <path d="M 474.181819 158.068933 
+L 482.305023 154.887058 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_78">
+    <path d="M 482.305023 154.887058 
+L 490.428226 152.570031 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_79">
+    <path d="M 490.428226 152.570031 
+L 498.551429 154.771949 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_80">
+    <path d="M 498.551429 154.771949 
+L 506.674633 156.106241 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_81">
+    <path d="M 506.674633 156.106241 
+L 514.797836 153.390127 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_82">
+    <path d="M 514.797836 153.390127 
+L 522.92104 154.74799 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_83">
+    <path d="M 522.92104 154.74799 
+L 531.044243 154.614806 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_84">
+    <path d="M 531.044243 154.614806 
+L 539.167446 155.757388 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_85">
+    <path d="M 539.167446 155.757388 
+L 547.29065 154.474197 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_86">
+    <path d="M 547.29065 154.474197 
+L 555.413853 159.951635 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_87">
+    <path d="M 555.413853 159.951635 
+L 563.537057 154.607068 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_88">
+    <path d="M 563.537057 154.607068 
+L 571.66026 159.095005 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_89">
+    <path d="M 571.66026 159.095005 
+L 579.783464 153.298468 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_90">
+    <path d="M 579.783464 153.298468 
+L 587.906667 154.422984 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_91">
+    <path d="M 587.906667 154.422984 
+L 596.02987 154.233279 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_92">
+    <path d="M 596.02987 154.233279 
+L 604.153074 155.798771 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_93">
+    <path d="M 604.153074 155.798771 
+L 612.276277 155.097942 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_94">
+    <path d="M 612.276277 155.097942 
+L 620.399481 154.654572 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_95">
+    <path d="M 620.399481 154.654572 
+L 628.522684 154.353181 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #1967a8; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_96">
+    <path d="M 84.268055 157.806129 
+L 92.391258 153.770464 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_97">
+    <path d="M 92.391258 153.770464 
+L 100.514462 151.198801 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_98">
+    <path d="M 100.514462 151.198801 
+L 108.637665 146.214336 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_99">
+    <path d="M 108.637665 146.214336 
+L 116.760869 127.20427 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_100">
+    <path d="M 116.760869 127.20427 
+L 124.884072 133.842236 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_101">
+    <path d="M 124.884072 133.842236 
+L 133.007275 146.281798 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_102">
+    <path d="M 133.007275 146.281798 
+L 141.130479 141.571611 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_103">
+    <path d="M 141.130479 141.571611 
+L 149.253682 134.808417 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_104">
+    <path d="M 149.253682 134.808417 
+L 157.376886 138.10915 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_105">
+    <path d="M 157.376886 138.10915 
+L 165.500089 139.300551 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_106">
+    <path d="M 165.500089 139.300551 
+L 173.623293 118.20157 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_107">
+    <path d="M 173.623293 118.20157 
+L 181.746496 143.67568 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_108">
+    <path d="M 181.746496 143.67568 
+L 189.869699 136.860764 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_109">
+    <path d="M 189.869699 136.860764 
+L 197.992903 137.430779 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_110">
+    <path d="M 197.992903 137.430779 
+L 206.116106 146.585606 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_111">
+    <path d="M 206.116106 146.585606 
+L 214.23931 133.909314 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_112">
+    <path d="M 214.23931 133.909314 
+L 222.362513 139.080017 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_113">
+    <path d="M 222.362513 139.080017 
+L 230.485716 129.946568 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_114">
+    <path d="M 230.485716 129.946568 
+L 238.60892 128.538152 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_115">
+    <path d="M 238.60892 128.538152 
+L 246.732123 130.825583 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_116">
+    <path d="M 246.732123 130.825583 
+L 254.855327 127.602067 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_117">
+    <path d="M 254.855327 127.602067 
+L 262.97853 124.0529 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_118">
+    <path d="M 262.97853 124.0529 
+L 271.101734 134.204338 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_119">
+    <path d="M 271.101734 134.204338 
+L 279.224937 130.654156 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_120">
+    <path d="M 279.224937 130.654156 
+L 287.34814 119.710372 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_121">
+    <path d="M 287.34814 119.710372 
+L 295.471344 137.607412 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_122">
+    <path d="M 295.471344 137.607412 
+L 303.594547 135.573386 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_123">
+    <path d="M 303.594547 135.573386 
+L 311.717751 128.386836 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_124">
+    <path d="M 311.717751 128.386836 
+L 319.840954 130.065251 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_125">
+    <path d="M 319.840954 130.065251 
+L 327.964158 128.748116 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_126">
+    <path d="M 327.964158 128.748116 
+L 336.087361 124.130772 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_127">
+    <path d="M 336.087361 124.130772 
+L 344.210564 121.661462 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_128">
+    <path d="M 344.210564 121.661462 
+L 352.333768 122.932269 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_129">
+    <path d="M 352.333768 122.932269 
+L 360.456971 128.82683 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_130">
+    <path d="M 360.456971 128.82683 
+L 368.580175 126.403147 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_131">
+    <path d="M 368.580175 126.403147 
+L 376.703378 126.522709 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_132">
+    <path d="M 376.703378 126.522709 
+L 384.826581 136.309476 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_133">
+    <path d="M 384.826581 136.309476 
+L 392.949785 130.475832 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_134">
+    <path d="M 392.949785 130.475832 
+L 401.072988 125.777962 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_135">
+    <path d="M 401.072988 125.777962 
+L 409.196192 122.384223 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_136">
+    <path d="M 409.196192 122.384223 
+L 417.319395 129.33147 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_137">
+    <path d="M 417.319395 129.33147 
+L 425.442599 128.382751 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_138">
+    <path d="M 425.442599 128.382751 
+L 433.565802 121.004043 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_139">
+    <path d="M 433.565802 121.004043 
+L 441.689005 125.489683 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_140">
+    <path d="M 441.689005 125.489683 
+L 449.812209 125.751672 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_141">
+    <path d="M 449.812209 125.751672 
+L 457.935412 137.218043 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_142">
+    <path d="M 457.935412 137.218043 
+L 466.058616 125.162484 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_143">
+    <path d="M 466.058616 125.162484 
+L 474.181819 122.270733 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_144">
+    <path d="M 474.181819 122.270733 
+L 482.305023 131.971501 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_145">
+    <path d="M 482.305023 131.971501 
+L 490.428226 122.853576 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_146">
+    <path d="M 490.428226 122.853576 
+L 498.551429 123.655872 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_147">
+    <path d="M 498.551429 123.655872 
+L 506.674633 127.372595 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_148">
+    <path d="M 506.674633 127.372595 
+L 514.797836 122.926008 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_149">
+    <path d="M 514.797836 122.926008 
+L 522.92104 121.062644 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_150">
+    <path d="M 522.92104 121.062644 
+L 531.044243 124.218256 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_151">
+    <path d="M 531.044243 124.218256 
+L 539.167446 118.917614 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_152">
+    <path d="M 539.167446 118.917614 
+L 547.29065 121.866344 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_153">
+    <path d="M 547.29065 121.866344 
+L 555.413853 123.679939 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_154">
+    <path d="M 555.413853 123.679939 
+L 563.537057 126.0582 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_155">
+    <path d="M 563.537057 126.0582 
+L 571.66026 124.146117 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_156">
+    <path d="M 571.66026 124.146117 
+L 579.783464 123.414026 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_157">
+    <path d="M 579.783464 123.414026 
+L 587.906667 121.31872 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_158">
+    <path d="M 587.906667 121.31872 
+L 596.02987 120.21666 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_159">
+    <path d="M 596.02987 120.21666 
+L 604.153074 123.141797 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_160">
+    <path d="M 604.153074 123.141797 
+L 612.276277 125.611573 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_161">
+    <path d="M 612.276277 125.611573 
+L 620.399481 119.974826 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_162">
+    <path d="M 620.399481 119.974826 
+L 628.522684 121.083986 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_163">
+    <path d="M 628.522684 121.083986 
+L 636.645887 121.617156 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_164">
+    <path d="M 636.645887 121.617156 
+L 644.769091 123.701316 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #5da585; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_165">
+    <path d="M 84.268055 190.93399 
+L 92.391258 212.694874 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #c75a26; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_166">
+    <path d="M 92.391258 212.694874 
+L 100.514462 224.303473 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #c75a26; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_167">
+    <path d="M 100.514462 224.303473 
+L 108.637665 227.846251 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #c75a26; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_168">
+    <path d="M 108.637665 227.846251 
+L 116.760869 229.620094 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #c75a26; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_169">
+    <path d="M 84.268055 155.413864 
+L 92.391258 218.891549 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #8d62a6; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_170">
+    <path d="M 92.391258 218.891549 
+L 100.514462 265.698436 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #8d62a6; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_171">
+    <path d="M 100.514462 265.698436 
+L 108.637665 271.754492 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #8d62a6; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_172">
+    <path d="M 108.637665 271.754492 
+L 116.760869 281.307273 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke: #8d62a6; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_173">
+    <path d="M 47.72 165.063061 
+L 673.2 165.063061 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #67717c; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_174">
+    <path d="M 47.72 38.995584 
+L 673.2 38.995584 
+" clip-path="url(#pc7029277ca)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #2b3343; stroke-width: 1.2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 47.72 293.422857 
+L 47.72 26.88 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 47.72 293.422857 
+L 673.2 293.422857 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mede79353a8" d="M 0 2.44949 
+C 0.649612 2.44949 1.272706 2.191396 1.732051 1.732051 
+C 2.191396 1.272706 2.44949 0.649612 2.44949 0 
+C 2.44949 -0.649612 2.191396 -1.272706 1.732051 -1.732051 
+C 1.272706 -2.191396 0.649612 -2.44949 0 -2.44949 
+C -0.649612 -2.44949 -1.272706 -2.191396 -1.732051 -1.732051 
+C -2.191396 -1.272706 -2.44949 -0.649612 -2.44949 0 
+C -2.44949 0.649612 -2.191396 1.272706 -1.732051 1.732051 
+C -1.272706 2.191396 -0.649612 2.44949 0 2.44949 
+z
+" style="stroke: #1967a8"/>
+    </defs>
+    <g clip-path="url(#pc7029277ca)">
+     <use xlink:href="#mede79353a8" x="84.268055" y="163.589018" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="92.391258" y="161.512126" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="100.514462" y="168.613586" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="108.637665" y="165.073997" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="116.760869" y="165.34874" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="124.884072" y="174.885092" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="133.007275" y="170.540806" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="141.130479" y="157.685758" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="149.253682" y="169.73951" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="157.376886" y="160.955382" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="165.500089" y="169.585783" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="173.623293" y="165.128849" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="181.746496" y="158.273848" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="189.869699" y="163.376849" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="197.992903" y="163.136296" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="206.116106" y="154.264765" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="214.23931" y="160.060516" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="222.362513" y="166.843467" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="230.485716" y="157.727591" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="238.60892" y="162.575675" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="246.732123" y="159.073403" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="254.855327" y="161.744516" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="262.97853" y="159.15712" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="271.101734" y="165.473983" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="279.224937" y="162.551185" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="287.34814" y="166.040941" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="295.471344" y="158.51499" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="303.594547" y="163.431509" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="311.717751" y="152.804459" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="319.840954" y="171.914019" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="327.964158" y="153.573626" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="336.087361" y="159.992479" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="344.210564" y="158.577153" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="352.333768" y="161.874756" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="360.456971" y="155.370906" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="368.580175" y="154.421395" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="376.703378" y="158.630301" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="384.826581" y="151.280337" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="392.949785" y="157.127801" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="401.072988" y="163.611882" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="409.196192" y="160.703751" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="417.319395" y="154.446144" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="425.442599" y="155.994983" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="433.565802" y="158.8114" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="441.689005" y="157.532216" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="449.812209" y="150.826853" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="457.935412" y="158.380353" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="466.058616" y="153.827754" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="474.181819" y="158.068933" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="482.305023" y="154.887058" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="490.428226" y="152.570031" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="498.551429" y="154.771949" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="506.674633" y="156.106241" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="514.797836" y="153.390127" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="522.92104" y="154.74799" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="531.044243" y="154.614806" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="539.167446" y="155.757388" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="547.29065" y="154.474197" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="555.413853" y="159.951635" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="563.537057" y="154.607068" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="571.66026" y="159.095005" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="579.783464" y="153.298468" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="587.906667" y="154.422984" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="596.02987" y="154.233279" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="604.153074" y="155.798771" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="612.276277" y="155.097942" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="620.399481" y="154.654572" style="fill: #1967a8; stroke: #1967a8"/>
+     <use xlink:href="#mede79353a8" x="628.522684" y="154.353181" style="fill: #1967a8; stroke: #1967a8"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m6e4a56896b" d="M 0 2.44949 
+C 0.649612 2.44949 1.272706 2.191396 1.732051 1.732051 
+C 2.191396 1.272706 2.44949 0.649612 2.44949 0 
+C 2.44949 -0.649612 2.191396 -1.272706 1.732051 -1.732051 
+C 1.272706 -2.191396 0.649612 -2.44949 0 -2.44949 
+C -0.649612 -2.44949 -1.272706 -2.191396 -1.732051 -1.732051 
+C -2.191396 -1.272706 -2.44949 -0.649612 -2.44949 0 
+C -2.44949 0.649612 -2.191396 1.272706 -1.732051 1.732051 
+C -1.272706 2.191396 -0.649612 2.44949 0 2.44949 
+z
+" style="stroke: #5da585"/>
+    </defs>
+    <g clip-path="url(#pc7029277ca)">
+     <use xlink:href="#m6e4a56896b" x="84.268055" y="157.806129" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="92.391258" y="153.770464" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="100.514462" y="151.198801" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="108.637665" y="146.214336" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="116.760869" y="127.20427" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="124.884072" y="133.842236" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="133.007275" y="146.281798" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="141.130479" y="141.571611" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="149.253682" y="134.808417" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="157.376886" y="138.10915" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="165.500089" y="139.300551" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="173.623293" y="118.20157" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="181.746496" y="143.67568" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="189.869699" y="136.860764" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="197.992903" y="137.430779" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="206.116106" y="146.585606" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="214.23931" y="133.909314" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="222.362513" y="139.080017" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="230.485716" y="129.946568" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="238.60892" y="128.538152" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="246.732123" y="130.825583" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="254.855327" y="127.602067" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="262.97853" y="124.0529" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="271.101734" y="134.204338" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="279.224937" y="130.654156" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="287.34814" y="119.710372" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="295.471344" y="137.607412" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="303.594547" y="135.573386" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="311.717751" y="128.386836" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="319.840954" y="130.065251" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="327.964158" y="128.748116" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="336.087361" y="124.130772" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="344.210564" y="121.661462" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="352.333768" y="122.932269" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="360.456971" y="128.82683" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="368.580175" y="126.403147" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="376.703378" y="126.522709" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="384.826581" y="136.309476" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="392.949785" y="130.475832" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="401.072988" y="125.777962" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="409.196192" y="122.384223" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="417.319395" y="129.33147" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="425.442599" y="128.382751" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="433.565802" y="121.004043" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="441.689005" y="125.489683" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="449.812209" y="125.751672" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="457.935412" y="137.218043" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="466.058616" y="125.162484" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="474.181819" y="122.270733" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="482.305023" y="131.971501" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="490.428226" y="122.853576" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="498.551429" y="123.655872" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="506.674633" y="127.372595" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="514.797836" y="122.926008" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="522.92104" y="121.062644" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="531.044243" y="124.218256" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="539.167446" y="118.917614" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="547.29065" y="121.866344" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="555.413853" y="123.679939" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="563.537057" y="126.0582" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="571.66026" y="124.146117" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="579.783464" y="123.414026" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="587.906667" y="121.31872" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="596.02987" y="120.21666" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="604.153074" y="123.141797" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="612.276277" y="125.611573" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="620.399481" y="119.974826" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="628.522684" y="121.083986" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="636.645887" y="121.617156" style="fill: #5da585; stroke: #5da585"/>
+     <use xlink:href="#m6e4a56896b" x="644.769091" y="123.701316" style="fill: #5da585; stroke: #5da585"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m8fad00f08a" d="M 0 2.44949 
+C 0.649612 2.44949 1.272706 2.191396 1.732051 1.732051 
+C 2.191396 1.272706 2.44949 0.649612 2.44949 0 
+C 2.44949 -0.649612 2.191396 -1.272706 1.732051 -1.732051 
+C 1.272706 -2.191396 0.649612 -2.44949 0 -2.44949 
+C -0.649612 -2.44949 -1.272706 -2.191396 -1.732051 -1.732051 
+C -2.191396 -1.272706 -2.44949 -0.649612 -2.44949 0 
+C -2.44949 0.649612 -2.191396 1.272706 -1.732051 1.732051 
+C -1.272706 2.191396 -0.649612 2.44949 0 2.44949 
+z
+" style="stroke: #c75a26"/>
+    </defs>
+    <g clip-path="url(#pc7029277ca)">
+     <use xlink:href="#m8fad00f08a" x="78.180196" y="107.487025" style="fill: #c75a26; stroke: #c75a26"/>
+     <use xlink:href="#m8fad00f08a" x="80.21554" y="134.177101" style="fill: #c75a26; stroke: #c75a26"/>
+     <use xlink:href="#m8fad00f08a" x="84.268055" y="190.93399" style="fill: #c75a26; stroke: #c75a26"/>
+     <use xlink:href="#m8fad00f08a" x="92.391258" y="212.694874" style="fill: #c75a26; stroke: #c75a26"/>
+     <use xlink:href="#m8fad00f08a" x="100.514462" y="224.303473" style="fill: #c75a26; stroke: #c75a26"/>
+     <use xlink:href="#m8fad00f08a" x="108.637665" y="227.846251" style="fill: #c75a26; stroke: #c75a26"/>
+     <use xlink:href="#m8fad00f08a" x="116.760869" y="229.620094" style="fill: #c75a26; stroke: #c75a26"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="maa520a362a" d="M 0 2.44949 
+C 0.649612 2.44949 1.272706 2.191396 1.732051 1.732051 
+C 2.191396 1.272706 2.44949 0.649612 2.44949 0 
+C 2.44949 -0.649612 2.191396 -1.272706 1.732051 -1.732051 
+C 1.272706 -2.191396 0.649612 -2.44949 0 -2.44949 
+C -0.649612 -2.44949 -1.272706 -2.191396 -1.732051 -1.732051 
+C -2.191396 -1.272706 -2.44949 -0.649612 -2.44949 0 
+C -2.44949 0.649612 -2.191396 1.272706 -1.732051 1.732051 
+C -1.272706 2.191396 -0.649612 2.44949 0 2.44949 
+z
+" style="stroke: #8d62a6"/>
+    </defs>
+    <g clip-path="url(#pc7029277ca)">
+     <use xlink:href="#maa520a362a" x="78.180196" y="129.364206" style="fill: #8d62a6; stroke: #8d62a6"/>
+     <use xlink:href="#maa520a362a" x="80.21554" y="152.686943" style="fill: #8d62a6; stroke: #8d62a6"/>
+     <use xlink:href="#maa520a362a" x="84.268055" y="155.413864" style="fill: #8d62a6; stroke: #8d62a6"/>
+     <use xlink:href="#maa520a362a" x="92.391258" y="218.891549" style="fill: #8d62a6; stroke: #8d62a6"/>
+     <use xlink:href="#maa520a362a" x="100.514462" y="265.698436" style="fill: #8d62a6; stroke: #8d62a6"/>
+     <use xlink:href="#maa520a362a" x="108.637665" y="271.754492" style="fill: #8d62a6; stroke: #8d62a6"/>
+     <use xlink:href="#maa520a362a" x="116.760869" y="281.307273" style="fill: #8d62a6; stroke: #8d62a6"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="47.72" y="20.88" transform="rotate(-0 47.72 20.88)">Full-validation observations during ongoing training</text>
+   </g>
+   <g id="legend_1">
+    <g id="PathCollection_5">
+     <g>
+      <use xlink:href="#mede79353a8" x="467.08125" y="258.974107" style="fill: #1967a8; stroke: #1967a8"/>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="481.48125" y="261.074107" transform="rotate(-0 481.48125 261.074107)">SFT natural</text>
+    </g>
+    <g id="PathCollection_6">
+     <g>
+      <use xlink:href="#m6e4a56896b" x="467.08125" y="270.716607" style="fill: #5da585; stroke: #5da585"/>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="481.48125" y="272.816607" transform="rotate(-0 481.48125 272.816607)">SFT balanced</text>
+    </g>
+    <g id="PathCollection_7">
+     <g>
+      <use xlink:href="#m8fad00f08a" x="467.08125" y="282.459107" style="fill: #c75a26; stroke: #c75a26"/>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="481.48125" y="284.559107" transform="rotate(-0 481.48125 284.559107)">DiffGRPO natural</text>
+    </g>
+    <g id="PathCollection_8">
+     <g>
+      <use xlink:href="#maa520a362a" x="573.51" y="258.974107" style="fill: #8d62a6; stroke: #8d62a6"/>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="587.91" y="261.074107" transform="rotate(-0 587.91 261.074107)">DiffGRPO balanced</text>
+    </g>
+    <g id="line2d_175">
+     <path d="M 565.51 270.016607 
+L 573.51 270.016607 
+L 581.51 270.016607 
+" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #67717c; stroke-width: 1.2"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="587.91" y="272.816607" transform="rotate(-0 587.91 272.816607)">Original IL Base</text>
+    </g>
+    <g id="line2d_176">
+     <path d="M 565.51 281.759107 
+L 573.51 281.759107 
+L 581.51 281.759107 
+" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #2b3343; stroke-width: 1.2"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="587.91" y="284.559107" transform="rotate(-0 587.91 284.559107)">G1 repair reference</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 47.72 414.34 
+L 673.2 414.34 
+L 673.2 307.722857 
+L 47.72 307.722857 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_9">
+     <g id="line2d_177">
+      <path d="M 76.144852 414.34 
+L 76.144852 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_178">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="76.144852" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="76.144852" y="428.938437" transform="rotate(-0 76.144852 428.938437)">0</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_179">
+      <path d="M 157.376886 414.34 
+L 157.376886 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_180">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="157.376886" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="157.376886" y="428.938437" transform="rotate(-0 157.376886 428.938437)">10</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_181">
+      <path d="M 238.60892 414.34 
+L 238.60892 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_182">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="238.60892" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="238.60892" y="428.938437" transform="rotate(-0 238.60892 428.938437)">20</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_183">
+      <path d="M 319.840954 414.34 
+L 319.840954 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_184">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="319.840954" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="319.840954" y="428.938437" transform="rotate(-0 319.840954 428.938437)">30</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_185">
+      <path d="M 401.072988 414.34 
+L 401.072988 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_186">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="401.072988" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="401.072988" y="428.938437" transform="rotate(-0 401.072988 428.938437)">40</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_187">
+      <path d="M 482.305023 414.34 
+L 482.305023 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_188">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="482.305023" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="482.305023" y="428.938437" transform="rotate(-0 482.305023 428.938437)">50</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_189">
+      <path d="M 563.537057 414.34 
+L 563.537057 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_190">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="563.537057" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="563.537057" y="428.938437" transform="rotate(-0 563.537057 428.938437)">60</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_191">
+      <path d="M 644.769091 414.34 
+L 644.769091 307.722857 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_192">
+      <g>
+       <use xlink:href="#m8af775e9c6" x="644.769091" y="414.34" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="644.769091" y="428.938437" transform="rotate(-0 644.769091 428.938437)">70</text>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="360.46" y="442.616562" transform="rotate(-0 360.46 442.616562)">Nominal epoch (85,813 valid draws)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_193">
+      <path d="M 47.72 411.378413 
+L 673.2 411.378413 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_194">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="411.378413" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="415.177631" transform="rotate(-0 40.72 415.177631)">0.00</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_195">
+      <path d="M 47.72 386.698519 
+L 673.2 386.698519 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_196">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="386.698519" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="390.497737" transform="rotate(-0 40.72 390.497737)">0.25</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_197">
+      <path d="M 47.72 362.018624 
+L 673.2 362.018624 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_198">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="362.018624" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="365.817843" transform="rotate(-0 40.72 365.817843)">0.50</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_199">
+      <path d="M 47.72 337.33873 
+L 673.2 337.33873 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_200">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="337.33873" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="341.137949" transform="rotate(-0 40.72 341.137949)">0.75</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_201">
+      <path d="M 47.72 312.658836 
+L 673.2 312.658836 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.14; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_202">
+      <g>
+       <use xlink:href="#m27fa0d330a" x="47.72" y="312.658836" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="40.72" y="316.458055" transform="rotate(-0 40.72 316.458055)">1.00</text>
+     </g>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="12.374688" y="361.031429" transform="rotate(-90 12.374688 361.031429)">LR / initial LR</text>
+    </g>
+   </g>
+   <g id="line2d_203">
+    <path d="M 76.150909 411.354671 
+L 101.308004 312.753804 
+L 102.931433 312.661285 
+L 113.483722 312.800167 
+L 124.036012 313.151558 
+L 134.588302 313.713771 
+L 145.140591 314.484107 
+L 156.504595 315.542193 
+L 167.8686 316.831462 
+L 179.232604 318.344739 
+L 190.596608 320.073603 
+L 202.772327 322.154238 
+L 214.948046 324.458004 
+L 227.935479 327.144688 
+L 241.734627 330.237225 
+L 256.345489 333.751161 
+L 271.768066 337.692425 
+L 288.814073 342.277994 
+L 309.106937 347.973662 
+L 338.328662 356.432428 
+L 378.102677 367.923665 
+L 398.395542 373.550947 
+L 415.441548 378.056212 
+L 430.864125 381.907715 
+L 445.474988 385.32248 
+L 459.274136 388.309564 
+L 472.261569 390.887321 
+L 484.437288 393.081163 
+L 496.613006 395.045037 
+L 507.977011 396.659414 
+L 519.341015 398.053537 
+L 530.705019 399.219645 
+L 542.069023 400.15125 
+L 552.621313 400.801783 
+L 563.173602 401.242511 
+L 573.725892 401.471319 
+L 579.407894 401.50632 
+L 580.219609 408.416825 
+L 603.759332 408.416825 
+L 604.571046 410.391217 
+L 628.522684 410.391217 
+L 628.522684 410.391217 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #1967a8; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_204">
+    <path d="M 76.150909 411.355412 
+L 102.119718 312.750839 
+L 103.743147 312.661134 
+L 115.107152 312.809778 
+L 126.471156 313.189659 
+L 137.83516 313.798793 
+L 149.199164 314.633999 
+L 160.563168 315.690914 
+L 171.927173 316.964018 
+L 184.102891 318.560385 
+L 196.27861 320.387709 
+L 208.454329 322.435033 
+L 221.441762 324.847483 
+L 234.429196 327.479807 
+L 248.228344 330.497462 
+L 262.839206 333.915215 
+L 279.073498 337.94591 
+L 296.931219 342.613446 
+L 318.035798 348.365211 
+L 349.692667 357.253819 
+L 387.843252 367.923756 
+L 408.947831 373.592248 
+L 426.805552 378.160566 
+L 443.039844 382.07931 
+L 457.650706 385.379606 
+L 471.449854 388.272743 
+L 484.437288 390.776692 
+L 497.424721 393.050815 
+L 509.60044 394.960259 
+L 521.776159 396.642612 
+L 533.140163 397.999001 
+L 544.504167 399.141685 
+L 555.868171 400.064694 
+L 567.232175 400.763208 
+L 578.59618 401.233579 
+L 589.960184 401.473349 
+L 595.642186 401.50632 
+L 596.4539 408.416825 
+L 619.993623 408.416825 
+L 620.805338 410.391217 
+L 644.769091 410.391217 
+L 644.769091 410.391217 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #5da585; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_205">
+    <path d="M 76.150909 411.011425 
+L 76.956566 362.202118 
+L 77.768281 313.025823 
+L 78.579995 312.808135 
+L 79.39171 313.25951 
+L 80.203424 314.009888 
+L 81.015139 315.054152 
+L 81.826854 316.385174 
+L 82.638568 317.993875 
+L 83.450283 319.869277 
+L 84.261997 321.998585 
+L 85.073712 324.367271 
+L 85.885427 326.959173 
+L 86.697141 329.756607 
+L 87.508856 332.740486 
+L 88.32057 335.890451 
+L 89.132285 339.18501 
+L 89.943999 342.601683 
+L 90.755714 346.11716 
+L 91.567429 349.707455 
+L 92.379143 353.34807 
+L 93.190858 357.014166 
+L 94.002572 360.680729 
+L 94.814287 364.322743 
+L 95.626002 367.915357 
+L 96.437716 371.434061 
+L 97.249431 374.854844 
+L 98.061145 378.154369 
+L 98.87286 381.310122 
+L 99.684574 384.300571 
+L 100.496289 387.105313 
+L 101.308004 389.705211 
+L 102.119718 392.082526 
+L 102.931433 394.221037 
+L 103.743147 396.106155 
+L 104.554862 397.725015 
+L 105.366577 399.066574 
+L 106.178291 400.121678 
+L 106.990006 400.883127 
+L 107.80172 401.345726 
+L 108.613435 401.50632 
+L 109.425149 408.416825 
+L 110.236864 408.416825 
+L 111.048579 408.416825 
+L 111.860293 408.416825 
+L 112.672008 408.416825 
+L 113.483722 408.416825 
+L 114.295437 408.416825 
+L 115.107152 408.416825 
+L 115.918866 408.416825 
+L 116.730581 408.416825 
+L 117.542295 408.416825 
+L 118.35401 408.416825 
+L 119.165725 408.416825 
+L 119.977439 408.416825 
+L 120.692233 408.416825 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #c75a26; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_206">
+    <path d="M 76.150909 411.011425 
+L 76.956566 362.202118 
+L 77.768281 313.025823 
+L 78.579995 312.808135 
+L 79.39171 313.25951 
+L 80.203424 314.009888 
+L 81.015139 315.054152 
+L 81.826854 316.385174 
+L 82.638568 317.993875 
+L 83.450283 319.869277 
+L 84.261997 321.998585 
+L 85.073712 324.367271 
+L 85.885427 326.959173 
+L 86.697141 329.756607 
+L 87.508856 332.740486 
+L 88.32057 335.890451 
+L 89.132285 339.18501 
+L 89.943999 342.601683 
+L 90.755714 346.11716 
+L 91.567429 349.707455 
+L 92.379143 353.34807 
+L 93.190858 357.014166 
+L 94.002572 360.680729 
+L 94.814287 364.322743 
+L 95.626002 367.915357 
+L 96.437716 371.434061 
+L 97.249431 374.854844 
+L 98.061145 378.154369 
+L 98.87286 381.310122 
+L 99.684574 384.300571 
+L 100.496289 387.105313 
+L 101.308004 389.705211 
+L 102.119718 392.082526 
+L 102.931433 394.221037 
+L 103.743147 396.106155 
+L 104.554862 397.725015 
+L 105.366577 399.066574 
+L 106.178291 400.121678 
+L 106.990006 400.883127 
+L 107.80172 401.345726 
+L 108.613435 401.50632 
+L 109.425149 408.416825 
+L 110.236864 408.416825 
+L 111.048579 408.416825 
+L 111.860293 408.416825 
+L 112.672008 408.416825 
+L 113.483722 408.416825 
+L 114.295437 408.416825 
+L 115.107152 408.416825 
+L 115.918866 408.416825 
+L 116.730581 408.416825 
+L 117.542295 408.416825 
+L 118.35401 408.416825 
+L 118.808328 408.416825 
+" clip-path="url(#p58c38b397b)" style="fill: none; stroke: #8d62a6; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 47.72 414.34 
+L 47.72 307.722857 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 47.72 414.34 
+L 673.2 414.34 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #525c68" x="85.5" y="463.32" transform="rotate(-0 85.5 463.32)">One training seed per route. Missing validation points are pending, not zero. No TEST data.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc7029277ca">
+   <rect x="47.72" y="26.88" width="625.48" height="266.542857"/>
+  </clipPath>
+  <clipPath id="p58c38b397b">
+   <rect x="47.72" y="307.722857" width="625.48" height="106.617143"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p>训练和异步验证仍在推进。尚缺的点保留为空，不补零；曲线不是最终选模结果，也不能据此认定充分收敛。这里只显示一个训练种子，不画成多种子稳定性。</p><details><summary>已完成完整TUNE点的数值</summary><table><tr><th>路线</th><th>名义轮次</th><th>完整TUNE</th><th>权重SHA前缀</th></tr><tr><td>B22-GRPO-BAL</td><td>0.251</td><td>91.4954</td><td>ff09994b1051</td></tr><tr><td>B22-GRPO-BAL</td><td>0.501</td><td>90.9664</td><td>d533138b36b9</td></tr><tr><td>B22-GRPO-BAL</td><td>1.000</td><td>90.9046</td><td>a62c88da8d92</td></tr><tr><td>B22-GRPO-BAL</td><td>2.000</td><td>89.4648</td><td>555874813198</td></tr><tr><td>B22-GRPO-BAL</td><td>3.000</td><td>88.4032</td><td>9113f3502643</td></tr><tr><td>B22-GRPO-BAL</td><td>4.000</td><td>88.2658</td><td>bdf2922ea116</td></tr><tr><td>B22-GRPO-BAL</td><td>5.000</td><td>88.0492</td><td>89e49e3c53c9</td></tr><tr><td>B22-GRPO-NAT</td><td>0.251</td><td>91.9916</td><td>fe36458af276</td></tr><tr><td>B22-GRPO-NAT</td><td>0.501</td><td>91.3862</td><td>baeeedd47494</td></tr><tr><td>B22-GRPO-NAT</td><td>1.000</td><td>90.0989</td><td>1c5a8e92125c</td></tr><tr><td>B22-GRPO-NAT</td><td>2.000</td><td>89.6054</td><td>a9ecdc196d09</td></tr><tr><td>B22-GRPO-NAT</td><td>3.000</td><td>89.3421</td><td>635d813593f7</td></tr><tr><td>B22-GRPO-NAT</td><td>4.000</td><td>89.2617</td><td>a5c7507814cd</td></tr><tr><td>B22-GRPO-NAT</td><td>5.000</td><td>89.2215</td><td>5f06030b0c13</td></tr><tr><td>B22-SFT-BAL</td><td>1.000</td><td>90.8503</td><td>0133a1d93041</td></tr><tr><td>B22-SFT-BAL</td><td>2.000</td><td>90.9418</td><td>c244e5c1c356</td></tr><tr><td>B22-SFT-BAL</td><td>3.000</td><td>91.0002</td><td>4e63ef1ee5d5</td></tr><tr><td>B22-SFT-BAL</td><td>4.000</td><td>91.1132</td><td>4744ba2f32fc</td></tr><tr><td>B22-SFT-BAL</td><td>5.000</td><td>91.5444</td><td>7c69ce7ca71a</td></tr><tr><td>B22-SFT-BAL</td><td>6.000</td><td>91.3938</td><td>9cf6bb13def4</td></tr><tr><td>B22-SFT-BAL</td><td>7.000</td><td>91.1117</td><td>5b1d7be4089b</td></tr><tr><td>B22-SFT-BAL</td><td>8.000</td><td>91.2185</td><td>b7cb20251d76</td></tr><tr><td>B22-SFT-BAL</td><td>9.000</td><td>91.3719</td><td>99ff62d0ebe9</td></tr><tr><td>B22-SFT-BAL</td><td>10.000</td><td>91.2970</td><td>6b38739604e1</td></tr><tr><td>B22-SFT-BAL</td><td>11.000</td><td>91.2700</td><td>fe7969c3e2fc</td></tr><tr><td>B22-SFT-BAL</td><td>12.000</td><td>91.7486</td><td>6d73fce01aa5</td></tr><tr><td>B22-SFT-BAL</td><td>13.000</td><td>91.1708</td><td>472847b00e0e</td></tr><tr><td>B22-SFT-BAL</td><td>14.000</td><td>91.3253</td><td>16da6cb6c502</td></tr><tr><td>B22-SFT-BAL</td><td>15.000</td><td>91.3124</td><td>7711d77245b4</td></tr><tr><td>B22-SFT-BAL</td><td>16.000</td><td>91.1048</td><td>17707fb57875</td></tr><tr><td>B22-SFT-BAL</td><td>17.000</td><td>91.3923</td><td>c08d6c3a4219</td></tr><tr><td>B22-SFT-BAL</td><td>18.000</td><td>91.2750</td><td>694383f0fbd5</td></tr><tr><td>B22-SFT-BAL</td><td>19.000</td><td>91.4822</td><td>e67b9373a70c</td></tr><tr><td>B22-SFT-BAL</td><td>20.000</td><td>91.5141</td><td>3452b98dbba5</td></tr><tr><td>B22-SFT-BAL</td><td>21.000</td><td>91.4622</td><td>4d9282c173e2</td></tr><tr><td>B22-SFT-BAL</td><td>22.000</td><td>91.5353</td><td>d964c0963343</td></tr><tr><td>B22-SFT-BAL</td><td>23.000</td><td>91.6158</td><td>4a283f222de1</td></tr><tr><td>B22-SFT-BAL</td><td>24.000</td><td>91.3856</td><td>d2a2dfadc8a6</td></tr><tr><td>B22-SFT-BAL</td><td>25.000</td><td>91.4661</td><td>f841944a5cc1</td></tr><tr><td>B22-SFT-BAL</td><td>26.000</td><td>91.7143</td><td>6092ad0c3c50</td></tr><tr><td>B22-SFT-BAL</td><td>27.000</td><td>91.3084</td><td>c134d49a3dda</td></tr><tr><td>B22-SFT-BAL</td><td>28.000</td><td>91.3545</td><td>e9e43e8c6b9a</td></tr><tr><td>B22-SFT-BAL</td><td>29.000</td><td>91.5175</td><td>a41e2a4d1d86</td></tr><tr><td>B22-SFT-BAL</td><td>30.000</td><td>91.4795</td><td>6ece53c47fc6</td></tr><tr><td>B22-SFT-BAL</td><td>31.000</td><td>91.5094</td><td>918b963ac20a</td></tr><tr><td>B22-SFT-BAL</td><td>32.000</td><td>91.6141</td><td>9d043aec4fde</td></tr><tr><td>B22-SFT-BAL</td><td>33.000</td><td>91.6701</td><td>7f1fa61678b0</td></tr><tr><td>B22-SFT-BAL</td><td>34.000</td><td>91.6413</td><td>7bfe90089803</td></tr><tr><td>B22-SFT-BAL</td><td>35.000</td><td>91.5076</td><td>f58d535d24bf</td></tr><tr><td>B22-SFT-BAL</td><td>36.000</td><td>91.5625</td><td>0922e1073e26</td></tr><tr><td>B22-SFT-BAL</td><td>37.000</td><td>91.5598</td><td>a7561f81526a</td></tr><tr><td>B22-SFT-BAL</td><td>38.000</td><td>91.3379</td><td>909874f7f2e4</td></tr><tr><td>B22-SFT-BAL</td><td>39.000</td><td>91.4702</td><td>d020da546f45</td></tr><tr><td>B22-SFT-BAL</td><td>40.000</td><td>91.5767</td><td>756ccbaaea4f</td></tr><tr><td>B22-SFT-BAL</td><td>41.000</td><td>91.6537</td><td>2592c4d2c807</td></tr><tr><td>B22-SFT-BAL</td><td>42.000</td><td>91.4961</td><td>f7e424acf2ae</td></tr><tr><td>B22-SFT-BAL</td><td>43.000</td><td>91.5176</td><td>5804d39a4549</td></tr><tr><td>B22-SFT-BAL</td><td>44.000</td><td>91.6850</td><td>2e1ea48d7b7b</td></tr><tr><td>B22-SFT-BAL</td><td>45.000</td><td>91.5833</td><td>e0428d77decc</td></tr><tr><td>B22-SFT-BAL</td><td>46.000</td><td>91.5773</td><td>5e97e2ec54c9</td></tr><tr><td>B22-SFT-BAL</td><td>47.000</td><td>91.3172</td><td>96aced4683ea</td></tr><tr><td>B22-SFT-BAL</td><td>48.000</td><td>91.5907</td><td>740f70a2dddd</td></tr><tr><td>B22-SFT-BAL</td><td>49.000</td><td>91.6563</td><td>69e1d22af5e7</td></tr><tr><td>B22-SFT-BAL</td><td>50.000</td><td>91.4362</td><td>0bdaf2b45f25</td></tr><tr><td>B22-SFT-BAL</td><td>51.000</td><td>91.6430</td><td>3202bebc38c3</td></tr><tr><td>B22-SFT-BAL</td><td>52.000</td><td>91.6248</td><td>603ff80b8b90</td></tr><tr><td>B22-SFT-BAL</td><td>53.000</td><td>91.5405</td><td>c22c88a0a40c</td></tr><tr><td>B22-SFT-BAL</td><td>54.000</td><td>91.6414</td><td>3969bb59b2cb</td></tr><tr><td>B22-SFT-BAL</td><td>55.000</td><td>91.6837</td><td>f2064aef8024</td></tr><tr><td>B22-SFT-BAL</td><td>56.000</td><td>91.6121</td><td>c1e9336b043d</td></tr><tr><td>B22-SFT-BAL</td><td>57.000</td><td>91.7323</td><td>9d8fead6e2ca</td></tr><tr><td>B22-SFT-BAL</td><td>58.000</td><td>91.6654</td><td>821b7d867802</td></tr><tr><td>B22-SFT-BAL</td><td>59.000</td><td>91.6243</td><td>0448f18b7927</td></tr><tr><td>B22-SFT-BAL</td><td>60.000</td><td>91.5704</td><td>6c64276b611d</td></tr><tr><td>B22-SFT-BAL</td><td>61.000</td><td>91.6137</td><td>d6025fd43f16</td></tr><tr><td>B22-SFT-BAL</td><td>62.000</td><td>91.6303</td><td>fbfb20661ebe</td></tr><tr><td>B22-SFT-BAL</td><td>63.000</td><td>91.6779</td><td>844b09c46481</td></tr><tr><td>B22-SFT-BAL</td><td>64.000</td><td>91.7029</td><td>79948c56127c</td></tr><tr><td>B22-SFT-BAL</td><td>65.000</td><td>91.6365</td><td>364caeaf4150</td></tr><tr><td>B22-SFT-BAL</td><td>66.000</td><td>91.5805</td><td>9d83b55fafff</td></tr><tr><td>B22-SFT-BAL</td><td>67.000</td><td>91.7083</td><td>100128754385</td></tr><tr><td>B22-SFT-BAL</td><td>68.000</td><td>91.6832</td><td>4f76dd15a33d</td></tr><tr><td>B22-SFT-BAL</td><td>69.000</td><td>91.6711</td><td>30ea4ef3449d</td></tr><tr><td>B22-SFT-BAL</td><td>70.000</td><td>91.6238</td><td>e082ace4b894</td></tr><tr><td>B22-SFT-NAT</td><td>1.000</td><td>90.7191</td><td>dbb3aa8d8112</td></tr><tr><td>B22-SFT-NAT</td><td>2.000</td><td>90.7662</td><td>813791845996</td></tr><tr><td>B22-SFT-NAT</td><td>3.000</td><td>90.6052</td><td>697cb6f1e27e</td></tr><tr><td>B22-SFT-NAT</td><td>4.000</td><td>90.6855</td><td>2de1f0c19280</td></tr><tr><td>B22-SFT-NAT</td><td>5.000</td><td>90.6792</td><td>1213f524a248</td></tr><tr><td>B22-SFT-NAT</td><td>6.000</td><td>90.4629</td><td>714496e57538</td></tr><tr><td>B22-SFT-NAT</td><td>7.000</td><td>90.5615</td><td>70cf20fa4a85</td></tr><tr><td>B22-SFT-NAT</td><td>8.000</td><td>90.8530</td><td>0ebb975b505a</td></tr><tr><td>B22-SFT-NAT</td><td>9.000</td><td>90.5796</td><td>7dcfc825bde6</td></tr><tr><td>B22-SFT-NAT</td><td>10.000</td><td>90.7789</td><td>4fae727720a2</td></tr><tr><td>B22-SFT-NAT</td><td>11.000</td><td>90.5831</td><td>809def64b6dd</td></tr><tr><td>B22-SFT-NAT</td><td>12.000</td><td>90.6842</td><td>5d0bdaf5d783</td></tr><tr><td>B22-SFT-NAT</td><td>13.000</td><td>90.8397</td><td>327ef5a0b1ee</td></tr><tr><td>B22-SFT-NAT</td><td>14.000</td><td>90.7239</td><td>dea9494445e2</td></tr><tr><td>B22-SFT-NAT</td><td>15.000</td><td>90.7294</td><td>8fd7c2022cfd</td></tr><tr><td>B22-SFT-NAT</td><td>16.000</td><td>90.9306</td><td>9df3676d4bf3</td></tr><tr><td>B22-SFT-NAT</td><td>17.000</td><td>90.7992</td><td>24599c794aaf</td></tr><tr><td>B22-SFT-NAT</td><td>18.000</td><td>90.6453</td><td>8af7eb1ff6ed</td></tr><tr><td>B22-SFT-NAT</td><td>19.000</td><td>90.8521</td><td>3073ee6df53d</td></tr><tr><td>B22-SFT-NAT</td><td>20.000</td><td>90.7421</td><td>e4a937dd5012</td></tr><tr><td>B22-SFT-NAT</td><td>21.000</td><td>90.8215</td><td>e21d81cdc512</td></tr><tr><td>B22-SFT-NAT</td><td>22.000</td><td>90.7610</td><td>b6cabd65e708</td></tr><tr><td>B22-SFT-NAT</td><td>23.000</td><td>90.8196</td><td>d6e9a2b660c0</td></tr><tr><td>B22-SFT-NAT</td><td>24.000</td><td>90.6764</td><td>cffaa1dd77e6</td></tr><tr><td>B22-SFT-NAT</td><td>25.000</td><td>90.7427</td><td>5523e665a886</td></tr><tr><td>B22-SFT-NAT</td><td>26.000</td><td>90.6635</td><td>2b03c98d6e91</td></tr><tr><td>B22-SFT-NAT</td><td>27.000</td><td>90.8342</td><td>91d432f07d7a</td></tr><tr><td>B22-SFT-NAT</td><td>28.000</td><td>90.7227</td><td>15e318c52c95</td></tr><tr><td>B22-SFT-NAT</td><td>29.000</td><td>90.9637</td><td>3b938f85940f</td></tr><tr><td>B22-SFT-NAT</td><td>30.000</td><td>90.5303</td><td>41ebf9ab1cf4</td></tr><tr><td>B22-SFT-NAT</td><td>31.000</td><td>90.9463</td><td>5b0f03dd964d</td></tr><tr><td>B22-SFT-NAT</td><td>32.000</td><td>90.8007</td><td>bfdb5cc2aef8</td></tr><tr><td>B22-SFT-NAT</td><td>33.000</td><td>90.8328</td><td>896f5b783907</td></tr><tr><td>B22-SFT-NAT</td><td>34.000</td><td>90.7580</td><td>e03e4f099aac</td></tr><tr><td>B22-SFT-NAT</td><td>35.000</td><td>90.9055</td><td>dbb1fd89a34f</td></tr><tr><td>B22-SFT-NAT</td><td>36.000</td><td>90.9271</td><td>ea47a7b4aeb7</td></tr><tr><td>B22-SFT-NAT</td><td>37.000</td><td>90.8316</td><td>df4dedf849d6</td></tr><tr><td>B22-SFT-NAT</td><td>38.000</td><td>90.9983</td><td>937251ed288a</td></tr><tr><td>B22-SFT-NAT</td><td>39.000</td><td>90.8657</td><td>ead6a94c413b</td></tr><tr><td>B22-SFT-NAT</td><td>40.000</td><td>90.7186</td><td>685ed5822678</td></tr><tr><td>B22-SFT-NAT</td><td>41.000</td><td>90.7846</td><td>3a8408d4b6eb</td></tr><tr><td>B22-SFT-NAT</td><td>42.000</td><td>90.9265</td><td>a24b40463877</td></tr><tr><td>B22-SFT-NAT</td><td>43.000</td><td>90.8914</td><td>bd3b8cb5a1b8</td></tr><tr><td>B22-SFT-NAT</td><td>44.000</td><td>90.8275</td><td>46096e1f6211</td></tr><tr><td>B22-SFT-NAT</td><td>45.000</td><td>90.8565</td><td>601b50ce5501</td></tr><tr><td>B22-SFT-NAT</td><td>46.000</td><td>91.0086</td><td>b9404be5ca23</td></tr><tr><td>B22-SFT-NAT</td><td>47.000</td><td>90.8373</td><td>046c06ce6db1</td></tr><tr><td>B22-SFT-NAT</td><td>48.000</td><td>90.9405</td><td>801eff249b5a</td></tr><tr><td>B22-SFT-NAT</td><td>49.000</td><td>90.8443</td><td>16a05a3dea76</td></tr><tr><td>B22-SFT-NAT</td><td>50.000</td><td>90.9165</td><td>a4076c1b8402</td></tr><tr><td>B22-SFT-NAT</td><td>51.000</td><td>90.9691</td><td>876a39c74cb8</td></tr><tr><td>B22-SFT-NAT</td><td>52.000</td><td>90.9191</td><td>48ca8bc2a533</td></tr><tr><td>B22-SFT-NAT</td><td>53.000</td><td>90.8888</td><td>99c7b0a2ab26</td></tr><tr><td>B22-SFT-NAT</td><td>54.000</td><td>90.9505</td><td>e07767039ddd</td></tr><tr><td>B22-SFT-NAT</td><td>55.000</td><td>90.9197</td><td>6bd481fc3251</td></tr><tr><td>B22-SFT-NAT</td><td>56.000</td><td>90.9227</td><td>c2cfe033ad60</td></tr><tr><td>B22-SFT-NAT</td><td>57.000</td><td>90.8968</td><td>9be83207cdc6</td></tr><tr><td>B22-SFT-NAT</td><td>58.000</td><td>90.9259</td><td>d95d521b4b74</td></tr><tr><td>B22-SFT-NAT</td><td>59.000</td><td>90.8016</td><td>4515fb3c3163</td></tr><tr><td>B22-SFT-NAT</td><td>60.000</td><td>90.9228</td><td>a18c90187cef</td></tr><tr><td>B22-SFT-NAT</td><td>61.000</td><td>90.8211</td><td>ca4d37e6852e</td></tr><tr><td>B22-SFT-NAT</td><td>62.000</td><td>90.9525</td><td>78eb714a0ca7</td></tr><tr><td>B22-SFT-NAT</td><td>63.000</td><td>90.9270</td><td>088dc7692c33</td></tr><tr><td>B22-SFT-NAT</td><td>64.000</td><td>90.9313</td><td>7781691d1918</td></tr><tr><td>B22-SFT-NAT</td><td>65.000</td><td>90.8958</td><td>4cb2dbfff2cf</td></tr><tr><td>B22-SFT-NAT</td><td>66.000</td><td>90.9117</td><td>0134879ff8a7</td></tr><tr><td>B22-SFT-NAT</td><td>67.000</td><td>90.9218</td><td>58f1f4288fdd</td></tr><tr><td>B22-SFT-NAT</td><td>68.000</td><td>90.9286</td><td>0bbe4d33d42c</td></tr></table></details></section><section id="formal-signal"><h2>正式RL：奖励差异是否真正传入策略分支</h2><p>下表来自正式课程，不是学习率短训。每组奖励对应同一个训练场景的8条rollout，按有效训练曝光汇总；SD使用原生训练奖励尺度，不是ePDMS百分制。当前只到记录的检查点，不把这些前缀当完整训练结论。</p><table><tr><th>路线</th><th>截至名义轮</th><th>有效奖励组</th><th>组内SD均值</th><th>零方差组比例</th><th>策略logprob反传非零组比例</th></tr><tr><td>B22-GRPO-NAT</td><td>1.00</td><td>85,813</td><td>0.1925</td><td>5.14%</td><td>94.86%</td></tr><tr><td>B22-GRPO-BAL</td><td>1.00</td><td>85,813</td><td>0.2327</td><td>4.91%</td><td>95.09%</td></tr></table><p>非零logprob反传说明奖励差异传到了策略分支的上游导数，不能直接等同于净参数梯度必然非零，也不保证驾驶质量提升。零方差组仍可能由参考约束产生非零总梯度，独立参数梯度探针及真实TUNE必须分别看。BAL这里按自身训练曝光统计，不能当成自然场景人口比例。</p><details><summary>B22-GRPO-NAT：按训练轮次展开</summary><table><tr><th>名义轮</th><th>截至更新</th><th>奖励组</th><th>组内SD均值</th><th>零方差</th><th>策略logprob反传非零</th></tr><tr><td>1</td><td>1341</td><td>85813</td><td>0.1925</td><td>5.14%</td><td>94.86%</td></tr></table><p class="small muted">来源：<code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/analysis/rl_signal/formal_snapshots/20261115T202501_553750Z/B22-GRPO-NAT/COMPLETE.json</code>。截止点来自已原子发布的正常检查点；仍在增长的trace以已消费字节前缀SHA记录，而非把不稳定整文件SHA当静态证据。此处不读TUNE／TEST，也不控制训练。</p></details><details><summary>B22-GRPO-BAL：按训练轮次展开</summary><table><tr><th>名义轮</th><th>截至更新</th><th>奖励组</th><th>组内SD均值</th><th>零方差</th><th>策略logprob反传非零</th></tr><tr><td>1</td><td>1341</td><td>85813</td><td>0.2327</td><td>4.91%</td><td>95.09%</td></tr></table><p class="small muted">来源：<code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/analysis/rl_signal/formal_snapshots/20261115T202608_141203Z/B22-GRPO-BAL/COMPLETE.json</code>。截止点来自已原子发布的正常检查点；仍在增长的trace以已消费字节前缀SHA记录，而非把不稳定整文件SHA当静态证据。此处不读TUNE／TEST，也不控制训练。</p></details></section><section id="EC"><h2>RL奖励：当前策略邻帧，学习信号与参考约束分开</h2><p>每次更新前，用当前策略快照生成候选与所需邻帧锚，八候选共享这些锚。替换当前轨迹时，同时计算自身分项、前邻帧到当前的EC，以及当前变化对后邻帧得分的影响；缺失项沿官方规则移除相应权重。</p><p>同一更新内按token去重锚，跨更新不复用。CPU共享锚已通过真实16卡的奖励、损失及参数梯度逐值一致，连续32步更新已验收通过，正式GRPO从原始IL开始并采用该等价后端；已经启动的LR短训保持原版本。这个局部替换边际仍是训练代理，正式评价则由每个检查点自行生成全表轨迹并重算相邻EC。</p><table class="methods"><tr><th>需要记录</th><th>作用</th></tr><tr><td>组内奖励SD、零方差组比例</td><td>是否真的存在候选优劣差异</td></tr><tr><td>非零优势比例、实际策略logprob反传比例</td><td>有奖励差异是否真的传到了策略分支</td></tr><tr><td>策略／参考损失及独立梯度探针</td><td>避免只看到参考约束在更新，就误判RL有效学习</td></tr></table><p>两组首个学习率候选的完整过程统计如下。非零logprob反传表明该组有策略分支信号，不保证净参数梯度或真实驾驶成绩改善。</p><table><tr><th>路线</th><th>有效奖励组</th><th>组内SD均值</th><th>零方差比例</th><th>非零策略logprob反传</th></tr><tr><td>B22-GRPO-NAT</td><td>43008</td><td>0.1960</td><td>4.83%</td><td>95.17%</td></tr><tr><td>B22-GRPO-BAL</td><td>43008</td><td>0.2353</td><td>5.24%</td><td>94.76%</td></tr></table><p class="small muted">DSW零方差检查已验证：同组奖励相同时策略梯度为零，参考梯度仍可非零。logprob梯度不等同于净参数梯度，两者在报告中分别命名。</p></section>
+<details><summary>独立参数梯度检查：不是只看总梯度</summary><p>原始IL上16卡各取一个训练场景，分别计算策略与参考分支的参数梯度，不做优化器更新，也不作为DDP平均后的梯度统计。策略分支在15/16场景非零，参考分支在16/16场景非零；零方差场景策略梯度为零、参考梯度仍可非零。</p><p>策略梯度范数均值0.5214；参考原始范数均值4.5168，乘实际参考系数0.1后为0.4517。这是分支功能核查，不能当作完整训练的有效更新比例或性能结论。</p></details><section id="accepted-costs"><h2>计算花在哪里：已验收2／4条后训练路线</h2><p>构建费用包含本组必要原图条件、仅BAL需要的困难挖掘、正式训练及全部规定TUNE。预算列采用实际首个越界点，充分课程列包含为了完成选模而训练和评价的全课程；两个口径共享同一物理前缀，不能相加。PFLOPs为10¹⁵次神经浮点运算，包含声明的标量估计，不是PFLOP/s或硬件指令计量。</p><div class="table"><table><tr><th>方法</th><th>预算口径GPU-h</th><th>充分构建GPU-h</th><th>充分构建PFLOPs</th><th>LR搜索GPU-h</th><th>队列工程GPU-h</th><th>终评GPU-h</th><th>已记录总计GPU-h</th></tr><tr><td>G1表征修复</td><td>199.9401</td><td>199.9401</td><td>2462.9392</td><td>未计历史探索</td><td>开发工程另列</td><td>3.0929</td><td>203.0330</td></tr><tr><td>B22-SFT-NAT</td><td>202.8379</td><td>208.9302</td><td>2157.3150</td><td>15.2168</td><td>0.5114</td><td>5.2293</td><td>229.8877</td></tr><tr><td>B22-SFT-BAL</td><td>201.0287</td><td>215.6196</td><td>2180.2224</td><td>15.2894</td><td>0.4781</td><td>5.4966</td><td>236.8838</td></tr><tr><td>B22-GRPO-NAT</td><td colspan="7">完整课程及费用尚未独立验收；在途成本不视为零</td></tr><tr><td>B22-GRPO-BAL</td><td colspan="7">完整课程及费用尚未独立验收；在途成本不视为零</td></tr></table></div><p class="small muted">总计范围：G1为既定配置本次复建＋终评，历史探索和公共预训练成本未知，不能把它们视为零；B22为本批拥有的完整已结束队列任务，含本批LR搜索／工程／终评。跨路线共享与DSW工程单列、无法完整拆分者明确保留限制，不将这列解读成包含所有历史研发的统一总成本。公平预算比较优先读取前两列及其实际超额。</p><details><summary>完整正式训练成本与规模（缓存条件训练，每卡一进程）</summary><div class="table"><table><tr><th>路线</th><th>设备</th><th>训练墙钟h</th><th>训练GPU-h</th><th>训练PFLOPs</th><th>Torch峰值alloc／reserved GiB</th><th>可训练／驻留 M</th><th>CPU body h下界</th></tr><tr><td>B22-SFT-NAT</td><td>PPU-ZW810E ×16</td><td>8.6090</td><td>137.7446</td><td>166.8539</td><td>0.863／0.951</td><td>33.7390／34.3292</td><td>141.306</td></tr><tr><td>B22-SFT-BAL</td><td>PPU-ZW810E ×16</td><td>8.8667</td><td>141.8672</td><td>171.7611</td><td>0.863／0.951</td><td>33.7390／34.3292</td><td>145.516</td></tr></table><table><tr><th>路线</th><th>更新k</th><th>名义epoch</th><th>TRAIN池</th><th>有效曝光</th><th>填充曝光</th><th>有效场景/s</th><th>分配墙钟s/更新</th></tr><tr><td>B22-SFT-NAT</td><td>91.188</td><td>68.00</td><td>85,813</td><td>5,835,284</td><td>748</td><td>188.28</td><td>0.3399</td></tr><tr><td>B22-SFT-BAL</td><td>93.870</td><td>70.00</td><td>85,813</td><td>6,006,910</td><td>770</td><td>188.19</td><td>0.3400</td></tr></table></div><p>墙钟为实际训练段耗时之和，含加载与保存，不把并发验证时间相加冒充训练关键路径。吞吐按完整训练段计，不是纯GPU内核速度。每个名义epoch为85,813个有效抽样，BAL会重复困难样本；尾批无效样本排除梯度和有效曝光，但其实际执行计算已收费。数据覆盖及精确抽样另有全rank审计。</p><p>驻留参数指本次缓存动作头训练，包含原生冻结投影、RL固定参考等实际驻留参数；不等于部署时含视觉／语言骨干的整个VLA规模。表中Torch显存是每卡一个训练进程的allocated／reserved，未混入原图冷缓存的双进程或推理四进程。多进程推理的每worker峰值不是整卡同时峰值；未测驱动上下文与并发整卡峰值不虚填。</p><p>CPU实耗采用已记录父进程与模拟worker计时的下界；导入、未留receipt的失败与编排等未完全覆盖，不把CPU预留核时当实耗。GPU-h按真实设备分配时间，不按利用率打折；公开填充与保留空闲均不是科研GPU-h。</p></details><details><summary>选中权重的前缀费用：为何不能当作找到它的全部成本</summary><table><tr><th>路线</th><th>角色</th><th>选中epoch</th><th>权重训练前缀GPU-h</th><th>权重训练前缀PFLOPs</th><th>该点构建含TUNE前缀GPU-h</th></tr><tr><td>B22-SFT-NAT</td><td>预算代表</td><td>46.00</td><td>92.5116</td><td>112.8668</td><td>144.2714</td></tr><tr><td>B22-SFT-NAT</td><td>充分代表</td><td>46.00</td><td>92.5116</td><td>112.8668</td><td>144.2714</td></tr><tr><td>B22-SFT-BAL</td><td>预算代表</td><td>12.00</td><td>23.9363</td><td>29.4326</td><td>46.5216</td></tr><tr><td>B22-SFT-BAL</td><td>充分代表</td><td>12.00</td><td>23.9363</td><td>29.4326</td><td>46.5216</td></tr></table><p>前缀只说明这个权重生成到此时的计算。为判断它优于后续检查点，仍完成了主表所列预算前缀或充分课程；不能只报早期权重的便宜训练时间。CPU未逐检查点记录，未按比例伪摊。</p></details></section><section id="cost"><h2>成本分账：不能只报参数更新</h2><table class="methods"><tr><th>账目</th><th>计入哪里</th></tr><tr><td>本组原图条件、仅BAL的困难挖掘</td><td>必要构建；NAT不分摊BAL成本</td></tr><tr><td>正式训练、rollout、参考与当前邻帧锚、全部规定TUNE</td><td>约199.94 GPU-h预算口径</td></tr><tr><td>三学习率短训与全部面板评价</td><td>搜索另报，并加入含搜索的真实总成本</td></tr><tr><td>独立诊断、工程门和失败恢复</td><td>单列，不能藏成免费准备</td></tr><tr><td>冻结代表的TRAIN／TEST</td><td>终评另列，再给全流程总和</td></tr></table><p>GPU-h按任务真实开始／结束时间乘设备数，包含加载、保存和同步等待；不按利用率折扣，不计公开填充。FLOPs采用1 MAC＝2 FLOPs，真实短程计算图配合生产调用数扩展，矩阵项、标量估计、RNG／通信排除项分别声明。</p><details><summary>完整记录维度及限制</summary><p>记录GPU型号／数量、训练墙钟、GPU-h、PFLOPs、单卡峰值allocated／reserved显存、可训练／驻留参数、更新、epoch、场景池／有效曝光／填充曝光、吞吐、秒／更新、CPU实耗与磁盘缓存。CPU预留核时不是实耗；导入等尚未覆盖开销明确标为下界。并行区间单列，分段耗时不简单相加冒充关键路径。</p><p>选中权重的训练前缀与为选出它完成的全部课程都报告；不能把某个早期好权重的便宜前缀写成寻找该权重的全部成本。</p></details></section>
+<section id="engineering"><h2>工程验收进展</h2><p>实际16卡保存、重启并继续更新的滚动恢复门通过。未来正式RL每64更新保存两个临时槽，仅用于恢复，不增加选模点。CPU官方评分在8／13进程下逐例相同；真实节点评分82.93→57.00秒（1022场景×五噪声），仅对尚未开始任务使用13进程，按14CPU与160CPU训练共存。CPU评分优先级调整避免GPU任务的CPU预留使其长期等待，公共设施保持不变。</p><table class="methods"><tr><th>检查</th><th>已核实证据</th></tr><tr><td>公开IL／原图冷启动</td><td>DSW与四组真实16卡门通过，NAT不生成Base挖掘数组</td></tr><tr><td>真实SFT／GRPO更新与恢复</td><td>单卡实际更新通过，接口与参考保持冻结，RNG、scaler、采样和LR连续；完整训练存在设备舍入差，已与同种子不间断重复分开核查；四条路线真实16卡原生更新门均通过；学习率短训按各自依赖推进，不等于四条正式课程均已完成</td></tr><tr><td>局部EC对官方全表</td><td>前后邻帧替换最大分差约2.84×10−14</td></tr><tr><td>真实图计算量</td><td>场景前反向、锚、梯度处理、优化器分别计数，已观察算子无未覆盖项</td></tr><tr><td>实际G5的2／3／4进程</td><td>128场景×五噪声逐值一致；4进程20.0956轨迹/秒最高，仅为DSW缓存动作头小面板</td></tr></table><details><summary>工程记录不等于算法结果</summary><p>早期探针曾遇到计数模式与编译器不兼容，以及合法的算子参数inf无法直接序列化；旧日志保留，新版本修正。它们不是训练loss非有限的证据。</p><p>CPU返回NAVSIM原生对象曾遇到父进程未初始化；随后BAL训练入口遗漏同步新名单路径，在任何参数更新前退出。两处均保留失败／实际费用，用新版本和新ID恢复，修正后四条真实16卡更新门均通过。这些不是算法训练负结果。</p><p>全量冷缓存首次内容检查晚于原定5—10分钟窗口，实际检查时间与延迟标记已保留，不回填虚假早检时间。此前四组真实16卡门均已通过；持续控制器现负责后续首次内容检查和状态告警。</p></details></section>
+<section id="evidence"><h2>复查入口</h2><p>提交代码冻结，修正使用新版本和新任务ID。以下路径均位于本批任务目录；动态进度、队列退出与科学验收分别记录。</p><table class="sources"><tr><th>内容</th><th>文件</th></tr><tr><td>PLAN与全部协议</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/PLAN.md</code></td></tr><tr><td>公开模型身份</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/manifests/ORIGINAL_MODELS_V1.json</code></td></tr><tr><td>固定LR面板</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/manifests/LR_TUNE_PANEL_V1.json</code></td></tr><tr><td>原始时间邻接</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/manifests/NEIGHBORS_V1.json</code></td></tr><tr><td>四组独立冷启动任务图</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/resources/INITIAL_TASK_GRAPH_V1.json</code></td></tr><tr><td>训练与搜索任务图</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/resources/TRAINING_TASK_GRAPH_V1.json</code></td></tr><tr><td>面板及多卡评价任务图</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/resources/LR_EVALUATION_TASK_GRAPH_V1.json</code></td></tr><tr><td>原生更新、冻结及恢复检查</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/NATIVE_TRAINING_DSW_V3.json</code></td></tr><tr><td>零方差分支检查</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/ZERO_VARIANCE_BRANCH_DSW_V1.json</code></td></tr><tr><td>共享CPU锚16卡梯度一致</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/SHARED_CPU_ANCHORS_REAL16_V1.json</code></td></tr><tr><td>实际RL分支统计</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/analysis/rl_signal/B22-GRPO-NAT/b22_grpo_nat_LR1_pilot_train_v1.json</code></td></tr><tr><td>NAT零挖掘与BAL同名单核查</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/NAT_NO_MINING_AND_BAL_FRESH_MATCH_V1.json</code></td></tr><tr><td>低LR断点与不间断重复</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/LOW_LR_EXTENSION_RESUME_DSW_V2.json</code></td></tr><tr><td>原图及G5完整FLOPs图</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/RAW_PREFIX_AND_NATIVE_EVAL_FLOPS_DSW_V1.json</code></td></tr><tr><td>阶段性提交源码SHA核查（审计时间见记录）</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/ACTIVE_EXECUTION_AND_HASH_AUDIT_V7.json</code></td></tr><tr><td>真实图计算量短程探针</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/TRAINING_FLOPS_CALIBRATION_V1.json</code></td></tr><tr><td>当前成本初账</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/costs/CURRENT_LEDGER_V10.json</code></td></tr><tr><td>接续记录</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/CURRENT_HANDOFF.md</code></td></tr><tr><td>困难均衡RL完整首候选统计</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/analysis/rl_signal/B22-GRPO-BAL/b22_grpo_bal_LR1_pilot_train_v4.json</code></td></tr><tr><td>16卡滚动恢复检查</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/ROLLING_RECOVERY_REAL16_V1.json</code></td></tr><tr><td>CPU并行评分准入</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/resources/CPU_VALIDATION_ADMISSION_V6.json</code></td></tr><tr><td>恢复成本资格检查</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/BUDGET_RECOVERY_COST_FIXTURE_V2.json</code></td></tr><tr><td>独立16卡策略／参考参数梯度解释</td><td><code>/mnt/workspace/ReCogDrive/1115-cold_start_posttraining_comparison_batch22/acceptance/SIGNAL_REAL16_INDEPENDENT_V1.json</code></td></tr></table></section>
+</main></html>

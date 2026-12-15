@@ -1,0 +1,123 @@
+{
+  "file": "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/paper/build/manuscript.pdf",
+  "sha256": "12c733d1e49ce3695ea995d8dc215927293799ee8a3323c8578efecc9cb4ee14",
+  "pages": 19,
+  "metadata": {
+    "format": "PDF 1.7",
+    "title": "Retiming Reinforced Driving Policies While Preserving Their Routes",
+    "author": "Anonymous Authors",
+    "subject": "Proceedings of the International Conference on Machine Learning 2027",
+    "keywords": "Application-driven, driving policies, reinforcement learning, trajectory optimization",
+    "creator": "LaTeX with hyperref",
+    "producer": "pdfTeX-1.40.29",
+    "creationDate": "D:20261202054737+08'00'",
+    "modDate": "D:20261202054737+08'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "page_sizes_pt": [
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ]
+  ],
+  "text_characters_per_page": [
+    4727,
+    5528,
+    5815,
+    4458,
+    4317,
+    4628,
+    5723,
+    1608,
+    4834,
+    1266,
+    5828,
+    4879,
+    5614,
+    5789,
+    3948,
+    3728,
+    5797,
+    5706,
+    1501
+  ],
+  "first_page_text": "000\n001\n002\n003\n004\n005\n006\n007\n008\n009\n010\n011\n012\n013\n014\n015\n016\n017\n018\n019\n020\n021\n022\n023\n024\n025\n026\n027\n028\n029\n030\n031\n032\n033\n034\n035\n036\n037\n038\n039\n040\n041\n042\n043\n044\n045\n046\n047\n048\n049\n050\n051\n052\n053\n054\nRetiming Reinforced Driving Policies While Preserving Their Routes\nAnonymous Authors1\nAbstract\nCan a vision-language-action driving policy make\nbetter decisions by changing when it reaches po-\nsitions along its predicted route? We exchange\nthe path, four-second travel distance and normal-\nized timing profile between frozen supervised\nand reinforcement-trained action heads. On the\nsame 12,146 NAVTEST observations, introduc-\ning the reinforced timing profile on each native\nroute at its native distance costs 4.76–4.98 ex-\ntended planning-score points for Qwen-Drive and\n3.80–4.17 for ReCogDrive. This motivates two\nexecutable changes. Refitting a single reinforced\nhead’s timing with a monotone cubic gains 5.09\nand 3.72 extended-score points, respectively, at\ncosts of 0.11 and 0.38 points on the original met-\nric. For Qwen-Drive it also reduces longitudi-\nnal jerk in four-second tracking rollouts at nearly\nunchanged mean speed. In closed-loop driving\non 81 HUGSIM reconstructions, the supervised-\nclock policy has lower executed jerk in an ini-\ntial paired panel. The single-head cubic’s short-\nhorizon benefit does not carry over to executed\nclosed-loop jerk. The execution regime therefore\nmatters when choosing a timing intervention.\n1. Introduction\nA driving planner has to decide both where to go and when\nto accelerate. We study how to improve the timing of its\ndecisions while preserving the route and destination it se-\nlects. A planner that improves after reinforcement learning\non one benchmark may become less consistent one camera\nframe later. For vision-language-action models this observa-\ntion already has empirical support. Zhu et al. (2026) show\nthat Qwen-Drive’s post-trained planner makes larger lon-\ngitudinal revisions, that local retiming has little effect on\nNAVSIM v1, and that the relative performance of released\n1Anonymous Institution, Anonymous City, Anonymous Region,\nAnonymous Country. Correspondence to: Anonymous Author\n<anon.email@domain.com>.\nPreliminary work. Under review by the International Conference\non Machine Learning (ICML). Do not distribute.\nplanners depends on how their requests are executed. Yet a\ncomparison of two checkpoints leaves a decision unresolved.\nIf we could keep the updated planner’s route while borrow-\ning its predecessor’s timing, which gains would travel with\nthe route and which costs with the clock? Large along-path\nrevisions alone cannot answer. A longer, safer route and an\nill-timed maneuver can change both speed statistics and the\nscore.\nWe turn this question into paired interventions at the inter-\nface between a policy and its controller. The unit of compar-\nison is a single observation and action-noise realization or,\nfor closed-loop driving, a complete episode initialized iden-\ntically. One checkpoint supplies a pose-valued path. The\nother supplies the distances to reach at successive times. Ex-\nchanging the total distance and its normalized time profile\nseparately gives an eight-cell experiment. Classical planners\nand learned proposal vocabularies already use path–velocity\nfactorization (Sun et al., 2026; Wu et al., 2026). Here the\ndonors are matched decisions from actual checkpoints, and\nevery combination is independently evaluated. The resulting\ntable measures how a checkpoint difference carries across\nevaluation protocols.\nFinite horizons introduce an identification problem. A faster\nplan may request a point beyond the other planner’s final\nwaypoint. We distinguish an executable continuation, which\ngives an exact score for a specified policy, from the range\nof contributions supported by the original predictions. This\ndistinction matters empirically. On the same 12,146 Qwen-\nDrive NAVTEST observations, changing from the super-\nvised to the RL head gains 2.54 points on v1 and loses 3.61\non v2. The RL clock contributes +0.72 and −4.83 points\nrespectively under a five-second path convention. Even if\nevery unsupported crossing and affected adjacent score took\nthe most favorable possible value for the clock on v2, its\nestimated contribution would remain negative. The same\nassumption-free sign conclusion does not hold for the v1\npath contribution.\nThis diagnosis suggests an actionable test: preserve the\nupdated route and destination and constrain only the sched-\nule for reaching it. Across two public model families a\nmonotone cubic fit to the reinforced clock recovers 3.72–\n5.09 single-stage ePDMS points. For Qwen-Drive it also\nimproves two-stage planning and reduces the simulated ve-\n1\n",
+  "rendered_pages": [
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/paper-preview/page-017.png",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/paper-preview/page-018.png",
+    "/mnt/workspace/ICML-Drive-Composition/1202-factorial-policy/results/public_recog/paper-preview/page-019.png"
+  ]
+}

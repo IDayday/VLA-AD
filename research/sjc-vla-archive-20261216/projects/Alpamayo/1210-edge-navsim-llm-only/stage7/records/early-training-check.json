@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "checked_at": 1797118491.3476493,
+  "node": "dlc1lm9slngzahc4-master-0",
+  "progress": {
+    "step": 240,
+    "total": 9510,
+    "epoch": 0.15146733985484379,
+    "timestamp": 1797118468.2879658,
+    "seconds_per_step": 3.309860158987491
+  },
+  "layout": {
+    "status": "PASS",
+    "world_size": 16,
+    "batches_per_rank": 6338,
+    "accumulation": 4,
+    "examples": 101393,
+    "steps_per_epoch": 1585,
+    "total": 9510,
+    "resumed_at": 0,
+    "warmup_steps": 381
+  },
+  "pool": {
+    "time": "2026-12-12T23:34:28.300601+00:00",
+    "advanced_at": "2026-12-12T23:34:28.300601+00:00",
+    "phase": "training",
+    "completed": 240,
+    "total": 9510
+  },
+  "checkpoint_expected_at_step": 1585,
+  "seconds_per_step_in_review": 3.2660866278868457,
+  "samples_per_second": 19.59531613569231,
+  "recent": {
+    "loss": 2.852,
+    "grad_norm": 1.105,
+    "learning_rate": 2.174e-06,
+    "vlm_ce": 2.196,
+    "expert_diffusion": 0.655,
+    "epoch": 0.1496
+  },
+  "observed_finite_updates": 237,
+  "freeze_audit": {
+    "status": "PASS",
+    "parameter_counts": {
+      "vlm.model.language_model.": 1686226944,
+      "vlm.lm_head.": 276824064,
+      "expert.": 198769666,
+      "vlm.model.visual.": 412649712,
+      "vlm.model.projector.": 76692992
+    },
+    "optimizer_tensors": 464,
+    "world_size": 16,
+    "optimizer_step": 2,
+    "changed": [
+      "vlm.model.language_model.layers.0.input_layernorm.weight",
+      "vlm.lm_head.weight",
+      "expert.action_out_proj.weight"
+    ],
+    "isolated_expert_backward": null,
+    "frozen_gradients": 0
+  },
+  "heartbeat_age_seconds": 3.699638,
+  "live_alerts": [],
+  "gpu_sample": {
+    "samples": 5,
+    "cards": 16,
+    "device_used_range_mib": [
+      64738,
+      64738
+    ],
+    "device_total_mib": 97920,
+    "mean_utilization": 84.75,
+    "min_sample": 6,
+    "target": "dlc1lm9slngzahc4"
+  }
+}

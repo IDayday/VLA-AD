@@ -1,0 +1,4496 @@
+{
+  "status": "complete_train_only",
+  "source_kind": "clean",
+  "source_panel_pairs": 2048,
+  "scenes": 48,
+  "pairs": 24,
+  "methods": [
+    "hard",
+    "random_hard",
+    "witness",
+    "hard_matched",
+    "random_matched",
+    "shuffled_witness_matched",
+    "expert_matched",
+    "centroid_matched"
+  ],
+  "metrics": [
+    "high_inside",
+    "low_inside",
+    "inclusion_gap",
+    "high_ambiguous",
+    "low_ambiguous",
+    "all_inside",
+    "all_outside",
+    "high_support_all_on_edge",
+    "high_excluded_on_edge",
+    "nontrivial_v",
+    "v_inside",
+    "edge_q_gap",
+    "edge_phi_distance",
+    "w_inside",
+    "phi_ties"
+  ],
+  "profiles": [
+    "average",
+    "v1",
+    "v2"
+  ],
+  "witness_counts": [
+    "e_possible",
+    "e_material",
+    "w_nontrivial",
+    "w_matchable",
+    "w_full_high_material",
+    "w_full_high_nontrivial",
+    "w_high",
+    "w_low",
+    "w_middle",
+    "w_groups_enough"
+  ],
+  "population_counts": [
+    "material_edges",
+    "excludes_any_high",
+    "supports_all_high",
+    "nontrivial_v",
+    "all_v_inside",
+    "all_v_outside",
+    "v_high_tests",
+    "v_high_inside",
+    "v_high_ambiguous",
+    "v_low_tests",
+    "v_low_inside",
+    "v_low_ambiguous"
+  ],
+  "nearest_targets": [
+    "w_high_centroid",
+    "w_high_medoid",
+    "train_expert",
+    "random"
+  ],
+  "q": {
+    "label_receipt": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/complete.json",
+      "sha256": "8784a0608dd743ea5a7ffbe1693145c9b0136194d2b8e449ea7a4ccaf33312b2"
+    },
+    "bank": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/manifests/score-clean-4096-512/BANK.npz",
+      "sha256": "5506d697912c063e6275cfbcbe0d53b1be268a46b4693fa3518ea6879c0cf24a"
+    },
+    "v2-TRAIN": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/v2-TRAIN.npy",
+      "sha256": "0b804f3f2d2cfdb9cd2259e7ab8e23e39d4cf823d7b30b68c6eb59d1d444b0fd"
+    },
+    "v1-TRAIN": {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/results/clean-labels/v1-TRAIN.npy",
+      "sha256": "582de47ec81cf144d1560925a8d48b1c56e698c015f451fcc1922da0a30fce99"
+    },
+    "score_source": "official_single_proposal",
+    "v1": "PDMS score",
+    "v2": "one-stage ePDMS score_no_ec",
+    "vocabulary_actions": 256
+  },
+  "protocols": {
+    "average": {
+      "denominator_scenes": 48,
+      "denominator_pairs": 24,
+      "all_sessions": 38,
+      "coverage": {
+        "material_e": {
+          "scenes": 47,
+          "fraction": 0.9791666666666666,
+          "complete_pairs": 23
+        },
+        "sufficient_w": {
+          "scenes": 34,
+          "fraction": 0.7083333333333334,
+          "complete_pairs": 12
+        },
+        "sufficient_v": {
+          "scenes": 30,
+          "fraction": 0.625,
+          "complete_pairs": 10
+        },
+        "sufficient_w_and_v": {
+          "scenes": 23,
+          "fraction": 0.4791666666666667,
+          "complete_pairs": 6
+        },
+        "matched_comparison": {
+          "scenes": 23,
+          "fraction": 0.4791666666666667,
+          "complete_pairs": 6
+        }
+      },
+      "edge_denominators": {
+        "e_possible": 13248,
+        "e_material": 5390,
+        "w_nontrivial": 4308,
+        "w_matchable": 2313,
+        "w_full_high_material": 3682,
+        "w_full_high_nontrivial": 2796
+      },
+      "all_material_e_edges": {
+        "available": {
+          "scenes": 47,
+          "complete_pairs": 23,
+          "sessions": 37,
+          "counts": {
+            "material_edges": 5390,
+            "excludes_any_high": 1815,
+            "supports_all_high": 3575,
+            "nontrivial_v": 5174,
+            "all_v_inside": 129,
+            "all_v_outside": 87,
+            "v_high_tests": 18057,
+            "v_high_inside": 12765,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 68969,
+            "v_low_inside": 39993,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.336734693877551,
+          "mean_scene_conflict_fraction": 0.3769157333748781,
+          "mean_pair_conflict_fraction": 0.37594245047024605,
+          "mean_session_conflict_fraction": 0.3982029067252649
+        },
+        "v_groups_sufficient": {
+          "scenes": 30,
+          "complete_pairs": 10,
+          "sessions": 25,
+          "counts": {
+            "material_edges": 3859,
+            "excludes_any_high": 1250,
+            "supports_all_high": 2609,
+            "nontrivial_v": 3699,
+            "all_v_inside": 91,
+            "all_v_outside": 69,
+            "v_high_tests": 13258,
+            "v_high_inside": 10273,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 49182,
+            "v_low_inside": 29065,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.323918113500907,
+          "mean_scene_conflict_fraction": 0.34505748031976186,
+          "mean_pair_conflict_fraction": 0.3242541432292275,
+          "mean_session_conflict_fraction": 0.3458989868600794
+        }
+      },
+      "mean_counts_w_high_low_middle": [
+        3.2708333333333335,
+        13.958333333333334,
+        2.7708333333333335
+      ],
+      "mean_counts_v_high_low_middle": [
+        4.208333333333333,
+        12.6875,
+        3.1041666666666665
+      ],
+      "max_centroid_margin_identity_error": 2.6645352591003757e-15,
+      "methods": {
+        "hard": {
+          "covered_scenes": 47,
+          "sufficient_scenes": 30,
+          "unconditional_coverage": 0.9791666666666666,
+          "qualifying_scene_fraction": 0.625,
+          "complete_pairs": 10,
+          "all_pairs": 24,
+          "sessions": 25,
+          "mean_available_scenes": {
+            "high_inside": 0.8597813238770685,
+            "low_inside": 0.604603660897418,
+            "inclusion_gap": 0.2812707077894508,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04521276595744681,
+            "all_outside": 0.018617021276595744,
+            "high_support_all_on_edge": 0.7686170212765957,
+            "high_excluded_on_edge": 0.23138297872340424,
+            "nontrivial_v": 0.9361702127659575,
+            "v_inside": 0.6569148936170212,
+            "edge_q_gap": 0.9566693316412035,
+            "edge_phi_distance": 2.5805020200923736,
+            "w_inside": 0.6527925531914895,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.9034490740740738,
+            "low_inside": 0.6323148195758489,
+            "inclusion_gap": 0.2711342544982251,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.041666666666666664,
+            "all_outside": 0.016666666666666666,
+            "high_support_all_on_edge": 0.8083333333333333,
+            "high_excluded_on_edge": 0.19166666666666668,
+            "nontrivial_v": 0.9416666666666667,
+            "v_inside": 0.7066666666666667,
+            "edge_q_gap": 0.9670224218625232,
+            "edge_phi_distance": 2.5568718842951883,
+            "w_inside": 0.7102083333333333,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 30,
+            "low_inside": 30,
+            "inclusion_gap": 30,
+            "high_ambiguous": 30,
+            "low_ambiguous": 30,
+            "all_inside": 30,
+            "all_outside": 30,
+            "high_support_all_on_edge": 30,
+            "high_excluded_on_edge": 30,
+            "nontrivial_v": 30,
+            "v_inside": 30,
+            "edge_q_gap": 30,
+            "edge_phi_distance": 30,
+            "w_inside": 30,
+            "phi_ties": 30
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.9020486111111111,
+            "low_inside": 0.6292353622684506,
+            "inclusion_gap": 0.27281324884266056,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0375,
+            "all_outside": 0.025,
+            "high_support_all_on_edge": 0.8125,
+            "high_excluded_on_edge": 0.1875,
+            "nontrivial_v": 0.9375,
+            "v_inside": 0.7084375,
+            "edge_q_gap": 0.9626581313945533,
+            "edge_phi_distance": 2.663147688030771,
+            "w_inside": 0.7253125,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.9067222222222222,
+            "low_inside": 0.6309644509901863,
+            "inclusion_gap": 0.275757771232036,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0375,
+            "all_outside": 0.01,
+            "high_support_all_on_edge": 0.805,
+            "high_excluded_on_edge": 0.195,
+            "nontrivial_v": 0.9525,
+            "v_inside": 0.70525,
+            "edge_q_gap": 0.9733624527491834,
+            "edge_phi_distance": 2.5006682078904596,
+            "w_inside": 0.7135000000000001,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.672962962962963,
+            0.17400907371495605,
+            0.49895388924800693
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 1456,
+            "low_candidates_tested": 4872,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 7520,
+            "all_ambiguous": 0
+          }
+        },
+        "random_hard": {
+          "covered_scenes": 47,
+          "sufficient_scenes": 30,
+          "unconditional_coverage": 0.9791666666666666,
+          "qualifying_scene_fraction": 0.625,
+          "complete_pairs": 10,
+          "all_pairs": 24,
+          "sessions": 25,
+          "mean_available_scenes": {
+            "high_inside": 0.6846472897669708,
+            "low_inside": 0.5462747278067297,
+            "inclusion_gap": 0.15834851353526158,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013297872340425532,
+            "all_outside": 0.03723404255319149,
+            "high_support_all_on_edge": 0.598404255319149,
+            "high_excluded_on_edge": 0.4015957446808511,
+            "nontrivial_v": 0.949468085106383,
+            "v_inside": 0.5852393617021275,
+            "edge_q_gap": 0.7420286892381458,
+            "edge_phi_distance": 2.4314902041917987,
+            "w_inside": 0.580718085106383,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.729280753968254,
+            "low_inside": 0.5545494463325347,
+            "inclusion_gap": 0.17473130763571942,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.008333333333333333,
+            "all_outside": 0.0375,
+            "high_support_all_on_edge": 0.6291666666666667,
+            "high_excluded_on_edge": 0.37083333333333335,
+            "nontrivial_v": 0.9541666666666667,
+            "v_inside": 0.611875,
+            "edge_q_gap": 0.7391804953668173,
+            "edge_phi_distance": 2.4609663817896483,
+            "w_inside": 0.61875,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 30,
+            "low_inside": 30,
+            "inclusion_gap": 30,
+            "high_ambiguous": 30,
+            "low_ambiguous": 30,
+            "all_inside": 30,
+            "all_outside": 30,
+            "high_support_all_on_edge": 30,
+            "high_excluded_on_edge": 30,
+            "nontrivial_v": 30,
+            "v_inside": 30,
+            "edge_q_gap": 30,
+            "edge_phi_distance": 30,
+            "w_inside": 30,
+            "phi_ties": 30
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7301190476190477,
+            "low_inside": 0.5554479201354201,
+            "inclusion_gap": 0.1746711274836275,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.00625,
+            "all_outside": 0.05625,
+            "high_support_all_on_edge": 0.6625,
+            "high_excluded_on_edge": 0.3375,
+            "nontrivial_v": 0.9375,
+            "v_inside": 0.6221875,
+            "edge_q_gap": 0.7339712117331418,
+            "edge_phi_distance": 2.5316349990859655,
+            "w_inside": 0.6484375000000001,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7304851190476191,
+            "low_inside": 0.552237037064243,
+            "inclusion_gap": 0.17824808198337613,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0075,
+            "all_outside": 0.03,
+            "high_support_all_on_edge": 0.63,
+            "high_excluded_on_edge": 0.37,
+            "nontrivial_v": 0.9625,
+            "v_inside": 0.6087500000000001,
+            "edge_q_gap": 0.742959951252026,
+            "edge_phi_distance": 2.4433933622377975,
+            "w_inside": 0.619125,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.23166666666666666,
+            0.08410031145325264,
+            0.14756635521341402
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 1456,
+            "low_candidates_tested": 4872,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 7520,
+            "all_ambiguous": 0
+          }
+        },
+        "witness": {
+          "covered_scenes": 34,
+          "sufficient_scenes": 23,
+          "unconditional_coverage": 0.7083333333333334,
+          "qualifying_scene_fraction": 0.4791666666666667,
+          "complete_pairs": 6,
+          "all_pairs": 24,
+          "sessions": 20,
+          "mean_available_scenes": {
+            "high_inside": 0.8175390989729224,
+            "low_inside": 0.48656767809529133,
+            "inclusion_gap": 0.33097142087763104,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7034313725490196,
+            "high_excluded_on_edge": 0.29656862745098034,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5791666666666664,
+            "edge_q_gap": 0.7749548946865334,
+            "edge_phi_distance": 1.9076930961891734,
+            "w_inside": 0.5539215686274508,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8353476535541752,
+            "low_inside": 0.5021395040736473,
+            "inclusion_gap": 0.333208149480528,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6666666666666667,
+            "high_excluded_on_edge": 0.33333333333333337,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6048007246376812,
+            "edge_q_gap": 0.7718007523430821,
+            "edge_phi_distance": 1.8186442082524124,
+            "w_inside": 0.5638586956521738,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 23,
+            "low_inside": 23,
+            "inclusion_gap": 23,
+            "high_ambiguous": 23,
+            "low_ambiguous": 23,
+            "all_inside": 23,
+            "all_outside": 23,
+            "high_support_all_on_edge": 23,
+            "high_excluded_on_edge": 23,
+            "nontrivial_v": 23,
+            "v_inside": 23,
+            "edge_q_gap": 23,
+            "edge_phi_distance": 23,
+            "w_inside": 23,
+            "phi_ties": 23
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8073330026455027,
+            "low_inside": 0.5340172558922559,
+            "inclusion_gap": 0.2733157467532467,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6631944444444444,
+            "high_excluded_on_edge": 0.3368055555555555,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6133680555555556,
+            "edge_q_gap": 0.802789686413842,
+            "edge_phi_distance": 1.79954656913388,
+            "w_inside": 0.5994791666666667,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8533023313492063,
+            "low_inside": 0.5019632705937852,
+            "inclusion_gap": 0.35133906075542104,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6958333333333333,
+            "high_excluded_on_edge": 0.30416666666666664,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6041666666666666,
+            "edge_q_gap": 0.76710652529337,
+            "edge_phi_distance": 1.6693543276976477,
+            "w_inside": 0.5629687499999999,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5760869565217391,
+            0.2110859089759345,
+            0.3650010475458046
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 752,
+            "low_candidates_tested": 3586,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5240,
+            "all_ambiguous": 0
+          }
+        },
+        "hard_matched": {
+          "covered_scenes": 34,
+          "sufficient_scenes": 23,
+          "unconditional_coverage": 0.7083333333333334,
+          "qualifying_scene_fraction": 0.4791666666666667,
+          "complete_pairs": 6,
+          "all_pairs": 24,
+          "sessions": 20,
+          "mean_available_scenes": {
+            "high_inside": 0.7961834733893558,
+            "low_inside": 0.49968643141420205,
+            "inclusion_gap": 0.2964970419751539,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.685049019607843,
+            "high_excluded_on_edge": 0.31495098039215685,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5802083333333334,
+            "edge_q_gap": 0.7859354971069639,
+            "edge_phi_distance": 1.8994125374906488,
+            "w_inside": 0.5636029411764707,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8037784679089026,
+            "low_inside": 0.5074079648328369,
+            "inclusion_gap": 0.2963705030760657,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6394927536231885,
+            "high_excluded_on_edge": 0.36050724637681164,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.601177536231884,
+            "edge_q_gap": 0.7846009173376223,
+            "edge_phi_distance": 1.7862526305302147,
+            "w_inside": 0.5751811594202898,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 23,
+            "low_inside": 23,
+            "inclusion_gap": 23,
+            "high_ambiguous": 23,
+            "low_ambiguous": 23,
+            "all_inside": 23,
+            "all_outside": 23,
+            "high_support_all_on_edge": 23,
+            "high_excluded_on_edge": 23,
+            "nontrivial_v": 23,
+            "v_inside": 23,
+            "edge_q_gap": 23,
+            "edge_phi_distance": 23,
+            "w_inside": 23,
+            "phi_ties": 23
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7657490079365079,
+            "low_inside": 0.5400576139546728,
+            "inclusion_gap": 0.22569139398183521,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6215277777777778,
+            "high_excluded_on_edge": 0.37847222222222215,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6111111111111112,
+            "edge_q_gap": 0.8159932884387633,
+            "edge_phi_distance": 1.7641094914178466,
+            "w_inside": 0.6065972222222222,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8254799107142856,
+            "low_inside": 0.5083788051205331,
+            "inclusion_gap": 0.31710110559375265,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6645833333333333,
+            "high_excluded_on_edge": 0.33541666666666664,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6017708333333334,
+            "edge_q_gap": 0.7799614115302069,
+            "edge_phi_distance": 1.6471800347453864,
+            "w_inside": 0.5736979166666669,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.43260869565217386,
+            0.16639385763426684,
+            0.2662148380179071
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 752,
+            "low_candidates_tested": 3586,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5240,
+            "all_ambiguous": 0
+          }
+        },
+        "random_matched": {
+          "covered_scenes": 34,
+          "sufficient_scenes": 23,
+          "unconditional_coverage": 0.7083333333333334,
+          "qualifying_scene_fraction": 0.4791666666666667,
+          "complete_pairs": 6,
+          "all_pairs": 24,
+          "sessions": 20,
+          "mean_available_scenes": {
+            "high_inside": 0.8012502917833798,
+            "low_inside": 0.49333827475616326,
+            "inclusion_gap": 0.30791201702721693,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.676470588235294,
+            "high_excluded_on_edge": 0.32352941176470584,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5760416666666665,
+            "edge_q_gap": 0.7759423170475066,
+            "edge_phi_distance": 1.905717189839537,
+            "w_inside": 0.5629289215686276,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8022105762594892,
+            "low_inside": 0.505956154885183,
+            "inclusion_gap": 0.29625442137430624,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6177536231884059,
+            "high_excluded_on_edge": 0.38224637681159424,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.598822463768116,
+            "edge_q_gap": 0.7729783175750614,
+            "edge_phi_distance": 1.8055352283386947,
+            "w_inside": 0.5711956521739129,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 23,
+            "low_inside": 23,
+            "inclusion_gap": 23,
+            "high_ambiguous": 23,
+            "low_ambiguous": 23,
+            "all_inside": 23,
+            "all_outside": 23,
+            "high_support_all_on_edge": 23,
+            "high_excluded_on_edge": 23,
+            "nontrivial_v": 23,
+            "v_inside": 23,
+            "edge_q_gap": 23,
+            "edge_phi_distance": 23,
+            "w_inside": 23,
+            "phi_ties": 23
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7824487433862434,
+            "low_inside": 0.5322754859519566,
+            "inclusion_gap": 0.2501732574342868,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.642361111111111,
+            "high_excluded_on_edge": 0.35763888888888884,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6081597222222223,
+            "edge_q_gap": 0.8019205935583303,
+            "edge_phi_distance": 1.7858713279353855,
+            "w_inside": 0.6046875,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8240488591269841,
+            "low_inside": 0.5047797729231553,
+            "inclusion_gap": 0.31926908620382877,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6458333333333333,
+            "high_excluded_on_edge": 0.35416666666666663,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5968229166666668,
+            "edge_q_gap": 0.768452137829841,
+            "edge_phi_distance": 1.6580764715825118,
+            "w_inside": 0.5698437500000001,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.4365942028985508,
+            0.1635239795725729,
+            0.2730702233259778
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 752,
+            "low_candidates_tested": 3586,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5240,
+            "all_ambiguous": 0
+          }
+        },
+        "shuffled_witness_matched": {
+          "covered_scenes": 34,
+          "sufficient_scenes": 23,
+          "unconditional_coverage": 0.7083333333333334,
+          "qualifying_scene_fraction": 0.4791666666666667,
+          "complete_pairs": 6,
+          "all_pairs": 24,
+          "sessions": 20,
+          "mean_available_scenes": {
+            "high_inside": 0.7870039682539681,
+            "low_inside": 0.4925644330021946,
+            "inclusion_gap": 0.2944395352517734,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6629901960784313,
+            "high_excluded_on_edge": 0.3370098039215686,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5767769607843137,
+            "edge_q_gap": 0.7748747433188472,
+            "edge_phi_distance": 1.9087439969276456,
+            "w_inside": 0.5541053921568627,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.7847739820565908,
+            "low_inside": 0.5009327912780599,
+            "inclusion_gap": 0.28384119077853087,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6014492753623188,
+            "high_excluded_on_edge": 0.3985507246376812,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5969202898550724,
+            "edge_q_gap": 0.769903530932081,
+            "edge_phi_distance": 1.8155064833526986,
+            "w_inside": 0.5641304347826086,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 23,
+            "low_inside": 23,
+            "inclusion_gap": 23,
+            "high_ambiguous": 23,
+            "low_ambiguous": 23,
+            "all_inside": 23,
+            "all_outside": 23,
+            "high_support_all_on_edge": 23,
+            "high_excluded_on_edge": 23,
+            "nontrivial_v": 23,
+            "v_inside": 23,
+            "edge_q_gap": 23,
+            "edge_phi_distance": 23,
+            "w_inside": 23,
+            "phi_ties": 23
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7494626322751322,
+            "low_inside": 0.535291553490083,
+            "inclusion_gap": 0.21417107878504935,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5902777777777778,
+            "high_excluded_on_edge": 0.40972222222222215,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6102430555555557,
+            "edge_q_gap": 0.8019972134430589,
+            "edge_phi_distance": 1.814495298985759,
+            "w_inside": 0.5984375,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8102467757936509,
+            "low_inside": 0.5016408917879505,
+            "inclusion_gap": 0.3086058840057001,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6333333333333333,
+            "high_excluded_on_edge": 0.36666666666666664,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5966666666666668,
+            "edge_q_gap": 0.765257052806726,
+            "edge_phi_distance": 1.666041733862076,
+            "w_inside": 0.5621875,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.419927536231884,
+            0.19808112461565142,
+            0.22184641161623264
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 752,
+            "low_candidates_tested": 3586,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5240,
+            "all_ambiguous": 0
+          }
+        },
+        "expert_matched": {
+          "covered_scenes": 34,
+          "sufficient_scenes": 23,
+          "unconditional_coverage": 0.7083333333333334,
+          "qualifying_scene_fraction": 0.4791666666666667,
+          "complete_pairs": 6,
+          "all_pairs": 24,
+          "sessions": 20,
+          "mean_available_scenes": {
+            "high_inside": 0.8465321545284779,
+            "low_inside": 0.5082093032867595,
+            "inclusion_gap": 0.33832285124171846,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7316176470588234,
+            "high_excluded_on_edge": 0.26838235294117646,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5999387254901961,
+            "edge_q_gap": 0.7792305807193783,
+            "edge_phi_distance": 1.9116352228770694,
+            "w_inside": 0.571078431372549,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8419750690131124,
+            "low_inside": 0.5210627545585985,
+            "inclusion_gap": 0.32091231445451396,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6721014492753623,
+            "high_excluded_on_edge": 0.3278985507246377,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6219202898550724,
+            "edge_q_gap": 0.7771862082901179,
+            "edge_phi_distance": 1.8178630732163852,
+            "w_inside": 0.5793478260869565,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 23,
+            "low_inside": 23,
+            "inclusion_gap": 23,
+            "high_ambiguous": 23,
+            "low_ambiguous": 23,
+            "all_inside": 23,
+            "all_outside": 23,
+            "high_support_all_on_edge": 23,
+            "high_excluded_on_edge": 23,
+            "nontrivial_v": 23,
+            "v_inside": 23,
+            "edge_q_gap": 23,
+            "edge_phi_distance": 23,
+            "w_inside": 23,
+            "phi_ties": 23
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8136987433862434,
+            "low_inside": 0.551139546727782,
+            "inclusion_gap": 0.26255919665846134,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6527777777777778,
+            "high_excluded_on_edge": 0.34722222222222215,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6326388888888889,
+            "edge_q_gap": 0.808399648007423,
+            "edge_phi_distance": 1.8155743214068762,
+            "w_inside": 0.6130208333333335,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8577988591269842,
+            "low_inside": 0.520381867417713,
+            "inclusion_gap": 0.3374169917092711,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6989583333333333,
+            "high_excluded_on_edge": 0.30104166666666665,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6210416666666665,
+            "edge_q_gap": 0.7724435256980713,
+            "edge_phi_distance": 1.675681273194233,
+            "w_inside": 0.5774999999999999,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.525,
+            0.211345240437312,
+            0.31365475956268796
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 752,
+            "low_candidates_tested": 3586,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5240,
+            "all_ambiguous": 0
+          }
+        },
+        "centroid_matched": {
+          "covered_scenes": 34,
+          "sufficient_scenes": 23,
+          "unconditional_coverage": 0.7083333333333334,
+          "qualifying_scene_fraction": 0.4791666666666667,
+          "complete_pairs": 6,
+          "all_pairs": 24,
+          "sessions": 20,
+          "mean_available_scenes": {
+            "high_inside": 0.8436216153127917,
+            "low_inside": 0.5211564732402807,
+            "inclusion_gap": 0.32246514207251087,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.738970588235294,
+            "high_excluded_on_edge": 0.2610294117647059,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.603982843137255,
+            "edge_q_gap": 0.7795950199026747,
+            "edge_phi_distance": 1.9101866255633444,
+            "w_inside": 0.5736519607843136,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.843107315389924,
+            "low_inside": 0.536292819676771,
+            "inclusion_gap": 0.30681449571315295,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6884057971014493,
+            "high_excluded_on_edge": 0.3115942028985507,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6268115942028984,
+            "edge_q_gap": 0.7775417086682022,
+            "edge_phi_distance": 1.811956377030658,
+            "w_inside": 0.5820652173913043,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 23,
+            "low_inside": 23,
+            "inclusion_gap": 23,
+            "high_ambiguous": 23,
+            "low_ambiguous": 23,
+            "all_inside": 23,
+            "all_outside": 23,
+            "high_support_all_on_edge": 23,
+            "high_excluded_on_edge": 23,
+            "nontrivial_v": 23,
+            "v_inside": 23,
+            "edge_q_gap": 23,
+            "edge_phi_distance": 23,
+            "w_inside": 23,
+            "phi_ties": 23
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8163029100529101,
+            "low_inside": 0.5641174525365702,
+            "inclusion_gap": 0.25218545751633986,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6840277777777778,
+            "high_excluded_on_edge": 0.3159722222222222,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6368055555555555,
+            "edge_q_gap": 0.8073315034393574,
+            "edge_phi_distance": 1.8212348783494807,
+            "w_inside": 0.6161458333333334,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8627467757936508,
+            "low_inside": 0.5364658416542608,
+            "inclusion_gap": 0.3262809341393901,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7177083333333333,
+            "high_excluded_on_edge": 0.28229166666666666,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6268229166666666,
+            "edge_q_gap": 0.7730095278651121,
+            "edge_phi_distance": 1.6732932646112566,
+            "w_inside": 0.5803125,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.581159420289855,
+            0.20426757811668295,
+            0.37689184217317206
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 752,
+            "low_candidates_tested": 3586,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5240,
+            "all_ambiguous": 0
+          }
+        }
+      },
+      "contrasts": {
+        "hard": {
+          "high_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.06199534161490683,
+            "mean_complete_pair_delta": -0.049727182539682536,
+            "mean_session_balanced_delta": -0.05624627976190477
+          },
+          "low_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.14907711196873602,
+            "mean_complete_pair_delta": -0.09607854019618726,
+            "mean_session_balanced_delta": -0.15583904402378673
+          },
+          "inclusion_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.08708177035382919,
+            "mean_complete_pair_delta": 0.04635135765650472,
+            "mean_session_balanced_delta": 0.09959276426188193
+          },
+          "all_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.03804347826086957,
+            "mean_complete_pair_delta": -0.03125,
+            "mean_session_balanced_delta": -0.040625
+          },
+          "nontrivial_v": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.059782608695652176,
+            "mean_complete_pair_delta": 0.07291666666666667,
+            "mean_session_balanced_delta": 0.053125
+          },
+          "edge_q_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.19957986674638978,
+            "mean_complete_pair_delta": -0.15529851418939802,
+            "mean_session_balanced_delta": -0.2134460526311821
+          },
+          "edge_phi_distance": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.9720883062380973,
+            "mean_complete_pair_delta": -1.048186942850347,
+            "mean_session_balanced_delta": -1.0286774407344303
+          },
+          "w_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.17309782608695654,
+            "mean_complete_pair_delta": -0.12916666666666668,
+            "mean_session_balanced_delta": -0.18406250000000002
+          },
+          "overlap_with_witness": 0.03079710144927536
+        },
+        "random_hard": {
+          "high_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.11663000345065563,
+            "mean_complete_pair_delta": 0.11512070105820105,
+            "mean_session_balanced_delta": 0.11634176587301585
+          },
+          "low_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.06087931055162513,
+            "mean_complete_pair_delta": -0.02402666777666777,
+            "mean_session_balanced_delta": -0.06922488408242085
+          },
+          "inclusion_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.17750931400228073,
+            "mean_complete_pair_delta": 0.13914736883486883,
+            "mean_session_balanced_delta": 0.1855666499554367
+          },
+          "all_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.005434782608695652,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": -0.00625
+          },
+          "nontrivial_v": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.05434782608695652,
+            "mean_complete_pair_delta": 0.07291666666666667,
+            "mean_session_balanced_delta": 0.04375
+          },
+          "edge_q_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.04949428240774472,
+            "mean_complete_pair_delta": 0.09973559983260034,
+            "mean_session_balanced_delta": 0.03379315634504759
+          },
+          "edge_phi_distance": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.7189414985021468,
+            "mean_complete_pair_delta": -1.15129939863451,
+            "mean_session_balanced_delta": -0.8440855721827527
+          },
+          "w_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.06413043478260871,
+            "mean_complete_pair_delta": -0.05885416666666671,
+            "mean_session_balanced_delta": -0.07937500000000004
+          },
+          "overlap_with_witness": 0.03804347826086957
+        },
+        "hard_matched": {
+          "high_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0315691856452726,
+            "mean_complete_pair_delta": 0.04158399470899471,
+            "mean_session_balanced_delta": 0.02782242063492063
+          },
+          "low_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.005268460759189687,
+            "mean_complete_pair_delta": -0.00604035806241691,
+            "mean_session_balanced_delta": -0.006415534526747794
+          },
+          "inclusion_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.03683764640446226,
+            "mean_complete_pair_delta": 0.0476243527714116,
+            "mean_session_balanced_delta": 0.0342379551616684
+          },
+          "all_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.01280016499454011,
+            "mean_complete_pair_delta": -0.013203602024921393,
+            "mean_session_balanced_delta": -0.012854886236836987
+          },
+          "edge_phi_distance": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.03239157772219815,
+            "mean_complete_pair_delta": 0.03543707771603346,
+            "mean_session_balanced_delta": 0.022174292952261112
+          },
+          "w_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.01132246376811596,
+            "mean_complete_pair_delta": -0.0071180555555555814,
+            "mean_session_balanced_delta": -0.010729166666666682
+          },
+          "overlap_with_witness": 0.4057971014492754
+        },
+        "random_matched": {
+          "high_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.033137077294685985,
+            "mean_complete_pair_delta": 0.024884259259259245,
+            "mean_session_balanced_delta": 0.029253472222222215
+          },
+          "low_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.0038166508115357275,
+            "mean_complete_pair_delta": 0.0017417699402993564,
+            "mean_session_balanced_delta": -0.002816502329369984
+          },
+          "inclusion_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.03695372810622172,
+            "mean_complete_pair_delta": 0.023142489318959906,
+            "mean_session_balanced_delta": 0.032069974551592204
+          },
+          "all_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.0011775652319792945,
+            "mean_complete_pair_delta": 0.0008690928555116819,
+            "mean_session_balanced_delta": -0.0013456125364710802
+          },
+          "edge_phi_distance": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.013108979913717922,
+            "mean_complete_pair_delta": 0.013675241198494456,
+            "mean_session_balanced_delta": 0.011277856115136386
+          },
+          "w_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.007336956521739143,
+            "mean_complete_pair_delta": -0.005208333333333338,
+            "mean_session_balanced_delta": -0.006875000000000015
+          },
+          "overlap_with_witness": 0.4945652173913043
+        },
+        "shuffled_witness_matched": {
+          "high_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.05057367149758453,
+            "mean_complete_pair_delta": 0.05787037037037036,
+            "mean_session_balanced_delta": 0.04305555555555554
+          },
+          "low_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0012067127955874655,
+            "mean_complete_pair_delta": -0.0012742975978270316,
+            "mean_session_balanced_delta": 0.00032237880583467634
+          },
+          "inclusion_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.04936695870199705,
+            "mean_complete_pair_delta": 0.059144667968197374,
+            "mean_session_balanced_delta": 0.042733176749720866
+          },
+          "all_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0018972214110011723,
+            "mean_complete_pair_delta": 0.0007924729707830489,
+            "mean_session_balanced_delta": 0.0018494724866438216
+          },
+          "edge_phi_distance": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.003137724899714012,
+            "mean_complete_pair_delta": -0.014948729851879209,
+            "mean_session_balanced_delta": 0.003312593835571684
+          },
+          "w_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.0002717391304348082,
+            "mean_complete_pair_delta": 0.0010416666666666445,
+            "mean_session_balanced_delta": 0.0007812499999999736
+          },
+          "overlap_with_witness": 0.6684782608695652
+        },
+        "expert_matched": {
+          "high_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.006627415458937206,
+            "mean_complete_pair_delta": -0.006365740740740746,
+            "mean_session_balanced_delta": -0.004496527777777787
+          },
+          "low_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.018923250484951266,
+            "mean_complete_pair_delta": -0.017122290835526147,
+            "mean_session_balanced_delta": -0.01841859682392772
+          },
+          "inclusion_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.012295835026014064,
+            "mean_complete_pair_delta": 0.010756550094785393,
+            "mean_session_balanced_delta": 0.01392206904614994
+          },
+          "all_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.005385455947035508,
+            "mean_complete_pair_delta": -0.005609961593581056,
+            "mean_session_balanced_delta": -0.0053370004047014336
+          },
+          "edge_phi_distance": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0007811350360276475,
+            "mean_complete_pair_delta": -0.016027752272996427,
+            "mean_session_balanced_delta": -0.006326945496584588
+          },
+          "w_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.015489130434782611,
+            "mean_complete_pair_delta": -0.013541666666666674,
+            "mean_session_balanced_delta": -0.014531250000000006
+          },
+          "overlap_with_witness": 0.4800724637681159
+        },
+        "centroid_matched": {
+          "high_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.0077596618357487985,
+            "mean_complete_pair_delta": -0.008969907407407404,
+            "mean_session_balanced_delta": -0.009444444444444453
+          },
+          "low_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.03415331560312379,
+            "mean_complete_pair_delta": -0.030100196644314303,
+            "mean_session_balanced_delta": -0.03450257106047548
+          },
+          "inclusion_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.026393653767375003,
+            "mean_complete_pair_delta": 0.02113028923690689,
+            "mean_session_balanced_delta": 0.02505812661603103
+          },
+          "all_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.00574095632511988,
+            "mean_complete_pair_delta": -0.004541817025515617,
+            "mean_session_balanced_delta": -0.005903002571742258
+          },
+          "edge_phi_distance": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": 0.006687831221755145,
+            "mean_complete_pair_delta": -0.021688309215600582,
+            "mean_session_balanced_delta": -0.003938936913608795
+          },
+          "w_inside": {
+            "scenes": 23,
+            "complete_pairs": 6,
+            "sessions": 20,
+            "mean_scene_delta": -0.018206521739130448,
+            "mean_complete_pair_delta": -0.016666666666666687,
+            "mean_session_balanced_delta": -0.017343750000000015
+          },
+          "overlap_with_witness": 0.4692028985507246
+        }
+      },
+      "mean_matched_edge_count": 7.782608695652174,
+      "full_budget_matched_scenes": 22,
+      "nearest_action": {
+        "w_high_centroid": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6601889494131603,
+          "mean_v_oracle_regret": 0.21714190664195568,
+          "v_high_fraction": 0.5833333333333334,
+          "conditional_sufficient_w_and_v_q": 0.8191241203194712,
+          "distance_mean": 0.35088835933864204
+        },
+        "w_high_medoid": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6652036233949664,
+          "mean_v_oracle_regret": 0.21212723266014946,
+          "v_high_fraction": 0.5625,
+          "conditional_sufficient_w_and_v_q": 0.8295895268901973,
+          "distance_mean": 0.3682551544158579
+        },
+        "train_expert": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6859672254918913,
+          "mean_v_oracle_regret": 0.1913636305632246,
+          "v_high_fraction": 0.5833333333333334,
+          "conditional_sufficient_w_and_v_q": 0.7678524162367303,
+          "distance_mean": 0.34451691051641004
+        },
+        "random": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.3543080002321523,
+          "mean_v_oracle_regret": 0.5230228558229636,
+          "v_high_fraction": 0.20833333333333334,
+          "conditional_sufficient_w_and_v_q": 0.4625774273794691,
+          "distance_mean": null
+        },
+        "distinct_centroid_medoid_choice_fraction": 0.2916666666666667
+      },
+      "v_oracle_mean": 0.877330856055116
+    },
+    "v1": {
+      "denominator_scenes": 48,
+      "denominator_pairs": 24,
+      "all_sessions": 38,
+      "coverage": {
+        "material_e": {
+          "scenes": 47,
+          "fraction": 0.9791666666666666,
+          "complete_pairs": 23
+        },
+        "sufficient_w": {
+          "scenes": 35,
+          "fraction": 0.7291666666666666,
+          "complete_pairs": 13
+        },
+        "sufficient_v": {
+          "scenes": 32,
+          "fraction": 0.6666666666666666,
+          "complete_pairs": 12
+        },
+        "sufficient_w_and_v": {
+          "scenes": 27,
+          "fraction": 0.5625,
+          "complete_pairs": 9
+        },
+        "matched_comparison": {
+          "scenes": 27,
+          "fraction": 0.5625,
+          "complete_pairs": 9
+        }
+      },
+      "edge_denominators": {
+        "e_possible": 13248,
+        "e_material": 5450,
+        "w_nontrivial": 4376,
+        "w_matchable": 2447,
+        "w_full_high_material": 3726,
+        "w_full_high_nontrivial": 2842
+      },
+      "all_material_e_edges": {
+        "available": {
+          "scenes": 47,
+          "complete_pairs": 23,
+          "sessions": 37,
+          "counts": {
+            "material_edges": 5450,
+            "excludes_any_high": 1851,
+            "supports_all_high": 3599,
+            "nontrivial_v": 5225,
+            "all_v_inside": 131,
+            "all_v_outside": 94,
+            "v_high_tests": 19111,
+            "v_high_inside": 13727,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 71196,
+            "v_low_inside": 41574,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.3396330275229358,
+          "mean_scene_conflict_fraction": 0.38092171744849485,
+          "mean_pair_conflict_fraction": 0.3796917547843317,
+          "mean_session_conflict_fraction": 0.40109576195561275
+        },
+        "v_groups_sufficient": {
+          "scenes": 32,
+          "complete_pairs": 12,
+          "sessions": 28,
+          "counts": {
+            "material_edges": 4207,
+            "excludes_any_high": 1353,
+            "supports_all_high": 2854,
+            "nontrivial_v": 4043,
+            "all_v_inside": 92,
+            "all_v_outside": 72,
+            "v_high_tests": 14600,
+            "v_high_inside": 11449,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 54946,
+            "v_low_inside": 33109,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.3216068457333016,
+          "mean_scene_conflict_fraction": 0.3424727256132155,
+          "mean_pair_conflict_fraction": 0.3490239113206677,
+          "mean_session_conflict_fraction": 0.3463975996833056
+        }
+      },
+      "mean_counts_w_high_low_middle": [
+        3.125,
+        14.25,
+        2.625
+      ],
+      "mean_counts_v_high_low_middle": [
+        4.291666666666667,
+        12.916666666666666,
+        2.7916666666666665
+      ],
+      "max_centroid_margin_identity_error": 2.6645352591003757e-15,
+      "methods": {
+        "hard": {
+          "covered_scenes": 47,
+          "sufficient_scenes": 32,
+          "unconditional_coverage": 0.9791666666666666,
+          "qualifying_scene_fraction": 0.6666666666666666,
+          "complete_pairs": 12,
+          "all_pairs": 24,
+          "sessions": 28,
+          "mean_available_scenes": {
+            "high_inside": 0.8499408983451539,
+            "low_inside": 0.5964278667434453,
+            "inclusion_gap": 0.2799294564888781,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0425531914893617,
+            "all_outside": 0.023936170212765957,
+            "high_support_all_on_edge": 0.7659574468085106,
+            "high_excluded_on_edge": 0.23404255319148937,
+            "nontrivial_v": 0.9335106382978723,
+            "v_inside": 0.639627659574468,
+            "edge_q_gap": 0.954141008445319,
+            "edge_phi_distance": 2.709428026794104,
+            "w_inside": 0.6303191489361705,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8924913194444444,
+            "low_inside": 0.6218297308543174,
+            "inclusion_gap": 0.27066158859012723,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04296875,
+            "all_outside": 0.0234375,
+            "high_support_all_on_edge": 0.8125,
+            "high_excluded_on_edge": 0.1875,
+            "nontrivial_v": 0.93359375,
+            "v_inside": 0.6839843750000001,
+            "edge_q_gap": 0.9668307124937053,
+            "edge_phi_distance": 2.69450487897065,
+            "w_inside": 0.6792968750000001,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 32,
+            "low_inside": 32,
+            "inclusion_gap": 32,
+            "high_ambiguous": 32,
+            "low_ambiguous": 32,
+            "all_inside": 32,
+            "all_outside": 32,
+            "high_support_all_on_edge": 32,
+            "high_excluded_on_edge": 32,
+            "nontrivial_v": 32,
+            "v_inside": 32,
+            "edge_q_gap": 32,
+            "edge_phi_distance": 32,
+            "w_inside": 32,
+            "phi_ties": 32
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8835648148148149,
+            "low_inside": 0.6272447298412372,
+            "inclusion_gap": 0.2563200849735776,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.026041666666666668,
+            "all_outside": 0.03125,
+            "high_support_all_on_edge": 0.796875,
+            "high_excluded_on_edge": 0.203125,
+            "nontrivial_v": 0.9427083333333334,
+            "v_inside": 0.6888020833333334,
+            "edge_q_gap": 0.9633715758584714,
+            "edge_phi_distance": 2.7188548141567623,
+            "w_inside": 0.6856770833333332,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8977430555555556,
+            "low_inside": 0.6184120173419018,
+            "inclusion_gap": 0.2793310382136538,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.03794642857142857,
+            "all_outside": 0.017857142857142856,
+            "high_support_all_on_edge": 0.8125,
+            "high_excluded_on_edge": 0.1875,
+            "nontrivial_v": 0.9441964285714286,
+            "v_inside": 0.6828125,
+            "edge_q_gap": 0.9714238404634885,
+            "edge_phi_distance": 2.6168215608003247,
+            "w_inside": 0.6810267857142858,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5975694444444445,
+            0.18164904437882376,
+            0.4159204000656207
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 1488,
+            "low_candidates_tested": 4960,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 7520,
+            "all_ambiguous": 0
+          }
+        },
+        "random_hard": {
+          "covered_scenes": 47,
+          "sufficient_scenes": 32,
+          "unconditional_coverage": 0.9791666666666666,
+          "qualifying_scene_fraction": 0.6666666666666666,
+          "complete_pairs": 12,
+          "all_pairs": 24,
+          "sessions": 28,
+          "mean_available_scenes": {
+            "high_inside": 0.6946692418101993,
+            "low_inside": 0.5588611677299933,
+            "inclusion_gap": 0.16371165874908308,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013297872340425532,
+            "all_outside": 0.034574468085106384,
+            "high_support_all_on_edge": 0.5957446808510638,
+            "high_excluded_on_edge": 0.40425531914893614,
+            "nontrivial_v": 0.9521276595744681,
+            "v_inside": 0.5861702127659575,
+            "edge_q_gap": 0.7388890015825224,
+            "edge_phi_distance": 2.4634268146743046,
+            "w_inside": 0.5828457446808513,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.75916263640873,
+            "low_inside": 0.5794424281039627,
+            "inclusion_gap": 0.17972020830476715,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015625,
+            "all_outside": 0.02734375,
+            "high_support_all_on_edge": 0.640625,
+            "high_excluded_on_edge": 0.359375,
+            "nontrivial_v": 0.95703125,
+            "v_inside": 0.6333984375000002,
+            "edge_q_gap": 0.7322871068340155,
+            "edge_phi_distance": 2.4785176991251636,
+            "w_inside": 0.6337890625,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 32,
+            "low_inside": 32,
+            "inclusion_gap": 32,
+            "high_ambiguous": 32,
+            "low_ambiguous": 32,
+            "all_inside": 32,
+            "all_outside": 32,
+            "high_support_all_on_edge": 32,
+            "high_excluded_on_edge": 32,
+            "nontrivial_v": 32,
+            "v_inside": 32,
+            "edge_q_gap": 32,
+            "edge_phi_distance": 32,
+            "w_inside": 32,
+            "phi_ties": 32
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7468088624338626,
+            "low_inside": 0.5764026287234006,
+            "inclusion_gap": 0.17040623371046162,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010416666666666666,
+            "all_outside": 0.036458333333333336,
+            "high_support_all_on_edge": 0.6302083333333334,
+            "high_excluded_on_edge": 0.3697916666666667,
+            "nontrivial_v": 0.953125,
+            "v_inside": 0.6317708333333333,
+            "edge_q_gap": 0.7208876268361027,
+            "edge_phi_distance": 2.44644402250878,
+            "w_inside": 0.6377604166666667,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7632219033446713,
+            "low_inside": 0.5790281839717238,
+            "inclusion_gap": 0.18419371937294726,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.013392857142857142,
+            "all_outside": 0.022321428571428572,
+            "high_support_all_on_edge": 0.6428571428571429,
+            "high_excluded_on_edge": 0.35714285714285715,
+            "nontrivial_v": 0.9642857142857143,
+            "v_inside": 0.6339285714285715,
+            "edge_q_gap": 0.7382465461685703,
+            "edge_phi_distance": 2.458391964625887,
+            "w_inside": 0.6366071428571428,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.1896701388888889,
+            0.06098484848484848,
+            0.12868529040404036
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 1488,
+            "low_candidates_tested": 4960,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 7520,
+            "all_ambiguous": 0
+          }
+        },
+        "witness": {
+          "covered_scenes": 35,
+          "sufficient_scenes": 27,
+          "unconditional_coverage": 0.7291666666666666,
+          "qualifying_scene_fraction": 0.5625,
+          "complete_pairs": 9,
+          "all_pairs": 24,
+          "sessions": 24,
+          "mean_available_scenes": {
+            "high_inside": 0.7918183106575963,
+            "low_inside": 0.4860983293759167,
+            "inclusion_gap": 0.3057199812816796,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6654761904761904,
+            "high_excluded_on_edge": 0.3345238095238095,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5670833333333333,
+            "edge_q_gap": 0.7506272861815733,
+            "edge_phi_distance": 1.837838477081656,
+            "w_inside": 0.5379166666666666,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8335299088771312,
+            "low_inside": 0.49687921993886053,
+            "inclusion_gap": 0.33665068893827055,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6697530864197531,
+            "high_excluded_on_edge": 0.33024691358024694,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5876543209876544,
+            "edge_q_gap": 0.7423561043367086,
+            "edge_phi_distance": 1.7612752330724957,
+            "w_inside": 0.544675925925926,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 27,
+            "low_inside": 27,
+            "inclusion_gap": 27,
+            "high_ambiguous": 27,
+            "low_ambiguous": 27,
+            "all_inside": 27,
+            "all_outside": 27,
+            "high_support_all_on_edge": 27,
+            "high_excluded_on_edge": 27,
+            "nontrivial_v": 27,
+            "v_inside": 27,
+            "edge_q_gap": 27,
+            "edge_phi_distance": 27,
+            "w_inside": 27,
+            "phi_ties": 27
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7990024250440917,
+            "low_inside": 0.5036170902898844,
+            "inclusion_gap": 0.29538533475420725,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6365740740740741,
+            "high_excluded_on_edge": 0.3634259259259259,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5891203703703705,
+            "edge_q_gap": 0.7611982211508103,
+            "edge_phi_distance": 1.590958289494684,
+            "w_inside": 0.5590277777777778,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8437882357804232,
+            "low_inside": 0.48828924938759505,
+            "inclusion_gap": 0.35549898639282834,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6840277777777777,
+            "high_excluded_on_edge": 0.3159722222222222,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5819878472222223,
+            "edge_q_gap": 0.7427303332629748,
+            "edge_phi_distance": 1.6737180472319348,
+            "w_inside": 0.5380208333333333,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.570679012345679,
+            0.22334939932979148,
+            0.34732961301588744
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 840,
+            "low_candidates_tested": 3722,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5400,
+            "all_ambiguous": 0
+          }
+        },
+        "hard_matched": {
+          "covered_scenes": 35,
+          "sufficient_scenes": 27,
+          "unconditional_coverage": 0.7291666666666666,
+          "qualifying_scene_fraction": 0.5625,
+          "complete_pairs": 9,
+          "all_pairs": 24,
+          "sessions": 24,
+          "mean_available_scenes": {
+            "high_inside": 0.7852990362811791,
+            "low_inside": 0.49895991101016535,
+            "inclusion_gap": 0.28633912527101385,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6583333333333332,
+            "high_excluded_on_edge": 0.3416666666666666,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.567559523809524,
+            "edge_q_gap": 0.7614002782885452,
+            "edge_phi_distance": 1.833753234003786,
+            "w_inside": 0.5473214285714286,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8297086272780717,
+            "low_inside": 0.5093002714121995,
+            "inclusion_gap": 0.32040835586587224,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6651234567901234,
+            "high_excluded_on_edge": 0.3348765432098766,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5878086419753086,
+            "edge_q_gap": 0.755040174129491,
+            "edge_phi_distance": 1.7551298984889496,
+            "w_inside": 0.5540895061728395,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 27,
+            "low_inside": 27,
+            "inclusion_gap": 27,
+            "high_ambiguous": 27,
+            "low_ambiguous": 27,
+            "all_inside": 27,
+            "all_outside": 27,
+            "high_support_all_on_edge": 27,
+            "high_excluded_on_edge": 27,
+            "nontrivial_v": 27,
+            "v_inside": 27,
+            "edge_q_gap": 27,
+            "edge_phi_distance": 27,
+            "w_inside": 27,
+            "phi_ties": 27
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7970899470899471,
+            "low_inside": 0.5206202804548393,
+            "inclusion_gap": 0.27646966663510775,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6296296296296297,
+            "high_excluded_on_edge": 0.37037037037037035,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5886574074074075,
+            "edge_q_gap": 0.775657317035236,
+            "edge_phi_distance": 1.578374204288546,
+            "w_inside": 0.5651620370370369,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.845342468584656,
+            "low_inside": 0.5026270646904838,
+            "inclusion_gap": 0.34271540389417227,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6840277777777777,
+            "high_excluded_on_edge": 0.3159722222222222,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5838975694444444,
+            "edge_q_gap": 0.7554977691325425,
+            "edge_phi_distance": 1.674287910889847,
+            "w_inside": 0.5477430555555555,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.4552469135802469,
+            0.1900629085269608,
+            0.2651840050532861
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 840,
+            "low_candidates_tested": 3722,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5400,
+            "all_ambiguous": 0
+          }
+        },
+        "random_matched": {
+          "covered_scenes": 35,
+          "sufficient_scenes": 27,
+          "unconditional_coverage": 0.7291666666666666,
+          "qualifying_scene_fraction": 0.5625,
+          "complete_pairs": 9,
+          "all_pairs": 24,
+          "sessions": 24,
+          "mean_available_scenes": {
+            "high_inside": 0.7823526077097503,
+            "low_inside": 0.4932941702015121,
+            "inclusion_gap": 0.28905843750823856,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6499999999999999,
+            "high_excluded_on_edge": 0.3499999999999999,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5627380952380953,
+            "edge_q_gap": 0.7515948188740152,
+            "edge_phi_distance": 1.825240210459422,
+            "w_inside": 0.5457738095238094,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8181731334509109,
+            "low_inside": 0.5055395977781599,
+            "inclusion_gap": 0.3126335356727514,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6466049382716049,
+            "high_excluded_on_edge": 0.35339506172839513,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5829475308641975,
+            "edge_q_gap": 0.7438264720209401,
+            "edge_phi_distance": 1.7474078334389358,
+            "w_inside": 0.5518518518518517,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 27,
+            "low_inside": 27,
+            "inclusion_gap": 27,
+            "high_ambiguous": 27,
+            "low_ambiguous": 27,
+            "all_inside": 27,
+            "all_outside": 27,
+            "high_support_all_on_edge": 27,
+            "high_excluded_on_edge": 27,
+            "nontrivial_v": 27,
+            "v_inside": 27,
+            "edge_q_gap": 27,
+            "edge_phi_distance": 27,
+            "w_inside": 27,
+            "phi_ties": 27
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7879850088183421,
+            "low_inside": 0.5158110000021764,
+            "inclusion_gap": 0.27217400881616566,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6365740740740741,
+            "high_excluded_on_edge": 0.3634259259259259,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5869212962962963,
+            "edge_q_gap": 0.7634377763358839,
+            "edge_phi_distance": 1.5683162427768749,
+            "w_inside": 0.5659722222222222,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8312582671957672,
+            "low_inside": 0.49690769130107354,
+            "inclusion_gap": 0.3343505758946936,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.665798611111111,
+            "high_excluded_on_edge": 0.33420138888888884,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5776475694444444,
+            "edge_q_gap": 0.7439132845748294,
+            "edge_phi_distance": 1.6589426661416444,
+            "w_inside": 0.5459635416666667,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.4541152263374485,
+            0.1635467957363382,
+            0.2905684306011103
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 840,
+            "low_candidates_tested": 3722,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5400,
+            "all_ambiguous": 0
+          }
+        },
+        "shuffled_witness_matched": {
+          "covered_scenes": 35,
+          "sufficient_scenes": 27,
+          "unconditional_coverage": 0.7291666666666666,
+          "qualifying_scene_fraction": 0.5625,
+          "complete_pairs": 9,
+          "all_pairs": 24,
+          "sessions": 24,
+          "mean_available_scenes": {
+            "high_inside": 0.7666099773242631,
+            "low_inside": 0.4885374094736655,
+            "inclusion_gap": 0.2780725678505975,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6333333333333333,
+            "high_excluded_on_edge": 0.36666666666666664,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.560297619047619,
+            "edge_q_gap": 0.7496121564474534,
+            "edge_phi_distance": 1.8357235775597693,
+            "w_inside": 0.5354166666666667,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8101116990005878,
+            "low_inside": 0.4959721764256078,
+            "inclusion_gap": 0.31413952257498007,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6373456790123457,
+            "high_excluded_on_edge": 0.3626543209876543,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5767746913580248,
+            "edge_q_gap": 0.741142534820066,
+            "edge_phi_distance": 1.7550650966807912,
+            "w_inside": 0.5416666666666666,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 27,
+            "low_inside": 27,
+            "inclusion_gap": 27,
+            "high_ambiguous": 27,
+            "low_ambiguous": 27,
+            "all_inside": 27,
+            "all_outside": 27,
+            "high_support_all_on_edge": 27,
+            "high_excluded_on_edge": 27,
+            "nontrivial_v": 27,
+            "v_inside": 27,
+            "edge_q_gap": 27,
+            "edge_phi_distance": 27,
+            "w_inside": 27,
+            "phi_ties": 27
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7831073633156965,
+            "low_inside": 0.5141723098524569,
+            "inclusion_gap": 0.26893505346323976,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6226851851851852,
+            "high_excluded_on_edge": 0.37731481481481477,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5856481481481481,
+            "edge_q_gap": 0.7613778846890519,
+            "edge_phi_distance": 1.5923217630529802,
+            "w_inside": 0.5534722222222223,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8231502149470898,
+            "low_inside": 0.4894502377728481,
+            "inclusion_gap": 0.3336999771742419,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6527777777777778,
+            "high_excluded_on_edge": 0.34722222222222215,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5720920138888889,
+            "edge_q_gap": 0.7415029692112812,
+            "edge_phi_distance": 1.6710544026095293,
+            "w_inside": 0.5354166666666665,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.45545267489711927,
+            0.18850293981012933,
+            0.26694973508699005
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 840,
+            "low_candidates_tested": 3722,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5400,
+            "all_ambiguous": 0
+          }
+        },
+        "expert_matched": {
+          "covered_scenes": 35,
+          "sufficient_scenes": 27,
+          "unconditional_coverage": 0.7291666666666666,
+          "qualifying_scene_fraction": 0.5625,
+          "complete_pairs": 9,
+          "all_pairs": 24,
+          "sessions": 24,
+          "mean_available_scenes": {
+            "high_inside": 0.8303897392290248,
+            "low_inside": 0.5113227074660069,
+            "inclusion_gap": 0.31906703176301804,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7071428571428571,
+            "high_excluded_on_edge": 0.2928571428571428,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5897619047619046,
+            "edge_q_gap": 0.7541112753161736,
+            "edge_phi_distance": 1.8237102064240418,
+            "w_inside": 0.5536904761904763,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8526657113462668,
+            "low_inside": 0.5214642262844879,
+            "inclusion_gap": 0.3312014850617792,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6929012345679012,
+            "high_excluded_on_edge": 0.3070987654320988,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6108024691358025,
+            "edge_q_gap": 0.7464912316034733,
+            "edge_phi_distance": 1.7548594694806723,
+            "w_inside": 0.5590277777777778,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 27,
+            "low_inside": 27,
+            "inclusion_gap": 27,
+            "high_ambiguous": 27,
+            "low_ambiguous": 27,
+            "all_inside": 27,
+            "all_outside": 27,
+            "high_support_all_on_edge": 27,
+            "high_excluded_on_edge": 27,
+            "nontrivial_v": 27,
+            "v_inside": 27,
+            "edge_q_gap": 27,
+            "edge_phi_distance": 27,
+            "w_inside": 27,
+            "phi_ties": 27
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8243110670194003,
+            "low_inside": 0.5277009890980479,
+            "inclusion_gap": 0.29661007792135247,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6574074074074074,
+            "high_excluded_on_edge": 0.34259259259259256,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6155092592592593,
+            "edge_q_gap": 0.7650928679493952,
+            "edge_phi_distance": 1.6093371263490321,
+            "w_inside": 0.5736111111111111,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8630590691137567,
+            "low_inside": 0.5143250455290896,
+            "inclusion_gap": 0.348734023584667,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7100694444444443,
+            "high_excluded_on_edge": 0.2899305555555555,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.606857638888889,
+            "edge_q_gap": 0.746757434208125,
+            "edge_phi_distance": 1.671989281380138,
+            "w_inside": 0.55234375,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5698559670781893,
+            0.20072398552790707,
+            0.3691319815502822
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 840,
+            "low_candidates_tested": 3722,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5400,
+            "all_ambiguous": 0
+          }
+        },
+        "centroid_matched": {
+          "covered_scenes": 35,
+          "sufficient_scenes": 27,
+          "unconditional_coverage": 0.7291666666666666,
+          "qualifying_scene_fraction": 0.5625,
+          "complete_pairs": 9,
+          "all_pairs": 24,
+          "sessions": 24,
+          "mean_available_scenes": {
+            "high_inside": 0.8349929138321995,
+            "low_inside": 0.5176891825924334,
+            "inclusion_gap": 0.31730373123976613,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7214285714285713,
+            "high_excluded_on_edge": 0.2785714285714286,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.5936904761904761,
+            "edge_q_gap": 0.7539021465947131,
+            "edge_phi_distance": 1.8376928582002867,
+            "w_inside": 0.5572619047619048,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8632624191651969,
+            "low_inside": 0.5281506483712367,
+            "inclusion_gap": 0.3351117707939603,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7160493827160493,
+            "high_excluded_on_edge": 0.2839506172839506,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6138117283950616,
+            "edge_q_gap": 0.7461871604342597,
+            "edge_phi_distance": 1.7681415321373881,
+            "w_inside": 0.5634259259259259,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 27,
+            "low_inside": 27,
+            "inclusion_gap": 27,
+            "high_ambiguous": 27,
+            "low_ambiguous": 27,
+            "all_inside": 27,
+            "all_outside": 27,
+            "high_support_all_on_edge": 27,
+            "high_excluded_on_edge": 27,
+            "nontrivial_v": 27,
+            "v_inside": 27,
+            "edge_q_gap": 27,
+            "edge_phi_distance": 27,
+            "w_inside": 27,
+            "phi_ties": 27
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8427138447971781,
+            "low_inside": 0.5384651500460323,
+            "inclusion_gap": 0.30424869475114574,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6921296296296297,
+            "high_excluded_on_edge": 0.30787037037037035,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6210648148148148,
+            "edge_q_gap": 0.7645868960633371,
+            "edge_phi_distance": 1.6191934375686152,
+            "w_inside": 0.5784722222222222,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8730706431878307,
+            "low_inside": 0.5196000384419501,
+            "inclusion_gap": 0.3534706047458805,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7309027777777777,
+            "high_excluded_on_edge": 0.2690972222222222,
+            "nontrivial_v": 1.0,
+            "v_inside": 0.6081597222222221,
+            "edge_q_gap": 0.7468651545577741,
+            "edge_phi_distance": 1.6864224754956358,
+            "w_inside": 0.5574218750000001,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.649074074074074,
+            0.20654786390080504,
+            0.44252621017326893
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 840,
+            "low_candidates_tested": 3722,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5400,
+            "all_ambiguous": 0
+          }
+        }
+      },
+      "contrasts": {
+        "hard": {
+          "high_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.059885728982951206,
+            "mean_complete_pair_delta": -0.07862103174603173,
+            "mean_session_balanced_delta": -0.060349495701058194
+          },
+          "low_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.13959185634022234,
+            "mean_complete_pair_delta": -0.14389155234743475,
+            "mean_session_balanced_delta": -0.14806647940839118
+          },
+          "inclusion_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.07970612735727114,
+            "mean_complete_pair_delta": 0.06527052060140298,
+            "mean_session_balanced_delta": 0.08771698370733298
+          },
+          "all_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.037037037037037035,
+            "mean_complete_pair_delta": -0.020833333333333332,
+            "mean_session_balanced_delta": -0.0390625
+          },
+          "nontrivial_v": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.06481481481481481,
+            "mean_complete_pair_delta": 0.04861111111111111,
+            "mean_session_balanced_delta": 0.059895833333333336
+          },
+          "edge_q_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.22801475971832133,
+            "mean_complete_pair_delta": -0.20566978281758058,
+            "mean_session_balanced_delta": -0.23332723174406567
+          },
+          "edge_phi_distance": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -1.0785870087069251,
+            "mean_complete_pair_delta": -1.1411959974674206,
+            "mean_session_balanced_delta": -1.0753702843167974
+          },
+          "w_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.15416666666666667,
+            "mean_complete_pair_delta": -0.14791666666666667,
+            "mean_session_balanced_delta": -0.16523437500000002
+          },
+          "overlap_with_witness": 0.041666666666666664
+        },
+        "random_hard": {
+          "high_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.06341122868900646,
+            "mean_complete_pair_delta": 0.034121472663139335,
+            "mean_session_balanced_delta": 0.06078455687830688
+          },
+          "low_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.10041868081083766,
+            "mean_complete_pair_delta": -0.09792239351062881,
+            "mean_session_balanced_delta": -0.11560692167309812
+          },
+          "inclusion_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.1638299094998441,
+            "mean_complete_pair_delta": 0.13204386617376812,
+            "mean_session_balanced_delta": 0.17639147855140502
+          },
+          "all_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.013888888888888888,
+            "mean_complete_pair_delta": -0.006944444444444444,
+            "mean_session_balanced_delta": -0.015625
+          },
+          "nontrivial_v": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.046296296296296294,
+            "mean_complete_pair_delta": 0.041666666666666664,
+            "mean_session_balanced_delta": 0.041666666666666664
+          },
+          "edge_q_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.02896499978949244,
+            "mean_complete_pair_delta": 0.04026425967244735,
+            "mean_session_balanced_delta": 0.021686261537004436
+          },
+          "edge_phi_distance": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.716706617760895,
+            "mean_complete_pair_delta": -0.93764034842179,
+            "mean_session_balanced_delta": -0.7709746964021845
+          },
+          "w_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.10370370370370371,
+            "mean_complete_pair_delta": -0.10763888888888891,
+            "mean_session_balanced_delta": -0.11901041666666669
+          },
+          "overlap_with_witness": 0.05555555555555555
+        },
+        "hard_matched": {
+          "high_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0038212815990593734,
+            "mean_complete_pair_delta": 0.0019124779541446295,
+            "mean_session_balanced_delta": -0.0015542328042328125
+          },
+          "low_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.01242105147333906,
+            "mean_complete_pair_delta": -0.01700319016495488,
+            "mean_session_balanced_delta": -0.014337815302888838
+          },
+          "inclusion_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.016242333072398436,
+            "mean_complete_pair_delta": 0.018915668119099498,
+            "mean_session_balanced_delta": 0.01278358249865603
+          },
+          "all_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.012684069792782042,
+            "mean_complete_pair_delta": -0.01445909588442567,
+            "mean_session_balanced_delta": -0.012767435869567844
+          },
+          "edge_phi_distance": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.00614533458354587,
+            "mean_complete_pair_delta": 0.012584085206138481,
+            "mean_session_balanced_delta": -0.0005698636579130056
+          },
+          "w_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.009413580246913588,
+            "mean_complete_pair_delta": -0.006134259259259262,
+            "mean_session_balanced_delta": -0.009722222222222228
+          },
+          "overlap_with_witness": 0.43364197530864196
+        },
+        "random_matched": {
+          "high_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.015356775426219866,
+            "mean_complete_pair_delta": 0.01101741622574956,
+            "mean_session_balanced_delta": 0.012529968584656076
+          },
+          "low_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.008660377839299408,
+            "mean_complete_pair_delta": -0.012193909712292068,
+            "mean_session_balanced_delta": -0.008618441913478679
+          },
+          "inclusion_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.024017153265519293,
+            "mean_complete_pair_delta": 0.02321132593804164,
+            "mean_session_balanced_delta": 0.02114841049813478
+          },
+          "all_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.0014703676842316108,
+            "mean_complete_pair_delta": -0.002239555185073655,
+            "mean_session_balanced_delta": -0.0011829513118547148
+          },
+          "edge_phi_distance": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.01386739963355945,
+            "mean_complete_pair_delta": 0.02264204671780949,
+            "mean_session_balanced_delta": 0.014775381090290363
+          },
+          "w_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.007175925925925929,
+            "mean_complete_pair_delta": -0.006944444444444438,
+            "mean_session_balanced_delta": -0.00794270833333334
+          },
+          "overlap_with_witness": 0.4475308641975308
+        },
+        "shuffled_witness_matched": {
+          "high_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.023418209876543212,
+            "mean_complete_pair_delta": 0.01589506172839507,
+            "mean_session_balanced_delta": 0.02063802083333333
+          },
+          "low_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0009070435132526563,
+            "mean_complete_pair_delta": -0.010555219562572512,
+            "mean_session_balanced_delta": -0.0011609883852530978
+          },
+          "inclusion_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.02251116636329055,
+            "mean_complete_pair_delta": 0.02645028129096756,
+            "mean_session_balanced_delta": 0.021799009218586435
+          },
+          "all_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0012135695166427191,
+            "mean_complete_pair_delta": -0.0001796635382416176,
+            "mean_session_balanced_delta": 0.0012273640516935007
+          },
+          "edge_phi_distance": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.006210136391703815,
+            "mean_complete_pair_delta": -0.0013634735582957777,
+            "mean_session_balanced_delta": 0.002663644622404889
+          },
+          "w_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0030092592592592506,
+            "mean_complete_pair_delta": 0.005555555555555551,
+            "mean_session_balanced_delta": 0.0026041666666666552
+          },
+          "overlap_with_witness": 0.5925925925925926
+        },
+        "expert_matched": {
+          "high_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.019135802469135803,
+            "mean_complete_pair_delta": -0.025308641975308632,
+            "mean_session_balanced_delta": -0.019270833333333334
+          },
+          "low_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.024585006345627262,
+            "mean_complete_pair_delta": -0.02408389880816353,
+            "mean_session_balanced_delta": -0.026035796141494677
+          },
+          "inclusion_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.005449203876491464,
+            "mean_complete_pair_delta": -0.0012247431671451236,
+            "mean_session_balanced_delta": 0.006764962808161345
+          },
+          "all_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.004135127266764651,
+            "mean_complete_pair_delta": -0.003894646798584999,
+            "mean_session_balanced_delta": -0.004027100945150397
+          },
+          "edge_phi_distance": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0064157635918231605,
+            "mean_complete_pair_delta": -0.01837883685434761,
+            "mean_session_balanced_delta": 0.0017287658517958077
+          },
+          "w_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.014351851851851852,
+            "mean_complete_pair_delta": -0.014583333333333328,
+            "mean_session_balanced_delta": -0.01432291666666667
+          },
+          "overlap_with_witness": 0.4552469135802469
+        },
+        "centroid_matched": {
+          "high_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.02973251028806585,
+            "mean_complete_pair_delta": -0.043711419753086414,
+            "mean_session_balanced_delta": -0.029282407407407413
+          },
+          "low_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.03127142843237614,
+            "mean_complete_pair_delta": -0.03484805975614799,
+            "mean_session_balanced_delta": -0.03131078905435523
+          },
+          "inclusion_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0015389181443103037,
+            "mean_complete_pair_delta": -0.008863359996938427,
+            "mean_session_balanced_delta": 0.0020283816469478266
+          },
+          "all_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.0038310560975511354,
+            "mean_complete_pair_delta": -0.003388674912526843,
+            "mean_session_balanced_delta": -0.004134821294799497
+          },
+          "edge_phi_distance": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.006866299064892848,
+            "mean_complete_pair_delta": -0.028235148073930745,
+            "mean_session_balanced_delta": -0.012704428263701379
+          },
+          "w_inside": {
+            "scenes": 27,
+            "complete_pairs": 9,
+            "sessions": 24,
+            "mean_scene_delta": -0.018750000000000003,
+            "mean_complete_pair_delta": -0.019444444444444445,
+            "mean_session_balanced_delta": -0.01940104166666667
+          },
+          "overlap_with_witness": 0.4552469135802469
+        }
+      },
+      "mean_matched_edge_count": 7.814814814814815,
+      "full_budget_matched_scenes": 26,
+      "nearest_action": {
+        "w_high_centroid": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6564698515979939,
+          "mean_v_oracle_regret": 0.22874816609605442,
+          "v_high_fraction": 0.5625,
+          "conditional_sufficient_w_and_v_q": 0.8309474411483478,
+          "distance_mean": 0.38194508839799823
+        },
+        "w_high_medoid": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6452082359472237,
+          "mean_v_oracle_regret": 0.24000978174682466,
+          "v_high_fraction": 0.5625,
+          "conditional_sufficient_w_and_v_q": 0.8101741337721919,
+          "distance_mean": 0.3922053250922976
+        },
+        "train_expert": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6833685908925681,
+          "mean_v_oracle_regret": 0.2018494268014802,
+          "v_high_fraction": 0.5833333333333334,
+          "conditional_sufficient_w_and_v_q": 0.7980701395719954,
+          "distance_mean": 0.34451691051641004
+        },
+        "random": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.35204736570920964,
+          "mean_v_oracle_regret": 0.5331706519848387,
+          "v_high_fraction": 0.22916666666666666,
+          "conditional_sufficient_w_and_v_q": 0.49613850814119853,
+          "distance_mean": null
+        },
+        "distinct_centroid_medoid_choice_fraction": 0.3125
+      },
+      "v_oracle_mean": 0.8852180176940484
+    },
+    "v2": {
+      "denominator_scenes": 48,
+      "denominator_pairs": 24,
+      "all_sessions": 38,
+      "coverage": {
+        "material_e": {
+          "scenes": 47,
+          "fraction": 0.9791666666666666,
+          "complete_pairs": 23
+        },
+        "sufficient_w": {
+          "scenes": 36,
+          "fraction": 0.75,
+          "complete_pairs": 15
+        },
+        "sufficient_v": {
+          "scenes": 30,
+          "fraction": 0.625,
+          "complete_pairs": 10
+        },
+        "sufficient_w_and_v": {
+          "scenes": 24,
+          "fraction": 0.5,
+          "complete_pairs": 8
+        },
+        "matched_comparison": {
+          "scenes": 24,
+          "fraction": 0.5,
+          "complete_pairs": 8
+        }
+      },
+      "edge_denominators": {
+        "e_possible": 13248,
+        "e_material": 5060,
+        "w_nontrivial": 4016,
+        "w_matchable": 2410,
+        "w_full_high_material": 3362,
+        "w_full_high_nontrivial": 2495
+      },
+      "all_material_e_edges": {
+        "available": {
+          "scenes": 47,
+          "complete_pairs": 23,
+          "sessions": 37,
+          "counts": {
+            "material_edges": 5060,
+            "excludes_any_high": 1730,
+            "supports_all_high": 3330,
+            "nontrivial_v": 4861,
+            "all_v_inside": 124,
+            "all_v_outside": 75,
+            "v_high_tests": 19169,
+            "v_high_inside": 13217,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 60543,
+            "v_low_inside": 35204,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.34189723320158105,
+          "mean_scene_conflict_fraction": 0.38439569026724746,
+          "mean_pair_conflict_fraction": 0.38358501512114523,
+          "mean_session_conflict_fraction": 0.3963550218888623
+        },
+        "v_groups_sufficient": {
+          "scenes": 30,
+          "complete_pairs": 10,
+          "sessions": 25,
+          "counts": {
+            "material_edges": 3632,
+            "excludes_any_high": 1221,
+            "supports_all_high": 2411,
+            "nontrivial_v": 3486,
+            "all_v_inside": 89,
+            "all_v_outside": 57,
+            "v_high_tests": 13618,
+            "v_high_inside": 10437,
+            "v_high_ambiguous": 0,
+            "v_low_tests": 43852,
+            "v_low_inside": 25850,
+            "v_low_ambiguous": 0
+          },
+          "material_edges_excluding_any_high_fraction": 0.3361784140969163,
+          "mean_scene_conflict_fraction": 0.3560307420416959,
+          "mean_pair_conflict_fraction": 0.33781151631474604,
+          "mean_session_conflict_fraction": 0.35695835181854285
+        }
+      },
+      "mean_counts_w_high_low_middle": [
+        4.375,
+        12.895833333333334,
+        2.7291666666666665
+      ],
+      "mean_counts_v_high_low_middle": [
+        4.8125,
+        11.770833333333334,
+        3.4166666666666665
+      ],
+      "max_centroid_margin_identity_error": 2.6645352591003757e-15,
+      "methods": {
+        "hard": {
+          "covered_scenes": 47,
+          "sufficient_scenes": 30,
+          "unconditional_coverage": 0.9791666666666666,
+          "qualifying_scene_fraction": 0.625,
+          "complete_pairs": 10,
+          "all_pairs": 24,
+          "sessions": 25,
+          "mean_available_scenes": {
+            "high_inside": 0.8441563238770685,
+            "low_inside": 0.5976696380859522,
+            "inclusion_gap": 0.2792279717331692,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0425531914893617,
+            "all_outside": 0.018617021276595744,
+            "high_support_all_on_edge": 0.7340425531914894,
+            "high_excluded_on_edge": 0.26595744680851063,
+            "nontrivial_v": 0.9388297872340425,
+            "v_inside": 0.6547872340425531,
+            "edge_q_gap": 0.964640714508731,
+            "edge_phi_distance": 2.600564003725641,
+            "w_inside": 0.6466755319148937,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8818865740740739,
+            "low_inside": 0.6218386049544137,
+            "inclusion_gap": 0.2600479691196603,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0375,
+            "all_outside": 0.016666666666666666,
+            "high_support_all_on_edge": 0.775,
+            "high_excluded_on_edge": 0.225,
+            "nontrivial_v": 0.9458333333333333,
+            "v_inside": 0.7033333333333335,
+            "edge_q_gap": 0.9770439689367422,
+            "edge_phi_distance": 2.5699119116663125,
+            "w_inside": 0.703125,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 30,
+            "low_inside": 30,
+            "inclusion_gap": 30,
+            "high_ambiguous": 30,
+            "low_ambiguous": 30,
+            "all_inside": 30,
+            "all_outside": 30,
+            "high_support_all_on_edge": 30,
+            "high_excluded_on_edge": 30,
+            "nontrivial_v": 30,
+            "v_inside": 30,
+            "edge_q_gap": 30,
+            "edge_phi_distance": 30,
+            "w_inside": 30,
+            "phi_ties": 30
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8902777777777777,
+            "low_inside": 0.6356088789682541,
+            "inclusion_gap": 0.25466889880952376,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.04375,
+            "all_outside": 0.025,
+            "high_support_all_on_edge": 0.7875,
+            "high_excluded_on_edge": 0.2125,
+            "nontrivial_v": 0.93125,
+            "v_inside": 0.71375,
+            "edge_q_gap": 0.97203905608967,
+            "edge_phi_distance": 2.7274943265375966,
+            "w_inside": 0.7275,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8914930555555555,
+            "low_inside": 0.6238949081963787,
+            "inclusion_gap": 0.2675981473591767,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0375,
+            "all_outside": 0.01,
+            "high_support_all_on_edge": 0.7775,
+            "high_excluded_on_edge": 0.2225,
+            "nontrivial_v": 0.9525,
+            "v_inside": 0.705625,
+            "edge_q_gap": 0.9813526616630714,
+            "edge_phi_distance": 2.5318352613107113,
+            "w_inside": 0.7096250000000001,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.6032407407407407,
+            0.18929052429052426,
+            0.41395021645021646
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 1688,
+            "low_candidates_tested": 4520,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 7520,
+            "all_ambiguous": 0
+          }
+        },
+        "random_hard": {
+          "covered_scenes": 47,
+          "sufficient_scenes": 30,
+          "unconditional_coverage": 0.9791666666666666,
+          "qualifying_scene_fraction": 0.625,
+          "complete_pairs": 10,
+          "all_pairs": 24,
+          "sessions": 25,
+          "mean_available_scenes": {
+            "high_inside": 0.7021688196555218,
+            "low_inside": 0.5648965113598771,
+            "inclusion_gap": 0.16930545431011176,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.034574468085106384,
+            "all_outside": 0.0398936170212766,
+            "high_support_all_on_edge": 0.6223404255319149,
+            "high_excluded_on_edge": 0.3776595744680851,
+            "nontrivial_v": 0.925531914893617,
+            "v_inside": 0.6037234042553191,
+            "edge_q_gap": 0.7860823337176843,
+            "edge_phi_distance": 2.6179243827367795,
+            "w_inside": 0.603590425531915,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.7523561507936507,
+            "low_inside": 0.5734068362193361,
+            "inclusion_gap": 0.17894931457431454,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.03333333333333333,
+            "all_outside": 0.03333333333333333,
+            "high_support_all_on_edge": 0.6708333333333333,
+            "high_excluded_on_edge": 0.32916666666666666,
+            "nontrivial_v": 0.9333333333333333,
+            "v_inside": 0.6339583333333333,
+            "edge_q_gap": 0.7929514088132852,
+            "edge_phi_distance": 2.693008665985205,
+            "w_inside": 0.6425000000000002,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 30,
+            "low_inside": 30,
+            "inclusion_gap": 30,
+            "high_ambiguous": 30,
+            "low_ambiguous": 30,
+            "all_inside": 30,
+            "all_outside": 30,
+            "high_support_all_on_edge": 30,
+            "high_excluded_on_edge": 30,
+            "nontrivial_v": 30,
+            "v_inside": 30,
+            "edge_q_gap": 30,
+            "edge_phi_distance": 30,
+            "w_inside": 30,
+            "phi_ties": 30
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7970238095238096,
+            "low_inside": 0.5909309613997115,
+            "inclusion_gap": 0.2060928481240981,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0375,
+            "all_outside": 0.05,
+            "high_support_all_on_edge": 0.71875,
+            "high_excluded_on_edge": 0.28125,
+            "nontrivial_v": 0.9125,
+            "v_inside": 0.659375,
+            "edge_q_gap": 0.7852780777721917,
+            "edge_phi_distance": 2.591696166820582,
+            "w_inside": 0.6815625,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7563839285714287,
+            "low_inside": 0.5768035714285712,
+            "inclusion_gap": 0.1795803571428571,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.035,
+            "all_outside": 0.025,
+            "high_support_all_on_edge": 0.6675,
+            "high_excluded_on_edge": 0.3325,
+            "nontrivial_v": 0.94,
+            "v_inside": 0.63375,
+            "edge_q_gap": 0.7943369899240286,
+            "edge_phi_distance": 2.659444776493024,
+            "w_inside": 0.64,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.2694444444444445,
+            0.0797722321251733,
+            0.18967221231927117
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 1688,
+            "low_candidates_tested": 4520,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 7520,
+            "all_ambiguous": 0
+          }
+        },
+        "witness": {
+          "covered_scenes": 36,
+          "sufficient_scenes": 24,
+          "unconditional_coverage": 0.75,
+          "qualifying_scene_fraction": 0.5,
+          "complete_pairs": 8,
+          "all_pairs": 24,
+          "sessions": 21,
+          "mean_available_scenes": {
+            "high_inside": 0.8324170524691358,
+            "low_inside": 0.46221190979237303,
+            "inclusion_gap": 0.37020514267676286,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.003472222222222222,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6747685185185185,
+            "high_excluded_on_edge": 0.32523148148148145,
+            "nontrivial_v": 0.9965277777777778,
+            "v_inside": 0.5817129629629628,
+            "edge_q_gap": 0.8250421345174858,
+            "edge_phi_distance": 1.9803395599416507,
+            "w_inside": 0.5514467592592593,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8128616898148149,
+            "low_inside": 0.48717450934822265,
+            "inclusion_gap": 0.32568718046659223,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.005208333333333333,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.576388888888889,
+            "high_excluded_on_edge": 0.4236111111111111,
+            "nontrivial_v": 0.9947916666666666,
+            "v_inside": 0.6046006944444445,
+            "edge_q_gap": 0.8317763710122236,
+            "edge_phi_distance": 1.948635400465707,
+            "w_inside": 0.5716145833333334,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 24,
+            "low_inside": 24,
+            "inclusion_gap": 24,
+            "high_ambiguous": 24,
+            "low_ambiguous": 24,
+            "all_inside": 24,
+            "all_outside": 24,
+            "high_support_all_on_edge": 24,
+            "high_excluded_on_edge": 24,
+            "nontrivial_v": 24,
+            "v_inside": 24,
+            "edge_q_gap": 24,
+            "edge_phi_distance": 24,
+            "w_inside": 24,
+            "phi_ties": 24
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8179253472222222,
+            "low_inside": 0.5228064687049062,
+            "inclusion_gap": 0.29511887851731605,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0078125,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6302083333333334,
+            "high_excluded_on_edge": 0.36979166666666663,
+            "nontrivial_v": 0.9921875,
+            "v_inside": 0.6299479166666667,
+            "edge_q_gap": 0.8346226086744144,
+            "edge_phi_distance": 1.9120787055908612,
+            "w_inside": 0.61015625,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8313373960695388,
+            "low_inside": 0.4910608338129346,
+            "inclusion_gap": 0.3402765622566043,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.005952380952380952,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6061507936507937,
+            "high_excluded_on_edge": 0.3938492063492063,
+            "nontrivial_v": 0.9940476190476191,
+            "v_inside": 0.6076884920634921,
+            "edge_q_gap": 0.8307138906194499,
+            "edge_phi_distance": 1.8586651073080218,
+            "w_inside": 0.5723214285714286,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5443948412698413,
+            0.20022243891729183,
+            0.3441724023525494
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 888,
+            "low_candidates_tested": 3546,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5560,
+            "all_ambiguous": 0
+          }
+        },
+        "hard_matched": {
+          "covered_scenes": 36,
+          "sufficient_scenes": 24,
+          "unconditional_coverage": 0.75,
+          "qualifying_scene_fraction": 0.5,
+          "complete_pairs": 8,
+          "all_pairs": 24,
+          "sessions": 21,
+          "mean_available_scenes": {
+            "high_inside": 0.7991898148148148,
+            "low_inside": 0.47724920343841276,
+            "inclusion_gap": 0.3219406113764021,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.003472222222222222,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6747685185185185,
+            "high_excluded_on_edge": 0.32523148148148145,
+            "nontrivial_v": 0.9965277777777778,
+            "v_inside": 0.5826967592592595,
+            "edge_q_gap": 0.8351291123861507,
+            "edge_phi_distance": 1.9775169651750586,
+            "w_inside": 0.5576388888888888,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.7786458333333335,
+            "low_inside": 0.4992355913082016,
+            "inclusion_gap": 0.2794102420251317,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.005208333333333333,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.592013888888889,
+            "high_excluded_on_edge": 0.4079861111111111,
+            "nontrivial_v": 0.9947916666666666,
+            "v_inside": 0.6045138888888887,
+            "edge_q_gap": 0.8424474410070056,
+            "edge_phi_distance": 1.9199674378702782,
+            "w_inside": 0.5772569444444443,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 24,
+            "low_inside": 24,
+            "inclusion_gap": 24,
+            "high_ambiguous": 24,
+            "low_ambiguous": 24,
+            "all_inside": 24,
+            "all_outside": 24,
+            "high_support_all_on_edge": 24,
+            "high_excluded_on_edge": 24,
+            "nontrivial_v": 24,
+            "v_inside": 24,
+            "edge_q_gap": 24,
+            "edge_phi_distance": 24,
+            "w_inside": 24,
+            "phi_ties": 24
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7708333333333333,
+            "low_inside": 0.5372133725649351,
+            "inclusion_gap": 0.23361996076839828,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0078125,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6223958333333334,
+            "high_excluded_on_edge": 0.37760416666666663,
+            "nontrivial_v": 0.9921875,
+            "v_inside": 0.6270833333333333,
+            "edge_q_gap": 0.8464390973365938,
+            "edge_phi_distance": 1.8846222518812092,
+            "w_inside": 0.6162760416666667,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8006838151927438,
+            "low_inside": 0.5026018332741021,
+            "inclusion_gap": 0.2980819819186416,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.005952380952380952,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.621031746031746,
+            "high_excluded_on_edge": 0.37896825396825395,
+            "nontrivial_v": 0.9940476190476191,
+            "v_inside": 0.6089781746031746,
+            "edge_q_gap": 0.8413044057483283,
+            "edge_phi_distance": 1.8343366532251535,
+            "w_inside": 0.5782242063492065,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.3745039682539683,
+            0.17998663917781563,
+            0.1945173290761526
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 888,
+            "low_candidates_tested": 3546,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5560,
+            "all_ambiguous": 0
+          }
+        },
+        "random_matched": {
+          "covered_scenes": 36,
+          "sufficient_scenes": 24,
+          "unconditional_coverage": 0.75,
+          "qualifying_scene_fraction": 0.5,
+          "complete_pairs": 8,
+          "all_pairs": 24,
+          "sessions": 21,
+          "mean_available_scenes": {
+            "high_inside": 0.8196580136684303,
+            "low_inside": 0.4729836244969437,
+            "inclusion_gap": 0.34667438917148674,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.003472222222222222,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6631944444444443,
+            "high_excluded_on_edge": 0.3368055555555555,
+            "nontrivial_v": 0.9965277777777778,
+            "v_inside": 0.5804976851851851,
+            "edge_q_gap": 0.8251880215482078,
+            "edge_phi_distance": 1.958652841958148,
+            "w_inside": 0.5585648148148148,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.7798342427248678,
+            "low_inside": 0.4986331079391741,
+            "inclusion_gap": 0.2812011347856936,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.005208333333333333,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.545138888888889,
+            "high_excluded_on_edge": 0.4548611111111111,
+            "nontrivial_v": 0.9947916666666666,
+            "v_inside": 0.604079861111111,
+            "edge_q_gap": 0.8313485135625881,
+            "edge_phi_distance": 1.9080100110627638,
+            "w_inside": 0.5789062500000001,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 24,
+            "low_inside": 24,
+            "inclusion_gap": 24,
+            "high_ambiguous": 24,
+            "low_ambiguous": 24,
+            "all_inside": 24,
+            "all_outside": 24,
+            "high_support_all_on_edge": 24,
+            "high_excluded_on_edge": 24,
+            "nontrivial_v": 24,
+            "v_inside": 24,
+            "edge_q_gap": 24,
+            "edge_phi_distance": 24,
+            "w_inside": 24,
+            "phi_ties": 24
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.771639384920635,
+            "low_inside": 0.5245744273088023,
+            "inclusion_gap": 0.24706495761183261,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.0078125,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5833333333333334,
+            "high_excluded_on_edge": 0.41666666666666663,
+            "nontrivial_v": 0.9921875,
+            "v_inside": 0.6225260416666667,
+            "edge_q_gap": 0.8348659599200349,
+            "edge_phi_distance": 1.8776944337171573,
+            "w_inside": 0.618359375,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7964439247921391,
+            "low_inside": 0.49877507481236466,
+            "inclusion_gap": 0.29766884997977433,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.005952380952380952,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5674603174603174,
+            "high_excluded_on_edge": 0.4325396825396825,
+            "nontrivial_v": 0.9940476190476191,
+            "v_inside": 0.6053075396825397,
+            "edge_q_gap": 0.83023054738007,
+            "edge_phi_distance": 1.8167291970941999,
+            "w_inside": 0.5793154761904762,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.37921626984126977,
+            0.1545845528382293,
+            0.2246317170030406
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 888,
+            "low_candidates_tested": 3546,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5560,
+            "all_ambiguous": 0
+          }
+        },
+        "shuffled_witness_matched": {
+          "covered_scenes": 36,
+          "sufficient_scenes": 24,
+          "unconditional_coverage": 0.75,
+          "qualifying_scene_fraction": 0.5,
+          "complete_pairs": 8,
+          "all_pairs": 24,
+          "sessions": 21,
+          "mean_available_scenes": {
+            "high_inside": 0.8018422067901234,
+            "low_inside": 0.46711366632354756,
+            "inclusion_gap": 0.33472854046657585,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.006944444444444444,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.636574074074074,
+            "high_excluded_on_edge": 0.3634259259259259,
+            "nontrivial_v": 0.9930555555555556,
+            "v_inside": 0.577372685185185,
+            "edge_q_gap": 0.8239776729108467,
+            "edge_phi_distance": 1.980600666882697,
+            "w_inside": 0.5531828703703704,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.7669994212962963,
+            "low_inside": 0.4825297370793695,
+            "inclusion_gap": 0.2844696842169268,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010416666666666666,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5190972222222222,
+            "high_excluded_on_edge": 0.48090277777777773,
+            "nontrivial_v": 0.9895833333333334,
+            "v_inside": 0.5949652777777777,
+            "edge_q_gap": 0.8302766887192004,
+            "edge_phi_distance": 1.9369449830321797,
+            "w_inside": 0.5744791666666667,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 24,
+            "low_inside": 24,
+            "inclusion_gap": 24,
+            "high_ambiguous": 24,
+            "low_ambiguous": 24,
+            "all_inside": 24,
+            "all_outside": 24,
+            "high_support_all_on_edge": 24,
+            "high_excluded_on_edge": 24,
+            "nontrivial_v": 24,
+            "v_inside": 24,
+            "edge_q_gap": 24,
+            "edge_phi_distance": 24,
+            "w_inside": 24,
+            "phi_ties": 24
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.7745225694444444,
+            "low_inside": 0.5222878900613276,
+            "inclusion_gap": 0.2522346793831169,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015625,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5598958333333333,
+            "high_excluded_on_edge": 0.44010416666666663,
+            "nontrivial_v": 0.984375,
+            "v_inside": 0.6252604166666668,
+            "edge_q_gap": 0.8320426428805966,
+            "edge_phi_distance": 1.9140354399578392,
+            "w_inside": 0.613671875,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.7888440098261527,
+            "low_inside": 0.48767641720635424,
+            "inclusion_gap": 0.3011675926197984,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011904761904761904,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5436507936507937,
+            "high_excluded_on_edge": 0.4563492063492063,
+            "nontrivial_v": 0.9880952380952381,
+            "v_inside": 0.599206349206349,
+            "edge_q_gap": 0.8293538459467124,
+            "edge_phi_distance": 1.8446842830968238,
+            "w_inside": 0.5745535714285714,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.3253968253968254,
+            0.16771222377840025,
+            0.15768460161842512
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 888,
+            "low_candidates_tested": 3546,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5560,
+            "all_ambiguous": 0
+          }
+        },
+        "expert_matched": {
+          "covered_scenes": 36,
+          "sufficient_scenes": 24,
+          "unconditional_coverage": 0.75,
+          "qualifying_scene_fraction": 0.5,
+          "complete_pairs": 8,
+          "all_pairs": 24,
+          "sessions": 21,
+          "mean_available_scenes": {
+            "high_inside": 0.8548142636684303,
+            "low_inside": 0.4991486805236483,
+            "inclusion_gap": 0.35566558314478214,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010416666666666666,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7013888888888888,
+            "high_excluded_on_edge": 0.29861111111111105,
+            "nontrivial_v": 0.9895833333333334,
+            "v_inside": 0.6068865740740742,
+            "edge_q_gap": 0.8268804047509097,
+            "edge_phi_distance": 1.982866784136573,
+            "w_inside": 0.5648726851851852,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8169436177248678,
+            "low_inside": 0.5213627841385194,
+            "inclusion_gap": 0.2955808335863483,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010416666666666666,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5868055555555556,
+            "high_excluded_on_edge": 0.4131944444444444,
+            "nontrivial_v": 0.9895833333333334,
+            "v_inside": 0.6280381944444443,
+            "edge_q_gap": 0.8337326021538662,
+            "edge_phi_distance": 1.931721503314825,
+            "w_inside": 0.5812500000000002,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 24,
+            "low_inside": 24,
+            "inclusion_gap": 24,
+            "high_ambiguous": 24,
+            "low_ambiguous": 24,
+            "all_inside": 24,
+            "all_outside": 24,
+            "high_support_all_on_edge": 24,
+            "high_excluded_on_edge": 24,
+            "nontrivial_v": 24,
+            "v_inside": 24,
+            "edge_q_gap": 24,
+            "edge_phi_distance": 24,
+            "w_inside": 24,
+            "phi_ties": 24
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8087487599206348,
+            "low_inside": 0.5440597380050506,
+            "inclusion_gap": 0.2646890219155844,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015625,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.5989583333333334,
+            "high_excluded_on_edge": 0.40104166666666663,
+            "nontrivial_v": 0.984375,
+            "v_inside": 0.6467447916666667,
+            "edge_q_gap": 0.8369525926971128,
+            "edge_phi_distance": 1.898306597404087,
+            "w_inside": 0.6210937500000001,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8320342025699168,
+            "low_inside": 0.5207011364180482,
+            "inclusion_gap": 0.3113330661518686,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011904761904761904,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6121031746031745,
+            "high_excluded_on_edge": 0.38789682539682535,
+            "nontrivial_v": 0.9880952380952381,
+            "v_inside": 0.628968253968254,
+            "edge_q_gap": 0.8325169504417888,
+            "edge_phi_distance": 1.8402394102196944,
+            "w_inside": 0.5818452380952381,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.4350198412698412,
+            0.19282555339540633,
+            0.24219428787443498
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 888,
+            "low_candidates_tested": 3546,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5560,
+            "all_ambiguous": 0
+          }
+        },
+        "centroid_matched": {
+          "covered_scenes": 36,
+          "sufficient_scenes": 24,
+          "unconditional_coverage": 0.75,
+          "qualifying_scene_fraction": 0.5,
+          "complete_pairs": 8,
+          "all_pairs": 24,
+          "sessions": 21,
+          "mean_available_scenes": {
+            "high_inside": 0.8517278439153438,
+            "low_inside": 0.5001209721656864,
+            "inclusion_gap": 0.35160687174965743,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010416666666666666,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.7083333333333333,
+            "high_excluded_on_edge": 0.2916666666666667,
+            "nontrivial_v": 0.9895833333333334,
+            "v_inside": 0.6070601851851852,
+            "edge_q_gap": 0.826466853651248,
+            "edge_phi_distance": 1.9819457402879068,
+            "w_inside": 0.5686921296296297,
+            "phi_ties": 0.0
+          },
+          "mean_sufficient_scenes": {
+            "high_inside": 0.8227306547619048,
+            "low_inside": 0.5145188149439069,
+            "inclusion_gap": 0.30821183981799793,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.010416666666666666,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.607638888888889,
+            "high_excluded_on_edge": 0.39236111111111116,
+            "nontrivial_v": 0.9895833333333334,
+            "v_inside": 0.6228298611111113,
+            "edge_q_gap": 0.8340159010071665,
+            "edge_phi_distance": 1.9327048879914352,
+            "w_inside": 0.5877604166666667,
+            "phi_ties": 0.0
+          },
+          "sufficient_scene_denominators": {
+            "high_inside": 24,
+            "low_inside": 24,
+            "inclusion_gap": 24,
+            "high_ambiguous": 24,
+            "low_ambiguous": 24,
+            "all_inside": 24,
+            "all_outside": 24,
+            "high_support_all_on_edge": 24,
+            "high_excluded_on_edge": 24,
+            "nontrivial_v": 24,
+            "v_inside": 24,
+            "edge_q_gap": 24,
+            "edge_phi_distance": 24,
+            "w_inside": 24,
+            "phi_ties": 24
+          },
+          "mean_complete_pairs": {
+            "high_inside": 0.8200334821428572,
+            "low_inside": 0.5502315284541847,
+            "inclusion_gap": 0.26980195368867244,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.015625,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.6380208333333334,
+            "high_excluded_on_edge": 0.36197916666666663,
+            "nontrivial_v": 0.984375,
+            "v_inside": 0.6471354166666667,
+            "edge_q_gap": 0.8368389416778607,
+            "edge_phi_distance": 1.9007723455848842,
+            "w_inside": 0.6265625000000001,
+            "phi_ties": 0.0
+          },
+          "mean_session_balanced": {
+            "high_inside": 0.8446003401360545,
+            "low_inside": 0.5184433874559924,
+            "inclusion_gap": 0.32615695268006184,
+            "high_ambiguous": 0.0,
+            "low_ambiguous": 0.0,
+            "all_inside": 0.011904761904761904,
+            "all_outside": 0.0,
+            "high_support_all_on_edge": 0.638888888888889,
+            "high_excluded_on_edge": 0.3611111111111111,
+            "nontrivial_v": 0.9880952380952381,
+            "v_inside": 0.6265873015873017,
+            "edge_q_gap": 0.8330542282075516,
+            "edge_phi_distance": 1.844342818879142,
+            "w_inside": 0.5883928571428569,
+            "phi_ties": 0.0
+          },
+          "intersection_high_low_gap_sufficient": [
+            0.5773809523809524,
+            0.2069603769052298,
+            0.37042057547572255
+          ],
+          "v_margin_ambiguity_counts": {
+            "high_candidates_tested": 888,
+            "low_candidates_tested": 3546,
+            "high_ambiguous": 0,
+            "low_ambiguous": 0,
+            "all_candidates_tested": 5560,
+            "all_ambiguous": 0
+          }
+        }
+      },
+      "contrasts": {
+        "hard": {
+          "high_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.06206597222222223,
+            "mean_complete_pair_delta": -0.044921875,
+            "mean_session_balanced_delta": -0.057344812925170054
+          },
+          "low_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.14534059052671186,
+            "mean_complete_pair_delta": -0.12235567167207792,
+            "mean_session_balanced_delta": -0.15040026208618645
+          },
+          "inclusion_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.08327461830448962,
+            "mean_complete_pair_delta": 0.07743379667207793,
+            "mean_session_balanced_delta": 0.09305544916101638
+          },
+          "all_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.03125,
+            "mean_complete_pair_delta": -0.03125,
+            "mean_session_balanced_delta": -0.03273809523809524
+          },
+          "nontrivial_v": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.052083333333333336,
+            "mean_complete_pair_delta": 0.0625,
+            "mean_session_balanced_delta": 0.044642857142857144
+          },
+          "edge_q_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.14871187015184295,
+            "mean_complete_pair_delta": -0.1371399323862821,
+            "mean_session_balanced_delta": -0.15633681605879501
+          },
+          "edge_phi_distance": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.8132429835293836,
+            "mean_complete_pair_delta": -0.8605056425264341,
+            "mean_session_balanced_delta": -0.8155332042598393
+          },
+          "w_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.15286458333333333,
+            "mean_complete_pair_delta": -0.12070312499999997,
+            "mean_session_balanced_delta": -0.16264880952380953
+          },
+          "overlap_with_witness": 0.07118055555555555
+        },
+        "random_hard": {
+          "high_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.07467344576719577,
+            "mean_complete_pair_delta": 0.04820808531746031,
+            "mean_session_balanced_delta": 0.07671367157974301
+          },
+          "low_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.08897775869283224,
+            "mean_complete_pair_delta": -0.06624785804473304,
+            "mean_session_balanced_delta": -0.0979222467930451
+          },
+          "inclusion_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.16365120446002798,
+            "mean_complete_pair_delta": 0.11445594336219336,
+            "mean_session_balanced_delta": 0.1746359183727881
+          },
+          "all_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.036458333333333336,
+            "mean_complete_pair_delta": -0.0390625,
+            "mean_session_balanced_delta": -0.041666666666666664
+          },
+          "nontrivial_v": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.078125,
+            "mean_complete_pair_delta": 0.1015625,
+            "mean_session_balanced_delta": 0.07142857142857142
+          },
+          "edge_q_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.052114919489304024,
+            "mean_complete_pair_delta": 0.07152356162141175,
+            "mean_session_balanced_delta": 0.04265645187036443
+          },
+          "edge_phi_distance": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.8379364439257738,
+            "mean_complete_pair_delta": -0.8251958219343954,
+            "mean_session_balanced_delta": -0.8290419058537601
+          },
+          "w_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.07526041666666669,
+            "mean_complete_pair_delta": -0.0703125,
+            "mean_session_balanced_delta": -0.08214285714285714
+          },
+          "overlap_with_witness": 0.057291666666666664
+        },
+        "hard_matched": {
+          "high_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.03421585648148148,
+            "mean_complete_pair_delta": 0.04709201388888889,
+            "mean_session_balanced_delta": 0.030653580876795167
+          },
+          "low_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.01206108195997902,
+            "mean_complete_pair_delta": -0.014406903860028858,
+            "mean_session_balanced_delta": -0.01154099946116753
+          },
+          "inclusion_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.04627693844146049,
+            "mean_complete_pair_delta": 0.06149891774891775,
+            "mean_session_balanced_delta": 0.042194580337962674
+          },
+          "all_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.010671069994782326,
+            "mean_complete_pair_delta": -0.011816488662179464,
+            "mean_session_balanced_delta": -0.01059051512887835
+          },
+          "edge_phi_distance": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.0286679625954299,
+            "mean_complete_pair_delta": 0.027456453709651912,
+            "mean_session_balanced_delta": 0.024328454082867355
+          },
+          "w_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.005642361111111098,
+            "mean_complete_pair_delta": -0.0061197916666666415,
+            "mean_session_balanced_delta": -0.005902777777777759
+          },
+          "overlap_with_witness": 0.4461805555555555
+        },
+        "random_matched": {
+          "high_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.033027447089947086,
+            "mean_complete_pair_delta": 0.0462859623015873,
+            "mean_session_balanced_delta": 0.03489347127739985
+          },
+          "low_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.01145859859095153,
+            "mean_complete_pair_delta": -0.001767958603896098,
+            "mean_session_balanced_delta": -0.007714240999430072
+          },
+          "inclusion_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.04448604568089862,
+            "mean_complete_pair_delta": 0.04805392090548341,
+            "mean_session_balanced_delta": 0.04260771227682991
+          },
+          "all_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "nontrivial_v": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.0,
+            "mean_complete_pair_delta": 0.0,
+            "mean_session_balanced_delta": 0.0
+          },
+          "edge_q_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.00042785744963548994,
+            "mean_complete_pair_delta": -0.00024335124562049892,
+            "mean_session_balanced_delta": 0.00048334323938000113
+          },
+          "edge_phi_distance": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.040625389402944134,
+            "mean_complete_pair_delta": 0.03438427187370377,
+            "mean_session_balanced_delta": 0.04193591021382147
+          },
+          "w_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.007291666666666652,
+            "mean_complete_pair_delta": -0.008203124999999985,
+            "mean_session_balanced_delta": -0.006994047619047601
+          },
+          "overlap_with_witness": 0.4791666666666667
+        },
+        "shuffled_witness_matched": {
+          "high_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.045862268518518524,
+            "mean_complete_pair_delta": 0.043402777777777776,
+            "mean_session_balanced_delta": 0.04249338624338625
+          },
+          "low_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.0046447722688531465,
+            "mean_complete_pair_delta": 0.0005185786435786457,
+            "mean_session_balanced_delta": 0.003384416606580465
+          },
+          "inclusion_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.04121749624966536,
+            "mean_complete_pair_delta": 0.042884199134199136,
+            "mean_session_balanced_delta": 0.03910896963680576
+          },
+          "all_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.005208333333333333,
+            "mean_complete_pair_delta": -0.0078125,
+            "mean_session_balanced_delta": -0.005952380952380952
+          },
+          "nontrivial_v": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.005208333333333333,
+            "mean_complete_pair_delta": 0.0078125,
+            "mean_session_balanced_delta": 0.005952380952380952
+          },
+          "edge_q_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.0014996822930230986,
+            "mean_complete_pair_delta": 0.002579965793817668,
+            "mean_session_balanced_delta": 0.0013600446727377326
+          },
+          "edge_phi_distance": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.011690417433528019,
+            "mean_complete_pair_delta": -0.0019567343669777693,
+            "mean_session_balanced_delta": 0.013980824211197644
+          },
+          "w_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.002864583333333314,
+            "mean_complete_pair_delta": -0.003515624999999977,
+            "mean_session_balanced_delta": -0.002232142857142833
+          },
+          "overlap_with_witness": 0.6666666666666666
+        },
+        "expert_matched": {
+          "high_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.004081927910052907,
+            "mean_complete_pair_delta": 0.009176587301587304,
+            "mean_session_balanced_delta": -0.0006968065003779265
+          },
+          "low_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.03418827479029685,
+            "mean_complete_pair_delta": -0.021253269300144303,
+            "mean_session_balanced_delta": -0.02964030260511354
+          },
+          "inclusion_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.03010634688024393,
+            "mean_complete_pair_delta": 0.030429856601731597,
+            "mean_session_balanced_delta": 0.028943496104735587
+          },
+          "all_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.005208333333333333,
+            "mean_complete_pair_delta": -0.0078125,
+            "mean_session_balanced_delta": -0.005952380952380952
+          },
+          "nontrivial_v": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.005208333333333333,
+            "mean_complete_pair_delta": 0.0078125,
+            "mean_session_balanced_delta": 0.005952380952380952
+          },
+          "edge_q_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.001956231141642779,
+            "mean_complete_pair_delta": -0.00232998402269851,
+            "mean_session_balanced_delta": -0.0018030598223387404
+          },
+          "edge_phi_distance": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.016913897150882363,
+            "mean_complete_pair_delta": 0.013772108186774157,
+            "mean_session_balanced_delta": 0.01842569708832684
+          },
+          "w_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.009635416666666667,
+            "mean_complete_pair_delta": -0.0109375,
+            "mean_session_balanced_delta": -0.009523809523809523
+          },
+          "overlap_with_witness": 0.4548611111111111
+        },
+        "centroid_matched": {
+          "high_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.00986896494708995,
+            "mean_complete_pair_delta": -0.002108134920634927,
+            "mean_session_balanced_delta": -0.013262944066515498
+          },
+          "low_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.027344305595684282,
+            "mean_complete_pair_delta": -0.02742505974927851,
+            "mean_session_balanced_delta": -0.027382553643057854
+          },
+          "inclusion_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.017475340648594313,
+            "mean_complete_pair_delta": 0.025316924828643575,
+            "mean_session_balanced_delta": 0.014119609576542336
+          },
+          "all_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.005208333333333333,
+            "mean_complete_pair_delta": -0.0078125,
+            "mean_session_balanced_delta": -0.005952380952380952
+          },
+          "nontrivial_v": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.005208333333333333,
+            "mean_complete_pair_delta": 0.0078125,
+            "mean_session_balanced_delta": 0.005952380952380952
+          },
+          "edge_q_gap": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.002239529994943007,
+            "mean_complete_pair_delta": -0.002216333003446362,
+            "mean_session_balanced_delta": -0.00234033758810149
+          },
+          "edge_phi_distance": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": 0.015930512474272573,
+            "mean_complete_pair_delta": 0.01130636000597679,
+            "mean_session_balanced_delta": 0.014322288428879396
+          },
+          "w_inside": {
+            "scenes": 24,
+            "complete_pairs": 8,
+            "sessions": 21,
+            "mean_scene_delta": -0.016145833333333325,
+            "mean_complete_pair_delta": -0.016406249999999994,
+            "mean_session_balanced_delta": -0.016071428571428556
+          },
+          "overlap_with_witness": 0.4392361111111111
+        }
+      },
+      "mean_matched_edge_count": 7.791666666666667,
+      "full_budget_matched_scenes": 23,
+      "nearest_action": {
+        "w_high_centroid": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.688404911310025,
+          "mean_v_oracle_regret": 0.18844560118597734,
+          "v_high_fraction": 0.625,
+          "conditional_sufficient_w_and_v_q": 0.8383223702057814,
+          "distance_mean": 0.340552779840345
+        },
+        "w_high_medoid": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6989914303703989,
+          "mean_v_oracle_regret": 0.17785908212560342,
+          "v_high_fraction": 0.6458333333333334,
+          "conditional_sufficient_w_and_v_q": 0.8570399726666263,
+          "distance_mean": 0.3826475772472285
+        },
+        "train_expert": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.6885658600912145,
+          "mean_v_oracle_regret": 0.18828465240478784,
+          "v_high_fraction": 0.5625,
+          "conditional_sufficient_w_and_v_q": 0.7828771527871033,
+          "distance_mean": 0.34451691051641004
+        },
+        "random": {
+          "scenes": 48,
+          "mean_native_or_proxy_q": 0.356568634755095,
+          "mean_v_oracle_regret": 0.5202818777409074,
+          "v_high_fraction": 0.25,
+          "conditional_sufficient_w_and_v_q": 0.4457850092620281,
+          "distance_mean": null
+        },
+        "distinct_centroid_medoid_choice_fraction": 0.25
+      },
+      "v_oracle_mean": 0.8768505124960023
+    }
+  },
+  "prepared_sha256": "a74b64a8f3aef59914f7c3c53f4d60f54c53c17a220daf380bb617e6bc707bd0",
+  "rows_sha256": "ff1d55beb54a0d58f487d4ff455cfecd35d187946e7dff70571859b3024f7bcd",
+  "elapsed_s": 0.2404631199897267
+}

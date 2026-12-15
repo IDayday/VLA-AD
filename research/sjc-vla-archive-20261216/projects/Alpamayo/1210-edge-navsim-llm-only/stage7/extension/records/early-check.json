@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "node": "dlcw7ybd7pcjmbu1-master-0",
+  "elapsed_seconds": 445.73859548568726,
+  "progress": {
+    "step": 9610,
+    "total": 12680,
+    "epoch": 6.063111391606185,
+    "timestamp": 1797154904.0700252,
+    "seconds_per_step": 3.3839729759799955
+  },
+  "first_logged": {
+    "loss": "1.704",
+    "grad_norm": "2.277",
+    "learning_rate": "3.5e-08",
+    "vlm_ce": "1.453",
+    "expert_diffusion": "0.2515",
+    "future_traj_ce": "1.453",
+    "others_ce": "0",
+    "epoch": "6.001"
+  },
+  "recent": [
+    {
+      "loss": "1.667",
+      "grad_norm": "2.326",
+      "learning_rate": "2.572e-07",
+      "vlm_ce": "1.432",
+      "expert_diffusion": "0.2351",
+      "future_traj_ce": "1.432",
+      "others_ce": "0",
+      "epoch": "6.053"
+    },
+    {
+      "loss": "1.804",
+      "grad_norm": "2.243",
+      "learning_rate": "2.598e-07",
+      "vlm_ce": "1.507",
+      "expert_diffusion": "0.2973",
+      "future_traj_ce": "1.507",
+      "others_ce": "0",
+      "epoch": "6.054"
+    },
+    {
+      "loss": "1.771",
+      "grad_norm": "1.93",
+      "learning_rate": "2.625e-07",
+      "vlm_ce": "1.47",
+      "expert_diffusion": "0.3013",
+      "future_traj_ce": "1.47",
+      "others_ce": "0",
+      "epoch": "6.054"
+    },
+    {
+      "loss": "1.67",
+      "grad_norm": "1.865",
+      "learning_rate": "2.652e-07",
+      "vlm_ce": "1.441",
+      "expert_diffusion": "0.2291",
+      "future_traj_ce": "1.441",
+      "others_ce": "0",
+      "epoch": "6.055"
+    },
+    {
+      "loss": "1.657",
+      "grad_norm": "2.517",
+      "learning_rate": "2.679e-07",
+      "vlm_ce": "1.433",
+      "expert_diffusion": "0.2243",
+      "future_traj_ce": "1.433",
+      "others_ce": "0",
+      "epoch": "6.056"
+    },
+    {
+      "loss": "1.7",
+      "grad_norm": "2.279",
+      "learning_rate": "2.706e-07",
+      "vlm_ce": "1.437",
+      "expert_diffusion": "0.2631",
+      "future_traj_ce": "1.437",
+      "others_ce": "0",
+      "epoch": "6.056"
+    },
+    {
+      "loss": "1.734",
+      "grad_norm": "1.877",
+      "learning_rate": "2.732e-07",
+      "vlm_ce": "1.46",
+      "expert_diffusion": "0.2738",
+      "future_traj_ce": "1.46",
+      "others_ce": "0",
+      "epoch": "6.057"
+    },
+    {
+      "loss": "1.676",
+      "grad_norm": "1.894",
+      "learning_rate": "2.759e-07",
+      "vlm_ce": "1.433",
+      "expert_diffusion": "0.2428",
+      "future_traj_ce": "1.433",
+      "others_ce": "0",
+      "epoch": "6.057"
+    }
+  ],
+  "layout": {
+    "status": "PASS",
+    "world_size": 16,
+    "batches_per_rank": 6338,
+    "accumulation": 4,
+    "examples": 101393,
+    "steps_per_epoch": 1585,
+    "total": 12680,
+    "resumed_at": 9510,
+    "warmup_steps": 508
+  },
+  "audit": {
+    "status": "PASS",
+    "parameter_counts": {
+      "vlm.model.language_model.": 1686226944,
+      "vlm.lm_head.": 276824064,
+      "expert.": 198769666,
+      "vlm.model.visual.": 412649712,
+      "vlm.model.projector.": 76692992
+    },
+    "optimizer_tensors": 464,
+    "world_size": 16,
+    "optimizer_step": 9511,
+    "changed": [
+      "vlm.model.language_model.layers.0.input_layernorm.weight",
+      "vlm.lm_head.weight",
+      "expert.action_out_proj.weight"
+    ],
+    "isolated_expert_backward": null,
+    "frozen_gradients": 0
+  }
+}

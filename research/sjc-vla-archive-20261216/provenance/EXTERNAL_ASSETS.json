@@ -1,0 +1,20 @@
+{
+  "included": false,
+  "required_assets": {
+    "ncoc_e7_checkpoint": "<SET_PATH_TO_CHECKPOINT_11095>",
+    "navsim_sensor_and_map_data": "<SET_NAVSIM_DATA_ROOT>",
+    "navsim_v1_metric_cache": "<SET_V1_METRIC_CACHE_ROOT>",
+    "navsim_v2_metric_cache": "<SET_V2_METRIC_CACHE_ROOT>",
+    "prepared_training_manifest": "<SET_COMPLETE_103288_SCENE_MANIFEST>",
+    "prepared_training_labels": "<SET_PREPARED_TRAINING_LABELS_ROOT>",
+    "prepared_test_ego_metadata": "<SET_TEST_METADATA_ROOT>",
+    "ppu_task_python": "<SET_VALIDATED_PPU_PYTHON>"
+  },
+  "optional_closed_loop_platforms": [
+    "AlpaSim/AlpaGym 0.197.0-ppu22 and NuRec eval875",
+    "HUGSIM team fast4",
+    "NavSafe-infty scenes and renderer",
+    "WorldEngine team runtime"
+  ],
+  "notes": "Original environment recipes and source path bindings remain in each task. This archive contains source and evidence, not model weights or datasets."
+}

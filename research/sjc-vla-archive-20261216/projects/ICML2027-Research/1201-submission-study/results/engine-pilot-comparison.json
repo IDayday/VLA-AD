@@ -1,0 +1,149 @@
+{
+  "sources": [
+    "results/engine-smoke3",
+    "results/engine-stress-smoke"
+  ],
+  "cases": 2,
+  "recordings": 2,
+  "cities": {
+    "us-nv-las-vegas-strip": 1,
+    "us-pa-pittsburgh-hazelwood": 1
+  },
+  "case_errors": {},
+  "proposal_errors": {},
+  "log_replay": {
+    "counts": {
+      "tested_cases": 2,
+      "lqr_once_s": 1.0136574350035517,
+      "route_once_s": 0.6220649989991216,
+      "envelope_s": 0.0009414919913979247,
+      "n_query_assuming_background_invariance": 0,
+      "total_labels": 8,
+      "geometry_decided": 8,
+      "native_parity_checks": 5
+    },
+    "outcomes": {
+      "pass": 3,
+      "rear_or_other_idm_contact": 0,
+      "front_contact": 2,
+      "static_contact": 0,
+      "other_dynamic_contact": 3,
+      "off_drivable": 0,
+      "insufficient_route_progress": 0
+    },
+    "per_cell_seconds": {
+      "known_geometry_s": {
+        "count": 8,
+        "sum": 0.03829235701414291,
+        "median": 0.0025532580038998276,
+        "min": 0.0023161290009738877,
+        "max": 0.012004119998891838
+      },
+      "cached_ego_idm_or_replay_s": {
+        "count": 8,
+        "sum": 0.290900405991124,
+        "median": 0.0012602780043380335,
+        "min": 0.0009687270066933706,
+        "max": 0.15159523699549027
+      },
+      "full_trace_geometry_s": {
+        "count": 8,
+        "sum": 0.046242925032856874,
+        "median": 0.003155217505991459,
+        "min": 0.0023597330000484362,
+        "max": 0.017324524000287056
+      },
+      "native_s": {
+        "count": 5,
+        "sum": 1.6375090759975137,
+        "median": 0.26778125599958,
+        "min": 0.24111799099773634,
+        "max": 0.4492480780027108
+      },
+      "native_score_s": {
+        "count": 5,
+        "sum": 0.22973476200422738,
+        "median": 0.044031764002284035,
+        "min": 0.028791742995963432,
+        "max": 0.075358189016697
+      }
+    },
+    "background_invariance_mismatches": []
+  },
+  "reactive": {
+    "counts": {
+      "tested_cases": 2,
+      "lqr_once_s": 1.0136574350035517,
+      "route_once_s": 0.6220649989991216,
+      "envelope_s": 0.0009414919913979247,
+      "n_query_assuming_background_invariance": 3,
+      "total_labels": 8,
+      "n_query_conservative_geometry_first": 6,
+      "conservative_geometry_first_idm_and_scoring_s": 14.08831614398514,
+      "native_parity_checks": 5,
+      "geometry_decided": 2
+    },
+    "outcomes": {
+      "pass": 6,
+      "rear_or_other_idm_contact": 0,
+      "front_contact": 2,
+      "static_contact": 0,
+      "other_dynamic_contact": 0,
+      "off_drivable": 0,
+      "insufficient_route_progress": 0
+    },
+    "per_cell_seconds": {
+      "known_geometry_s": {
+        "count": 8,
+        "sum": 0.015360713980044238,
+        "median": 0.0014025529962964356,
+        "min": 0.001303933997405693,
+        "max": 0.0036819899978581816
+      },
+      "cached_ego_idm_or_replay_s": {
+        "count": 8,
+        "sum": 26.255604014004348,
+        "median": 0.7688325970011647,
+        "min": 0.6917249589896528,
+        "max": 11.408742102008546
+      },
+      "full_trace_geometry_s": {
+        "count": 8,
+        "sum": 0.04159643599996343,
+        "median": 0.00209514050220605,
+        "min": 0.0019023909990210086,
+        "max": 0.015480706002563238
+      },
+      "native_s": {
+        "count": 5,
+        "sum": 25.605318347006687,
+        "median": 1.2831755189981777,
+        "min": 0.9952848770044511,
+        "max": 11.390569452007185
+      },
+      "native_score_s": {
+        "count": 5,
+        "sum": 0.1916995500214398,
+        "median": 0.028522022999823093,
+        "min": 0.026768623996758834,
+        "max": 0.056009821011684835
+      }
+    },
+    "background_invariance_mismatches": []
+  },
+  "intervention_effects": {
+    "counts": {
+      "world_pairs": 5,
+      "trajectory_changed": 1,
+      "static_changed": 0,
+      "other_dynamic_contact_set_changed": 0,
+      "residual_contact_bit_changed": 0,
+      "residual_contact_bit_changed_and_front_clear": 0,
+      "front_contact_changed": 2,
+      "overall_bit_changed": 2,
+      "replanning_world_pairs": 2,
+      "replanning_ego_changed_gt_1cm": 2
+    },
+    "residual_contact_flip_examples": []
+  }
+}

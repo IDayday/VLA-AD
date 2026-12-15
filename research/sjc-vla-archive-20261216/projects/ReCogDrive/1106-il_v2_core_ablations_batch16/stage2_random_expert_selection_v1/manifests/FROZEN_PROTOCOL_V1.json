@@ -1,0 +1,54 @@
+{
+  "status": "FROZEN_BEFORE_RANDOM_POLICY_EVALUATION",
+  "time": "2026-11-13T10:58:59.503694+00:00",
+  "baseline": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/resources/NEW_BASELINE.json",
+    "sha256": "9f751829ad085bbd0506e844b2cbaa8928b40da75d99dcc66b66ca75119dbbaa"
+  },
+  "feedback": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage8_multi_experts/IL_v2/run_v1/full_feedback/v1/K32/merged/v1/L0/COMPLETE.json",
+    "sha256": "f19ef803b1df6733bf81f092a6c324635cbdad390cbb227377cf23e600ea64da"
+  },
+  "populations": {
+    "TRAIN": 85813,
+    "TUNE": 17475,
+    "TEST": 12146
+  },
+  "seeds": [
+    20261026,
+    20261027,
+    20261028
+  ],
+  "seed_type": "random selection seed, not training or library seed",
+  "choices": {
+    "20261026": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_random_expert_selection_v1/manifests/choices_s20261026.npz",
+      "sha256": "c92b879cb7de0db228f23cda2ddbcb880a5d78477592ede8f7ae62d7e9725c19"
+    },
+    "20261027": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_random_expert_selection_v1/manifests/choices_s20261027.npz",
+      "sha256": "73b6a2c3b90f5790b23bad0a10de02f1aa89e0c6dab2cf3c08008c04ce17ae9a"
+    },
+    "20261028": {
+      "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_random_expert_selection_v1/manifests/choices_s20261028.npz",
+      "sha256": "2f2ab2e8937f9b6eb77dbdf31f6b41c10ef3627a51fc337291e87c90a248d585"
+    }
+  },
+  "candidates": 33,
+  "distribution": "uniform Base plus all 32 learned experts",
+  "selection": "once per scene, same expert for S0-S4",
+  "no_routing": true,
+  "no_truth_or_prediction_used_for_choice": true,
+  "no_seed_search": true,
+  "primary": "minimum TEST mean of exactly these three seeds; use that same seed for TRAIN/TUNE primary rows",
+  "report_all_seeds": true,
+  "report_mean_and_sample_std": true,
+  "warning": "The worst of three is not the expected performance of a uniform random policy.",
+  "exact_mixed_policy_EC": true,
+  "cached_native_outputs_reused": true,
+  "no_new_GPU_inference": true,
+  "source_code": {
+    "path": "/mnt/workspace/ReCogDrive/1106-il_v2_core_ablations_batch16/stage2_random_expert_selection_v1/code/random_selection_v1.py",
+    "sha256": "a0317e636f7ea05938dc320dd505d65161b716c05155a1b8df1fe59254123ea8"
+  }
+}

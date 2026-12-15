@@ -1,0 +1,48 @@
+{
+  "models": {
+    "path": "delivery/edge-g2-ab-human-v2hard/shared-models.json",
+    "sha256": "66c047d17fd22b6df4cbdbf4af7b574277577e2954c6b04eb0cf39ee7e16147a"
+  },
+  "B": "human-v2-e40-a00",
+  "v2_and_NavHard_same_deployed_readout": true,
+  "population": {
+    "NAVTEST": 12146,
+    "NavHard_requests": 5912,
+    "NavHard_groups": 225,
+    "Waymo": 479
+  },
+  "sources": {
+    "navhard": {
+      "path": "runtime/edge-target-explore/human-navhard-columns/NAVHARD/native/complete.json",
+      "sha256": "963f133b24b54d317ea6bda7c5727a2a48668ca5ad8b65d9dc1ceeeb350169dc"
+    },
+    "v1": {
+      "path": "runtime/edge-target-explore/human-navhard-columns/TEST/native/complete.json",
+      "sha256": "2754af03a2e7e6510388fec853cbeee78faf9387615a4155f19dd0e971c9634b"
+    },
+    "v2": {
+      "path": "runtime/edge-target-explore/human-v2-reactive-transfer/fixed-hard-v2/complete.json",
+      "sha256": "9d6f153633338105cdfa27f795571ab4ab79147df9fd3763339598e48e45dfbb"
+    },
+    "WOD": {
+      "path": "runtime/edge-waymo/extensions/heads/human-v2-e40-a00/dlc/accepted.json",
+      "sha256": "b2d82ee0959a3b953d8b2530dd2cab2ddbde53bfb39ff9ba77b502faaa38bf0a"
+    },
+    "HUGSIM": {
+      "path": "runtime/edge-evening/hugsim/corrected_heading_v1/human-v2-e40-a00/full/complete.json",
+      "sha256": "70acf3c61a83e17c63ec68477844276af642d605103e594276edd0775fc8a90e"
+    }
+  },
+  "values": {
+    "BVone": 93.46147199343226,
+    "BVtwo": 92.74668693165704,
+    "BHard": 46.18369609190278,
+    "BFirstStage": 85.39061995005571,
+    "BSecondStage": 53.80264840204813,
+    "BWod": 6.622578698729096,
+    "BHug": 0.40208783730460185,
+    "BNavSafe": "\\textemdash",
+    "BReadout": "v2 alone, $\\epsilon=.004$ and $\\alpha=0$",
+    "BHugSentence": "The ePDMS readout scores 0.4021 HD on the same 436-episode HUGSIM controller. "
+  }
+}

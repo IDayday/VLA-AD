@@ -1,0 +1,17 @@
+--- update.py
++++ update.py
+@@ -145,6 +145,14 @@
+         rank_counts = [int(t.item()) for t in all_counts]
+     if sum(rank_counts) != count:
+         raise ValueError("Decision partitions do not cover the global batch")
++    replay_width = int(os.environ.get("ALPAGYM_SYNC_EXPERT_BATCH_WIDTH", 1))
++    if replay_width > 1 and cfg["scope"] == "expert":
++        from sync_expert_batch import train_expert_batches
++
++        acc, extreme = train_expert_batches(
++            module, assigned, before, cfg["version"], count, replay_width, acc, extreme
++        )
++        assigned = []
+     for path, adv in assigned:
+         rec = torch.load(path, weights_only=True, map_location="cpu")
+         if rec["signature"] != before or rec["version"] != cfg["version"]:

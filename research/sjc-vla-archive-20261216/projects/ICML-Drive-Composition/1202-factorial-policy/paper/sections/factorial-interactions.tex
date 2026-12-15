@@ -1,0 +1,23 @@
+\begin{table*}[t]\centering
+\caption{The complete Qwen NAVTEST experiment at the primary action seed and five-second path convention. The upper block contains eight evaluated policies. The lower block contains recording-paired score interactions with 95\% intervals; the two-factor interactions average the difference of differences over the two levels of the remaining factor. A positive interaction means introducing the second reinforced component increases the benefit of introducing the first.}
+\label{tab:full-factorial}
+\small\begin{tabular}{llrr}\toprule
+& & \multicolumn{2}{c}{Score (points)}\\
+Path & Distance / pace donors & PDMS & ePDMS\\\midrule
+Supervised & supervised / supervised & 87.96 & 88.49 \\
+Supervised & supervised / reinforced & 88.58 & 83.73 \\
+Supervised & reinforced / supervised & 88.01 & 88.44 \\
+Supervised & reinforced / reinforced & 88.63 & 83.54 \\
+Reinforced & supervised / supervised & 89.72 & 89.59 \\
+Reinforced & supervised / reinforced & 90.06 & 84.72 \\
+Reinforced & reinforced / supervised & 90.14 & 89.85 \\
+Reinforced & reinforced / reinforced & 90.50 & 84.88 \\
+\midrule
+\multicolumn{2}{l}{Interaction} & PDMS change & ePDMS change\\
+\multicolumn{2}{l}{Path $\times$ distance} & +0.39 [+0.19, +0.62] & +0.34 [+0.15, +0.55]\\
+\multicolumn{2}{l}{Path $\times$ pace} & -0.27 [-0.36, -0.16] & -0.09 [-0.19, +0.01]\\
+\multicolumn{2}{l}{Distance $\times$ pace} & +0.01 [-0.09, +0.10] & -0.13 [-0.25, +0.00]\\
+\multicolumn{2}{l}{Path $\times$ distance $\times$ pace} & +0.02 [-0.14, +0.14] & +0.04 [-0.11, +0.16]\\
+\multicolumn{2}{l}{Distance $\times$ pace on the reinforced path} & +0.02 [-0.09, +0.11] & -0.11 [-0.25, +0.02]\\
+\bottomrule\end{tabular}
+\end{table*}

@@ -1,0 +1,79 @@
+{
+  "status": "PASS_CONSTRUCTIVE_DIAGONAL_METRIC_FIXTURES",
+  "strict_group3_feasible_but_fixed_impossible": {
+    "known_w": [
+      1.5,
+      0.5,
+      1.0
+    ],
+    "known_strict_slack": -0.020801257358446106,
+    "analytic_fixed_gap": 0.06933752452815362,
+    "replayed_fixed_gap": 0.06933752452815363,
+    "fixed": {
+      "status": "certified_infeasible",
+      "lp_slack": 0.06933752452815362,
+      "closed_lower": 0.06933752452815363,
+      "replayed_upper": 0.06933752452815363,
+      "certified": true,
+      "strictly_feasible": false,
+      "weight_count": 1
+    },
+    "adaptive": {
+      "status": "strictly_feasible",
+      "lp_slack": -0.04853626716970757,
+      "closed_lower": -0.04853626716970757,
+      "replayed_upper": -0.04853626716970757,
+      "certified": false,
+      "strictly_feasible": true,
+      "weight_count": 3
+    }
+  },
+  "constructive_controls": {
+    "known_fixed": {
+      "edges": 1286,
+      "known_strict_upper": -1.341201822270865,
+      "status": "strictly_feasible",
+      "lp_slack": -1.617934312136096,
+      "closed_lower": -1.6179343121368652,
+      "replayed_upper": -1.6179343121360716,
+      "certified": false,
+      "strictly_feasible": true,
+      "weight_count": 1
+    },
+    "known_group3": {
+      "edges": 1294,
+      "known_strict_upper": -0.7412623393652249,
+      "status": "strictly_feasible",
+      "lp_slack": -1.3236957567482457,
+      "closed_lower": -1.323695756748319,
+      "replayed_upper": -1.3236957567482424,
+      "certified": false,
+      "strictly_feasible": true,
+      "weight_count": 3
+    },
+    "known_diag32": {
+      "edges": 1269,
+      "known_strict_upper": -0.9970640667362201,
+      "status": "strictly_feasible",
+      "lp_slack": -2.838861434768057,
+      "closed_lower": -2.8388614347681798,
+      "replayed_upper": -2.8388614347680234,
+      "certified": false,
+      "strictly_feasible": true,
+      "weight_count": 32
+    },
+    "single_winner": {
+      "edges": 63,
+      "known_strict_upper": -4.653625752205946,
+      "status": "strictly_feasible",
+      "lp_slack": -11.20864561544819,
+      "closed_lower": -11.208645615448194,
+      "replayed_upper": -11.20864561544819,
+      "certified": false,
+      "strictly_feasible": true,
+      "weight_count": 1
+    }
+  },
+  "greedy_weight_lp_probes": 18,
+  "weight_lp_max_abs_error": 7.105427357601002e-15
+}

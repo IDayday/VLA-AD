@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "edge1210-original-edge-navsafe-s20261122",
+  "group": "edge1210-original-edge-navsafe-s20261122",
+  "priority": 100,
+  "submitted": "2026-12-14T08:56:03.473273+00:00",
+  "submitted_ns": 1797238563473286813,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/original-edge-s20261122-navsafe/run_original.py"
+  ],
+  "cwd": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/original-edge-s20261122-navsafe",
+  "resources": {
+    "gpus": 16,
+    "cpus": 128,
+    "memory_gb": 768.0
+  },
+  "environment": {
+    "PYTHONPATH": "/mnt/workspace/compute-pool"
+  },
+  "after": [],
+  "requires_status": [
+    {
+      "path": "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/output/navsafe-edge/dlc-full280/ACCEPTANCE.json",
+      "status": "SCORED"
+    },
+    {
+      "path": "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/original-edge-s20261122-navsafe/records/smoke.json",
+      "status": "SCORED"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/edge1210-s7-e07-s20261122-navsafe-allowed",
+    "/mnt/LLM_weight/nvidia/Alpamayo2-Edge/config.json",
+    "/mnt/data/NavSafe/full_test/0057ce5b81c35a81/manifest.json",
+    "/mnt/data/alpasim/0.197.0-ppu22/bin/nurec-ppu",
+    "/mnt/LLM_weight/nvidia/Alpamayo2-Edge/00000.safetensors",
+    "/mnt/LLM_weight/nvidia/Alpamayo2-Edge/00001.safetensors"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1210-edge-navsim-llm-only/stage7/benchmarks/original-edge-s20261122-navsafe/run_original.py": "e31928b885120bcd564015d1e0f93b3467d60a2ae2076b215ac0a485da027129",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/code/navsafe_eval.py": "5348f643941c1da548870dacc8b6ab5fa25aaf4cd7d0eb91e31a6e1d9d281246",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/code/navsafe_edge_worker.py": "0240663395f97beed73210d2f6c9fd17a82a6c43652f912d1daa185dd90e651b",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/vendor/NavSafe-infty/navsafe/policy/factory.py": "5609c03aa5510d54c9b7f3482c368e1792e86fddecf57a1363d9207e5d0176bb",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/vendor/NavSafe-infty/navsafe/evaluation/evaluator.py": "00dedf171008a16a218f6851835fa73087d4b1514b01108eb8c475d577a44478",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/vendor/NavSafe-infty/navsafe/render/nurec_grpc.py": "d6afcaeef4463c99d32308046af0c8615bad7679b7c91a1f4e13551d220b3253",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/code/navsafe_edge_policy.py": "7bba4edbbedbf6d094e94a2c3964c0d9662b8f9ef49ecbca1dbeafb885432bf7",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/code/navsafe_score.sh": "3ced6f18a6605f2b87938170e2afb08feb858cfed758a90cdfe127d47f832adf",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/code/trace_nurec_rpc.py": "042d7d88cbd9875888cf2816f8bdbcde8196a29e0c5e1c192ed4726e9cf94fd2",
+    "{workspace}/TRACE/1210-batch1-pufferdrive_teacher/code/navsafe_score.py": "edc0d167440570f7495ac467902e9d52921065b0d5f81cd5044a4b691e9287dc"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": 14400,
+  "allow_idle_fill": true
+}

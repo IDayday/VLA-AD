@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "edge85-v017-native-large-dev96-score",
+  "group": "edge85",
+  "priority": 10,
+  "submitted": "2026-11-26T09:26:43.152900+00:00",
+  "submitted_ns": 1795685203152918063,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/dev_run.py",
+    "score",
+    "v017-native-large",
+    "dev96",
+    "--seeds",
+    "20261121"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 0,
+    "cpus": 8,
+    "memory_gb": 32.0
+  },
+  "environment": {},
+  "after": [
+    "edge85-v017-native-large-dev96-infer"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/tmp/alpamayo-edge85-assigned-20261126",
+    "/usr/local/PPU_SDK",
+    "/mnt/workspace/Alpamayo/public/models/Alpamayo2-Edge/config.json"
+  ],
+  "code_files": {
+    "{workspace}/Alpamayo/1126-edge-single-85/code/checkpoint.py": "f4a3069408d54b46d452cf75f6235abc4b255bdb48fb2adacd88917dddb20789",
+    "{workspace}/Alpamayo/1126-edge-single-85/code/dev_run.py": "de0d46a5ad245a96ff265c77b0dce46ae32349fb701aa741ccabe9a52bfc28af",
+    "{workspace}/Alpamayo/1126-edge-single-85/checkpoints/v017-native-large/CHECKPOINT.json": "c87a6830ebcefd96ba66100b05f72248d175109e51706ddd6876b11700653180"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

@@ -1,0 +1,355 @@
+{
+  "panel": "Qwen NAVSIM v2.2 one-stage TUNE, primary action seed 20261122",
+  "arms": {
+    "bb": "released RL",
+    "anchored": "unchanged measured-speed cubic retiming"
+  },
+  "cohorts": {
+    "TUNE": {
+      "observations": 17475,
+      "tokens": 17475,
+      "queries": 17475,
+      "segments": 184,
+      "recordings": 32
+    },
+    "TEST": {
+      "observations": 12146,
+      "tokens": 12146,
+      "queries": 12146,
+      "segments": 136,
+      "recordings": 44
+    },
+    "NAVHARD": {
+      "observations": 5912,
+      "tokens": 5912,
+      "queries": 5912,
+      "segments": 76,
+      "recordings": 34
+    }
+  },
+  "TUNE_intersections": {
+    "TEST": {
+      "tokens": 0,
+      "queries": 0,
+      "recordings": 0
+    },
+    "NAVHARD": {
+      "tokens": 0,
+      "queries": 0,
+      "recordings": 0
+    }
+  },
+  "aggregation": "Pair all effects by token, bootstrap pooled observation means over acquisition recordings with 4000 percentile draws and seed 20261202; strip trailing start/end indices from log_name.",
+  "scores": {
+    "score": {
+      "n": 17475,
+      "recordings": 32,
+      "bootstrap_95": {
+        "bb": {
+          "mean": 88.55746477859391,
+          "lo": 87.63883419536818,
+          "hi": 89.2593034066464
+        },
+        "anchored": {
+          "mean": 93.64042879785968,
+          "lo": 92.68812036505827,
+          "hi": 94.34422251739002
+        },
+        "anchored_minus_bb": {
+          "mean": 5.082964019265787,
+          "lo": 4.891952018688187,
+          "hi": 5.253302840897952
+        }
+      },
+      "units": "ePDMS points"
+    },
+    "no_at_fault_collisions": {
+      "n": 17475,
+      "recordings": 32,
+      "bootstrap_95": {
+        "bb": {
+          "mean": 99.87124463519314,
+          "lo": 99.80263795954744,
+          "hi": 99.9381628928351
+        },
+        "anchored": {
+          "mean": 99.86266094420601,
+          "lo": 99.79026777741703,
+          "hi": 99.93632720969518
+        },
+        "anchored_minus_bb": {
+          "mean": -0.008583690987124463,
+          "lo": -0.019930492403477974,
+          "hi": 0.0
+        }
+      },
+      "units": "percentage points",
+      "counts": {
+        "n": 17475,
+        "bb_equal_one": 17442,
+        "anchored_equal_one": 17440,
+        "improved": 0,
+        "worsened": 2,
+        "transitions": [
+          {
+            "from_bb": 0.0,
+            "to_anchored": 0.0,
+            "n": 12
+          },
+          {
+            "from_bb": 0.5,
+            "to_anchored": 0.5,
+            "n": 21
+          },
+          {
+            "from_bb": 1.0,
+            "to_anchored": 0.0,
+            "n": 1
+          },
+          {
+            "from_bb": 1.0,
+            "to_anchored": 0.5,
+            "n": 1
+          },
+          {
+            "from_bb": 1.0,
+            "to_anchored": 1.0,
+            "n": 17440
+          }
+        ]
+      }
+    },
+    "two_frame_extended_comfort": {
+      "n": 14386,
+      "recordings": 32,
+      "bootstrap_95": {
+        "bb": {
+          "mean": 35.59710829973585,
+          "lo": 33.26615675935741,
+          "hi": 37.48482212137341
+        },
+        "anchored": {
+          "mean": 84.37369664952037,
+          "lo": 81.53159977996327,
+          "hi": 86.44840828816791
+        },
+        "anchored_minus_bb": {
+          "mean": 48.77658834978451,
+          "lo": 47.20886988910748,
+          "hi": 50.04246745912352
+        }
+      },
+      "units": "percentage points",
+      "counts": {
+        "n": 14386,
+        "bb_equal_one": 5121,
+        "anchored_equal_one": 12138,
+        "improved": 7103,
+        "worsened": 86,
+        "transitions": [
+          {
+            "from_bb": 0.0,
+            "to_anchored": 0.0,
+            "n": 2162
+          },
+          {
+            "from_bb": 0.0,
+            "to_anchored": 1.0,
+            "n": 7103
+          },
+          {
+            "from_bb": 1.0,
+            "to_anchored": 0.0,
+            "n": 86
+          },
+          {
+            "from_bb": 1.0,
+            "to_anchored": 1.0,
+            "n": 5035
+          }
+        ]
+      }
+    },
+    "time_to_collision_within_bound": {
+      "n": 17475,
+      "recordings": 32,
+      "bootstrap_95": {
+        "bb": {
+          "mean": 99.71959942775393,
+          "lo": 99.62352164401261,
+          "hi": 99.80937486557735
+        },
+        "anchored": {
+          "mean": 99.70815450643777,
+          "lo": 99.59230754769585,
+          "hi": 99.8161866287337
+        },
+        "anchored_minus_bb": {
+          "mean": -0.011444921316165951,
+          "lo": -0.054528819910129776,
+          "hi": 0.027229778682704604
+        }
+      },
+      "units": "percentage points"
+    },
+    "ego_progress": {
+      "n": 17475,
+      "recordings": 32,
+      "bootstrap_95": {
+        "bb": {
+          "mean": 89.46018305355551,
+          "lo": 87.92056774609325,
+          "hi": 90.59406576738667
+        },
+        "anchored": {
+          "mean": 89.39320153331478,
+          "lo": 87.85716883222213,
+          "hi": 90.51986950932839
+        },
+        "anchored_minus_bb": {
+          "mean": -0.06698152024072268,
+          "lo": -0.08265707205551173,
+          "hi": -0.05002782165113431
+        }
+      },
+      "units": "percentage points"
+    }
+  },
+  "projection_comparators_ePDMS_points": {
+    "retime": {
+      "mean": 93.01638419246657,
+      "lo": 92.09145103546031,
+      "hi": 93.70555235991723
+    },
+    "anchored_minus_retime": {
+      "mean": 0.6240446053931011,
+      "lo": 0.5336451171022264,
+      "hi": 0.724539067784254
+    },
+    "rlsmooth": {
+      "mean": 93.8378752364363,
+      "lo": 92.77455685186042,
+      "hi": 94.62550759091894
+    },
+    "anchored_minus_rlsmooth": {
+      "mean": -0.1974464385766198,
+      "lo": -0.33173452411792315,
+      "hi": -0.03482056868998579
+    },
+    "free_rl": {
+      "mean": 93.68015459912442,
+      "lo": 92.70057879432694,
+      "hi": 94.39953492930073
+    },
+    "anchored_minus_free_rl": {
+      "mean": -0.039725801264748284,
+      "lo": -0.09273442567918071,
+      "hi": 0.023426208205320112
+    },
+    "low": {
+      "mean": 94.04259115011155,
+      "lo": 93.09412806097579,
+      "hi": 94.75080738488879
+    },
+    "anchored_minus_low": {
+      "mean": -0.40216235225186586,
+      "lo": -0.5149723866966537,
+      "hi": -0.28797222998006283
+    }
+  },
+  "motion": {
+    "definition": "P95 of absolute finite differences of 10 Hz tracked body-longitudinal acceleration over each four-second rollout, discarding the shared initial state before differencing; mean forward speed uses the 40 noninitial tracked samples; planar tracked distance includes the initial step.",
+    "observations": 17475,
+    "raw_shards_sha256_verified": 299,
+    "metrics": {
+      "p95_abs_longitudinal_jerk_m_s3": {
+        "n": 17475,
+        "recordings": 32,
+        "bootstrap_95": {
+          "bb": {
+            "mean": 1.5473242490980956,
+            "lo": 1.4870072830763397,
+            "hi": 1.622575227103663
+          },
+          "anchored": {
+            "mean": 0.5880795650441955,
+            "lo": 0.562997174068253,
+            "hi": 0.6101671033257795
+          },
+          "anchored_minus_bb": {
+            "mean": -0.9592446840539002,
+            "lo": -1.0416006735304293,
+            "hi": -0.8926914128485993
+          }
+        }
+      },
+      "mean_longitudinal_speed_m_s": {
+        "n": 17475,
+        "recordings": 32,
+        "bootstrap_95": {
+          "bb": {
+            "mean": 4.584196536989607,
+            "lo": 4.223358683339962,
+            "hi": 5.022685780984765
+          },
+          "anchored": {
+            "mean": 4.5873621299054275,
+            "lo": 4.227433148672574,
+            "hi": 5.024413450264753
+          },
+          "anchored_minus_bb": {
+            "mean": 0.003165592915820058,
+            "lo": 0.001810139710011089,
+            "hi": 0.004293684741967481
+          }
+        }
+      },
+      "tracked_distance_m": {
+        "n": 17475,
+        "recordings": 32,
+        "bootstrap_95": {
+          "bb": {
+            "mean": 18.349458917144524,
+            "lo": 16.921972909893242,
+            "hi": 20.091609365302034
+          },
+          "anchored": {
+            "mean": 18.344733270724646,
+            "lo": 16.921917518642363,
+            "hi": 20.08581069289488
+          },
+          "anchored_minus_bb": {
+            "mean": -0.004725646419876615,
+            "lo": -0.01014310968967121,
+            "hi": -0.0002686310161802607
+          }
+        }
+      }
+    }
+  },
+  "provenance": {
+    "clock_source_sha256_matches_NAVTEST_submission_and_TUNE_protocol": "d3c107c66eb8a67a8371cbda603a25e0528a821ad1fa9715607e37a5aa73aa76",
+    "TUNE_report_protocol_sha256": "f74db8194e4530cdc95f030bc19cd25060342d6bece44defb02f9ba63ebb5de0",
+    "scoring_manifest_sha256": "f87653365dc6910e0014c8f2e83701776e2f798260a40aaad6b5091e15780c50",
+    "sources": [
+      "results/yield-clock/yield-v2-tune/acceptance.json",
+      "results/yield-clock/yield-v2-tune/protocol.json",
+      "results/yield-clock/yield-v2-tune/bb.csv.gz",
+      "results/yield-clock/yield-v2-tune/anchored.csv.gz",
+      "results/yield-clock/yield-v2-tune/raw",
+      "results/projection/projection-v2-tune/acceptance.json",
+      "/mnt/workspace/Qwen-Drive/1126-batch1-baseline/resources/nav-scoring.json",
+      "notes/clock-contract.md",
+      "results/calibration/fit-v2/fit.json"
+    ],
+    "timeline_utc": {
+      "main_NAVTEST_v2_swap_job_complete_utc": "2026-12-01T18:02:52.213648+00:00",
+      "clock_contract_file_mtime_utc": "2026-12-01T18:04:35.128361+00:00",
+      "NAVTEST_cubic_submission_utc": "2026-12-01T18:06:14.466640+00:00",
+      "NAVTEST_cubic_job_complete_utc": "2026-12-01T18:14:44.788897+00:00",
+      "separate_TUNE_learned_horizon_fit_file_mtime_utc": "2026-12-01T18:20:13.727485+00:00",
+      "TUNE_cubic_assessment_job_complete_utc": "2026-12-01T19:48:12.365008+00:00"
+    },
+    "study_design": "The cubic was specified after the NAVTEST swaps; it fits each action independently using its timestamps and observed initial speed. The separate horizon-bias intervention was estimated on TUNE. TUNE was used in development elsewhere in the study."
+  }
+}

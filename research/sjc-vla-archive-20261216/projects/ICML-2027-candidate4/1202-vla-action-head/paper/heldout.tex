@@ -1,0 +1,49 @@
+\paragraph{Do low-return identities carry any useful supervision?}
+Fitting the worst pair is harmful on the labeled library, yet lower-ranked commands can still carry information. We froze the identities and values of every command within 0.10 of the best in a sampled menu. We then varied how we used the remaining return values. An exact average of the rank-level loss over all permutations of the low-return identities is computable from first-opposite-label probabilities (Appendix~\ref{app:tail}). The three-seed development ePDMS is 90.93 with the original identities and 90.76 under this average. Their paired difference, average minus original, is $-0.17$ ($[-0.26,-0.09]$). A simpler control assigns each low command its group's mean rank utility. It has exactly the same expected discrete regret at every possible nearest site, and attains 90.80 ePDMS. The identity effect thus extends beyond knowing which actions qualify for the top band. Our main frozen policy retains the original low-return identities.
+
+\paragraph{Held-out driving performance.}
+We froze the model family, the strongest same-budget comparison family, and their representative training seeds using all 17,475 development scenes. Families were ordered by their mean ePDMS over seeds, then by PDMS. The representative of each family was the seed with highest development ePDMS. This selected rank-weighted levels and the single level, each from its second training seed. We evaluated every seed in both families and a freshly run published imitation-learning (IL) policy. The two single-stage tests share 12,146 scenes and 44 source recordings. The two-stage test has 225 groups in 34 recordings, 450 first-stage and 5,462 synthetic second-stage entries, with 367 scene identifiers also present in the single-stage test.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Held-out execution of frozen policies. Columns give NAVTEST PDMS, NAVTEST one-stage ePDMS, and NavHard two-stage ePDMS. The ordinary comparison uses the same decoder and a scene-wise preference objective. Parenthetic rows average matched training seeds.}
+\label{tab:heldout}
+\begin{tabular}{lrrr}
+\toprule
+Policy & v1 & v2 & NavHard \\
+\midrule
+Published ReCogDrive IL & 86.03 & 86.36 & 26.42 \\
+Ordinary comparison & 87.69 & 87.89 & 28.53 \\
+Single level & 87.78 & 87.97 & 27.59 \\
+Rank-weighted levels & 88.09 & 88.23 & 28.11 \\
+\midrule
+Single level (three seeds) & 87.61 & 87.73 & 27.04 \\
+Rank levels (three seeds) & 87.79 & 87.96 & 27.43 \\
+Hard-pair regression (three seeds) & 87.97 & 88.05 & 28.93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three-seed difference from the single-level head is $+0.18$ PDMS (95\% recording bootstrap $[-0.01,0.34]$), $+0.23$ ePDMS ($[0.06,0.38]$), and $+0.39$ two-stage ePDMS ($[-0.35,1.31]$). The ordinary comparison exceeds both originally frozen representative policies on NavHard. The subsequently released eight-objective cohort includes stronger two-stage heads. For context, DrivoR reports 93.1 PDMS and 48.3 two-stage ePDMS with separate checkpoints trained on its 85k partition \citep{drivor}. Its training partition includes 13,034 observations assigned to development by our recording split. World4Scorer evaluates 64 proposals and reports 94.0 PDMS and 91.4 one-stage ePDMS with its standard scorer \citep{w4s}. These published results use different policy and sensor configurations. The within-study comparisons in Table~\ref{tab:heldout} hold the observation and controller fixed.
+
+On NAVTEST v1, the rank-level representative improves mean ego progress by 3.64 points and drivable-area compliance by 1.76 relative to published IL. Its time-to-collision and collision-compliance components fall by 0.94 and 0.33 points. These are marginal component means of a gated composite. They do not decompose the aggregate gain additively.
+
+The gain relative to the single-level head can be accounted for exactly using paired scores. On v1, 90 scenes change from a zero score with the single level to a positive score with rank levels, contributing $+0.669$ points averaged over all 12,146 scenes. The opposite transition occurs in 44 scenes and contributes $-0.264$. The 11,353 scenes with positive scores under both heads contribute $-0.099$. On v2 the corresponding contributions are $+0.666$ (90 scenes), $-0.367$ (50 scenes), and $-0.036$ (11,294 scenes). A zero composite score can have several physical causes.
+
+With a separately registered front-camera Qwen-Drive VLM, the same rank-versus-single contrast gains $2.07$ NavHard points across two scratch seeds ($[0.07,3.95]$) and $0.79$ across three warm-start seeds ($[0.07,1.40]$). The single-stage differences on that backbone have intervals spanning zero (Appendix~\ref{app:qwen}). Thus the relative benefit of the supervision depends on both the backbone and the evaluation.
+
+We subsequently locked all 24 original first-backbone checkpoints for a comparison of eight objectives. The six previously released trajectory sets were reproduced on both cohorts. Across three paired seeds, rank levels minus hard-pair regression averaged $-0.18$ PDMS ($[-0.46,0.07]$), $-0.09$ single-stage ePDMS ($[-0.30,0.11]$), and $-1.51$ two-stage ePDMS ($[-2.59,-0.42]$). The regression objective produced stronger two-stage driving despite the finite-menu decision failures on the measured training menus.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/backbone-contrasts.pdf}
+\caption{Effect of rank-level supervision relative to a matched single level on the same training seeds. Parentheses give the seed count. Bars are 95\% paired source-recording bootstrap intervals, conditional on those seeds. Each panel uses the complete benchmark. The larger horizontal scale in the two-stage panel accommodates its greater between-recording variation.}
+\label{fig:backbones}
+\end{figure*}
+
+\paragraph{Zero-shot closed-loop replay.}
+We evaluated the two frozen representative heads on all 436 HUGSIM scenarios across 81 reconstructions with the published controller. The scene initialization, first image, ego state, and policy seed matched across heads. The rank-level policy scored 0.0958 HD, the single-level policy 0.1214, and the published IL policy 0.0938 in the rank-level run. Rank levels lose 0.0256 HD to the single level (95\% reconstruction bootstrap $[-0.0397,-0.0127]$). The difference from published IL is $+0.0021$ with interval $[-0.0213,0.0255]$. The second run of IL with the same initial inputs and seed scored 0.0925. Later closed-loop outcomes can diverge from an identical first observation. HUGSIM supplied zero training labels and was opened after model selection \citep{hugsim}.
+
+The HD score equals the product of episode PDMS and route completion in each of the accepted rollouts. The symmetric two-factor decomposition of rank minus single gives $-0.0112$ HD from the PDMS difference weighted by the pair's mean completion and $-0.0144$ from the completion difference weighted by mean PDMS. Both terms contribute to the closed-loop reversal. They describe the jointly observed behavior of the two policies.
+
+On a PPU port of NavSafe-$\infty$, all 280 events yielded a score for each of the three policies. Rank levels scored 54.19, the matched single level 54.24, and released IL 47.68. The rank-level policy gained 6.51 points over IL and differed from the single level by $-0.05$ points. On 875 paired AlpaSim clips, rank levels scored 0.3464 and IL 0.3758. These two transfer environments give different directions of change relative to the released policy (Appendix~\ref{app:closedloop}).

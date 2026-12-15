@@ -1,0 +1,85 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{icml2027}
+\icmltitlerunning{When Do Simulated Action Scores Transfer to a Driving Policy?}
+\begin{document}
+\twocolumn[
+\icmltitle{When Do Simulated Action Scores Transfer to a Driving Policy?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.org}
+\icmlkeywords{autonomous driving, policy learning, action supervision}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A driving simulator scores a physical trajectory. A policy trained from this score usually executes a different trajectory. We study when the distinction changes the learned decision. For a single-trajectory policy, we certify scenes in which optimizing a pairwise comparison loss excludes every near-best nearest command, although such a command is reachable. Executing two explicit decoder outputs in these scenes favors the high-nearest output by 55.5 and 59.5 points under two protocols. For a multi-proposal policy, we hold its 64 actions fixed and cross the source of a training score with the action it describes. Replaying student trajectories instead of copying native scores from matched teacher slots improves confirmation ePDMS by 5.47 and 3.48 points on two driving backbones. With learned scores the changes are 0.48 and 0.37. A separate intervention shows that the teacher’s assignments within exact simulator ties improve driving on 32 further recordings. At scale, mixing native student returns with soft teacher scores yields 93.77 PDMS and 91.41 ePDMS for one fixed model on 12,146 held-out scenes. Against training the same mixture on teacher actions, the two-seed gains are 0.071 and 0.111 points. The calibrated policy loses 2.90 points to its original scorer on two-stage reactive driving.
+\end{abstract}
+
+\section{Introduction}
+A vehicle approaching an intersection can follow a teacher's maneuver while crossing a lane boundary the teacher narrowly avoided. The simulator's score for the teacher remains correct. What does that score teach a policy that executes a different command?
+
+Driving planners learn from simulated libraries, from the preferred sample of a stronger planner, or from scores assigned to a learned policy's own proposals \citep{hydra,drivesuprim,dawam,multitrajectory,support_flowr2a,support_fpd}. Preference learning can also ask one trajectory to move toward preferred examples and away from dispreferred ones \citep{clic}. Across these approaches the physical action can change between measurement and deployment. We study two places where that change is consequential.
+
+First, we ask whether the geometry of one point can encode the ordering of several commands. A dual certificate identifies scenes where the best attainable comparison loss excludes every near-best nearest site. We produce decoder weights witnessing both the geometric conflict and the native driving return for each scene. We then evaluate how often shared trained policies enter this certified region.
+
+Second, we freeze all 64 commands produced by a camera-conditioned action head. We train identical copies of its scorer on native simulator returns or a learned teacher, each evaluated on either teacher or student trajectories. This intervention isolates the effect of the scored action from changes to the proposal generator, score source and deployment chooser. An independent full-scale comparison on native NAVTEST evaluates what the resulting class of vision--language driving policies can actually execute. The two experiments address different sources of error in assigning measured returns to a policy's current action.
+
+\input{geometry}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.90\textwidth]{figures/preference-and-execution.pdf}
+\caption{Two independent tests of action geometry. Left: fraction of 2,048 training scenes in which a positive certificate rules out a physical ideal point satisfying all material preferences. Right: absolute change in simulated score when a continuous command is replaced by a library action on 512 development scenes. Thin curves denote three separately trained heads. Points average their absolute errors. Shading and error bars use source-recording bootstrap intervals. The 64 and 256 sets use TRAIN medoids. The two larger libraries use a separate published vocabulary.}
+\label{fig:geometry}
+\end{figure*}
+
+\section{Experiments}
+\paragraph{Policy and data.}
+For the single-point geometry study, we use the original 1,536-dimensional hidden states of the ReCogDrive 2B driving VLM \citep{recogdrive}. We pool spatially ordered regions of the front camera's visual prefix. Right padding preserves the prefix's physical token positions when the observed state prompt changes. The direct head uses eight learned time queries, attention to the available image regions, a $24$-dimensional observed ego and navigation vector, and a temporal transformer. Each query outputs longitudinal acceleration and curvature. Trapezoidal speed integration and a mid-arc heading update produce eight relative rear-axle poses. The default width is 192 with two temporal layers and 1,280,258 head parameters. Only the observation and these head weights are required at inference. We distinguish a frozen-backbone analysis from a secondary experiment that fine-tunes low-rank projections of the same VLM.
+
+The training and development splits contain 85,813 scenes from 130 source recordings and 17,475 scenes from 32 different source recordings. For this single-point study, we choose the model family and representative checkpoint on this development partition. The steering signal from the published 8,192-prototype library averages DA-WAM's released v1 score and the v2 proxy reconstructed from DriveSuprim's eight published components \citep{drivesuprim,dawam}. We explicitly evaluate a second 256-prototype library fitted from training demonstrations, using individually verified native v1 and v2 simulations. The published v2 training proxy omits cross-frame comfort. Our complete development ePDMS includes cross-frame comfort from pairs of submitted trajectories. Each protocol uses its own official scoring implementation \citep{navsim,navsimv2}.
+
+\paragraph{How often does the complete order fit?}
+The feasibility study draws 1,024 matched pairs of training scenes across source recordings. Each scene uses the same returned scores both when testing the whole set of material pairs and when testing alternative choices of comparison. A pair is material if its score gap is at least $0.15$. We examine nested sets of 8, 16, 32, and 64 actions from the independently simulated library. At 8 actions, certificates appear in 1.8\% and 1.5\% of scenes across the two protocols. At 64, those fractions reach 89.0\% and 85.8\% (Fig.~\ref{fig:geometry}). Retaining comparisons between the set within 0.05 of the best score and lower-return actions reduces the rates to 20.7\% and 18.8\%. A count-matched sample from the original comparisons still gives 83.3\% and 81.2\%. The identity of the supervised comparisons accounts for part of the difference. Even allowing all 32 coordinate weights to vary independently in $[1/4,4]$ after observing each scene's scores leaves strict infeasibility certificates in 60.1\% and 50.9\% of scenes (Appendix~\ref{app:cert}).
+
+\input{decision_cost}
+
+\paragraph{What happens to a real command when it is projected?}
+We fix three direct policies before selecting their nearest library actions. We take 512 development scenes covering all 32 recordings, use the same embedding on both commands, and resimulate both. We check all 4,166 distinct scene--command pairs separately with the native singleton scorer in each protocol. For the 8,192-action library, v1 mean absolute discrepancies are 5.66, 4.07 and 5.49 points. Substitution reverses the conjunction of collision and drivable-area criteria on 22, 12 and 22 of 512 scenes respectively. The corresponding absolute discrepancies under the single-scene v2 score are 5.72, 3.61 and 5.49 points. Libraries of different origins and sizes are shown separately in Fig.~\ref{fig:geometry}. These errors motivate evaluating the policy's command whenever the aim is policy improvement.
+ 
+\paragraph{What reaches a shared direct policy?}
+On 12,146 held-out scenes, rank-weighted score levels gain 0.23 ePDMS over a single threshold across three paired seeds ($[0.06,0.38]$, 95\% recording bootstrap). They score 0.09 below hard-pair regression ($[-0.30,0.11]$). Zero-shot HUGSIM also reverses the ordering against a single threshold, by $-0.0256$ HD ($[-0.0397,-0.0127]$, 436 scenarios). The certificate concerns the comparison term per scene. Shared weights and other training losses determine how often the regime is reached. Appendix~\ref{app:more_direct} reports all eight objectives and the cross-backbone comparisons.
+
+\input{support_transfer}
+\input{edge_heldout}
+
+\section{Discussion}
+In the single-point study, a lower comparison loss can select a worse physical action even when a better one is attainable. The effect on a trained shared policy is smaller and depends on the objective and environment. In the proposal study, moving an exact label to the student's actual trajectory improves a fixed chooser, especially compared with moving a soft label. Soft scores on exactly the same actions still give the better learned chooser in our controlled experiment. Soft orderings within exact native ties predict some of the held-out advantage, even when both protocols' joint target distribution is preserved. Inter-proposal dependence and upstream teacher exposure may also matter. Determining which of these properties should guide additional simulation is an open question.
+
+\section*{Impact Statement}
+A low-latency direct policy could reduce computation in autonomous-driving research. Errors near discontinuous road and collision constraints can also be hidden by a score assigned to a neighboring trajectory. We report both output-level outcomes and the failures of the surrogate used during training. The experiments use recorded sensor data and simulation.
+
+\section*{Disclosure of generative AI use}
+Generative AI agents participated in designing the study, researching prior work, implementing and running experiments, checking numerical results, producing figures, and drafting the manuscript. The research workflow retained original scene and model identities, code signatures, per-scene predictions, simulator outputs, and independent mathematical and numerical checks. References and numerical claims were checked against their source materials. Any additional verification for a public submission remains the responsibility of its submitting authors.
+
+\bibliography{related,arxiv,support_priors}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{appendix_proofs}
+\input{appendix_experiments}
+\input{cross_menu}
+\input{qwen_replication}
+\input{closed_loop_protocols}
+\input{teacher_transfer}
+\input{more_direct}
+\input{edge_protocol}
+\end{document}

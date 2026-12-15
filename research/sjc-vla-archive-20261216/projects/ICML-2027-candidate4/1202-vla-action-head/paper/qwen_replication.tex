@@ -1,0 +1,44 @@
+\section{Replication with a second driving vision--language model}
+\label{app:qwen}
+We repeated the static-library supervision experiment with the released Qwen-Drive-1.0-4B vision--language model \citep{qwendrive}. We registered this replication after observing the first backbone's held-out single-stage results. The replication kept the split, eight-step decoder, physical embedding, label source, loss coefficients and choice of primary contrast fixed. Each scene contributed one current front-camera image and four observed ego states. We applied the release's single-image visual question answering processor and extracted the final visual states. The front-camera grid was pooled into 52 spatial slots of width 2,560. The head attended to those slots and received the same 24 explicit ego and navigation features as on the first backbone. Qwen-Drive's published full planning system uses three cameras over four observation times and separate planning-expert weights. The comparison here measures transfer of the supervision under the matched front-camera observation.
+
+The primary training schedule used 26,000 updates from random head initialization, with two matched seeds per objective. A second schedule used three independently trained initial heads, each with 14,000 updates followed by 7,200 updates under the specified objective. Table~\ref{tab:qwen-dev} gives the mean across seeds in each schedule. The return-jump and rank-level variants give different orderings across metrics and schedules. Rank weighting improves on the single-level treatment by 0.15 and 0.11 development ePDMS in the two schedules, respectively. We froze every final head and selected each objective's representative using complete development ePDMS, breaking ties with PDMS. This retained the second scratch seed and third warm-start seed for both sides of the rank-versus-single comparison.
+
+\begin{table}[h]
+\centering
+\caption{Second-backbone supervision on the complete 17,475-scene development split. Values are means over the two scratch or three warm-start seeds. Each policy submits its own continuous trajectory to both native evaluators.}
+\label{tab:qwen-dev}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{From scratch} & \multicolumn{2}{c}{Warm start}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Supervision & PDMS & ePDMS & PDMS & ePDMS\\
+\midrule
+Imitation and fixed teacher & 88.65 & 88.92 & \multicolumn{2}{c}{---}\\
+Hard distance regression & 90.36 & 90.21 & 90.49 & 90.44\\
+Single level & 90.41 & 90.37 & 90.63 & 90.68\\
+Return-jump levels & 90.67 & 90.45 & 90.92 & 90.81\\
+Rank-weighted levels & 90.52 & 90.52 & 90.74 & 90.78\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Frozen Qwen-Drive front-camera replication on the complete official tests. Rank and single columns report the development-selected representative within each objective. The last column first pairs the two objectives at each training seed, averages those differences and resamples the source recordings.}
+\label{tab:qwen-official}
+\begin{tabular}{llrrl}
+\toprule
+Schedule & Protocol & Rank & Single & All-seed difference (95\% interval)\\
+\midrule
+Scratch (2 seeds) & NAVTEST v1 & 87.30 & 87.27 & $-0.15\;[-0.61,0.23]$\\
+                  & NAVTEST v2 & 87.57 & 87.31 & $+0.07\;[-0.33,0.40]$\\
+                  & NavHard    & 26.77 & 24.68 & $+2.07\;[0.07,3.95]$\\
+Warm (3 seeds)    & NAVTEST v1 & 87.87 & 87.81 & $+0.01\;[-0.17,0.16]$\\
+                  & NAVTEST v2 & 88.24 & 88.10 & $+0.11\;[-0.04,0.24]$\\
+                  & NavHard    & 26.75 & 25.39 & $+0.79\;[0.07,1.40]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each single-stage value covers 12,146 scenes and each two-stage contrast retains all 225 groups. Rank weighting has a positive two-stage difference in both within-schedule comparisons. Its single-stage differences are less conclusive. On the warm-start schedule, the original return-jump loss attains the highest mean single-stage scores among the four objectives (88.28 v1, 88.40 v2). Hard-pair regression has the highest mean NavHard score (27.95). We did not select between schedules or replace the nominated objectives after observing these results.

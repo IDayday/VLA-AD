@@ -1,0 +1,1148 @@
+{
+  "status": "PASS_B13_CLEAN_MAIN_WORKFLOW_THREE_DOSES_THREE_SEEDS",
+  "time": "2026-11-02T16:03:37.762036+00:00",
+  "selection": {
+    "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage2_strength/MAIN_METHOD_SELECTION.json",
+    "sha256": "617175c1256924b80d45932131f48779302fc3a2d833dab1930662fc5c65c0c5"
+  },
+  "summary": [
+    {
+      "dose": "L1",
+      "population": "TRAIN",
+      "PDMS_mean": 95.94997206221996,
+      "seed_SD": 0.009611984144283093,
+      "delta_mean": 1.0336565473677586,
+      "per_seed": [
+        95.93890465069308,
+        95.95478151612035,
+        95.95623001984642
+      ]
+    },
+    {
+      "dose": "L1",
+      "population": "TUNE",
+      "PDMS_mean": 95.70874233973872,
+      "seed_SD": 0.00955533247867862,
+      "delta_mean": 1.0132771285730793,
+      "per_seed": [
+        95.71363556841386,
+        95.69773146164835,
+        95.71485998915396
+      ]
+    },
+    {
+      "dose": "L1",
+      "population": "TEST",
+      "PDMS_mean": 92.30943825368003,
+      "seed_SD": 0.003333367150238798,
+      "delta_mean": 1.8301257791343366,
+      "per_seed": [
+        92.31297549711395,
+        92.30635537619452,
+        92.30898388773163
+      ]
+    },
+    {
+      "dose": "L15",
+      "population": "TRAIN",
+      "PDMS_mean": 95.96679769688346,
+      "seed_SD": 0.0055192530387066585,
+      "delta_mean": 1.0504821820312646,
+      "per_seed": [
+        95.96920667577722,
+        95.96048343546296,
+        95.97070297941019
+      ]
+    },
+    {
+      "dose": "L15",
+      "population": "TUNE",
+      "PDMS_mean": 95.78722620660686,
+      "seed_SD": 0.004656311613532101,
+      "delta_mean": 1.0917609954412177,
+      "per_seed": [
+        95.78768506460467,
+        95.7823574538592,
+        95.7916361013567
+      ]
+    },
+    {
+      "dose": "L15",
+      "population": "TEST",
+      "PDMS_mean": 92.40739184664649,
+      "seed_SD": 0.006435614491694841,
+      "delta_mean": 1.9280793721007956,
+      "per_seed": [
+        92.40481686341236,
+        92.41471624391909,
+        92.40264243260805
+      ]
+    },
+    {
+      "dose": "L2",
+      "population": "TRAIN",
+      "PDMS_mean": 95.83782288655728,
+      "seed_SD": 0.007759933979440194,
+      "delta_mean": 0.9215073717050924,
+      "per_seed": [
+        95.84084625672656,
+        95.82900634007903,
+        95.84361606286626
+      ]
+    },
+    {
+      "dose": "L2",
+      "population": "TUNE",
+      "PDMS_mean": 95.74169711178492,
+      "seed_SD": 0.013467951387920122,
+      "delta_mean": 1.046231900619282,
+      "per_seed": [
+        95.74321669945465,
+        95.72753381637126,
+        95.75434081952886
+      ]
+    },
+    {
+      "dose": "L2",
+      "population": "TEST",
+      "PDMS_mean": 92.23130499812817,
+      "seed_SD": 0.015172434248373676,
+      "delta_mean": 1.7519925235824623,
+      "per_seed": [
+        92.24836360786009,
+        92.22623338563311,
+        92.2193180008913
+      ]
+    }
+  ],
+  "results": [
+    {
+      "dose": "L1",
+      "seed": 20261026,
+      "name": "DIRECT3_S20261026",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.93890465069308,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 1.0225891358408918,
+      "choice_coverage": 0.9343689184622377,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 37.11568220422951,
+          "contribution": 0.7707473889496578,
+          "harm_fraction": 0.06228956228956229
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.4797302802194872,
+          "contribution": 0.16200419496652116,
+          "harm_fraction": 0.15039914848323577
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": 0.10329103707748802,
+          "contribution": 0.08983755192471299,
+          "harm_fraction": 0.115560855351305
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261026/formal/epoch3/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "2e1684e11deafdcedfce10729d884e9ee41cc9d112cb6583f3b25d4812ddec76"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261026,
+      "name": "DIRECT3_S20261026",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.71363556841386,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.0181703572482075,
+      "choice_coverage": 0.9363090128755365,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 35.88655483083933,
+          "contribution": 0.8892061940917556,
+          "harm_fraction": 0.06466512702078522
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.448230948294605,
+          "contribution": 0.15422934447932818,
+          "harm_fraction": 0.1445459430413756
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.029083001358096633,
+          "contribution": -0.025265181322876393,
+          "harm_fraction": 0.11731769975627429
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261026/formal/epoch3/evaluation/TUNE/COMPLETE.json",
+        "sha256": "980155ac9063cb43cd55e2fcd5e8cdfe89e91971c04b9aa53bc9edf43974063b"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261026,
+      "name": "DIRECT3_S20261026",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.31297549711395,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.8336630225682622,
+      "choice_coverage": 0.9288654701136176,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 28.384031407751458,
+          "contribution": 1.9746835616293414,
+          "harm_fraction": 0.08284023668639054
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 1.039983217450113,
+          "contribution": 0.14915616374099264,
+          "harm_fraction": 0.20034443168771526
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.36870867582738376,
+          "contribution": -0.2901767028020716,
+          "harm_fraction": 0.177529030233288
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261026/formal/epoch3/evaluation/TEST/COMPLETE.json",
+        "sha256": "d9b5e7bab47533ffc341ae0b35fa4f28840947a377478017b171fa83bc69637b"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261027,
+      "name": "DIRECT3_S20261027",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.95478151612035,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 1.0384660012681661,
+      "choice_coverage": 0.9344038782002727,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 37.017862543841105,
+          "contribution": 0.7687160576267563,
+          "harm_fraction": 0.06341189674523008
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.521923023172745,
+          "contribution": 0.16662355124174588,
+          "harm_fraction": 0.14720596061734964
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": 0.11856992752816808,
+          "contribution": 0.10312639239966384,
+          "harm_fraction": 0.11357789806527681
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "53c77fa5487c94d2ecbdc70644472269756fbc0c165531f946f671b21e65f565"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261027,
+      "name": "DIRECT3_S20261027",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.69773146164835,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.0022662504827078,
+      "choice_coverage": 0.9363090128755365,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 35.09159402411536,
+          "contribution": 0.8695084527863778,
+          "harm_fraction": 0.06928406466512702
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.4301881210317462,
+          "contribution": 0.15230787371903176,
+          "harm_fraction": 0.14132186996238583
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.022504286838594918,
+          "contribution": -0.01955007602270154,
+          "harm_fraction": 0.11593439167380278
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "75a16837fda9cdec9fd6bab93d39e079f115d62cf349f09936cfcd158a9cf1ce"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261027,
+      "name": "DIRECT3_S20261027",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.30635537619452,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.827042901648802,
+      "choice_coverage": 0.9294417915363082,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 28.027332468665357,
+          "contribution": 1.9498679347951775,
+          "harm_fraction": 0.08284023668639054
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 1.0797079954967221,
+          "contribution": 0.1548535590445653,
+          "harm_fraction": 0.19402985074626866
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.35282813900524834,
+          "contribution": -0.277678592190941,
+          "harm_fraction": 0.1774244167799979
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "36ffd0d73850d6e830321387291872091ff32586e86886b64f3f5cff17887998"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261028,
+      "name": "DIRECT3_S20261028",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.95623001984642,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 1.0399145049942176,
+      "choice_coverage": 0.9348583547947281,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 37.21303385303273,
+          "contribution": 0.7727690015044844,
+          "harm_fraction": 0.06285072951739619
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.5080962813834655,
+          "contribution": 0.16510976849192613,
+          "harm_fraction": 0.14944119212346993
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": 0.11731594039561076,
+          "contribution": 0.10203573499780692,
+          "harm_fraction": 0.11282758990299588
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "42d6482f95fb767aa13ea1cd1ccb6714097da7bfefd6df8542c499545d84c7b7"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261028,
+      "name": "DIRECT3_S20261028",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.71485998915396,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.0193947779883223,
+      "choice_coverage": 0.9385407725321888,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 35.22124460859042,
+          "contribution": 0.8727209679839572,
+          "harm_fraction": 0.06466512702078522
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.42715610051851,
+          "contribution": 0.15198497871616293,
+          "harm_fraction": 0.14669532509403546
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.006113739097468285,
+          "contribution": -0.005311168711797771,
+          "harm_fraction": 0.11698834068901917
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "324f3579ad8d0c7136cce1db5b20b5461d8527d2e495f37a48ee3f12a9cef0fd"
+      }
+    },
+    {
+      "dose": "L1",
+      "seed": 20261028,
+      "name": "DIRECT3_S20261028",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.30898388773163,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.829671413185946,
+      "choice_coverage": 0.9307590976453153,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 28.17412176803589,
+          "contribution": 1.9600800999498045,
+          "harm_fraction": 0.08520710059171598
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 1.0759938007708234,
+          "contribution": 0.15432086291312155,
+          "harm_fraction": 0.19804822043628015
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.36178733239633876,
+          "contribution": -0.2847295496769802,
+          "harm_fraction": 0.17585521498064652
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/DIRECT3_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "058b73a3d7267930a5e93d3b62b120b4d6e6dea9f3f56c384abb1b0c8baec2ea"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261026,
+      "name": "MAIN_L15_S20261026",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.96920667577722,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 1.0528911609250071,
+      "choice_coverage": 0.855383216995094,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 38.23562368631848,
+          "contribution": 0.7940041882817235,
+          "harm_fraction": 0.06565656565656566
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.719532058188402,
+          "contribution": 0.18825823228042413,
+          "harm_fraction": 0.16381053751995742
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": 0.08120563932630423,
+          "contribution": 0.07062874036285927,
+          "harm_fraction": 0.12256819765260732
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "454dab2d70e2cd89b0dcd702bf5d3646c99aaf3ea8d60a956a51088f05f31e05"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261026,
+      "name": "MAIN_L15_S20261026",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.78768506460467,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.0922198534390264,
+      "choice_coverage": 0.8650071530758227,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 38.5888926411759,
+          "contribution": 0.9561654085052457,
+          "harm_fraction": 0.07390300230946882
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.672250844427739,
+          "contribution": 0.17808634171559498,
+          "harm_fraction": 0.15260612573885007
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.04838333418498167,
+          "contribution": -0.042031896781814404,
+          "harm_fraction": 0.12561754825110336
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "e4fe3086f49438195bc091fe04b7d8a1896fc70acea2795dce05b9d24fc07f86"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261026,
+      "name": "MAIN_L15_S20261026",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.40481686341236,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.925504388866673,
+      "choice_coverage": 0.8536143586365882,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 31.352260024241573,
+          "contribution": 2.1811839058524725,
+          "harm_fraction": 0.06982248520710059
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 1.1001373743613885,
+          "contribution": 0.1577835753447669,
+          "harm_fraction": 0.22101033295063147
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.5253606778373324,
+          "contribution": -0.4134630923305665,
+          "harm_fraction": 0.18872266973532797
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "03b951a62fa0a006bfec59ff4a1de4aec839ac2576fbd1d66417c72734c350c8"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261027,
+      "name": "MAIN_L15_S20261027",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.96048343546296,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 1.0441679206107837,
+      "choice_coverage": 0.8547772482024868,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 37.70588705340464,
+          "contribution": 0.7830036326566728,
+          "harm_fraction": 0.06846240179573512
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.7142715080524018,
+          "contribution": 0.18768229543486786,
+          "harm_fraction": 0.16263970196913252
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": 0.08448617589439131,
+          "contribution": 0.07348199251924288,
+          "harm_fraction": 0.1196205584436465
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "31368e0ae73f2f53a9a263d817f7bf20e61c9281b8458f9a94d7dd687275c3b1"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261027,
+      "name": "MAIN_L15_S20261027",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.7823574538592,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.0868922426935648,
+      "choice_coverage": 0.8626609442060086,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 38.46838530039753,
+          "contribution": 0.953179446928305,
+          "harm_fraction": 0.06928406466512702
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.6910854029759983,
+          "contribution": 0.18009212789346685,
+          "harm_fraction": 0.1461579795808705
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.05338771022596814,
+          "contribution": -0.04637933212820729,
+          "harm_fraction": 0.12318029115341546
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "0b24dec52e3263cff873f745e454ddb569087f4841b9186d4f9b4604bca54ee8"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261027,
+      "name": "MAIN_L15_S20261027",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.41471624391909,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.935403769373379,
+      "choice_coverage": 0.8532850321093364,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 31.405151910315787,
+          "contribution": 2.1848636064726525,
+          "harm_fraction": 0.06863905325443787
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 1.061616150007177,
+          "contribution": 0.1522587957609503,
+          "harm_fraction": 0.21928817451205512
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.5104377565352318,
+          "contribution": -0.4017186328602241,
+          "harm_fraction": 0.18683962757610628
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "6f1221d541bfcf7d118b5aae253729615f29a976993750e64857cad106ec97f5"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261028,
+      "name": "MAIN_L15_S20261028",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.97070297941019,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 1.054387464558003,
+      "choice_coverage": 0.8555114027012224,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 38.50513562790499,
+          "contribution": 0.7996008960055784,
+          "harm_fraction": 0.06677890011223345
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.7152923924925152,
+          "contribution": 0.18779406415656347,
+          "harm_fraction": 0.1640234167110165
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": 0.07702486440487186,
+          "contribution": 0.06699250439586095,
+          "harm_fraction": 0.12098719116780106
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "89fc1524560f3d62fdc8dbd28f01499ca976903af612fa8a931c47b5d912ce83"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261028,
+      "name": "MAIN_L15_S20261028",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.7916361013567,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.096170890191062,
+      "choice_coverage": 0.8646638054363376,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 38.43636427108568,
+          "contribution": 0.9523860217098769,
+          "harm_fraction": 0.06928406466512702
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.6893499326793402,
+          "contribution": 0.17990730899663818,
+          "harm_fraction": 0.15206878022568512
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.04158090033644301,
+          "contribution": -0.036122440515453005,
+          "harm_fraction": 0.12324616296686648
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "2bec6caf73000ddae4bdf432d3430edfd1293d24e446014023b3666fdcfd3c58"
+      }
+    },
+    {
+      "dose": "L15",
+      "seed": 20261028,
+      "name": "MAIN_L15_S20261028",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.40264243260805,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.9233299580623344,
+      "choice_coverage": 0.8536966902684011,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 31.535568367271335,
+          "contribution": 2.1939367092330215,
+          "harm_fraction": 0.07100591715976332
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 0.9950223289922069,
+          "contribution": 0.14270779656713523,
+          "harm_fraction": 0.22158438576349024
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.5251719318781864,
+          "contribution": -0.41331454773782184,
+          "harm_fraction": 0.1867350141228162
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L15_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "06bd123399c0ccaa63052ee0c29719d21fa1092c9717b4badbed5f3d653311cb"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261026,
+      "name": "MAIN_L2_S20261026",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.84084625672656,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 0.9245307418743721,
+      "choice_coverage": 0.7587894608043071,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 37.78490059320744,
+          "contribution": 0.7846444344923922,
+          "harm_fraction": 0.06060606060606061
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.6994615870140122,
+          "contribution": 0.18606087201235993,
+          "harm_fraction": 0.178392762107504
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": -0.05308936591761101,
+          "contribution": -0.04617456463038019,
+          "harm_fraction": 0.13430516104828769
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261026/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "83e03b4cf0c3a9ac370935b7cd0dae425d636094f27981fe1d9435765a53c74a"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261026,
+      "name": "MAIN_L2_S20261026",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.74321669945465,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.0477514882890084,
+      "choice_coverage": 0.769098712446352,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 40.75468854113625,
+          "contribution": 1.0098300508333045,
+          "harm_fraction": 0.06928406466512702
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.76290261328375,
+          "contribution": 0.18774030119147692,
+          "harm_fraction": 0.16550241805480925
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.17245798325424058,
+          "contribution": -0.1498188637357726,
+          "harm_fraction": 0.13595942296291416
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261026/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "a6b0d9bc1f5e1239b64f9e7134baf486220e926b7a843a587d8e5dbe92c9b36d"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261026,
+      "name": "MAIN_L2_S20261026",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.24836360786009,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.7690511333143935,
+      "choice_coverage": 0.7633788901696031,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 33.17764889210473,
+          "contribution": 2.3081766271882507,
+          "harm_fraction": 0.05917159763313609
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 0.7585351703350769,
+          "contribution": 0.10879040562520204,
+          "harm_fraction": 0.24569460390355913
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.823264621332312,
+          "contribution": -0.647915899499059,
+          "harm_fraction": 0.20420546082226174
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261026/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "7989a27be76667a6a0ff3005e32639c919d348d8d0943cd2ce7d0eff4135287d"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261027,
+      "name": "MAIN_L2_S20261027",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.82900634007903,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 0.9126908252268351,
+      "choice_coverage": 0.7576590959411744,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 37.57979610743387,
+          "contribution": 0.7803852174314749,
+          "harm_fraction": 0.06453423120089787
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.6866282649664626,
+          "contribution": 0.1846558510873634,
+          "harm_fraction": 0.1766897285790314
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": -0.060189873889499486,
+          "contribution": -0.05235024329200336,
+          "harm_fraction": 0.13346106436572164
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261027/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "570b3201b28f7bdd901b169475d6c35fdb1ec9458b8a433d40e0e2dc03d7344b"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261027,
+      "name": "MAIN_L2_S20261027",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.72753381637126,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.032068605205608,
+      "choice_coverage": 0.7686981402002862,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 40.29401940536639,
+          "contribution": 0.9984154736780341,
+          "harm_fraction": 0.06697459584295612
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.7864802827522868,
+          "contribution": 0.19025120493287587,
+          "harm_fraction": 0.16335303600214937
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.1802615988905641,
+          "contribution": -0.15659807340530207,
+          "harm_fraction": 0.13563006389565904
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261027/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "6df59d28f20797862753b548513b9be8b792b3054f36b78f15ca4f89b19c7d5c"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261027,
+      "name": "MAIN_L2_S20261027",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.22623338563311,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.746920911087401,
+      "choice_coverage": 0.7638728799604808,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 32.98480254858638,
+          "contribution": 2.2947602629306347,
+          "harm_fraction": 0.06153846153846154
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 0.6982003365098558,
+          "contribution": 0.10013708103080593,
+          "harm_fraction": 0.2468427095292767
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.823341537157452,
+          "contribution": -0.6479764328740394,
+          "harm_fraction": 0.2021131917564599
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261027/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "dac6b43db1f193875af8a8cb950faed03f3d49eb8ff53307e2ebf190abbd6396"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261028,
+      "name": "MAIN_L2_S20261028",
+      "population": "TRAIN",
+      "scenes": 85813,
+      "PDMS": 95.84361606286626,
+      "Base_PDMS": 94.91631551485219,
+      "delta": 0.9273005480140699,
+      "choice_coverage": 0.7581368790276531,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 1782,
+          "delta": 37.752215317367565,
+          "contribution": 0.7839656892958992,
+          "harm_fraction": 0.06397306397306397
+        },
+        {
+          "group": "middle",
+          "scenes": 9395,
+          "delta": 1.7012217397451632,
+          "contribution": 0.18625357748716173,
+          "harm_fraction": 0.17477381585949972
+        },
+        {
+          "group": "high",
+          "scenes": 74636,
+          "delta": -0.04934594584012296,
+          "contribution": -0.042918718768990914,
+          "harm_fraction": 0.13311270700466263
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261028/formal/epoch4/evaluation/TRAIN/COMPLETE.json",
+        "sha256": "1088a01749f036c9075b6ec15965fef992b476113525e3b1b343fc42a759a3bd"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261028,
+      "name": "MAIN_L2_S20261028",
+      "population": "TUNE",
+      "scenes": 17475,
+      "PDMS": 95.75434081952886,
+      "Base_PDMS": 94.69546521116564,
+      "delta": 1.0588756083632298,
+      "choice_coverage": 0.7678397711015736,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 433,
+          "delta": 40.97496402910674,
+          "contribution": 1.01528809296728,
+          "harm_fraction": 0.06697459584295612
+        },
+        {
+          "group": "middle",
+          "scenes": 1861,
+          "delta": 1.8379154989975472,
+          "contribution": 0.1957287979189949,
+          "harm_fraction": 0.16496507254164428
+        },
+        {
+          "group": "high",
+          "scenes": 15181,
+          "delta": -0.17513134260524402,
+          "contribution": -0.15214128252304487,
+          "harm_fraction": 0.1341150121862855
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261028/formal/epoch4/evaluation/TUNE/COMPLETE.json",
+        "sha256": "6a9b4004aad3d6b2fecca406bbfdca7ea9f32c44ac8c9e936f525edf8ae2132e"
+      }
+    },
+    {
+      "dose": "L2",
+      "seed": 20261028,
+      "name": "MAIN_L2_S20261028",
+      "population": "TEST",
+      "scenes": 12146,
+      "PDMS": 92.2193180008913,
+      "Base_PDMS": 90.4793124745457,
+      "delta": 1.7400055263455922,
+      "choice_coverage": 0.7662604972830561,
+      "bands": [
+        {
+          "group": "failure",
+          "scenes": 845,
+          "delta": 33.238715484938,
+          "contribution": 2.3124250440287017,
+          "harm_fraction": 0.06035502958579882
+        },
+        {
+          "group": "middle",
+          "scenes": 1742,
+          "delta": 0.7546854933447158,
+          "contribution": 0.10823827839671454,
+          "harm_fraction": 0.2428243398392652
+        },
+        {
+          "group": "high",
+          "scenes": 9559,
+          "delta": -0.8648676212140957,
+          "contribution": -0.6806577960798239,
+          "harm_fraction": 0.20441468772884194
+        }
+      ],
+      "source": {
+        "path": "/mnt/workspace/ReCogDrive/1102-repair_framework_consolidation_batch13/stage1_workflow/scorers/MAIN_L2_S20261028/formal/epoch4/evaluation/TEST/COMPLETE.json",
+        "sha256": "b134fa67a40ec09e693048cf0bdce7a2bbe7810cbeb18c27f109f30244e32c25"
+      }
+    }
+  ],
+  "all_real_feedback_independently_recomputed": true,
+  "no_new_branch_required_for_delivery": true
+}

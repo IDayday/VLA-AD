@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-26T10:00:13.447400+00:00",
+  "versions": {
+    "v018-stock-wide": "c3b32c045e6954f752b63d5ce50fd17e02088680255371391e30699c2db1b9ba",
+    "v019-stock-native": "f287dee6c3b96e7c9baf146e0a55d66e41e8ed84290f023b04a0b4b238852f1e",
+    "v020-stock-clock": "264bb805604cefb6daa91d10b79cbcb4998f0a2c6f5962e8185e189dfbd45177",
+    "v021-stock-motion": "f2b6204c652dcbe2cd0b66aeb333b0a9cfa4581099991ab2572119800ec9d418"
+  },
+  "reference": "v018-stock-wide",
+  "confirm": "4990aad7b2e29c7b67f72d13d2474db9d726bbe02e79e3f84d92ae7db39f452c",
+  "test": "f4cfd8f57a6566a9bd9ecb484abf2ab3931dae8b87643201b3abe025e5952a19",
+  "rule": "Evaluate all four specified input-only arms on 384 endpoints from TUNE logs outside the 96-log pilot, all three fixed seeds. Advance a candidate only with positive paired means in both metrics over the stock wide reference. Rank by smaller paired gain, then mean paired gain. Always evaluate the precommitted reference on complete NAVTEST. Full-test scores do not enter selection.",
+  "seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "success": "12,146 complete scenes and both three-seed mean scores >85; declare native model no-output explicitly."
+}

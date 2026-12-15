@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "c4-e4-navsafe-native-gtrs-teacher-fixed16-paired",
+  "group": "c4-vla1202-edge",
+  "priority": 2,
+  "submitted": "2026-12-06T00:34:20.004908+00:00",
+  "submitted_ns": 1796517260004921264,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--job",
+    "dlch36bkb1sl1c3u",
+    "--",
+    "{python}",
+    "-B",
+    "src/edge_external/gtrs_native_navsafe_panel.py",
+    "reduce"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 20,
+    "memory_gb": 72.0
+  },
+  "environment": {},
+  "after": [
+    "c4-e4-navsafe-native-gtrs-teacher-fixed16"
+  ],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/official-gtrs-teacher/fixed-16-bound.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/navsafe/official-gtrs-teacher/fixed-16-native/accepted.json",
+    "/dev/shm/icml-candidate4-1202-edge-20261204/dlch36bkb1sl1c3u"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/gtrs_native_navsafe_scene.py": "f098eed38a91b6bc72857994c21354bce12ce079eba3796c65176490310beced",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/gtrs_native_navsafe_panel.py": "49472a72356d01d4a6c8c40319ed7ad84a55462332d08929c8807bf98766a55f",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_expert_comparison.py": "c1e50428268ea5989bbea834513ba55460b27280060d0d79d7002b5543cc2205",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/gtrs_teacher_source.py": "85028fc6090805c548cb6e35a7168a9b84319c184a34a255207b858e03c48e0b",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_scene.py": "4ed5990a9ba04ec9b8281ea6441380a5aa75452e9a00450e9d99b94cf2a97c72",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/navsafe_hard_reference.py": "4752ac074651ab73dd99194233b71256dd0e9c8b3016acd1cf8aa290a7fa5b25",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/gtrs_native_navsafe_verify.py": "9f105a199ed1b25faffd1828c906c5f28ff82656739e3bde3442ed7c60a9751d",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/gtrs_native_navsafe.sh": "20025683751a9abd5176220a119e2a0b8f2a62813a7a4e7b781f35f74aa3c645"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

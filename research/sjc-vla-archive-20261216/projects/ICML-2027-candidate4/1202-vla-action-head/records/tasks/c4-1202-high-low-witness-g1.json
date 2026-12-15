@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "c4-1202-high-low-witness-g1",
+  "group": "c4-vla1202",
+  "priority": 1,
+  "submitted": "2026-12-02T18:36:50.415648+00:00",
+  "submitted_ns": 1796236610415666756,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py",
+    "run",
+    "bash",
+    "-eu",
+    "-c",
+    "export CUDA_VISIBLE_DEVICES=\"\"; \"$1\" -B src/high_low_witness.py solve --groups 4 --group \"$2\" --workers 32 && exec \"$1\" -B src/high_low_witness_verify.py verify --groups 4 --group \"$2\" --workers 32",
+    "run",
+    "{python}",
+    "1"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 32,
+    "memory_gb": 24.0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-action-head"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/high_low_witness.py": "4b6c41b0f1277e477105a3e94f05c27c9373206e3c936f0ce1677c3fbbe6e5af",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/high_low_witness_data.py": "b49602e4773884e4073adc198f6c8726aba10290a57c1b0c1a7ca81d4c63ad35",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/high_low_witness_verify.py": "ad7ad28d91a082df87f7dba9dd82ebf19947f07bfd047de881d276d1835882f0",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/adaptive_metric_data.py": "ec46350a017aed3352ed9de713b45f016f0530a29e19fc8f679fe2fb8a07b115",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/research/high-low-witness-contract.md": "d989bb38ac07289ed05f56f219e705549387d4aa6462acd87ae2da67138c05e2",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/preference_feasibility.py": "5bf8833c5041d13f8856994190e5dfa287f13c11c6c61443323224ee0a0e1135",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/node.py": "e566dbb6662f008c4059fe04bc3b39dc8d6b873c9ba8f49e9c1bf443f58b619e"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

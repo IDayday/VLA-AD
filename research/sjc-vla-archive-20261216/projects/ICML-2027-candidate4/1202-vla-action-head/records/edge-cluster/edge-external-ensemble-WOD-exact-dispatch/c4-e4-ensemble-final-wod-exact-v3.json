@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "c4-e4-ensemble-final-wod-exact-v3",
+  "group": "c4-vla1202-edge",
+  "priority": -23,
+  "submitted": "2026-12-06T03:48:02.542876+00:00",
+  "submitted_ns": 1796528882542889703,
+  "argv": [
+    "{python}",
+    "-B",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py",
+    "run",
+    "--",
+    "bash",
+    "src/edge_external/proposal_ensemble_waymo_exact_run.sh"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1202-vla-action-head",
+  "resources": {
+    "gpus": 0,
+    "cpus": 6,
+    "memory_gb": 24.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/icml-candidate4-1202-edge-20261204/admitted",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/proposal-ensemble-exact-cpu/official/TEST/service-exact-complete.json",
+    "/mnt/workspace/ICML-2027-candidate4/1202-vla-action-head/runtime/edge-external/proposal-ensemble/WOD/full-paired.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_waymo/score_validation.py": "0bce6a5dfa70b20708220a83c7d94932997aac2a629be9ce367318a852a893a4",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/proposal_ensemble_waymo_exact_run.sh": "60a55a76a2d663f39fc8375f1641b8fc9982bd7e52cdbf239db0f1fad78ee3c3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_waymo/extension_heads.py": "cae2a6c4c73224882f06d9b4ba29df4c33f3165bb731dfadc06e31b9a96e70c3",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/proposal_ensemble_exact.py": "1e46b596af09f157dbea3c392a5ca566bfca1e8dcf5fef0d1ec45464b8bfdc26",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/proposal_ensemble_waymo_exact.py": "8447fc10438428eb902eaf1110ea6c7202be9468ced4c25f1f73c836ea1be499",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_external/proposal_ensemble_actor.py": "d3993bcc5122ac1f32248e05b3374c8b2a6469af41d46da40053303c263b2caf",
+    "{workspace}/ICML-2027-candidate4/1202-vla-action-head/src/edge_cluster/node.py": "fdb1838aee5af50414f757114c2de9d65e5af6dd2b505e46688140c0229cbae2"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

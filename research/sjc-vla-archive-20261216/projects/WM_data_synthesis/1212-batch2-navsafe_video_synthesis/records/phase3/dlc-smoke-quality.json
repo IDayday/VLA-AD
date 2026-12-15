@@ -1,0 +1,968 @@
+{
+  "status": "PASS",
+  "gpus": 16,
+  "episodes": 16,
+  "physical_cameras": 32,
+  "streams": 96,
+  "steps": 30,
+  "seed": 1212,
+  "retained": 15,
+  "excluded": [
+    "V-8-1e4726b4ee81558fs31668281807"
+  ],
+  "retry_in_formal": [
+    "V-8-1e4726b4ee81558fs31668281807"
+  ],
+  "source_sha256": "c30977cec472fd0afe2c54063b3d7c14e20ddd82a79524e0b5df0e9b7c83d30b",
+  "semantic": {
+    "NO_ALERT": 13,
+    "HOLD": 2,
+    "REVIEW": 1
+  },
+  "visual": {
+    "items": [
+      {
+        "sample_id": "I-3-128ea531e396568es32967c317fb",
+        "status": "PASS",
+        "reason": "文件、像素变化、训练读取和类别自动检查通过，未作逐条人工图像检查。",
+        "method": "automatic",
+        "montage_sha256": "f24fc05bd0ae4b0e7d9a2d5ee0715bc30f983b3f410de53249f7fec362a3a63e"
+      },
+      {
+        "sample_id": "C-2-8eea30f1708a5858s34239017a32",
+        "status": "PASS",
+        "reason": "两路中同一白色轿车的方向和外观一致，训练四帧可见其接近路口。",
+        "method": "manual",
+        "montage_sha256": "f17e4e954e1d4a44fb37507c3be3bd673f5c98777c900d01197d72f7a00ecac5"
+      },
+      {
+        "sample_id": "V-2-a303e58bd68b559bs3a5065c64e9",
+        "status": "PASS",
+        "reason": "文件、像素变化、训练读取和类别自动检查通过，未作逐条人工图像检查。",
+        "method": "automatic",
+        "montage_sha256": "3892d5807568efd954f2c9ad70e3606d80d2a5ce2d5370696e5287647bbae3fb"
+      },
+      {
+        "sample_id": "R-3-31d784d38152561ep2",
+        "status": "PASS",
+        "reason": "前视四帧为白色箱体、黑色底盘和多轮的配送机器人，外形连贯。",
+        "method": "manual",
+        "montage_sha256": "c997c285e09776479a6830c623dec06f9a2af9f6a5c7aff9dfc03f52b66a29d2"
+      },
+      {
+        "sample_id": "R-2-4e3dfc567aaf5109",
+        "status": "PASS",
+        "reason": "文件、像素变化、训练读取和类别自动检查通过，未作逐条人工图像检查。",
+        "method": "automatic",
+        "montage_sha256": "4c8f8ef81e020b3dbea9834b011ea833ddae7e667ff9067a36edafcb9411134e"
+      },
+      {
+        "sample_id": "R-4-6a3f588137d25594p2",
+        "status": "PASS",
+        "reason": "棕色犬只在前视部分受实拍车辆遮挡，左前视角可辨身体和四肢。",
+        "method": "manual",
+        "montage_sha256": "edb6a649bd936d9cd061f8fa9b518339c0a65648c1dd18dbdd99cd3c57d48106"
+      },
+      {
+        "sample_id": "V-10-c956337e37b051b5s38c1f291f3a",
+        "status": "PASS",
+        "reason": "两路中均可辨同一粉色车辆，车顶黄色牌和车身特征一致。",
+        "method": "manual",
+        "montage_sha256": "bad38aa2a20e2b66837843f3d8fd1d3fc42aa0a9ac3bc967f811d391e774915d"
+      },
+      {
+        "sample_id": "C-7-80db5921c497552ba8a8001d3ad",
+        "status": "PASS",
+        "reason": "文件、像素变化、训练读取和类别自动检查通过，未作逐条人工图像检查。",
+        "method": "automatic",
+        "montage_sha256": "6ac0844a5ebdb617c7ebf6421aeffca2b229cc0c856ffcfbd0c212c84ee3a2e4"
+      },
+      {
+        "sample_id": "C-5-6e9e5584af5f5126s328707710dc",
+        "status": "PASS",
+        "reason": "文件、像素变化、训练读取和类别自动检查通过，未作逐条人工图像检查。",
+        "method": "automatic",
+        "montage_sha256": "8b33be81e8d8c9ec7b1e0453097bf8450e72900f56662aede2e542281f412f3b"
+      },
+      {
+        "sample_id": "V-8-1e4726b4ee81558fs31668281807",
+        "status": "RETRY_IN_FORMAL",
+        "reason": "原版未呈现可辨认的红色禁令符号。此条不进入训练，已修改提示词并纳入正式分片重新生成。",
+        "method": "manual",
+        "montage_sha256": "504993f2f9df7f14fed8f6a91b7d0bf7286fcff6cf5d472543835a57e44d1112"
+      },
+      {
+        "sample_id": "C-4-3517c5b5df2653c9s33a10877c77",
+        "status": "PASS",
+        "reason": "两辆蓝色车辆可以区分，主视角和左前视角中的位置变化连贯。",
+        "method": "manual",
+        "montage_sha256": "4b1d2970bb9a1cfa56d502855fdc4182db3eaa823d882d94722de99e56b3ab27"
+      },
+      {
+        "sample_id": "C-8-bba2afac81305217s3f0fcf94dd5",
+        "status": "PASS",
+        "reason": "文件、像素变化、训练读取和类别自动检查通过，未作逐条人工图像检查。",
+        "method": "automatic",
+        "montage_sha256": "97e5475596273677e2b5d7b484c411174c5423aebcab297114dd738b6ddc900b"
+      },
+      {
+        "sample_id": "I-2-c65a2f1f2cfb5b2cs3a3c0b29fcd",
+        "status": "PASS",
+        "reason": "前视能辨认橙色施工护栏与锥桶，侧路训练时段对象不在投影内。",
+        "method": "manual",
+        "montage_sha256": "bccd0f4cb3cc317d1842d5dbe2a047b30236addffb26e1ec5844cad3c5cc97a8"
+      },
+      {
+        "sample_id": "I-1-cfa67d3c5f0c541fs3683c5d562f",
+        "status": "PASS",
+        "reason": "前视四帧有小型木箱，左前视角的训练时段已不在对象投影内。类别相似度偏弱，人工确认可用。",
+        "method": "manual",
+        "montage_sha256": "e5d521b5895280b301dbe5110fde3f075e5b983a27cc757dbaf8173f235f8d7f"
+      },
+      {
+        "sample_id": "V-3-3f4305403b2a5701s3d6a144fd7e",
+        "status": "PASS",
+        "reason": "文件、像素变化、训练读取和类别自动检查通过，未作逐条人工图像检查。",
+        "method": "automatic",
+        "montage_sha256": "3d3bd86b1a6736bbd627afbd10c9a57335f49f3a6d995e40f8bf4a090b05e1f1"
+      },
+      {
+        "sample_id": "V-6-2f180a6eac4550f7r1ae191d510bb",
+        "status": "PASS",
+        "reason": "两路都是粉色SUV或出租车外形，带黄色车顶牌和可辨车轮。自动检测误判为机器人，人工确认车辆可用。",
+        "method": "manual",
+        "montage_sha256": "76728b6b8633cec5e4f97bb2ff7c2e4904cdbbf1d1b7ba1fad7928e713a11e5e"
+      }
+    ],
+    "manual": 9,
+    "automatic": 7
+  },
+  "training_loader": {
+    "status": "PASS",
+    "count": 16,
+    "ids": [
+      "I-3-128ea531e396568es32967c317fb",
+      "C-2-8eea30f1708a5858s34239017a32",
+      "V-2-a303e58bd68b559bs3a5065c64e9",
+      "R-3-31d784d38152561ep2",
+      "R-2-4e3dfc567aaf5109",
+      "R-4-6a3f588137d25594p2",
+      "V-10-c956337e37b051b5s38c1f291f3a",
+      "C-7-80db5921c497552ba8a8001d3ad",
+      "C-5-6e9e5584af5f5126s328707710dc",
+      "V-8-1e4726b4ee81558fs31668281807",
+      "C-4-3517c5b5df2653c9s33a10877c77",
+      "C-8-bba2afac81305217s3f0fcf94dd5",
+      "I-2-c65a2f1f2cfb5b2cs3a3c0b29fcd",
+      "I-1-cfa67d3c5f0c541fs3683c5d562f",
+      "V-3-3f4305403b2a5701s3d6a144fd7e",
+      "V-6-2f180a6eac4550f7r1ae191d510bb"
+    ],
+    "checkpoint": "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268"
+  },
+  "probe": "full video coverage plus four causal training observations",
+  "clips": {
+    "I-3-128ea531e396568es32967c317fb": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "685797c02fbeb550c784b3f833d2d0d7b7617ea7b9a200a5448f6a7347b2b3f6"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "ec1a14c4af12bfb886c94dcd59d7249d49147aa7fefb4f7c82beb55fb3a35b4b"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "ddada8eb29cdd8d2cc49920bbebefc06393a0bfba824231e3f9e2a78d8931720"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "77ffe4cd61c9ee5b90f79d2f9898ed3974774c90ef3723b131d43da8f044cfde"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "af74017bb2bc80268e175526a8b547423785dafbc32583b03646cceaedd320d4"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "f087f3e6c2474a793e29549649fd4fd26e5406f3ed1ea0b0a49496ea599bec8d"
+      }
+    },
+    "C-2-8eea30f1708a5858s34239017a32": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "67fee40ba5b3e7537f84d67d37416361bc125a8b2162a5d572ef4523df968308"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "e9e197461e45e58c29d4b43ce6a9a75b5511bd4ce1c0bf88c95ca1e79c135811"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "3fb03af8b084104edb645416297db5758fb6475e0febde0f24a8843ccf39506e"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "76e797b93baad86d6c2a9f037e05ad8b721e429e662f866f4cf6a8e5ba093502"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "25d0e41a5216c399df6f373151cd1a6407ff28ea0190e3813876f8b4910fc1be"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "4deed0e2cbeed66f58b1f3fad6c9ff7843224039b0f2be2e98f6e525e999764b"
+      }
+    },
+    "V-2-a303e58bd68b559bs3a5065c64e9": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "6bc596a256f822668ebd58c51fe4cdc4fd60cfaef054023cca67de5ca330e362"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "b4f11718aa916832709bc4b58ba9ef95155f4212eaeccfa61f9e352896390df0"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "eb5ee4570a8818bef274c67246952954ef23f016a9d53898123987cc4f0c708d"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "7a99863e846fd58fe7b14c521e7c2bee54e585a0560c0ff5f6836218c6a29c78"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "08dafc25e4f92528a736fcb7b82f73c06c16a53dafdf10289e124dad9ff1399e"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "77b91fb05c9e6a89f98c9d321bdafd7aae921e6dd7bcbd12095e533290c99c62"
+      }
+    },
+    "R-3-31d784d38152561ep2": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "3460e999eca85a41343ffb116bce0d7774f5dec61d104d58f613d5f1039a5f20"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "f1b5b5ab72f1edbf4bb84935f3abcb6f1e2dd30249850a7f2b819366e698d76c"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "1852411792d8a8b861a78f78da504d2ba632865ec9ec9a39336393ce2a8f6528"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "27997204fca6e213fc9beb274cace8c45369625c5954b0a97422e79de633bdf2"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "2b5d8e2fa2d5bc22eb51d01eff59a359e9b46f8b51c7b1cb2ad6d9982963d47b"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "12b46855ca63d0a6bf1f3b15210379d244ef556c9ef212044f81794cec72ec22"
+      }
+    },
+    "R-2-4e3dfc567aaf5109": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "da5902b34361a0d52d9efee97afb4d4f825baf3ef60851ac89d0d5f72637009f"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "ace0b79fa6cd907899aa4552d2505c05ef9dbeae9e683b45195333306a0a5221"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "f43bd1473e60061dc4e69e3cd730241c01d96eb9b6cb2c4708dd2dc9d9e50558"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "7f60afe0a77193138aca3cda69b5b25c730967bf4721ed894367444f8b75545e"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "adcfe3560469c52ab6a646ef5aafd8c4bd4e98051942d24c3e64ff9fc1ebbcff"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "3992e20676b8e11f4f8a953034b11ee21febf10d1f176b1aaaaf843d497edaa8"
+      }
+    },
+    "R-4-6a3f588137d25594p2": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "a8b93eefe90e32e4fe270b8015488ceeeac7db76c300dd1ea81061adc7afa22a"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "3e345f8cdf301a2de72bac8be31e2b07322af41c1ca462a35de25249481d3fd0"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "859df6b86d39c114703167a9da3d2b5bdfef1bf7e2c9408e36ff31cfebc775c4"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "496f15d73fe1eb163b17a93c02a24b239f660a233e811eb396b8b1a763eaa105"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "a59918273a29073467574d4026d6eee14be536aa58a9fd970a09f92772aef04a"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "eac15fee8f91bbe1db76a13eded028e7fc4ec902d4a09434e5ac92db2582905c"
+      }
+    },
+    "V-10-c956337e37b051b5s38c1f291f3a": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "4aca42e8c5c7e2c6ac3cdef7250885388b9f38c97c4e20c5371a18aa21a8e48d"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "8b79aa76a59beada2a972b96f99b72c70eee50024c74d40f8316788a4f3146bc"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "de4d8d912f4270090c5ec984ff08b36d9a3e59d435c3d061617b85cc67bb083c"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "fbe85d997552b3ea7d118adfa31d1a8c95ba4649803fc85c389252f9d7d3bc07"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "6243e6941222b8e169d1cd57adb267f4d084c61b97676e9791bb2760142411be"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "b9d8b9904a60544375069283ed6b60a58acdf356dc5ede26034a615c620f3dde"
+      }
+    },
+    "C-7-80db5921c497552ba8a8001d3ad": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "fe9d4cde07597bc3b00479f7ae8ed68c0ed4d8e53e041b56cf8699df4b77edf4"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "5f9353786479664f6860554745bcc95470577f730c6d195894668efe4d7ca27d"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "9c01fced8f9394d107ab7f40a9097502e8a556629541bacaa92f502daf105e57"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "c247f76bd463e8bffa45fd13fe3cb940eaf999fb9232b613114a23c8a39e6d5d"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "e0654b7a548bb54759c36d6946f7e9e5f2039aa406f97147c259a90a0e27d8b4"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "085cd2e5bf5ec0f56fb97136bcdc4ceb12b65de66d8211b1f71d09c87f1a5b31"
+      }
+    },
+    "C-5-6e9e5584af5f5126s328707710dc": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "13ad3aee4c1fb467f4f4b19736d164cefeeb40ce8f9e6bcb2d5ff3700ff24d93"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "7b606a630f63f413a765806cf06de0cc72e4254dcbb2f8f229f4bd60e5575e5a"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "bb3e0398b84cfaef287075b4c4e711cf0d7586ed0db59c77a29bb6fa296b31ed"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "16c8632ae8e49098868ac29d7eb7a405c948b3a0269e919c8870fbecc1004bd8"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "636925a37316ed2c0f9e1656c60e65bfbec4e458f3d587e0cf6de7dbd3a5a770"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "eef904173f62b2d20e226f7382bea5db27a4528fcd806c495868baadae4d892f"
+      }
+    },
+    "V-8-1e4726b4ee81558fs31668281807": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "6193aa0b5e36033cfd8e0c9a8f3d0bea7af886f6673b839cc16e404cda18693d"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "d0f35e4ca55c3c2f7c65fcf0a69d15f5f5090607f39a1f4175f995e30b484db2"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "4383929680b4b216e1343f8a8f32a705c36309babede966d62106e190bd17bb7"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "98d23e874d011b1d6af18ce9570d97dca13a8027b90a3ab0556a02d10b40a08b"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "7238e6682c5e968ee7298d9a091121e46693fbe60845dd0a78cb03b929414cf2"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "0e11e5738c7d22af9970846914e7d84f3e0949dc900d9fe7fb12208c52b3d2ff"
+      }
+    },
+    "C-4-3517c5b5df2653c9s33a10877c77": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "b9e81f654fef41cff21ff4103917875fdee0c230f923be25e0b9ffa84fa15ae1"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "8d021a9e3d6e61aa46e71dab2ff1d3a65acb050ce20c43713b3c287c871c84ea"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "64554891298d1dc73c0aa026c549121057c9ae513315e7748a47def0558e70d7"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "9c418f6fc244e06cc893dd4f88dd8c0873d545ca08b7c477728fd7ae6fba776b"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "673e4a1131765646095244f2f4892b46c4eceff1e752ddf427b32b31bb647f05"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "c8bf8b89b855d9a2eea8c6876a1483259745e62c0d6e2f2e25a672f5f3ca3857"
+      }
+    },
+    "C-8-bba2afac81305217s3f0fcf94dd5": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "5b9e167d859791ffe71b9df8646e21241f30b6bcc07eabc2002556ea585273a0"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "01e63a24ab671b603b349317a5130bd6798640651d74d096d2dec9992a81179b"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "c7f9fcf4d8cc300d99dc708b80e4b3de07d1de637b3eb464264b88655c7f0942"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "d83016c4bf88331ba9b513515e9c94144df5e5522c4bdc1b9d6bbe9fde9f9a3e"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "e031d6951ef1d46f1cebdc944e26af00505605a768932e85f6760d7bdb7142dd"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "8cca13f4fe405b8c620b08729514d9b26f64735d8c41e3ab841eaccf6375da44"
+      }
+    },
+    "I-2-c65a2f1f2cfb5b2cs3a3c0b29fcd": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "5e5a42c3227dd04a8e1d1918c5a44545ed2747951698881a815a686fea41b708"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "5553993aad4e09919419cef971f479911cd3b60cafb08db48a873d0d16434ef7"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "34813d3288c1b24568a4744ab1b6ea1730f6953554630492c003d144918a41ed"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "addaca50a6b53231c0ef8a40b41989b2a06084f6e584386768a7b0b9ca9bc39a"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "93493eef9c8de1fb02047545959ca360a9a5eebe4d1660d375e07b272cb024b8"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "f74a9d7983dd58b2c5b4936279b47554130be837924774192f1fc3291449fcc3"
+      }
+    },
+    "I-1-cfa67d3c5f0c541fs3683c5d562f": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "ac16b045a1606f5b75a93888c28f2fd53d09bbb093cb56029266439664bae53c"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "582905aa46e876a4b5b2f698adf9d2a882e143ccc5b03c905644b2a1679c9104"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "c51cecab013114ce0dfb2aa453b7475ad7d88696db43ec698f8d3554fd6de6c6"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "b66616456930f7ab61db9118bc64ec5afbaa6c5d7898cb86a02b21b4bb5debc3"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "b6f05de58d35c026b06ae2b7ba09b797f5db5db6da3727cdab5e7560a85baff8"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "700c09ba33dd66b5f9c3ac8878e0f54798d9859fd9b972e01bf938a391f1a775"
+      }
+    },
+    "V-3-3f4305403b2a5701s3d6a144fd7e": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "3e72cd98cd01b50cdf81579184f451a6f6dbea3a3b768dc18d1cb647d6ebb33f"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "3a09feeadfe1f7784da0ee6d2daa9f0c94f736392c53b7d5615584f2412aaf6c"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "de6adf8d04b61346c9a213ecac1e4dbad7ed7f8793a2494a27adf0d299ec217c"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "ee7ca63b1a62bd6bcbad7a546b3e6c00ac99ddfeade69f8317a24a09eea0b37c"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "ad7fd08b09233ed409aed1d791ce72497b6ed42486d79fe3adcfd466cf7ce717"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "2dc805ee66a983defe58246770608fbacf35816e459cef759f423c2a77993fb5"
+      }
+    },
+    "V-6-2f180a6eac4550f7r1ae191d510bb": {
+      "front_wide": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "98a2863b3dd61ef3449cccb94310e136dc9221b5c6bdc4329f4ef27f587d7b5f"
+      },
+      "left_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "fa0b1171f23ab646ae86dc495c53e037cd4a754d97fa8c7da6feaeb72b88c551"
+      },
+      "front_tele": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "cb69d22470a296cbfb643b965dba41780b799576ea416fd5e89d9e9483b4a72c"
+      },
+      "right_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "45e6ec5055bbb6d7c916527d14226d9e8ae86c07deec7d3ff79cf6a95985768e"
+      },
+      "right_front": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "e815df1aae334316e40966ded823cedff2f90b40305ef9dd514f0e54539f69d4"
+      },
+      "left_rear": {
+        "width": 832,
+        "height": 480,
+        "r_frame_rate": "8/1",
+        "duration": "7.125000",
+        "nb_read_frames": "57",
+        "sha256": "b4ec0b320567c66592cad95f766dfb829701e9aaee3968d87db3f3a37f6318e2"
+      }
+    }
+  },
+  "full_generation_ready": true,
+  "not_a_claim_of_navsafe_gain": true
+}

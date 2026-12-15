@@ -1,0 +1,1875 @@
+[
+  {
+    "sample_id": "I-2-5f49a4158a3c5a0f",
+    "shard": "shard-01",
+    "category": "I-2",
+    "city": "sg-one-north",
+    "source_log": "2021.10.11.05.34.05_veh-50_02309_02677",
+    "event": "work_zone_taper",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": 5.297853469848633,
+        "gap": 1.3816070556640625,
+        "peak_area": 4260
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 1.3883800506591797,
+        "gap": 0.0,
+        "peak_area": 874
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "static",
+        "gain": 7.984769821166992,
+        "gap": 0.0,
+        "peak_area": 3588
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_barrier_cone",
+    "rejected": null,
+    "number": 1
+  },
+  {
+    "sample_id": "V-1-752bdafda1df57a9",
+    "shard": "shard-00",
+    "category": "V-1",
+    "city": "sg-one-north",
+    "source_log": "2021.10.11.05.34.05_veh-50_01718_02261",
+    "event": "signal_or_stop_control",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "car_2",
+        "track": "queue_leader",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "vehicle",
+        "top": "robot",
+        "motion": "static",
+        "gain": 1.3759479522705078,
+        "gap": 0.5045852661132812,
+        "peak_area": 41743
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_L0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_other",
+    "rejected": null,
+    "number": 2
+  },
+  {
+    "sample_id": "R-2-e1311f6af7865f9d",
+    "shard": "shard-01",
+    "category": "R-2",
+    "city": "sg-one-north",
+    "source_log": "2021.10.11.08.31.07_veh-50_01184_01318",
+    "event": "curb_following",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "bike",
+        "track": "moving_hazard",
+        "flag": "NO_ALERT",
+        "expected": "bicycle",
+        "top": "bicycle",
+        "motion": "waypoints",
+        "gain": 5.779901504516602,
+        "gap": 0.0,
+        "peak_area": 5217
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 3
+  },
+  {
+    "sample_id": "I-2-b7fbd5ca3f335e33",
+    "shard": "shard-00",
+    "category": "I-2",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.09.14.58.55_veh-35_00193_01084",
+    "event": "work_zone_taper",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": -1.1111373901367188,
+        "gap": 2.775148391723633,
+        "peak_area": 2200
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 3.6041202545166016,
+        "gap": 0.0,
+        "peak_area": 540
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "human",
+        "top": "cone",
+        "motion": "static",
+        "gain": 4.331014633178711,
+        "gap": 0.1688861846923828,
+        "peak_area": 2130
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 4
+  },
+  {
+    "sample_id": "R-4-7680f61f706853f0p2",
+    "shard": "shard-00",
+    "category": "R-4",
+    "city": "us-ma-boston",
+    "source_log": "2021.10.01.15.32.11_veh-28_00291_00464",
+    "event": "marked_crosswalk",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "dog",
+        "track": "crossing",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "animal",
+        "top": "animal",
+        "motion": "waypoints",
+        "gain": -3.4668540954589844,
+        "gap": 0.0,
+        "peak_area": 1147
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_gain_only",
+    "rejected": null,
+    "number": 5
+  },
+  {
+    "sample_id": "I-2-f8465f8b268c5d32",
+    "shard": "shard-00",
+    "category": "I-2",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.09.20.26.06_veh-35_03898_05974",
+    "event": "work_zone_taper",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": 10.893054962158203,
+        "gap": 1.306854248046875,
+        "peak_area": 4650
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 5.780702590942383,
+        "gap": 0.0,
+        "peak_area": 897
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "static",
+        "gain": 4.09968376159668,
+        "gap": 0.0,
+        "peak_area": 3666
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_barrier_cone",
+    "rejected": null,
+    "number": 6
+  },
+  {
+    "sample_id": "R-4-678127b0955d5200p2",
+    "shard": "shard-01",
+    "category": "R-4",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.16.00.24.14_veh-38_00367_01154",
+    "event": "lane_edge_crossing",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "dog",
+        "track": "crossing",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "animal",
+        "top": "human",
+        "motion": "waypoints",
+        "gain": 0.574462890625,
+        "gap": 1.040475845336914,
+        "peak_area": 2254
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_other",
+    "rejected": null,
+    "number": 7
+  },
+  {
+    "sample_id": "R-3-82e5f5501ccf5c63",
+    "shard": "shard-00",
+    "category": "R-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.16.16.01.30_veh-38_05274_05744",
+    "event": "lane_edge_crossing",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "robot",
+        "track": "crossing",
+        "flag": "NO_ALERT",
+        "expected": "robot",
+        "top": "robot",
+        "motion": "waypoints",
+        "gain": 5.818321228027344,
+        "gap": 0.0,
+        "peak_area": 1656
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 8
+  },
+  {
+    "sample_id": "R-1-54dac3ede14a5639s328d6265cfa",
+    "shard": "shard-00",
+    "category": "R-1",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.14.14.25.15_veh-26_03675_03860",
+    "event": "pedestrian_crossing_from_unmarked_road_edge",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "pedestrian",
+        "track": "crossing",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "human",
+        "top": "debris",
+        "motion": "waypoints",
+        "gain": 1.7776756286621094,
+        "gap": 1.2817134857177734,
+        "peak_area": 2640
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_other",
+    "rejected": null,
+    "number": 9
+  },
+  {
+    "sample_id": "I-2-0479dfc9ff605823clearR",
+    "shard": "shard-01",
+    "category": "I-2",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.13.15.12_veh-45_02304_02650",
+    "event": "partial_edge_obstruction",
+    "behavior": "return",
+    "actors": [
+      {
+        "ref": "cone",
+        "track": "roadside",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 2.634632110595703,
+        "gap": 0.0,
+        "peak_area": 240
+      },
+      {
+        "ref": "barrier",
+        "track": "works",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": 1.3445510864257812,
+        "gap": 2.3852615356445312,
+        "peak_area": 408
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_barrier_cone",
+    "rejected": null,
+    "number": 10
+  },
+  {
+    "sample_id": "C-2-02bdb09f9d0a5a8f",
+    "shard": "shard-00",
+    "category": "C-2",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.13.10.50_veh-08_00122_00295",
+    "event": "intersection_conflict",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "car_2",
+        "track": "car",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 5.073657989501953,
+        "gap": 0.0,
+        "peak_area": 11096
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 11
+  },
+  {
+    "sample_id": "I-3-531dfeb81f1f5f62clearR",
+    "shard": "shard-01",
+    "category": "I-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.05.12.22.28.35_veh-35_00126_00339",
+    "event": "partial_edge_obstruction",
+    "behavior": "return",
+    "actors": [
+      {
+        "ref": "taxi",
+        "track": "roadside",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": 4.459758758544922,
+        "gap": 0.0,
+        "peak_area": 2408
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 12
+  },
+  {
+    "sample_id": "R-2-8734be760b515ed2",
+    "shard": "shard-01",
+    "category": "R-2",
+    "city": "us-ma-boston",
+    "source_log": "2021.09.15.13.52.55_veh-39_00371_00631",
+    "event": "curb_following",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "bike",
+        "track": "moving_hazard",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "bicycle",
+        "top": "human",
+        "motion": "waypoints",
+        "gain": -4.010856628417969,
+        "gap": 3.2036609649658203,
+        "peak_area": 3132
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_L0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 13
+  },
+  {
+    "sample_id": "I-2-cf38bd8e3acc5010",
+    "shard": "shard-01",
+    "category": "I-2",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.09.02.42.50_veh-35_00038_02629",
+    "event": "work_zone_taper",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": 3.3657703399658203,
+        "gap": 3.0861968994140625,
+        "peak_area": 2856
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "cone",
+        "top": "debris",
+        "motion": "static",
+        "gain": 0.5570755004882812,
+        "gap": 0.42127037048339844,
+        "peak_area": 640
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "human",
+        "top": "cone",
+        "motion": "static",
+        "gain": 5.896501541137695,
+        "gap": 2.148956298828125,
+        "peak_area": 2250
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 14
+  },
+  {
+    "sample_id": "I-3-e3a1bec1ce0f5112",
+    "shard": "shard-01",
+    "category": "I-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.09.12.39.51_veh-26_04543_05321",
+    "event": "disabled_vehicle_obstructs_lane",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "car_1",
+        "track": "disabled_vehicle",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": 1.4693603515625,
+        "gap": 0.0,
+        "peak_area": 17072
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 15
+  },
+  {
+    "sample_id": "R-4-539d95f62a8f5754p2",
+    "shard": "shard-00",
+    "category": "R-4",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.16.18.06.21_veh-38_02197_03220",
+    "event": "lane_edge_crossing",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "dog",
+        "track": "crossing",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "animal",
+        "top": "cone",
+        "motion": "waypoints",
+        "gain": -1.7428874969482422,
+        "gap": 5.936445236206055,
+        "peak_area": 3584
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 16
+  },
+  {
+    "sample_id": "R-4-dbb308d3a9f85b22p2",
+    "shard": "shard-01",
+    "category": "R-4",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.09.12.39.51_veh-26_04543_05321",
+    "event": "lane_edge_crossing",
+    "behavior": "resume",
+    "actors": [
+      {
+        "ref": "dog",
+        "track": "crossing",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "animal",
+        "top": "animal",
+        "motion": "waypoints",
+        "gain": -0.246337890625,
+        "gap": 0.0,
+        "peak_area": 1558
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_gain_only",
+    "rejected": null,
+    "number": 17
+  },
+  {
+    "sample_id": "R-2-a6e3897884935fb0",
+    "shard": "shard-00",
+    "category": "R-2",
+    "city": "sg-one-north",
+    "source_log": "2021.10.11.07.47.13_veh-50_00326_00708",
+    "event": "curb_following",
+    "behavior": "adjust",
+    "actors": [
+      {
+        "ref": "bike",
+        "track": "moving_hazard",
+        "flag": "NO_ALERT",
+        "expected": "bicycle",
+        "top": "bicycle",
+        "motion": "waypoints",
+        "gain": 4.082132339477539,
+        "gap": 0.0,
+        "peak_area": 6441
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 18
+  },
+  {
+    "sample_id": "I-3-4ab9774e205f563cs3e5c517be54",
+    "shard": "shard-00",
+    "category": "I-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.23.16.52.00_veh-26_01043_03099",
+    "event": "obstruction_with_preview",
+    "behavior": "bypass",
+    "actors": [
+      {
+        "ref": "car_1",
+        "track": "broken",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": 6.028202056884766,
+        "gap": 0.0,
+        "peak_area": 3591
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 19
+  },
+  {
+    "sample_id": "C-5-cfc1176071cc5bc5a796c873c5b",
+    "shard": "shard-00",
+    "category": "C-5",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.14.32.33_veh-08_00521_01051",
+    "event": "intersection_conflict",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "car_1",
+        "track": "car",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": -2.474700927734375,
+        "gap": 0.0,
+        "peak_area": 10366
+      }
+    ],
+    "cameras": [
+      "CAM_L0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_gain_only",
+    "rejected": null,
+    "number": 20
+  },
+  {
+    "sample_id": "C-8-7fe88b3bf7f351f1",
+    "shard": "shard-01",
+    "category": "C-8",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.17.17.01_veh-45_00762_01166",
+    "event": "parking_egress",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "car_2",
+        "track": "reversing",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "vehicle",
+        "top": "robot",
+        "motion": "waypoints",
+        "gain": -1.9875907897949219,
+        "gap": 0.46878623962402344,
+        "peak_area": 46860
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_other",
+    "rejected": null,
+    "number": 21
+  },
+  {
+    "sample_id": "I-2-5ff7060efffa569cclearR",
+    "shard": "shard-01",
+    "category": "I-2",
+    "city": "us-ma-boston",
+    "source_log": "2021.10.01.13.28.54_veh-28_00995_01087",
+    "event": "partial_edge_obstruction",
+    "behavior": "return",
+    "actors": [
+      {
+        "ref": "cone",
+        "track": "roadside",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": -2.965099334716797,
+        "gap": 0.0,
+        "peak_area": 240
+      },
+      {
+        "ref": "barrier",
+        "track": "works",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": -6.888332366943359,
+        "gap": 2.8592700958251953,
+        "peak_area": 368
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_barrier_cone",
+    "rejected": null,
+    "number": 22
+  },
+  {
+    "sample_id": "V-3-62381b67fd685ad4s3c8b01de866",
+    "shard": "shard-00",
+    "category": "V-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.09.20.59.12_veh-38_02064_03281",
+    "event": "ego_entry_target_leader",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "car_2",
+        "track": "target_leader",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 4.332561492919922,
+        "gap": 0.0,
+        "peak_area": 16317
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_L0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 23
+  },
+  {
+    "sample_id": "I-1-88b9a8259ad35510s3b62ae4543c",
+    "shard": "shard-01",
+    "category": "I-1",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.18.11.12_veh-08_00083_00200",
+    "event": "obstruction_with_preview",
+    "behavior": "pdm",
+    "actors": [
+      {
+        "ref": "metal_trash_can",
+        "track": "debris",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "debris",
+        "top": "cone",
+        "motion": "static",
+        "gain": -0.6909275054931641,
+        "gap": 1.3977394104003906,
+        "peak_area": 252
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_other",
+    "rejected": null,
+    "number": 24
+  },
+  {
+    "sample_id": "R-3-abbb496c1f4752f4p2",
+    "shard": "shard-00",
+    "category": "R-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.23.16.52.00_veh-26_01043_03099",
+    "event": "lane_edge_crossing",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "robot",
+        "track": "crossing",
+        "flag": "NO_ALERT",
+        "expected": "robot",
+        "top": "robot",
+        "motion": "waypoints",
+        "gain": 1.6941661834716797,
+        "gap": 0.0,
+        "peak_area": 1386
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 25
+  },
+  {
+    "sample_id": "V-10-79cb64e7f0bc5380s3229e462b90",
+    "shard": "shard-00",
+    "category": "V-10",
+    "city": "us-ma-boston",
+    "source_log": "2021.09.15.15.34.53_veh-28_01820_02314",
+    "event": "ego_entry_target_leader",
+    "behavior": "headway",
+    "actors": [
+      {
+        "ref": "car_1",
+        "track": "target_leader",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 1.3569717407226562,
+        "gap": 0.0,
+        "peak_area": 2288
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 26
+  },
+  {
+    "sample_id": "R-1-b3f7a9df12ab5a61p2unmarked",
+    "shard": "shard-00",
+    "category": "R-1",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.14.16.32.09_veh-35_04114_04359",
+    "event": "pedestrian_crossing_from_unmarked_road_edge",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "pedestrian",
+        "track": "crossing",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "waypoints",
+        "gain": 4.191917419433594,
+        "gap": 0.0,
+        "peak_area": 2640
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 27
+  },
+  {
+    "sample_id": "I-2-1ae3e98f93075f3dclearL",
+    "shard": "shard-00",
+    "category": "I-2",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.14.32.33_veh-08_01262_01528",
+    "event": "partial_edge_obstruction",
+    "behavior": "return",
+    "actors": [
+      {
+        "ref": "cone",
+        "track": "roadside",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 1.6976814270019531,
+        "gap": 0.0,
+        "peak_area": 260
+      },
+      {
+        "ref": "barrier",
+        "track": "works",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": -0.2659912109375,
+        "gap": 2.269662857055664,
+        "peak_area": 374
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_barrier_cone",
+    "rejected": null,
+    "number": 28
+  },
+  {
+    "sample_id": "R-3-3d19c4f0563f5086p2coco",
+    "shard": "shard-01",
+    "category": "R-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.09.20.26.06_veh-35_00016_01757",
+    "event": "lane_edge_crossing",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "coco_robot",
+        "track": "crossing",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "robot",
+        "top": "bicycle",
+        "motion": "waypoints",
+        "gain": -2.8652820587158203,
+        "gap": 3.7004528045654297,
+        "peak_area": 1394
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 29
+  },
+  {
+    "sample_id": "R-1-f4146241f1155eabp2",
+    "shard": "shard-01",
+    "category": "R-1",
+    "city": "us-ma-boston",
+    "source_log": "2021.10.06.17.08.46_veh-28_00016_00116",
+    "event": "marked_crosswalk",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "pedestrian",
+        "track": "crossing",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "human",
+        "top": "human",
+        "motion": "waypoints",
+        "gain": -0.1892528533935547,
+        "gap": 0.0,
+        "peak_area": 1219
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_gain_only",
+    "rejected": null,
+    "number": 30
+  },
+  {
+    "sample_id": "I-2-469d1a4bfd90509ba75d2968a95",
+    "shard": "shard-00",
+    "category": "I-2",
+    "city": "sg-one-north",
+    "source_log": "2021.10.11.02.57.41_veh-50_00838_01005",
+    "event": "work_zone_taper",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": 1.5185070037841797,
+        "gap": 0.4028491973876953,
+        "peak_area": 3304
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": -3.425466537475586,
+        "gap": 0.0,
+        "peak_area": 714
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "static",
+        "gain": 5.519399642944336,
+        "gap": 0.0,
+        "peak_area": 3198
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_barrier_cone",
+    "rejected": null,
+    "number": 31
+  },
+  {
+    "sample_id": "R-3-80c8bbd2a3725bbbp2coco",
+    "shard": "shard-01",
+    "category": "R-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.14.18.33.41_veh-35_03575_03668",
+    "event": "lane_edge_crossing",
+    "behavior": "resume",
+    "actors": [
+      {
+        "ref": "coco_robot",
+        "track": "crossing",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "robot",
+        "top": "debris",
+        "motion": "waypoints",
+        "gain": 5.851337432861328,
+        "gap": 1.903289794921875,
+        "peak_area": 2350
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_L0",
+      "CAM_R0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 32
+  },
+  {
+    "sample_id": "C-5-73278fa5ca9b567ba9ba38a1726",
+    "shard": "shard-00",
+    "category": "C-5",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.09.20.26.06_veh-35_03898_05974",
+    "event": "intersection_conflict",
+    "behavior": "follow",
+    "actors": [
+      {
+        "ref": "taxi",
+        "track": "car",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 4.142589569091797,
+        "gap": 0.0,
+        "peak_area": 24225
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_L0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 33
+  },
+  {
+    "sample_id": "R-1-5f31a226bafc5fdf",
+    "shard": "shard-01",
+    "category": "R-1",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.14.11.44.56_veh-35_00059_00410",
+    "event": "marked_crosswalk",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "pedestrian",
+        "track": "crossing",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "human",
+        "top": "debris",
+        "motion": "waypoints",
+        "gain": 0.9392604827880859,
+        "gap": 4.513759613037109,
+        "peak_area": 8494
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_L0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 34
+  },
+  {
+    "sample_id": "I-2-e84fd61971415925",
+    "shard": "shard-00",
+    "category": "I-2",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.09.20.26.06_veh-35_02793_03289",
+    "event": "work_zone_taper",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": 4.389499664306641,
+        "gap": 4.232198715209961,
+        "peak_area": 3294
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 2.301515579223633,
+        "gap": 0.0,
+        "peak_area": 735
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "static",
+        "gain": 4.161006927490234,
+        "gap": 0.0,
+        "peak_area": 2822
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_barrier_cone",
+    "rejected": null,
+    "number": 35
+  },
+  {
+    "sample_id": "R-1-7558dae2cfaf54c3",
+    "shard": "shard-01",
+    "category": "R-1",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.16.48.45_veh-43_02693_03062",
+    "event": "marked_crosswalk",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "pedestrian",
+        "track": "crossing",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "waypoints",
+        "gain": 2.283720016479492,
+        "gap": 0.0,
+        "peak_area": 360
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 36
+  },
+  {
+    "sample_id": "R-3-6d15029e39605fbf",
+    "shard": "shard-01",
+    "category": "R-3",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.18.54.02_veh-45_02202_02416",
+    "event": "lane_edge_crossing",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "robot",
+        "track": "crossing",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "robot",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 0.3354911804199219,
+        "gap": 5.242841720581055,
+        "peak_area": 1312
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 37
+  },
+  {
+    "sample_id": "R-3-310b212de8475bc7p2coco",
+    "shard": "shard-00",
+    "category": "R-3",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.14.45.12_veh-42_00542_00803",
+    "event": "lane_edge_crossing",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "coco_robot",
+        "track": "crossing",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "robot",
+        "top": "debris",
+        "motion": "waypoints",
+        "gain": 2.4184436798095703,
+        "gap": 3.5683650970458984,
+        "peak_area": 1216
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 38
+  },
+  {
+    "sample_id": "V-1-858c9ab61fa55095a8e672cc216",
+    "shard": "shard-00",
+    "category": "V-1",
+    "city": "us-ma-boston",
+    "source_log": "2021.09.15.14.00.15_veh-28_01953_02255",
+    "event": "signal_or_stop_control",
+    "behavior": "pdm",
+    "actors": [
+      {
+        "ref": "taxi",
+        "track": "queue_leader",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": 1.4789371490478516,
+        "gap": 0.0,
+        "peak_area": 2544
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 39
+  },
+  {
+    "sample_id": "R-3-b99aa433ff4a5fa5p2coco",
+    "shard": "shard-00",
+    "category": "R-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.16.01.22.41_veh-14_04315_07102",
+    "event": "lane_edge_crossing",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "coco_robot",
+        "track": "crossing",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "robot",
+        "top": "barrier",
+        "motion": "waypoints",
+        "gain": -6.311437606811523,
+        "gap": 5.25398063659668,
+        "peak_area": 1989
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_other",
+    "rejected": null,
+    "number": 40
+  },
+  {
+    "sample_id": "V-6-e7223150d837597dr1a19caa135a5",
+    "shard": "shard-01",
+    "category": "V-6",
+    "city": "us-ma-boston",
+    "source_log": "2021.10.01.18.26.05_veh-28_00005_00413",
+    "event": "short_headway_creeping",
+    "behavior": "headway",
+    "actors": [
+      {
+        "ref": "car_1",
+        "track": "other",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 5.128334045410156,
+        "gap": 0.0,
+        "peak_area": 10080
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 41
+  },
+  {
+    "sample_id": "I-3-587de03864c65ec1",
+    "shard": "shard-00",
+    "category": "I-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.23.14.06.20_veh-26_01192_01541",
+    "event": "disabled_vehicle_obstructs_lane",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "taxi",
+        "track": "disabled_vehicle",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "vehicle",
+        "top": "robot",
+        "motion": "static",
+        "gain": 5.241636276245117,
+        "gap": 0.18375205993652344,
+        "peak_area": 21094
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_other",
+    "rejected": null,
+    "number": 42
+  },
+  {
+    "sample_id": "I-1-a8610e6bf54e5f95s3fdd26e3a67",
+    "shard": "shard-01",
+    "category": "I-1",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.17.17.01_veh-45_00762_01166",
+    "event": "obstruction_with_preview",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "barrel_03",
+        "track": "debris",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "debris",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": 2.0125255584716797,
+        "gap": 1.2602043151855469,
+        "peak_area": 442
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_other",
+    "rejected": null,
+    "number": 43
+  },
+  {
+    "sample_id": "I-2-cc1fe92a12685faf",
+    "shard": "shard-01",
+    "category": "I-2",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.07.09.17.06.37_veh-35_02609_05015",
+    "event": "work_zone_taper",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": 5.0047149658203125,
+        "gap": 4.113372802734375,
+        "peak_area": 4416
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 2.350828170776367,
+        "gap": 0.0,
+        "peak_area": 851
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "static",
+        "gain": 5.073827743530273,
+        "gap": 0.0,
+        "peak_area": 2992
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_barrier_cone",
+    "rejected": null,
+    "number": 44
+  },
+  {
+    "sample_id": "V-9-cdbbd3d680095b43s3106fb1eec4",
+    "shard": "shard-00",
+    "category": "V-9",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.14.14.25.15_veh-26_00398_00578",
+    "event": "junction_blocked_from_right",
+    "behavior": "hold",
+    "actors": [
+      {
+        "ref": "taxi",
+        "track": "blocker",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": 1.9782466888427734,
+        "gap": 0.0,
+        "peak_area": 66642
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 45
+  },
+  {
+    "sample_id": "R-2-9409d8b87be35191",
+    "shard": "shard-01",
+    "category": "R-2",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.14.45.12_veh-42_01562_01754",
+    "event": "curb_following",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "bike",
+        "track": "moving_hazard",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "bicycle",
+        "top": "bicycle",
+        "motion": "waypoints",
+        "gain": -0.20273971557617188,
+        "gap": 0.0,
+        "peak_area": 2541
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_gain_only",
+    "rejected": null,
+    "number": 46
+  },
+  {
+    "sample_id": "I-2-b9f0de1166d95d04",
+    "shard": "shard-00",
+    "category": "I-2",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.14.18.13.35_veh-26_03258_03349",
+    "event": "work_zone_taper",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "barrier",
+        "track": "road_hazard",
+        "flag": "HOLD_CLASS_MISMATCH",
+        "expected": "barrier",
+        "top": "cone",
+        "motion": "static",
+        "gain": -4.0354461669921875,
+        "gap": 1.5031661987304688,
+        "peak_area": 2592
+      },
+      {
+        "ref": "cone",
+        "track": "works_cone",
+        "flag": "NO_ALERT",
+        "expected": "cone",
+        "top": "cone",
+        "motion": "static",
+        "gain": 2.6676979064941406,
+        "gap": 0.0,
+        "peak_area": 660
+      },
+      {
+        "ref": "worker",
+        "track": "crew",
+        "flag": "NO_ALERT",
+        "expected": "human",
+        "top": "human",
+        "motion": "static",
+        "gain": 5.111909866333008,
+        "gap": 0.0,
+        "peak_area": 2356
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "HOLD",
+    "stratum": "HOLD_barrier_cone",
+    "rejected": null,
+    "number": 47
+  },
+  {
+    "sample_id": "I-3-ace70655128d5edc",
+    "shard": "shard-01",
+    "category": "I-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.09.12.51.31_veh-35_00852_01020",
+    "event": "blocked_lane_adjacent_route",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "car_2",
+        "track": "car_1",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": -0.03848075866699219,
+        "gap": 0.0,
+        "peak_area": 24150
+      },
+      {
+        "ref": "taxi",
+        "track": "car_2",
+        "flag": "REVIEW_UNCERTAIN",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": -2.7631454467773438,
+        "gap": 0.0,
+        "peak_area": 7616
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "REVIEW",
+    "stratum": "REVIEW_gain_only",
+    "rejected": null,
+    "number": 48
+  },
+  {
+    "sample_id": "C-1-8b8a76de3f475135r1ac0949603c2",
+    "shard": "shard-01",
+    "category": "C-1",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.09.18.23.43_veh-35_02680_02868",
+    "event": "lead_brakes_late",
+    "behavior": "headway",
+    "actors": [
+      {
+        "ref": "car_1",
+        "track": "other",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 5.984903335571289,
+        "gap": 0.0,
+        "peak_area": 7128
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 49,
+    "targeted": true
+  },
+  {
+    "sample_id": "C-3-dd8c18a1274a53e6r1acf74520bbb",
+    "shard": "shard-00",
+    "category": "C-3",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.09.14.58.55_veh-35_00193_01084",
+    "event": "parallel_sideswipe_right",
+    "behavior": "adjust",
+    "actors": [
+      {
+        "ref": "car_2",
+        "track": "other",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 3.629270553588867,
+        "gap": 0.0,
+        "peak_area": 10560
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 50,
+    "targeted": true
+  },
+  {
+    "sample_id": "C-4-2eea329de21558acrecordedac68b1402bf",
+    "shard": "shard-00",
+    "category": "C-4",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.05.12.22.28.35_veh-35_00126_00339",
+    "event": "obstruction_with_recorded_vehicle",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "taxi",
+        "track": "incident_vehicle",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "static",
+        "gain": 4.156621932983398,
+        "gap": 0.0,
+        "peak_area": 6032
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 51,
+    "targeted": true
+  },
+  {
+    "sample_id": "C-7-8620c26242ea50f6a90e1579512",
+    "shard": "shard-00",
+    "category": "C-7",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.16.57.11_veh-08_00354_01167",
+    "event": "narrow_two_way",
+    "behavior": "earlier",
+    "actors": [
+      {
+        "ref": "car_1",
+        "track": "oncoming",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 0.3682117462158203,
+        "gap": 0.0,
+        "peak_area": 1976
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 52,
+    "targeted": true
+  },
+  {
+    "sample_id": "V-2-3697b30c119857de",
+    "shard": "shard-01",
+    "category": "V-2",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.14.11.44.56_veh-35_00938_01134",
+    "event": "intersection_conflict",
+    "behavior": "recover",
+    "actors": [
+      {
+        "ref": "taxi",
+        "track": "car",
+        "flag": "NO_ALERT",
+        "expected": "vehicle",
+        "top": "vehicle",
+        "motion": "waypoints",
+        "gain": 3.1212291717529297,
+        "gap": 0.0,
+        "peak_area": 15246
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 53,
+    "targeted": true
+  },
+  {
+    "sample_id": "V-8-3d3e55ec835e5b89s37b01b2cb2c",
+    "shard": "shard-00",
+    "category": "V-8",
+    "city": "sg-one-north",
+    "source_log": "2021.10.11.07.47.13_veh-50_01513_02138",
+    "event": "retain_allowed_navigation",
+    "behavior": "human",
+    "actors": [
+      {
+        "ref": "no_u_turn",
+        "track": "sign",
+        "flag": "NO_ALERT",
+        "expected": "sign",
+        "top": "sign",
+        "motion": "static",
+        "gain": 0.6449165344238281,
+        "gap": 0.0,
+        "peak_area": 7950
+      }
+    ],
+    "cameras": [
+      "CAM_F0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 54,
+    "targeted": true
+  },
+  {
+    "sample_id": "V-8-526c02ace90c585ds3f287be6c3d",
+    "shard": "shard-00",
+    "category": "V-8",
+    "city": "us-pa-pittsburgh-hazelwood",
+    "source_log": "2021.08.17.18.13.38_veh-45_00410_00618",
+    "event": "retain_allowed_navigation",
+    "behavior": "human",
+    "actors": [
+      {
+        "ref": "no_u_turn",
+        "track": "sign",
+        "flag": "NO_ALERT",
+        "expected": "sign",
+        "top": "sign",
+        "motion": "static",
+        "gain": 14.999740600585938,
+        "gap": 0.0,
+        "peak_area": 10672
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 55,
+    "targeted": true
+  },
+  {
+    "sample_id": "V-8-2b9b93860ecc5686s3513e82616f",
+    "shard": "shard-01",
+    "category": "V-8",
+    "city": "us-nv-las-vegas-strip",
+    "source_log": "2021.06.09.14.58.55_veh-35_00193_01084",
+    "event": "retain_allowed_navigation",
+    "behavior": "human",
+    "actors": [
+      {
+        "ref": "no_u_turn",
+        "track": "sign",
+        "flag": "NO_ALERT",
+        "expected": "sign",
+        "top": "sign",
+        "motion": "static",
+        "gain": 12.053150177001953,
+        "gap": 0.0,
+        "peak_area": 10904
+      }
+    ],
+    "cameras": [
+      "CAM_F0",
+      "CAM_L0",
+      "CAM_R0"
+    ],
+    "status": "NO_ALERT",
+    "stratum": "NO_ALERT",
+    "rejected": null,
+    "number": 56,
+    "targeted": true
+  }
+]

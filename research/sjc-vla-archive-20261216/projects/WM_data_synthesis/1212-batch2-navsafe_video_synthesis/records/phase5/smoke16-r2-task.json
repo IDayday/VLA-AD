@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "wm2-p5-e4-lora-smoke16-r2",
+  "group": "wm2-p5-e4-lora",
+  "priority": 100,
+  "submitted": "2026-12-15T15:03:31.105239+00:00",
+  "submitted_ns": 1797347011105252100,
+  "argv": [
+    "bash",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/smoke16.sh"
+  ],
+  "cwd": "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis",
+  "resources": {
+    "gpus": 16,
+    "cpus": 96,
+    "memory_gb": 700
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/records/phase5/dsw.json",
+      "status": "PASS"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/wm2-p3-navsafe-no-h51-20261214",
+    "/mnt/workspace/Alpamayo/1210-edge-navsim-llm-only/runs/train/checkpoint-5268/model.safetensors",
+    "/mnt/workspace/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/records/phase5/data.json",
+    "/usr/local/PPU_SDK/envsetup.sh"
+  ],
+  "code_files": {
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/smoke16.sh": "559f247718596266c4a743d0c3a109169b30962dac2f275290bd5b8c3ddd8ead",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/run.sh": "62314262d40a1125b5182d8262e8d4e64d6bebd03379cc2d6c2119e2941e7704",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/common.py": "86ba5d8109415a5ff479aacafd400a14f286545cc3fc3bb6fd753f6e122d8328",
+    "{workspace}/WM_data_synthesis/1212-batch2-navsafe_video_synthesis/code/phase5/train.py": "ed2fd27287340de1810c44fda50bbff2f6eeeda1d58b4cd90f1de0113f279456"
+  },
+  "exclusive": false,
+  "stall_seconds": 1200,
+  "timeout_seconds": 5400,
+  "allow_idle_fill": true
+}

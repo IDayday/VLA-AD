@@ -1,0 +1,668 @@
+{
+  "snapshot_utc": "2026-12-04T13:54:18.072277+00:00",
+  "states": {
+    "queued": 45,
+    "complete": 2,
+    "running": 1,
+    "archived": 8
+  },
+  "evidence": [
+    "records/edge-cluster/edge-external-alpa-cpu-launch-archive/receipt.json",
+    "records/edge-cluster/edge-external-navsafe-balance-archive/receipt.json",
+    "runtime/edge-external/alpasim/dsw-v2/accepted.json",
+    "runtime/edge-external/alpasim/paired-gate-v1/accepted.json",
+    "runtime/edge-external/alpasim/paired-gate-v1/dsw-independent-native-rpc-proof.json",
+    "runtime/edge-external/alpasim/two-lane-dsw-full-v1/official-evaluator-comparison.json",
+    "runtime/edge-external/alpasim/two-lane-dsw-mixed-v1/official-evaluator-comparison.json",
+    "runtime/edge-external/alpasim/two-lane-dsw-v1/official-evaluator-comparison.json",
+    "runtime/edge-external/navsafe/dsw-v1/accepted.json"
+  ],
+  "tasks": [
+    {
+      "id": "c4-e4-alpa-extra-aggregate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-extra-aggregate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": 14,
+      "after": [
+        "c4-e4-alpa-extra-gate-v1",
+        "c4-e4-alpa-extra-shard-00-v1",
+        "c4-e4-alpa-extra-shard-01-v1",
+        "c4-e4-alpa-extra-shard-02-v1",
+        "c4-e4-alpa-extra-shard-03-v1",
+        "c4-e4-alpa-paired-aggregate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-extra-gate-v1-rpc",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-extra-gate-v1-rpc.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": 12,
+      "after": [
+        "c4-e4-alpa-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-extra-gate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-extra-gate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 12,
+      "after": [
+        "c4-e4-alpa-paired-aggregate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-extra-shard-00-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-extra-shard-00-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-extra-shard-01-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-extra-shard-01-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-extra-shard-02-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-extra-shard-02-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-extra-shard-03-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-extra-shard-03-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-alpa-extra-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-guard-aggregate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-guard-aggregate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": 14,
+      "after": [
+        "c4-e4-alpa-guard-gate-v1",
+        "c4-e4-alpa-guard-shard-00-v1",
+        "c4-e4-alpa-guard-shard-01-v1",
+        "c4-e4-alpa-guard-shard-02-v1",
+        "c4-e4-alpa-guard-shard-03-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-guard-gate-v1-rpc",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-guard-gate-v1-rpc.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": 10,
+      "after": [
+        "c4-e4-alpa-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-guard-gate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-guard-gate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 10,
+      "after": [
+        "c4-e4-alpa-paired-aggregate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-guard-shard-00-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-guard-shard-00-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-guard-shard-01-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-guard-shard-01-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-guard-shard-02-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-guard-shard-02-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-guard-shard-03-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-guard-shard-03-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-alpa-guard-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-paired-aggregate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-paired-aggregate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": -6,
+      "after": [
+        "c4-e4-alpa-paired-gate-v1",
+        "c4-e4-alpa-paired-shard-00-v1",
+        "c4-e4-alpa-paired-shard-01-v1",
+        "c4-e4-alpa-paired-shard-02-v1",
+        "c4-e4-alpa-paired-shard-03-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-paired-gate-v1-rpc",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-paired-gate-v1-rpc.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": -35,
+      "after": [
+        "c4-e4-alpa-paired-gate-v1"
+      ],
+      "state": "complete"
+    },
+    {
+      "id": "c4-e4-alpa-paired-gate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-paired-gate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -15,
+      "after": [],
+      "state": "complete"
+    },
+    {
+      "id": "c4-e4-alpa-paired-shard-00-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-paired-shard-00-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -7,
+      "after": [
+        "c4-e4-alpa-paired-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-paired-shard-01-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-paired-shard-01-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -7,
+      "after": [
+        "c4-e4-alpa-paired-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-paired-shard-02-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-paired-shard-02-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -7,
+      "after": [
+        "c4-e4-alpa-paired-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-paired-shard-03-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-paired-shard-03-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -7,
+      "after": [
+        "c4-e4-alpa-paired-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-alpa-two-lane-gate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-alpa-two-lane-gate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -10,
+      "after": [
+        "c4-e4-alpa-paired-gate-v1-rpc"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-aggregate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-aggregate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": 14,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1",
+        "c4-e4-navsafe-extra-shard-00-v1",
+        "c4-e4-navsafe-extra-shard-01-v1",
+        "c4-e4-navsafe-extra-shard-02-v1",
+        "c4-e4-navsafe-extra-shard-03-v1",
+        "c4-e4-navsafe-extra-shard-04-v1",
+        "c4-e4-navsafe-extra-shard-05-v1",
+        "c4-e4-navsafe-extra-shard-06-v1",
+        "c4-e4-navsafe-extra-shard-07-v1",
+        "c4-e4-navsafe-paired-aggregate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-gate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-gate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 12,
+      "after": [
+        "c4-e4-navsafe-paired-aggregate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-00-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-00-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-01-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-01-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-02-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-02-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-03-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-03-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-04-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-04-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-05-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-05-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-06-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-06-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-extra-shard-07-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-extra-shard-07-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 13,
+      "after": [
+        "c4-e4-navsafe-extra-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-aggregate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-aggregate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": 14,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1",
+        "c4-e4-navsafe-guard-shard-00-v1",
+        "c4-e4-navsafe-guard-shard-01-v1",
+        "c4-e4-navsafe-guard-shard-02-v1",
+        "c4-e4-navsafe-guard-shard-03-v1",
+        "c4-e4-navsafe-guard-shard-04-v1",
+        "c4-e4-navsafe-guard-shard-05-v1",
+        "c4-e4-navsafe-guard-shard-06-v1",
+        "c4-e4-navsafe-guard-shard-07-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-gate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-gate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 10,
+      "after": [
+        "c4-e4-navsafe-paired-aggregate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-00-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-00-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-01-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-01-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-02-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-02-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-03-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-03-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-04-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-04-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-05-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-05-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-06-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-06-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-guard-shard-07-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-guard-shard-07-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": 11,
+      "after": [
+        "c4-e4-navsafe-guard-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-aggregate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-aggregate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 0,
+      "priority": -6,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1",
+        "c4-e4-navsafe-paired-balanced-00-v2",
+        "c4-e4-navsafe-paired-balanced-01-v2",
+        "c4-e4-navsafe-paired-balanced-02-v2",
+        "c4-e4-navsafe-paired-balanced-03-v2"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-balanced-00-v2",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-balanced-00-v2.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-balanced-01-v2",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-balanced-01-v2.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-balanced-02-v2",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-balanced-02-v2.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-balanced-03-v2",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-balanced-03-v2.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "queued"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-gate-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-gate-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -14,
+      "after": [],
+      "state": "running"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-00-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-00-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-01-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-01-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-02-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-02-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-03-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-03-v1.json",
+      "job": "dlc1y655hnd6ohva",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-04-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-04-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-05-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-05-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-06-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-06-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    },
+    {
+      "id": "c4-e4-navsafe-paired-shard-07-v1",
+      "submission": "records/edge-cluster/tasks/c4-e4-navsafe-paired-shard-07-v1.json",
+      "job": "dlch36bkb1sl1c3u",
+      "gpus": 16,
+      "priority": -8,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "state": "archived"
+    }
+  ]
+}

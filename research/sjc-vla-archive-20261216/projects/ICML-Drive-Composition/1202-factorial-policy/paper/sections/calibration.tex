@@ -1,0 +1,10 @@
+\subsection{A label-free check for horizon-specific bias}\label{app:calibration}
+A cubic changes an individual plan even if its unusual timing reflects a genuine response to the scene. To test whether a systematic error is shared across observations, let $v_t\in\mathbb R^8$ denote the vector of segment speeds in the plan issued at time $t$, and $z_t=\mathbf1^\top v_t/8$. Fit a horizon-dependent bias $b(z)=c+dz$ on an unlabeled calibration set. For a pair of observations separated by one planning knot, speeds $v_{t,j}$ and $v_{t-1,j+1}$ concern the same future time interval. Fit $c,d$ by minimizing
+\begin{equation}
+ \sum_{t,j}\left((v_{t,j}-v_{t-1,j+1})
+       -(b_j(z_t)-b_{j+1}(z_{t-1}))\right)^2.
+ \label{eq:cal}
+\end{equation}
+Constrain each coefficient vector to be orthogonal to $\mathbf1$ and $(1,\ldots,8)$. This preserves the total planned distance and the linear trend of segment speeds. At inference subtract $\lambda b(z_t)$ once, taking the largest $\lambda\in[0,1]$ that leaves every segment speed nonnegative, then query the original path at the corrected distances. No earlier prediction is needed at test time. The fit uses overlap consistency as a surrogate. A plan revision can reflect new information, so $b$ need not be a physical error.
+
+This correction has a different inductive bias from low-pass filtering. Where the nonnegativity limiter is inactive, its Jacobian with respect to the speed vector is $I-d\mathbf1^\top/8$. In particular, for any two plans with equal mean speed, their full speed-vector difference is preserved when neither is clipped. The correction can remove a shared oscillation while retaining a scene-specific local variation at the same time scale. We contrast the fit with a constant template, an unpaired regression on individual trajectories, and the horizon-reversed coefficients.

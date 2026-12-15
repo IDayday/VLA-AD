@@ -1,0 +1,154 @@
+{
+  "pool": "/mnt/zhangt_workspace/dlc-infra/compute-pool/pools/main",
+  "tasks": [
+    {
+      "id": "edge1210-s6-rotation-v1-e02-04-r2",
+      "argv": [
+        "/mnt/zhangt_workspace/dlc-infra/compute-pool/bin/pool",
+        "submit",
+        "--id",
+        "edge1210-s6-rotation-v1-e02-04-r2",
+        "--group",
+        "edge1210-s6-rotation-v1",
+        "--priority",
+        "-1100",
+        "--exclusive",
+        "--gpus",
+        "16",
+        "--cpus",
+        "160",
+        "--mem-gb",
+        "1250",
+        "--cwd",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6",
+        "--label",
+        "mode=production",
+        "--require-path",
+        "/dev/shm/edge1210-stage6-dlcz7g4y326tr9zc-master-0",
+        "--require-status",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/start.json=PASS",
+        "--require-status",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/records/node-rotation/ready.json=PASS",
+        "--env",
+        "STAGE5_TRANSPORT=rdma-host",
+        "--env",
+        "STAGE5_STAGED_ALLREDUCE=1",
+        "--env",
+        "PCCL_ALGO=Ring",
+        "--env",
+        "PCCL_PROTO=Simple",
+        "--timeout-seconds",
+        "43200",
+        "--stall-seconds",
+        "1800",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_node.py",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_train.sh",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_environment.sh",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_train_v2.py",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/epoch_only_audit.py",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/campaign_audit_v2.py",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/checkpoint_stage6.py",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_joint.py",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_data.py",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/environment.sh",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/config-main/formal.yaml",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/config-zhangt/formal.yaml",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/cluster.json",
+        "--code",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/roster-accepted.json",
+        "--",
+        "/bin/bash",
+        "-c",
+        "source \"$1\"\nexec \"$PY\" -B \"$2\" formal \"$3\" \"$4\"",
+        "rotation",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_environment.sh",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_node.py",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04",
+        "2"
+      ]
+    }
+  ],
+  "receipt": "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/records/node-rotation/submitted-r2.json",
+  "results": [
+    {
+      "schema": 1,
+      "id": "edge1210-s6-rotation-v1-e02-04-r2",
+      "group": "edge1210-s6-rotation-v1",
+      "priority": -1100,
+      "submitted": "2026-12-12T17:38:37.566104+00:00",
+      "submitted_ns": 1797097117566127578,
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"\nexec \"$PY\" -B \"$2\" formal \"$3\" \"$4\"",
+        "rotation",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_environment.sh",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_node.py",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04",
+        "2"
+      ],
+      "cwd": "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6",
+      "resources": {
+        "gpus": 16,
+        "cpus": 160,
+        "memory_gb": 1250.0
+      },
+      "environment": {
+        "STAGE5_TRANSPORT": "rdma-host",
+        "STAGE5_STAGED_ALLREDUCE": "1",
+        "PCCL_ALGO": "Ring",
+        "PCCL_PROTO": "Simple"
+      },
+      "after": [],
+      "requires_status": [
+        {
+          "path": "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/start.json",
+          "status": "PASS"
+        },
+        {
+          "path": "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/records/node-rotation/ready.json",
+          "status": "PASS"
+        }
+      ],
+      "labels": {
+        "mode": "production"
+      },
+      "required_paths": [
+        "/dev/shm/edge1210-stage6-dlcz7g4y326tr9zc-master-0"
+      ],
+      "code_files": {
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/config-zhangt/formal.yaml": "e69f232b76e846ec35a4ac0b324486f416f251d631bdc8e058ce8c47eb13a3b5",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_joint.py": "00378b408f418c1b1c82304394e0b4df987092fbb84517a1681b3351c4647e28",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/cluster.json": "672927cb01a61357963d3b404b1a4bbe38002df0b60255030487c67be437c30f",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_train.sh": "1fc6dc388143f081fa1aa1c9114048a8467e5b49873ff7f747cb66c4ef3e79da",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/environment.sh": "6caa7e85f42468db79a0c4654e1d581e4c9cb606d34ae13078bf8ed30af5d474",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_node.py": "9d4c4938e37612a461fba6fdcaa43eab0ac6067c1d7f012565143f67f6a18dbb",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/checkpoint_stage6.py": "8c37c3808cd870db3b634fcca603ddbfacfd8aabd2cc1bcec63b8efbacd7502a",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/roster-accepted.json": "a5ea1f3c8c44fa9656ed43565e187d0130c66f8a4e65ceee332490844785837e",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/weighted_data.py": "df541699c0421d73279038d3ba85cdc9ca85bc44de724494e183af603dec003a",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/rotation_environment.sh": "1670b21d28cf16a7e020c3d5b11474aa83949baacf60f6aa01390f2c75573b21",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/epoch_only_audit.py": "70cc51e79795ca84186496444c5ff66c0071ee8ed86ec1ba6948acbd06bb6c77",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/adaptive_train_v2.py": "1fdb70a7d2f53a5ac0773763a0a750b800158654e06844bd1f66ffae99a83271",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/code/campaign_audit_v2.py": "e9da813ce92a0d38110661fb3cbe6f4663965134c833084c46bd8dc0ccb5b632",
+        "/mnt/sjc_workspace/Alpamayo/1210-edge-navsim-llm-only/stage6/runs/selected65k-v2-rotated-e02-04/config-main/formal.yaml": "5f2b1c28e1dc3afadc22875ea1ffca06fa8059105b48b6a4feed048612981655"
+      },
+      "exclusive": true,
+      "stall_seconds": 1800.0,
+      "timeout_seconds": 43200.0,
+      "allow_idle_fill": true
+    }
+  ]
+}

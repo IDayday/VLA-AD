@@ -1,0 +1,2299 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlpaGym 单机 16 卡闭环训练 · 阶段汇报</title>
+<style>
+:root{--ink:#192e29;--green:#126453;--line:#ccd8d3;--muted:#4c635b}
+*{box-sizing:border-box}body{margin:0;background:#edf2ee;color:var(--ink);font:15px/1.55 'Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}.frame{max-width:1190px;margin:28px auto;display:grid;grid-template-columns:132px minmax(0,935px);gap:24px;padding:0 20px}
+nav{align-self:start;position:sticky;top:25px;border-left:2px solid #9cb5ac;padding-left:12px}nav a{display:block;margin:9px 0;color:var(--muted);text-decoration:none;font-size:14px}article{background:white;padding:32px 42px 20px;border-top:6px solid var(--green)}
+h1,h2,p,figure{margin:0}header .date{color:var(--muted);font-size:13px}h1{font-size:clamp(25px,3.1vw,37px);letter-spacing:-.04em;line-height:1.26;margin:6px 0 11px}
+.lead{font-size:17px;line-height:1.62}section{margin-top:18px}h2{font-size:20px;line-height:1.35;margin-bottom:8px}a{color:var(--green);text-underline-offset:3px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0}.flow li{position:relative;background:#f0f5f2;border-top:2px solid #8faea1;padding:8px 9px;line-height:1.4}.flow li:last-child{background:#e5f1eb;border-color:var(--green)}.flow li:not(:last-child)::after{content:'→';position:absolute;right:-15px;top:35%;color:#55776a}.flow strong{display:block;margin-bottom:3px}.flow span,.note{font-size:13px;color:var(--muted)}.note{margin-top:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:center;padding:6px 7px;border-bottom:1px solid var(--line)}thead th{font-size:13px;background:#eef3f0;color:#385749}tbody th{font-weight:650}.runs :is(th,td):nth-child(2){text-align:left}td small{display:block;color:var(--muted);font-size:12px}.chart{background:#f7f9f6;padding:4px 10px 0;border:1px solid #e0e7e1}.chart svg{display:block;width:100%;height:auto}.chart .numbers{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.outcome{margin:6px 0;font-size:15px}.outcome b{color:var(--green)}
+.pending{display:flex;flex-wrap:wrap;gap:6px 18px;border-left:3px solid #b2823a;padding:8px 12px;background:#fbf6ec}.pending mark{background:transparent;color:#845718}details{margin-top:16px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}summary{cursor:pointer}details p{margin-top:5px}
+@media(max-width:930px){.frame{display:block;margin:0 auto;padding:0}nav{display:none}article{padding:25px}}
+@media(max-width:630px){article{padding:20px 12px}h2{font-size:18px}.lead{font-size:15px}.flow{grid-template-columns:1fr 1fr;gap:7px}.flow li::after{display:none}td,th{padding:5px 2px;font-size:12px}td small{font-size:11px}.chart{padding:6px}.chart svg{display:none}.chart .numbers{position:static;clip-path:none;width:100%;height:auto;overflow:visible}.pending{display:grid}.outcome{font-size:14px}}
+@page{size:A4;margin:10mm 12mm}@media print{body{background:white;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.frame{display:block;margin:0;padding:0}nav,details{display:none}article{border-top-width:3px;padding:2mm 0}h1{font-size:23pt;margin:1mm 0 2mm}.lead{font-size:11pt}h2{font-size:13pt;margin-bottom:1mm}section{margin-top:3mm;break-inside:avoid}.note,.flow span,td small{font-size:8pt}.flow strong,.outcome{font-size:10pt}.flow li{padding:1.5mm}.runs th,.runs td{padding:1mm}.chart svg{display:block;max-height:46mm}.chart .numbers{display:none}.pending{padding:1mm 3mm}}
+</style><style>.cost{margin-top:8px}.cost caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:4px}.cost tr>:first-child{text-align:left}.note mark{background:#fbf1da;color:#7a541e;padding:0 3px}a{overflow-wrap:anywhere}@media print{.cost th,.cost td{padding:0.5mm}.flow{break-inside:avoid}article section{margin-top:2.3mm}.chart svg{max-height:44mm}.cost caption,.note{font-size:7.8pt}}</style><style>.history-block{margin:2rem 0;min-width:0}.history-block h3{margin:1.65rem 0 .4rem;font-size:1.15rem}.history-block p{margin:.45rem 0 .8rem}.history-scroll{overflow-x:auto;margin:.7rem 0 1.1rem}.history-table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}.history-table th,.history-table td{text-align:center;padding:.4rem .48rem;border-bottom:1px solid #d7ded8;white-space:nowrap}.history-table td:first-child,.history-table th:first-child{text-align:left;white-space:normal;min-width:8rem}.history-table thead th{background:#31584f;color:white}.history-table tr:nth-child(even){background:#f0f4f0}.history-block .hist-note{font-size:.88rem;color:#53665e}.history-block .hist-callout{border-left:3px solid #407567;padding:.4rem .85rem;background:#eef4ef}.history-block details{margin:.7rem 0}.history-block summary{cursor:pointer;font-weight:650}@media print{section.history-block{break-inside:auto}.history-scroll{overflow:visible}.history-table{font-size:7.5pt}.history-table th,.history-table td{padding:2px;white-space:normal}.history-block h3{break-after:avoid}.history-table tr{break-inside:avoid}}</style></head><body><div class="frame">
+<nav aria-label="目录"><a href="#flow">默认分工</a><a href="#history">全部探索记录</a><a href="#dedicated-history">专训 1 / 2 / 4 张</a><a href="#render-history">仿真驾驶分卡</a><a href="#reuse-history">每卡路数和训练卡数</a><a href="#speed">配比图</a><a href="#runs">团队入口验收</a><a href="#long">1.5 修复与耗时</a></nav>
+<article><header><p class="date">探索过程与最终验收　·　2026 年 12 月 08 日</p><h1>AlpaGym 单机 16 卡闭环训练</h1>
+<p class="lead"><strong>Alpamayo 2 Edge 的两种训练选定了同一套分工。16 张卡先同时开 32 辆模拟车，采完后这 16 张卡一起更新模型。</strong>这套配置已放入<a href="/mnt/data/alpasim/0.197.0-ppu22/alpagym/node16/README.md">团队版 alpagym/node16</a>，可分别训练整个视觉语言模型（VLM）或整个动作专家。</p></header>
+<section id="flow"><h2>同一批卡，一轮里做两种工作</h2>
+<ol class="flow"><li><strong>16 卡开 32 辆车</strong><span>每卡两路，从同一起点换种子试开。</span></li><li><strong>CPU 给每趟打分</strong><span>看开了多远，有没有碰撞或驶出道路。</span></li><li><strong>16 卡一起训练</strong><span>按这批得分更新同一份模型。</span></li><li><strong>新模型再开一轮</strong><span>每个驾驶进程确认加载新权重。</span></li></ol></section>
+<!-- NODE16-HISTORY-BEGIN --><section id="history" class="history-block">
+<h2>从单卡闭环到 16 卡分工，逐项实测</h2>
+<p>每一轮都包含开车、收齐真实回合的奖励、训练和发布。共卡采样表示一张 PPU 同时承载渲染和驾驶模型，物理、车辆控制和评分由 CPU 负责。专训卡在采样期间等候，复用卡在采样结束后切换到训练。同一张机器始终只有 16 张物理卡。</p>
+<h3 id="baseline-history">起点：先查验完整闭环，再比较系统速度</h3>
+<p>早期团队单卡入口先后在同一张卡上采样和更新，训练范围是动作专家的最后一层。旧验收摘要记录了模型、奖励和两轮权重，没有公布可与本次比较的每轮耗时。本次先用单卡验证 Edge VLM 的 6 个决策，纯训练为 9.2 秒，用双卡训练动作专家的同组 6 个决策，纯训练为 2.9 秒。这两个数字只计训练。随后用两路驾驶、两张独立训练卡联调 Edge，每轮两趟、6 个有效决策，VLM 首轮 115.6 秒、次轮 33.8 秒，动作专家分别为 102.5 秒和 21.5 秒。小规模联调只用一个场景，以下 16 卡组均使用两个相同场景和配对种子。</p>
+<h3 id="dedicated-history">第一组：从留 1 张卡训练，到采完以后复用 4 张卡</h3>
+<p>每轮固定 <b>16 趟、48 个有效决策</b>，每趟 25 个仿真步。下表是第二轮整轮时间，负值表示节省时间。最后一行在相同的两张专训卡下改用专门的渲染卡。</p>
+<div class="history-scroll"><table class="history-table"><thead><tr><th>设备怎么分</th><th>同时开车路数</th><th>VLM 秒/轮</th><th>动作专家 秒/轮</th><th>相对哪一行</th><th>VLM 快慢</th><th>动作专家快慢</th></tr></thead><tbody><tr><td>15 张共卡采样，1 张专训</td><td>15</td><td><b>102.3</b></td><td><b>50.9</b></td><td>本组起点</td><td>—</td><td>—</td></tr><tr><td>14 张共卡采样，2 张专训</td><td>14</td><td><b>80.4</b></td><td><b>48.7</b></td><td>1 张专训</td><td>-21.9 秒（-21.4%）</td><td>-2.2 秒（-4.3%）</td></tr><tr><td>12 张共卡采样，4 张专训</td><td>12</td><td><b>69.4</b></td><td><b>44.8</b></td><td>2 张专训</td><td>-11.0 秒（-13.6%）</td><td>-3.9 秒（-8.0%）</td></tr><tr><td>16 张共卡采样，采完复用 4 张训练</td><td>16</td><td><b>54.6</b></td><td><b>32.4</b></td><td>4 张专训</td><td>-14.8 秒（-21.4%）</td><td>-12.4 秒（-27.6%）</td></tr><tr><td>3 张专门渲染，11 张专门驾驶，2 张专训</td><td>11</td><td><b>82.7</b></td><td><b>51.5</b></td><td>2 张专训</td><td>+2.3 秒（+2.9%）</td><td>+2.8 秒（+5.7%）</td></tr></tbody></table></div>
+<p class="hist-callout">训练卡从 1 张增至 2 张、再增至 4 张时，VLM 纯训练耗时为 44.0、22.2、11.1 秒，动作专家为 20.0、9.9、5.3 秒。留下 4 张专训卡后，只有 12 路可以同时开车。让这 4 张也参加采样，VLM 整轮从 69.4 降到 54.6 秒，动作专家从 44.8 降到 32.4 秒。</p>
+<h3 id="render-history">渲染与驾驶分开：3 张出图、11 张驾驶、2 张训练</h3>
+<p>对照组是 14 张渲染与驾驶共卡、2 张专训。两组都完成同样的 16 趟。稳定实现的 VLM 热轮采样由 47.9 增至 50.1 秒，整轮 <b>80.4 → 82.7 秒</b>，动作专家整轮 <b>48.7 → 51.5 秒</b>。分卡后能同时开车的路数从 14 降到 11，因此这些数字衡量的是整机分工的得失。</p>
+<p>还试过让多路车同时调用同一个渲染进程。<a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-split/result.json">该版 VLM</a>完成两轮，分别为 179.8 秒和 84.1 秒。动作专家首轮在后视相机渲染时出现 CPU/PPU 设备混用，未得到完整轮次耗时。改成每路车独立使用一个单线程渲染进程后，两种模型按同样场景和种子复测通过。讨论过的“3 张渲染、12 张驾驶、1 张训练”只属于设计草案，实际跑的是本节的 3 / 11 / 2。</p>
+<p class="hist-note">早期共享渲染进程版 VLM 的冷启动为 38.2 秒。其热轮中采样 51.8 秒、等评分 6.7 秒、更新发布 25.6 秒，摊销 5.26 秒/趟、1.753 秒/有效决策。该版动作专家的失败批次不参与吞吐排名。</p>
+<h4>VLM 单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-ded1/result.json">1 张专训</a></td><td>40.6</td><td>169.4</td><td>47.7</td><td>6.93</td><td>44.0</td><td>47.7</td><td><b>102.3</b></td><td>6.40</td><td>2.132</td><td>1,689</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-ded2/result.json">2 张专训</a></td><td>39.1</td><td>192.4</td><td>47.9</td><td>6.72</td><td>22.2</td><td>25.8</td><td><b>80.4</b></td><td>5.02</td><td>1.675</td><td>2,150</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-ded4/result.json">4 张专训</a></td><td>39.0</td><td>179.7</td><td>48.1</td><td>6.60</td><td>11.1</td><td>14.8</td><td><b>69.4</b></td><td>4.34</td><td>1.446</td><td>2,489</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-vlm-share4/result.json">4 张复用</a></td><td>45.3</td><td>129.7</td><td>24.3</td><td>13.93</td><td>12.5</td><td>16.4</td><td><b>54.6</b></td><td>3.41</td><td>1.137</td><td>3,166</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-safe-edge-vlm-split/result.json">独立渲染卡</a></td><td>38.8</td><td>192.1</td><td>50.1</td><td>6.89</td><td>22.2</td><td>25.8</td><td><b>82.7</b></td><td>5.17</td><td>1.723</td><td>2,089</td></tr></tbody></table></div><h4>动作专家单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-ded1/result.json">1 张专训</a></td><td>40.3</td><td>125.9</td><td>23.0</td><td>7.34</td><td>20.0</td><td>20.5</td><td><b>50.9</b></td><td>3.18</td><td>1.061</td><td>3,394</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-ded2/result.json">2 张专训</a></td><td>40.0</td><td>162.4</td><td>31.7</td><td>6.59</td><td>9.9</td><td>10.4</td><td><b>48.7</b></td><td>3.05</td><td>1.015</td><td>3,546</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-ded4/result.json">4 张专训</a></td><td>39.1</td><td>156.1</td><td>31.9</td><td>6.95</td><td>5.3</td><td>5.9</td><td><b>44.8</b></td><td>2.80</td><td>0.934</td><td>3,854</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-edge-expert-share4/result.json">4 张复用</a></td><td>41.2</td><td>110.0</td><td>13.2</td><td>13.31</td><td>5.4</td><td>5.9</td><td><b>32.4</b></td><td>2.03</td><td>0.676</td><td>5,327</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/grid1-safe-edge-expert-split/result.json">独立渲染卡</a></td><td>38.6</td><td>160.5</td><td>34.3</td><td>7.08</td><td>9.5</td><td>10.1</td><td><b>51.5</b></td><td>3.22</td><td>1.073</td><td>3,354</td></tr></tbody></table></div>
+<h3 id="reuse-history">第二组：增加每轮工作量，把训练扩到 8 张、16 张</h3>
+<p>固定为 <b>32 趟、96 个有效决策</b>，CPU 评分进程在轮间常驻。先固定每卡开一路，仅改变参与训练的卡数，再固定训练卡数，让每卡同时开两路。最后直接比较两路驾驶下的 8 张和 16 张训练卡。</p>
+<div class="history-scroll"><table class="history-table"><thead><tr><th>设备怎么分</th><th>同时开车路数</th><th>VLM 秒/轮</th><th>动作专家 秒/轮</th><th>相对哪一行</th><th>VLM 快慢</th><th>动作专家快慢</th></tr></thead><tbody><tr><td>16 张共卡采样，每卡 1 路，采完用 4 张训练</td><td>16</td><td><b>75.3</b></td><td><b>44.2</b></td><td>本组起点</td><td>—</td><td>—</td></tr><tr><td>16 张共卡采样，每卡 1 路，采完用 8 张训练</td><td>16</td><td><b>63.6</b></td><td><b>38.5</b></td><td>1 路 / 4 训</td><td>-11.7 秒（-15.6%）</td><td>-5.7 秒（-12.9%）</td></tr><tr><td>16 张共卡采样，每卡 1 路，采完用 16 张训练</td><td>16</td><td><b>58.4</b></td><td><b>35.8</b></td><td>1 路 / 8 训</td><td>-5.2 秒（-8.2%）</td><td>-2.7 秒（-7.1%）</td></tr><tr><td>16 张共卡采样，每卡 2 路，采完用 8 张训练</td><td>32</td><td><b>40.6</b></td><td><b>21.3</b></td><td>1 路 / 8 训</td><td>-23.1 秒（-36.2%）</td><td>-17.3 秒（-44.8%）</td></tr><tr><td>16 张共卡采样，每卡 2 路，采完用 16 张训练</td><td>32</td><td><b>34.4</b></td><td><b>18.6</b></td><td>2 路 / 8 训</td><td>-6.1 秒（-15.1%）</td><td>-2.7 秒（-12.5%）</td></tr></tbody></table></div>
+<p class="hist-callout">固定 16 张训练卡，每卡一路改为两路，VLM 整轮 <b>58.4 → 34.4 秒</b>，动作专家 <b>35.8 → 18.6 秒</b>。固定 32 路驾驶，8 张训练卡改为 16 张，VLM <b>40.6 → 34.4 秒</b>，动作专家 <b>21.3 → 18.6 秒</b>。两个方向都测过，最后保留每卡两路、采完 16 张共同更新。</p>
+<h4>VLM 单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share4/result.json">1 路 / 4 训</a></td><td>40.1</td><td>187.1</td><td>49.7</td><td>0.04</td><td>22.1</td><td>25.6</td><td><b>75.3</b></td><td>2.35</td><td>0.785</td><td>4,587</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share8/result.json">1 路 / 8 训</a></td><td>40.8</td><td>175.8</td><td>48.8</td><td>0.08</td><td>11.2</td><td>14.8</td><td><b>63.6</b></td><td>1.99</td><td>0.663</td><td>5,432</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share16/result.json">1 路 / 16 训</a></td><td>44.4</td><td>172.2</td><td>49.0</td><td>0.04</td><td>5.7</td><td>9.4</td><td><b>58.4</b></td><td>1.83</td><td>0.608</td><td>5,917</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tunecheckvlm-edge-vlm-share8/result.json">2 路 / 8 训</a></td><td>47.0</td><td>122.4</td><td>25.5</td><td>0.07</td><td>11.3</td><td>15.0</td><td><b>40.6</b></td><td>1.27</td><td>0.423</td><td>8,520</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune2vlm-edge-vlm-share16/result.json">2 路 / 16 训</a></td><td>49.1</td><td>116.8</td><td>24.7</td><td>0.05</td><td>5.7</td><td>9.7</td><td><b>34.4</b></td><td>1.08</td><td>0.359</td><td>10,032</td></tr></tbody></table></div><h4>动作专家单训的逐项耗时</h4><div class="history-scroll"><table class="history-table"><thead><tr><th>配比</th><th>冷启动 秒</th><th>首轮 秒</th><th>热轮采样 秒</th><th>热轮等评分 秒</th><th>其中纯训练 秒</th><th>热轮更新发布 秒</th><th>热轮总计 秒</th><th>摊销 秒/趟</th><th>摊销 秒/决策</th><th>有效决策/小时</th></tr></thead><tbody><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share4/result.json">1 路 / 4 训</a></td><td>40.6</td><td>158.0</td><td>33.2</td><td>0.04</td><td>10.4</td><td>11.0</td><td><b>44.2</b></td><td>1.38</td><td>0.461</td><td>7,814</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share8/result.json">1 路 / 8 训</a></td><td>41.0</td><td>151.8</td><td>32.5</td><td>0.03</td><td>5.5</td><td>5.9</td><td><b>38.5</b></td><td>1.20</td><td>0.401</td><td>8,970</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share16/result.json">1 路 / 16 训</a></td><td>44.6</td><td>150.1</td><td>32.1</td><td>0.04</td><td>3.1</td><td>3.6</td><td><b>35.8</b></td><td>1.12</td><td>0.373</td><td>9,656</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tunecheckexpert-edge-expert-share8/result.json">2 路 / 8 训</a></td><td>46.6</td><td>105.1</td><td>15.1</td><td>0.05</td><td>5.6</td><td>6.1</td><td><b>21.3</b></td><td>0.66</td><td>0.221</td><td>16,255</td></tr><tr><td><a href="../../../1208-alpagym-node16/evidence/tune2expert-edge-expert-share16/result.json">2 路 / 16 训</a></td><td>49.3</td><td>103.7</td><td>14.9</td><td>0.04</td><td>3.2</td><td>3.6</td><td><b>18.6</b></td><td>0.58</td><td>0.194</td><td>18,584</td></tr></tbody></table></div>
+<h3 id="one-five-history">1.5-10B 的验收路线与代价</h3>
+<p>初次用 2 张卡采样、4 张卡训练，第一轮处理 6 个决策，用了 130.3 秒，第二轮训练显存不足。为 Transformer 增加中间结果重算后，换为 12 路采样、4 张专训。在每轮 16 趟、48 个决策下，首次完整两轮是 216.9、111.4 秒。团队入口的第三轮又暴露了文字过长、整段复算概率误差放大的问题。最终版本在文字上限处切到轨迹段，对必要的长回放按块复算并保持同样的校验门槛。</p>
+<p>同一份最终安装代码、同样 12 张采样加 4 张训练，三轮整轮耗时为 <b>211.2、261.4、146.4 秒</b>，其中训练分别为 33.2、184.1、72.3 秒，需分块复算的决策分别为 0、3、3 个。1.5 的任务是验证能完整更新 VLM，这条路线用来解释实跑成本，没有为 1.5 搜索最快卡比。</p>
+<h3 id="timing-method">怎样读这些时间</h3>
+<p><a href="../../../1208-alpagym-node16/evidence/round-times.csv">下载逐轮计时 CSV</a>，包含首轮、热轮、正式验收三轮和各阶段耗时。</p>
+<p>两组筛选均跑两轮。冷启动是启动驾驶、渲染和训练服务的时间，首轮另含场景首次加载。热轮总计约等于采样、等评分和更新发布之和，纯训练已包含在更新发布中。等评分统计最后一辆车跑完后仍需等多久，大部分评分可以与其他车并行。摊销秒/趟、秒/决策是整轮时间除以全节点的产出，用来比较吞吐，单辆车完成一趟实际需要更长时间。</p>
+<p>第一组共卡采样、4 卡更新时，VLM 与动作专家的评分尾部等待分别为 13.93、13.31 秒。第二组同时扩大了批次并改为常驻评分进程。同样按每卡一路、4 卡更新，等待均低于 0.1 秒。两组每轮工作量不同，跨组看有效决策/小时，具体节省多少应在组内用同批、同种子比较。</p>
+</section><!-- NODE16-HISTORY-END -->
+<section id="speed"><h2>为什么选 16 张卡一起训练？</h2>
+<p class="outcome">保持 32 路驾驶，只把训练卡从 8 张加到 16 张。VLM 每轮从 <b>40.6 秒降到 34.4 秒</b>，动作专家从 <b>21.3 秒降到 18.6 秒</b>。</p>
+<figure class="chart" aria-label="同批 32 趟驾驶的整轮耗时，单位秒，越短越快"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" width="637.2pt" height="141.12pt" viewBox="0 0 637.2 141.12" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 141.12 
+L 637.2 141.12 
+L 637.2 0 
+L 0 0 
+L 0 141.12 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 114.696 29.34167 
+L 315.544945 29.34167 
+L 315.544945 41.827968 
+L 114.696 41.827968 
+z
+" clip-path="url(#p1e29e3e65b)" style="fill: #c1ceca"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 114.696 51.63863 
+L 284.287578 51.63863 
+L 284.287578 64.124928 
+L 114.696 64.124928 
+z
+" clip-path="url(#p1e29e3e65b)" style="fill: #abbbb4"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 114.696 73.93559 
+L 270.394655 73.93559 
+L 270.394655 86.421888 
+L 114.696 86.421888 
+z
+" clip-path="url(#p1e29e3e65b)" style="fill: #8fa69b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 114.696 96.23255 
+L 222.829993 96.23255 
+L 222.829993 108.718848 
+L 114.696 108.718848 
+z
+" clip-path="url(#p1e29e3e65b)" style="fill: #749488"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 114.696 118.52951 
+L 206.530961 118.52951 
+L 206.530961 131.015808 
+L 114.696 131.015808 
+z
+" clip-path="url(#p1e29e3e65b)" style="fill: #116958"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 114.696 135.4752 
+L 114.696 23.9904 
+" clip-path="url(#p1e29e3e65b)" style="fill: none; stroke: #bac9c5; stroke-width: 0.75; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <!-- 75.3 -->
+    <g style="fill: #173931" transform="translate(319.277069 39.384819) scale(0.1 -0.1)">
+     <defs>
+      <path id="FandolHei-Regular-18" d="M 262 3744 
+L 2490 3744 
+C 1402 2579 966 1203 966 -70 
+L 1510 -70 
+C 1510 1331 2022 2733 2925 3776 
+L 2925 4192 
+L 262 4198 
+L 262 3744 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-16" d="M 243 486 
+C 518 102 979 -141 1466 -141 
+C 2208 -141 2874 467 2874 1306 
+C 2874 2118 2304 2733 1658 2733 
+C 1293 2733 1101 2573 973 2470 
+L 973 3782 
+L 2662 3782 
+L 2662 4192 
+L 506 4192 
+L 506 1830 
+L 941 1830 
+C 1011 1965 1203 2342 1645 2342 
+C 1978 2342 2298 2061 2298 1312 
+C 2298 480 1798 256 1459 256 
+C 1254 256 781 320 461 845 
+L 243 486 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-f" d="M 614 0 
+L 1152 0 
+L 1152 538 
+L 614 538 
+L 614 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-14" d="M 262 518 
+C 755 -109 1370 -141 1568 -141 
+C 2368 -141 2925 486 2925 1152 
+C 2925 1600 2650 2054 2035 2266 
+C 2643 2611 2746 3085 2746 3360 
+C 2746 3891 2246 4339 1587 4339 
+C 1338 4339 755 4275 352 3642 
+L 582 3290 
+C 614 3354 646 3418 685 3475 
+C 883 3770 1216 3955 1574 3955 
+C 1958 3955 2221 3718 2221 3360 
+C 2221 2970 1939 2579 1523 2502 
+C 1478 2496 1434 2496 1062 2464 
+L 1062 2067 
+L 1530 2067 
+C 2099 2067 2349 1619 2349 1165 
+C 2349 646 2035 256 1562 256 
+C 1376 256 781 301 333 909 
+L 262 518 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-18"/>
+     <use xlink:href="#FandolHei-Regular-16" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-14" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- 每卡开 1 辆，4 张训练 -->
+    <g style="fill: #344841" transform="translate(9.375332 39.084819) scale(0.1 -0.1)">
+     <defs>
+      <path id="FandolHei-Regular-ac4" d="M 2586 934 
+L 2778 768 
+C 2854 698 2918 646 2944 608 
+C 2982 570 3021 518 3072 454 
+L 3200 294 
+C 3405 454 3520 538 3533 550 
+C 3558 570 3597 595 3661 627 
+L 2982 1261 
+L 2893 1152 
+C 2854 1101 2752 1030 2586 934 
+z
+M 218 2880 
+L 474 2803 
+C 512 2784 614 2714 781 2592 
+L 883 2720 
+C 896 2726 934 2778 1011 2867 
+C 1088 2950 1152 3027 1203 3091 
+C 1254 3155 1331 3245 1421 3354 
+L 1408 3078 
+L 1395 2803 
+L 1331 1862 
+L 1024 1862 
+C 832 1862 589 1875 269 1894 
+L 282 1722 
+C 294 1677 294 1619 282 1549 
+C 282 1485 269 1408 269 1325 
+C 589 1344 845 1357 1024 1357 
+L 1293 1357 
+L 1229 518 
+C 1216 352 1203 224 1190 134 
+C 1178 45 1165 -83 1139 -250 
+C 1536 -230 1830 -218 2022 -218 
+L 4582 -218 
+L 4570 -346 
+C 4557 -390 4544 -435 4506 -493 
+C 4480 -550 4390 -576 4250 -582 
+C 4147 -589 3968 -570 3699 -525 
+L 3840 -685 
+C 3866 -723 3891 -768 3917 -832 
+C 3930 -883 3942 -941 3955 -986 
+C 3955 -1030 3968 -1088 3981 -1152 
+C 4352 -1107 4595 -1062 4723 -1024 
+C 4851 -986 4954 -928 5018 -858 
+C 5094 -781 5133 -634 5158 -416 
+L 5171 -218 
+L 5325 -218 
+C 5453 -218 5619 -230 5837 -250 
+L 5811 -70 
+C 5811 -51 5811 -26 5811 6 
+C 5811 38 5811 70 5811 115 
+L 5837 294 
+C 5658 275 5491 262 5325 262 
+L 5184 262 
+L 5222 1357 
+L 5453 1357 
+C 5594 1357 5837 1344 6182 1325 
+L 6157 1510 
+C 6157 1536 6157 1568 6157 1600 
+C 6157 1632 6157 1670 6157 1715 
+L 6182 1894 
+C 5875 1875 5645 1862 5466 1862 
+L 5235 1862 
+L 5248 2720 
+C 5261 2854 5261 3078 5286 3386 
+C 4966 3366 4736 3354 4570 3354 
+L 2138 3354 
+C 1958 3354 1728 3366 1446 3386 
+C 1562 3552 1677 3706 1779 3840 
+L 4518 3840 
+C 4698 3840 5146 3827 5850 3802 
+L 5824 3981 
+C 5824 3994 5824 4019 5824 4070 
+C 5824 4109 5824 4154 5824 4192 
+C 5837 4230 5837 4294 5850 4378 
+C 5120 4352 4685 4339 4557 4339 
+L 2112 4339 
+C 2240 4518 2317 4627 2342 4659 
+L 2470 4787 
+C 2214 4851 2074 4890 2048 4890 
+C 2010 4902 1946 4928 1856 4979 
+L 1715 4685 
+C 1664 4589 1587 4448 1472 4269 
+C 1357 4090 1203 3885 1024 3654 
+C 832 3424 640 3232 448 3072 
+L 218 2880 
+z
+M 1766 262 
+L 1843 1357 
+L 4659 1357 
+L 4634 262 
+L 1766 262 
+z
+M 1869 1862 
+L 1933 2867 
+L 4698 2867 
+L 4672 1862 
+L 3341 1862 
+C 3482 1971 3571 2035 3622 2061 
+C 3661 2093 3725 2125 3802 2163 
+L 3149 2822 
+L 3021 2714 
+C 2982 2669 2880 2598 2726 2502 
+L 2906 2323 
+C 2995 2240 3046 2182 3072 2150 
+C 3098 2125 3136 2067 3200 1984 
+L 3302 1862 
+L 1869 1862 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-935" d="M 320 1939 
+C 806 1971 1178 1984 1472 1984 
+L 2803 1984 
+L 2803 -134 
+C 2803 -339 2803 -493 2803 -595 
+C 2790 -698 2790 -845 2765 -1043 
+C 2944 -1030 3072 -1024 3123 -1024 
+C 3174 -1024 3290 -1030 3443 -1043 
+L 3418 -582 
+C 3405 -493 3405 -346 3405 -134 
+L 3405 1984 
+L 5056 1984 
+C 5312 1984 5645 1971 6080 1939 
+L 6054 2144 
+C 6054 2189 6054 2221 6054 2253 
+C 6042 2278 6042 2317 6054 2355 
+C 6054 2406 6067 2470 6080 2560 
+C 5645 2534 5312 2522 5056 2522 
+L 3405 2522 
+L 3405 3456 
+L 4646 3456 
+C 4877 3456 5107 3443 5363 3424 
+L 5350 3629 
+C 5338 3654 5338 3686 5338 3725 
+C 5338 3763 5338 3802 5350 3853 
+L 5363 4051 
+C 5056 4032 4813 4019 4646 4019 
+L 3405 4019 
+L 3405 4192 
+C 3405 4326 3405 4448 3418 4557 
+C 3418 4659 3430 4800 3443 4973 
+C 3302 4960 3187 4954 3098 4954 
+C 3021 4947 2906 4954 2765 4973 
+L 2790 4589 
+C 2803 4390 2803 4269 2803 4211 
+L 2803 2522 
+L 1485 2522 
+C 1190 2515 806 2528 320 2560 
+L 346 2349 
+C 346 2298 346 2240 346 2170 
+C 333 2099 333 2022 320 1939 
+z
+M 3763 1203 
+L 3994 1030 
+C 4083 973 4198 870 4339 723 
+C 4493 576 4595 467 4659 397 
+C 4736 326 4800 243 4864 160 
+L 4992 -13 
+C 5133 134 5299 282 5504 442 
+L 4211 1619 
+C 4032 1434 3878 1293 3763 1203 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-937" d="M 435 1734 
+C 819 1766 1094 1779 1261 1779 
+L 1971 1779 
+L 1958 1395 
+C 1952 1248 1939 1120 1926 998 
+C 1914 883 1882 742 1818 589 
+C 1766 422 1690 282 1606 166 
+C 1523 38 1414 -64 1293 -166 
+C 1165 -256 1050 -326 947 -365 
+C 851 -403 736 -442 602 -480 
+L 416 -531 
+C 608 -653 730 -730 787 -781 
+C 845 -819 883 -864 915 -909 
+C 947 -947 986 -1011 1030 -1094 
+L 1242 -954 
+C 1504 -787 1747 -576 1958 -320 
+C 2176 -64 2304 160 2349 346 
+C 2394 531 2426 736 2458 954 
+C 2483 1171 2496 1312 2509 1382 
+C 2509 1453 2515 1581 2522 1779 
+L 3885 1779 
+L 3885 -134 
+C 3885 -256 3878 -384 3878 -518 
+C 3866 -653 3859 -826 3846 -1024 
+C 3981 -1005 4083 -998 4166 -998 
+C 4250 -1005 4358 -1011 4493 -1024 
+L 4461 -589 
+C 4448 -454 4442 -307 4442 -154 
+L 4442 1779 
+L 5197 1779 
+C 5357 1779 5619 1766 5984 1734 
+L 5965 1914 
+C 5958 1933 5958 1958 5965 2003 
+L 5965 2125 
+C 5971 2163 5978 2227 5984 2317 
+C 5594 2285 5312 2266 5139 2266 
+L 4442 2266 
+L 4442 3936 
+L 4870 3936 
+C 4934 3936 5184 3923 5626 3898 
+L 5606 4070 
+C 5600 4090 5600 4115 5600 4160 
+C 5600 4205 5600 4243 5606 4288 
+C 5606 4326 5613 4390 5626 4480 
+C 5376 4454 5126 4442 4877 4442 
+L 1658 4442 
+C 1395 4442 1126 4454 864 4480 
+L 883 4294 
+C 890 4250 890 4192 883 4122 
+C 877 4051 870 3981 864 3898 
+C 1344 3923 1619 3936 1683 3936 
+L 1984 3936 
+L 1984 2266 
+L 1299 2266 
+C 1126 2266 838 2285 435 2317 
+L 454 2118 
+C 461 2067 461 2010 448 1946 
+C 448 1882 442 1811 435 1734 
+z
+M 2534 2266 
+L 2534 3936 
+L 3885 3936 
+L 3885 2266 
+L 2534 2266 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-1" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-12" d="M 576 3546 
+C 960 3546 1178 3603 1408 3693 
+L 1408 378 
+L 608 378 
+L 608 0 
+L 2720 0 
+L 2720 378 
+L 1920 378 
+L 1920 4339 
+L 1798 4339 
+C 1626 4179 1312 3917 576 3917 
+L 576 3546 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-a07" d="M 186 2048 
+L 294 1856 
+C 326 1798 365 1702 410 1562 
+C 570 1645 749 1683 947 1683 
+L 1357 1683 
+L 1357 902 
+L 1120 851 
+C 851 787 563 749 256 742 
+C 320 525 358 384 371 320 
+C 378 250 390 179 403 102 
+C 678 211 928 288 1158 346 
+L 1357 397 
+L 1357 -301 
+C 1357 -422 1357 -538 1344 -653 
+C 1344 -762 1331 -902 1325 -1069 
+C 1459 -1050 1542 -1043 1574 -1050 
+C 1613 -1050 1702 -1056 1856 -1069 
+L 1837 -685 
+C 1830 -589 1824 -461 1824 -307 
+L 1824 486 
+L 2010 538 
+C 2035 544 2086 550 2170 576 
+C 2253 589 2323 608 2394 621 
+L 2387 781 
+C 2381 838 2381 877 2381 896 
+L 2381 979 
+C 2387 1011 2394 1075 2406 1165 
+C 2208 1101 2067 1056 1984 1030 
+L 1824 986 
+L 1824 1683 
+L 1997 1683 
+C 2086 1683 2208 1670 2368 1651 
+L 2349 1805 
+C 2342 1837 2342 1869 2342 1894 
+C 2342 1920 2342 1952 2349 1984 
+C 2355 2016 2362 2074 2368 2150 
+C 2208 2131 2086 2118 1997 2118 
+L 1824 2118 
+L 1824 2605 
+C 1824 2694 1824 2778 1830 2861 
+C 1837 2944 1843 3046 1856 3174 
+C 1747 3155 1658 3149 1587 3149 
+C 1523 3149 1434 3155 1325 3174 
+L 1344 2886 
+C 1350 2810 1357 2714 1357 2598 
+L 1357 2118 
+L 934 2118 
+L 1363 3488 
+L 1837 3488 
+C 1997 3488 2170 3475 2342 3456 
+L 2330 3610 
+C 2323 3654 2317 3686 2317 3712 
+C 2323 3725 2323 3757 2330 3795 
+C 2330 3834 2336 3891 2342 3968 
+C 2125 3949 1958 3936 1837 3936 
+L 1478 3936 
+L 1530 4141 
+L 1613 4410 
+C 1658 4550 1677 4627 1683 4634 
+L 1747 4832 
+C 1523 4864 1338 4896 1197 4934 
+L 1146 4685 
+L 1094 4416 
+C 1062 4269 1024 4109 979 3936 
+L 685 3936 
+C 582 3936 442 3949 262 3968 
+L 282 3802 
+L 282 3718 
+L 282 3610 
+C 275 3578 269 3526 262 3456 
+C 410 3475 550 3488 678 3488 
+L 877 3488 
+C 742 3008 646 2694 589 2541 
+C 525 2387 461 2278 410 2214 
+C 346 2150 275 2093 186 2048 
+z
+M 2394 3898 
+C 2592 3923 2790 3936 2989 3936 
+L 3539 3936 
+L 3526 3117 
+L 3040 3117 
+C 2886 3117 2726 3130 2560 3149 
+L 2586 2899 
+C 2592 2861 2592 2778 2592 2643 
+L 2592 -179 
+C 2592 -333 2592 -454 2586 -550 
+C 2579 -646 2573 -781 2560 -954 
+C 2669 -941 2752 -934 2816 -934 
+C 2880 -934 2970 -941 3078 -954 
+L 3059 -563 
+C 3053 -461 3053 -333 3053 -179 
+L 3053 416 
+C 3168 378 3245 346 3277 320 
+C 3309 301 3354 269 3405 230 
+L 3469 384 
+C 3488 429 3520 525 3565 659 
+C 3610 794 3648 915 3674 1011 
+C 3712 1107 3731 1197 3750 1280 
+C 3770 1370 3789 1459 3808 1568 
+C 3878 1421 3930 1325 3955 1267 
+C 3974 1210 4000 1152 4019 1088 
+C 4102 1158 4179 1216 4262 1274 
+C 4218 1152 4166 1011 4096 851 
+C 4026 691 3987 595 3968 563 
+C 3949 525 3910 461 3853 371 
+L 3776 243 
+C 3994 198 4186 141 4346 64 
+L 4416 230 
+C 4448 314 4480 397 4506 474 
+C 4531 557 4570 685 4614 845 
+C 4659 1011 4691 1126 4710 1197 
+C 4723 1267 4742 1350 4762 1459 
+C 4909 1094 4998 858 5037 749 
+L 5069 653 
+L 5203 723 
+L 5306 787 
+C 5331 800 5370 819 5427 845 
+L 5427 -77 
+L 5427 -262 
+C 5427 -282 5414 -314 5395 -346 
+C 5376 -384 5293 -397 5152 -390 
+L 4966 -384 
+C 4922 -384 4845 -371 4736 -352 
+C 4832 -512 4896 -627 4922 -691 
+C 4947 -749 4966 -800 4979 -845 
+C 4986 -883 4998 -934 5011 -998 
+L 5133 -973 
+L 5357 -934 
+C 5530 -896 5651 -858 5722 -819 
+C 5798 -774 5850 -736 5869 -691 
+C 5888 -646 5901 -614 5901 -589 
+C 5907 -557 5907 -506 5907 -435 
+L 5907 2643 
+C 5907 2752 5907 2835 5914 2893 
+C 5920 2950 5926 3040 5939 3149 
+C 5747 3130 5568 3117 5395 3117 
+L 4941 3117 
+L 4947 3936 
+L 5523 3936 
+C 5754 3936 5984 3923 6214 3898 
+L 6195 4064 
+C 6189 4096 6189 4128 6189 4154 
+C 6189 4179 6189 4211 6195 4250 
+C 6202 4288 6208 4346 6214 4429 
+C 5990 4410 5747 4397 5498 4397 
+L 3008 4397 
+C 2797 4390 2592 4403 2394 4429 
+L 2413 4256 
+C 2413 4218 2413 4186 2419 4160 
+C 2419 4141 2419 4109 2413 4070 
+C 2406 4026 2400 3968 2394 3898 
+z
+M 3053 678 
+L 3053 2694 
+L 3501 2694 
+L 3494 2534 
+C 3488 2451 3475 2342 3456 2202 
+C 3443 2054 3430 1926 3411 1818 
+C 3392 1709 3373 1600 3347 1498 
+C 3322 1395 3290 1280 3238 1139 
+C 3200 1011 3162 915 3142 864 
+C 3123 813 3091 749 3053 678 
+z
+M 4461 2694 
+L 4448 2515 
+L 4416 2125 
+C 4403 1990 4390 1882 4378 1792 
+C 4358 1709 4339 1600 4314 1472 
+C 4141 1734 4038 1894 4006 1939 
+C 3981 1984 3949 2048 3910 2125 
+L 3930 2445 
+C 3930 2470 3936 2554 3942 2694 
+L 4461 2694 
+z
+M 3949 3117 
+L 3968 3936 
+L 4506 3936 
+L 4493 3117 
+L 3949 3117 
+z
+M 4870 2074 
+L 4922 2694 
+L 5427 2694 
+L 5427 1184 
+L 5318 1344 
+C 5274 1421 5197 1536 5101 1690 
+L 4870 2074 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-111" d="M 1331 0 
+L 1498 0 
+L 1331 -800 
+L 1600 -800 
+L 1862 0 
+L 1869 90 
+L 1869 538 
+L 1331 538 
+L 1331 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-15" d="M 173 1094 
+L 1869 1094 
+L 1869 0 
+L 2381 0 
+L 2381 1094 
+L 3014 1094 
+L 3014 1485 
+L 2381 1485 
+L 2381 4192 
+L 1792 4192 
+L 243 1600 
+C 179 1491 173 1478 173 1402 
+L 173 1094 
+z
+M 672 1485 
+C 1472 2861 1818 3411 1907 3955 
+L 1907 1485 
+L 672 1485 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-1166" d="M 256 3923 
+C 538 3942 749 3955 896 3955 
+L 1574 3955 
+L 1574 3066 
+L 947 3066 
+C 819 3059 634 3072 390 3098 
+L 410 2746 
+L 410 2650 
+L 410 2541 
+L 378 1651 
+C 371 1555 365 1478 365 1408 
+C 358 1344 346 1267 339 1171 
+C 550 1190 723 1203 864 1203 
+L 1530 1203 
+L 1485 109 
+C 1478 -64 1453 -192 1414 -256 
+C 1370 -333 1267 -365 1101 -371 
+C 1037 -371 864 -358 589 -339 
+L 787 -634 
+C 806 -653 826 -704 845 -768 
+C 864 -845 890 -947 909 -1082 
+C 1389 -986 1677 -902 1773 -826 
+C 1869 -749 1933 -672 1965 -602 
+C 1990 -531 2010 -416 2016 -269 
+L 2118 1722 
+C 1933 1702 1760 1690 1587 1690 
+L 902 1683 
+L 922 2592 
+L 1536 2592 
+C 1734 2592 1933 2579 2138 2560 
+L 2118 2842 
+C 2112 2918 2106 3008 2106 3104 
+L 2106 3904 
+C 2106 3987 2106 4077 2112 4160 
+C 2118 4243 2125 4352 2138 4486 
+C 1862 4467 1658 4454 1536 4454 
+L 896 4454 
+C 736 4454 518 4467 256 4486 
+L 262 4294 
+L 262 4192 
+C 269 4173 269 4141 262 4102 
+C 262 4064 262 4006 256 3923 
+z
+M 2125 2426 
+L 2138 2234 
+L 2138 2138 
+C 2138 2112 2138 2080 2131 2048 
+C 2131 2010 2131 1952 2125 1875 
+C 2413 1894 2618 1907 2752 1907 
+L 2835 1907 
+L 2835 -96 
+C 2835 -269 2816 -384 2784 -435 
+C 2752 -480 2714 -525 2675 -563 
+L 2835 -762 
+C 2854 -794 2912 -883 2995 -1043 
+L 3200 -870 
+C 3347 -742 3488 -634 3622 -538 
+L 4006 -275 
+L 4314 -51 
+L 4192 154 
+C 4166 186 4134 288 4090 461 
+C 3834 224 3661 70 3578 13 
+L 3360 -134 
+L 3360 1907 
+L 3878 1907 
+L 3923 1626 
+C 3949 1427 3994 1216 4051 1005 
+C 4115 794 4205 576 4314 346 
+C 4422 128 4589 -90 4813 -282 
+C 5037 -486 5286 -672 5574 -858 
+L 5702 -646 
+C 5734 -595 5779 -538 5850 -480 
+C 5920 -422 6016 -346 6144 -262 
+C 5818 -166 5581 -64 5440 32 
+C 5299 128 5165 243 5037 358 
+C 4915 486 4813 602 4730 730 
+C 4653 845 4589 998 4525 1178 
+C 4474 1357 4435 1498 4416 1606 
+C 4397 1715 4384 1811 4378 1907 
+L 4973 1907 
+C 5037 1907 5338 1894 5875 1869 
+L 5856 2035 
+C 5850 2054 5850 2086 5856 2125 
+L 5856 2246 
+C 5862 2285 5869 2349 5875 2438 
+C 5408 2406 5107 2394 4973 2394 
+L 3360 2394 
+L 3360 3994 
+C 3360 4090 3360 4198 3366 4320 
+C 3373 4442 3379 4608 3398 4819 
+C 3219 4813 3117 4806 3098 4806 
+C 3078 4806 2976 4813 2797 4819 
+L 2822 4326 
+C 2829 4179 2835 4064 2835 3994 
+L 2835 2394 
+L 2752 2394 
+C 2611 2394 2400 2406 2125 2426 
+z
+M 3565 2893 
+L 3878 2758 
+C 3910 2746 3987 2688 4115 2586 
+L 4397 2963 
+L 4717 3418 
+C 4806 3546 4928 3706 5082 3904 
+L 5357 4262 
+L 5024 4416 
+C 4992 4435 4915 4499 4781 4621 
+L 4614 4326 
+C 4454 4026 4314 3782 4186 3597 
+C 4058 3411 3917 3238 3763 3085 
+L 3565 2893 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-fde" d="M 461 2778 
+L 486 2586 
+L 486 2483 
+C 486 2451 486 2413 486 2374 
+C 474 2336 474 2272 461 2189 
+C 627 2208 755 2221 870 2221 
+L 1267 2221 
+L 1267 595 
+C 1267 493 1254 403 1242 333 
+C 1216 262 1190 192 1152 122 
+C 1101 51 1024 -13 922 -83 
+C 1075 -192 1190 -282 1242 -346 
+C 1293 -403 1357 -474 1421 -550 
+L 1702 -192 
+C 1958 115 2202 371 2419 582 
+L 2611 774 
+L 2662 819 
+L 2573 954 
+C 2534 1011 2483 1158 2419 1389 
+C 2227 1139 2061 947 1920 806 
+L 1766 659 
+L 1766 2221 
+C 1766 2285 1766 2362 1779 2445 
+C 1779 2534 1792 2643 1805 2778 
+C 1677 2758 1536 2746 1395 2746 
+L 870 2746 
+C 730 2746 589 2758 461 2778 
+z
+M 998 4320 
+L 1216 4058 
+C 1408 3846 1536 3642 1626 3443 
+L 1715 3238 
+C 1869 3341 1984 3405 2048 3443 
+C 2112 3469 2202 3507 2291 3546 
+L 1523 4634 
+L 1293 4474 
+C 1267 4454 1165 4403 998 4320 
+z
+M 1805 -678 
+C 2035 -781 2176 -845 2214 -883 
+C 2266 -909 2330 -960 2406 -1018 
+L 2509 -864 
+C 2586 -768 2662 -621 2765 -429 
+C 2867 -237 2957 -45 3021 141 
+C 3098 333 3149 550 3174 794 
+C 3200 1043 3226 1248 3226 1421 
+C 3238 1587 3238 1766 3251 1965 
+L 3264 2726 
+L 3277 3386 
+C 3277 3674 3277 3866 3290 3955 
+L 3328 4576 
+L 3238 4576 
+L 3174 4576 
+C 3098 4576 2957 4595 2739 4640 
+L 2765 3770 
+C 2778 3667 2778 3494 2778 3238 
+C 2765 2995 2765 2739 2765 2483 
+C 2765 2221 2765 2029 2765 1907 
+C 2765 1786 2752 1613 2739 1389 
+C 2726 1165 2714 992 2688 864 
+C 2675 736 2637 589 2586 410 
+C 2534 243 2458 64 2342 -109 
+C 2214 -282 2099 -422 1971 -531 
+L 1805 -678 
+z
+M 4006 -774 
+C 4147 -755 4250 -749 4288 -755 
+C 4326 -755 4429 -762 4595 -781 
+L 4557 -250 
+C 4557 -90 4544 109 4544 346 
+L 4544 3392 
+C 4544 3514 4557 3648 4557 3808 
+C 4570 3968 4582 4166 4595 4416 
+C 4467 4403 4378 4397 4301 4390 
+C 4224 4384 4122 4390 4006 4410 
+L 4032 3866 
+C 4045 3616 4058 3456 4058 3386 
+L 4058 333 
+C 4058 192 4045 32 4045 -154 
+C 4032 -333 4019 -538 4006 -774 
+z
+M 5312 -979 
+C 5504 -966 5606 -960 5645 -960 
+C 5670 -954 5773 -960 5939 -979 
+L 5901 -384 
+C 5888 -211 5875 19 5888 294 
+L 5888 3430 
+C 5888 3603 5888 3776 5901 3955 
+C 5901 4141 5914 4384 5939 4685 
+C 5798 4672 5696 4666 5619 4666 
+C 5555 4666 5453 4672 5312 4685 
+L 5350 4000 
+C 5350 3853 5363 3661 5363 3424 
+L 5363 288 
+C 5363 90 5363 -109 5350 -294 
+C 5350 -486 5338 -717 5312 -979 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-a00" d="M 307 3034 
+L 384 2816 
+C 397 2752 410 2688 422 2624 
+C 422 2560 435 2496 435 2432 
+C 627 2496 806 2541 986 2560 
+L 1472 2618 
+L 1357 2451 
+L 1178 2150 
+C 1126 2061 1050 1965 973 1869 
+C 909 1773 832 1696 755 1651 
+C 691 1600 602 1555 486 1510 
+L 538 1293 
+C 550 1248 563 1120 602 902 
+L 742 934 
+C 1101 1005 1536 1056 2074 1088 
+L 2330 1107 
+L 2330 1261 
+C 2330 1312 2355 1434 2419 1626 
+C 2074 1574 1869 1542 1766 1536 
+L 1434 1510 
+L 1254 1491 
+C 1280 1517 1357 1632 1498 1830 
+C 1651 2029 1754 2189 1843 2310 
+C 1920 2432 2010 2560 2099 2694 
+C 2202 2829 2266 2931 2304 2995 
+C 2342 3053 2394 3130 2458 3213 
+L 2611 3411 
+C 2458 3482 2278 3584 2074 3725 
+L 2010 3597 
+C 2010 3578 1907 3392 1741 3053 
+L 1011 3008 
+C 1203 3322 1370 3590 1510 3827 
+C 1651 4058 1741 4218 1805 4301 
+L 1997 4608 
+L 1792 4678 
+C 1741 4698 1600 4781 1382 4928 
+L 1306 4717 
+C 1203 4397 1062 4077 883 3763 
+C 717 3443 614 3258 563 3206 
+C 525 3155 486 3123 461 3098 
+C 422 3085 384 3059 307 3034 
+z
+M 333 237 
+L 384 26 
+C 410 -64 422 -147 422 -218 
+C 435 -294 435 -371 435 -454 
+L 627 -390 
+C 717 -358 960 -294 1370 -198 
+C 1766 -102 2010 -45 2112 -26 
+L 2419 26 
+L 2406 147 
+C 2394 205 2394 275 2406 358 
+C 2432 442 2445 525 2458 608 
+L 2112 506 
+C 2035 480 1830 435 1510 371 
+C 1190 301 858 262 525 250 
+L 333 237 
+z
+M 2150 -448 
+C 2368 -570 2496 -646 2534 -672 
+C 2560 -698 2598 -736 2662 -787 
+L 2803 -608 
+L 2995 -378 
+C 3034 -333 3110 -224 3226 -64 
+C 3354 90 3507 294 3699 538 
+L 3814 672 
+C 3622 742 3507 806 3443 845 
+C 3379 890 3328 941 3277 986 
+L 3174 806 
+C 3136 710 3059 595 2982 461 
+C 2893 326 2790 186 2675 32 
+C 2547 -122 2419 -250 2278 -358 
+L 2150 -448 
+z
+M 2458 3565 
+C 2714 3584 2957 3597 3213 3597 
+L 3520 3597 
+L 3264 2970 
+L 2906 2970 
+C 2790 2970 2662 2982 2522 3002 
+L 2534 2835 
+L 2534 2752 
+C 2547 2733 2547 2701 2534 2662 
+C 2534 2630 2522 2579 2522 2515 
+C 2688 2534 2816 2541 2906 2541 
+L 3046 2541 
+C 2931 2291 2829 2125 2765 2042 
+C 2688 1958 2598 1894 2496 1862 
+L 2560 1702 
+C 2586 1645 2611 1530 2637 1344 
+C 2803 1389 3008 1414 3264 1414 
+L 4186 1414 
+L 4186 -160 
+C 4186 -237 4186 -288 4173 -314 
+C 4173 -339 4160 -358 4147 -378 
+C 4122 -397 4045 -403 3904 -410 
+C 3814 -416 3674 -403 3520 -358 
+C 3584 -499 3635 -614 3648 -698 
+C 3674 -781 3699 -890 3712 -1018 
+C 4160 -973 4442 -922 4544 -858 
+C 4646 -787 4698 -723 4698 -653 
+C 4710 -582 4710 -506 4710 -422 
+L 4710 1414 
+L 5286 1414 
+C 5466 1414 5696 1402 6003 1382 
+C 5990 1510 5978 1587 5978 1626 
+C 5978 1651 5978 1690 5978 1722 
+C 5990 1754 5990 1811 6003 1894 
+C 5696 1875 5466 1862 5286 1862 
+L 4710 1862 
+L 4710 2534 
+C 4710 2618 4710 2688 4710 2752 
+C 4710 2810 4723 2893 4736 3002 
+C 4544 2982 4378 2970 4224 2970 
+L 3763 2970 
+L 4070 3597 
+L 5261 3597 
+C 5517 3597 5773 3584 6042 3565 
+L 6029 3731 
+L 6016 3795 
+L 6016 3840 
+C 6016 3859 6016 3891 6016 3930 
+L 6042 4115 
+C 5786 4090 5530 4077 5261 4077 
+L 4288 4077 
+C 4378 4282 4454 4454 4531 4595 
+L 4621 4755 
+C 4467 4794 4262 4870 4006 4986 
+L 3942 4762 
+C 3840 4474 3763 4243 3699 4077 
+L 3200 4077 
+C 2957 4077 2701 4090 2458 4115 
+L 2470 3930 
+C 2483 3885 2483 3834 2470 3776 
+C 2470 3712 2458 3642 2458 3565 
+z
+M 3200 1862 
+L 3597 2541 
+L 4186 2541 
+L 4186 1862 
+L 3200 1862 
+z
+M 4851 742 
+L 5005 525 
+C 5184 237 5350 -64 5491 -378 
+L 5568 -557 
+C 5709 -448 5811 -378 5875 -352 
+C 5939 -326 6003 -301 6093 -275 
+L 5299 1011 
+L 5184 915 
+C 5146 877 5030 819 4851 742 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-ac4"/>
+     <use xlink:href="#FandolHei-Regular-935" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-937" transform="translate(200 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(300 0)"/>
+     <use xlink:href="#FandolHei-Regular-12" transform="translate(333.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(383.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-a07" transform="translate(416.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-111" transform="translate(516.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-15" transform="translate(616.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(666.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1166" transform="translate(699.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-fde" transform="translate(799.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-a00" transform="translate(899.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- 63.6 -->
+    <g style="fill: #173931" transform="translate(288.019702 61.681779) scale(0.1 -0.1)">
+     <defs>
+      <path id="FandolHei-Regular-17" d="M 269 2067 
+C 269 224 1075 -141 1613 -141 
+C 1965 -141 2227 -19 2483 256 
+C 2803 595 2925 934 2925 1434 
+C 2925 1856 2848 2202 2586 2566 
+C 2413 2810 2214 2957 1888 2957 
+C 1485 2957 1075 2771 806 2432 
+C 838 3066 1178 3962 1978 3962 
+C 2240 3962 2400 3923 2662 3827 
+L 2662 4211 
+C 2470 4282 2253 4339 1978 4339 
+C 992 4339 269 3334 269 2067 
+z
+M 813 1408 
+L 832 1408 
+C 826 1466 819 1523 819 1581 
+C 819 2106 1146 2566 1638 2566 
+C 1786 2566 2029 2534 2221 2234 
+C 2368 2003 2400 1786 2400 1395 
+C 2400 1254 2400 1107 2368 966 
+C 2310 691 2093 256 1606 256 
+C 1011 256 864 934 813 1408 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-17"/>
+     <use xlink:href="#FandolHei-Regular-14" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-17" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- 每卡开 1 辆，8 张训练 -->
+    <g style="fill: #344841" transform="translate(9.375332 61.381779) scale(0.1 -0.1)">
+     <defs>
+      <path id="FandolHei-Regular-19" d="M 262 1152 
+C 262 467 838 -141 1594 -141 
+C 2362 -141 2925 480 2925 1146 
+C 2925 1766 2438 2144 2035 2266 
+C 2598 2470 2835 2835 2835 3219 
+C 2835 3782 2323 4339 1594 4339 
+C 883 4339 352 3808 352 3219 
+C 352 2682 813 2368 1152 2266 
+C 518 2035 262 1600 262 1152 
+z
+M 781 1158 
+C 781 1824 1235 2067 1594 2067 
+C 2074 2067 2406 1702 2406 1165 
+C 2406 582 2048 256 1594 256 
+C 1107 256 781 614 781 1158 
+z
+M 800 3213 
+C 800 3661 1120 3962 1594 3962 
+C 2054 3962 2387 3674 2387 3213 
+C 2387 2771 2067 2464 1587 2464 
+C 1133 2464 800 2758 800 3213 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-ac4"/>
+     <use xlink:href="#FandolHei-Regular-935" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-937" transform="translate(200 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(300 0)"/>
+     <use xlink:href="#FandolHei-Regular-12" transform="translate(333.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(383.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-a07" transform="translate(416.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-111" transform="translate(516.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-19" transform="translate(616.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(666.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1166" transform="translate(699.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-fde" transform="translate(799.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-a00" transform="translate(899.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- 58.4 -->
+    <g style="fill: #173931" transform="translate(274.126778 83.978739) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-16"/>
+     <use xlink:href="#FandolHei-Regular-19" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-15" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- 每卡开 1 辆，16 张训练 -->
+    <g style="fill: #344841" transform="translate(4.375332 83.678739) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-ac4"/>
+     <use xlink:href="#FandolHei-Regular-935" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-937" transform="translate(200 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(300 0)"/>
+     <use xlink:href="#FandolHei-Regular-12" transform="translate(333.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(383.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-a07" transform="translate(416.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-111" transform="translate(516.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-12" transform="translate(616.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-17" transform="translate(666.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(716.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1166" transform="translate(749.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-fde" transform="translate(849.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-a00" transform="translate(949.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- 40.6 -->
+    <g style="fill: #173931" transform="translate(226.562117 106.275699) scale(0.1 -0.1)">
+     <defs>
+      <path id="FandolHei-Regular-11" d="M 262 1984 
+C 262 166 1062 -141 1594 -141 
+C 1754 -141 1882 -109 1997 -70 
+C 2893 262 2931 1453 2931 2074 
+L 2931 2208 
+C 2931 3994 2125 4339 1594 4339 
+C 1434 4339 1306 4307 1190 4262 
+C 288 3923 262 2701 262 2093 
+L 262 1984 
+z
+M 762 1984 
+L 762 2368 
+C 762 3731 1261 3942 1594 3942 
+C 1926 3942 2432 3738 2432 2368 
+L 2432 1990 
+C 2432 493 1933 250 1600 250 
+C 1267 250 762 486 762 1984 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-15"/>
+     <use xlink:href="#FandolHei-Regular-11" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-17" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- 每卡开 2 辆，8 张训练 -->
+    <g style="fill: #344841" transform="translate(9.375332 105.975699) scale(0.1 -0.1)">
+     <defs>
+      <path id="FandolHei-Regular-13" d="M 262 3290 
+L 538 2938 
+C 563 2950 640 3923 1421 3923 
+C 1971 3923 2342 3488 2342 2950 
+C 2342 2266 1760 1811 1146 1242 
+L 314 416 
+L 314 0 
+L 2874 0 
+L 2874 454 
+L 774 448 
+C 1286 934 1594 1229 1805 1414 
+C 2470 2003 2874 2349 2874 2970 
+C 2874 3693 2355 4339 1504 4339 
+C 762 4339 422 3827 262 3290 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-ac4"/>
+     <use xlink:href="#FandolHei-Regular-935" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-937" transform="translate(200 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(300 0)"/>
+     <use xlink:href="#FandolHei-Regular-13" transform="translate(333.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(383.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-a07" transform="translate(416.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-111" transform="translate(516.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-19" transform="translate(616.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(666.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1166" transform="translate(699.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-fde" transform="translate(799.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-a00" transform="translate(899.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- 34.4 -->
+    <g style="fill: #173931" transform="translate(210.263085 128.572659) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-14"/>
+     <use xlink:href="#FandolHei-Regular-15" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-15" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- 每卡开 2 辆，16 张训练 -->
+    <g style="fill: #344841" transform="translate(4.375332 128.272659) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-ac4"/>
+     <use xlink:href="#FandolHei-Regular-935" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-937" transform="translate(200 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(300 0)"/>
+     <use xlink:href="#FandolHei-Regular-13" transform="translate(333.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(383.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-a07" transform="translate(416.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-111" transform="translate(516.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-12" transform="translate(616.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-17" transform="translate(666.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(716.59375 0)"/>
+     <use xlink:href="#FandolHei-Regular-1166" transform="translate(749.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-fde" transform="translate(849.890625 0)"/>
+     <use xlink:href="#FandolHei-Regular-a00" transform="translate(949.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- 更新整个 VLM -->
+    <g style="fill: #233d39" transform="translate(114.696 16.9904) scale(0.12 -0.12)">
+     <defs>
+      <path id="FandolHei-Regular-6f7" d="M 230 -352 
+C 358 -474 461 -576 499 -640 
+C 550 -717 589 -768 602 -806 
+C 627 -851 640 -909 666 -992 
+L 1024 -934 
+C 1779 -813 2266 -698 2458 -576 
+C 2662 -454 2803 -358 2906 -288 
+C 3213 -397 3494 -486 3750 -550 
+C 3994 -621 4314 -685 4723 -755 
+C 5120 -826 5363 -864 5453 -870 
+L 5734 -909 
+C 5824 -691 5888 -557 5926 -499 
+C 5952 -448 5978 -403 6016 -358 
+C 6042 -314 6093 -256 6170 -173 
+L 5862 -186 
+L 5542 -205 
+L 5363 -205 
+C 5274 -211 5018 -198 4582 -173 
+C 4134 -147 3686 -45 3213 141 
+L 3277 365 
+C 3302 435 3328 544 3366 691 
+C 3392 838 3405 941 3418 998 
+C 3418 1056 3430 1126 3456 1222 
+L 4838 1222 
+C 4966 1229 5146 1216 5376 1197 
+L 5350 1459 
+C 5338 1523 5338 1619 5338 1741 
+L 5338 3002 
+C 5338 3078 5338 3155 5350 3238 
+C 5350 3315 5363 3411 5376 3526 
+C 5184 3507 5018 3494 4877 3494 
+L 3507 3494 
+L 3507 3974 
+L 4531 3974 
+C 4774 3974 5235 3962 5901 3930 
+L 5875 4115 
+C 5875 4128 5875 4154 5875 4198 
+C 5875 4237 5875 4275 5875 4314 
+C 5888 4346 5888 4403 5901 4480 
+C 5222 4448 4762 4435 4518 4435 
+L 1933 4435 
+C 1702 4435 1267 4448 614 4480 
+L 627 4314 
+C 627 4282 627 4243 640 4211 
+C 640 4173 640 4134 627 4102 
+C 627 4070 614 4013 614 3930 
+C 1267 3962 1715 3974 1920 3974 
+L 2957 3974 
+L 2957 3494 
+L 1690 3494 
+C 1523 3494 1331 3507 1126 3526 
+L 1152 3258 
+C 1152 3213 1152 3123 1152 3002 
+L 1152 1734 
+C 1152 1638 1152 1555 1152 1485 
+C 1139 1414 1139 1318 1126 1197 
+C 1331 1216 1498 1222 1613 1222 
+L 1805 1222 
+L 1638 1120 
+C 1587 1088 1459 1043 1254 986 
+L 1395 845 
+C 1510 723 1613 614 1702 518 
+C 1792 422 2010 250 2355 -13 
+C 2214 -102 2061 -173 1894 -230 
+C 1728 -288 1510 -333 1216 -358 
+C 934 -397 678 -397 461 -378 
+L 230 -352 
+z
+M 1702 1645 
+L 1702 2176 
+L 2931 2176 
+L 2918 1907 
+C 2918 1875 2918 1792 2906 1645 
+L 1702 1645 
+z
+M 1702 2592 
+L 1702 3085 
+L 2944 3085 
+L 2944 2592 
+L 1702 2592 
+z
+M 1843 1222 
+L 2880 1222 
+C 2867 1024 2842 883 2829 800 
+C 2816 717 2778 582 2701 397 
+C 2509 531 2368 621 2317 666 
+C 2253 710 2189 774 2112 845 
+C 2048 922 1946 1050 1843 1222 
+z
+M 3469 1645 
+L 3482 1882 
+C 3482 1920 3482 2016 3494 2176 
+L 4774 2176 
+L 4774 1645 
+L 3469 1645 
+z
+M 3494 2586 
+L 3507 2752 
+C 3507 2797 3507 2912 3507 3085 
+L 4774 3085 
+L 4774 2592 
+L 3494 2586 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-f8d" d="M 179 -192 
+C 339 -243 448 -288 499 -320 
+C 550 -358 608 -410 672 -480 
+L 806 -307 
+C 986 -83 1190 166 1421 435 
+L 1600 659 
+C 1389 704 1216 768 1075 845 
+L 986 678 
+C 954 608 870 499 742 333 
+C 614 179 480 45 339 -64 
+L 179 -192 
+z
+M 416 973 
+C 653 992 877 1005 1082 1005 
+L 1696 1005 
+L 1696 -154 
+C 1696 -250 1690 -314 1670 -352 
+C 1651 -390 1402 -371 909 -288 
+C 1082 -461 1178 -582 1203 -653 
+C 1229 -723 1248 -787 1248 -845 
+C 1254 -902 1267 -973 1274 -1043 
+C 1306 -1030 1389 -1005 1523 -973 
+C 1658 -941 1773 -902 1869 -870 
+C 1965 -838 2035 -806 2080 -774 
+C 2118 -742 2144 -710 2170 -672 
+C 2182 -634 2195 -589 2208 -538 
+C 2208 -486 2214 -422 2214 -352 
+L 2214 1005 
+L 2746 1005 
+C 2957 1005 3168 992 3392 973 
+L 3379 1146 
+C 3379 1158 3379 1184 3373 1216 
+L 3373 1318 
+C 3379 1357 3386 1408 3392 1485 
+C 3155 1466 2931 1459 2733 1459 
+L 2214 1459 
+L 2214 1984 
+L 2694 1984 
+C 2765 1984 2989 1971 3379 1946 
+L 3366 2131 
+C 3360 2150 3360 2170 3360 2202 
+L 3360 2304 
+C 3366 2336 3373 2387 3379 2458 
+C 3078 2438 2854 2426 2707 2426 
+L 2630 2426 
+C 2746 2701 2867 2982 3002 3270 
+C 2848 3302 2662 3360 2445 3437 
+L 2394 3232 
+C 2355 3066 2330 2957 2310 2906 
+C 2298 2848 2246 2688 2157 2426 
+L 1235 2426 
+C 1056 2426 806 2438 486 2458 
+C 499 2330 506 2253 506 2221 
+L 506 2125 
+C 499 2093 493 2035 486 1952 
+C 768 1971 1024 1984 1248 1984 
+L 1696 1984 
+L 1696 1459 
+L 1075 1459 
+C 864 1453 646 1466 422 1485 
+L 435 1318 
+C 442 1274 442 1242 442 1216 
+L 442 1133 
+C 435 1101 429 1043 416 973 
+z
+M 634 3437 
+C 947 3456 1190 3469 1363 3469 
+L 2637 3469 
+C 2797 3469 3027 3456 3315 3437 
+L 3296 3603 
+C 3290 3616 3290 3635 3290 3674 
+C 3290 3699 3290 3738 3296 3776 
+C 3302 3814 3309 3872 3315 3942 
+C 3085 3923 2854 3910 2624 3910 
+L 1984 3910 
+L 2144 4013 
+C 2170 4032 2278 4064 2477 4109 
+L 2029 4941 
+C 1907 4870 1811 4826 1734 4806 
+C 1670 4787 1581 4762 1485 4742 
+L 1581 4582 
+C 1664 4461 1715 4365 1741 4301 
+C 1766 4243 1792 4166 1824 4077 
+L 1869 3910 
+L 1363 3910 
+C 1133 3910 890 3923 634 3942 
+L 653 3795 
+L 653 3706 
+C 653 3667 653 3635 646 3597 
+C 646 3571 640 3514 634 3437 
+z
+M 992 3206 
+L 1120 3027 
+C 1146 2995 1178 2938 1210 2867 
+C 1242 2797 1267 2746 1274 2726 
+C 1280 2707 1299 2656 1325 2586 
+L 1376 2451 
+C 1536 2502 1702 2554 1869 2598 
+L 1504 3392 
+C 1382 3328 1286 3283 1222 3264 
+C 1158 3245 1082 3226 992 3206 
+z
+M 2285 582 
+L 2483 365 
+C 2630 198 2746 32 2829 -128 
+L 2899 -282 
+L 3098 -141 
+C 3117 -134 3187 -96 3309 -38 
+C 3206 -198 3117 -320 3040 -397 
+C 2957 -486 2886 -550 2829 -595 
+L 2579 -794 
+C 2822 -851 2982 -902 3053 -947 
+C 3123 -992 3206 -1050 3296 -1126 
+L 3450 -896 
+C 3661 -576 3808 -294 3885 -64 
+C 3968 179 4019 397 4051 589 
+C 4083 794 4102 992 4115 1190 
+C 4122 1395 4128 1581 4134 1747 
+C 4141 1914 4141 2080 4147 2253 
+L 4832 2253 
+L 4832 -173 
+C 4832 -346 4832 -486 4826 -576 
+C 4819 -678 4813 -819 4794 -1018 
+C 4947 -998 5050 -992 5101 -998 
+C 5152 -998 5254 -1005 5402 -1018 
+L 5370 -589 
+C 5363 -544 5363 -403 5363 -173 
+L 5363 2253 
+L 5606 2253 
+C 5786 2253 5990 2246 6221 2227 
+L 6195 2400 
+C 6189 2419 6189 2445 6189 2477 
+C 6195 2509 6195 2547 6202 2586 
+C 6202 2624 6208 2682 6221 2765 
+C 5990 2746 5786 2733 5606 2733 
+L 4147 2733 
+L 4147 3827 
+L 4954 3949 
+L 5722 4090 
+L 6208 4173 
+L 5997 4358 
+C 5946 4390 5837 4512 5670 4717 
+L 5472 4640 
+C 5146 4506 4819 4410 4499 4365 
+C 4186 4320 3962 4294 3834 4294 
+L 3578 4294 
+L 3616 3443 
+L 3616 3392 
+C 3610 3360 3610 3309 3616 3232 
+L 3616 2886 
+C 3610 2733 3610 2611 3616 2528 
+L 3616 2074 
+L 3616 1862 
+L 3597 1478 
+C 3590 1274 3578 1120 3571 1024 
+C 3565 928 3546 806 3520 666 
+C 3494 525 3469 410 3450 314 
+C 3424 218 3392 128 3347 38 
+L 2701 858 
+C 2618 774 2547 717 2490 691 
+C 2432 653 2368 621 2285 582 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-119c" d="M 307 1600 
+L 531 1491 
+C 538 1485 570 1466 614 1421 
+C 659 1376 717 1325 787 1267 
+C 1203 1613 1536 1946 1798 2266 
+L 1798 2061 
+C 1798 1952 1798 1869 1792 1805 
+C 1786 1754 1779 1658 1766 1536 
+C 1875 1555 1958 1562 2022 1562 
+C 2074 1555 2170 1549 2304 1536 
+L 2285 1792 
+C 2278 1862 2272 1933 2272 1997 
+L 2272 2022 
+L 2470 1894 
+C 2502 1869 2554 1830 2624 1773 
+C 2694 1715 2739 1670 2771 1638 
+L 2886 1491 
+L 3034 1651 
+C 3053 1677 3123 1734 3238 1824 
+L 2566 2362 
+L 2426 2202 
+C 2413 2182 2362 2144 2272 2080 
+L 2272 2432 
+L 2912 2432 
+C 3008 2432 3174 2419 3418 2400 
+L 3398 2579 
+C 3392 2650 3392 2733 3392 2822 
+L 3392 2963 
+L 3546 2925 
+C 3578 2918 3654 2880 3763 2797 
+L 3930 3091 
+C 3936 3110 3968 3162 4019 3251 
+C 4064 3341 4122 3443 4192 3565 
+L 5043 3565 
+L 4992 3341 
+C 4941 3123 4890 2963 4838 2867 
+C 4787 2765 4736 2669 4678 2586 
+L 4563 2739 
+C 4512 2797 4429 2950 4307 3206 
+L 4122 3072 
+C 4102 3059 4032 3034 3910 2989 
+L 4096 2694 
+C 4109 2669 4205 2541 4390 2310 
+C 4205 2195 4032 2112 3891 2061 
+C 3738 2003 3539 1952 3283 1894 
+C 3424 1786 3514 1709 3558 1651 
+C 3603 1594 3648 1530 3693 1459 
+C 4045 1606 4384 1786 4704 1997 
+C 4928 1824 5114 1702 5261 1626 
+C 5414 1555 5568 1478 5734 1395 
+C 5792 1549 5850 1651 5894 1715 
+C 5939 1766 6010 1837 6093 1920 
+C 5824 1971 5626 2022 5498 2067 
+C 5370 2112 5210 2195 5024 2304 
+C 5165 2554 5254 2733 5286 2835 
+C 5325 2938 5395 3181 5504 3565 
+L 5542 3565 
+C 5677 3565 5843 3552 6035 3526 
+L 6010 3699 
+C 6003 3718 6003 3744 6003 3776 
+C 6010 3808 6010 3846 6016 3878 
+C 6016 3917 6022 3974 6035 4051 
+C 5722 4026 5485 4013 5338 4013 
+L 4390 4013 
+L 4461 4179 
+L 4570 4454 
+L 4678 4698 
+C 4506 4730 4326 4781 4154 4845 
+L 4051 4461 
+C 4006 4307 3942 4122 3853 3904 
+C 3770 3693 3648 3475 3494 3258 
+L 3392 3104 
+L 3392 3162 
+C 3392 3194 3392 3251 3398 3315 
+C 3405 3392 3411 3475 3418 3584 
+C 3174 3565 3008 3552 2912 3552 
+L 2272 3552 
+L 2272 3853 
+L 2771 3853 
+C 2893 3853 3130 3840 3494 3814 
+L 3482 3974 
+C 3475 3994 3475 4019 3475 4058 
+C 3475 4090 3475 4128 3482 4160 
+C 3482 4192 3488 4250 3494 4326 
+C 3194 4301 2950 4288 2771 4288 
+L 2272 4288 
+L 2272 4403 
+C 2272 4474 2272 4531 2278 4595 
+C 2285 4653 2291 4730 2304 4826 
+C 2182 4813 2093 4806 2035 4806 
+C 1978 4806 1888 4813 1766 4826 
+L 1786 4627 
+C 1792 4570 1798 4493 1798 4403 
+L 1798 4288 
+L 1382 4288 
+C 1171 4288 890 4301 550 4326 
+L 570 4154 
+C 576 4109 576 4083 576 4058 
+C 570 4045 570 4013 563 3981 
+C 563 3942 557 3885 550 3814 
+C 1005 3840 1274 3853 1344 3853 
+L 1798 3853 
+L 1798 3552 
+L 1197 3552 
+C 1062 3552 890 3565 678 3584 
+L 698 3341 
+C 704 3283 710 3219 710 3162 
+L 710 2829 
+C 710 2765 704 2701 704 2637 
+C 698 2573 685 2496 678 2400 
+C 909 2419 1082 2432 1197 2432 
+L 1421 2432 
+L 1306 2278 
+C 1254 2208 1139 2106 966 1978 
+C 794 1850 570 1722 307 1600 
+z
+M 1165 2803 
+L 1165 3168 
+L 1798 3168 
+L 1798 2803 
+L 1165 2803 
+z
+M 2272 2803 
+L 2278 3168 
+L 2912 3168 
+L 2912 2803 
+L 2272 2803 
+z
+M 499 -826 
+C 1069 -800 1382 -787 1440 -787 
+L 4928 -787 
+C 5043 -787 5357 -800 5875 -826 
+L 5862 -666 
+L 5862 -576 
+C 5856 -544 5856 -506 5862 -474 
+C 5869 -435 5869 -378 5875 -294 
+C 5446 -320 5126 -333 4928 -333 
+L 3533 -333 
+L 3533 83 
+L 4589 83 
+C 4774 83 4986 70 5210 51 
+C 5190 173 5184 250 5184 282 
+C 5184 307 5184 339 5190 378 
+L 5210 550 
+C 4979 531 4774 518 4589 518 
+L 3533 518 
+L 3533 947 
+L 4358 947 
+C 4531 954 4845 941 5299 915 
+C 5280 1024 5274 1101 5274 1139 
+C 5280 1171 5280 1210 5286 1248 
+C 5286 1286 5293 1344 5306 1414 
+C 4794 1389 4480 1376 4358 1376 
+L 2042 1376 
+C 1856 1376 1549 1389 1133 1421 
+L 1146 1248 
+C 1152 1190 1152 1158 1152 1139 
+L 1152 1069 
+C 1146 1037 1139 986 1133 915 
+C 1542 934 1843 947 2042 947 
+L 3027 947 
+L 3027 -333 
+L 2042 -333 
+L 2042 109 
+C 2042 179 2042 256 2048 346 
+C 2048 422 2054 531 2067 666 
+C 1926 653 1843 646 1811 646 
+C 1779 646 1690 653 1536 666 
+L 1555 384 
+C 1562 288 1562 198 1562 109 
+L 1562 -333 
+L 1440 -333 
+C 1306 -333 992 -320 499 -294 
+L 518 -474 
+L 518 -563 
+C 518 -608 518 -646 512 -678 
+C 512 -704 506 -755 499 -826 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-6f1" d="M 2822 -1133 
+C 3027 -1114 3149 -1107 3194 -1107 
+C 3232 -1107 3341 -1114 3526 -1133 
+L 3494 -621 
+C 3475 -294 3469 -109 3469 -70 
+L 3475 2022 
+C 3475 2118 3482 2246 3488 2394 
+C 3501 2541 3514 2714 3526 2899 
+C 3341 2874 3219 2861 3168 2861 
+C 3110 2861 2995 2874 2822 2899 
+L 2848 2464 
+C 2861 2227 2867 2080 2874 2022 
+L 2874 -64 
+C 2874 -218 2867 -371 2861 -525 
+C 2854 -685 2842 -883 2822 -1133 
+z
+M 166 2291 
+C 390 2163 525 2061 582 1990 
+C 640 1920 691 1837 749 1747 
+L 851 1824 
+C 947 1894 1107 2029 1350 2227 
+C 1581 2426 1843 2675 2125 2976 
+C 2406 3277 2758 3699 3187 4256 
+L 3315 3994 
+C 3360 3898 3430 3776 3526 3635 
+C 3616 3501 3731 3347 3872 3187 
+C 4006 3021 4173 2854 4358 2682 
+C 4550 2509 4813 2323 5139 2125 
+L 5549 1882 
+L 5670 1805 
+L 5747 2010 
+C 5766 2061 5818 2138 5894 2240 
+C 5984 2349 6093 2458 6234 2566 
+L 6074 2586 
+C 5613 2643 5158 2822 4717 3136 
+C 4269 3443 3981 3731 3846 4006 
+C 3706 4282 3616 4480 3565 4589 
+L 3686 4717 
+L 3315 4851 
+C 3270 4864 3155 4922 2963 5030 
+L 2854 4813 
+C 2810 4730 2733 4602 2618 4442 
+C 2509 4275 2413 4147 2336 4045 
+C 2266 3955 2138 3808 1965 3622 
+C 1792 3430 1619 3258 1453 3098 
+C 1280 2931 1082 2778 851 2637 
+C 614 2483 442 2394 326 2349 
+L 166 2291 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-37" d="M 90 4442 
+L 1837 0 
+L 2426 0 
+L 4173 4442 
+L 3674 4442 
+L 2682 1888 
+C 2323 960 2208 608 2182 448 
+C 2112 749 1990 1043 1664 1920 
+L 685 4442 
+L 90 4442 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-2d" d="M 602 0 
+L 3194 0 
+L 3194 422 
+L 2426 416 
+L 1178 416 
+L 1178 4442 
+L 602 4442 
+L 602 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-2e" d="M 640 0 
+L 1139 0 
+L 1139 3994 
+C 1197 3712 1350 3309 1600 2630 
+L 2560 141 
+L 3021 141 
+L 4006 2707 
+L 4390 3757 
+L 4454 3994 
+L 4461 3789 
+L 4461 0 
+L 4960 0 
+L 4960 4442 
+L 4224 4442 
+L 3238 1869 
+C 2925 1050 2822 730 2803 589 
+L 2797 589 
+C 2771 736 2618 1165 2355 1875 
+L 1370 4442 
+L 640 4442 
+L 640 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-6f7"/>
+     <use xlink:href="#FandolHei-Regular-f8d" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-119c" transform="translate(200 0)"/>
+     <use xlink:href="#FandolHei-Regular-6f1" transform="translate(300 0)"/>
+     <use xlink:href="#FandolHei-Regular-1" transform="translate(400 0)"/>
+     <use xlink:href="#FandolHei-Regular-37" transform="translate(433.296875 0)"/>
+     <use xlink:href="#FandolHei-Regular-2d" transform="translate(500 0)"/>
+     <use xlink:href="#FandolHei-Regular-2e" transform="translate(554.203125 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 385.808146 29.34167 
+L 503.719373 29.34167 
+L 503.719373 41.827968 
+L 385.808146 41.827968 
+z
+" clip-path="url(#pe15ed81a96)" style="fill: #c1ceca"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 385.808146 51.63863 
+L 488.520217 51.63863 
+L 488.520217 64.124928 
+L 385.808146 64.124928 
+z
+" clip-path="url(#pe15ed81a96)" style="fill: #abbbb4"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 385.808146 73.93559 
+L 481.216002 73.93559 
+L 481.216002 86.421888 
+L 385.808146 86.421888 
+z
+" clip-path="url(#pe15ed81a96)" style="fill: #8fa69b"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 385.808146 96.23255 
+L 442.484748 96.23255 
+L 442.484748 108.718848 
+L 385.808146 108.718848 
+z
+" clip-path="url(#pe15ed81a96)" style="fill: #749488"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 385.808146 118.52951 
+L 435.383896 118.52951 
+L 435.383896 131.015808 
+L 385.808146 131.015808 
+z
+" clip-path="url(#pe15ed81a96)" style="fill: #116958"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 385.808146 135.4752 
+L 385.808146 23.9904 
+" clip-path="url(#pe15ed81a96)" style="fill: none; stroke: #bac9c5; stroke-width: 0.75; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <!-- 44.2 -->
+    <g style="fill: #173931" transform="translate(507.451497 39.384819) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-15"/>
+     <use xlink:href="#FandolHei-Regular-15" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-13" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- 38.5 -->
+    <g style="fill: #173931" transform="translate(492.252341 61.681779) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-14"/>
+     <use xlink:href="#FandolHei-Regular-19" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-16" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- 35.8 -->
+    <g style="fill: #173931" transform="translate(484.948126 83.978739) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-14"/>
+     <use xlink:href="#FandolHei-Regular-16" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-19" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- 21.3 -->
+    <g style="fill: #173931" transform="translate(446.216872 106.275699) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-13"/>
+     <use xlink:href="#FandolHei-Regular-12" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-14" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- 18.6 -->
+    <g style="fill: #173931" transform="translate(439.11602 128.572659) scale(0.1 -0.1)">
+     <use xlink:href="#FandolHei-Regular-12"/>
+     <use xlink:href="#FandolHei-Regular-19" transform="translate(50 0)"/>
+     <use xlink:href="#FandolHei-Regular-f" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-17" transform="translate(127.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- 更新整个动作专家 -->
+    <g style="fill: #233d39" transform="translate(385.808146 16.9904) scale(0.12 -0.12)">
+     <defs>
+      <path id="FandolHei-Regular-5ee" d="M 397 2323 
+C 666 2342 922 2355 1165 2355 
+L 1485 2355 
+C 1229 1427 1024 890 883 736 
+C 730 582 576 467 410 390 
+C 525 192 589 64 614 0 
+C 640 -70 666 -147 691 -243 
+L 1050 -115 
+C 1331 -13 1792 122 2419 288 
+L 2701 365 
+L 2752 205 
+C 2765 173 2778 102 2803 -13 
+L 3008 96 
+C 3046 115 3162 154 3354 218 
+L 3174 0 
+C 3136 -45 3034 -122 2893 -243 
+C 2752 -365 2586 -454 2406 -525 
+L 2086 -653 
+C 2304 -800 2445 -896 2496 -947 
+C 2547 -998 2611 -1062 2688 -1139 
+L 2931 -966 
+C 3584 -512 3968 -77 4109 346 
+C 4237 768 4326 1101 4378 1338 
+C 4416 1574 4454 1818 4480 2061 
+L 4531 2650 
+C 4531 2701 4544 2771 4557 2867 
+L 5402 2867 
+L 5222 397 
+C 5210 365 5210 301 5197 205 
+C 5197 115 5184 51 5171 6 
+C 5171 -38 5146 -83 5107 -128 
+C 5069 -173 4979 -198 4851 -205 
+C 4736 -205 4531 -186 4250 -141 
+C 4378 -314 4442 -442 4480 -512 
+C 4506 -582 4544 -717 4582 -902 
+C 4877 -858 5094 -819 5210 -781 
+C 5338 -736 5427 -691 5491 -640 
+C 5568 -595 5619 -538 5645 -467 
+C 5683 -397 5709 -320 5722 -230 
+C 5734 -141 5747 -19 5760 128 
+L 6003 3418 
+C 5722 3398 5504 3386 5338 3386 
+L 4582 3386 
+L 4595 3725 
+C 4595 3744 4608 3930 4621 4275 
+L 4659 4762 
+C 4416 4774 4186 4800 3994 4838 
+L 4019 4147 
+L 4019 4032 
+L 4019 3834 
+C 4019 3731 4006 3584 4006 3386 
+L 3571 3386 
+C 3418 3386 3238 3398 2995 3418 
+L 3021 3238 
+L 3021 3149 
+C 3021 3104 3021 3072 3008 3034 
+C 3008 3008 3008 2957 2995 2886 
+C 2752 2867 2522 2861 2342 2861 
+L 1152 2861 
+C 934 2861 691 2867 397 2886 
+L 410 2707 
+L 410 2598 
+C 422 2566 422 2534 410 2496 
+C 410 2464 410 2406 397 2323 
+z
+M 1357 512 
+L 1754 1408 
+C 1805 1510 1920 1824 2112 2355 
+L 2342 2355 
+C 2560 2355 2778 2342 2995 2323 
+L 2982 2502 
+C 2970 2541 2970 2573 2970 2598 
+L 2970 2688 
+C 2982 2714 2982 2765 2995 2835 
+C 3213 2854 3405 2867 3597 2867 
+L 3968 2867 
+L 3955 2573 
+C 3942 2464 3930 2291 3904 2054 
+C 3878 1818 3840 1562 3802 1286 
+C 3750 1011 3686 800 3610 640 
+C 3520 474 3443 339 3366 230 
+L 2701 1670 
+C 2547 1574 2458 1510 2406 1498 
+C 2368 1472 2291 1453 2214 1427 
+L 2330 1222 
+C 2394 1114 2458 979 2534 819 
+L 1357 512 
+z
+M 704 3667 
+C 1011 3686 1267 3699 1472 3699 
+L 2291 3699 
+C 2509 3699 2752 3686 3021 3667 
+L 2995 3866 
+L 2995 3942 
+C 2995 3994 2995 4032 2995 4070 
+C 3008 4109 3008 4166 3021 4250 
+C 2739 4230 2509 4218 2291 4218 
+L 1472 4218 
+C 1254 4218 998 4230 704 4250 
+L 717 4070 
+C 730 4026 730 3987 717 3955 
+L 717 3853 
+C 717 3814 704 3750 704 3667 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-1254" d="M 269 2099 
+C 397 1990 480 1914 525 1856 
+C 570 1798 621 1728 678 1638 
+L 755 1754 
+C 787 1798 858 1914 973 2099 
+C 1082 2285 1178 2445 1248 2566 
+L 1242 339 
+C 1242 115 1242 -70 1235 -218 
+C 1229 -365 1222 -563 1203 -800 
+C 1344 -781 1440 -774 1498 -781 
+C 1555 -781 1664 -787 1830 -794 
+L 1798 -230 
+C 1786 -58 1779 134 1779 346 
+L 1779 3565 
+L 1920 3840 
+L 2157 4320 
+L 2310 4614 
+C 2112 4698 1907 4787 1690 4896 
+L 1638 4691 
+C 1619 4627 1581 4525 1536 4378 
+C 1485 4237 1408 4045 1306 3795 
+C 1203 3546 1062 3270 883 2970 
+C 710 2662 550 2426 403 2253 
+L 269 2099 
+z
+M 2144 2432 
+C 2381 2342 2522 2278 2560 2253 
+C 2598 2214 2630 2189 2662 2157 
+L 2752 2291 
+C 2797 2362 2880 2522 3021 2758 
+C 3149 2995 3264 3194 3360 3354 
+L 3507 3354 
+L 3507 339 
+C 3507 134 3501 -70 3494 -282 
+C 3482 -486 3469 -710 3462 -954 
+C 3629 -941 3725 -934 3757 -934 
+C 3789 -928 3898 -934 4090 -954 
+L 4070 -474 
+C 4064 -397 4064 -256 4064 -45 
+L 4064 339 
+L 5050 339 
+C 5357 339 5670 326 5990 301 
+L 5971 467 
+C 5965 499 5958 531 5965 563 
+C 5965 595 5965 627 5971 666 
+C 5978 710 5984 774 5990 864 
+C 5626 832 5312 819 5050 819 
+L 4064 819 
+L 4064 1920 
+L 5037 1926 
+C 5171 1926 5440 1914 5843 1882 
+L 5830 2067 
+C 5824 2080 5824 2112 5824 2150 
+L 5824 2266 
+C 5824 2291 5830 2349 5837 2432 
+C 5542 2400 5274 2387 5037 2394 
+L 4064 2394 
+L 4064 3354 
+L 5382 3354 
+C 5530 3360 5779 3347 6131 3322 
+L 6112 3501 
+C 6106 3533 6106 3571 6106 3603 
+L 6106 3712 
+C 6112 3750 6118 3814 6131 3898 
+C 5805 3872 5555 3859 5382 3859 
+L 3597 3859 
+C 3757 4147 3917 4429 4070 4691 
+C 3859 4762 3654 4845 3469 4934 
+L 3398 4730 
+C 3360 4608 3290 4416 3187 4166 
+C 3085 3917 2976 3686 2861 3469 
+C 2746 3264 2637 3078 2541 2931 
+C 2445 2778 2362 2662 2291 2586 
+L 2144 2432 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-1205" d="M 320 2118 
+C 890 2150 1267 2163 1466 2163 
+L 2061 2163 
+C 1952 1843 1862 1658 1798 1600 
+C 1728 1542 1664 1498 1606 1466 
+C 1690 1293 1734 1178 1760 1101 
+C 1773 1037 1792 966 1805 909 
+C 2042 966 2285 998 2541 1024 
+C 2784 1037 3110 1056 3507 1069 
+L 4307 1101 
+C 3878 749 3494 435 3155 147 
+L 1818 678 
+C 1696 467 1581 288 1472 134 
+L 1722 77 
+C 2022 6 2323 -90 2618 -211 
+C 2918 -333 3258 -493 3642 -698 
+C 4026 -902 4301 -1062 4461 -1178 
+C 4621 -954 4717 -826 4755 -787 
+C 4781 -749 4832 -698 4896 -627 
+L 3635 -70 
+C 3757 26 3968 186 4256 403 
+C 4544 621 4717 749 4768 794 
+C 4826 832 4870 858 4915 870 
+C 4960 883 5101 928 5350 998 
+L 5331 1222 
+C 5325 1254 5325 1293 5318 1331 
+C 5318 1363 5318 1408 5325 1459 
+C 5331 1510 5338 1581 5350 1670 
+C 5152 1638 4928 1613 4678 1594 
+L 4307 1581 
+L 2406 1510 
+L 2624 2163 
+L 4781 2163 
+C 5005 2163 5434 2150 6080 2118 
+L 6061 2317 
+C 6054 2336 6054 2368 6061 2406 
+L 6061 2534 
+C 6067 2579 6074 2650 6080 2733 
+C 5466 2701 5037 2688 4787 2688 
+L 2771 2688 
+L 3008 3450 
+L 4570 3450 
+C 4781 3450 5114 3437 5568 3411 
+L 5549 3603 
+C 5542 3629 5542 3661 5549 3699 
+L 5549 3814 
+C 5555 3859 5562 3917 5568 4000 
+C 4998 3974 4666 3962 4576 3962 
+L 3149 3962 
+C 3206 4205 3258 4371 3296 4461 
+L 3430 4826 
+C 3232 4858 3014 4909 2784 4992 
+L 2707 4563 
+C 2701 4512 2682 4429 2650 4314 
+C 2618 4192 2592 4077 2566 3962 
+L 1888 3962 
+C 1626 3962 1299 3974 922 4000 
+L 941 3814 
+C 947 3795 947 3763 941 3725 
+L 941 3597 
+C 934 3552 928 3494 922 3411 
+C 1376 3437 1696 3450 1894 3450 
+L 2419 3450 
+L 2195 2688 
+L 1466 2688 
+C 1235 2688 851 2701 320 2733 
+L 339 2528 
+C 346 2470 339 2413 339 2342 
+C 326 2278 326 2202 320 2118 
+z
+" transform="scale(0.015625)"/>
+      <path id="FandolHei-Regular-845" d="M 230 -275 
+C 371 -371 461 -461 525 -544 
+C 576 -627 627 -717 678 -826 
+L 832 -749 
+C 858 -736 960 -691 1139 -608 
+C 1306 -525 1562 -397 1882 -218 
+C 2202 -45 2458 115 2637 243 
+C 2816 384 3072 582 3392 845 
+L 3418 723 
+C 3418 653 3430 576 3430 480 
+L 3430 397 
+L 3430 269 
+C 3430 230 3418 141 3392 -13 
+C 3366 -160 3315 -269 3213 -352 
+C 3123 -435 2982 -474 2765 -467 
+C 2637 -467 2458 -442 2240 -397 
+C 2355 -550 2419 -666 2445 -749 
+C 2470 -832 2483 -896 2496 -947 
+C 2496 -998 2496 -1062 2509 -1133 
+C 2880 -1075 3136 -1011 3277 -947 
+C 3430 -877 3558 -794 3661 -691 
+C 3776 -582 3853 -435 3891 -243 
+C 3917 -51 3942 109 3930 230 
+C 3930 358 3930 486 3917 614 
+C 3904 742 3891 845 3878 922 
+C 3866 1005 3853 1082 3827 1165 
+L 4160 1363 
+L 4211 1158 
+C 4237 1056 4288 896 4378 666 
+C 4467 448 4582 243 4749 70 
+C 4902 -102 5133 -314 5440 -557 
+L 5555 -659 
+C 5683 -448 5798 -307 5888 -230 
+C 5990 -166 6080 -96 6182 -38 
+L 6067 -6 
+C 5862 51 5658 147 5440 288 
+C 5222 429 5069 563 4979 704 
+C 4890 832 4826 960 4774 1088 
+C 4723 1203 4659 1382 4608 1606 
+C 4762 1715 4928 1824 5120 1939 
+L 5402 2112 
+L 5133 2336 
+C 5094 2355 5030 2432 4902 2566 
+L 4723 2394 
+C 4480 2131 4198 1901 3866 1702 
+L 3661 1574 
+C 3533 1760 3430 1901 3341 1997 
+C 3264 2099 3123 2234 2931 2400 
+L 3571 2867 
+L 4262 2867 
+C 4480 2867 4762 2854 5107 2829 
+L 5094 3002 
+C 5082 3034 5082 3059 5082 3091 
+C 5082 3123 5082 3155 5094 3194 
+C 5094 3232 5107 3290 5107 3373 
+C 4774 3347 4493 3334 4262 3334 
+L 2150 3334 
+C 1997 3334 1728 3347 1344 3373 
+L 1370 3200 
+C 1370 3162 1370 3130 1370 3104 
+C 1370 3078 1370 3046 1357 3008 
+C 1357 2963 1357 2906 1344 2829 
+C 1690 2854 1958 2867 2150 2867 
+L 2829 2867 
+C 2598 2707 2394 2573 2227 2470 
+C 2048 2362 1792 2240 1421 2099 
+C 1062 1965 717 1875 384 1843 
+L 218 1830 
+C 333 1747 410 1670 461 1600 
+C 512 1530 589 1434 666 1299 
+L 794 1344 
+C 1242 1504 1574 1638 1805 1741 
+C 2035 1856 2291 1984 2547 2131 
+C 2624 2074 2701 2010 2752 1952 
+C 2573 1786 2406 1658 2266 1562 
+C 2112 1466 1920 1357 1664 1222 
+C 1421 1088 1165 992 896 922 
+C 640 858 461 819 397 813 
+L 230 800 
+C 410 640 525 531 563 474 
+C 602 410 640 339 678 269 
+L 768 307 
+C 794 314 896 358 1088 435 
+C 1280 518 1446 589 1600 666 
+C 1754 730 1958 845 2214 998 
+C 2470 1152 2752 1363 3046 1632 
+C 3110 1536 3174 1434 3238 1338 
+C 2970 1062 2650 806 2278 563 
+C 1907 333 1574 154 1293 38 
+C 1011 -83 717 -173 422 -230 
+L 230 -275 
+z
+M 499 3117 
+C 691 3136 806 3142 845 3142 
+C 883 3142 986 3136 1152 3117 
+L 1139 3315 
+C 1126 3366 1126 3411 1126 3456 
+L 1126 3738 
+L 5338 3738 
+L 5338 3482 
+C 5338 3437 5325 3392 5325 3341 
+L 5299 3162 
+C 5453 3174 5555 3181 5632 3181 
+C 5709 3181 5824 3174 5965 3162 
+L 5952 3315 
+C 5939 3347 5939 3405 5939 3482 
+L 5939 3930 
+C 5939 3987 5939 4038 5939 4096 
+C 5952 4147 5952 4211 5965 4294 
+C 5658 4275 5414 4262 5248 4262 
+L 3661 4262 
+L 3456 4922 
+C 3251 4864 3046 4826 2829 4800 
+L 2918 4646 
+C 2970 4550 3034 4422 3098 4262 
+L 1101 4262 
+C 973 4262 781 4275 499 4294 
+L 525 4077 
+C 538 4045 538 3987 538 3917 
+L 538 3456 
+C 538 3405 538 3360 525 3315 
+C 525 3270 512 3206 499 3117 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FandolHei-Regular-6f7"/>
+     <use xlink:href="#FandolHei-Regular-f8d" transform="translate(100 0)"/>
+     <use xlink:href="#FandolHei-Regular-119c" transform="translate(200 0)"/>
+     <use xlink:href="#FandolHei-Regular-6f1" transform="translate(300 0)"/>
+     <use xlink:href="#FandolHei-Regular-5ee" transform="translate(400 0)"/>
+     <use xlink:href="#FandolHei-Regular-1254" transform="translate(500 0)"/>
+     <use xlink:href="#FandolHei-Regular-1205" transform="translate(600 0)"/>
+     <use xlink:href="#FandolHei-Regular-845" transform="translate(700 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1e29e3e65b">
+   <rect x="114.696" y="23.9904" width="239.922254" height="111.4848"/>
+  </clipPath>
+  <clipPath id="pe15ed81a96">
+   <rect x="385.808146" y="23.9904" width="239.922254" height="111.4848"/>
+  </clipPath>
+ </defs>
+</svg>
+
+<table class="numbers"><thead><tr><th>驾驶和训练分工</th><th>VLM（秒）</th><th>动作专家（秒）</th></tr></thead><tbody><tr><th>每卡开 1 辆，4 张训练</th><td>75.3</td><td>44.2</td></tr><tr><th>每卡开 1 辆，8 张训练</th><td>63.6</td><td>38.5</td></tr><tr><th>每卡开 1 辆，16 张训练</th><td>58.4</td><td>35.8</td></tr><tr><th>每卡开 2 辆，8 张训练</th><td>40.6</td><td>21.3</td></tr><tr><th>每卡开 2 辆，16 张训练</th><td>34.4</td><td>18.6</td></tr></tbody></table></figure>
+<p class="note">图中单位为秒，越短越快。五组都用全部 16 张卡采样，使用相同的两个场景和种子，每轮 32 趟、96 次有效决策。比较的是服务热身后第二轮从开车、评分到发布新权重的总时间。</p></section>
+<section id="runs"><h2>从团队安装入口独立跑了几轮？</h2>
+<p class="outcome">隐藏个人工作区和 Tang 目录，将团队数据及权重挂载为只读。三种训练均已取得连续三轮的回执，后续各轮的驾驶进程均加载了上一轮的新权重。</p>
+<table class="runs"><thead><tr><th>模型</th><th>训练哪部分</th><th>默认分工</th><th>通过轮数</th><th>三轮总回合</th><th>有效决策</th></tr></thead><tbody><tr><th>2 Edge</th><td>整个 VLM</td><td>32 路驾驶，16 卡更新</td><td>3 / 3</td><td>96 趟</td><td>288 次</td></tr><tr><th>2 Edge</th><td>整个动作专家</td><td>32 路驾驶，16 卡更新</td><td>3 / 3</td><td>96 趟</td><td>288 次</td></tr><tr><th>1.5-10B</th><td>整个 VLM</td><td>12 路驾驶，另 4 卡更新</td><td>3 / 3</td><td>48 趟</td><td>144 次</td></tr></tbody></table>
+<p class="note">同一团队安装版本的三套默认分工均已在个人工作区和 Tang 目录隐藏、团队挂载只读的环境内完成三轮。最新正式热轮分别为 Edge VLM 37.1 / 35.1 秒、Edge 动作专家 18.7 / 18.1 秒、1.5 VLM 261.4 / 146.4 秒。<a href="report.html">完整报告、每轮计时与可复核证据</a>。</p></section>
+<section id="long"><h2>1.5 长时间只输出文字的问题已修复</h2>
+<p>模型有时会一直写文字，迟迟不给车下发轨迹。现在文字达到上限就切到轨迹段，训练只计算模型自己选出的文字和动作。长输出改为按生成顺序分块复算。同一条长回放的最大对数概率误差从 <b>0.434 降到 0.236</b>，通过原来的 0.40 上限。触发问题的那批 48 个决策也已在 4 张卡上通过校验，完成权重更新。</p>
+<table class="cost"><caption>修复后，1.5 三轮各花了多久</caption><thead><tr><th>同为 4 张训练卡</th><th>第一轮</th><th>第二轮</th><th>第三轮</th></tr></thead><tbody><tr><th>本轮需分块复算的决策</th><td>0 / 48</td><td>3 / 48</td><td>3 / 48</td></tr><tr><th>训练用时</th><td>33.2 秒</td><td>184.1 秒</td><td>72.3 秒</td></tr><tr><th>整轮用时</th><td>211.2 秒</td><td>261.4 秒</td><td>146.4 秒</td></tr></tbody></table>
+<p class="note">训练时间已包含在整轮时间内，第一轮还包含场景首次加载。各轮回放内容不同，单独量出复算多花的时间需要同批对照。</p></section>
+<details><summary>复核数据与原始记录</summary><p>同一条长回放有 639 个随机采样的 token（模型逐步选出的符号）。单条回放在视觉编码器和语言主干上都产生了非零梯度。上述短程测试验证训练流程和速度，驾驶能力需要独立评测。</p><p>Edge VLM 配比对照　<a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share4/result.json">1 辆／4 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share8/result.json">1 辆／8 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tune1vlm-edge-vlm-share16/result.json">1 辆／16 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tunecheckvlm-edge-vlm-share8/result.json">2 辆／8 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tune2vlm-edge-vlm-share16/result.json">2 辆／16 卡</a></p><p>Edge 动作专家配比对照　<a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share4/result.json">1 辆／4 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share8/result.json">1 辆／8 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tune1expert-edge-expert-share16/result.json">1 辆／16 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tunecheckexpert-edge-expert-share8/result.json">2 辆／8 卡</a> · <a href="../../../1208-alpagym-node16/evidence/tune2expert-edge-expert-share16/result.json">2 辆／16 卡</a></p><p>独立验收　<a href="../../../1208-alpagym-node16/evidence/suite-logs/finalrelease-controller.log">两种 Edge 首次三轮回执</a> · <a href="../../../1208-alpagym-node16/evidence/installed-1.5-vlm/result.json">修复后 1.5 逐轮记录</a> · <a href="../../../1208-alpagym-node16/evidence/suite-logs/finalrelease-controller.log">当前版本验收进度</a></p><p>1.5 修复　<a href="../../../1208-alpagym-node16/evidence/one-five-format-diagnosis.json">长文本原因</a> · <a href="../../../1208-alpagym-node16/evidence/chunked-replay-diagnosis.json">同一回放误差对照</a> · <a href="../../../1208-alpagym-node16/evidence/chunked-update.json">原批次 4 卡更新</a> · <a href="../../../1208-alpagym-node16/evidence/long-replay-gradient.json">视觉和语言两部分的梯度</a></p></details></article></div></body></html>

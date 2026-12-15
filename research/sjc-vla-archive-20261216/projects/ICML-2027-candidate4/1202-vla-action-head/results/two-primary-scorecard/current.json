@@ -1,0 +1,523 @@
+{
+  "as_of_utc": "2026-12-04T08:28:42.431897+00:00",
+  "minimum_strict_primary_metrics": 2,
+  "thresholds": {
+    "v1": 93.0,
+    "v2": 90.7,
+    "navhard": 45.0
+  },
+  "conditional_thresholds": {
+    "v1": 92.3,
+    "v2": 90.1,
+    "navhard": 45.0
+  },
+  "status": "two_or_more_strict",
+  "models": {
+    "ReCogDrive rank-levels s2": {
+      "identity": "original registered representative",
+      "role": "primary",
+      "scores": {
+        "navhard": 28.112672373706353,
+        "v1": 88.08650265341751,
+        "v2": 88.23045862875777,
+        "navsafe": 54.19393214285714,
+        "hugsim": 0.0958423769498459
+      },
+      "navsafe_comparators": {
+        "il-base": 47.682585714285715,
+        "primary": 54.19393214285714,
+        "control": 54.24018928571429
+      },
+      "navsafe_pass": false,
+      "hugsim_pass": false,
+      "ordinary_alpasim": 0.3463552881098407,
+      "sources": [
+        "results/first-objective-confirmation/complete.json",
+        "runtime/navsafe_senior_ppu/runs/formal-s0-v1/complete.json",
+        "results/hugsim-controller-sensitivity/complete.json",
+        "results/alpasim-frozen-paired/complete.json"
+      ],
+      "strict_primary": [],
+      "conditional_thresholds_only": []
+    },
+    "Qwen front + DrivoR v1/rank": {
+      "identity": "v1-rank-s1",
+      "role": "registered strong control",
+      "scores": {
+        "navhard": 25.362375353027378,
+        "v1": 90.70559397819366,
+        "v2": 88.37313784354502
+      },
+      "sources": [
+        "runtime/extra_teacher_final_v1/report/complete.json"
+      ],
+      "strict_primary": [],
+      "conditional_thresholds_only": []
+    },
+    "Edge release DrivoR s270991": {
+      "identity": "162a88b41254b0d88caa72fe460252b9f6cc371f3c4dd77ff5d9ceec61bd0647",
+      "role": "registered full-A comparator",
+      "scores": {
+        "v1": 89.96050144473882,
+        "v2": 88.68299717232581,
+        "navhard": 29.0781120940299
+      },
+      "sources": {
+        "v1": {
+          "points": 89.96050144473882,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-full-controls/benchmark-v1/TEST/release/edge-full-release-test-v1/complete.json",
+          "native_receipt_sha256": "d6854a9ddfa64d7fc96dfd4d80376cfcf60029e4e0ec59530ddf3ad6221b9d54",
+          "predictions_sha256": "7c6c2a1c7a11207b904c596d5db361aa5a264d94011e6aa92392b2d1a35fe085",
+          "name": "drivor-v1-270991",
+          "full_groups": null
+        },
+        "v2": {
+          "points": 88.68299717232581,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-full-controls/benchmark-v1/TEST/release/edge-full-release-test-v2/complete.json",
+          "native_receipt_sha256": "8729cac64b15212edb4c36d31358d5e14a555490ae8eb3c1e03ccd4427db4e55",
+          "predictions_sha256": "7c6c2a1c7a11207b904c596d5db361aa5a264d94011e6aa92392b2d1a35fe085",
+          "name": "drivor-v1-270991",
+          "full_groups": null
+        },
+        "navhard": {
+          "points": 29.0781120940299,
+          "scene_count": 5912,
+          "native_receipt": "runtime/edge-full-controls/benchmark-v1/NAVHARD/release/edge-full-release-navhard-navhard/complete.json",
+          "native_receipt_sha256": "0bb7d4f2600bd0ccb8116491896a6bbdbc4a64b31b82352294f52e6cc4b3fc09",
+          "predictions_sha256": "959c02b9a1e48ea2391b0202ef13c7e91a5323422883275f607b3d1db1f51675",
+          "name": "drivor-v1-270991",
+          "full_groups": 225
+        }
+      },
+      "joint_bootstrap": {
+        "recordings": 44,
+        "draws": 10000,
+        "by_recording_ci95": {
+          "v1": [
+            88.38725343132788,
+            91.61450333415848
+          ],
+          "v2": [
+            86.84386386062366,
+            90.62432543013449
+          ]
+        },
+        "joint_fraction_strict": 0.0,
+        "joint_fraction_conditional_relaxed": 0.0025,
+        "scope": "paired source-recording resampling conditional on the primary fixed checkpoint and official finite scene scoring"
+      },
+      "strict_primary": [],
+      "conditional_thresholds_only": []
+    },
+    "Edge sft-g2 DrivoR s270991": {
+      "identity": "3c45a4d873017d252a2c1ebfad6ded3e35df36df9b1781802953829b408e4e14",
+      "role": "B-selected primary",
+      "scores": {
+        "v1": 93.02977817676191,
+        "v2": 91.27786174281394,
+        "navhard": 33.08301514929532,
+        "hugsim": 0.3604161282622138
+      },
+      "sources": {
+        "v1": {
+          "points": 93.02977817676191,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-full-controls/benchmark-v1/TEST/sft-g2/edge-full-sft-g2-test-v1/complete.json",
+          "native_receipt_sha256": "bbfc3a0138602fcc4353c9e7e64bd7653e622755f430cc9e9a6fd85d0049923c",
+          "predictions_sha256": "83c76359b4fd0efa22648c156cdff6edb58d34356cb4864fe353ac5f6e0e5343",
+          "name": "drivor-v1-270991",
+          "full_groups": null
+        },
+        "v2": {
+          "points": 91.27786174281394,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-full-controls/benchmark-v1/TEST/sft-g2/edge-full-sft-g2-test-v2/complete.json",
+          "native_receipt_sha256": "9cfe5e2ea182b8992b30f5cc62fa5281d629c6707140c316b5eb0cbf2df9ea0d",
+          "predictions_sha256": "83c76359b4fd0efa22648c156cdff6edb58d34356cb4864fe353ac5f6e0e5343",
+          "name": "drivor-v1-270991",
+          "full_groups": null
+        },
+        "navhard": {
+          "points": 33.08301514929532,
+          "scene_count": 5912,
+          "native_receipt": "runtime/edge-full-controls/benchmark-v1/NAVHARD/sft-g2/edge-full-sft-g2-navhard-navhard/complete.json",
+          "native_receipt_sha256": "5295668512ea303d902010271b5b8527c569795875b7f089471a0f6e7c70bfc2",
+          "predictions_sha256": "73f7afccf5a671b6990f8229e4958f18d9227fd8e3f117e606377eba415e398c",
+          "name": "drivor-v1-270991",
+          "full_groups": 225
+        }
+      },
+      "joint_bootstrap": {
+        "recordings": 44,
+        "draws": 10000,
+        "by_recording_ci95": {
+          "v1": [
+            92.0602443969685,
+            94.10853071417696
+          ],
+          "v2": [
+            90.20192392056963,
+            92.45236312884249
+          ]
+        },
+        "joint_fraction_strict": 0.5358,
+        "joint_fraction_conditional_relaxed": 0.9224,
+        "scope": "paired source-recording resampling conditional on the primary fixed checkpoint and official finite scene scoring"
+      },
+      "hugsim_pass": false,
+      "hugsim_reference": {
+        "original_g2_expert_hd": 0.34984780012212136,
+        "delta_points": 1.0568328140092453,
+        "receipt": "runtime/edge-hugsim/formal-v1/complete.json"
+      },
+      "strict_primary": [
+        "v1",
+        "v2"
+      ],
+      "conditional_thresholds_only": [
+        "v1",
+        "v2"
+      ]
+    },
+    "Edge sft-g2 World winner-271011": {
+      "identity": "d21df4f8697c9844213540f95c29c5b45250b77437fbc687f7c8574f79eef069",
+      "role": "B-selected primary",
+      "scores": {
+        "v1": 93.48262031206875,
+        "v2": 91.41459155479956,
+        "navhard": 40.76570350999646,
+        "hugsim": 0.18573147683123728
+      },
+      "sources": {
+        "v1": {
+          "points": 93.48262031206875,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-proposal-transfer/full/evaluation-v1/TEST/sft-g2/world4s-full-sft-g2-test-v1/complete.json",
+          "native_receipt_sha256": "76cd82739b402e3802bcb9b147b4970775bcf7d81f2b085ca963b4cceaa7ae9c",
+          "predictions_sha256": "ddda3063c9ec88405964123f5f910cf404530d4adfac836e3fcd71be858f3726",
+          "name": "winner-271011",
+          "full_groups": null
+        },
+        "v2": {
+          "points": 91.41459155479956,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-proposal-transfer/full/evaluation-v1/TEST/sft-g2/world4s-full-sft-g2-test-v2/complete.json",
+          "native_receipt_sha256": "fb913ed88e918848d624941f0d7703add7171adaaf5bfe45ce4e21e9325633fe",
+          "predictions_sha256": "ddda3063c9ec88405964123f5f910cf404530d4adfac836e3fcd71be858f3726",
+          "name": "winner-271011",
+          "full_groups": null
+        },
+        "navhard": {
+          "points": 40.76570350999646,
+          "scene_count": 5912,
+          "native_receipt": "runtime/edge-proposal-transfer/full/evaluation-v1/NAVHARD/sft-g2/world4s-full-sft-g2-navhard-navhard/complete.json",
+          "native_receipt_sha256": "097658ca4e2efc3684f366cd81b4b470b2a20cf69818533c8c3e0466e891d9cf",
+          "predictions_sha256": "b920e4fcbbd421f6ddcde1b33e428b7ae39ae864340d8f63691e1b6c1baff09c",
+          "name": "winner-271011",
+          "full_groups": 225
+        }
+      },
+      "joint_bootstrap": {
+        "recordings": 44,
+        "draws": 10000,
+        "by_recording_ci95": {
+          "v1": [
+            92.7449947869017,
+            94.33207882395197
+          ],
+          "v2": [
+            90.6559415398736,
+            92.27212571833789
+          ]
+        },
+        "joint_fraction_strict": 0.8904,
+        "joint_fraction_conditional_relaxed": 0.9997,
+        "scope": "paired source-recording resampling conditional on the primary fixed checkpoint and official finite scene scoring"
+      },
+      "hugsim_pass": false,
+      "hugsim_reference": {
+        "original_g2_expert_hd": 0.3498478001221214,
+        "delta_points": -16.411632329088402,
+        "paired_95": [
+          -20.188044800258343,
+          -12.540870751697312
+        ],
+        "receipt": "runtime/edge-hugsim/proposals-v1/all-native-paired.json"
+      },
+      "strict_primary": [
+        "v1",
+        "v2"
+      ],
+      "conditional_thresholds_only": [
+        "v1",
+        "v2"
+      ]
+    },
+    "G2 actual-action mixed critic": {
+      "identity": "653e88d0abf5f484d75ca9c5154485b62b8bcf161036180263a013c02caf63ee",
+      "role": "preregistered primary",
+      "scores": {
+        "v1": 93.7665550138445,
+        "v2": 91.4056949985519,
+        "navhard": 39.444963631782386,
+        "hugsim": 0.1859605688141171
+      },
+      "sources": {
+        "v1": {
+          "points": 93.7665550138445,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-full-support/evaluation/TEST/official-v1/complete.json",
+          "native_receipt_sha256": "778891a01ab6f87e8345f938048dbfbbc569147fe6a08e990ec6eea0ae08986f",
+          "predictions_sha256": "5131385ecff3d991bc9de08d6d252f5fdd2de0d4a96929be1ac7f546a7f0354f",
+          "name": "native-soft-mix-271011",
+          "full_groups": null
+        },
+        "v2": {
+          "points": 91.4056949985519,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-full-support/evaluation/TEST/official-v2/complete.json",
+          "native_receipt_sha256": "6bcff34d12dea11e591a7115999f3c8540a2b73867a0837968b8f0472adc6148",
+          "predictions_sha256": "5131385ecff3d991bc9de08d6d252f5fdd2de0d4a96929be1ac7f546a7f0354f",
+          "name": "native-soft-mix-271011",
+          "full_groups": null
+        },
+        "navhard": {
+          "points": 39.444963631782386,
+          "scene_count": 5912,
+          "native_receipt": "runtime/edge-full-support/evaluation/NAVHARD/official-navhard/complete.json",
+          "native_receipt_sha256": "19fe9310e128d381d631d540717bb7c8bcc5cf22d6bcbd32b49707c168389943",
+          "predictions_sha256": "b9c889e1e9601a54c4f760195bb613b0835f50d453547cae213800ff4d4d1f34",
+          "name": "native-soft-mix-271011",
+          "full_groups": 225
+        }
+      },
+      "joint_bootstrap": {
+        "recordings": 44,
+        "draws": 10000,
+        "by_recording_ci95": {
+          "v1": [
+            93.05222326219739,
+            94.58098608368243
+          ],
+          "v2": [
+            90.59757209533628,
+            92.28655418035801
+          ]
+        },
+        "joint_fraction_strict": 0.9518,
+        "joint_fraction_conditional_relaxed": 0.9996,
+        "scope": "paired source-recording resampling conditional on the primary fixed checkpoint and official finite scene scoring"
+      },
+      "hugsim_pass": false,
+      "hugsim_reference": {
+        "original_g2_expert_hd": 0.3498478001221214,
+        "delta_points": -16.388723130800436,
+        "paired_95": [
+          -19.993355023929244,
+          -12.764910412186463
+        ],
+        "receipt": "runtime/edge-hugsim/proposals-v1/all-native-paired.json"
+      },
+      "strict_primary": [
+        "v1",
+        "v2"
+      ],
+      "conditional_thresholds_only": [
+        "v1",
+        "v2"
+      ]
+    },
+    "G2 scale base/nativeS-softS-l0": {
+      "identity": "7df009dfb29cf95cbb4b37b1b7154360d705293e90335a27dd5eaa9a22bc7e8e/lambda=0.0",
+      "role": "registered or B-selected",
+      "scores": {
+        "v1": 93.72355682546058,
+        "v2": 91.30250946727678,
+        "navhard": 39.882542328456886
+      },
+      "sources": {
+        "v1": {
+          "points": 93.72355682546058,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-scale-support/evaluation/base/TEST/native-v1/complete.json",
+          "native_receipt_sha256": "abc018feb2a278fd8eaa1d198cd2af9a321e823fba9dbfd87bec2a2edee81856",
+          "predictions_sha256": "3a2fba001ca0ee102110966d06ed34d375a3d5b3765ccad2a034c10a108c8ba4",
+          "name": "nativeS-softS-l0",
+          "full_groups": null
+        },
+        "v2": {
+          "points": 91.30250946727678,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-scale-support/evaluation/base/TEST/native-v2/complete.json",
+          "native_receipt_sha256": "9b60504f8a90e1d45365d724b9823d7b9408c9225827493b6e2fb0134f2b83d1",
+          "predictions_sha256": "3a2fba001ca0ee102110966d06ed34d375a3d5b3765ccad2a034c10a108c8ba4",
+          "name": "nativeS-softS-l0",
+          "full_groups": null
+        },
+        "navhard": {
+          "points": 39.882542328456886,
+          "scene_count": 5912,
+          "native_receipt": "runtime/edge-scale-support/evaluation/base/NAVHARD/native-navhard/complete.json",
+          "native_receipt_sha256": "4e8f0478503b94fcf7eb5c143031acea9386c71e3ddbb25f1cda23a5dd66b10f",
+          "predictions_sha256": "92df8bee243f800de38152a3d1e3bd913e362c31de69925ee9219d37e16387b9",
+          "name": "nativeS-softS-l0",
+          "full_groups": 225
+        }
+      },
+      "joint_bootstrap": {
+        "recordings": 44,
+        "draws": 10000,
+        "by_recording_ci95": {
+          "v1": [
+            93.00668420061461,
+            94.5295103948161
+          ],
+          "v2": [
+            90.52107627667536,
+            92.1749105096702
+          ]
+        },
+        "joint_fraction_strict": 0.9247,
+        "joint_fraction_conditional_relaxed": 0.9995,
+        "scope": "paired source-recording resampling conditional on the primary fixed checkpoint and official finite scene scoring"
+      },
+      "strict_primary": [
+        "v1",
+        "v2"
+      ],
+      "conditional_thresholds_only": [
+        "v1",
+        "v2"
+      ]
+    },
+    "G2 scale aux/true-context-l0": {
+      "identity": "3fbf4716a93327c5a24dff99ca429ae93523585b4fd1170037aa8b14b0a14fbc/lambda=0.0",
+      "role": "registered or B-selected",
+      "scores": {
+        "v1": 93.75813388713115,
+        "v2": 91.41133632714221,
+        "navhard": 39.96559939415291
+      },
+      "sources": {
+        "v1": {
+          "points": 93.75813388713115,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-scale-support/evaluation/aux/TEST/native-v1/complete.json",
+          "native_receipt_sha256": "f7aa7c300565ce33840fbd8b14b6292dbf768d117d900323520bd2ee15b2bdb0",
+          "predictions_sha256": "5c17b183b22bad50461f0555f5afc5d9578683239f4ed4b0d960c6d8866c18a2",
+          "name": "true-context-l0",
+          "full_groups": null
+        },
+        "v2": {
+          "points": 91.41133632714221,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-scale-support/evaluation/aux/TEST/native-v2/complete.json",
+          "native_receipt_sha256": "2ffdd54bd12a726ffa20e6f456da02547c9d1a136b121bf8afaa91ef3e965284",
+          "predictions_sha256": "5c17b183b22bad50461f0555f5afc5d9578683239f4ed4b0d960c6d8866c18a2",
+          "name": "true-context-l0",
+          "full_groups": null
+        },
+        "navhard": {
+          "points": 39.96559939415291,
+          "scene_count": 5912,
+          "native_receipt": "runtime/edge-scale-support/evaluation/aux/NAVHARD/native-navhard/complete.json",
+          "native_receipt_sha256": "0c5b22944254ac3220035864248b775b6df0fd194b5b6fbf6b960c90d51488df",
+          "predictions_sha256": "3d70b4526da38b195621e43af33ecd9f822b923505279affd2c241bb44442639",
+          "name": "true-context-l0",
+          "full_groups": 225
+        }
+      },
+      "joint_bootstrap": {
+        "recordings": 44,
+        "draws": 10000,
+        "by_recording_ci95": {
+          "v1": [
+            93.05038292657821,
+            94.56523084049655
+          ],
+          "v2": [
+            90.58959939069801,
+            92.28492799255827
+          ]
+        },
+        "joint_fraction_strict": 0.9504,
+        "joint_fraction_conditional_relaxed": 0.9994,
+        "scope": "paired source-recording resampling conditional on the primary fixed checkpoint and official finite scene scoring"
+      },
+      "strict_primary": [
+        "v1",
+        "v2"
+      ],
+      "conditional_thresholds_only": [
+        "v1",
+        "v2"
+      ]
+    },
+    "G2 scale aux/six-components-l0": {
+      "identity": "c2e025d118854c758b56f468fb34b03137e8ce8f529aaed78d40a6ccd7cc56c2/lambda=0.0",
+      "role": "registered or B-selected",
+      "scores": {
+        "v1": 93.82223530210042,
+        "v2": 91.49278330755635,
+        "navhard": 40.88047813299774
+      },
+      "sources": {
+        "v1": {
+          "points": 93.82223530210042,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-scale-support/evaluation/aux/TEST/native-v1/complete.json",
+          "native_receipt_sha256": "f7aa7c300565ce33840fbd8b14b6292dbf768d117d900323520bd2ee15b2bdb0",
+          "predictions_sha256": "a070eca0f24ce8028cf63681181026da2a94622d028057d48773aa5c3e1f1f91",
+          "name": "six-components-l0",
+          "full_groups": null
+        },
+        "v2": {
+          "points": 91.49278330755635,
+          "scene_count": 12146,
+          "native_receipt": "runtime/edge-scale-support/evaluation/aux/TEST/native-v2/complete.json",
+          "native_receipt_sha256": "2ffdd54bd12a726ffa20e6f456da02547c9d1a136b121bf8afaa91ef3e965284",
+          "predictions_sha256": "a070eca0f24ce8028cf63681181026da2a94622d028057d48773aa5c3e1f1f91",
+          "name": "six-components-l0",
+          "full_groups": null
+        },
+        "navhard": {
+          "points": 40.88047813299774,
+          "scene_count": 5912,
+          "native_receipt": "runtime/edge-scale-support/evaluation/aux/NAVHARD/native-navhard/complete.json",
+          "native_receipt_sha256": "0c5b22944254ac3220035864248b775b6df0fd194b5b6fbf6b960c90d51488df",
+          "predictions_sha256": "e97014427533fe3e74fa08810e06a048640470709ac5969406f357c7d3d55801",
+          "name": "six-components-l0",
+          "full_groups": 225
+        }
+      },
+      "joint_bootstrap": {
+        "recordings": 44,
+        "draws": 10000,
+        "by_recording_ci95": {
+          "v1": [
+            93.11017157103065,
+            94.63153810527997
+          ],
+          "v2": [
+            90.69838688731798,
+            92.38778713649619
+          ]
+        },
+        "joint_fraction_strict": 0.9718,
+        "joint_fraction_conditional_relaxed": 1.0,
+        "scope": "paired source-recording resampling conditional on the primary fixed checkpoint and official finite scene scoring"
+      },
+      "strict_primary": [
+        "v1",
+        "v2"
+      ],
+      "conditional_thresholds_only": [
+        "v1",
+        "v2"
+      ]
+    }
+  },
+  "caveat": "60/45 percent are operational quotas. Conditional NAVSIM thresholds are displayed separately and never silently used in the strict count. AlpaSim is ordinary."
+}

@@ -1,0 +1,26 @@
+\section{Interventions preserving the destination}
+\label{sec:filter}
+A cross-checkpoint transplant tests which change matters while retaining an actual model prediction as its donor. A further test asks whether a simple intervention on one checkpoint can reproduce its benefit. We examine two competing explanations for poor temporal consistency.
+
+\paragraph{Alter only the clock.}
+Given the updated plan, keep its reference path $G_B$ and its four-second arc-distance request $L_B$. Put $u=t/T$ and use a monotone cubic B\'ezier curve in \emph{distance}, with control distances $(0,c_1,c_2,L_B)$. Its initial speed is $3c_1/T$. Take
+\begin{align}
+ c_1 &= \min(L_B,T\|\mathbf{v}_0\|/3), \nonumber\\
+ c_2 &= \operatorname{clip}_{[c_1,L_B]}
+ \frac{\sum_j b_2(u_j)[s_j-b_1(u_j)c_1-u_j^3L_B]}
+      {\sum_j b_2(u_j)^2},\label{eq:fit}
+\end{align}
+where $b_1(u)=3u(1-u)^2$, $b_2(u)=3u^2(1-u)$, and $\mathbf{v}_0$ is the observed current velocity. Submit $G_B(b_1c_1+b_2c_2+u^3L_B)$ at the original timestamps. Each derivative coefficient is nonnegative, so every query lies on the observed four-second path. The destination and requested arc budget are fixed; changing the sampling locations changes the straight chords between waypoints and can change the tracked curve. For very short plans the boundary clips the initial speed. This is a monotonicity guarantee for the requested clock. It provides no collision or acceleration guarantee.
+
+Figure~\ref{fig:decision} shows the resulting change to an example turn. Controls keep the identical path and distance while fitting a free-initial-speed monotone cubic, imposing uniform progress, or using a quadratic with a clipped initial-speed constraint. For the unconstrained-initial-speed cubic we solve the two-dimensional least-squares problem on $0\leq c_1\leq c_2\leq L_B$, checking the interior and all three edges. These comparisons separate the value of an observed initial speed from that of changing the number of degrees of freedom.
+
+\paragraph{What would ordinary smoothing achieve?}
+We fit cubic curves directly in pose space, either to the reinforced plan or to the change from the supervised plan. The latter projection preserves the reinforced terminal pose and the supervised initial derivative. We also compare fixed-endpoint local smoothing of position and speed \citep{zhu}, retaining only the change in endpoint, and simply averaging the two heads. The two-head controls reuse the visual-language pass. None sees a simulated outcome when choosing its action. Appendix~\ref{app:controls} specifies these operators.
+
+A second class of timing policy estimates a shared bias from a calibration set. We fit the difference in predicted speeds at matching future times from adjacent observations, conditional on each plan's mean speed. Subtracting this fitted profile leaves the travel budget fixed. A horizon-reversed profile and a fit using unpaired plans test whether the learned phase and paired training examples matter (Appendix~\ref{app:calibration}).
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.76\textwidth]{figs/decision-example}
+\caption{An example optimization on an observed left turn. The two sets of half-second positions (left) follow the same reference arc and end at the same location. Their segment speeds (right) differ. The example is the median token of 1,081 native RL plans with 15--45 m travel and over 45 degrees absolute terminal heading, selected without using either score.}
+\label{fig:decision}
+\end{figure*}

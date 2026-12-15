@@ -1,0 +1,179 @@
+{
+  "time_utc": "2026-11-27T03:02:50.240547+00:00",
+  "groups": [
+    {
+      "group": "g1",
+      "job": "dlcdi0uff8vhciu2",
+      "task": "edge1127-b4-g1-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g1-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 5,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748557.8413396,
+        "elapsed": 23.397484302520752,
+        "changed_probes": [
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      },
+      "last_training_log": {
+        "step": 9,
+        "loss": 0.8324922919273376,
+        "grad_norm": 0.7158546447753906,
+        "learning_rate": 7.088607594936709e-07,
+        "expert_diffusion": 0.8324922919273376,
+        "epoch": 0.006837606837606838
+      },
+      "verified_parameter_change": {
+        "step": 5,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748557.8413396,
+        "elapsed": 23.397484302520752,
+        "changed_probes": [
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    },
+    {
+      "group": "g2",
+      "job": "dlc1vm4wlneg3r9p",
+      "task": "edge1127-b4-g2-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g2-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 5,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748569.618439,
+        "elapsed": 35.08676600456238,
+        "changed_probes": [
+          "vlm.model.visual.embeddings.patch_embedding.weight",
+          "vlm.model.language_model.embed_tokens.weight",
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      },
+      "last_training_log": {
+        "step": 5,
+        "loss": 4.241352558135986,
+        "grad_norm": 6.366862773895264,
+        "learning_rate": 8.860759493670886e-08,
+        "vlm_ce": 3.3016912937164307,
+        "expert_diffusion": 0.9396613240242004,
+        "future_traj_ce": 3.3016912937164307,
+        "others_ce": 0.0,
+        "epoch": 0.003798670465337132
+      },
+      "verified_parameter_change": {
+        "step": 5,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748569.618439,
+        "elapsed": 35.08676600456238,
+        "changed_probes": [
+          "vlm.model.visual.embeddings.patch_embedding.weight",
+          "vlm.model.language_model.embed_tokens.weight",
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    },
+    {
+      "group": "g3",
+      "job": "dlc1jf3mkrufjx9s",
+      "task": "edge1127-b4-g3-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g3-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 5,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748564.2400045,
+        "elapsed": 39.43254590034485,
+        "changed_probes": [
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      },
+      "last_training_log": {
+        "step": 5,
+        "loss": 0.9338924884796143,
+        "grad_norm": 0.6105538606643677,
+        "learning_rate": 3.5443037974683544e-07,
+        "expert_diffusion": 0.9338924884796143,
+        "epoch": 0.003798670465337132
+      },
+      "verified_parameter_change": {
+        "step": 5,
+        "total": 3951,
+        "stage": "expert",
+        "timestamp": 1795748564.2400045,
+        "elapsed": 39.43254590034485,
+        "changed_probes": [
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    },
+    {
+      "group": "g4",
+      "job": "dlc1y4rxu3c0eowm",
+      "task": "edge1127-b4-g4-r2",
+      "node_status": "COMPUTING",
+      "node_tasks": [
+        "edge1127-b4-g4-r2"
+      ],
+      "pool_result": null,
+      "progress": {
+        "step": 4,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748565.7646177,
+        "elapsed": 41.73690414428711,
+        "changed_probes": [
+          "vlm.model.visual.embeddings.patch_embedding.weight",
+          "vlm.model.language_model.embed_tokens.weight",
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      },
+      "last_training_log": {
+        "step": 4,
+        "loss": 4.08144998550415,
+        "grad_norm": 7.662679672241211,
+        "learning_rate": 6.645569620253164e-08,
+        "vlm_ce": 3.2682888507843018,
+        "expert_diffusion": 0.8131610751152039,
+        "future_traj_ce": 3.2682888507843018,
+        "others_ce": 0.0,
+        "epoch": 0.0030389363722697054
+      },
+      "verified_parameter_change": {
+        "step": 4,
+        "total": 3951,
+        "stage": "joint",
+        "timestamp": 1795748565.7646177,
+        "elapsed": 41.73690414428711,
+        "changed_probes": [
+          "vlm.model.visual.embeddings.patch_embedding.weight",
+          "vlm.model.language_model.embed_tokens.weight",
+          "expert.action_out_proj.weight",
+          "expert.action_in_proj.encoder.trunk.0.weight"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "loopvla-b1-smoke-g1",
+  "group": "loopvla-b1",
+  "priority": -80,
+  "submitted": "2026-12-07T04:55:33.782392+00:00",
+  "submitted_ns": 1796619333782406372,
+  "argv": [
+    "/bin/bash",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/run.sh",
+    "train-smoke",
+    "1",
+    "2"
+  ],
+  "cwd": "{workspace}/.",
+  "resources": {
+    "gpus": 16,
+    "cpus": 128,
+    "memory_gb": 512.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [],
+  "labels": {},
+  "required_paths": [
+    "/dev/shm/loopvla-1207-batch1"
+  ],
+  "code_files": {
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/loop_model.py": "a9a2bb2fd6033b80cef5ae0bfa9f518b6db44c26a729cf239b203c3fc3477d04",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/training.py": "3e8a4863230229c0b7dd4986598a635ab41975497f2590ab686291ef1e3c33b9",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/run.sh": "4abb5303c51d1c10085ef53be00beb34de05688f4d4221b33668ca9383db32b1",
+    "{workspace}/LoopVLA/1207-batch1-loop-adaptation/code/environment.sh": "6e6e36bb390ecb9a4fe53573fff2694729aca0586dc11ec220b7bab6a64c34f8"
+  },
+  "exclusive": true,
+  "stall_seconds": null,
+  "timeout_seconds": null,
+  "allow_idle_fill": true
+}

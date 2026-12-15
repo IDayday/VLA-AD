@@ -1,0 +1,27 @@
+% Technical draft; empirical claims are added only after their native evaluations.
+\paragraph{Execution as an action representation.}
+For observation $x$, a cheap head supplies $c_x(a)$ for each command $a\in\mathcal A$.
+Let $g_s(a)$ be the path obtained by tracking $a$ from the current observable motion state $s=s(x)$.
+The visual refinement network is evaluated on $B_x\subset\mathcal A$, with $|B_x|=K$.
+At a scored command $b$, it returns $f_x(b)$. At an unscored command we estimate
+\begin{equation}
+ \hat q_x(a)=c_x(a)+\gamma_x(a)\sum_{b\in B_x}w_x(a,b)\,[f_x(b)-c_x(b)],
+ \label{eq:transport}
+\end{equation}
+where $w_x(a,\cdot)$ is a probability distribution over nearby scored commands and $0\leq\gamma_x(a)\leq1$.
+Weights depend on distance between executed trajectories. Queried commands may use their own refined values directly.
+The scene encoder and output vocabulary are shared across probes. Computing distances, the coarse estimates, and the final maximum still depends on vocabulary size.
+
+\paragraph{When can corrections transfer?}
+Fix an observation and the utility $q$ under consideration. Write $d=q-c$ and $e_b=f(b)-q(b)$.
+Direct subtraction of Eq.~\eqref{eq:transport} gives, for each unscored command,
+\begin{align}
+ |\hat q(a)-q(a)|\leq &(1-\gamma_a)|d(a)| + \gamma_a\sum_b w_{ab}|e_b|\nonumber\\
+                      &+\gamma_a\sum_b w_{ab}|d(b)-d(a)|.\label{eq:oscillation}
+\end{align}
+This finite-set bound makes sense for a binary collision gate. The last term can be measured on held-out action pairs.
+If $d$ is $L$-Lipschitz in true executed-path distance $D$, if $\gamma_a=1$, if every estimated neighbor is within radius $r$, and if each path embedding has error at most $\delta$ in the underlying norm, the term is at most $L(r+2\delta)$ by the triangle inequality. These are sufficient conditions for this corollary. Threshold events and tracking discontinuities can violate them.
+For $a^*=\arg\max_a q(a)$ and $\hat a=\arg\max_a\hat q(a)$, add and subtract the two estimated values. Since $\hat q(a^*)-\hat q(\hat a)\leq0$, choice regret is at most the sum of the two absolute errors at $a^*$ and $\hat a$. An additive command prior common to estimated and target utilities cancels in their difference. Evaluation of raw simulator utility must still disclose the bias from using that prior.
+
+\paragraph{A separation for observation-independent probes.}
+Consider $n\geq3$ commands and $n$ equiprobable observable states $s$. In state $s$ the controller maps command $s$ to one outcome and all remaining commands to a second outcome. The second outcome has known value $1/2$. The first has value 0 or 1 with equal probability, independently of $s$, and requires an expensive observation. Let the cheap estimates be uninformative about the bit. A state-dependent probe of command $s$ and an argmax that may return an unprobed command attain zero regret with one query. A set of $K<n$ commands chosen independently of $s$ misses $s$ with probability $1-K/n$. On this event, the conditional expected regret of either decision, including any randomized mixture, equals $1/4$. The expected regret is consequently at least $(1-K/n)/4$. The proof also permits independent randomized sets of size $K$. The setting isolates the cost of using a fixed probe set. An unrestricted predictor may learn to implement the same state-dependent choice from raw inputs.

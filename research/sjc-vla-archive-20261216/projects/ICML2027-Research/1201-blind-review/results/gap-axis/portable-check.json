@@ -1,0 +1,35 @@
+{
+  "self_test": {
+    "singleton_retained": true,
+    "known_nonmonotone_union": [
+      [
+        1.5,
+        8.5
+      ],
+      [
+        11.5,
+        18.5
+      ]
+    ],
+    "checks": {
+      "projected_time_tests": 11136,
+      "boundary_roundoff_disagreements": 0,
+      "common": {
+        "tables": 96,
+        "max_calls": 11,
+        "proved_cap": 11
+      },
+      "different": {
+        "tables": 44,
+        "max_calls": 7,
+        "proved_cap": 7
+      }
+    }
+  },
+  "case": "case-001",
+  "source_sha256": "a40e6ed28a9f44043d03abd32b84ca5533f14c484836a5a1cffa85343c060da5",
+  "isolated_relative_path_replay_matches": true,
+  "corruption_is_rejected": true,
+  "missing_record_is_rejected": true,
+  "isolated_system_python": true
+}

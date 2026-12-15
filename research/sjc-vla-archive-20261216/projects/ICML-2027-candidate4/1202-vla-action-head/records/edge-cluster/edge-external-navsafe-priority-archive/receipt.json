@@ -1,0 +1,116 @@
+{
+  "registered_utc": "2026-12-04T18:28:16.415928+00:00",
+  "reserved_navsafe_job": "dlch36bkb1sl1c3u",
+  "other_job_allows_earlier_hugsim": "dlc1y655hnd6ohva",
+  "original_specs_sha256": {
+    "c4-e4-lc-navsafe-gate-v1-p12": "285301975cc2ef58385bf399899a3e65e023b313ae16f78f8df4e1cb4b5a9788",
+    "c4-e4-lc-navsafe-balanced-shard-00-v1-p12": "5a96cd49f96ff641f075ab2bd92975d60b1ebe65325adcd18348ebc4aa041f6a",
+    "c4-e4-lc-navsafe-balanced-shard-01-v1-p12": "88bfaa877036285744c2d90758fb88791cc275c79f3f8b269cb520d5069811b7",
+    "c4-e4-lc-navsafe-balanced-shard-02-v1-p12": "58134c24265952b096809e0e410f6c76263ac2fb33b80cf5316eb0be84fab394",
+    "c4-e4-lc-navsafe-balanced-shard-03-v1-p12": "476da2f5725191efec4c0518238d9c4fba4d1ea0a7822b0e57636c9dc8971892",
+    "c4-e4-lc-navsafe-aggregate-v1-p12": "0adc7480ed96eefe7121fac59b2c9a69c7f28167e8eae481e618166072d42330",
+    "c4-e4-navsafe-paired-interleave-01-v3": "0e034fd6a5a7af52c28bb7eb3ed6f22ce464833afedb56f2625f8faf8b2f228f",
+    "c4-e4-navsafe-paired-interleave-03-v3": "4602d1802e9a83bb9249730d2acd7068054b4f438f1ba609c3a103d4c5f3d035",
+    "c4-e4-navsafe-paired-aggregate-v1": "cf7a79af6c3c3af66b4c329b03a580b1dbedc6c21f1ae0df1b6a0724dd2dc260"
+  },
+  "tasks": {
+    "c4-e4-lc-navsafe-gate-v1-navprio": {
+      "job": "dlch36bkb1sl1c3u",
+      "priority": -18,
+      "after": [],
+      "old": "c4-e4-lc-navsafe-gate-v1-p12",
+      "task_sha256": "15dea044c0f68c66a68c80eca329631648b690cc8cc28d7a53a89c8715acf251"
+    },
+    "c4-e4-navsafe-paired-interleave-03-v3-navprio": {
+      "job": "dlch36bkb1sl1c3u",
+      "priority": -16,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "old": "c4-e4-navsafe-paired-interleave-03-v3",
+      "task_sha256": "43b686097886e928f7c14ef53114af41d0dcbcaac72c1e2a0e64c6f4fd34075b"
+    },
+    "c4-e4-navsafe-paired-interleave-01-v3-navprio": {
+      "job": "dlc1y655hnd6ohva",
+      "priority": -15,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1"
+      ],
+      "old": "c4-e4-navsafe-paired-interleave-01-v3",
+      "task_sha256": "c8c972f42a42b8db68bb5af33e351a0743625e6c5135df15b4b6591d689fbe90"
+    },
+    "c4-e4-lc-navsafe-balanced-shard-00-v1-navprio": {
+      "job": "dlch36bkb1sl1c3u",
+      "priority": -16,
+      "after": [
+        "c4-e4-lc-navsafe-gate-v1-navprio"
+      ],
+      "old": "c4-e4-lc-navsafe-balanced-shard-00-v1-p12",
+      "task_sha256": "dbbddf0e29caeb29d65b714c0ae09ce5ca7a52770684551d64ff504e19c3704d"
+    },
+    "c4-e4-lc-navsafe-balanced-shard-01-v1-navprio": {
+      "job": "dlch36bkb1sl1c3u",
+      "priority": -16,
+      "after": [
+        "c4-e4-lc-navsafe-gate-v1-navprio"
+      ],
+      "old": "c4-e4-lc-navsafe-balanced-shard-01-v1-p12",
+      "task_sha256": "a2c6f53968abae898b81919c80238866f334093a16258fe87745596798850eb3"
+    },
+    "c4-e4-lc-navsafe-balanced-shard-02-v1-navprio": {
+      "job": "dlc1y655hnd6ohva",
+      "priority": -15,
+      "after": [
+        "c4-e4-lc-navsafe-gate-v1-navprio"
+      ],
+      "old": "c4-e4-lc-navsafe-balanced-shard-02-v1-p12",
+      "task_sha256": "30a237cbc083b7573b1ab6b9be5f137462041951ac83896529d9c2477661357c"
+    },
+    "c4-e4-lc-navsafe-balanced-shard-03-v1-navprio": {
+      "job": "dlc1y655hnd6ohva",
+      "priority": -15,
+      "after": [
+        "c4-e4-lc-navsafe-gate-v1-navprio"
+      ],
+      "old": "c4-e4-lc-navsafe-balanced-shard-03-v1-p12",
+      "task_sha256": "e7647b2f7e7b268ffe8d41ed1664d4f9bca8a1232914092d27a10304afbb5a07"
+    },
+    "c4-e4-lc-navsafe-aggregate-v1-navprio": {
+      "job": "dlch36bkb1sl1c3u",
+      "priority": -16,
+      "after": [
+        "c4-e4-lc-navsafe-gate-v1-navprio",
+        "c4-e4-lc-navsafe-balanced-shard-00-v1-navprio",
+        "c4-e4-lc-navsafe-balanced-shard-01-v1-navprio",
+        "c4-e4-lc-navsafe-balanced-shard-02-v1-navprio",
+        "c4-e4-lc-navsafe-balanced-shard-03-v1-navprio"
+      ],
+      "old": "c4-e4-lc-navsafe-aggregate-v1-p12",
+      "task_sha256": "4bde87672d6269c6f0b1e0dddabeba1851f0e85472f3b294c8e4ea68bd5733a7"
+    },
+    "c4-e4-navsafe-paired-aggregate-v1": {
+      "job": "dlc1y655hnd6ohva",
+      "priority": -16,
+      "after": [
+        "c4-e4-navsafe-paired-gate-v1",
+        "c4-e4-navsafe-paired-interleave-00-v3",
+        "c4-e4-navsafe-paired-interleave-02-v3",
+        "c4-e4-navsafe-paired-interleave-01-v3-navprio",
+        "c4-e4-navsafe-paired-interleave-03-v3-navprio"
+      ],
+      "old": "c4-e4-navsafe-paired-aggregate-v1",
+      "task_sha256": "43bdb3040d3cba717801fe55afb7c18c986d0994eea97da3be2746029206f026"
+    }
+  },
+  "gate_dependencies_removed": [
+    "c4-e4-alpa-paired-aggregate-v1",
+    "c4-e4-navsafe-paired-aggregate-v1",
+    "c4-e4-heading-winner-full-maincmp-p12",
+    "c4-e4-hug-local-hard-behavior-corrected_heading_v1-maincmp-p12",
+    "c4-e4-hug-local-nominee-corrected_heading_v1-maincmp-p12",
+    "c4-e4-matchedpoint-corrected_heading_v1-maincmp-p12"
+  ],
+  "unchanged_old_manifest_sha256": "de39bd80eed9eea0d8a12ddbbd4f18dbc257d5af0923570a8c00ea010fa90f9a",
+  "unchanged_local_manifest_sha256": "373de99520daa261a316f192ab67ac2b4f3b60baf2dc3bc11a2ea457060d8e5e",
+  "navsafe_population_per_arm": 280
+}

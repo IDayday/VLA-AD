@@ -1,0 +1,26 @@
+\section{Which part of a plan carries a score change?}
+\label{sec:factor}
+Consider an observation $o$ and a common sample of action noise $\epsilon$. Two frozen checkpoints produce plans $A(o,\epsilon)$ and $B(o,\epsilon)$. For Qwen-Drive these are the supervised and reinforcement-trained planning heads. Both consume the same visual-language prefix, including the same generated reasoning. Each returns time-stamped planar positions $x_j$ and headings $\theta_j$ in the current ego frame. The initial pose is the origin.
+
+\paragraph{Paired interventions.}
+Define $s_j=\sum_{k=1}^j\|x_k-x_{k-1}\|_2$. Linear interpolation of $x$ and the unwrapped $\theta$ at these distances gives a pose-valued path $G(s)$. We call $s_j$ the \emph{clock}: it specifies how far along this path to travel by time $t_j$. Clock is measured in meters. Let $Y_{ij}$ be the score obtained by running a complete evaluation of $G_i(s_{j})$, with $i,j\in\{A,B\}$ indexing the donors of the path and the clock. Each policy submits one plan per observation. In a multi-frame score, \emph{all} observations use the same donor rule, and the evaluator recomputes trajectory tracking and inter-frame comparisons. Thus $Y$ can denote a scene score, a weighted two-stage group score or a closed-loop episode return.
+
+The endpoints $Y_{AA},Y_{BB}$ determine the change $\Delta$ in total performance. They leave the mixed outcomes unconstrained. Replacing the path first or the clock first gives different marginal contributions whenever these components interact. We average the two replacement orders:
+\begin{align}
+ C_G&=\tfrac12(Y_{BA}-Y_{AA}+Y_{BB}-Y_{AB}),\nonumber\\
+ C_S&=\tfrac12(Y_{AB}-Y_{AA}+Y_{BB}-Y_{BA}).\label{eq:two}
+\end{align}
+This is the permutation-average (Shapley) decomposition \citep{shapley} applied to a complete factorial experiment \citep{factorial}. Their sum is $\Delta=Y_{BB}-Y_{AA}$. We also measure the interaction $Y_{BB}-Y_{BA}-Y_{AB}+Y_{AA}$. These are contrasts of experimentally evaluated \emph{output policies}. An attribution to a particular layer, training example or reward term would require different interventions.
+
+\paragraph{Distance versus pace.}
+The clock itself mixes the total horizon distance $L=s_H$ and the fraction $p_j=s_j/L$ already traveled at $t_j$. A driver can cover the same distance by accelerating early or late. We evaluate all eight policies $G_i(L_jp_k)$ and average each factor's marginal change over the six replacement orders. The two-factor result treats the entire clock as a single replacement. Three-factor credit can differ from it when interactions span all three factors. The contrasts obtained by fixing both $G$ and $L$ at their original values and replacing only $p$ are particularly informative: every requested waypoint lies on the observed donor path. We define $p_j=j/H$ for a zero-length donor.
+
+\paragraph{Finite support.}
+If $B$ predicts 24 m and $A$ predicts 20 m in four seconds, $G_A(24)$ has no observed value in those four seconds. Here support refers to the horizon of the emitted prediction. Clipping the requested clock would change the intervention. Qwen predicts a fifth second beyond the evaluation horizon. We extend the donor path with the predicted poses at 4.5 and 5.0 s without adding time to the submitted plan. Beyond observed support, our executable policy follows the last segment tangent and holds heading. We compare a four-second tangent and a distinct time-indexed construction which exchanges step lengths and unit step directions at corresponding times.
+
+Following worst-case bounds for unobserved outcomes \citep{manski}, we ask what the score range alone implies about the crossing. A cross has a singleton outcome interval when its required path is observed. For an unsupported cross use $[0,1]$. For two-frame comfort we conservatively mark a score as unsupported when its current \emph{or} associated previous path is missing. Writing outcome bounds $[\ell_{ij},u_{ij}]$, the path contribution lies between
+\begin{align}
+  \tfrac12(\ell_{BA}-Y_{AA}+Y_{BB}-u_{AB})\quad\text{and}\nonumber\\
+  \tfrac12(u_{BA}-Y_{AA}+Y_{BB}-\ell_{AB}).\label{eq:bounds}
+\end{align}
+The clock interval follows by subtraction from $\Delta$ with the endpoints reversed. Averaging these inequalities preserves validity even if feasible completions are coupled across scenes. They can be conservative. Conditional estimates on the jointly supported subset describe a different population.

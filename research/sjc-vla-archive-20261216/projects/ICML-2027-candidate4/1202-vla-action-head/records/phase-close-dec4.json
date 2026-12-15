@@ -1,0 +1,139 @@
+{
+  "utc": "2026-12-04T08:31:13.630646+00:00",
+  "beijing": "2026-12-04T16:31:13.630646+08:00",
+  "phase": "quota_wind_down",
+  "quota": {
+    "utc": "2026-12-04T08:29:44+00:00",
+    "remaining": 45,
+    "resets_utc": "2026-12-10T08:48:41+00:00",
+    "event": "wind_down"
+  },
+  "assigned_nodes": [
+    "dlch36bkb1sl1c3u",
+    "dlc1y655hnd6ohva"
+  ],
+  "queue_count_including_historical_attempts": {
+    "COMPLETE": 293,
+    "RUNNING": 4,
+    "FAILED": 15,
+    "QUEUED": 52
+  },
+  "active_jobs": {
+    "dlch36bkb1sl1c3u": [
+      {
+        "id": "c4-edge-1204-repeat-native-test-export",
+        "started": "2026-12-04T08:31:00.571503+00:00",
+        "resources": {
+          "gpus": 0,
+          "cpus": 24,
+          "memory_gb": 120.0
+        }
+      },
+      {
+        "id": "c4-edge-1204-scale-critics-teacher",
+        "started": "2026-12-04T08:31:00.507690+00:00",
+        "resources": {
+          "gpus": 16,
+          "cpus": 45,
+          "memory_gb": 160.0
+        }
+      }
+    ],
+    "dlc1y655hnd6ohva": [
+      {
+        "id": "c4-edge-1204-new-generator-sft-g2-fit",
+        "started": "2026-12-04T08:30:18.193028+00:00",
+        "resources": {
+          "gpus": 16,
+          "cpus": 68,
+          "memory_gb": 270.0
+        }
+      },
+      {
+        "id": "c4-edge-1204-reactive-probe-idm-1-poolpy",
+        "started": "2026-12-04T08:22:51.708110+00:00",
+        "resources": {
+          "gpus": 0,
+          "cpus": 36,
+          "memory_gb": 90.0
+        }
+      }
+    ]
+  },
+  "future_marker_gated_jobs": [
+    "c4-edge-1204-reactive-probe-idm-2-poolpy",
+    "c4-edge-1204-reactive-probe-idm-3-poolpy",
+    "c4-edge-1204-reactive-probe-report-poolpy",
+    "c4-edge-1204-repeat-native-navhard-navhard",
+    "c4-edge-1204-repeat-native-navhard-stats",
+    "c4-edge-1204-repeat-native-test-stats",
+    "c4-edge-1204-repeat-native-test-v1",
+    "c4-edge-1204-repeat-native-test-v2"
+  ],
+  "latest_cloud_duty": "records/edge-cluster/duty-20261204T083045Z/summary.json",
+  "duty_summaries": {
+    "dlch36bkb1sl1c3u": {
+      "same_last_5min": {
+        "minutes_requested": 5,
+        "minutes_with_cloud_value": 5,
+        "average_percent": 69.7498
+      },
+      "same_last_15min": {
+        "minutes_requested": 15,
+        "minutes_with_cloud_value": 15,
+        "average_percent": 89.65813333333334
+      },
+      "scientific_full_minutes": {
+        "minutes_requested": 155,
+        "minutes_with_cloud_value": 155,
+        "average_percent": 31.998535483870967
+      }
+    },
+    "dlc1y655hnd6ohva": {
+      "same_last_5min": {
+        "minutes_requested": 5,
+        "minutes_with_cloud_value": 5,
+        "average_percent": 2.1496
+      },
+      "same_last_15min": {
+        "minutes_requested": 15,
+        "minutes_with_cloud_value": 15,
+        "average_percent": 13.3706
+      },
+      "scientific_full_minutes": {
+        "minutes_requested": 254,
+        "minutes_with_cloud_value": 254,
+        "average_percent": 31.791370078740158
+      }
+    }
+  },
+  "checkpoints_sha256": {
+    "records/review-isolation-two-primary-iteration-03.json": "6f0a355632439068af8f342f25ec80ca26a9589033cb046b93051ffcdaae968c",
+    "records/review-isolation-two-primary-direct-03.json": "0ddfbc393fe3bf61855676f227da189fc0e2ba7aa98e2e241407fcd128732e21",
+    "results/two-primary-scorecard/current.json": "dcdbe43e7590f5af0552a599c93d4313ef878f7b415407ca9ebad285255cfd62",
+    "delivery/edge-g2-actual-action/manifest.json": "92a3aeb40e835bff53ab1591c897d781ac67bb8147f49b42f82595ddd2b49adf",
+    "runtime/edge-full-support/evaluation/TEST/paired-controls.json": "66287a269e59f4e91b0afe340fcc1ea3dc59056798aa10a03404b74d31b2dbeb",
+    "runtime/edge-full-support/evaluation/NAVHARD/paired-controls.json": "6bd72ba79719492f0fcbf1bca39393fdc0dd2e38e315085dc383a8fa5b7a0361",
+    "runtime/edge-tie-fresh/external/complete.json": "af6305e0e75982b647e5e36e6c12df16a6018aa13528244d36bd6effce33b52a",
+    "runtime/edge-hugsim/formal-v1/complete.json": "095725872b9959206cd554152c03c204ba5fcdb7339eb4e75d66e3c36c7e0221",
+    "runtime/edge-hugsim/proposals-v1/winner-native-paired.json": "509d6999565bbb93dd4b20583428ee8336b0c52fa1eae45f687692be5c423b68",
+    "runtime/edge-hugsim/proposals-v1/all-native-paired.json": "9a19f84f405d3222dad797563afa91f7e65ea9ec331195cb528e863c60dfd59f",
+    "runtime/edge-hugsim/proposals-v1/native-soft-mix-native-paired.json": "e1fcd98cbd7ba33c701d8ec0b6ff8560ab099cbe96c2a6c8b87f42486098ccfe",
+    "runtime/edge-hugsim/proposals-v1/quality-and-route-contributions.json": "0fbdb939c1a8c554c989fd1e7cb6a206798e2edc9229b9fcb35c5f612eaefb17",
+    "runtime/edge-hugsim/proposals-v1/first-decision-physical.json": "3bd4f29cae45ebc498fde4324af986ee7e869a907e591208b8f9c87afaf7ef52",
+    "runtime/edge-full-support/navtest-refit-followup-v1/complete.json": "7a2fc79407bbc3de1d81b6b81e050ac2ff10a64e1b3f8c5dcd45cb0f7cce30cb",
+    "runtime/edge-full-support/navhard-refit-followup-v1/complete.json": "7611ed5e847c4c1ea8aedb0ef1656481c0279c2f56e669cf98189353e47c837d",
+    "records/edge-cluster/wind-down-submissions-dec4.json": "0bddc0c31c8ba0c6e385918bb3b938677aea35cd07216849de9b91a7c4433eaf",
+    "runtime/edge-scale-support/official-closeout.json": "c0f7fd2969ca5892bd03204e5cfb563eb11ee60d069f5bc6c1baca5474c6cd37",
+    "runtime/edge-scale-support/packed/complete.json": "fe0361a9a65086e1ddcd285b45d2a0158ffeb4b4d3e9bbdfc5ba438c566b8da1",
+    "runtime/edge-scale-support/context/complete.json": "7787b9f64cbaa98198c6fc3df4f7546f36748d041aeb68674451ebabd440977e",
+    "runtime/edge-sparse-support/confirm/complete.json": "c821b5670bb6b6b99a8304e6683fd800b48521c8c160ccad379372f23e4a5038",
+    "delivery/two-primary-reviewed/acceptance.json": "c039d00b62e38d9612d5fd11ff2fbdb8ff36046e87e14ae485d2e32a424f4d6f",
+    "runtime/edge-scale-support/evaluation/base/NAVHARD/navhard-verified.json": "6ea0f5ed756e0a6b7cb957953ac20890a3662b8e430f5e0d8f10fdb200dc38d1",
+    "runtime/edge-scale-support/evaluation/base/TEST/v2-verified.json": "623545622067906e780f33f25d24ccbd16bfb76128d0b2f35bed280b7a9fca2f",
+    "runtime/edge-scale-support/evaluation/base/TEST/v1-verified.json": "300b3cdcc717802b2291a845bbe14b8921819b7cb32de3ccda68ee7dda126134",
+    "runtime/edge-scale-support/evaluation/aux/NAVHARD/navhard-verified.json": "a4bdddd59740faef85963b2c06d5c5b98186a51cb260f8a72e924f1be12b1601",
+    "runtime/edge-scale-support/evaluation/aux/TEST/v2-verified.json": "4b47b273487a88722f88928f26a3fff3ffd58ea52dbcac003c940f11f13f810a",
+    "runtime/edge-scale-support/evaluation/aux/TEST/v1-verified.json": "fd9875185fd9c84fd0dbd8c1453b6c045963dfabdc7dad0f44e23d7ab277beb7"
+  }
+}

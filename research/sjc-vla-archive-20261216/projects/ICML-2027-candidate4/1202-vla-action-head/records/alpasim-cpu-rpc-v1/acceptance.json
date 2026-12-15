@@ -1,0 +1,209 @@
+{
+  "status": "cpu_rpc_fixture_pass",
+  "real_rpc_calls": true,
+  "direct_actor_forward": "synthetic weights and features",
+  "native_il_forward": "fixture backend",
+  "privileged_rpcs_rejected": true,
+  "first_observation_identity": {
+    "camera_us": 3500000,
+    "history_us": [
+      2000000,
+      2500000,
+      3000000,
+      3500000
+    ],
+    "inference_seed": 20261122,
+    "command": 0,
+    "rgb_sha256": "61f59be63f36ce12a92746130b9c3565ada72958b5159153bda2205545921111",
+    "initial_aux_sha256": "e2ec1148a369ecff712740304d0aa43d914731141903c89f87117e4d64091a63",
+    "initial_rig_pose_sha256": "fcf6999c4a020246a8a1e58fda5b30ca519802f4f60205108a97d98d9d2b0be3"
+  },
+  "arms": {
+    "native": {
+      "trace": [
+        {
+          "arm": "native",
+          "decision": 0,
+          "inference_seed": 20261122,
+          "camera_us": 3500000,
+          "history_us": [
+            2000000,
+            2500000,
+            3000000,
+            3500000
+          ],
+          "command": 0,
+          "waypoints_us": [
+            4000000,
+            4500000,
+            5000000,
+            5500000,
+            6000000,
+            6500000,
+            7000000,
+            7500000
+          ],
+          "elapsed_s": 0.0014667389914393425,
+          "rgb_sha256": "61f59be63f36ce12a92746130b9c3565ada72958b5159153bda2205545921111",
+          "rgb_shape": [
+            64,
+            96,
+            3
+          ],
+          "initial_aux_sha256": "e2ec1148a369ecff712740304d0aa43d914731141903c89f87117e4d64091a63",
+          "initial_rig_pose_sha256": "fcf6999c4a020246a8a1e58fda5b30ca519802f4f60205108a97d98d9d2b0be3"
+        },
+        {
+          "arm": "native",
+          "decision": 1,
+          "inference_seed": 20261123,
+          "camera_us": 3600000,
+          "history_us": [
+            2100000,
+            2600000,
+            3100000,
+            3600000
+          ],
+          "command": 0,
+          "waypoints_us": [
+            4100000,
+            4600000,
+            5100000,
+            5600000,
+            6100000,
+            6600000,
+            7100000,
+            7600000
+          ],
+          "elapsed_s": 0.0004803010087925941
+        }
+      ],
+      "responses": [
+        {
+          "candidate_count": 1,
+          "timestamps_us": [
+            3500000,
+            4000000,
+            4500000,
+            5000000,
+            5500000,
+            6000000,
+            6500000,
+            7000000,
+            7500000
+          ],
+          "max_coordinate_error_m": 9.676867804842004e-07
+        },
+        {
+          "candidate_count": 1,
+          "timestamps_us": [
+            3600000,
+            4100000,
+            4600000,
+            5100000,
+            5600000,
+            6100000,
+            6600000,
+            7100000,
+            7600000
+          ],
+          "max_coordinate_error_m": 7.71346929440142e-07
+        }
+      ],
+      "session": "dfeefe4b-5383-4b5d-979a-a73525ab3ada"
+    },
+    "direct": {
+      "trace": [
+        {
+          "arm": "direct",
+          "decision": 0,
+          "inference_seed": 20261122,
+          "camera_us": 3500000,
+          "history_us": [
+            2000000,
+            2500000,
+            3000000,
+            3500000
+          ],
+          "command": 0,
+          "waypoints_us": [
+            4000000,
+            4500000,
+            5000000,
+            5500000,
+            6000000,
+            6500000,
+            7000000,
+            7500000
+          ],
+          "elapsed_s": 0.0718606419977732,
+          "rgb_sha256": "61f59be63f36ce12a92746130b9c3565ada72958b5159153bda2205545921111",
+          "rgb_shape": [
+            64,
+            96,
+            3
+          ],
+          "initial_aux_sha256": "e2ec1148a369ecff712740304d0aa43d914731141903c89f87117e4d64091a63",
+          "initial_rig_pose_sha256": "fcf6999c4a020246a8a1e58fda5b30ca519802f4f60205108a97d98d9d2b0be3"
+        },
+        {
+          "arm": "direct",
+          "decision": 1,
+          "inference_seed": 20261123,
+          "camera_us": 3600000,
+          "history_us": [
+            2100000,
+            2600000,
+            3100000,
+            3600000
+          ],
+          "command": 0,
+          "waypoints_us": [
+            4100000,
+            4600000,
+            5100000,
+            5600000,
+            6100000,
+            6600000,
+            7100000,
+            7600000
+          ],
+          "elapsed_s": 0.0022866300132591277
+        }
+      ],
+      "responses": [
+        {
+          "candidate_count": 1,
+          "timestamps_us": [
+            3500000,
+            4000000,
+            4500000,
+            5000000,
+            5500000,
+            6000000,
+            6500000,
+            7000000,
+            7500000
+          ],
+          "max_coordinate_error_m": 2.1111605050805338e-06
+        },
+        {
+          "candidate_count": 1,
+          "timestamps_us": [
+            3600000,
+            4100000,
+            4600000,
+            5100000,
+            5600000,
+            6100000,
+            6600000,
+            7100000,
+            7600000
+          ],
+          "max_coordinate_error_m": 1.155465504609765e-06
+        }
+      ],
+      "session": "8240c7ee-aaa7-4adf-8059-c995c2e242bd"
+    }
+  }
+}

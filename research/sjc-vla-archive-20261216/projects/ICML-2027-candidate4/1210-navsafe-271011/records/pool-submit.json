@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "c4-dec10-navsafe-single-271011-b-full",
+  "group": "c4-dec10-navsafe-271011",
+  "priority": -55,
+  "submitted": "2026-12-10T09:46:30.928453+00:00",
+  "submitted_ns": 1796895990928468588,
+  "argv": [
+    "{python}",
+    "-Bu",
+    "{workspace}/ICML-2027-candidate4/1210-navsafe-271011/code/drive.py",
+    "full",
+    "--lanes",
+    "4"
+  ],
+  "cwd": "{workspace}/ICML-2027-candidate4/1210-navsafe-271011",
+  "resources": {
+    "gpus": 16,
+    "cpus": 162,
+    "memory_gb": 1250.0
+  },
+  "environment": {},
+  "after": [],
+  "requires_status": [
+    {
+      "path": "/mnt/workspace/ICML-2027-candidate4/1210-navsafe-271011/runtime/edge-external/navsafe/engineering/complete.json",
+      "status": "NAVSAFE_SINGLE_271011_ENGINEERING_PAIRED"
+    }
+  ],
+  "labels": {
+    "mode": "production"
+  },
+  "required_paths": [
+    "/dev/shm/candidate4-navsafe-dlc1eyurd7t0qa1g",
+    "/mnt/workspace/ICML-2027-candidate4/1210-navsafe-271011/runtime/edge-external/navsafe/freeze.json"
+  ],
+  "code_files": {
+    "{workspace}/ICML-2027-candidate4/1207-ranked-head-selection/code/selected_actor.py": "648676d8f523d2faf5c0c945a1b62f8dbe11cb4edd15ac29b918a8e3ab4cea7a",
+    "{workspace}/ICML-2027-candidate4/1210-navsafe-271011/code/drive.py": "436052aa5df03bd236552dd317321bf80e3ca42a881246370bb934d63b582099",
+    "{workspace}/ICML-2027-candidate4/1207-shared-generator-scorers/code/scorer_actor.py": "9aa02d288b42f53fdb2af93ce60cf3171d4cd704cdd1f98253489eb42ff9c947",
+    "{workspace}/ICML-2027-candidate4/1210-navsafe-271011/code/scene.py": "f21e94b3d81fec86d38e1c9031fc5cbd205e36c942e788612f10f6b4e0e84408",
+    "{workspace}/ICML-2027-candidate4/1210-navsafe-271011/code/navsafe_scene.sh": "88f39d1ac7ea40a575b5df9c5e818a22f7ac5d77162aef2c106cc53b615e55fc",
+    "{workspace}/ICML-2027-candidate4/1210-navsafe-271011/code/actor.py": "99e3b1d9f0929aa58aa88a82c08c179ede9e8bdf4dae048a96713351f30157f1"
+  },
+  "exclusive": false,
+  "stall_seconds": null,
+  "timeout_seconds": 43200.0,
+  "allow_idle_fill": true
+}

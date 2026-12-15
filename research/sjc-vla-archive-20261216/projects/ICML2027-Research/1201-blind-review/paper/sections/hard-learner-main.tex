@@ -1,0 +1,26 @@
+\paragraph{Hard certificates as supervision for action selection.}
+We train a fixed logistic failure scorer on 90 reconstruction anchors from 13 recordings. Its inputs are the public candidate paths, six relative-motion scripts, slot and family, and a geometric marginal failure prior. The student receives only queried or certified binary labels. We freeze every choice before obtaining native outcomes for 67 new anchors from 33 recordings excluded from training. The endpoint averages failure across the six worlds for the chosen action. Sixteen recording-balanced training orders share the same budget and are averaged within each test anchor.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Training-disjoint recording failure rates (\%). The first five methods each pay 768 training queries. The last column restricts selection to at least 80\% of the menu's fastest forward progress.}
+\label{tab:hard-learner-main}
+\begin{tabular}{lrr}
+\toprule
+Training supervision & All slots & Progress floor\\
+\midrule
+Shared GBS & 21.75 & 51.71\\
+Action-local Bayes & 22.39 & 52.19\\
+Exhaustive order & 22.37 & 51.68\\
+Spread paid-only & 21.10 & 51.41\\
+Same GBS queries, paid-only & 22.71 & 51.93\\
+Source-fixed slot order & 24.88 & 51.99\\
+Full supervision & 21.64 & 50.75\\
+Zero queries & 57.21 & 57.21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Shared GBS makes 2,054 hard labels available on average, versus 1,481 for action-local Bayes and 768 for the paid-only controls. Every acquired certificate agrees with native training truth. The GBS difference is $-0.64$ percentage points against local Bayes (paired recording-level 95\% CI $[-1.74,0.26]$), $-0.96$ against the same paid queries ($[-3.00,0.74]$), and $+0.65$ against paid queries spread across all training anchors ($[-0.29,1.71]$). The difference from the source-fixed slot is $-3.12$ points ($[-6.81,0.08]$). The results establish greater training-label coverage, with no resolved gain in downstream selection. Only 29.94\% of the unrestricted GBS choices meet the progress floor. Re-selecting within the feasible set gives 51.71\% failure, versus 48.76\% for its true best action and 49.25\% for its slowest feasible action. Appendix~\ref{app:hard-learner} gives protocol and secondary budgets.

@@ -1,0 +1,70 @@
+--- public/tools/alpamayo1-5/src/alpamayo1_5/models/alpamayo1_5.py
++++ public/tools/alpamayo1-5/src/alpamayo1_5/models/alpamayo1_5.py
+@@ -568,57 +568,23 @@
+         ).to(device)
+         unguided_prefix_mask = unguided_input_ids.ne(self.tokenizer.pad_token_id).long()
+ 
+-        # Step 1: Prefill unguided prefix ONCE with original batch (B samples).
+-        # Vision encoder runs only once — no pixel_values repetition needed.
+-        unguided_prefill_outputs = self.vlm(
+-            input_ids=unguided_input_ids,
+-            attention_mask=unguided_prefix_mask,
++        # Single candidate: one causal forward gives both prompt and generated-token KV.
++        if n_samples_total != 1:
++            raise ValueError("NAVSIM CFG adapter requires one candidate")
++        generated_tokens = vlm_outputs.sequences[:, input_ids.shape[1]:]
++        full_unguided_tokens = torch.cat([unguided_input_ids, generated_tokens], dim=1)
++        full_mask = full_unguided_tokens.ne(self.tokenizer.pad_token_id).long()
++        unguided_vlm_outputs = self.vlm(
++            input_ids=full_unguided_tokens,
++            attention_mask=full_mask,
++            mm_token_type_ids=full_unguided_tokens.eq(self.vlm.config.image_token_id).long(),
+             image_grid_thw=tokenized_data.get("image_grid_thw"),
+             pixel_values=tokenized_data.get("pixel_values"),
+             use_cache=True,
+             logits_to_keep=1,
+         )
+-
+-        # Step 2: Repeat KV cache for n_samples_total (cheap memory copy, no recomputation)
+-        # Free the prefill outputs first — we only need the KV cache, not the logits
+-        unguided_prompt_cache = unguided_prefill_outputs.past_key_values
+-        del unguided_prefill_outputs
+-        torch.cuda.empty_cache()
+-        unguided_prompt_cache.batch_repeat_interleave(n_samples_total)
+-
+-        # Step 3: Forward generated_tokens (which differ per sample) using the repeated
+-        # KV cache. No pixel_values needed — images are already encoded in the cache.
+-        generated_tokens = vlm_outputs.sequences[:, input_ids.shape[1] :]
+-        unguided_prefix_len = unguided_input_ids.shape[1]
+-        gen_len = generated_tokens.shape[1]
+-
+-        prefix_mask_repeated = unguided_prefix_mask.repeat_interleave(n_samples_total, dim=0)
+-        gen_mask = generated_tokens.ne(self.tokenizer.pad_token_id).long()
+-        full_attention_mask = torch.cat([prefix_mask_repeated, gen_mask], dim=1)
+-
+-        cache_position = torch.arange(
+-            unguided_prefix_len,
+-            unguided_prefix_len + gen_len,
+-            device=device,
+-            dtype=torch.long,
+-        )
+-
+-        unguided_vlm_outputs = self.vlm(
+-            input_ids=generated_tokens,
+-            attention_mask=full_attention_mask,
+-            past_key_values=unguided_prompt_cache,
+-            cache_position=cache_position,
+-            use_cache=True,
+-            logits_to_keep=1,
+-        )
+         unguided_prompt_cache = unguided_vlm_outputs.past_key_values
+         del unguided_vlm_outputs.logits
+-        torch.cuda.empty_cache()
+-
+-        full_unguided_tokens = torch.cat(
+-            [torch.repeat_interleave(unguided_input_ids, n_samples_total, dim=0), generated_tokens],
+-            dim=1,
+-        )
+         unguided_offset = self._find_eos_offset(
+             sequences=full_unguided_tokens,
+             eos_token_id=eos_token_id,

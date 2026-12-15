@@ -1,0 +1,97 @@
+{
+  "roles": {
+    "A": "human-six-e10-a00",
+    "B": "proposal-ensemble-se2-mean"
+  },
+  "readout_manifest": {
+    "path": "delivery/edge-g2-ab-human/shared-models.json",
+    "sha256": "ebefe8fac3f1e26497bf9bcf5f13a7d483f8d0c5f7ff59ca146f43a79bc7ba74"
+  },
+  "same_real_navtest_forecasts_in_both_protocols": true,
+  "bootstraps_NAVTEST": 10000,
+  "seed_NAVTEST": 271769,
+  "contrasts": {
+    "v1": {
+      "A": 94.58727460040164,
+      "B": 93.41191771477301,
+      "difference_A_minus_B": 1.175356885628632,
+      "ci95": [
+        0.8315016165833539,
+        1.5058968913879636
+      ],
+      "population": 12146,
+      "recordings": 44,
+      "native": [
+        {
+          "path": "runtime/edge-target-explore/human-same-anchor-ab/initial/TEST/v1/complete.json",
+          "sha256": "2aa9e659066f31deb4d798227b60c4f486c45560f195d71cf3e907a525f2c143"
+        },
+        {
+          "path": "runtime/edge-external/proposal-ensemble-exact-cpu/official/TEST/native-v1/complete.json",
+          "sha256": "773f8d04a24a7be57784c047be7a9b714c7ef55a562cd70ac48b88db05931141"
+        }
+      ]
+    },
+    "v2": {
+      "A": 92.05782666986381,
+      "B": 92.96121286766281,
+      "difference_A_minus_B": -0.9033861977990004,
+      "ci95": [
+        -1.1583845433214595,
+        -0.6739093840520383
+      ],
+      "population": 12146,
+      "recordings": 44,
+      "native": [
+        {
+          "path": "runtime/edge-target-explore/human-same-anchor-ab/selected-transfer/v2/complete.json",
+          "sha256": "e5572fb23179a47dc2b7bcf3de5710fb79b770ce67006df40effb3b81a5bb518"
+        },
+        {
+          "path": "runtime/edge-external/proposal-ensemble-exact-cpu/official/TEST/native-v2/complete.json",
+          "sha256": "fd5caa28ca6fd210e031c84f214acdff90260200b9af915bb65627615471342a"
+        }
+      ]
+    },
+    "NavHard": {
+      "difference_A_minus_B": -3.8338562313808153,
+      "ci95": [
+        -7.34315658979217,
+        0.5322625141933982
+      ],
+      "population": 225,
+      "recordings": 34,
+      "native": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/selected-transfer/navhard-accepted.json",
+        "sha256": "2322a1e572af20ce5f9828b82fd1ec957d35782c183c7fdecaa613222996ecc0"
+      }
+    },
+    "HUGSIM": {
+      "difference_A_minus_B": -0.05581401335046809,
+      "ci95": [
+        -0.08411542887814287,
+        -0.02853132079489339
+      ],
+      "population": 436,
+      "reconstructions": 81,
+      "first_executions": true,
+      "native": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/selected-transfer/hug-accepted.json",
+        "sha256": "25ede7fd8e820f088d0311ec576aea8f46d3ac31554e3610d9581cf6a3b0c8c6"
+      }
+    },
+    "WOD": {
+      "difference_A_minus_B": -0.4272437846544433,
+      "ci95": [
+        -0.5656475423535577,
+        -0.2926059469123744
+      ],
+      "frames": 479,
+      "sequences": 478,
+      "native": {
+        "path": "runtime/edge-target-explore/human-same-anchor-ab/selected-transfer/waymo-role-pairs.json",
+        "sha256": "f2b9f4bda8f4162b1a38d2ea43c49e1d7ebdfc0e5dba68171f21f99e28d62f6d"
+      }
+    }
+  }
+}

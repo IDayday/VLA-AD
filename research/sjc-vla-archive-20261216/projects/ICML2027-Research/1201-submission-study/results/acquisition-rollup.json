@@ -1,0 +1,299 @@
+{
+  "qwen5": {
+    "groups": 12,
+    "diffuse_calls": {
+      "exhaustive": 120,
+      "independent_bayes": 113,
+      "fixed": 78,
+      "gbs": 84,
+      "ec2": 84,
+      "lookahead": 81,
+      "independent_fixed_pilot": 80,
+      "shared_safe_first_pilot": 106,
+      "independent_safe_first_pilot": 113,
+      "bayes_q": 84,
+      "minimax_q": 81,
+      "optimistic_target": 80
+    },
+    "empirical90_calls": {
+      "independent_bayes": 80,
+      "lookahead": 74,
+      "gbs": 78,
+      "ec2": 78,
+      "bayes_tree": 74
+    },
+    "coarse_certificates": {
+      "cases": 12,
+      "outer": 66,
+      "inner": 62,
+      "local_outer": 73,
+      "local_inner": 71,
+      "loo_independent": 80,
+      "exactly_sandwiched": 10,
+      "ambiguous_at_midpoint": 21,
+      "center_witness_pairs": 19
+    },
+    "continuous_gap_sweep": {
+      "joint_inner": 63,
+      "joint_outer": 66,
+      "local_inner": 71,
+      "local_outer": 73,
+      "per_scene_exact_continuous": 10,
+      "calls": {
+        "fixed": 78,
+        "lookahead": 81,
+        "ec2": 84,
+        "gbs": 84,
+        "independent_bayes": 113,
+        "independent_empirical": 80,
+        "independent_fixed": 80
+      }
+    },
+    "paired_results": {
+      "fixed_local_to_joint": {
+        "reference": 80,
+        "alternative": 78,
+        "saved_calls": 2,
+        "fraction_saved": 0.025000000000000022,
+        "descriptive_cluster_bootstrap_95": [
+          0.0,
+          0.056818181818181816
+        ],
+        "groups_signed_less_equal_more": [
+          2,
+          10,
+          0
+        ]
+      },
+      "empirical90_local_to_gbs": {
+        "reference": 80,
+        "alternative": 78,
+        "saved_calls": 2,
+        "fraction_saved": 0.025000000000000022,
+        "descriptive_cluster_bootstrap_95": [
+          -0.058823529411764705,
+          0.0898876404494382
+        ],
+        "groups_signed_less_equal_more": [
+          3,
+          8,
+          1
+        ]
+      },
+      "empirical90_gbs_to_lookahead": {
+        "reference": 78,
+        "alternative": 74,
+        "saved_calls": 4,
+        "fraction_saved": 0.05128205128205132,
+        "descriptive_cluster_bootstrap_95": [
+          0.0,
+          0.10344827586206896
+        ],
+        "groups_signed_less_equal_more": [
+          3,
+          9,
+          0
+        ]
+      }
+    },
+    "bayes_prior_expectation": 75.14200439453126,
+    "minimax_worst_case_sum": 100
+  },
+  "confirm_qwen5": {
+    "groups": 8,
+    "diffuse_calls": {
+      "exhaustive": 80,
+      "independent_bayes": 80,
+      "fixed": 45,
+      "gbs": 62,
+      "ec2": 62,
+      "lookahead": 57,
+      "independent_fixed_pilot": 49,
+      "shared_safe_first_pilot": 78,
+      "independent_safe_first_pilot": 80,
+      "bayes_q": 62,
+      "minimax_q": 48,
+      "optimistic_target": 46
+    },
+    "empirical90_calls": {
+      "independent_bayes": 49,
+      "lookahead": 46,
+      "gbs": 45,
+      "ec2": 45,
+      "bayes_tree": 44
+    },
+    "coarse_certificates": {
+      "cases": 8,
+      "outer": 44,
+      "inner": 42,
+      "local_outer": 49,
+      "local_inner": 46,
+      "loo_independent": 49,
+      "exactly_sandwiched": 7,
+      "ambiguous_at_midpoint": 7,
+      "center_witness_pairs": 6
+    },
+    "continuous_gap_sweep": {
+      "joint_inner": 42,
+      "joint_outer": 44,
+      "local_inner": 46,
+      "local_outer": 48,
+      "per_scene_exact_continuous": 7,
+      "calls": {
+        "fixed": 45,
+        "lookahead": 57,
+        "ec2": 61,
+        "gbs": 61,
+        "independent_bayes": 80,
+        "independent_empirical": 48,
+        "independent_fixed": 48
+      }
+    },
+    "paired_results": {
+      "fixed_local_to_joint": {
+        "reference": 49,
+        "alternative": 45,
+        "saved_calls": 4,
+        "fraction_saved": 0.08163265306122447,
+        "descriptive_cluster_bootstrap_95": [
+          0.0,
+          0.19230769230769232
+        ],
+        "groups_signed_less_equal_more": [
+          2,
+          6,
+          0
+        ]
+      },
+      "empirical90_local_to_gbs": {
+        "reference": 49,
+        "alternative": 45,
+        "saved_calls": 4,
+        "fraction_saved": 0.08163265306122447,
+        "descriptive_cluster_bootstrap_95": [
+          0.0,
+          0.19230769230769232
+        ],
+        "groups_signed_less_equal_more": [
+          2,
+          6,
+          0
+        ]
+      },
+      "empirical90_gbs_to_lookahead": {
+        "reference": 45,
+        "alternative": 46,
+        "saved_calls": -1,
+        "fraction_saved": -0.022222222222222143,
+        "descriptive_cluster_bootstrap_95": [
+          -0.06521739130434782,
+          0.0
+        ],
+        "groups_signed_less_equal_more": [
+          0,
+          7,
+          1
+        ]
+      }
+    },
+    "bayes_prior_expectation": 51.838165283203125,
+    "minimax_worst_case_sum": 70
+  },
+  "mixed26": {
+    "groups": 12,
+    "diffuse_calls": {
+      "exhaustive": 624,
+      "independent_bayes": 604,
+      "fixed": 360,
+      "gbs": 385,
+      "ec2": 386,
+      "lookahead": 391,
+      "independent_fixed_pilot": 404,
+      "shared_safe_first_pilot": 565,
+      "independent_safe_first_pilot": 604,
+      "optimistic_target": 399
+    },
+    "empirical90_calls": {
+      "independent_bayes": 410,
+      "lookahead": 363,
+      "gbs": 361,
+      "ec2": 361
+    },
+    "coarse_certificates": {
+      "cases": 12,
+      "outer": 345,
+      "inner": 307,
+      "local_outer": 384,
+      "local_inner": 361,
+      "loo_independent": 408,
+      "exactly_sandwiched": 8,
+      "ambiguous_at_midpoint": 54,
+      "center_witness_pairs": 52
+    },
+    "continuous_gap_sweep": {
+      "joint_inner": 311,
+      "joint_outer": 342,
+      "local_inner": 361,
+      "local_outer": 384,
+      "per_scene_exact_continuous": 8,
+      "calls": {
+        "fixed": 359,
+        "lookahead": 384,
+        "ec2": 379,
+        "gbs": 379,
+        "independent_bayes": 604,
+        "independent_empirical": 408,
+        "independent_fixed": 404
+      }
+    },
+    "paired_results": {
+      "fixed_local_to_joint": {
+        "reference": 404,
+        "alternative": 360,
+        "saved_calls": 44,
+        "fraction_saved": 0.1089108910891089,
+        "descriptive_cluster_bootstrap_95": [
+          0.020770658699011336,
+          0.1978729003359462
+        ],
+        "groups_signed_less_equal_more": [
+          6,
+          6,
+          0
+        ]
+      },
+      "empirical90_local_to_gbs": {
+        "reference": 410,
+        "alternative": 361,
+        "saved_calls": 49,
+        "fraction_saved": 0.11951219512195121,
+        "descriptive_cluster_bootstrap_95": [
+          0.03403014283535811,
+          0.20841683366733466
+        ],
+        "groups_signed_less_equal_more": [
+          9,
+          3,
+          0
+        ]
+      },
+      "empirical90_gbs_to_lookahead": {
+        "reference": 361,
+        "alternative": 363,
+        "saved_calls": -2,
+        "fraction_saved": -0.005540166204986097,
+        "descriptive_cluster_bootstrap_95": [
+          -0.029941616766467064,
+          0.02203856749311295
+        ],
+        "groups_signed_less_equal_more": [
+          2,
+          5,
+          5
+        ]
+      }
+    },
+    "bayes_prior_expectation": null,
+    "minimax_worst_case_sum": null
+  }
+}
