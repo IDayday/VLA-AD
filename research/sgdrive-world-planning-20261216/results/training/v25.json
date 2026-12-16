@@ -1,0 +1,33 @@
+{
+  "config": {
+    "seed": 42,
+    "epochs": 24,
+    "lr": 0.0003,
+    "global_batch": 256,
+    "train_size": 103288,
+    "weight_decay": 0.01,
+    "optimizer": "fused AdamW",
+    "clip": 1.0,
+    "steps": 9696,
+    "loss_weights": [
+      1.0,
+      0.20000000298023224,
+      0.5,
+      0.5
+    ],
+    "deployment": "SGDrive RL anchor + Edge F0",
+    "variants": [
+      "independent",
+      "late",
+      "split"
+    ],
+    "k": [
+      64,
+      25
+    ],
+    "order": "$SGROOT/research_v2/order_{rank}.npy",
+    "architecture": "World4Scorer, 3 independent blocks and variant-specific tied final block"
+  },
+  "draws": 2482176,
+  "elapsed": 805.7300295121968
+}

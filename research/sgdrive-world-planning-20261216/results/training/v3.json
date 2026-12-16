@@ -1,0 +1,31 @@
+{
+  "config": {
+    "seed": 42,
+    "epochs": 24,
+    "lr": 0.0003,
+    "global_batch": 256,
+    "train_size": 103288,
+    "weight_decay": 0.01,
+    "optimizer": "fused AdamW",
+    "clip": 1.0,
+    "steps": 9696,
+    "loss_weights": {
+      "utility": 1.0,
+      "listwise": 0.2,
+      "components": 0.5,
+      "corners": 0.5
+    },
+    "deployment": "SGDrive RL",
+    "variants": [
+      "flat",
+      "structured",
+      "relative",
+      "blind_relative"
+    ],
+    "k": 25,
+    "relative_loss": "gain/loss/rescue/break equal BCE",
+    "init": 42
+  },
+  "draws": 2482176,
+  "elapsed": 249.56534447334707
+}

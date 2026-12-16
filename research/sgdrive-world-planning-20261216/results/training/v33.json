@@ -1,0 +1,29 @@
+{
+  "config": {
+    "seed": 42,
+    "variants": [
+      "frame",
+      "same",
+      "switch"
+    ],
+    "lr": 0.0003,
+    "epochs": 24,
+    "steps": 9696,
+    "global_batch": 256,
+    "optimizer": "fused AdamW",
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "train_size": 103288,
+    "valid_pairs": 85216,
+    "padding": "zero weight",
+    "K": 6,
+    "loss": [
+      "absolute pose and local dynamics",
+      "plus adjacent same-index",
+      "plus all adjacent combinations"
+    ],
+    "inputs": "frozen V15, V25, V26; measured ego"
+  },
+  "draws": 2478912,
+  "elapsed": 499.80174754559994
+}

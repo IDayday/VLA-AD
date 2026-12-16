@@ -1,0 +1,22 @@
+{
+  "config": {
+    "seed": 42,
+    "epochs": 24,
+    "lr": 0.0003,
+    "global_batch": 256,
+    "train_size": 103288,
+    "weight_decay": 0.01,
+    "optimizer": "fused AdamW",
+    "clip": 1.0,
+    "steps": 9696,
+    "loss_weights": {
+      "utility": 1.0,
+      "listwise": 0.2,
+      "components": 0.5,
+      "corners": 0.5
+    },
+    "deployment": "SGDrive RL"
+  },
+  "draws": 2482176,
+  "elapsed": 211.92688077874482
+}

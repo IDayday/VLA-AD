@@ -1,0 +1,62 @@
+{
+  "config": {
+    "seed": 42,
+    "epochs": 24,
+    "lr": 0.0003,
+    "global_batch": 256,
+    "train_size": 103288,
+    "weight_decay": 0.01,
+    "optimizer": "fused AdamW",
+    "clip": 1.0,
+    "steps": 9696,
+    "loss_weights": [
+      [
+        1.0,
+        0.20000000298023224,
+        0.5,
+        0.5,
+        0.0
+      ],
+      [
+        1.0,
+        0.20000000298023224,
+        0.5,
+        0.5,
+        1.0
+      ],
+      [
+        1.0,
+        0.20000000298023224,
+        0.5,
+        0.5,
+        1.0
+      ]
+    ],
+    "deployment": "SGDrive RL anchor + Edge F0",
+    "variants": [
+      "outcome",
+      "scene",
+      "realized"
+    ],
+    "k": [
+      64,
+      25
+    ],
+    "order": "$SGROOT/research_v2/order_{rank}.npy",
+    "world4scorer": {
+      "layers": 4,
+      "width": 256,
+      "heads": 1,
+      "realized": 384
+    },
+    "targets": {
+      "token_exact": true,
+      "scenes": 103288,
+      "source": "$SGROOT/references/w4s_assets/realized_future_emb_navtrain_f7_camf0.pt",
+      "time": 1797372003.6985679,
+      "training_only": true
+    }
+  },
+  "draws": 2482176,
+  "elapsed": 1157.998448126018
+}

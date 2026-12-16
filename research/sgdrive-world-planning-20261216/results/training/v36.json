@@ -1,0 +1,28 @@
+{
+  "config": {
+    "seed": 42,
+    "variants": [
+      "slope",
+      "rate",
+      "rate_pair"
+    ],
+    "lr": 0.0003,
+    "epochs": 24,
+    "steps": 9696,
+    "global_batch": 256,
+    "optimizer": "fused AdamW",
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "train_size": 103288,
+    "valid_pairs": 85216,
+    "padding": "zero weight",
+    "K": 6,
+    "loss": [
+      "travel allocation and smoothness",
+      "same intent adjacent intervals"
+    ],
+    "inputs": "frozen V15, V25, V26; measured ego"
+  },
+  "draws": 2478912,
+  "elapsed": 160.03988118097186
+}

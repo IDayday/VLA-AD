@@ -1,0 +1,91 @@
+{
+  "config": {
+    "seed": 42,
+    "epochs": 24,
+    "lr": 0.0003,
+    "global_batch": 256,
+    "train_size": 103288,
+    "weight_decay": 0.01,
+    "optimizer": "fused AdamW",
+    "clip": 1.0,
+    "steps": 9696,
+    "loss_weights": [
+      1.0,
+      1.0,
+      0.20000000298023224,
+      0.5,
+      0.5
+    ],
+    "deployment": "SGDrive RL anchor plus frozen visual context",
+    "variants": [
+      "sg",
+      "front",
+      "edge",
+      "sg_front",
+      "fusion",
+      "fusion_mask"
+    ],
+    "k": 94,
+    "action_target": {
+      "occupied": [
+        103288.0,
+        103288.0,
+        103288.0,
+        103288.0,
+        103288.0
+      ],
+      "different": [
+        50231.0,
+        66062.0,
+        65816.0,
+        69176.0,
+        58269.0
+      ],
+      "target_pdms": [
+        [
+          33.624680566567335,
+          65.62650855701328,
+          88.30930228901899,
+          72.01025142977765,
+          46.05655773238344
+        ],
+        [
+          60.25212748509543,
+          90.02758312866382,
+          99.24732556268106,
+          95.6962207918559,
+          72.94565262065929
+        ]
+      ],
+      "zero_bins": [
+        34808,
+        7305,
+        120,
+        2566,
+        21942
+      ],
+      "no_positive_scenes": 5
+    },
+    "order": "$SGROOT/research_v2/order_{rank}.npy",
+    "registers": 16,
+    "edge": {
+      "start": 1797371125.939023,
+      "cmd": [
+        "research_v21/pack.py"
+      ],
+      "workers": 32,
+      "spec": "alpamayo2edge_native2048_direct3cam4time_current8x8_history4x4_text16_v1",
+      "model": "$ARTIFACTS/qwen_drive_64_wta_20261128/runtime/alpamayo2_edge_model",
+      "inputs": [
+        "prefix"
+      ],
+      "layout": "3 cameras x (3 history at 2x2 + current 4x4) + 4 text groups; non-overlapping mean in fp32 to bf16",
+      "source": "$ARTIFACTS/qwen_drive_64_wta_20261128/data",
+      "navtrain": 103288,
+      "seconds": 95.29442715644836,
+      "navtest": 12146
+    }
+  },
+  "draws": 2482176,
+  "elapsed": 805.9028972312808
+}
