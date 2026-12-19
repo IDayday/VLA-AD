@@ -1,0 +1,139 @@
+{
+  "policy": {
+    "scope": "ReCogDrive Stage 2 SFT",
+    "epoch_numbering": "one_based",
+    "early_epochs": [
+      1,
+      5,
+      20,
+      50
+    ],
+    "start": 100,
+    "interval": 10,
+    "include_final": true,
+    "validation_each_epoch": true,
+    "keep_native_top_k": 5,
+    "promote": {
+      "val_loss": "min",
+      "dev_solo_PDMS": "max",
+      "dev_solo_F": "max",
+      "dev_pair_both": "max",
+      "dev_coverage_K64": "max"
+    },
+    "first_on_tie": true,
+    "model_selection": "val_loss",
+    "development_stratum": "1-0",
+    "never_select_on": [
+      "2-0",
+      "2-1",
+      "navtest"
+    ]
+  },
+  "epochs": [
+    1,
+    5,
+    20,
+    50,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190,
+    200
+  ],
+  "runs": {
+    "D0-19": {
+      "run": "D0-19",
+      "latest_epoch": 51,
+      "selection": "val_loss",
+      "best": {
+        "val_loss": {
+          "epoch": 36,
+          "step": 23940,
+          "sha256": "8bb7f2696dab43e517d8922a472e390fefb3efa563326f56db197e993a405cc3",
+          "bytes": 463448633,
+          "file": "epoch036-step23940-full.ckpt",
+          "full": true,
+          "value": 0.015573064796626568,
+          "direction": "min"
+        },
+        "dev_solo_PDMS": {
+          "epoch": 50,
+          "step": 33250,
+          "sha256": "7f10cccdc711babd2810be5bd994472efd94d6d828874302f91c895b6e0a245e",
+          "bytes": 463448633,
+          "file": "epoch050-step33250-full.ckpt",
+          "full": true,
+          "value": 0.7942353268046757,
+          "direction": "max"
+        },
+        "dev_solo_F": {
+          "epoch": 50,
+          "step": 33250,
+          "sha256": "7f10cccdc711babd2810be5bd994472efd94d6d828874302f91c895b6e0a245e",
+          "bytes": 463448633,
+          "file": "epoch050-step33250-full.ckpt",
+          "full": true,
+          "value": 0.7434025129248241,
+          "direction": "max"
+        },
+        "dev_coverage_K64": {
+          "epoch": 50,
+          "step": 33250,
+          "sha256": "7f10cccdc711babd2810be5bd994472efd94d6d828874302f91c895b6e0a245e",
+          "bytes": 463448633,
+          "file": "epoch050-step33250-full.ckpt",
+          "full": true,
+          "value": 3.3820715738621927,
+          "direction": "max"
+        },
+        "dev_pair_both": {
+          "epoch": 50,
+          "step": 33250,
+          "sha256": "7f10cccdc711babd2810be5bd994472efd94d6d828874302f91c895b6e0a245e",
+          "bytes": 463448633,
+          "file": "epoch050-step33250-full.ckpt",
+          "full": true,
+          "value": 0.3960995370370371,
+          "direction": "max"
+        }
+      },
+      "pending": [],
+      "requested": [
+        1,
+        5,
+        20,
+        50,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "scored": [
+        1,
+        5,
+        20,
+        50
+      ],
+      "snapshots": [
+        1,
+        5,
+        20,
+        36,
+        50
+      ]
+    }
+  }
+}

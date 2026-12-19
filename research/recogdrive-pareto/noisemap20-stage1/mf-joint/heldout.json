@@ -1,0 +1,164 @@
+{
+  "folds": {
+    "train": {
+      "frames": 570,
+      "logs": 81
+    },
+    "cal": {
+      "frames": 167,
+      "logs": 23
+    },
+    "eval": {
+      "frames": 263,
+      "logs": 41
+    }
+  },
+  "cal": {
+    "file": "8532fd9b971a963aa77faa0456576e407814a25e98f990527f50e614af3230c8",
+    "sources": {
+      "config.json": "3ff319a6f437215e05ed7726783ea3190d247ee4cd5c40ade52808b61342ad79",
+      "joint_eval.py": "475f134450a35f27949d3a96f92d51d55844c2b79f7da57d682bddce46113542",
+      "held_policy.py": "280e89a92f0fec620ea899c885cb6a5a0f0ca157608a4d7ce81ef3ac2fa2e9d3",
+      "conditional.py": "e0d74f7c969e74e5df050e9a2a4224148750dc903f1fba2f56b53ee972cc46d2",
+      "noise_policy.py": "88e29d8904e266143706fa78c40d26e19957882d8dc163f57eba559dc71b1565",
+      "cal.npz": "ba1896ff7db9e66b9a0e44b16ff119ea69d2af4dbc3b6e632577645aab7b69d9",
+      "weights": "4ba553e8294b06eca097085360f7b4dd4f994818b22252eb82e9ff4c6a6e6fc1",
+      "noise_weights": "8a806211d72127d338181a11c04096f12dda69579a3524eaafdc32e34d8b6ccc",
+      "mode": "learned"
+    },
+    "fold": "cal",
+    "keys": [
+      802041,
+      802042,
+      802043
+    ],
+    "seeds": [
+      19,
+      37,
+      71
+    ],
+    "arms": [
+      "iid",
+      "stratified",
+      "mixture",
+      "balanced"
+    ],
+    "steps": [
+      0,
+      50,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "routes": [
+      "top1",
+      "soft"
+    ],
+    "frames": 167,
+    "single_calls": 24048,
+    "replicate_extra": 11,
+    "single_max_abs": 7.05718994140625e-05,
+    "score_single_max_abs": 0.0,
+    "same_input_max_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "checks": [
+      34,
+      17,
+      4,
+      22
+    ],
+    "extra_checks": [
+      0,
+      0,
+      0,
+      3
+    ],
+    "max_scalar_error": 0.0,
+    "replay": {
+      "sha": "2eb9521d0c00ee19bb59d912ef40d88ec24bff16b0d5ff89a8a5c3104bcb7c57",
+      "fold": "cal",
+      "frames": 167,
+      "workers": 17,
+      "seconds": 2.136411819985369
+    },
+    "wall": 27.88305264900555
+  },
+  "eval": {
+    "file": "68c52be44de15f31d8037f2ad9779879b4449733b10fbf8d92643aca319c74a1",
+    "sources": {
+      "config.json": "3ff319a6f437215e05ed7726783ea3190d247ee4cd5c40ade52808b61342ad79",
+      "joint_eval.py": "475f134450a35f27949d3a96f92d51d55844c2b79f7da57d682bddce46113542",
+      "held_policy.py": "280e89a92f0fec620ea899c885cb6a5a0f0ca157608a4d7ce81ef3ac2fa2e9d3",
+      "conditional.py": "e0d74f7c969e74e5df050e9a2a4224148750dc903f1fba2f56b53ee972cc46d2",
+      "noise_policy.py": "88e29d8904e266143706fa78c40d26e19957882d8dc163f57eba559dc71b1565",
+      "eval.npz": "b97491d1c153b2cfd658c71a35f119686de10415693578e3441643070f02f545",
+      "weights": "4ba553e8294b06eca097085360f7b4dd4f994818b22252eb82e9ff4c6a6e6fc1",
+      "noise_weights": "8a806211d72127d338181a11c04096f12dda69579a3524eaafdc32e34d8b6ccc",
+      "mode": "learned"
+    },
+    "fold": "eval",
+    "keys": [
+      802041,
+      802042,
+      802043
+    ],
+    "seeds": [
+      19,
+      37,
+      71
+    ],
+    "arms": [
+      "iid",
+      "stratified",
+      "mixture",
+      "balanced"
+    ],
+    "steps": [
+      0,
+      50,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "routes": [
+      "top1",
+      "soft"
+    ],
+    "frames": 263,
+    "single_calls": 37872,
+    "replicate_extra": 17,
+    "single_max_abs": 0.00013303756713867188,
+    "score_single_max_abs": 0.0,
+    "same_input_max_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "checks": [
+      34,
+      17,
+      0,
+      0
+    ],
+    "extra_checks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_scalar_error": 0.0,
+    "replay": {
+      "sha": "44225ab5387dbcdc600cd80f911a5ce6e5fc53a9e1209f828d263f12a71cd382",
+      "fold": "eval",
+      "frames": 263,
+      "workers": 17,
+      "seconds": 4.486945017997641
+    },
+    "wall": 36.72209280001698
+  }
+}

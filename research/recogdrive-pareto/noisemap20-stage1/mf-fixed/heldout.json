@@ -1,0 +1,156 @@
+{
+  "folds": {
+    "train": {
+      "frames": 570,
+      "logs": 81
+    },
+    "cal": {
+      "frames": 167,
+      "logs": 23
+    },
+    "eval": {
+      "frames": 263,
+      "logs": 41
+    }
+  },
+  "cal": {
+    "file": "93e627b92863e829b086f7c0bdb063836f5beaf6c48f1a2900015237e1f2f583",
+    "sources": {
+      "config.json": "d934e2a6fb43fe305301438d5b3efb1aefea64073c3eee61713abc121138000b",
+      "infer_one.py": "f431a11864bed3dcb2508a67b0df956ad17812cab41d219ca9693ee1569e3690",
+      "held_policy.py": "280e89a92f0fec620ea899c885cb6a5a0f0ca157608a4d7ce81ef3ac2fa2e9d3",
+      "cal.npz": "ba1896ff7db9e66b9a0e44b16ff119ea69d2af4dbc3b6e632577645aab7b69d9",
+      "weights": "0c25b608e27a36128086645c721588e1201b2e97ccdc59435172f919c8494023"
+    },
+    "fold": "cal",
+    "keys": [
+      802041,
+      802042,
+      802043
+    ],
+    "seeds": [
+      19,
+      37,
+      71
+    ],
+    "arms": [
+      "iid",
+      "stratified",
+      "mixture",
+      "balanced"
+    ],
+    "steps": [
+      0,
+      50,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "routes": [
+      "top1",
+      "soft"
+    ],
+    "frames": 167,
+    "single_calls": 24048,
+    "replicate_extra": 11,
+    "single_max_abs": 7.343292236328125e-05,
+    "score_single_max_abs": 0.0,
+    "same_input_max_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "checks": [
+      14,
+      7,
+      2,
+      33
+    ],
+    "extra_checks": [
+      0,
+      0,
+      0,
+      3
+    ],
+    "max_scalar_error": 0.0,
+    "replay": {
+      "sha": "2eb9521d0c00ee19bb59d912ef40d88ec24bff16b0d5ff89a8a5c3104bcb7c57",
+      "fold": "cal",
+      "frames": 167,
+      "workers": 7,
+      "seconds": 1.8959037000022363
+    },
+    "wall": 28.637254081026185
+  },
+  "eval": {
+    "file": "18f4417641f1a0b84d5a3b317854e3ea480869776d7ab7bdbd59514030ea1d05",
+    "sources": {
+      "config.json": "d934e2a6fb43fe305301438d5b3efb1aefea64073c3eee61713abc121138000b",
+      "infer_one.py": "f431a11864bed3dcb2508a67b0df956ad17812cab41d219ca9693ee1569e3690",
+      "held_policy.py": "280e89a92f0fec620ea899c885cb6a5a0f0ca157608a4d7ce81ef3ac2fa2e9d3",
+      "eval.npz": "b97491d1c153b2cfd658c71a35f119686de10415693578e3441643070f02f545",
+      "weights": "0c25b608e27a36128086645c721588e1201b2e97ccdc59435172f919c8494023"
+    },
+    "fold": "eval",
+    "keys": [
+      802041,
+      802042,
+      802043
+    ],
+    "seeds": [
+      19,
+      37,
+      71
+    ],
+    "arms": [
+      "iid",
+      "stratified",
+      "mixture",
+      "balanced"
+    ],
+    "steps": [
+      0,
+      50,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "routes": [
+      "top1",
+      "soft"
+    ],
+    "frames": 263,
+    "single_calls": 37872,
+    "replicate_extra": 17,
+    "single_max_abs": 0.0001316070556640625,
+    "score_single_max_abs": 0.0,
+    "same_input_max_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "checks": [
+      14,
+      7,
+      2,
+      53
+    ],
+    "extra_checks": [
+      0,
+      0,
+      0,
+      3
+    ],
+    "max_scalar_error": 0.0,
+    "replay": {
+      "sha": "44225ab5387dbcdc600cd80f911a5ce6e5fc53a9e1209f828d263f12a71cd382",
+      "fold": "eval",
+      "frames": 263,
+      "workers": 7,
+      "seconds": 2.6764119119907264
+    },
+    "wall": 39.40924652299145
+  }
+}

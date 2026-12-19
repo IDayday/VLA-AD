@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [两个课题阶段汇总](noisemap20-stage1/README.md) · [单轨四键](noisemap20-stage1/p1-value/README.md) · [31 条日志复核](noisemap20-stage1/p1-transfer/README.md) · [探索比较](noisemap20-stage1/p2-allocation/README.md) | 第 50 轮完整对照、高分 D0，ManeuverFlow 三种子三套在线训练 | 全量 D0 的受约束进度选类在两批验证日志上分别提高 2.82、2.98 分，相对 B 优势仍不确定。意图控制增强分散搜索效果，未证明单轨 RL 超越基座。 |
 | 2026-12-20 | [课题一单轨提分与分数归因](noisemap20-intent-value/README.md) · [执行任务](noisemap20-intent-value/SERVER_CODEX.md) · [GRPO](noisemap20-intent-value/GRPO.md) | 第 20 轮种子 19，复核 256 自然帧、两把控制键及训练表 | 固定全量 D0 改用高分路由，控制键 PDMS +2.50，F −0.78 个百分点。另有 13.90% 原训练槽未过 F。新增独立噪声检验与价值头脚本，尚无新增训练或自主实测。 |
 | 2026-12-20 | [课题二噪声导数](noisemap20-mf-noise/README.md) · [运算](noisemap20-mf-noise/code/directions.py) · [完整汇总](noisemap20-mf-noise/summary.json) | 训练折两个独立种子的均分样本，共 819,200 条，未增加训练查询 | 标准噪声处均值方向占交叉内积 93.91%。同请求另一条作连续分量基线，二阶矩降低 72.95%。尚未衡量连续策略的部署收益。 |
 | 2026-12-20 | [高分库与原全量 D0 第 20 轮](noisemap20-high-d0-e20/README.md) · [八类变化](noisemap20-high-d0-e20/CLASSES.md) · [配对图](noisemap20-high-d0-e20/paired.svg) | 两组各 13,300 步，沿用原 256 帧自然复测及 64 帧转弯复测 | 自主过 F 且达 80 的比例增加 8.22 个百分点，PDMS 增加 0.95 分，区间跨零。同请求命中且过 F 降低 9.10 个百分点。 |
