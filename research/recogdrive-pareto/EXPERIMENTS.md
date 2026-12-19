@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [课题一全量库第 20 轮主对照](noisemap20-sft-e20/README.md) · [配对区间](noisemap20-sft-e20/natural.json) · [分析](noisemap20-sft-e20/code/primary.py) | 种子 19，B 与 D0 各 13,300 步，自然 256 帧，转弯 64 帧 | 双命中 46.15%，稳定 38.81%。D0 每 64 条多 0.45 类可行且达 90 分，单轨低 5.17 分，进度贡献 1.55 分。 |
 | 2026-12-20 | [课题二新采样训练](noisemap20-mf-online/README.md) · [日志摘要](noisemap20-mf-online/summary.json) · [代码](noisemap20-mf-online/code/train_fresh.py) | 冻结 ManeuverFlow-TF，四种分配，种子 19 前 50 步 | 已生成并评分 51,200 条。首批一次严格回退，原版复核 1,024 条评分、F、执行类一致。尚未比较留出效果。 |
 | 2026-12-20 | [高分库对原全量 D0 第 5 轮](noisemap20-high-d0-e5/README.md) · [同请求去向](noisemap20-high-d0-e5/retention.json) · [吞吐](noisemap20-high-d0-e5/rates.json) | 种子 19，第 3,325 步。自然复测 256 帧、683 个帧与类别组合 | 共同过 F 的 86 帧 PDMS 提升 7.48 分，全体下降 11.92 分。同请求正确且过 F 并达 80 分的比例从 41.65% 降至 23.05%。 |
 | 2026-12-20 | [课题一高分库对原全量 D0](noisemap20-high-d0/README.md) · [配对结果](noisemap20-high-d0/summary.json) · [复跑](noisemap20-high-d0/REPRODUCE.md) | 种子 19，只新增高分组，双方第 1 轮 665 步，32 卡共用核对 | 共同通过 61 帧中低于 80 分由 18 帧降至 3 帧。全体 PDMS 下降 8.59 分，双命中下降 4.26 个百分点。训练中。 |
