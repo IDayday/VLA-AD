@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [课题二噪声导数](noisemap20-mf-noise/README.md) · [运算](noisemap20-mf-noise/code/directions.py) · [完整汇总](noisemap20-mf-noise/summary.json) | 训练折两个独立种子的均分样本，共 819,200 条，未增加训练查询 | 标准噪声处均值方向占交叉内积 93.91%。同请求另一条作连续分量基线，二阶矩降低 72.95%。尚未衡量连续策略的部署收益。 |
 | 2026-12-20 | [高分库与原全量 D0 第 20 轮](noisemap20-high-d0-e20/README.md) · [八类变化](noisemap20-high-d0-e20/CLASSES.md) · [配对图](noisemap20-high-d0-e20/paired.svg) | 两组各 13,300 步，沿用原 256 帧自然复测及 64 帧转弯复测 | 自主过 F 且达 80 的比例增加 8.22 个百分点，PDMS 增加 0.95 分，区间跨零。同请求命中且过 F 降低 9.10 个百分点。 |
 | 2026-12-20 | [课题二低置信子组](noisemap20-mf-headroom/README.md) · [分层区间](noisemap20-mf-headroom/summary.json) · [计算代码](noisemap20-mf-headroom/code/diagnose.py) | 原池复查。训练折确定阈值，开发 42 与复测 64 个低置信帧 | 低置信复测帧在全池的严格新增上界为零。自然组用另一键带分结果选类后，期望 R 增加 3.87 分，需额外反馈。 |
 | 2026-12-20 | [第 20 轮六组与条件干预](noisemap20-sft-controls/README.md) · [配对区间](noisemap20-sft-controls/natural-paired.json) · [最佳权重索引](noisemap20-sft-controls/retained.json) | 原全量库，种子 19 六组、B-37、IL、16 种引导、184 对环境 | D0 双命中比打乱配对高 37.27 个百分点。D10 仅去掉 t=20 条件后双命中从 44.21% 降至 12.65%。 |
