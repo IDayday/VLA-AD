@@ -1,0 +1,148 @@
+{
+ "P1_10Hz_scored": 17145,
+ "backprop": 0,
+ "base": "2764f87c5a0456c00b0ab02ba33f372ddb79d16f",
+ "fit": "per direction 512 x 96 training paths per seed, 256 x 96 screening budget, no gradients through C2",
+ "hashes": {
+  "PLAN.md": "d272f625c78d9443595dda87c56dca851654f61d23084de3510581ddf402a4e1",
+  "split.json": "0f9436de38dacf0e3b9ad4722f990ccd4dec69b9aec44360508222bf5f96012e",
+  "src/analyze_grid.py": "cb7f598f63f5dfe5f2404e77abd2de7af00ca21780d71857a7b6261a476971b2",
+  "src/checkgrid.py": "477611f8a3807b7017c9ffdcc795abafc0eac76e3f01aa8fbef80314f00cb33f",
+  "src/compare_ic.py": "48254d6d4b118a0abc3bd825bb57e7e457ee183fd5ebde18141eda2d255c856b",
+  "src/competition.py": "1981c97a66afc0c3bc64255a415f6e86da7090cffde3105942ac797989544001",
+  "src/cross_ic.py": "34269d2b0651fc9744df5f6c9167c2b35b86ed6c5f6ce9dd1d98e9084d7e1984",
+  "src/deploy_ic.py": "1bc00e7af6e6fa2ecaaa49820fb1841bed6846b948d0c346e0813767b65e93d4",
+  "src/fit_ic.py": "ada0aa28a26a6802f90951cfa766943190051f9a2d4bc8a4ad94d16f39e48af1",
+  "src/grid_ic.py": "9d4cd0a970712ed5cc590a6c5b89e3fb0fe55e9ea471470f4fbd7be89720a2b7",
+  "src/launch.sh": "0f3af00a1ab5c7f9bdd6f3c0c79a945f145ffc8bd02fd7b7272b3fe167d6e39a",
+  "src/library.py": "b3f0540d17f1990f6358bc8de3346e70563631fff53c2bd4234d8faba22f1ff4",
+  "src/package_ic.py": "dad1cd8171e6b6125349d3c1159bef48b4ca0f5642d6fbc97b968f3a4dd009d2",
+  "src/pilot_checks.py": "7fa9f23d5169e99949af9029b78f1bde52ebb65025e2e190a42f60095363f1be",
+  "src/read_schedule.py": "8b0bb4f1acfc6218fd3ea413a0f012a7191178f0b71022d26b83ff6c4e4b5672",
+  "src/rect_ic.py": "b8352ec19fcf6757a20122cd3ea3f02decbc0bf1cdb9cffdcb8d8b53c8be5189",
+  "src/refine_ic.py": "7784dbc09fef9fdaf655534a1820d38fa69854b3fd1526c0300ad9b09ee380a5",
+  "src/replay_ic.py": "abd4a195569e4a175e464668c4789543a2120bc91fe18e93a605016faf03320b",
+  "src/roads_ic.py": "a9b6e57396a6ce8d7104829cb20641b83d38e128a1f7d78c4792d3e8426105ba",
+  "src/schedule_ic.py": "b3666412a77aafce9c50e25d43d4a53d3798b0ef2ef8986720de242a60cd64d3",
+  "src/select_ic.py": "8bd7e831d20f06ab831b4ecf5c6d8ddd47801c359532d7488ba0dc1c7975e9e4",
+  "src/split_ic.py": "2a158a2d73f085f9bea5ba31fab95d9de1edd5158ba7915876cb31f5a2e15367",
+  "src/strata_ic.py": "896c9163ef643fd48beedf9aad638824bcde8aff22b3c2c1fe55b19120458e17",
+  "src/train_other.py": "f104ef7e7d38e2db39b50b72633f2d51059a5f0abc3aef697ab26f5a9e6fc3c9",
+  "src/transfer.py": "3343f96d150eda1e1fa3cfef341c5a692c2fb9334fd149a35129cf1f54d3947d",
+  "src/value_ic.py": "6a9e7e970e3d5b450ecf22161088e8d3320baba129c39ab943cb6d82f1d625f0",
+  "src/verify_ic.py": "97e8b31892d261656fcac3809e7b9d5fc7ce6b31b98b1a5e7b4f694ba74c6d15"
+ },
+ "method_seeds": {
+  "cal": 35100,
+  "controllers": [
+   191,
+   192,
+   193
+  ],
+  "cross": [
+   31110,
+   31111,
+   31112
+  ],
+  "eval": 35300,
+  "noise_independent": [
+   33100,
+   33200
+  ],
+  "pilot": 31100,
+  "plain": [
+   31120,
+   31121,
+   31122
+  ],
+  "positive": [
+   51,
+   52,
+   53,
+   54
+  ],
+  "reference": 35500,
+  "resample": 20261219
+ },
+ "model": "frozen C2 15000 / V1 / nuplan-maps-v1.0",
+ "nonzero_exits": 3,
+ "old_tag_extra_replays": 8192,
+ "phase0": "9 passed, exact derived.json, old hashes verified",
+ "plan": "d96d1e7c31e94df810041dbb40e2de916bbc7e1f",
+ "platform_calls": 30,
+ "platform_s": 1689.8590000000002,
+ "primary_rescores": 4841984,
+ "request_tolerance": [
+  0.75,
+  1.5,
+  0.75
+ ],
+ "score_driver_five_step_equivalents": 25025240,
+ "score_driver_plans": 5005048,
+ "source": "e29f77bed28f0173c2ad29b79fed4c5fac4611ac",
+ "split": {
+  "base": "e29f77bed28f0173c2ad29b79fed4c5fac4611ac",
+  "excluded_tokens": 3409,
+  "groups": 162,
+  "remaining": 99879,
+  "seed": 2026121902,
+  "splits": {
+   "cal": {
+    "groups": 28,
+    "inclusion": 0.015480437806131704,
+    "n": 256,
+    "sha256": "351e4cead6f050bf4a24d423516de7faf34f25c73df1ac519ebf8b9d17f73179"
+   },
+   "eval": {
+    "groups": 41,
+    "inclusion": 0.019589837771655953,
+    "n": 512,
+    "sha256": "f073af9935390bc97458d1687336c2cdef95bcc276100a61c264e0366060d166"
+   },
+   "fit": {
+    "groups": 48,
+    "inclusion": 0.015554272868122854,
+    "n": 512,
+    "sha256": "4fcc9275c8f9307397fd930c06de8cc72fcfbf6be4c5d1b88f09b81e701095a6"
+   },
+   "grid_cal": {
+    "inclusion": "archived",
+    "n": 335,
+    "sha256": "f495d1699935eda5e518f92a3dfd12a26ce29c325a30458eec594280770102e6"
+   },
+   "grid_extra": {
+    "inclusion": "archived",
+    "n": 91,
+    "sha256": "0c18f20b048f7b759fa0ffa3493f34c7600e3a66f2a4bbc3a4079bccadcc9143"
+   },
+   "grid_test": {
+    "inclusion": "archived",
+    "n": 485,
+    "sha256": "3cdff1724f99ea6a299dc24ca58104c3dec04ef8bd5705f39c22493286d3616b"
+   },
+   "natural": {
+    "groups": 145,
+    "inclusion": 0.010012114658737073,
+    "n": 1000,
+    "sha256": "66872baed25c96eb5552d7ffb7735098f9834ec02632b657596d278704174a17"
+   },
+   "pilot": {
+    "groups": 40,
+    "inclusion": 0.01053975050434353,
+    "n": 256,
+    "sha256": "739ac48b36127a26d3ed5125a63ff96b7649262fd917b1834545782dba6f7059"
+   },
+   "turn": {
+    "groups": 99,
+    "inclusion": 0.011132370847103844,
+    "n": 256,
+    "sha256": "75e46f5736f1ebe0e872003547b3bd030fc256dba1e9929288e8feac6a31a029"
+   }
+  },
+  "status": "development only, archive exposure in every source group",
+  "turn_population": 22996,
+  "unused_source_groups": 0
+ },
+ "vehicle_label": "NC DAC TTC Comfort DDC >= .999999, EP separate",
+ "weights": "b67d56409759e3cb48fa33238cc6df052353e1352cdf6593593dfb808a06bbf6"
+}

@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-19 | [去噪探索、分支选择与指令控制](noisemap19-icml-results/README.md) · [代码与复核](noisemap19-icml-results/REPRODUCE.md) | NAVSIM 多可行解、DriveSTA、模拟路口与 Push-T。自主复测 512 帧，另有 1,000 帧自然组和 19,056 次指令试验 | 去噪位置筛选比同预算短训高 0.014 个 PDMS 分，两者均略低于未干预策略。真实车隙分岔未决，指令控制净增 0.14 个百分点。暂缓分层 GRPO。 |
 | 2026-12-19 | [P1–P3 服务器结果与开发代码](noisemap19-results/README.md) · [复核](noisemap19-results/REPRODUCE.md) | NAVSIM 多可行解与 DriveSTA，2,048 帧主试、91 帧补测，另有历史随机组核查 | 仅切换反向均值，4,087 个反演找回目标全部失去严格命中。低响应下显式和五步共享的五项通过率均为 98.75%。真实交互切换仍缺有效样本。 |
 | 2026-12-19 | [初噪、反演、局部扰动与控制训练](code/noisemap19/README.md) · [核验程序](code/noisemap19/validate_public.py) | NAVSIM 多可行解、DriveSTA，3,192 个不同 NavTrain 场景，E1–E4 和补测 | C2 在确定性 DDIM 下反演找回 4,087 个先前漏检目标。切回常规推理后，16 次中至少命中一次的仅 3 个。显式指令改善贴合度，但五项通过率下降。 |
 
@@ -19,4 +20,4 @@
 
 [三项研究的证据、文献与取舍](noisemap19-icml/README.md) · [服务器 Codex 执行入口](noisemap19-icml/SERVER_CODEX.md) · [匿名汇总复算](noisemap19-icml/derived.json)
 
-先验证去噪探索能否转化为策略收益，再识别行动前可用的信息和控制强度的可达范围。本次补充了公开表的二次统计、机制检验与旧分片读取程序，未新增模型训练或闭环结果。
+先验证去噪探索能否转化为策略收益，再识别行动前可用的信息和控制强度的可达范围。该任务提交提供二次统计、机制检验与旧分片读取程序。[服务器实测和停止判据](noisemap19-icml-results/DECISION.md)已单独归档。
