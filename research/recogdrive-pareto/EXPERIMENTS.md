@@ -53,3 +53,9 @@
 [最新结论](noisemap19-intent-learning/README.md) · [服务器直接运行](noisemap19-intent-learning/SERVER_CODEX.md) · [八类算法与对照](noisemap19-intent-learning/P1.md) · [探索效率与方差](noisemap19-intent-learning/P2.md)
 
 复用两库完整候选、冻结 C2、ManeuverFlow 运动类别与固定高斯，结合 DIAL 的显式意图和每类两次采样。新增同场景按已有类别均衡训练、单轨与等预算评测。含 052f87b 复算和 CPU 测试，[真实 C2 复测已完成](noisemap19-intent-learning-results/README.md)。
+
+## 4e35ca9 后的意图控制与独立探索
+
+[七臂证据与新复算](noisemap19-intent-v2/README.md) · [下一版意图训练](noisemap19-intent-v2/P1.md) · [重试、换类与多步学习](noisemap19-intent-v2/P2.md) · [服务器任务书](noisemap19-intent-v2/SERVER_CODEX.md) · [独立公开基座](noisemap19-intent-v2/MF_SETUP.md)
+
+复核 8dc9d0b、c8412b2、4e35ca9。增加同权重显式条件与初噪干预、旧能力保持训练、旧八折独立重试对照，以及 ManeuverFlow-TF 导出、V1 跟踪、固定预算评测和有限池路由训练。含公开复算和 CPU 自测，本次没有新增真实 GPU 训练结果。
