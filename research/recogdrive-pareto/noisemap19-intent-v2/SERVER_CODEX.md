@@ -1,5 +1,7 @@
 # 服务器任务书　先并行启动，再分别判断
 
+> **2026-12-20 更新**　课题一按[完整 Stage 2 多解与意图监督任务书](../noisemap19-intent-sft/SERVER_CODEX.md)执行。以下冻结 C2 的训练和分数门槛仅保留为历史记录。课题二继续按原安排并行。
+
 在 IDayday/VLA-AD 的 research/recogdrive-experiments 分支，从 research/recogdrive-pareto/noisemap19-intent-v2 运行。沿用[旧七臂受控环境](../noisemap19-intent-learning-results/REPRODUCE.md)。**优先并行启动 A、B、C，任何一路的数据缺失不阻塞另外两路。** 不重造轨迹，不改生产训练、默认部署或旧归档。下列命令使用 Bash。保留 GPU、依赖版本、日志与脚本所在提交。
 
 ## 通用约定
