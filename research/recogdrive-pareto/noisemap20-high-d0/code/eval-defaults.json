@@ -1,0 +1,21 @@
+{
+  "scope": "ReCogDrive Stage 2 SFT",
+  "epoch_numbering": "one_based",
+  "early_epochs": [1, 5, 20, 50],
+  "start": 100,
+  "interval": 10,
+  "include_final": true,
+  "validation_each_epoch": true,
+  "keep_native_top_k": 5,
+  "promote": {
+    "val_loss": "min",
+    "dev_solo_PDMS": "max",
+    "dev_solo_F": "max",
+    "dev_pair_both": "max",
+    "dev_coverage_K64": "max"
+  },
+  "first_on_tie": true,
+  "model_selection": "val_loss",
+  "development_stratum": "1-0",
+  "never_select_on": ["2-0", "2-1", "navtest"]
+}

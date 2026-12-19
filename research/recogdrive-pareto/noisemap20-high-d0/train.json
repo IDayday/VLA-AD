@@ -1,0 +1,419 @@
+{
+  "full": {
+    "config": {
+      "arm": "D0",
+      "seed": 19,
+      "initialization": "stage2",
+      "scale": 0.2,
+      "probe": false,
+      "epochs": 200,
+      "train": 85109,
+      "val": 18179,
+      "steps": 665,
+      "precision": "16-mixed",
+      "trunk": "cdbf1984bc824ef946aeda9f28baefeb1320df89f3ecd6f3c803866e30914117",
+      "torch": "2.11.0",
+      "lightning": "2.2.1",
+      "indices": "2e6b52740fb8df856917ac9c2bd9eb4ea299e73a4892107532cbae752e8a8231"
+    },
+    "weights": "fcd1572ee0194ae7f0507a8ee554b1deb3ad1dd0b35daea8fe2c102c9ce3b0cc",
+    "history": [
+      {
+        "epoch": 1,
+        "step": 0,
+        "elapsed": 7.56,
+        "phase": "ready",
+        "trainable": 34637051,
+        "world": 8,
+        "lr": 3.3333333333333335e-05
+      },
+      {
+        "epoch": 1,
+        "step": 0,
+        "elapsed": 10.91,
+        "phase": "gradient",
+        "norms": {
+          "embedding": 0.0,
+          "route": 0.0059560672380030155,
+          "output": 3.5138442516326904
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 1,
+        "elapsed": 10.92,
+        "phase": "train",
+        "loss": 1.620773434638977,
+        "lr": 3.3333333333333335e-05,
+        "interval": 10.916,
+        "updates": 1,
+        "peak_bytes": 2498451456
+      },
+      {
+        "epoch": 1,
+        "step": 1,
+        "elapsed": 11.14,
+        "phase": "gradient",
+        "norms": {
+          "embedding": 0.0,
+          "route": 0.005437233950942755,
+          "output": 3.676159620285034
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 2,
+        "elapsed": 11.15,
+        "phase": "train",
+        "loss": 1.6573766469955444,
+        "lr": 3.3333333333333335e-05,
+        "interval": 0.23,
+        "updates": 1,
+        "peak_bytes": 2792482816
+      },
+      {
+        "epoch": 1,
+        "step": 4,
+        "elapsed": 11.9,
+        "phase": "gradient",
+        "norms": {
+          "embedding": 0.012408972717821598,
+          "route": 0.005088673904538155,
+          "output": 2.7796809673309326
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 5,
+        "elapsed": 11.92,
+        "phase": "train",
+        "loss": 1.4002844095230103,
+        "lr": 3.3333333333333335e-05,
+        "interval": 0.772,
+        "updates": 3,
+        "peak_bytes": 2931998208
+      },
+      {
+        "epoch": 1,
+        "step": 10,
+        "elapsed": 13.2,
+        "phase": "train",
+        "loss": 0.9463295936584473,
+        "lr": 3.3333333333333335e-05,
+        "interval": 1.279,
+        "updates": 5,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 20,
+        "elapsed": 15.53,
+        "phase": "train",
+        "loss": 0.7368938326835632,
+        "lr": 3.3333333333333335e-05,
+        "interval": 2.335,
+        "updates": 10,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 50,
+        "elapsed": 22.49,
+        "phase": "train",
+        "loss": 0.16513176262378693,
+        "lr": 3.3333333333333335e-05,
+        "interval": 6.954,
+        "updates": 30,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 100,
+        "elapsed": 33.55,
+        "phase": "train",
+        "loss": 0.2670000493526459,
+        "lr": 3.3333333333333335e-05,
+        "interval": 11.067,
+        "updates": 50,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 200,
+        "elapsed": 56.61,
+        "phase": "train",
+        "loss": 0.10363642871379852,
+        "lr": 3.3333333333333335e-05,
+        "interval": 23.053,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 300,
+        "elapsed": 82.38,
+        "phase": "train",
+        "loss": 0.05026900768280029,
+        "lr": 3.3333333333333335e-05,
+        "interval": 25.779,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 400,
+        "elapsed": 108.33,
+        "phase": "train",
+        "loss": 0.1160862073302269,
+        "lr": 3.3333333333333335e-05,
+        "interval": 25.947,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 500,
+        "elapsed": 131.41,
+        "phase": "train",
+        "loss": 0.041698671877384186,
+        "lr": 3.3333333333333335e-05,
+        "interval": 23.079,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 600,
+        "elapsed": 153.92,
+        "phase": "train",
+        "loss": 0.047399431467056274,
+        "lr": 3.3333333333333335e-05,
+        "interval": 22.512,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 665,
+        "elapsed": 200.51,
+        "phase": "epoch",
+        "metrics": {
+          "val/loss_epoch": 0.06567642092704773,
+          "train/loss_epoch": 0.13224048912525177,
+          "train/diffusion_loss_epoch": 0.13224048912525177,
+          "route_ce": 1.801975131034851
+        }
+      }
+    ]
+  },
+  "high": {
+    "config": {
+      "arm": "D0",
+      "seed": 19,
+      "initialization": "stage2",
+      "scale": 0.2,
+      "probe": false,
+      "epochs": 200,
+      "train": 85109,
+      "val": 18179,
+      "steps": 665,
+      "precision": "16-mixed",
+      "trunk": "cdbf1984bc824ef946aeda9f28baefeb1320df89f3ecd6f3c803866e30914117",
+      "torch": "2.11.0",
+      "lightning": "2.2.1",
+      "indices": "0a59651e0816b175086f5f3dec6473bd895926136542d1ac4ece198948edf3f7",
+      "backend": "nccl",
+      "bank": "navtrain8_pdms_v1",
+      "unique_train_frames": 83327
+    },
+    "weights": "07dbdf738169871a02ddbe140b34bebfc75357031fe3071e0ca3e9c966e60aa0",
+    "history": [
+      {
+        "epoch": 1,
+        "step": 0,
+        "elapsed": 6.14,
+        "phase": "ready",
+        "trainable": 34637051,
+        "world": 8,
+        "lr": 3.3333333333333335e-05
+      },
+      {
+        "epoch": 1,
+        "step": 0,
+        "elapsed": 9.01,
+        "phase": "gradient",
+        "norms": {
+          "embedding": 0.0,
+          "route": 0.006954504642635584,
+          "output": 3.5052573680877686
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 1,
+        "elapsed": 9.04,
+        "phase": "train",
+        "loss": 1.6408599615097046,
+        "lr": 3.3333333333333335e-05,
+        "interval": 9.037,
+        "updates": 1,
+        "peak_bytes": 2498451456
+      },
+      {
+        "epoch": 1,
+        "step": 1,
+        "elapsed": 9.29,
+        "phase": "gradient",
+        "norms": {
+          "embedding": 0.0,
+          "route": 0.004020160064101219,
+          "output": 3.6382198333740234
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 2,
+        "elapsed": 9.3,
+        "phase": "train",
+        "loss": 1.6581164598464966,
+        "lr": 3.3333333333333335e-05,
+        "interval": 0.264,
+        "updates": 1,
+        "peak_bytes": 2653934592
+      },
+      {
+        "epoch": 1,
+        "step": 4,
+        "elapsed": 10.26,
+        "phase": "gradient",
+        "norms": {
+          "embedding": 0.011577842757105827,
+          "route": 0.004626122768968344,
+          "output": 2.7682907581329346
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 5,
+        "elapsed": 10.33,
+        "phase": "train",
+        "loss": 1.3983734846115112,
+        "lr": 3.3333333333333335e-05,
+        "interval": 1.034,
+        "updates": 3,
+        "peak_bytes": 2931998208
+      },
+      {
+        "epoch": 1,
+        "step": 10,
+        "elapsed": 11.86,
+        "phase": "train",
+        "loss": 0.944330096244812,
+        "lr": 3.3333333333333335e-05,
+        "interval": 1.528,
+        "updates": 5,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 20,
+        "elapsed": 14.57,
+        "phase": "train",
+        "loss": 0.7391864657402039,
+        "lr": 3.3333333333333335e-05,
+        "interval": 2.708,
+        "updates": 10,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 50,
+        "elapsed": 23.81,
+        "phase": "train",
+        "loss": 0.15565605461597443,
+        "lr": 3.3333333333333335e-05,
+        "interval": 9.244,
+        "updates": 30,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 100,
+        "elapsed": 38.85,
+        "phase": "train",
+        "loss": 0.2683614492416382,
+        "lr": 3.3333333333333335e-05,
+        "interval": 15.038,
+        "updates": 50,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 200,
+        "elapsed": 72.52,
+        "phase": "train",
+        "loss": 0.07502204179763794,
+        "lr": 3.3333333333333335e-05,
+        "interval": 33.664,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 300,
+        "elapsed": 109.96,
+        "phase": "train",
+        "loss": 0.037138793617486954,
+        "lr": 3.3333333333333335e-05,
+        "interval": 37.447,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 400,
+        "elapsed": 143.82,
+        "phase": "train",
+        "loss": 0.13350509107112885,
+        "lr": 3.3333333333333335e-05,
+        "interval": 33.859,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 500,
+        "elapsed": 178.2,
+        "phase": "train",
+        "loss": 0.04398074001073837,
+        "lr": 3.3333333333333335e-05,
+        "interval": 34.374,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 600,
+        "elapsed": 213.56,
+        "phase": "train",
+        "loss": 0.041515812277793884,
+        "lr": 3.3333333333333335e-05,
+        "interval": 35.366,
+        "updates": 100,
+        "peak_bytes": 2934199808
+      },
+      {
+        "epoch": 1,
+        "step": 665,
+        "elapsed": 270.33,
+        "phase": "epoch",
+        "metrics": {
+          "val/loss_epoch": 0.05735054612159729,
+          "train/loss_epoch": 0.1301092505455017,
+          "train/diffusion_loss_epoch": 0.1301092505455017,
+          "route_ce": 1.7468526363372803
+        }
+      }
+    ]
+  }
+}
