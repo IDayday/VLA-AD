@@ -1,0 +1,512 @@
+{
+  "dev1": {
+    "n": 72,
+    "logs": 56,
+    "cities": 4,
+    "candidates": 10149,
+    "labels": 785,
+    "modes": {
+      "stay": 212,
+      "change_right": 276,
+      "change_left": 297
+    },
+    "grades": {
+      "strict": 212,
+      "conditional": 573
+    },
+    "previous": {
+      "keep": 68,
+      "switch": 2,
+      "keep_switch": 0,
+      "three": 0,
+      "excursion": 0,
+      "offset": 0,
+      "two": 0,
+      "three_modes": 0,
+      "return_stay": 0
+    },
+    "standalone": {
+      "keep": 59,
+      "switch": 36,
+      "keep_switch": 34,
+      "three": 8,
+      "excursion": 0,
+      "offset": 0,
+      "two": 34,
+      "three_modes": 8,
+      "return_stay": 0
+    },
+    "union": {
+      "keep": 68,
+      "switch": 38,
+      "keep_switch": 36,
+      "three": 8,
+      "excursion": 0,
+      "offset": 0,
+      "two": 36,
+      "three_modes": 8,
+      "return_stay": 0
+    },
+    "extra": {
+      "only_new_switch": 36,
+      "lost_switch": 2,
+      "no_gt_switch": 36,
+      "two_hclk": 0,
+      "return_hclk": 0,
+      "switch_hclk": 0,
+      "shift_touch": 0,
+      "switch_no_qp": 36,
+      "shift_no_qp": 0,
+      "return_no_qp": 0
+    },
+    "delta_pp_ci95": {
+      "keep": [
+        -21.05,
+        -4.69
+      ],
+      "switch": [
+        33.87,
+        60.27
+      ],
+      "keep_switch": [
+        35.29,
+        59.15
+      ],
+      "three": [
+        4.17,
+        18.92
+      ],
+      "excursion": [
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "two": [
+        35.29,
+        59.15
+      ],
+      "three_modes": [
+        4.17,
+        18.92
+      ],
+      "return_stay": [
+        0.0,
+        0.0
+      ]
+    },
+    "worst_error": 2.255973186038318e-13,
+    "rejections": {
+      "invalid": 1153,
+      "safety": 5005,
+      "ttc": 5068,
+      "kin": 158,
+      "tracking": 1097,
+      "road": 190,
+      "gap": 142,
+      "offset_miss": 477,
+      "unsettled": 123,
+      "speed": 41,
+      "excursion_miss": 597,
+      "touch": 8,
+      "initial": 149,
+      "traffic": 331,
+      "extra_wall": 186,
+      "switch_miss": 4,
+      "stay_miss": 13
+    }
+  },
+  "dev2": {
+    "n": 72,
+    "logs": 56,
+    "cities": 4,
+    "candidates": 24873,
+    "labels": 842,
+    "modes": {
+      "stay": 219,
+      "change_right": 276,
+      "return_right": 5,
+      "change_left": 297,
+      "offset_touch": 45
+    },
+    "grades": {
+      "strict": 219,
+      "conditional": 623
+    },
+    "previous": {
+      "keep": 68,
+      "switch": 2,
+      "keep_switch": 0,
+      "three": 0,
+      "excursion": 0,
+      "offset": 0,
+      "two": 0,
+      "three_modes": 0,
+      "return_stay": 0
+    },
+    "standalone": {
+      "keep": 59,
+      "switch": 36,
+      "keep_switch": 34,
+      "three": 8,
+      "excursion": 2,
+      "offset": 10,
+      "two": 36,
+      "three_modes": 15,
+      "return_stay": 1
+    },
+    "union": {
+      "keep": 68,
+      "switch": 38,
+      "keep_switch": 36,
+      "three": 8,
+      "excursion": 2,
+      "offset": 10,
+      "two": 37,
+      "three_modes": 16,
+      "return_stay": 2
+    },
+    "extra": {
+      "only_new_switch": 36,
+      "lost_switch": 2,
+      "no_gt_switch": 36,
+      "two_hclk": 8,
+      "return_hclk": 0,
+      "switch_hclk": 0,
+      "shift_touch": 10,
+      "switch_no_qp": 36,
+      "shift_no_qp": 10,
+      "return_no_qp": 2
+    },
+    "delta_pp_ci95": {
+      "keep": [
+        -21.05,
+        -4.69
+      ],
+      "switch": [
+        33.87,
+        60.27
+      ],
+      "keep_switch": [
+        35.29,
+        59.15
+      ],
+      "three": [
+        4.17,
+        18.92
+      ],
+      "excursion": [
+        0.0,
+        6.76
+      ],
+      "offset": [
+        5.88,
+        22.97
+      ],
+      "two": [
+        37.84,
+        61.97
+      ],
+      "three_modes": [
+        11.59,
+        30.43
+      ],
+      "return_stay": [
+        0.0,
+        4.29
+      ]
+    },
+    "worst_error": 2.2115642650533118e-13,
+    "rejections": {
+      "invalid": 3734,
+      "safety": 13209,
+      "ttc": 11252,
+      "kin": 403,
+      "tracking": 3778,
+      "road": 763,
+      "gap": 591,
+      "offset_miss": 477,
+      "unsettled": 123,
+      "speed": 42,
+      "excursion_miss": 597,
+      "return_lead_miss": 214,
+      "offset_lead_miss": 1722,
+      "touch": 41,
+      "return_sine_miss": 111,
+      "initial": 183,
+      "traffic": 345,
+      "extra_wall": 201,
+      "switch_miss": 4,
+      "stay_miss": 13
+    }
+  },
+  "dev3": {
+    "n": 72,
+    "logs": 56,
+    "cities": 4,
+    "candidates": 25845,
+    "labels": 923,
+    "modes": {
+      "stay": 219,
+      "change_right": 276,
+      "offset_touch": 119,
+      "return_right": 8,
+      "change_left": 297,
+      "return_left": 4
+    },
+    "grades": {
+      "strict": 219,
+      "conditional": 704
+    },
+    "previous": {
+      "keep": 68,
+      "switch": 2,
+      "keep_switch": 0,
+      "three": 0,
+      "excursion": 0,
+      "offset": 0,
+      "two": 0,
+      "three_modes": 0,
+      "return_stay": 0
+    },
+    "standalone": {
+      "keep": 59,
+      "switch": 36,
+      "keep_switch": 34,
+      "three": 8,
+      "excursion": 3,
+      "offset": 15,
+      "two": 36,
+      "three_modes": 19,
+      "return_stay": 2
+    },
+    "union": {
+      "keep": 68,
+      "switch": 38,
+      "keep_switch": 36,
+      "three": 8,
+      "excursion": 3,
+      "offset": 15,
+      "two": 37,
+      "three_modes": 20,
+      "return_stay": 3
+    },
+    "extra": {
+      "only_new_switch": 36,
+      "lost_switch": 2,
+      "no_gt_switch": 36,
+      "two_hclk": 12,
+      "return_hclk": 0,
+      "switch_hclk": 0,
+      "shift_touch": 15,
+      "switch_no_qp": 36,
+      "shift_no_qp": 10,
+      "return_no_qp": 2
+    },
+    "delta_pp_ci95": {
+      "keep": [
+        -21.05,
+        -4.69
+      ],
+      "switch": [
+        33.87,
+        60.27
+      ],
+      "keep_switch": [
+        35.29,
+        59.15
+      ],
+      "three": [
+        4.17,
+        18.92
+      ],
+      "excursion": [
+        0.0,
+        8.75
+      ],
+      "offset": [
+        11.26,
+        31.43
+      ],
+      "two": [
+        37.84,
+        61.97
+      ],
+      "three_modes": [
+        16.0,
+        36.91
+      ],
+      "return_stay": [
+        0.0,
+        6.94
+      ]
+    },
+    "worst_error": 1.0658141036401503e-13,
+    "rejections": {
+      "invalid": 3942,
+      "safety": 13729,
+      "ttc": 11766,
+      "kin": 426,
+      "tracking": 3885,
+      "road": 768,
+      "gap": 605,
+      "offset_miss": 477,
+      "unsettled": 123,
+      "speed": 46,
+      "excursion_miss": 597,
+      "return_lead_miss": 214,
+      "offset_lead_miss": 1722,
+      "touch": 53,
+      "return_sine_miss": 111,
+      "initial": 193,
+      "traffic": 355,
+      "extra_wall": 214,
+      "switch_miss": 4,
+      "via_offset_miss": 3,
+      "stay_miss": 13
+    }
+  },
+  "hold3": {
+    "n": 275,
+    "logs": 169,
+    "cities": 4,
+    "candidates": 99132,
+    "labels": 3894,
+    "modes": {
+      "stay": 805,
+      "change_left": 1225,
+      "offset_touch": 673,
+      "change_right": 1142,
+      "return_right": 38,
+      "return_left": 11
+    },
+    "grades": {
+      "strict": 805,
+      "conditional": 3089
+    },
+    "previous": {
+      "keep": 263,
+      "switch": 10,
+      "keep_switch": 3,
+      "three": 0,
+      "excursion": 0,
+      "offset": 0,
+      "two": 3,
+      "three_modes": 0,
+      "return_stay": 0
+    },
+    "standalone": {
+      "keep": 219,
+      "switch": 141,
+      "keep_switch": 136,
+      "three": 46,
+      "excursion": 12,
+      "offset": 79,
+      "two": 150,
+      "three_modes": 84,
+      "return_stay": 10
+    },
+    "union": {
+      "keep": 263,
+      "switch": 147,
+      "keep_switch": 140,
+      "three": 46,
+      "excursion": 12,
+      "offset": 79,
+      "two": 153,
+      "three_modes": 86,
+      "return_stay": 12
+    },
+    "extra": {
+      "only_new_switch": 137,
+      "lost_switch": 6,
+      "no_gt_switch": 137,
+      "two_hclk": 63,
+      "return_hclk": 0,
+      "switch_hclk": 0,
+      "shift_touch": 79,
+      "switch_no_qp": 141,
+      "shift_no_qp": 41,
+      "return_no_qp": 5
+    },
+    "delta_pp_ci95": {
+      "keep": [
+        -20.45,
+        -11.87
+      ],
+      "switch": [
+        40.0,
+        54.77
+      ],
+      "keep_switch": [
+        41.03,
+        55.23
+      ],
+      "three": [
+        11.43,
+        22.0
+      ],
+      "excursion": [
+        1.95,
+        7.11
+      ],
+      "offset": [
+        23.44,
+        34.35
+      ],
+      "two": [
+        46.21,
+        60.22
+      ],
+      "three_modes": [
+        24.12,
+        36.71
+      ],
+      "return_stay": [
+        1.44,
+        6.23
+      ]
+    },
+    "worst_error": 2.877698079828406e-13,
+    "rejections": {
+      "invalid": 16380,
+      "safety": 49970,
+      "ttc": 42049,
+      "kin": 1990,
+      "tracking": 14586,
+      "road": 2642,
+      "gap": 2285,
+      "offset_miss": 1904,
+      "unsettled": 565,
+      "speed": 223,
+      "excursion_miss": 2831,
+      "offset_lead_miss": 7202,
+      "extra_wall": 1016,
+      "return_lead_miss": 1002,
+      "return_sine_miss": 631,
+      "switch_miss": 43,
+      "traffic": 1211,
+      "touch": 273,
+      "via_offset_miss": 16,
+      "initial": 747,
+      "stay_miss": 41,
+      "via_return_miss": 4
+    },
+    "interaction": {
+      "checked": 154,
+      "before": {
+        "center_conflict": 1,
+        "change_avoids": 1
+      },
+      "combined": {
+        "center_conflict": 68,
+        "change_avoids": 68,
+        "same_car_follow_or_pass": 4,
+        "stationary_pass": 3,
+        "moving_pass": 1
+      }
+    }
+  }
+}

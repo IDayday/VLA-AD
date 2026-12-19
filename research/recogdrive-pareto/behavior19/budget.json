@@ -1,0 +1,160 @@
+{
+  "n": 275,
+  "logs": 169,
+  "cities": 4,
+  "candidates": 11710,
+  "labels": 1719,
+  "modes": {
+    "stay": 802,
+    "change_left": 464,
+    "change_right": 453
+  },
+  "grades": {
+    "strict": 802,
+    "conditional": 917
+  },
+  "previous": {
+    "keep": 263,
+    "switch": 10,
+    "keep_switch": 3,
+    "three": 0,
+    "excursion": 0,
+    "offset": 0,
+    "two": 3,
+    "three_modes": 0,
+    "return_stay": 0
+  },
+  "standalone": {
+    "keep": 219,
+    "switch": 132,
+    "keep_switch": 127,
+    "three": 38,
+    "excursion": 0,
+    "offset": 0,
+    "two": 127,
+    "three_modes": 38,
+    "return_stay": 0
+  },
+  "union": {
+    "keep": 263,
+    "switch": 138,
+    "keep_switch": 131,
+    "three": 38,
+    "excursion": 0,
+    "offset": 0,
+    "two": 131,
+    "three_modes": 38,
+    "return_stay": 0
+  },
+  "extra": {
+    "only_new_switch": 128,
+    "lost_switch": 6,
+    "no_gt_switch": 128,
+    "two_hclk": 0,
+    "return_hclk": 0,
+    "switch_hclk": 0,
+    "shift_touch": 0,
+    "switch_no_qp": 132,
+    "shift_no_qp": 0,
+    "return_no_qp": 0
+  },
+  "delta_pp_ci95": {
+    "keep": [
+      -20.45,
+      -11.87
+    ],
+    "switch": [
+      36.68,
+      51.57
+    ],
+    "keep_switch": [
+      37.72,
+      52.07
+    ],
+    "three": [
+      9.27,
+      18.73
+    ],
+    "excursion": [
+      0.0,
+      0.0
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "two": [
+      37.72,
+      52.07
+    ],
+    "three_modes": [
+      9.27,
+      18.73
+    ],
+    "return_stay": [
+      0.0,
+      0.0
+    ]
+  },
+  "worst_error": 2.984279490192421e-13,
+  "rejections": {
+    "invalid": 1010,
+    "safety": 5903,
+    "ttc": 5315,
+    "kin": 126,
+    "tracking": 1316,
+    "road": 45,
+    "gap": 150,
+    "unsettled": 218,
+    "speed": 78,
+    "extra_wall": 569,
+    "return_miss": 203,
+    "change_miss": 27,
+    "traffic": 550,
+    "touch": 31,
+    "initial": 309,
+    "stay_miss": 41
+  },
+  "paired_pp_ci95": {
+    "keep": [
+      -5.17,
+      -1.08
+    ],
+    "switch": [
+      7.61,
+      17.97
+    ],
+    "keep_switch": [
+      7.26,
+      17.62
+    ],
+    "three": [
+      1.48,
+      7.46
+    ],
+    "excursion": [
+      0.0,
+      0.0
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "two": [
+      7.26,
+      17.62
+    ],
+    "three_modes": [
+      1.48,
+      7.46
+    ],
+    "return_stay": [
+      0.0,
+      0.0
+    ]
+  },
+  "discordant": {
+    "positive": 43,
+    "negative": 9
+  }
+}
