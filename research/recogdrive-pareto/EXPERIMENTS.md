@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [全量库第 5 轮与干预](noisemap20-sft-early/README.md) · [两种子](noisemap20-sft-early/e5-paired-natural.json) · [同意图换环境](noisemap20-sft-early/environment.json) | 原库 8 组、两种子主对照、16 组引导与逐步干预 | D0 比 B 多 0.91 个可行类，候选 F 低 10 个百分点，自主 PDMS 高 0.0316。进度差异仍不明确。 |
 | 2026-12-20 | [SFT 默认评测与最佳检查点](noisemap20-sft-eval/README.md) · [配置](noisemap20-sft-eval/code/eval-defaults.json) · [快照](noisemap20-sft-eval/summary.json) | 已核对 8 组在训最佳模型 | 100 轮起每 10 轮正式评测，200 轮共 15 个节点。保留验证损失及开发组各指标最佳权重。 |
 | 2026-12-20 | [八类高分监督子集](pdmscut20/README.md) · [复核与读取](pdmscut20/REPRODUCE.md) | 全量 6,361,295 条计划回放 V1，按场景和意图筛选 | 保留 2,885,774 条，覆盖 100,909 帧。同帧 GT 94.95，子集按执行类均匀采样 95.77，混合期望 97.86。仅为离线监督分数。 |
 | 2026-12-20 | [课题一全量 Stage 2 首轮](noisemap19-sft-results/README.md) · [训练代码](noisemap19-sft-results/code/train.py) · [配对区间](noisemap19-sft-results/bootstrap-natural.json) | 官方训练 85,109 帧，种子 19 六组第 1/200 轮，原版 IL 12,146 帧测试 | D0 双命中 10.16%，打乱 4.06%。64 条覆盖较 B 多 0.67 类，但候选 F 低 8.95 个百分点。训练进行中。 |
