@@ -1,0 +1,84 @@
+{
+ "task": "781e0c0b8bce67afbe54ad331209d0e4ed9bb7d2",
+ "input_files": {
+  "report.py": "c565bdaafe66bd2c18b3c182277affa0a726cbed55cc38cd6fd3d38b9b320c36",
+  "SERVER_CODEX.md": "bcf502e22c93d4331e9489c27a93c6aff677ddf6e632e54015680a6f9e59fe42",
+  "cache8.py": "4ee8386f73570348e1f137264f7016f3138a5493891983878c0eff106dbbca7e",
+  "launch.sh": "dada7f88557bb2e570981c7e2b0e2a4f22206a62800dfcfd95c2832d7b5acbe3",
+  "evaluate8.py": "81fdbcacbc4bb9aaa86768ffa1a8e20c2ccec9e0ce1e1cba13b0cfe141fc1d6a",
+  "train8.py": "73c234c6f22479c11dac6cff7795cefebbc4eca44ef13c1847cc8cc35145f32d",
+  "bridge.py": "0347691e91cb5a2cfaa04072162eb7483051ac6ae9f9ea387ffac547da1d495a",
+  "maneuvers.py": "74a02b91692b207d8c54689f4a59f69b6c0c90a27edcd12a817a88b4c32a672f",
+  "dit.py": "ddd5931110f0c375b3014c03f1a7dd0c1b2475a6ad9bcca85bd4e3f08983f143",
+  "derived.json": "60796a3234f163c0cfcc0e57410ebfae74e5d89ef42d6a7f68af01865cb7e537",
+  "README.md": "c0252fd12ecf085322fbc4a65b15aee9720699520cd92ca15ac5fdfd246bdf74",
+  "P2.md": "e2727120624f279d9eade4a66c3492cb5603f60ebccb3c27ce0acf934ee2cafc",
+  "P1.md": "bb28b06145a3d40d57eb1ae5f0547737d03f64fc2aa4f06bbb26bc8ff56a0bd2",
+  "test_cpu.py": "4a6f19591de8a9f471a833b85fb6f39e529cc2df4e6dd6528521b737cc7847c2",
+  "audit.py": "1b5a9679ab3d75f68ff9b9032dadf5b7b8bb9819a667820d15c175bc72cc2f39"
+ },
+ "environment": {
+  "python": "3.12.3",
+  "torch": "2.11.0",
+  "numpy": "1.26.4",
+  "actor_sha256": "b67d56409759e3cb48fa33238cc6df052353e1352cdf6593593dfb808a06bbf6",
+  "il_sha256": "4569221da6962d4e26d21a463cd70c06a7ad4d76654943fb3870086f43bdb443"
+ },
+ "decision_sha256": "7fa1f66fc9754db31d7b19860ad72902d928a6fb5947bd525847d98384f58ab8",
+ "commands": [
+  {
+   "name": "smoke",
+   "seconds": 59.356,
+   "exit": 0
+  },
+  {
+   "name": "pilot",
+   "seconds": 537.268,
+   "exit": 2
+  },
+  {
+   "name": "oof",
+   "seconds": 196.411,
+   "exit": 0
+  },
+  {
+   "name": "dev_interface",
+   "seconds": 28.337,
+   "exit": 0
+  },
+  {
+   "name": "repeat_19_37",
+   "seconds": 774.84,
+   "exit": 0
+  },
+  {
+   "name": "repeat_71_key137",
+   "seconds": 772.558,
+   "exit": 0
+  }
+ ],
+ "dev_interface": {
+  "n": 2,
+  "requests": 224,
+  "seconds": 23.476860272989143
+ },
+ "requested_eval": {
+  "smoke": 912,
+  "pilot": 83790,
+  "repeat": 385434,
+  "key137": 128478,
+  "calibration": 17232,
+  "interface": 224,
+  "extra": 46368
+ },
+ "total_eval": 662438,
+ "ddim_steps": 3312190,
+ "launch_checks": 36,
+ "child_logs_closed": 35,
+ "training": {
+  "pilot_and_repeats": 43200,
+  "crossfit": 10064,
+  "smoke": 24,
+  "grpo": 0
+ }
+}

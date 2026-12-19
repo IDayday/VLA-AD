@@ -1,0 +1,265 @@
+{
+ "index": {
+  "natural": 1000,
+  "turn": 256,
+  "unique": 1250,
+  "overlap": 6,
+  "unmapped_frames": 0,
+  "unmapped_logs": 0,
+  "unmapped_natural": 0,
+  "splits": {
+   "train": {
+    "frames": 718,
+    "logs": 85,
+    "natural": 570,
+    "turn_only": 148
+   },
+   "cal": {
+    "frames": 210,
+    "logs": 24,
+    "natural": 167,
+    "turn_only": 43
+   },
+   "eval": {
+    "frames": 322,
+    "logs": 41,
+    "natural": 263,
+    "turn_only": 59
+   }
+  }
+ },
+ "names": [
+  "stop_slow",
+  "cruise",
+  "accelerate",
+  "decelerate",
+  "left_change",
+  "left_turn",
+  "right_change",
+  "right_turn"
+ ],
+ "train": {
+  "plan_track": [
+   [
+    5,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    53,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    97,
+    2,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    99,
+    5,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    37,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "counts": [
+   5,
+   4,
+   51,
+   97,
+   98,
+   20,
+   38,
+   1
+  ],
+  "frames_by_number_of_labels": [
+   0,
+   4,
+   6,
+   4,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "multi_class_frames": 12,
+  "frames": 16
+ },
+ "evaluation": {
+  "plan_track": [
+   [
+    21,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    11,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "counts": [
+   18,
+   3,
+   1,
+   0,
+   5,
+   11,
+   1,
+   0
+  ],
+  "frames_by_number_of_labels": [
+   0,
+   2,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "multi_class_frames": 2,
+  "frames": 4
+ },
+ "identity_fallback": [
+  false,
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  true
+ ]
+}

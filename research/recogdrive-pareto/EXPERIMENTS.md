@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-19 | [八类意图 DiT v1 复测](noisemap19-intent-learning-results/README.md) · [等预算探索](noisemap19-intent-learning-results/P2.md) · [代码与复核](noisemap19-intent-learning-results/REPRODUCE.md) | NAVSIM 多可行解及 DriveSTA，718 帧训练、210 帧开发、322 帧复测，七臂三种子及独立键 | 自然组显式意图双命中 3.17%，单轨 PDMS 0.83294，原 C2 为 0.94028。八类均分仅 1/263 帧两键复现严格新增，优先恢复单轨质量。 |
 | 2026-12-19 | [有限预算下的驾驶时机探索](noisemap19-exploration-results/README.md) · [梯度与干预](noisemap19-exploration-results/MECHANISM.md) · [复现](noisemap19-exploration-results/REPRODUCE.md) | 162 个来源日志、49,536 次主生成、三流监督与 1,216 个本地损失 | 复测 256 帧新增达标时机为 4 对 1，换键 3 对 3。分支内执行差更大，迁移及两项干预未过门槛，暂缓主试。 |
 | 2026-12-19 | [GRPO 真实梯度与多解保留](noisemap19-grpo-results/README.md) · [训练与停训依据](noisemap19-grpo-results/TRAINING.md) · [复核](noisemap19-grpo-results/REPRODUCE.md) | 896 个本地损失、8 个一步起点、128 帧行为采样、275 帧车道合库 | C2 新组仅 4/512 同时命中两端，等成本配对未过门槛。八槽分支优先保住 136 帧条件双选，暂缓短训。 |
 | 2026-12-19 | [同一前车下的跟随与换道](interact19/README.md) · [代码与复核](interact19/REPRODUCE.md) | NavTrain 道路样本 640 帧，另取 41 条日志复核 | 161 个留出交互帧中，保持或换道避让从 100 增至 103，原速约束下从 58 增至 63。移动前车组的原速选择持平。 |
@@ -49,4 +50,4 @@
 
 [最新结论](noisemap19-intent-learning/README.md) · [服务器直接运行](noisemap19-intent-learning/SERVER_CODEX.md) · [八类算法与对照](noisemap19-intent-learning/P1.md) · [探索效率与方差](noisemap19-intent-learning/P2.md)
 
-复用两库完整候选、冻结 C2、ManeuverFlow 运动类别与固定高斯，结合 DIAL 的显式意图和每类两次采样。新增同场景按已有类别均衡训练、单轨与等预算评测。含 052f87b 复算和 CPU 测试，真实 C2 结果待服务器运行。
+复用两库完整候选、冻结 C2、ManeuverFlow 运动类别与固定高斯，结合 DIAL 的显式意图和每类两次采样。新增同场景按已有类别均衡训练、单轨与等预算评测。含 052f87b 复算和 CPU 测试，[真实 C2 复测已完成](noisemap19-intent-learning-results/README.md)。
