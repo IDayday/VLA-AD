@@ -1,0 +1,18 @@
+# Source this file in Bash. No global install or changes to shared datasets.
+export MANEUVERFLOW_WORKSPACE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+source "$MANEUVERFLOW_WORKSPACE/venv/bin/activate"
+export PATH="$MANEUVERFLOW_WORKSPACE/bin:$PATH"
+export NAVSIM_DEVKIT_ROOT="$(cd "$MANEUVERFLOW_WORKSPACE/../ManeuverFlow" && pwd -P)"
+export OPENSCENE_DATA_ROOT="$MANEUVERFLOW_WORKSPACE/dataset"
+export NAVSIM_EXP_ROOT="$MANEUVERFLOW_WORKSPACE/exp"
+export NUPLAN_MAPS_ROOT="$OPENSCENE_DATA_ROOT/maps"
+export NUPLAN_MAP_VERSION=nuplan-maps-v1.0
+export MANEUVERFLOW_MGMP_PRIOR_DIR="$MANEUVERFLOW_WORKSPACE/assets/mgmp_prior"
+export MANEUVERFLOW_TRAIN_CACHE="$MANEUVERFLOW_WORKSPACE/cache/current"
+export MANEUVERFLOW_METRIC_CACHE="$MANEUVERFLOW_WORKSPACE/cache/existing_navtrain"
+export METRIC_CACHE_PATH="$MANEUVERFLOW_WORKSPACE/cache/existing_navtest"
+export CHECKPOINT="$NAVSIM_DEVKIT_ROOT/checkpoints/maneuverflow_tf_0.906.pt"
+export PYTHONPATH="$NAVSIM_DEVKIT_ROOT"
+export MF="$NAVSIM_DEVKIT_ROOT"
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2
+export PYTHON_BIN="$VIRTUAL_ENV/bin/python"
