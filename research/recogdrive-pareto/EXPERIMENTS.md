@@ -44,3 +44,9 @@
 [最新结果与一步试验复盘](noisemap19-exploration/README.md) · [探索效率与梯度方差](noisemap19-exploration/THEORY.md) · [服务器任务书](noisemap19-exploration/SERVER_CODEX.md)
 
 本轮复核 4e964f2 和 9a02cf5，取消一步胜负作为多步试验的前置门槛。先复用现有缓存重标，再比较等预算下遗漏行为的增量价值、同池不同组的信用分配和独立单轨学习曲线。新增公开数据复算与检验程序，未新增模型训练结果。
+
+## 052f87b 后的八类意图 DiT v1
+
+[最新结论](noisemap19-intent-learning/README.md) · [服务器直接运行](noisemap19-intent-learning/SERVER_CODEX.md) · [八类算法与对照](noisemap19-intent-learning/P1.md) · [探索效率与方差](noisemap19-intent-learning/P2.md)
+
+复用两库完整候选、冻结 C2、ManeuverFlow 运动类别与固定高斯，结合 DIAL 的显式意图和每类两次采样。新增同场景按已有类别均衡训练、单轨与等预算评测。含 052f87b 复算和 CPU 测试，真实 C2 结果待服务器运行。
