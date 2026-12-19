@@ -1,0 +1,397 @@
+{
+  "target_epochs": 200,
+  "epoch": 1,
+  "seed": 19,
+  "status": "in progress",
+  "IL_navtest": {
+    "no_at_fault_collisions": 0.9803227399967067,
+    "drivable_area_compliance": 0.9450848015807674,
+    "ego_progress": 0.8035356887955248,
+    "time_to_collision_within_bound": 0.939815577144739,
+    "comfort": 0.9995883418409353,
+    "driving_direction_compliance": 0.9811048904989297,
+    "score": 0.8597122092943245,
+    "frames": 12146,
+    "F": 0.8676930676766014,
+    "weights": "4569221da6962d4e26d21a463cd70c06a7ad4d76654943fb3870086f43bdb443"
+  },
+  "eval_natural": {
+    "IL": {
+      "solo": {
+        "F": 0.8762445202825646,
+        "PDMS": 0.8724903195750489,
+        "NC": 0.98757016840417,
+        "progress": 0.7995178605830133
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.0,
+        "unchanged_feasible": 0.8752594627594628,
+        "changed_wrong": 0.0,
+        "any_failure": 0.12474053724053723,
+        "permutation": 0.0,
+        "stable_pair": 0.0,
+        "stable_permutation": 0.0,
+        "excess": 0.0,
+        "stable_two": 0.0,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 0,
+          "unchanged_feasible": 2662,
+          "changed_wrong": 0,
+          "any_failure": 514
+        },
+        "stable_two_frames": 0
+      },
+      "K64": {
+        "classes": 1.0121403384210592,
+        "witness": 0.43819455369897015,
+        "outside": 0.058966456650309654,
+        "best": 0.8584650946709027,
+        "F": 0.87547941786973,
+        "PDMS": 0.8698544211170927
+      },
+      "cycle64": null
+    },
+    "B128": {
+      "solo": {
+        "F": 0.8226344130891516,
+        "PDMS": 0.785789165075037,
+        "NC": 0.9744504760142291,
+        "progress": 0.6678016766746134
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.0,
+        "unchanged_feasible": 0.810246003996004,
+        "changed_wrong": 0.0,
+        "any_failure": 0.18975399600399603,
+        "permutation": 0.0,
+        "stable_pair": 0.0,
+        "stable_permutation": 0.0,
+        "excess": 0.0,
+        "stable_two": 0.0,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 0,
+          "unchanged_feasible": 2582,
+          "changed_wrong": 0,
+          "any_failure": 594
+        },
+        "stable_two_frames": 0
+      },
+      "K64": {
+        "classes": 2.1451688023100592,
+        "witness": 0.7302691925559455,
+        "outside": 0.32437339811626337,
+        "best": 0.9515404248179509,
+        "F": 0.778958849450723,
+        "PDMS": 0.7542163009724001
+      },
+      "cycle64": null
+    },
+    "D128": {
+      "solo": {
+        "F": 0.811831245668337,
+        "PDMS": 0.7457407431840415,
+        "NC": 0.9608547693952667,
+        "progress": 0.6112074571910489
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.04244264663907522,
+        "unchanged_feasible": 0.6638650106507249,
+        "changed_wrong": 0.08281245870531585,
+        "any_failure": 0.21087988400488403,
+        "permutation": 0.01676838999373013,
+        "stable_pair": 0.018170024420024418,
+        "stable_permutation": 0.005426934176934178,
+        "excess": 0.02567425664534508,
+        "stable_two": 0.06082875457875458,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 102,
+          "unchanged_feasible": 1986,
+          "changed_wrong": 388,
+          "any_failure": 700
+        },
+        "stable_two_frames": 7
+      },
+      "K64": {
+        "classes": 2.208033881617541,
+        "witness": 0.7497953349428657,
+        "outside": 0.33722414942165874,
+        "best": 0.9533138656904355,
+        "F": 0.7854094740020595,
+        "PDMS": 0.761978020699403
+      },
+      "cycle64": {
+        "classes": 2.1735669931616677,
+        "witness": 0.7304736574871075,
+        "outside": 0.3567581955365577,
+        "best": 0.9528917455813175,
+        "F": 0.7805821110874747,
+        "PDMS": 0.7615856957444312
+      }
+    },
+    "B": {
+      "solo": {
+        "F": 0.41053724514500967,
+        "PDMS": 0.5337259370014646,
+        "NC": 0.8924812738102871,
+        "progress": 0.5035632924505505
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.0,
+        "unchanged_feasible": 0.522645757020757,
+        "changed_wrong": 0.0,
+        "any_failure": 0.477354242979243,
+        "permutation": 0.0,
+        "stable_pair": 0.0,
+        "stable_permutation": 0.0,
+        "excess": 0.0,
+        "stable_two": 0.0,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 0,
+          "unchanged_feasible": 1626,
+          "changed_wrong": 0,
+          "any_failure": 1550
+        },
+        "stable_two_frames": 0
+      },
+      "K64": {
+        "classes": 2.2980438572937043,
+        "witness": 0.6845141441400995,
+        "outside": 0.5123037824715969,
+        "best": 0.9251548601929371,
+        "F": 0.45187766367978466,
+        "PDMS": 0.5508556401188225
+      },
+      "cycle64": null
+    },
+    "D0": {
+      "solo": {
+        "F": 0.525569632578218,
+        "PDMS": 0.5607878911118104,
+        "NC": 0.8980565700567235,
+        "progress": 0.4801864495031972
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.10164799816585532,
+        "unchanged_feasible": 0.07699222734937022,
+        "changed_wrong": 0.10112320219463079,
+        "any_failure": 0.7202365722901439,
+        "permutation": 0.03275351856665632,
+        "stable_pair": 0.04239399819756962,
+        "stable_permutation": 0.010886241813112565,
+        "excess": 0.06889447959919898,
+        "stable_two": 0.15327727827727827,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 294,
+          "unchanged_feasible": 252,
+          "changed_wrong": 458,
+          "any_failure": 2172
+        },
+        "stable_two_frames": 24
+      },
+      "K64": {
+        "classes": 2.96510345291243,
+        "witness": 0.7793001298714128,
+        "outside": 0.8773482602590108,
+        "best": 0.9290341429609761,
+        "F": 0.3623783045088756,
+        "PDMS": 0.45406595020436835
+      },
+      "cycle64": {
+        "classes": 3.111724256869075,
+        "witness": 0.7979880250632114,
+        "outside": 0.9628564865380282,
+        "best": 0.9312860240070895,
+        "F": 0.30106256279840343,
+        "PDMS": 0.39881004941520504
+      }
+    },
+    "A": {
+      "solo": {
+        "F": 0.47649626574870685,
+        "PDMS": 0.5360000077965368,
+        "NC": 0.898061967626275,
+        "progress": 0.5261663760184956
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.0,
+        "unchanged_feasible": 0.5068556443556443,
+        "changed_wrong": 0.0,
+        "any_failure": 0.49314435564435566,
+        "permutation": 0.0,
+        "stable_pair": 0.0,
+        "stable_permutation": 0.0,
+        "excess": 0.0,
+        "stable_two": 0.0,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 0,
+          "unchanged_feasible": 1564,
+          "changed_wrong": 0,
+          "any_failure": 1612
+        },
+        "stable_two_frames": 0
+      },
+      "K64": {
+        "classes": 1.559529673629985,
+        "witness": 0.5281230853039369,
+        "outside": 0.20637018033829202,
+        "best": 0.8598569034933706,
+        "F": 0.4752568647471378,
+        "PDMS": 0.5651618189627361
+      },
+      "cycle64": null
+    },
+    "C": {
+      "solo": {
+        "F": 0.39753099747085313,
+        "PDMS": 0.508024657258293,
+        "NC": 0.8757447562435416,
+        "progress": 0.5126508760688074
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.027038183377469088,
+        "unchanged_feasible": 0.16227300312121742,
+        "changed_wrong": 0.08680894006786863,
+        "any_failure": 0.723879873433445,
+        "permutation": 0.00966622144311345,
+        "stable_pair": 0.008061660561660562,
+        "stable_permutation": 0.003495932245507075,
+        "excess": 0.017371961934355643,
+        "stable_two": 0.03050976800976801,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 106,
+          "unchanged_feasible": 482,
+          "changed_wrong": 378,
+          "any_failure": 2210
+        },
+        "stable_two_frames": 8
+      },
+      "K64": {
+        "classes": 2.0782538474440213,
+        "witness": 0.6394079783915979,
+        "outside": 0.3950095765281623,
+        "best": 0.8849643122864342,
+        "F": 0.36619831521619706,
+        "PDMS": 0.46063026978915605
+      },
+      "cycle64": {
+        "classes": 2.280978838906689,
+        "witness": 0.6886120409925187,
+        "outside": 0.4519002267080007,
+        "best": 0.9032750576994288,
+        "F": 0.30391713616954197,
+        "PDMS": 0.3983930291748263
+      }
+    },
+    "D10": {
+      "solo": {
+        "F": 0.443372938692883,
+        "PDMS": 0.5179098205945953,
+        "NC": 0.8749624690005132,
+        "progress": 0.4492241718099019
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.09635223407544835,
+        "unchanged_feasible": 0.07835389313067884,
+        "changed_wrong": 0.12153134729027586,
+        "any_failure": 0.7037625255035971,
+        "permutation": 0.03615130162260265,
+        "stable_pair": 0.027973246991104133,
+        "stable_permutation": 0.009075833172559363,
+        "excess": 0.06020093245284572,
+        "stable_two": 0.09052752802752802,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 238,
+          "unchanged_feasible": 292,
+          "changed_wrong": 492,
+          "any_failure": 2154
+        },
+        "stable_two_frames": 19
+      },
+      "K64": {
+        "classes": 2.7894899846106265,
+        "witness": 0.7639007749053329,
+        "outside": 0.7242985225879465,
+        "best": 0.9274539368754762,
+        "F": 0.37287868295611326,
+        "PDMS": 0.4610354893957789
+      },
+      "cycle64": {
+        "classes": 2.945852706122648,
+        "witness": 0.7988620487297312,
+        "outside": 0.8085831586556856,
+        "best": 0.9366666540608969,
+        "F": 0.3084396440503211,
+        "PDMS": 0.4087181482707504
+      }
+    },
+    "neg": {
+      "solo": {
+        "F": 0.4916655881607058,
+        "PDMS": 0.5448654471860445,
+        "NC": 0.8697188914531124,
+        "progress": 0.47793255417348174
+      },
+      "pair": {
+        "frames": 201,
+        "logs": 13,
+        "both_correct": 0.040559379443308015,
+        "unchanged_feasible": 0.24750227120762827,
+        "changed_wrong": 0.09954467985717984,
+        "any_failure": 0.6123936694918839,
+        "permutation": 0.01864408847168201,
+        "stable_pair": 0.010691391941391942,
+        "stable_permutation": 0.003339989485822819,
+        "excess": 0.021915290971626002,
+        "stable_two": 0.04306318681318681,
+        "pair_trials": 3176,
+        "counts": {
+          "both_correct": 94,
+          "unchanged_feasible": 802,
+          "changed_wrong": 388,
+          "any_failure": 1892
+        },
+        "stable_two_frames": 5
+      },
+      "K64": {
+        "classes": 2.541941967912533,
+        "witness": 0.7242461176257288,
+        "outside": 0.6381650501172648,
+        "best": 0.9175638018521618,
+        "F": 0.4057768437015302,
+        "PDMS": 0.50790758055385
+      },
+      "cycle64": {
+        "classes": 2.5777297993817645,
+        "witness": 0.725283422030969,
+        "outside": 0.6535784626189833,
+        "best": 0.9209636807174925,
+        "F": 0.37154490031984255,
+        "PDMS": 0.47766168306023693
+      }
+    }
+  }
+}
