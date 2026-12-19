@@ -14,3 +14,9 @@
 [三篇论文的研究依据、材料和实验设计](noisemap19-followup/README.md) · [服务器 Codex 执行入口](noisemap19-followup/SERVER_CODEX.md) · [历史数据二次复算](noisemap19-followup/audit.py)
 
 优先拆分反演迁移中的均值路径与随机增量，另行验证备选决策覆盖和给定意图下的约束保持。新任务与历史实测分开记录。该任务提交提供设计、核验和小试代码。[服务器实测与分析](noisemap19-results/README.md)已单独归档。
+
+## 2764f87 后的研究复盘与实验设计
+
+[三项研究的证据、文献与取舍](noisemap19-icml/README.md) · [服务器 Codex 执行入口](noisemap19-icml/SERVER_CODEX.md) · [匿名汇总复算](noisemap19-icml/derived.json)
+
+先验证去噪探索能否转化为策略收益，再识别行动前可用的信息和控制强度的可达范围。本次补充了公开表的二次统计、机制检验与旧分片读取程序，未新增模型训练或闭环结果。
