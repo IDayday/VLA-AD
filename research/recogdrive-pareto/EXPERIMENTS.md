@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-19 | [八类标签与训练读取](noisemap19-intent-labels/README.md) · [代码](noisemap19-intent-labels/dataset.py) · [复核](noisemap19-intent-labels/REPRODUCE.md) | NavTrain 103,288 帧，合并历史索引，V1 回放 2,592,449 条记录 | 已屏蔽 147 条借道返回和 2,293 条侧移回正。训练折有 858,914 条执行监督，覆盖 54,385 帧。V2 严格地图视图无左右变道，条件解单列。 |
 | 2026-12-19 | [八类意图与轨迹规模](intentcoverage19/README.md) · [复核说明](intentcoverage19/REPRODUCE.md) | NavTrain 103,288 帧，分层比对 DriveSTA targets32 与日志 GT | V2 合并后 6,645,885 条不同计划，6,279,919 条暂赋八类，69,301 帧有多类选择。换道仅有条件候选。 |
 | 2026-12-19 | [八类意图 DiT v1 复测](noisemap19-intent-learning-results/README.md) · [等预算探索](noisemap19-intent-learning-results/P2.md) · [代码与复核](noisemap19-intent-learning-results/REPRODUCE.md) | NAVSIM 多可行解及 DriveSTA，718 帧训练、210 帧开发、322 帧复测，七臂三种子及独立键 | 自然组显式意图双命中 3.17%，单轨 PDMS 0.83294，原 C2 为 0.94028。八类均分仅 1/263 帧两键复现严格新增，优先恢复单轨质量。 |
 | 2026-12-19 | [有限预算下的驾驶时机探索](noisemap19-exploration-results/README.md) · [梯度与干预](noisemap19-exploration-results/MECHANISM.md) · [复现](noisemap19-exploration-results/REPRODUCE.md) | 162 个来源日志、49,536 次主生成、三流监督与 1,216 个本地损失 | 复测 256 帧新增达标时机为 4 对 1，换键 3 对 3。分支内执行差更大，迁移及两项干预未过门槛，暂缓主试。 |
