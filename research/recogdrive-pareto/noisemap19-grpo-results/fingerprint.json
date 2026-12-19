@@ -1,0 +1,65 @@
+{
+ "head": "f17ea9ebf67693c259955b029fd14ef24148ad28",
+ "lane": "ea6736ae41ec761b729d93887e09922253eebc7d",
+ "extension": "4e964f2346748f2289ef8505e14b42f57a8a7889",
+ "splits": {
+  "survey": {
+   "n": 128,
+   "groups": 63,
+   "digest": "355463f3733b26fadddbe9cfcfb2e0d8064da2757336064ed9f71ffca92a09a7"
+  },
+  "train": {
+   "n": 64,
+   "groups": 32,
+   "digest": "bb5320b7e966863d321f5d1f05d7a9aad4c5c450fd68e19b1e268b3afa9052a4"
+  },
+  "other": {
+   "n": 64,
+   "groups": 32,
+   "digest": "078c98e5bf6ad7928b0bb048f949307b842b749d15d43e809b4eb1410bc17275"
+  },
+  "step": {
+   "n": 64,
+   "groups": 22,
+   "digest": "3a24ff6ef1f0867060338a05b1006c51142b7a2893eae8358fe3950a54e43ed6"
+  },
+  "grid": {
+   "n": 80,
+   "groups": 33,
+   "digest": "52132d731236d6cc3ab0567730466b00aeeb7eb698e2ff6a3923db38a768829c"
+  },
+  "adapters": {
+   "n": 112,
+   "groups": 33,
+   "digest": "2521c4abe5c6e0a684aa831b31a3d58197faff7ae8c459a0d29df687e594a450"
+  }
+ },
+ "master": "gr19",
+ "input_key": "SHA256(JSON(run, grouped log, token, stream, slot, step, role)) first 8 bytes little endian / NumPy default_rng float32",
+ "gaussian_sha256": "3510685d5eae8c7310a20a2c835cb1daf6ec2e04ac32d881c51b06d1c4343b40",
+ "projection": {
+  "seed": 190732,
+  "dimensions": 64,
+  "order": [
+   "out",
+   "first",
+   "last"
+  ],
+  "sign_magnitude": 0.125
+ },
+ "locked": {
+  "selected": "all",
+  "criterion": {
+   "init": 1.9803482190917006,
+   "four": 1.1857004932542385,
+   "all": 0.9465469925868244
+  }
+ },
+ "dropout": "off",
+ "environment": "deterministic fixed logged replay",
+ "teacher": "separate IL reference and BC streams, shared with A for B",
+ "normalized": "per 32 observations, population SD floored at 1e-6 then clip to [-5,5]",
+ "cost_model": "36 scored plans and 670 denoiser evaluations per local loss, excluding backward",
+ "step": "reset head only, AdamW, no scheduler or AMP, initial step 0, one clip at norm 1",
+ "gate": "STOP S4 and A3"
+}

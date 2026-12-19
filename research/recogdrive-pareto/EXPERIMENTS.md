@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-19 | [GRPO 真实梯度与多解保留](noisemap19-grpo-results/README.md) · [训练与停训依据](noisemap19-grpo-results/TRAINING.md) · [复核](noisemap19-grpo-results/REPRODUCE.md) | 896 个本地损失、8 个一步起点、128 帧行为采样、275 帧车道合库 | C2 新组仅 4/512 同时命中两端，等成本配对未过门槛。八槽分支优先保住 136 帧条件双选，暂缓短训。 |
 | 2026-12-19 | [同一前车下的跟随与换道](interact19/README.md) · [代码与复核](interact19/REPRODUCE.md) | NavTrain 道路样本 640 帧，另取 41 条日志复核 | 161 个留出交互帧中，保持或换道避让从 100 增至 103，原速约束下从 58 增至 63。移动前车组的原速选择持平。 |
 | 2026-12-19 | [跨车道选择、借道返回与目标车隙](behavior19/README.md) · [复核方法](behavior19/REPRODUCE.md) | 275 个有邻道机会的留出帧，169 条日志，V2.2 回放 | 同规则原道与换道双选从 93 帧增至 136 帧，限量补测 127 帧。12 帧借道返回。跨线轨迹单列为条件候选。 |
 | 2026-12-19 | [连续意图与有限反馈](noisemap19-intent-results/README.md) · [代码与复核](noisemap19-intent-results/REPRODUCE.md) | NAVSIM 多可行解、DriveSTA、Gym Push-T。256 帧多起点求解，512 帧噪声复测 | 16 次反馈下连续意图比回投端点高 0.0832，较直接物理条件低 0.0182。方差筛选未超越直接均值，暂缓扩大训练。 |

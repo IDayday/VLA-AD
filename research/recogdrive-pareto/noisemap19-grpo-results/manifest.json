@@ -1,0 +1,1217 @@
+{
+ "head": "f17ea9ebf67693c259955b029fd14ef24148ad28",
+ "python": "3.12.3",
+ "torch": "2.11.0",
+ "numpy": "1.26.4",
+ "reward": "22e46fc27437f04b914be2438d5c61898520c3a235f120094027cd345d57ff92",
+ "actor_sha256": "b67d56409759e3cb48fa33238cc6df052353e1352cdf6593593dfb808a06bbf6",
+ "il_sha256": "4569221da6962d4e26d21a463cd70c06a7ad4d76654943fb3870086f43bdb443",
+ "functions": {
+  "configure": {
+   "file": "policy103.py",
+   "sha256": "fbc28da20bb0e7006968d0aa291ee5f9e6583a9fb05a9412ba37c97755fde420",
+   "module": "118f3848ef09e0e67bdd44da871fc84b8fbcb036f4a248096b38075a24425f9f"
+  },
+  "comparisons": {
+   "file": "pdms_policy.py",
+   "sha256": "6c54cfac5a9495658e9ad201fbd40549297dab1676daee666cb9810ad5affa76",
+   "module": "f43a5569691b04c77b0e99e94130219235c8d0349e171c12d397692bcd57023a"
+  },
+  "make_model": {
+   "file": "core.py",
+   "sha256": "aaaaa0c01c90db04cfe55e056835a2e97bf04e1aae4ec32ff10e836de97c5127",
+   "module": "3718c125195b1d2bcd600b67b18d7243e3238ac0e3a0df9824cb5989e2598cfc"
+  },
+  "attach_scorer": {
+   "file": "core.py",
+   "sha256": "658b1b26541e86abf4bc73c7cbe0b9ebfd4c7e27dadb752a1e269bb37191bc00",
+   "module": "3718c125195b1d2bcd600b67b18d7243e3238ac0e3a0df9824cb5989e2598cfc"
+  },
+  "Tracked.simulate_proposals": {
+   "file": "policy103.py",
+   "sha256": "600f1731ab6b6a1dc41109662835863783e4f986d7dc164e0c58c9b419ac8deb",
+   "module": "118f3848ef09e0e67bdd44da871fc84b8fbcb036f4a248096b38075a24425f9f"
+  },
+  "ReCogDriveDiffusionPlanner.forward_grpo": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "a021297ef9bf636ad9efad9ec077301bcab6894235e3469c85be70e21bdd2b31",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  },
+  "ReCogDriveDiffusionPlanner.sample_chain": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "68775e997286c260b3039ff4161903d6a5e517cff81af07337e11a0bd9bed82f",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  },
+  "ReCogDriveDiffusionPlanner.p_mean_variance": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "b0a3e6ae688340c0d8fe11b9d34ceb1f304e42642c262b0c96caebd002ca523d",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  },
+  "ReCogDriveDiffusionPlanner.get_logprobs": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "50c67f30ebd357678f7fb4dae8c7aeb6ff05a9e6291391af19400bb6971fb393",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  },
+  "ReCogDriveDiffusionPlanner._chain_transition_distribution": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "61bd9cd8894b2f3207c3f6c350e5a9a4706c69e4c9d5586e7bfaec3b48f8c7b2",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  },
+  "ReCogDriveDiffusionPlanner._chain_transition_reference_kl": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "3490657fea1828e600ef71f20f9f512ea2901d9c15d550c0876902f77dd307f3",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  },
+  "ReCogDriveDiffusionPlanner._compute_core_pareto_advantages": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "9dc8cc620d60de74aa08e104f8c1c9bc81cf208c6c4596520088304c687e498e",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  },
+  "ReCogDriveDiffusionPlanner.reward_fn": {
+   "file": "recogdrive_diffusion_planner.py",
+   "sha256": "87047888a4beecf490706df59d21576d3aea0a03155b16aac1152a7327ca0b13",
+   "module": "bc6d9c27acd91e7c879e0d0c0b93dd67d0cf0c7bfa516c57a020ed6eb8c2e1c4"
+  }
+ },
+ "historical": "IL to C2, AdamW, 16 ranks x 2 microbatches x 2 scenes, mean reduction, BC .10 to .05, cosine epoch LR",
+ "here": "C2 step 15000 actor only, IL frozen teacher, no optimizer restored. Independent local losses, no DDP. S3 reset AdamW step 0, beta .9/.95, wd .0001, lr .0001, no AMP or scheduler",
+ "trainable": {
+  "model.timestep_encoder.timestep_embedder.linear_1.weight": [
+   384,
+   256
+  ],
+  "model.timestep_encoder.timestep_embedder.linear_1.bias": [
+   384
+  ],
+  "model.timestep_encoder.timestep_embedder.linear_2.weight": [
+   384,
+   384
+  ],
+  "model.timestep_encoder.timestep_embedder.linear_2.bias": [
+   384
+  ],
+  "model.transformer_blocks.0.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.0.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.0.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.0.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.0.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.0.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.0.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.0.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.0.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.0.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.0.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.0.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.0.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.0.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.0.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.0.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.0.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.0.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.1.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.1.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.1.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.1.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.1.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.1.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.1.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.1.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.1.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.1.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.1.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.1.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.1.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.1.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.1.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.1.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.1.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.1.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.2.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.2.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.2.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.2.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.2.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.2.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.2.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.2.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.2.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.2.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.2.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.2.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.2.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.2.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.2.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.2.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.2.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.2.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.3.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.3.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.3.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.3.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.3.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.3.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.3.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.3.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.3.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.3.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.3.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.3.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.3.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.3.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.3.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.3.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.3.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.3.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.4.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.4.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.4.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.4.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.4.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.4.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.4.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.4.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.4.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.4.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.4.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.4.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.4.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.4.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.4.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.4.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.4.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.4.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.5.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.5.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.5.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.5.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.5.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.5.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.5.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.5.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.5.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.5.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.5.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.5.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.5.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.5.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.5.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.5.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.5.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.5.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.6.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.6.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.6.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.6.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.6.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.6.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.6.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.6.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.6.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.6.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.6.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.6.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.6.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.6.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.6.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.6.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.6.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.6.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.7.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.7.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.7.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.7.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.7.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.7.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.7.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.7.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.7.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.7.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.7.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.7.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.7.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.7.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.7.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.7.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.7.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.7.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.8.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.8.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.8.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.8.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.8.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.8.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.8.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.8.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.8.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.8.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.8.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.8.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.8.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.8.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.8.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.8.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.8.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.8.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.9.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.9.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.9.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.9.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.9.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.9.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.9.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.9.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.9.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.9.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.9.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.9.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.9.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.9.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.9.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.9.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.9.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.9.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.10.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.10.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.10.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.10.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.10.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.10.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.10.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.10.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.10.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.10.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.10.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.10.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.10.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.10.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.10.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.10.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.10.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.10.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.11.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.11.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.11.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.11.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.11.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.11.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.11.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.11.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.11.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.11.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.11.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.11.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.11.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.11.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.11.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.11.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.11.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.11.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.12.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.12.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.12.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.12.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.12.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.12.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.12.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.12.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.12.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.12.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.12.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.12.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.12.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.12.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.12.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.12.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.12.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.12.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.13.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.13.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.13.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.13.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.13.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.13.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.13.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.13.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.13.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.13.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.13.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.13.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.13.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.13.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.13.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.13.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.13.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.13.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.14.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.14.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.14.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.14.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.14.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.14.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.14.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.14.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.14.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.14.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.14.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.14.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.14.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.14.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.14.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.14.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.14.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.14.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.transformer_blocks.15.norm1.weight": [
+   384
+  ],
+  "model.transformer_blocks.15.attn.to_q.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.15.attn.to_q.bias": [
+   384
+  ],
+  "model.transformer_blocks.15.attn.to_k.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.15.attn.to_k.bias": [
+   384
+  ],
+  "model.transformer_blocks.15.attn.to_v.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.15.attn.to_v.bias": [
+   384
+  ],
+  "model.transformer_blocks.15.attn.q_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.15.attn.k_norm.weight": [
+   48
+  ],
+  "model.transformer_blocks.15.attn.to_out.0.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.15.attn.to_out.0.bias": [
+   384
+  ],
+  "model.transformer_blocks.15.norm2.weight": [
+   384
+  ],
+  "model.transformer_blocks.15.ffn.w12.weight": [
+   768,
+   384
+  ],
+  "model.transformer_blocks.15.ffn.w12.bias": [
+   768
+  ],
+  "model.transformer_blocks.15.ffn.w3.weight": [
+   384,
+   384
+  ],
+  "model.transformer_blocks.15.ffn.w3.bias": [
+   384
+  ],
+  "model.transformer_blocks.15.adaLN_modulation.1.weight": [
+   2304,
+   384
+  ],
+  "model.transformer_blocks.15.adaLN_modulation.1.bias": [
+   2304
+  ],
+  "model.final_layer.norm_final.weight": [
+   384
+  ],
+  "model.final_layer.linear.weight": [
+   512,
+   384
+  ],
+  "model.final_layer.linear.bias": [
+   512
+  ],
+  "model.final_layer.modulation_proj.1.weight": [
+   768,
+   384
+  ],
+  "model.final_layer.modulation_proj.1.bias": [
+   768
+  ],
+  "his_traj_encoder.fc1.weight": [
+   1024,
+   12
+  ],
+  "his_traj_encoder.fc1.bias": [
+   1024
+  ],
+  "his_traj_encoder.norm.weight": [
+   1024
+  ],
+  "his_traj_encoder.norm.bias": [
+   1024
+  ],
+  "his_traj_encoder.fc2.weight": [
+   384,
+   1024
+  ],
+  "his_traj_encoder.fc2.bias": [
+   384
+  ],
+  "ego_status_encoder.fc1.weight": [
+   1024,
+   8
+  ],
+  "ego_status_encoder.fc1.bias": [
+   1024
+  ],
+  "ego_status_encoder.norm.weight": [
+   1024
+  ],
+  "ego_status_encoder.norm.bias": [
+   1024
+  ],
+  "ego_status_encoder.fc2.weight": [
+   384,
+   1024
+  ],
+  "ego_status_encoder.fc2.bias": [
+   384
+  ],
+  "action_encoder.fc1.weight": [
+   384,
+   3
+  ],
+  "action_encoder.fc1.bias": [
+   384
+  ],
+  "action_encoder.fc2.weight": [
+   384,
+   768
+  ],
+  "action_encoder.fc2.bias": [
+   384
+  ],
+  "action_encoder.fc3.weight": [
+   384,
+   384
+  ],
+  "action_encoder.fc3.bias": [
+   384
+  ],
+  "feature_encoder.weight": [
+   384,
+   1536
+  ],
+  "feature_encoder.bias": [
+   384
+  ],
+  "fusion_projector.weight": [
+   384,
+   1152
+  ],
+  "fusion_projector.bias": [
+   384
+  ],
+  "action_decoder.fc1.weight": [
+   1024,
+   512
+  ],
+  "action_decoder.fc1.bias": [
+   1024
+  ],
+  "action_decoder.norm.weight": [
+   1024
+  ],
+  "action_decoder.norm.bias": [
+   1024
+  ],
+  "action_decoder.fc2.weight": [
+   3,
+   1024
+  ],
+  "action_decoder.fc2.bias": [
+   3
+  ],
+  "position_embedding.weight": [
+   8,
+   384
+  ]
+ },
+ "dtype": "fp32",
+ "G": 16,
+ "B": 2,
+ "t": [
+  80,
+  60,
+  40,
+  20,
+  0
+ ],
+ "teacher": "IL",
+ "behavior": "current actor; no delayed synchronization",
+ "BC": 0.05,
+ "scorer": "V1 5/5/2 + C2 AI comparisons",
+ "group_weight": "original core Pareto × advantage then local standardization",
+ "config": {
+  "min_sampling_denoising_std": 0.04,
+  "min_logprob_denoising_std": 0.1,
+  "eval_min_sampling_denoising_std": 0.0001,
+  "randn_clip_value": 5.0,
+  "eval_randn_clip_value": 1.0,
+  "final_action_clip_value": 1.0,
+  "gamma_denoising": 0.6,
+  "reference_kl_coeff": 0.02,
+  "reference_kl_chunk_size": 16,
+  "use_trajectory_level_objective": true,
+  "trajectory_logprob_reduce": "discounted_mean",
+  "normalize_advantage_batch": true,
+  "advantage_clip_abs": 5.0,
+  "use_gspo_ratio": false
+ }
+}
