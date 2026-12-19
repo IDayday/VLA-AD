@@ -1,0 +1,44 @@
+{
+  "base": "652817abea84c2acbe66808f79f47b742a52c5d0",
+  "handoff": "fcdfd64320f819195558f9060848a0ed6eba22df",
+  "version": "V1, nuplan-maps-v1.0, frozen IL vs C2 15000, NavTrain, full19 strict + DriveSTA targets32",
+  "unit": "source log excluding last 2 fields; 5000 paired resamples seed 20261219; multiple comparisons descriptive",
+  "sampler": "DDIM 80 60 40 20 0 FP32 no TF32",
+  "P1": {
+    "data": "all 2048 paired frames; replay 0.1s; K=4 +1/16/64",
+    "primary": "C2 minus IL both distinct labels by bank, stage and slot. 00/01/10/11. Timing and segment sensitivity. Conservative event labels, no unknown-unknown equivalence. Require independent audit and matched render to advance.",
+    "edits": "No switching claim until visual/traffic synchrony, verified windows and sham edits."
+  },
+  "P2": {
+    "primary": "saved B fixed H(.5) + legacy S on known subset; paired N0-D0, DS-D0, NS-N0, NS-DS and interaction; all fixed strata retained",
+    "data": "2 -> 32 old frames smoke -> all 2048 paired if exact parity; pool 19032-35 smoke, 19132-35 expansion. Separate previously unused NavTrain log groups outside old random+pair, all eligible (cap 256 with seed 19190). Only if available, C2 has seen NavTrain.",
+    "gate": "check old D0 Q165, NS vs eval; log both training and eval sampler settings. Stop on drift. If N0 drops compare D0/N0 and 3 NS fits first 32 + independent extension, 2 shared starts x40, validation 4 blind 16. Seeds 22100 initial 22101 fixed 22102 resample 22103 validation 22104 blind 22105 positive. NS mean blind H primary. Then location perturbations if gap.",
+    "thresholds": [
+      0.25,
+      0.5,
+      1
+    ]
+  },
+  "P3": {
+    "primary": "valid trained explicit vs shared F on both-valid unequal request pairs; R grid max .05, first gain within .02, mismatch >.04, equivalence CI within ±1 pp. Repeat for raw proxy. No retune on test.",
+    "split": "old 1536, sort represented source groups, every fifth for calibration, train remainder drop last rotating partial epoch to whole 64; untouched old 485 replications and separate extra groups if available",
+    "mask": "full vs valid vs random per bank/frame count seed 51991; common nonempty; same number of steps",
+    "steps": "8 frame smoke, 256/64 1 seed 2 repeats then all fit 3 epochs batch 64 3 seeds 191..193 4 draws 51:54+100, training keys31:33+100",
+    "gains": [
+      0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "refine": "explicit and shared valid refine at 1/32 spacing up to 0.5 then 1/16. freeze on calibration only. no entry P3.2 without valid events.",
+    "channels": [
+      "init",
+      "step4",
+      "shared",
+      "explicit"
+    ]
+  },
+  "exclude": "test/navhard, unverified edits, target fails five full; exclude non-unique lane only from legacy semantic; no autonomous or road claims"
+}

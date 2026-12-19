@@ -1,0 +1,370 @@
+{
+ "settings": [
+  [
+   "base",
+   0
+  ],
+  [
+   "init_full",
+   0.125
+  ],
+  [
+   "init_full",
+   0.25
+  ],
+  [
+   "init_full",
+   0.5
+  ],
+  [
+   "init_full",
+   0.75
+  ],
+  [
+   "init_full",
+   1.0
+  ],
+  [
+   "init_valid",
+   0.125
+  ],
+  [
+   "init_valid",
+   0.25
+  ],
+  [
+   "init_valid",
+   0.5
+  ],
+  [
+   "init_valid",
+   0.75
+  ],
+  [
+   "init_valid",
+   1.0
+  ],
+  [
+   "init_random",
+   0.125
+  ],
+  [
+   "init_random",
+   0.25
+  ],
+  [
+   "init_random",
+   0.5
+  ],
+  [
+   "init_random",
+   0.75
+  ],
+  [
+   "init_random",
+   1.0
+  ],
+  [
+   "step4_full",
+   0.125
+  ],
+  [
+   "step4_full",
+   0.25
+  ],
+  [
+   "step4_full",
+   0.5
+  ],
+  [
+   "step4_full",
+   0.75
+  ],
+  [
+   "step4_full",
+   1.0
+  ],
+  [
+   "step4_valid",
+   0.125
+  ],
+  [
+   "step4_valid",
+   0.25
+  ],
+  [
+   "step4_valid",
+   0.5
+  ],
+  [
+   "step4_valid",
+   0.75
+  ],
+  [
+   "step4_valid",
+   1.0
+  ],
+  [
+   "step4_random",
+   0.125
+  ],
+  [
+   "step4_random",
+   0.25
+  ],
+  [
+   "step4_random",
+   0.5
+  ],
+  [
+   "step4_random",
+   0.75
+  ],
+  [
+   "step4_random",
+   1.0
+  ],
+  [
+   "shared_full",
+   0.125
+  ],
+  [
+   "shared_full",
+   0.25
+  ],
+  [
+   "shared_full",
+   0.5
+  ],
+  [
+   "shared_full",
+   0.75
+  ],
+  [
+   "shared_full",
+   1.0
+  ],
+  [
+   "shared_valid",
+   0.125
+  ],
+  [
+   "shared_valid",
+   0.25
+  ],
+  [
+   "shared_valid",
+   0.5
+  ],
+  [
+   "shared_valid",
+   0.75
+  ],
+  [
+   "shared_valid",
+   1.0
+  ],
+  [
+   "shared_random",
+   0.125
+  ],
+  [
+   "shared_random",
+   0.25
+  ],
+  [
+   "shared_random",
+   0.5
+  ],
+  [
+   "shared_random",
+   0.75
+  ],
+  [
+   "shared_random",
+   1.0
+  ],
+  [
+   "explicit_full",
+   0.125
+  ],
+  [
+   "explicit_full",
+   0.25
+  ],
+  [
+   "explicit_full",
+   0.5
+  ],
+  [
+   "explicit_full",
+   0.75
+  ],
+  [
+   "explicit_full",
+   1.0
+  ],
+  [
+   "explicit_valid",
+   0.125
+  ],
+  [
+   "explicit_valid",
+   0.25
+  ],
+  [
+   "explicit_valid",
+   0.5
+  ],
+  [
+   "explicit_valid",
+   0.75
+  ],
+  [
+   "explicit_valid",
+   1.0
+  ],
+  [
+   "explicit_random",
+   0.125
+  ],
+  [
+   "explicit_random",
+   0.25
+  ],
+  [
+   "explicit_random",
+   0.5
+  ],
+  [
+   "explicit_random",
+   0.75
+  ],
+  [
+   "explicit_random",
+   1.0
+  ],
+  [
+   "explicit_valid",
+   0.09375
+  ],
+  [
+   "explicit_valid",
+   0.03125
+  ],
+  [
+   "shared_valid",
+   0.03125
+  ],
+  [
+   "step4_valid",
+   0.03125
+  ],
+  [
+   "init_valid",
+   0.03125
+  ],
+  [
+   "shared_valid",
+   0.3125
+  ],
+  [
+   "explicit_valid",
+   0.1875
+  ],
+  [
+   "shared_valid",
+   0.8125
+  ]
+ ],
+ "comparisons": {
+  "shared_R": {
+   "a": [
+    "explicit_valid",
+    0.09375
+   ],
+   "b": [
+    "shared_valid",
+    0.25
+   ],
+   "metric": "R",
+   "target": 0.05,
+   "actual": [
+    0.041723571717739105,
+    0.033016230911016464
+   ]
+  },
+  "shared_proxy": {
+   "a": [
+    "explicit_valid",
+    0.03125
+   ],
+   "b": [
+    "shared_valid",
+    0.03125
+   ],
+   "metric": "proxy",
+   "target": 0.2,
+   "actual": [
+    0.2003129890453834,
+    0.198943661971831
+   ]
+  },
+  "step4_R": null,
+  "step4_proxy": {
+   "a": [
+    "explicit_valid",
+    0.03125
+   ],
+   "b": [
+    "step4_valid",
+    0.03125
+   ],
+   "metric": "proxy",
+   "target": 0.2,
+   "actual": [
+    0.2003129890453834,
+    0.1964984350547731
+   ]
+  },
+  "init_R": null,
+  "init_proxy": {
+   "a": [
+    "explicit_valid",
+    0.03125
+   ],
+   "b": [
+    "init_valid",
+    0.03125
+   ],
+   "metric": "proxy",
+   "target": 0.2,
+   "actual": [
+    0.2003129890453834,
+    0.1960093896713615
+   ]
+  },
+  "close_low": {
+   "a": [
+    "explicit_valid",
+    0.09375
+   ],
+   "b": [
+    "shared_valid",
+    0.3125
+   ],
+   "metric": "R"
+  },
+  "close_high": {
+   "a": [
+    "explicit_valid",
+    0.1875
+   ],
+   "b": [
+    "shared_valid",
+    0.8125
+   ],
+   "metric": "R"
+  }
+ }
+}
