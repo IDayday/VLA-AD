@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [高分库对原全量 D0 第 5 轮](noisemap20-high-d0-e5/README.md) · [同请求去向](noisemap20-high-d0-e5/retention.json) · [吞吐](noisemap20-high-d0-e5/rates.json) | 种子 19，第 3,325 步。自然复测 256 帧、683 个帧与类别组合 | 共同过 F 的 86 帧 PDMS 提升 7.48 分，全体下降 11.92 分。同请求正确且过 F 并达 80 分的比例从 41.65% 降至 23.05%。 |
 | 2026-12-20 | [课题一高分库对原全量 D0](noisemap20-high-d0/README.md) · [配对结果](noisemap20-high-d0/summary.json) · [复跑](noisemap20-high-d0/REPRODUCE.md) | 种子 19，只新增高分组，双方第 1 轮 665 步，32 卡共用核对 | 共同通过 61 帧中低于 80 分由 18 帧降至 3 帧。全体 PDMS 下降 8.59 分，双命中下降 4.26 个百分点。训练中。 |
 | 2026-12-20 | [全量库第 5 轮与干预](noisemap20-sft-early/README.md) · [两种子](noisemap20-sft-early/e5-paired-natural.json) · [同意图换环境](noisemap20-sft-early/environment.json) | 原库 8 组、两种子主对照、16 组引导与逐步干预 | D0 比 B 多 0.91 个可行类，候选 F 低 10 个百分点，自主 PDMS 高 0.0316。进度差异仍不明确。 |
 | 2026-12-20 | [SFT 默认评测与最佳检查点](noisemap20-sft-eval/README.md) · [配置](noisemap20-sft-eval/code/eval-defaults.json) · [快照](noisemap20-sft-eval/summary.json) | 已核对 8 组在训最佳模型 | 100 轮起每 10 轮正式评测，200 轮共 15 个节点。保留验证损失及开发组各指标最佳权重。 |
