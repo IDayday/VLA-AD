@@ -37,3 +37,9 @@
 [结论与复算](noisemap19-grpo/README.md) · [多解数据与连续控制](noisemap19-grpo/P1.md) · [DiT 和 GRPO 探索理论](noisemap19-grpo/P2.md) · [服务器执行清单](noisemap19-grpo/SERVER_CODEX.md)
 
 联合复核 cbeca5b 和 ea6736a。区分条件行为与严格标签，先检验多解先验能否形成可重复的条件执行，再用整批梯度和独立一步更新判断如何分配探索预算。此处只新增归档二次分析和合成检验，真实更新实验待运行。
+
+## 9a02cf5 后的预实验调整
+
+[最新结果与一步试验复盘](noisemap19-exploration/README.md) · [探索效率与梯度方差](noisemap19-exploration/THEORY.md) · [服务器任务书](noisemap19-exploration/SERVER_CODEX.md)
+
+本轮复核 4e964f2 和 9a02cf5，取消一步胜负作为多步试验的前置门槛。先复用现有缓存重标，再比较等预算下遗漏行为的增量价值、同池不同组的信用分配和独立单轨学习曲线。新增公开数据复算与检验程序，未新增模型训练结果。
