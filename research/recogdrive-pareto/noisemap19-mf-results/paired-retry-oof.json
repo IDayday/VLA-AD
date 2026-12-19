@@ -1,0 +1,743 @@
+{
+  "n": 718,
+  "source_logs": 85,
+  "hit_counts": [
+    50,
+    60,
+    69,
+    75,
+    77,
+    80,
+    82,
+    82,
+    84,
+    86,
+    86,
+    88,
+    90,
+    93,
+    93,
+    93
+  ],
+  "event": "F, PDMS >= .90 and actual=request. One fresh slot after n prefix misses.",
+  "estimand": "Condition log-equal scene mass on the event. Resample source logs. Conditional on fitted crossfold models, no refit. Random switch averages seven alternatives.",
+  "cohorts": {
+    "all": {
+      "0": {
+        "frames": 718,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.06685236768802229,
+          "log_conditional": 0.07120193097337515,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.07998408276959808,
+          "log_conditional": 0.07788993073829298,
+          "minus_fresh": 0.006687999764917825,
+          "interval": [
+            -0.022779803282170802,
+            0.032720074403862154
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.29108635097493035,
+          "log_conditional": 0.2803616305687877,
+          "minus_fresh": 0.2091596995954125,
+          "interval": [
+            0.14724513009123052,
+            0.27487737610812873
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.06963788300835655,
+          "log_conditional": 0.07041149111719133,
+          "minus_fresh": -0.0007904398561838013,
+          "interval": [
+            -0.010103806228373704,
+            0.007329598506069094
+          ]
+        }
+      },
+      "1": {
+        "frames": 668,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.011976047904191617,
+          "log_conditional": 0.010793116108539483,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08511548331907612,
+          "log_conditional": 0.08300049238665123,
+          "minus_fresh": 0.07220737627811175,
+          "interval": [
+            0.058002690904695293,
+            0.0847571031596883
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.30988023952095806,
+          "log_conditional": 0.2985842740829318,
+          "minus_fresh": 0.28779115797439236,
+          "interval": [
+            0.2291553942763145,
+            0.34881169429144404
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.014970059880239521,
+          "log_conditional": 0.015040674372863317,
+          "minus_fresh": 0.004247558264323835,
+          "interval": [
+            -0.002841691077903587,
+            0.012894731255698103
+          ]
+        }
+      },
+      "2": {
+        "frames": 658,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.004559270516717325,
+          "log_conditional": 0.0031012952064087226,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08510638297872339,
+          "log_conditional": 0.08331018223911393,
+          "minus_fresh": 0.08020888703270522,
+          "interval": [
+            0.06943077815991196,
+            0.09033769234897739
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.30851063829787234,
+          "log_conditional": 0.2981130828836581,
+          "minus_fresh": 0.29501178767724945,
+          "interval": [
+            0.23658820830992655,
+            0.35620587786578783
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.013677811550151976,
+          "log_conditional": 0.012227436604014801,
+          "minus_fresh": 0.009126141397606079,
+          "interval": [
+            0.0007050639776208769,
+            0.018435560701698352
+          ]
+        }
+      },
+      "4": {
+        "frames": 643,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.0015552099533437014,
+          "log_conditional": 0.0014536076151932375,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08553654743390357,
+          "log_conditional": 0.08360707046201092,
+          "minus_fresh": 0.08215346284681768,
+          "interval": [
+            0.07153228832168651,
+            0.0923056032531898
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.30793157076205285,
+          "log_conditional": 0.2973281405503935,
+          "minus_fresh": 0.29587453293520033,
+          "interval": [
+            0.2365912822491569,
+            0.3578646404392199
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.003110419906687403,
+          "log_conditional": 0.0017443291382318851,
+          "minus_fresh": 0.0002907215230386476,
+          "interval": [
+            -0.0037289141222107,
+            0.003996780026007521
+          ]
+        }
+      },
+      "8": {
+        "frames": 636,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.0015723270440251573,
+          "log_conditional": 0.0014689375170629812,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08557951482479782,
+          "log_conditional": 0.08338092445326986,
+          "minus_fresh": 0.08191198693620688,
+          "interval": [
+            0.071064331287175,
+            0.09220791718347592
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.3081761006289308,
+          "log_conditional": 0.2952793096671159,
+          "minus_fresh": 0.29381037215005296,
+          "interval": [
+            0.23444704793586993,
+            0.35536758449408673
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.0031446540880503146,
+          "log_conditional": 0.0018628798511844174,
+          "minus_fresh": 0.000393942334121436,
+          "interval": [
+            -0.0037647609619073717,
+            0.004296239928753666
+          ]
+        }
+      },
+      "16": {
+        "frames": 625,
+        "logs": 84,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.0016,
+          "log_conditional": 0.0015047806513222258,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08594285714285713,
+          "log_conditional": 0.08275429349871871,
+          "minus_fresh": 0.08124951284739648,
+          "interval": [
+            0.07053770432603555,
+            0.09153597415040897
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.3088,
+          "log_conditional": 0.28679036063870056,
+          "minus_fresh": 0.2852855799873783,
+          "interval": [
+            0.22907137061511124,
+            0.34543633451381617
+          ]
+        }
+      }
+    },
+    "initial_is_router_top": {
+      "0": {
+        "frames": 89,
+        "logs": 52,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.24719101123595505,
+          "log_conditional": 0.2822172077044392,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.043338683788121994,
+          "log_conditional": 0.04020883983236971,
+          "minus_fresh": -0.24200836787206947,
+          "interval": [
+            -0.38452607400132793,
+            -0.12057729817575334
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.15730337078651685,
+          "log_conditional": 0.14350607182773445,
+          "minus_fresh": -0.13871113587670472,
+          "interval": [
+            -0.3199363860390057,
+            0.0383364795983079
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.24719101123595505,
+          "log_conditional": 0.26562418700146273,
+          "minus_fresh": -0.016593020702976427,
+          "interval": [
+            -0.07627872005442717,
+            0.03085719620176432
+          ]
+        }
+      },
+      "1": {
+        "frames": 67,
+        "logs": 43,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.04477611940298507,
+          "log_conditional": 0.051161779670285935,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.05543710021321961,
+          "log_conditional": 0.05147280087525017,
+          "minus_fresh": 0.0003110212049642316,
+          "interval": [
+            -0.08202293035192516,
+            0.057648097382915944
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.19402985074626866,
+          "log_conditional": 0.1724550981799756,
+          "minus_fresh": 0.12129331850968965,
+          "interval": [
+            -0.015520708335589654,
+            0.26987027771861605
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.07462686567164178,
+          "log_conditional": 0.08177139143883308,
+          "minus_fresh": 0.03060961176854714,
+          "interval": [
+            -0.01580917336739509,
+            0.0954730723160678
+          ]
+        }
+      },
+      "2": {
+        "frames": 62,
+        "logs": 40,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.016129032258064516,
+          "log_conditional": 0.010714982838711992,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.05529953917050691,
+          "log_conditional": 0.05333536398321358,
+          "minus_fresh": 0.04262038114450158,
+          "interval": [
+            0.007055824965749833,
+            0.07225612065006161
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.1935483870967742,
+          "log_conditional": 0.17947893770820214,
+          "minus_fresh": 0.16876395486949014,
+          "interval": [
+            0.0433009424750596,
+            0.32368665910344757
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.06451612903225806,
+          "log_conditional": 0.0807195373849637,
+          "minus_fresh": 0.07000455454625168,
+          "interval": [
+            0.0,
+            0.15468183001833824
+          ]
+        }
+      },
+      "4": {
+        "frames": 54,
+        "logs": 36,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.0,
+          "log_conditional": 0.0,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.05820105820105819,
+          "log_conditional": 0.05669706944375193,
+          "minus_fresh": 0.05669706944375193,
+          "interval": [
+            0.03155999228279108,
+            0.08413522691363208
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.2037037037037037,
+          "log_conditional": 0.1945431967882348,
+          "minus_fresh": 0.1945431967882348,
+          "interval": [
+            0.06238345457965258,
+            0.361313609106939
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.0,
+          "log_conditional": 0.0,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "8": {
+        "frames": 54,
+        "logs": 36,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.0,
+          "log_conditional": 0.0,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.05820105820105819,
+          "log_conditional": 0.05669706944375193,
+          "minus_fresh": 0.05669706944375193,
+          "interval": [
+            0.03155999228279108,
+            0.08413522691363208
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.2037037037037037,
+          "log_conditional": 0.1945431967882348,
+          "minus_fresh": 0.1945431967882348,
+          "interval": [
+            0.06238345457965258,
+            0.361313609106939
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.037037037037037035,
+          "log_conditional": 0.023911154565266306,
+          "minus_fresh": 0.023911154565266306,
+          "interval": [
+            0.0,
+            0.06689573212686326
+          ]
+        }
+      },
+      "16": {
+        "frames": 50,
+        "logs": 36,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.0,
+          "log_conditional": 0.0,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.06,
+          "log_conditional": 0.05821810659507707,
+          "minus_fresh": 0.05821810659507707,
+          "interval": [
+            0.0320834543769564,
+            0.08662127175676916
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.22,
+          "log_conditional": 0.20412615992571767,
+          "minus_fresh": 0.20412615992571767,
+          "interval": [
+            0.06485436752891159,
+            0.38146353409199774
+          ]
+        }
+      }
+    },
+    "initial_not_router_top": {
+      "0": {
+        "frames": 629,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.04133545310015898,
+          "log_conditional": 0.04343019144706455,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08516920281626163,
+          "log_conditional": 0.08284914249735553,
+          "minus_fresh": 0.03941895105029099,
+          "interval": [
+            0.012974673849224806,
+            0.06348822504167953
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.31001589825119236,
+          "log_conditional": 0.2983732029485836,
+          "minus_fresh": 0.2549430115015191,
+          "interval": [
+            0.18965963021599236,
+            0.3222986594470484
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.04451510333863275,
+          "log_conditional": 0.04471953067569041,
+          "minus_fresh": 0.0012893392286258592,
+          "interval": [
+            -0.007288955328347625,
+            0.008414345505746112
+          ]
+        }
+      },
+      "1": {
+        "frames": 601,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.008319467554076539,
+          "log_conditional": 0.006708784235056711,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08842405514618493,
+          "log_conditional": 0.08619033183081283,
+          "minus_fresh": 0.0794815475957561,
+          "interval": [
+            0.06630882535695558,
+            0.09160327727858772
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.3227953410981697,
+          "log_conditional": 0.31134549449164317,
+          "minus_fresh": 0.30463671025658645,
+          "interval": [
+            0.2442676274454878,
+            0.36786553885791573
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.008319467554076539,
+          "log_conditional": 0.008289140618568534,
+          "minus_fresh": 0.0015803563835118226,
+          "interval": [
+            -0.004590660070671344,
+            0.009440393561937103
+          ]
+        }
+      },
+      "2": {
+        "frames": 596,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.003355704697986577,
+          "log_conditional": 0.002388052306055697,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.0882070949185043,
+          "log_conditional": 0.08611819424891652,
+          "minus_fresh": 0.08373014194286084,
+          "interval": [
+            0.07244290305965669,
+            0.09427172840982168
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.32046979865771813,
+          "log_conditional": 0.3092266149685365,
+          "minus_fresh": 0.3068385626624808,
+          "interval": [
+            0.24641427565250876,
+            0.37054384771859483
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.008389261744966443,
+          "log_conditional": 0.005811162786185831,
+          "minus_fresh": 0.0034231104801301336,
+          "interval": [
+            -0.002923391896561943,
+            0.010019975397967269
+          ]
+        }
+      },
+      "4": {
+        "frames": 589,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.001697792869269949,
+          "log_conditional": 0.0015750355248595126,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.0880426873635702,
+          "log_conditional": 0.08585501216141521,
+          "minus_fresh": 0.0842799766365557,
+          "interval": [
+            0.07326964397744005,
+            0.09452182883621829
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.3174872665534805,
+          "log_conditional": 0.3059143372211818,
+          "minus_fresh": 0.30433930169632223,
+          "interval": [
+            0.24418801121204356,
+            0.3676783681663888
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.003395585738539898,
+          "log_conditional": 0.0018900426298314153,
+          "minus_fresh": 0.0003150071049719026,
+          "interval": [
+            -0.004088693157278002,
+            0.004364760567915468
+          ]
+        }
+      },
+      "8": {
+        "frames": 582,
+        "logs": 85,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.001718213058419244,
+          "log_conditional": 0.0015930494550114754,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08811978399607265,
+          "log_conditional": 0.0856354689241535,
+          "minus_fresh": 0.08404241946914202,
+          "interval": [
+            0.07306358693823363,
+            0.09441086273075916
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.3178694158075601,
+          "log_conditional": 0.3037906003418847,
+          "minus_fresh": 0.30219755088687317,
+          "interval": [
+            0.24179766652952078,
+            0.3655317279038082
+          ]
+        },
+        "retry_next": {
+          "frame_mean": 0.0,
+          "log_conditional": 0.0,
+          "minus_fresh": -0.0015930494550114754,
+          "interval": [
+            -0.004890517998877201,
+            0.0
+          ]
+        }
+      },
+      "16": {
+        "frames": 575,
+        "logs": 84,
+        "resamples": 4000,
+        "retry_fresh": {
+          "frame_mean": 0.0017391304347826088,
+          "log_conditional": 0.0016286609488319614,
+          "minus_fresh": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "switch_random": {
+          "frame_mean": 0.08819875776397514,
+          "log_conditional": 0.08477422253668632,
+          "minus_fresh": 0.08314556158785434,
+          "interval": [
+            0.07232860808427939,
+            0.09354900599316615
+          ]
+        },
+        "switch_best_router": {
+          "frame_mean": 0.3165217391304348,
+          "log_conditional": 0.29359564868432403,
+          "minus_fresh": 0.2919669877354921,
+          "interval": [
+            0.23335056910468135,
+            0.3530430908894224
+          ]
+        }
+      }
+    }
+  }
+}

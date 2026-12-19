@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [课题二 ManeuverFlow 八类分配](noisemap19-mf-results/README.md) · [三种子曲线](noisemap19-mf-results/eval-router.json) | 238,080 条真实基础候选，570 帧训练、167 帧开发、263 帧复测 | 均分类别覆盖提高，五项通过率下降。四臂跨键严格新增均为 1 帧，达到有限池乐观上界。 |
 | 2026-12-19 | [NavTrain 八类全量监督](intentcomplete19/README.md) · [复现与读取](intentcomplete19/REPRODUCE.md) | 保留已覆盖场景，补齐 15,319 帧，复核日志分折和轨迹分离 | 6,361,295 条标注计划，103,288 帧均有两条以上，103,286 帧达到 0.25 米分离，81,532 帧有多类。补充来源按 V1 复核，条件变道单列。 |
 | 2026-12-20 | [课题一完整规划头 SFT](noisemap19-intent-sft/README.md) · [服务器任务](noisemap19-intent-sft/SERVER_CODEX.md) · [跨领域调研](noisemap19-intent-sft/EVIDENCE.md) · [条件差分原型](noisemap19-intent-sft/CONDITION.md) | 复用已有多解与八类执行库，新增合成诊断和 CPU 自测 | 更新实验设计。冻结 C2 降为历史诊断，先比较多解与多解加显式意图。尚无新 SFT 成绩。 |
 | 2026-12-19 | [ManeuverFlow-TF 部署与接口验收](noisemap19-intent-v2-mf-setup/README.md) · [复核](noisemap19-intent-v2-mf-setup/verify.py) | 官方 TF 权重，NavTest 抽测与 NavTrain 两帧三种子 | 116 项测试通过。八类基础候选 768 条均完成回放，首帧与官方基础输出一致。仅验收接口。 |

@@ -1,0 +1,410 @@
+{
+  "upstream": "738ac91138bf033e0a7de312310fd1f1d946478b",
+  "weight": "0d780bdf95253e08ad2a0048bcdfe984108f048a60961f9c1cc21dca1844becc",
+  "code": {
+    "mf_export.py": "2ae215af78d368908847e37e84964b6d5271d792d51f2987660caf9df0b53cde",
+    "p2_bank.py": "ec76c604af4de3b3d9c37212a5de67d7a4cf212fe9407b4cbce309e43c7c923e",
+    "p2_schedule.py": "16739fd350809f0d28df0432e8193ebc3e0403b1df55c4a0041fa4822e3ec929",
+    "router_lab.py": "5d1a2c24d7444bb03f9f0c68ec0796c95b2f5039f0923f8850d600180ec2a9ac",
+    "retry_oof.py": "87cedfd1a4ed8868684cf613f9bb4cbe550efa1c433dd0fafa4f0ca77dc1b812",
+    "retry_decision.py": "86712ac3ec05c7dce1d5f50a481b0a5bd3b3be131ed56d4306ef30cbc310b377"
+  },
+  "folds": {
+    "train": {
+      "n": 570,
+      "logs": 81,
+      "seeds": {
+        "91": {
+          "slots": 72960,
+          "zero": 25694,
+          "max_parity": 0.0,
+          "max_solo": 1.239776611328125e-05
+        }
+      }
+    },
+    "cal": {
+      "n": 167,
+      "logs": 23,
+      "seeds": {
+        "239": {
+          "slots": 21376,
+          "zero": 7682,
+          "max_parity": 0.0,
+          "max_solo": 9.5367431640625e-06
+        },
+        "91": {
+          "slots": 21376,
+          "zero": 7673,
+          "max_parity": 0.0,
+          "max_solo": 1.3828277587890625e-05
+        },
+        "137": {
+          "slots": 21376,
+          "zero": 7684,
+          "max_parity": 0.0,
+          "max_solo": 1.3828277587890625e-05
+        }
+      },
+      "upper_same_new_class": 3,
+      "full_pool_same_strict": 3,
+      "full_pool_rescue": [
+        0,
+        0
+      ],
+      "upper_by_key": [
+        3,
+        4
+      ],
+      "router": {
+        "iid": {
+          "variance": 0.000582169885933705,
+          "auc": [
+            0.899826464591713,
+            0.9084057867759682
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8934323005424951,
+              0.9086026913607251
+            ],
+            "expected_and_top1_F": [
+              0.9440103947517842,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9960417783572775,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.9018260349651457,
+              0.9085207560089898
+            ],
+            "expected_and_top1_F": [
+              0.9542536142211006,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9981568930470726,
+              1.0
+            ]
+          }
+        },
+        "stratified": {
+          "variance": 0.00022997538678677168,
+          "auc": [
+            0.8998718976965027,
+            0.9084642500905598
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8934323005424951,
+              0.9086026913607251
+            ],
+            "expected_and_top1_F": [
+              0.9440103947517842,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9960417783572775,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.9019322786532095,
+              0.9085694687671707
+            ],
+            "expected_and_top1_F": [
+              0.954361882120572,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9981841668943119,
+              1.0
+            ]
+          }
+        },
+        "mixture": {
+          "variance": 0.0005890671598841737,
+          "auc": [
+            0.8998998005908424,
+            0.9084688560100823
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8934323005424951,
+              0.9086026913607251
+            ],
+            "expected_and_top1_F": [
+              0.9440103947517842,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9960417783572775,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.9019846728358791,
+              0.9085432958019938
+            ],
+            "expected_and_top1_F": [
+              0.9544448209924005,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9981743042110821,
+              1.0
+            ]
+          }
+        },
+        "balanced": {
+          "variance": 0.00018427759894320035,
+          "auc": [
+            0.8998687161433989,
+            0.9084597007697427
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8934323005424951,
+              0.9086026913607251
+            ],
+            "expected_and_top1_F": [
+              0.9440103947517842,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9960417783572775,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.9019841543339221,
+              0.9085998413697594
+            ],
+            "expected_and_top1_F": [
+              0.9544101823629308,
+              0.9610778443113772
+            ],
+            "expected_and_top1_NC": [
+              0.9981830045419389,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "eval": {
+      "n": 263,
+      "logs": 41,
+      "seeds": {
+        "239": {
+          "slots": 33664,
+          "zero": 11765,
+          "max_parity": 0.0,
+          "max_solo": 1.52587890625e-05
+        },
+        "91": {
+          "slots": 33664,
+          "zero": 11755,
+          "max_parity": 0.0,
+          "max_solo": 1.621246337890625e-05
+        },
+        "137": {
+          "slots": 33664,
+          "zero": 11740,
+          "max_parity": 0.0,
+          "max_solo": 1.71661376953125e-05
+        }
+      },
+      "upper_same_new_class": 1,
+      "full_pool_same_strict": 1,
+      "full_pool_rescue": [
+        0,
+        0
+      ],
+      "upper_by_key": [
+        1,
+        2
+      ],
+      "router": {
+        "iid": {
+          "variance": 0.000582169885933705,
+          "auc": [
+            0.8905280662795899,
+            0.9026892557230036
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8827337307813867,
+              0.9034751021043459
+            ],
+            "expected_and_top1_F": [
+              0.9306879138714496,
+              0.9529467680608364
+            ],
+            "expected_and_top1_NC": [
+              0.991088867741017,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.8930556227399998,
+              0.9029467472016212
+            ],
+            "expected_and_top1_F": [
+              0.9431380486902396,
+              0.9531844106463878
+            ],
+            "expected_and_top1_NC": [
+              0.9967852019556999,
+              1.0
+            ]
+          }
+        },
+        "stratified": {
+          "variance": 0.00022997538678677168,
+          "auc": [
+            0.8905981039778817,
+            0.9030006773329463
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8827337307813867,
+              0.9034751021043459
+            ],
+            "expected_and_top1_F": [
+              0.9306879138714496,
+              0.9529467680608364
+            ],
+            "expected_and_top1_NC": [
+              0.991088867741017,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.8931451073200748,
+              0.9029384261833909
+            ],
+            "expected_and_top1_F": [
+              0.9432503141069238,
+              0.9531844106463878
+            ],
+            "expected_and_top1_NC": [
+              0.996851909092319,
+              1.0
+            ]
+          }
+        },
+        "mixture": {
+          "variance": 0.0005890671598841737,
+          "auc": [
+            0.8905753088301259,
+            0.9030585419903708
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8827337307813867,
+              0.9034751021043459
+            ],
+            "expected_and_top1_F": [
+              0.9306879138714496,
+              0.9529467680608364
+            ],
+            "expected_and_top1_NC": [
+              0.991088867741017,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.8930808668812876,
+              0.9028532684617702
+            ],
+            "expected_and_top1_F": [
+              0.9432227039420384,
+              0.9531844106463878
+            ],
+            "expected_and_top1_NC": [
+              0.9968313628015636,
+              1.0
+            ]
+          }
+        },
+        "balanced": {
+          "variance": 0.00018427759894320035,
+          "auc": [
+            0.8905980601547365,
+            0.9030828874494592
+          ],
+          "start": {
+            "updates": 0,
+            "slots": 0,
+            "expected_and_top1_reward": [
+              0.8827337307813867,
+              0.9034751021043459
+            ],
+            "expected_and_top1_F": [
+              0.9306879138714496,
+              0.9529467680608364
+            ],
+            "expected_and_top1_NC": [
+              0.991088867741017,
+              1.0
+            ]
+          },
+          "end": {
+            "updates": 1600.0,
+            "slots": 409600.0,
+            "expected_and_top1_reward": [
+              0.8931409666424756,
+              0.9028869189887029
+            ],
+            "expected_and_top1_F": [
+              0.9432459592186198,
+              0.9531844106463878
+            ],
+            "expected_and_top1_NC": [
+              0.9968421397049538,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
