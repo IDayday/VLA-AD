@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [第 20 轮六组与条件干预](noisemap20-sft-controls/README.md) · [配对区间](noisemap20-sft-controls/natural-paired.json) · [最佳权重索引](noisemap20-sft-controls/retained.json) | 原全量库，种子 19 六组、B-37、IL、16 种引导、184 对环境 | D0 双命中比打乱配对高 37.27 个百分点。D10 仅去掉 t=20 条件后双命中从 44.21% 降至 12.65%。 |
 | 2026-12-20 | [课题二采样与组优势](noisemap20-mf-estimator/README.md) · [审计](noisemap20-mf-estimator/summary.json) · [独立枚举](noisemap20-mf-estimator/code/group_math.py) | 种子 19 前 800 步，819,200 条新轨迹 | 独立采样到均分，达标匹配类数 0.786 到 1.090，权重 ESS 从 16 到 2.88。仅为训练期诊断。 |
 | 2026-12-20 | [课题一全量库第 20 轮主对照](noisemap20-sft-e20/README.md) · [配对区间](noisemap20-sft-e20/natural.json) · [分析](noisemap20-sft-e20/code/primary.py) | 种子 19，B 与 D0 各 13,300 步，自然 256 帧，转弯 64 帧 | 双命中 46.15%，稳定 38.81%。D0 每 64 条多 0.45 类可行且达 90 分，单轨低 5.17 分，进度贡献 1.55 分。 |
 | 2026-12-20 | [课题二新采样训练](noisemap20-mf-online/README.md) · [日志摘要](noisemap20-mf-online/summary.json) · [代码](noisemap20-mf-online/code/train_fresh.py) | 冻结 ManeuverFlow-TF，四种分配，种子 19 前 50 步 | 已生成并评分 51,200 条。首批一次严格回退，原版复核 1,024 条评分、F、执行类一致。尚未比较留出效果。 |
