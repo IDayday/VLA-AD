@@ -1,0 +1,178 @@
+{
+  "source": "82eba6d34f13f8acc4f9e49ed56cbab98ab1f522",
+  "corridor": {
+    "banks": {
+      "nav": {
+        "n": 1000,
+        "two_F": 718,
+        "two_known": 610,
+        "yes": 46
+      },
+      "sta": {
+        "n": 1000,
+        "two_F": 710,
+        "two_known": 685,
+        "yes": 329
+      },
+      "union": {
+        "n": 1000,
+        "two_F": 907,
+        "two_known": 817,
+        "yes": 389
+      }
+    },
+    "union_beyond_sta": 60,
+    "cross_bank_only_range": [
+      14,
+      60
+    ]
+  },
+  "strata": {
+    "no_prior_hit": {
+      "n": 4797,
+      "D0": [
+        58,
+        54,
+        0
+      ],
+      "NS": [
+        0,
+        0,
+        0
+      ],
+      "NS_minus_D0": [
+        -58,
+        -54,
+        0
+      ]
+    },
+    "rare": {
+      "n": 501,
+      "D0": [
+        353,
+        201,
+        0
+      ],
+      "NS": [
+        39,
+        26,
+        0
+      ],
+      "NS_minus_D0": [
+        -314,
+        -175,
+        0
+      ]
+    },
+    "frequent": {
+      "n": 1658,
+      "D0": [
+        20863,
+        1646,
+        1163
+      ],
+      "NS": [
+        21426,
+        1590,
+        1252
+      ],
+      "NS_minus_D0": [
+        563,
+        -56,
+        89
+      ]
+    },
+    "all": {
+      "n": 6956,
+      "D0": [
+        21274,
+        1901,
+        1163
+      ],
+      "NS": [
+        21465,
+        1616,
+        1252
+      ],
+      "NS_minus_D0": [
+        191,
+        -285,
+        89
+      ]
+    }
+  },
+  "policy_PDMS_points": {
+    "n": 512,
+    "logs": 41,
+    "counts_pos_zero_neg": [
+      37,
+      2,
+      2
+    ],
+    "negative_groups_zero_based": [
+      26,
+      36
+    ],
+    "negative_group_frames": 29,
+    "positive_contribution": 0.030651323,
+    "negative_contribution": -0.062443127,
+    "median_log": 0.029406026,
+    "cross_vs_NS": -0.031791804,
+    "cross_vs_short": 0.013850422,
+    "largest_group_fraction_of_net": 0.685423,
+    "same_sign_vector": [
+      "T",
+      "all",
+      "cross",
+      "plain_pred",
+      "reference",
+      "short",
+      "shuffle",
+      "static4",
+      "uniform"
+    ],
+    "arms": 36,
+    "best": [
+      "cross_@_1_static_0.05",
+      0.004920678
+    ],
+    "worst": [
+      "plain_@_3_static_0.05",
+      -0.045642226
+    ],
+    "span": 0.050562904,
+    "arms_within_001": 25
+  },
+  "conditional_examples": {
+    "pathwise_energy_half": 0.05,
+    "fixed_cohort_only": true,
+    "trials": 76752,
+    "illustrative_p_upper": 0.0001561253,
+    "illustrative_q_upper": 0.0005032723,
+    "min_base_for_10pct": 0.055046048,
+    "examples": {
+      "0.001": 0.002768545,
+      "0.01": 0.022209239,
+      "0.05": 0.091985718,
+      "0.1": 0.167191327
+    }
+  },
+  "execution": {
+    "counts": {
+      "base_success": 3292,
+      "no_raw": 11540,
+      "other_gain": 3096,
+      "raw_only": 1128
+    },
+    "n": 19056,
+    "fraction_no_raw": 0.6055835,
+    "proxy_disagreement": 0.3266543,
+    "conflict": {
+      "both": 14,
+      "midpoint": 56,
+      "n": 1128,
+      "schedule": 19,
+      "schedule_only": 5
+    }
+  }
+}

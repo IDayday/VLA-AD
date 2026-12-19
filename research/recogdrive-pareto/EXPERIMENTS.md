@@ -21,3 +21,9 @@
 [三项研究的证据、文献与取舍](noisemap19-icml/README.md) · [服务器 Codex 执行入口](noisemap19-icml/SERVER_CODEX.md) · [匿名汇总复算](noisemap19-icml/derived.json)
 
 先验证去噪探索能否转化为策略收益，再识别行动前可用的信息和控制强度的可达范围。该任务提交提供二次统计、机制检验与旧分片读取程序。[服务器实测和停止判据](noisemap19-icml-results/DECISION.md)已单独归档。
+
+## 82eba6d 后的研究调整
+
+[多可行解先验与有限预算探索](noisemap19-intent/README.md) · [连续意图](noisemap19-intent/P1.md) · [探索理论与受控实验](noisemap19-intent/P2.md) · [服务器任务与复现](noisemap19-intent/SERVER_CODEX.md)
+
+补充分层命中、41 日志损益和 36 项配置的复算。给出控制分辨率上界与有限反馈识别方向的合成检验。P3 暂并入请求验收，此次没有新增驾驶模型训练。
