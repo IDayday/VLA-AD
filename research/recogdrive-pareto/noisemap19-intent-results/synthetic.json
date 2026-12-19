@@ -1,0 +1,199 @@
+{
+  "kind": "synthetic_only",
+  "p": 0.3,
+  "beta": 0.02,
+  "alpha": 0.5,
+  "oracle_gain": 0.01,
+  "kl_nats": 0.13081204,
+  "repeats": 10000,
+  "experiment": [
+    {
+      "label": "shared_threshold",
+      "dim": 8,
+      "omega": 0.04,
+      "trials": [
+        {
+          "pairs": 64,
+          "success": 0.53586,
+          "mc_se": 0.003301
+        },
+        {
+          "pairs": 256,
+          "success": 0.98279,
+          "mc_se": 0.000944
+        },
+        {
+          "pairs": 1024,
+          "success": 1.0,
+          "mc_se": 0.0
+        },
+        {
+          "pairs": 4096,
+          "success": 1.0,
+          "mc_se": 0.0
+        }
+      ]
+    },
+    {
+      "label": "independent_futures",
+      "dim": 8,
+      "omega": 0.4208,
+      "trials": [
+        {
+          "pairs": 64,
+          "success": 0.24033,
+          "mc_se": 0.003968
+        },
+        {
+          "pairs": 256,
+          "success": 0.37569,
+          "mc_se": 0.004675
+        },
+        {
+          "pairs": 1024,
+          "success": 0.70571,
+          "mc_se": 0.004478
+        },
+        {
+          "pairs": 4096,
+          "success": 0.9856,
+          "mc_se": 0.001174
+        }
+      ]
+    },
+    {
+      "label": "max_disagreement",
+      "dim": 8,
+      "omega": 0.6,
+      "trials": [
+        {
+          "pairs": 64,
+          "success": 0.21549,
+          "mc_se": 0.003881
+        },
+        {
+          "pairs": 256,
+          "success": 0.33251,
+          "mc_se": 0.004586
+        },
+        {
+          "pairs": 1024,
+          "success": 0.604,
+          "mc_se": 0.004818
+        },
+        {
+          "pairs": 4096,
+          "success": 0.95148,
+          "mc_se": 0.002129
+        }
+      ]
+    },
+    {
+      "label": "shared_threshold",
+      "dim": 64,
+      "omega": 0.04,
+      "trials": [
+        {
+          "pairs": 64,
+          "success": 0.14456,
+          "mc_se": 0.001914
+        },
+        {
+          "pairs": 256,
+          "success": 0.89861,
+          "mc_se": 0.002301
+        },
+        {
+          "pairs": 1024,
+          "success": 1.0,
+          "mc_se": 0.0
+        },
+        {
+          "pairs": 4096,
+          "success": 1.0,
+          "mc_se": 0.0
+        }
+      ]
+    },
+    {
+      "label": "independent_futures",
+      "dim": 64,
+      "omega": 0.4208,
+      "trials": [
+        {
+          "pairs": 64,
+          "success": 0.04832,
+          "mc_se": 0.001926
+        },
+        {
+          "pairs": 256,
+          "success": 0.11367,
+          "mc_se": 0.003046
+        },
+        {
+          "pairs": 1024,
+          "success": 0.37468,
+          "mc_se": 0.004758
+        },
+        {
+          "pairs": 4096,
+          "success": 0.9313,
+          "mc_se": 0.002502
+        }
+      ]
+    },
+    {
+      "label": "max_disagreement",
+      "dim": 64,
+      "omega": 0.6,
+      "trials": [
+        {
+          "pairs": 64,
+          "success": 0.03853,
+          "mc_se": 0.001768
+        },
+        {
+          "pairs": 256,
+          "success": 0.08363,
+          "mc_se": 0.002657
+        },
+        {
+          "pairs": 1024,
+          "success": 0.26932,
+          "mc_se": 0.004365
+        },
+        {
+          "pairs": 4096,
+          "success": 0.81025,
+          "mc_se": 0.00389
+        }
+      ]
+    }
+  ],
+  "resolution": [
+    {
+      "k": 2,
+      "rho": 0.05,
+      "max_worst": 0.6240852,
+      "required_rho": 0.3541632
+    },
+    {
+      "k": 4,
+      "rho": 0.05,
+      "max_worst": 0.3600736,
+      "required_rho": 1.1492963
+    },
+    {
+      "k": 8,
+      "rho": 0.05,
+      "max_worst": 0.2021062,
+      "required_rho": 1.9839735
+    },
+    {
+      "k": 16,
+      "rho": 0.05,
+      "max_worst": 0.1116324,
+      "required_rho": 2.8220745
+    }
+  ]
+}

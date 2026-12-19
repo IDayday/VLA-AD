@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-19 | [连续意图与有限反馈](noisemap19-intent-results/README.md) · [代码与复核](noisemap19-intent-results/REPRODUCE.md) | NAVSIM 多可行解、DriveSTA、Gym Push-T。256 帧多起点求解，512 帧噪声复测 | 16 次反馈下连续意图比回投端点高 0.0832，较直接物理条件低 0.0182。方差筛选未超越直接均值，暂缓扩大训练。 |
 | 2026-12-19 | [去噪探索、分支选择与指令控制](noisemap19-icml-results/README.md) · [代码与复核](noisemap19-icml-results/REPRODUCE.md) | NAVSIM 多可行解、DriveSTA、模拟路口与 Push-T。自主复测 512 帧，另有 1,000 帧自然组和 19,056 次指令试验 | 去噪位置筛选比同预算短训高 0.014 个 PDMS 分，两者均略低于未干预策略。真实车隙分岔未决，指令控制净增 0.14 个百分点。暂缓分层 GRPO。 |
 | 2026-12-19 | [P1–P3 服务器结果与开发代码](noisemap19-results/README.md) · [复核](noisemap19-results/REPRODUCE.md) | NAVSIM 多可行解与 DriveSTA，2,048 帧主试、91 帧补测，另有历史随机组核查 | 仅切换反向均值，4,087 个反演找回目标全部失去严格命中。低响应下显式和五步共享的五项通过率均为 98.75%。真实交互切换仍缺有效样本。 |
 | 2026-12-19 | [初噪、反演、局部扰动与控制训练](code/noisemap19/README.md) · [核验程序](code/noisemap19/validate_public.py) | NAVSIM 多可行解、DriveSTA，3,192 个不同 NavTrain 场景，E1–E4 和补测 | C2 在确定性 DDIM 下反演找回 4,087 个先前漏检目标。切回常规推理后，16 次中至少命中一次的仅 3 个。显式指令改善贴合度，但五项通过率下降。 |
@@ -26,4 +27,4 @@
 
 [多可行解先验与有限预算探索](noisemap19-intent/README.md) · [连续意图](noisemap19-intent/P1.md) · [探索理论与受控实验](noisemap19-intent/P2.md) · [服务器任务与复现](noisemap19-intent/SERVER_CODEX.md)
 
-补充分层命中、41 日志损益和 36 项配置的复算。给出控制分辨率上界与有限反馈识别方向的合成检验。P3 暂并入请求验收，此次没有新增驾驶模型训练。
+补充分层命中、41 日志损益和 36 项配置的复算。给出控制分辨率上界与有限反馈识别方向的合成检验。P3 暂并入请求验收。该提交为任务设计，[后续服务器试验](noisemap19-intent-results/README.md)已另行归档。

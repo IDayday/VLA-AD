@@ -1,0 +1,192 @@
+{
+ "source": "c4866d1d5d8072b409b17be0a30de0cf48187ef6",
+ "previous": "82eba6d34f13f8acc4f9e49ed56cbab98ab1f522",
+ "plan": "488dbc92644933f40e789395538145dc7e7e99c115cf1103c3fbf01f44a0eaad",
+ "code": {
+  "adapter.py": "ec36b5b30cc96743d80b33f02a7b8e10ecc0828822067bd3f056fd66f3b6e34f",
+  "antithetic.py": "6f384199daa28a595aaf8034556e693806a9b61a867c0dcf2f7c4663903e588c",
+  "cohort19.py": "a634d273ef39e2dc6762d76e18f69d4801bc6da6c1991de3331d61ef90929801",
+  "common19.py": "940c5ebc8c87c84edcc7811af02d2b8bf285853f872665244e3aef889f5201c1",
+  "drive.py": "4d3cb05ce26fc046070eee9410c616da7754b4abc8f9195c609626bfcc72105b",
+  "execute19.py": "8cb3bed5390bca1fb174f05ea37640c13493d8a4df8b3c2d94dc92d5ba9ae7c4",
+  "heads19.py": "f569fd084d43df45b11fdf1042d2dd72002415dc1a8361ba0fe352712b45871f",
+  "identify.py": "f3cc4f9391b009dd29e0a62380f6a8d786e5850f62390ae0b9d60db97a4541af",
+  "intervene.py": "fe5870e0b029f2337db872c032048eaebf16c6adcf1877aa558cae6854600fd5",
+  "launch.sh": "14d38eabbace99f92a7ddbe68b0f3988d179634058dc2cd083c48238f00d428b",
+  "margin19.py": "70616675dfaf7417fa1e80bce8fcb7242721c479586019873e2a3f563bdc8f79",
+  "package19.py": "8b4e5d499956f4a358e731c8ce44608229110daaf4b5d306090f44357c689670",
+  "read_a.py": "0bdc2035fa3c50adfc5fafcaeb3a1fe2995608a456f35b3253d6a6eaf41cd605",
+  "retime.py": "26c747996a79b0354b6ab3035758faf2b40872f9092f094c2b4996034f7e5c45",
+  "returns19.py": "7917d324983bb309ad3e6724776dee5709d7f16035a8066f9a9c5402b97e55a3",
+  "revalidate.py": "f05c8848c5723e9d0b98745dcae7b05a9a4c0d3495de760b2b6697d86488621a",
+  "roadset.py": "83abf9f68ae17c796c8f1fed6ce4602c0495216039a1f69c016667846f0df39e",
+  "robot.py": "ba9b7b2d00f6a6db36c2ad3286c781970b62490047139d737348b8c99c5bfee1",
+  "searchpaths.py": "d371d436a3dda240b574d1a093054784341128ab6711bdd85905efaa9fb81bf8",
+  "solve19.py": "7bcef939a3fc4cd696e7df194626f429638956aec7ebbc9b92e86e11dc70ae9d",
+  "visual19.py": "919af3054e01a30f063fd662bc5ed2d25d9cfce588c8fcf0309dd7f1ce80a2dd",
+  "weak.py": "30f1dcac00667bb8f435d49700fb9e3cc9449d0c6a9c731d910b246413959b54"
+ },
+ "model": "C2 frozen DDIM native / V1 offline",
+ "checkpoint": "b67d56409759e3cb48fa33238cc6df052353e1352cdf6593593dfb808a06bbf6",
+ "data": "NavTrain full19 + DriveSTA, nuplan-maps-v1.0",
+ "metrics": [
+  "PDMS",
+  "NC",
+  "DAC",
+  "EP",
+  "TTC",
+  "comfort",
+  "DDC"
+ ],
+ "F_min": 0.999999,
+ "feedback": [
+  1,
+  4,
+  16,
+  64
+ ],
+ "pair_budget": [
+  64,
+  256,
+  1024
+ ],
+ "parity": {
+  "p": 0.0,
+  "score": 9.012679491604558e-12,
+  "xy": 0.0
+ },
+ "blind_external_driving_logs": 0,
+ "power": {
+  "joint": {
+   "s": 0.18246424692101124,
+   "delta": 0.02,
+   "logs": 653.0
+  },
+  "main": {
+   "s": 0.0855701321819119,
+   "delta": 0.01,
+   "logs": 575.0
+  }
+ },
+ "train_seeds": [
+  88150,
+  88151,
+  88152
+ ],
+ "flow": 42300,
+ "paired_seeds": [
+  45100,
+  45200,
+  45300,
+  45400
+ ],
+ "bootstrap": [
+  190024,
+  5000
+ ],
+ "driver_plans": 623552,
+ "independent_v1": 623360,
+ "P1_library": 18395,
+ "P1_solver": 20736,
+ "P1_eval": 466560,
+ "flip_replay": 72,
+ "backbone_backward": 0,
+ "hashes": {
+  "vweights.npz": "5683c442d9abff0b79d40f33e002912748277f3f0b6241b71404a40f5d2b5985",
+  "adapters.npz": "f4fe82aa8a88d9d46107dba1b63d50c4988e645c82048c40ac1cc3109fef3371",
+  "robot_policy.npz": "0fa10b8aa8f5feb1aa8c5aeb2bc9f2aba18a9de3fb6960ad21974ceea3085ed5",
+  "weights.npz": "ac02ccd746364a216f596522ab7290d854be0558d3c7aeb59242ebea4f4e26dd",
+  "others.npz": "15967ef7c1a5a4e0153f73a1247b602fd3d5db6596cb53129b24b9c292ec3f8b"
+ },
+ "calls": 23,
+ "failures": 1,
+ "node_s": 823.7379999999999,
+ "robot": {
+  "main": [
+   {
+    "stage": "pilotpairs",
+    "reset_states": 64,
+    "episodes": 1280,
+    "successes": 585.0,
+    "steps": 39392.0,
+    "initial_max": 0.35160159684373904,
+    "elapsed": 6.166583352998714
+   },
+   {
+    "stage": "dictionary",
+    "reset_states": 512,
+    "episodes": 15360,
+    "successes": 6700.0,
+    "steps": 476342.0,
+    "initial_max": 0.3522515275671946,
+    "elapsed": 64.58334649400786
+   },
+   {
+    "stage": "reference",
+    "reset_states": 256,
+    "episodes": 20480,
+    "successes": 8899.0,
+    "steps": 636667.0,
+    "initial_max": 0.35191135147472763,
+    "elapsed": 143.46246830599557
+   },
+   {
+    "stage": "assessment",
+    "reset_states": 256,
+    "episodes": 15360,
+    "successes": 6647.0,
+    "steps": 476526.0,
+    "initial_max": 0.3523308839981573,
+    "elapsed": 202.30555272199854
+   }
+  ],
+  "partial": [
+   {
+    "stage": "pilotpairs",
+    "reset_states": 64,
+    "episodes": 1280,
+    "successes": 528.0,
+    "steps": 40193.0,
+    "initial_max": 0.35051946663103445,
+    "elapsed": 5.966294501995435
+   },
+   {
+    "stage": "dictionary",
+    "reset_states": 512,
+    "episodes": 15360,
+    "successes": 6650.0,
+    "steps": 477011.0,
+    "initial_max": 0.3519455554521741,
+    "elapsed": 64.2732863810088
+   },
+   {
+    "stage": "reference",
+    "reset_states": 256,
+    "episodes": 20480,
+    "successes": 8743.0,
+    "steps": 641041.0,
+    "initial_max": 0.3501152108983916,
+    "elapsed": 144.42828218800423
+   },
+   {
+    "stage": "assessment",
+    "reset_states": 256,
+    "episodes": 15360,
+    "successes": 6350.0,
+    "steps": 481645.0,
+    "initial_max": 0.3494611156407295,
+    "elapsed": 204.25039460600237
+   }
+  ]
+ },
+ "robot_reachability": {
+  "n": 3072,
+  "p": 0.4254557291666667,
+  "one_sided": 0.4473766419655314,
+  "upper": [
+   0.5036420099291581,
+   0.5729680516323519,
+   0.691520010221094
+  ]
+ }
+}
