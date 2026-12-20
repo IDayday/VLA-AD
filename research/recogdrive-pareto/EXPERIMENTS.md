@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [按意图执行的净增分与好解保留](noisemap20-intent-delivery/README.md) · [配对复算与同类排表](noisemap20-intent-delivery/SERVER_CODEX.md) | 第 20、50 轮归档二次分析，未增加训练结果 | 第 50 轮 256 帧 FullFP 的按要求通过进度变化 −0.17 个百分点，D0hr 为 +7.60。旧高分库保留见证子集新增 109 次达标、丢失 138 次。同类训练效果待验。 |
 | 2026-12-20 | [单轨选类与同请求执行归因](noisemap20-intent-attribution/README.md) · [缓存复算与下一轮任务](noisemap20-intent-attribution/SERVER_CODEX.md) | 第 50 轮验证，31 条日志单轨与 13 条日志重复生成池，汇总重算 | 固定 D0 换 FullFP 追回相对 IL 缺口的 40.5%，剩余 4.38 分中 3.84 落在通过后的进度。按请求兑现与同类质量仍需配对检验。无新增训练。 |
 | 2026-12-20 | [两个课题阶段汇总](noisemap20-stage1/README.md) · [单轨四键](noisemap20-stage1/p1-value/README.md) · [31 条日志复核](noisemap20-stage1/p1-transfer/README.md) · [探索比较](noisemap20-stage1/p2-allocation/README.md) | 第 50 轮完整对照、高分 D0，ManeuverFlow 三种子三套在线训练 | 全量 D0 的受约束进度选类在两批验证日志上分别提高 2.82、2.98 分，相对 B 优势仍不确定。意图控制增强分散搜索效果，未证明单轨 RL 超越基座。 |
 | 2026-12-20 | [课题一单轨提分与分数归因](noisemap20-intent-value/README.md) · [执行任务](noisemap20-intent-value/SERVER_CODEX.md) · [GRPO](noisemap20-intent-value/GRPO.md) | 第 20 轮种子 19，复核 256 自然帧、两把控制键及训练表 | 固定全量 D0 改用高分路由，控制键 PDMS +2.50，F −0.78 个百分点。另有 13.90% 原训练槽未过 F。新增独立噪声检验与价值头脚本，尚无新增训练或自主实测。 |
