@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 | [第 200 轮改选和探索](noisemap20-value-results/README.md) · [单轨](noisemap20-value-results/data/single.csv) · [采集](noisemap20-value-results/data/acquisition.csv) · [复核](noisemap20-value-results/verify.py) | 1b3e429 首批 0A–0C。G 归因和重拟合，8,192 帧监督，256 帧单次生成，16 次预算换键评估 | V3 相对原生 PDMS +1.86 [0.61, 3.28]，通过保护条件。对 H2 的增量未确认。D0 引导换键收益 +13.38，对普通前三 +0.48，区间跨零。 |
 | 2026-12-20 | [意图兑现、单轨提分与探索基座](noisemap20-value-exploration/README.md) · [实验要求](noisemap20-value-exploration/SERVER_CODEX.md) | H1–H4、G0–G2、200 轮及探索复算，附旧解保留和改选标签工具 | 992 帧 FullFP 提升 2.98 分，其中 2.91 分落在新请求兑现组，兑现率降 1.41 个百分点。G2 比 G0 净增 56 个固定高分命中、至少丢 277 个。G3 未见回传。下一轮分开验证监督改选与等预算探索。 |
 | 2026-12-20 | [两个课题第二阶段](noisemap20-stage2/README.md) · [八组 200 轮结果](noisemap20-stage2/sft/RESULTS.md) · [新增 304 帧](noisemap20-stage2/crosslog/README.md) · [复核](noisemap20-stage2/verify.py) | 第 100 至 200 轮每 10 轮配对，选类、同类监督、GRPO 先导，ReCogDrive 与 ManeuverFlow 探索 | D0 稳定双命中 67.17%，打乱配对 1.71%。高分组相对全量进度 +13.77 个百分点，通过率 −9.59 个百分点，单轨 PDMS +2.43 分，区间跨零。均分探索提高池内最佳，单次收益未稳定复现。 |
 | 2026-12-20 | [按意图执行的净增分与好解保留](noisemap20-intent-delivery/README.md) · [配对复算与同类排表](noisemap20-intent-delivery/SERVER_CODEX.md) | 第 20、50 轮归档二次分析，未增加训练结果 | 第 50 轮 256 帧 FullFP 的按要求通过进度变化 −0.17 个百分点，D0hr 为 +7.60。旧高分库保留见证子集新增 109 次达标、丢失 138 次。同类训练效果待验。 |
