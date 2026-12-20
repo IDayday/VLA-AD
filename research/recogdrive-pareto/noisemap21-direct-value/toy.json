@@ -1,0 +1,51 @@
+{
+  "scope": "Toy only. Fixed softmax, frozen generator, no GRPO, no driving data.",
+  "pairs": 4,
+  "feedback_calls": 8,
+  "trial_outcomes": 4096,
+  "pi": [
+    0.799,
+    0.2,
+    0.001
+  ],
+  "Q": [
+    0.6000000000000001,
+    0.4,
+    0.9
+  ],
+  "reference": 0,
+  "best": 2,
+  "objective": 0.5603000000000001,
+  "oracle_min_second_moment": {
+    "q": {
+      "1": 0.9916158502933267,
+      "2": 0.008384149706673333
+    },
+    "mean_gradient": [
+      0.031720299999999965,
+      -0.032060000000000026,
+      0.0003396999999999999
+    ],
+    "single_pair_second_moment": 0.002173786035054039,
+    "second_moment_above_minimum": 3.505109021033633e-37,
+    "mean_gradient_trace_variance": 3.491240171850948e-05,
+    "discover_best_probability": 0.03311718750817604,
+    "expected_simple_regret": 0.2900648437475471
+  },
+  "uniform_challenger": {
+    "q": {
+      "1": 0.5,
+      "2": 0.5
+    },
+    "mean_gradient": [
+      0.031720299999999965,
+      -0.032060000000000026,
+      0.0003396999999999999
+    ],
+    "single_pair_second_moment": 0.004275281896084603,
+    "second_moment_above_minimum": 0.002101495861030564,
+    "mean_gradient_trace_variance": 0.0005602863669761503,
+    "discover_best_probability": 0.9375,
+    "expected_simple_regret": 0.018749999999999996
+  }
+}
