@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-21 | [Edge 高分复盘与 D0 评分器新方案](noisemap23-scorer/README.md) · [历史复核](noisemap23-scorer/edge.json) · [优先执行单](noisemap23-scorer/SERVER_CODEX.md) | 取代 22 的首轮训练矩阵。先冻结 D0，比场景读取、评分目标、独立标签与重复更新，再分层干预低分监督 | 归档 Edge GA1 在 NAVTEST 上 V1 为 95.55，D0 用不同数据和预算。新算法尚无实测成绩。 |
 | 2026-12-21 | [K=1 与 K=16 漏选分析](noisemap22-scene-value/README.md) · [复算](noisemap22-scene-value/evidence.json) · [服务器执行单](noisemap22-scene-value/SERVER_CODEX.md) | 复核 2cf6a9b，补现场全池重建、分段查询与目标交叉实验 | 现场 Direct-16 比 MSE-1 高 1.09 [−0.71, 2.79]。独立缓存中 Direct 漏掉 28.49% 有 W90 解的机会。新权重与现场全池待复验。 |
 | 2026-12-20 UTC | [固定 D0 的价值选类与交付 PDMS](noisemap21-direct-results/README.md) · [配对统计](noisemap21-direct-results/paired.json) · [复核](noisemap21-direct-results/verify.py) | 639d833 与 b73b3ac，18 次主拟合，256 帧 13 条日志，38,400 次生成、4,608 次交付回放 | 单轨 MSE 84.42，比 D0 高 5.63 [1.79, 9.74]，仍低于 A 2.91 分。十六选一 direct 85.51，相对同预算 MSE、rank 增益未确认。九组相对 D0 均未通过全部保护条件。 |
 | 2026-12-21 | [用最终 PDMS 训练选择策略](noisemap21-direct-value/README.md) · [执行单](noisemap21-direct-value/SERVER_CODEX.md) · [探索理论与反例](noisemap21-direct-value/EXPLORATION.md) | 固定 D0，增加一次生成与多选一的效用损失、双选模、真实调用入口。独立复算 28 对意图的回报差方差 | 训练与执行接口通过合成测试，未产生新模型分数。共享噪声对 D0、打乱组的平均回报差方差分别降低 3.24%、42.48%，换键回报未呈同向提升。 |
