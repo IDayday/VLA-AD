@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-20 UTC | [固定 D0 的价值选类与交付 PDMS](noisemap21-direct-results/README.md) · [配对统计](noisemap21-direct-results/paired.json) · [复核](noisemap21-direct-results/verify.py) | 639d833 与 b73b3ac，18 次主拟合，256 帧 13 条日志，38,400 次生成、4,608 次交付回放 | 单轨 MSE 84.42，比 D0 高 5.63 [1.79, 9.74]，仍低于 A 2.91 分。十六选一 direct 85.51，相对同预算 MSE、rank 增益未确认。九组相对 D0 均未通过全部保护条件。 |
 | 2026-12-21 | [用最终 PDMS 训练选择策略](noisemap21-direct-value/README.md) · [执行单](noisemap21-direct-value/SERVER_CODEX.md) · [探索理论与反例](noisemap21-direct-value/EXPLORATION.md) | 固定 D0，增加一次生成与多选一的效用损失、双选模、真实调用入口。独立复算 28 对意图的回报差方差 | 训练与执行接口通过合成测试，未产生新模型分数。共享噪声对 D0、打乱组的平均回报差方差分别降低 3.24%、42.48%，换键回报未呈同向提升。 |
 | 2026-12-20 | [从多意图覆盖到最终选轨](noisemap20-selector/README.md) · [服务器实验单](noisemap20-selector/SERVER_CODEX.md) · [缓存拟合和回放](noisemap20-selector/run.sh) | fc35ede 第 200 轮单轨与同键复算，新增候选评分、类间与类内损失诊断及价值头对照 | V3 原生增量 +1.86 分，额外风险门槛未启用。同一留出表 V3 81.72，16 次真值反馈选类换键 91.57。新评分器待服务器实测。 |
 | 2026-12-20 | [第 200 轮改选和探索](noisemap20-value-results/README.md) · [单轨](noisemap20-value-results/data/single.csv) · [采集](noisemap20-value-results/data/acquisition.csv) · [复核](noisemap20-value-results/verify.py) | 1b3e429 首批 0A–0C。G 归因和重拟合，8,192 帧监督，256 帧单次生成，16 次预算换键评估 | V3 相对原生 PDMS +1.86 [0.61, 3.28]，通过保护条件。对 H2 的增量未确认。D0 引导换键收益 +13.38，对普通前三 +0.48，区间跨零。 |
