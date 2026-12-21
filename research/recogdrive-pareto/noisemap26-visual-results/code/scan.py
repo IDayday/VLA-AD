@@ -6,7 +6,7 @@ import pack26 as p
 root=Path(os.environ['IMAGES']).resolve()
 base=Path(os.environ['OUT'])
 tiers=sys.argv[1:]
-data={t:p.manifest_rows(base/t/'manifest.npz') for t in tiers}
+data={t:p.manifest_rows((base/'dev.npz' if t=='dev' else base/t/'manifest.npz')) for t in tiers}
 wanted=set().union(*(set(tokens) for _,tokens in data.values()))
 def readlog(f):
     with f.open('rb') as stream: frames=pickle.load(stream)
@@ -46,7 +46,7 @@ def main():
             names,pose=found[token]
             poses.append(pose);slots.append([paths.setdefault(name,len(paths)) for name in names])
         poses=np.array(poses,np.float32)
-        dest=base/t/'vision'; dest.mkdir(exist_ok=True)
+        dest=(base/'dev-vision' if t=='dev' else base/t/'vision'); dest.mkdir(exist_ok=True)
         with (dest/'index.npz').open('xb') as f:
             np.savez(f,row=rows,token=tokens,pose=poses,slots=np.array(slots,np.int64),paths=np.array(list(paths)),image_root=str(root))
         print(t,len(rows),len(paths),np.unique(np.round(poses[:,0,3],1),return_counts=True))

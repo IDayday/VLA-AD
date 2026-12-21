@@ -65,3 +65,23 @@ assert full['tower']==cam['tower'] and full['grid']==cam['grid']
 assert (full['rows'],full['images'],full['views'],full['irregular_rows'])==(34414,152488,6,81)
 assert full['mean_abs_change']>0 and full['distinct_per_sample']==6
 print('Dense input audit PASS')
+receipt=read('dense/inner-19.json')
+for name,stats in read('dense/decision.json').items():
+    lv=receipt['levels'][name]
+    near(stats['selected'][0],lv['S'][0])
+    near(stats['bias_winner'][0],lv['bias'][0])
+    near(stats['bias_excess'][0],stats['bias_winner'][0]-stats['bias_all'][0])
+    assert stats['selected'][0]<=stats['top2_oracle'][0]<=stats['top4_oracle'][0]<=lv['oracle_S'][0]
+dc=read('dev-camera.json')
+assert (dc['rows'],dc['images'],dc['irregular_rows'],dc['tower'])==(256,1462,0,cam['tower'])
+for arm in ('current','history'):
+    z=read('dev-exploratory-'+arm+'.json')
+    assert z['seeds']==[19] and z['arm']==arm and z['visual']==dc['identity']
+    assert z['weights']=={arm+'-19':receipt['locked'][arm+'-19']}
+    assert z['parent_sha']==dev['parent_sha'] and z['parent']==dev['parent']
+    for k,val in z['delta'].items():
+        if val is not None:near(val[0],z['levels'][k][0] if k.endswith('_support') else z['levels'][k][0]-z['parent'][k][0])
+    near(z['delta']['S'][0],z['levels']['gained'][0]-z['levels']['given_back'][0])
+    assert z['delta']['S'][1]<0<z['delta']['S'][2] and z['delta']['pair_TTC_gate'][1]>0
+    assert all(z['delta'][k][1]<floor for k,floor in [('F',-1),('W',-1),('WS',-.5)])
+print('Ranking, seed 19 panel and checkpoint checks PASS')

@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-21 | [D0 视觉单种子主实验与开发复验](noisemap26-visual-results/README.md) · [六组主实验](noisemap26-visual-results/dense.md) | 32,768 场训练、1,646 帧内验证、256 帧旧开发池。固定八类共 16 条，种子 19 | 当前帧组内验证 91.53，开发 89.02（+0.21），历史组开发 88.84。TTC 判对改善，F、W、WS 下降，保留 Dense4096。 |
 | 2026-12-21 | [D0 视觉对照基线与单种子先导](noisemap26-visual-results/README.md) · [输入审计](noisemap26-visual-results/REPRODUCE.md) | 固定 16 条，开发池及两档内验证 | 开发池随机 54.84、Dense4096 选轨 88.80、同池最优 96.56。高估值大分差候选判对 69.36%。[先导](noisemap26-visual-results/pilot.md) 历史比当前帧 +0.16 分，TTC 未改善。 |
 | 2026-12-21 | [视觉与多模态评分器](noisemap26-visual-scorer/README.md) · [服务器任务单](noisemap26-visual-scorer/SERVER_CODEX.md) · [公开复算](noisemap26-visual-scorer/evidence26.json) | 608420f 重分析，固定八类共 16 条，测试末层表征、真实前视历史和左右视角 | Dense4096 粗选有效，严重错选约 90% 的赢家预测仍 ≥80。四个 25 校正臂未获准扩评。新独立评分器与视觉对照待服务器实测。 |
 | 2026-12-21 | [冻结 D0 的赢家并集与评分器读出实测](noisemap25-decision-results/README.md) · [分量诊断](noisemap25-decision-results/DIAGNOSTICS.md) · [三种子](noisemap25-decision-results/INNER-FULL.md) · [复核](noisemap25-decision-results/verify.py) | ee33304，旧十份赢家、32 个真值替换子集，12 次拟合，1,646 帧内验证 | 旧赢家事后上限 89.59。三种子主方案内验证 90.60，相对 Dense4096 为 −0.28 [−0.65, 0.05]，W90 提高 1.35 个百分点。四臂未过扩评门槛，未启动新回放。 |

@@ -61,3 +61,43 @@ python -IB verify.py
 ```
 
 每次单卡独立拟合，允许在不同卡上并行。先导每 512 步选点一次，到 2,048 步。完整集同一间隔，到 4,096 步。学习率 0.0002，批量 64，AdamW，宽度 256。先导视觉缓存由一台 16 卡节点提取，完整集由另一台提取。各模型检查点单独保留，按内验证 S 最高取最早轮次。配对复算先校验每个检查点哈希与最佳分数。上述 export_runs 需要已启用 observe 计时。
+
+## 完整集验证与选轨误差
+
+两台机器各用三张卡，一张卡一个独立进程。当前帧、历史、侧视三个输入对照放在同一节点。状态、原始末层、纯视觉三个对照放在另一节点。每个模型只用 19 号种子。评分器选择原训练流程保存的最佳单个权重，不做集成。
+
+完整集的 compare 在统一节点上重算所有组。为了在预测锁定后分析失误，以下命令替代上面的完整集 compare。包装函数只记录原 validation 返回值，不参与学习、选点和候选排序。两端的缓存标识和最佳权重必须和选点记录匹配。只可在新的验证输出目录生成一次。
+
+```bash
+cd "$J"
+export PYTHONPATH="$J:$J/../noisemap25-decision-audit:$J/../noisemap24-intent-scorer:$J/../noisemap23-scorer:${PYTHONPATH:-}"
+python -B "$V/code/readouts.py" compare --tier dense --seed 19 --with-sides --workers 6
+python -B "$V/code/decision.py"
+cp "$OUT/dense/decision.json" "$V/dense/decision.json"
+```
+
+诊断用原模型同一轮换内同一组 16 条候选，按预测降序稳定排列。Top-2、Top-4 给出截取相应条数后用真实分选轨的乐观上限。分量替换将所有候选的指定预测分量替换为回放真值，以同一评分公式重排后计算相对原单选的 S 变化。每次都从原预测出发，各项变化不可相加。这些诊断使用了部署不可见的标签，仅用于定位误差。没有搜索融合权重、额外训练或查看 NavTest。
+
+## 单种子开发复验
+
+原流程要求多个种子才能取得替换资格。按用户最新指示，只做探索性复验。新增 [panel26.py](../noisemap26-visual-scorer/panel26.py) 的显式 `--explore-seed19` 选项，默认路径和多种子要求保持不变。只有 current、history 均较 Dense4096 提高 S、原严重错选组贡献为正且严重错选率下降，才运行该复验。先校验单种子内验证摘要、检查点、塔和模型摘要。输出文件与正式开发池结果分开。原池预测、分量和候选哈希仍须完全相等。不得直接作为替换依据。
+
+```bash
+cd "$J"
+python -B "$V/code/scan.py" dev
+pids=()
+for rank in {0..15}; do
+    env -u PYTHONPATH CUDA_VISIBLE_DEVICES=$rank python -B "$V/code/tower.py" \
+        --out "$OUT/dev-vision" --manifest "$OUT/dev.npz" \
+        --images "$IMAGES" --backend internvl --model "$VISION" --batch 8 --rank "$rank" --world 16 &
+    pids+=($!)
+done
+for pid in "${pids[@]}"; do wait "$pid" || exit 1; done
+bash run.sh pack dev --verify
+python -B "$V/code/camera_audit.py" dev
+for arm in current history; do
+    bash run.sh panel --arm "$arm" --explore-seed19
+done
+```
+
+开发视觉缓存包含 1,462 张独立图像、无断帧。图像提取使用与训练相同的 16 卡配置。开发池的选轨复验在 DSW 运行，与父模型哈希复算使用同一环境。

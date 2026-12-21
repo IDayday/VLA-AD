@@ -39,7 +39,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--arm",choices=ARMS,help="omit for the published parent audit")
     parser.add_argument("--mask",type=Path,help="dev mask only if the training run used verified masks")
+    parser.add_argument("--explore-seed19",action="store_true",
+                        help="locked single-seed development check only; no deployment decision")
     a = parser.parse_args()
+    if a.explore_seed19:
+        check(a.arm in ("current","history"),"only the two predeclared arms")
     a.z, a.p1, old, out = [Path(os.environ[k]) for k in ("Z","P1","OLD","OUT")]
     rows, prior, _, _ = rebuild.previous(a)
     folder = old/"recovery/rebuilt"
@@ -61,8 +65,13 @@ def main():
     attempts,locked = {},{}
     if a.arm:
         src = out/"dense"
-        receipt = read(src/"inner-all.json")
-        check(receipt["seeds"]==[19,37,71] and receipt["parent"]=="Dense4096","lock inner first")
+        receipt = read(src/("inner-19.json" if a.explore_seed19 else "inner-all.json"))
+        if a.explore_seed19:
+            for key in ("current","history"):
+                arm = receipt["levels"][key]
+                check(arm["delta"][0]>0 and arm["rescue_delta"][0]>0 and
+                      arm["severe"][0]<receipt["levels"]["parent"]["severe"][0],"single-seed screen")
+        check(receipt["seeds"]==([19] if a.explore_seed19 else [19,37,71]) and receipt["parent"]=="Dense4096","lock inner first")
         manifest = out/"dev.npz"
         check(manifest.is_file(),"run parent audit first")
         bind_manifest(manifest,rows,tokens)
@@ -105,7 +114,13 @@ def main():
         avg = {k:np.mean([r[k] for r in raw.values()],axis=0) for k in base_raw}
         doc.update(arm=a.arm,levels=summary(avg,logs),delta=summary(avg,logs,base_raw),
                    per_seed={k:summary(d,logs)["S"] for k,d in raw.items()},visual=cache.identity)
-    atomic(out/("dev-"+(a.arm or "parent")+".json"),doc)
+    if a.explore_seed19:
+        doc.update(scope="exploratory seed 19 only, development cache",seeds=[19])
+        target = out/("dev-exploratory-"+a.arm+".json")
+        check(not target.exists(),"already evaluated")
+    else:
+        target = out/("dev-"+(a.arm or "parent")+".json")
+    atomic(target,doc)
     print((doc.get("levels") or doc["parent"])["S"])
 
 

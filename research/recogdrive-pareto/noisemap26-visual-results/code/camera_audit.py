@@ -9,6 +9,10 @@ t=sys.argv[1]
 dest=Path(os.environ['OUT'])/t
 v=dest/'vision'
 m=dest/'manifest.npz'
+if t=='dev':
+    dest=dest.parent
+    m=dest/'dev.npz'
+    v=dest/'dev-vision'
 r,pose,slots,paths,root,digest=pack26.index(v,m)
 assert np.array_equal(np.unique(slots),np.arange(len(paths)))
 assert slots.shape==(len(r),6)
@@ -38,4 +42,4 @@ summary=dict(rows=len(r),images=len(paths),views=6,grid=[6,10,1024],width_height
              mean_abs_change=float(np.mean(diff)),bounds=[float(min(bounds)),float(max(bounds))],identity=cache.identity,
              tower=json.loads((v/'COMPLETE.json').read_text())['shards'][0]['model'])
 print(summary)
-(dest/'camera.json').write_text(json.dumps(summary,indent=2)+'\n')
+(dest/('camera.json' if t!='dev' else 'dev-camera.json')).write_text(json.dumps(summary,indent=2)+'\n')
