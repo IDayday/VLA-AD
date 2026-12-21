@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-21 | [冻结 D0 的赢家并集与评分器读出实测](noisemap25-decision-results/README.md) · [分量诊断](noisemap25-decision-results/DIAGNOSTICS.md) · [三种子](noisemap25-decision-results/INNER-FULL.md) · [复核](noisemap25-decision-results/verify.py) | ee33304，旧十份赢家、32 个真值替换子集，12 次拟合，1,646 帧内验证 | 旧赢家事后上限 89.59。三种子主方案内验证 90.60，相对 Dense4096 为 −0.28 [−0.65, 0.05]，W90 提高 1.35 个百分点。四臂未过扩评门槛，未启动新回放。 |
 | 2026-12-21 | [高分候选为何落选](noisemap25-decision-audit/README.md) · [服务器任务单](noisemap25-decision-audit/SERVER_CODEX.md) · [公开复算](noisemap25-decision-audit/evidence.json) | 复核 11967f0，冻结 D0 和候选，拆分旧评分依赖和选轨损失 | 严重漏选占 5.47%，贡献 47.59% 选轨损失。各种子父模型加三个新赢家的事后择优均值至多 90.27。新诊断、训练及现场评测待服务器执行。 |
 | 2026-12-21 | [意图评分和硬路由实测](noisemap24-intent-results/README.md) · [三种子与回放](noisemap24-intent-results/TABLES.md) · [裁剪](noisemap24-intent-results/ROUTING.md) · [复核](noisemap24-intent-results/verify.py) | 026590e，新采 16,384 帧，6 组先导、9 组主实验，256 帧 13 条开发日志 | 16 条最高 96.56，每类一个代表仍有 96.08。全局评分 88.83，配对 88.65，配对加 ID 88.66，均未稳定超过父模型 88.80。未达 93，保留基线。 |
 | 2026-12-21 | [从 88.80 到 93 的选轨诊断与意图评分](noisemap24-intent-scorer/README.md) · [服务器任务单](noisemap24-intent-scorer/SERVER_CODEX.md) · [复算](noisemap24-intent-scorer/evidence.json) | 复核 1c8aeb4，冻结 D0，先量化意图裁剪代价，再对比全局、配对、显式请求 | Dense4096 在 91/137 池内最高 96.56。只纠正已选类内排序只能到 89.79。新评分器和硬筛选尚待实测。 |
