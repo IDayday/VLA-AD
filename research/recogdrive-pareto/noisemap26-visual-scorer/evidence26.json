@@ -1,0 +1,311 @@
+{
+  "at_commit": "608420f31764fe2805d8f3b8bd8b17a09ac7ff13",
+  "camera": "current CAM_F0",
+  "dev_256_rows_13_logs_keys_91_137": {
+    "EP_delta_by_safety": {
+      "both_pass": [
+        0.89846594,
+        0.59613577,
+        1.23642109
+      ],
+      "neither": [
+        0.09859103,
+        0.0,
+        0.24392352
+      ],
+      "new_only": [
+        3.34207159,
+        1.39440354,
+        5.49117604
+      ],
+      "old_only": [
+        -0.77202143,
+        -1.68597936,
+        -0.04811024
+      ]
+    },
+    "S": 88.80282766,
+    "alpha_minus_zero": {
+      "0.5": [
+        0.22755912,
+        -0.48122887,
+        1.01904743
+      ],
+      "1.0": [
+        -1.10251498,
+        -2.70487629,
+        0.36499662
+      ]
+    },
+    "capture_pct": {
+      "S90": [
+        78.35838712,
+        71.16855786,
+        85.28895878
+      ],
+      "W90": [
+        77.23496708,
+        69.63337709,
+        84.34889514
+      ]
+    },
+    "fixed_request_upper": 74.53720315,
+    "fraction_of_uniform_to_oracle_gap_lower": 0.80335764,
+    "full_minus_mean_19": [
+      2.13075916,
+      0.33527029,
+      3.9810972
+    ],
+    "gain_vs_fixed_lower": 14.26562451,
+    "gain_vs_uniform_lower": 31.70715162,
+    "hindsight": {
+      "DAC": {
+        "S": 91.35634236,
+        "delta": [
+          2.5535147,
+          0.18342962,
+          5.20636861
+        ]
+      },
+      "DAC+TTC": {
+        "S": 94.46213638,
+        "delta": [
+          5.65930872,
+          3.05341665,
+          8.41007737
+        ]
+      },
+      "EP": {
+        "S": 92.36993479,
+        "delta": [
+          3.56710713,
+          1.0355463,
+          6.13947368
+        ]
+      },
+      "NC": {
+        "S": 89.3849203,
+        "delta": [
+          0.58209264,
+          -0.17644809,
+          1.42825348
+        ]
+      },
+      "NC+DAC+TTC": {
+        "S": 95.24682946,
+        "delta": [
+          6.4440018,
+          3.89336539,
+          9.0279622
+        ]
+      },
+      "TTC": {
+        "S": 91.75867874,
+        "delta": [
+          2.95585108,
+          1.65091569,
+          4.29883112
+        ]
+      }
+    },
+    "hindsight_shapley": {
+      "Comfort": [
+        -0.00409088,
+        -0.04262294,
+        0.02763306
+      ],
+      "DAC": [
+        1.71441775,
+        0.48954813,
+        3.14611782
+      ],
+      "EP": [
+        2.34378643,
+        1.01898263,
+        3.63948858
+      ],
+      "NC": [
+        0.60807554,
+        0.24714422,
+        0.9929072
+      ],
+      "TTC": [
+        3.0989488,
+        1.85452018,
+        4.5251744
+      ]
+    },
+    "oracle16": 96.56396529,
+    "request_pair_oracle": [
+      73.59113358,
+      60.48668839,
+      52.28004504,
+      74.53720315,
+      55.0414688,
+      44.09620145,
+      58.57451048,
+      38.15815738
+    ],
+    "severe": {
+      "all_rows_pct": 5.46942652,
+      "loss": 3.69321282,
+      "loss_pct_of_severe": {
+        "some_good_ge80": 50.41310793,
+        "winner_below80": 13.36897648,
+        "winner_ge80_all_good_below80": 36.21791559
+      },
+      "rate_pct_of_severe": {
+        "some_good_ge80": 50.2280817,
+        "winner_below80": 9.99460451,
+        "winner_ge80_all_good_below80": 39.77731379
+      },
+      "winner_ge80_pct_of_severe": 90.00539549
+    },
+    "ten_winners": {
+      "distinct_1_rate": 91.40629693,
+      "distinct_slots": 1.09544894,
+      "unanimous_loss": 6.42593967,
+      "union_S": 89.59068993
+    },
+    "uniform16_upper": 57.09567604
+  },
+  "ego_history_steps": 4,
+  "inner_1646_rows_20_logs_three_rotations_used_for_selection": {
+    "S": {
+      "Dense4096": 90.88211636,
+      "blind": 89.1527906,
+      "both": 90.60046214,
+      "direct": 90.61388515,
+      "flat": 90.74120697,
+      "utility": 90.7428447
+    },
+    "both_minus_base": {
+      "F": [
+        -0.67602881,
+        -1.07576026,
+        -0.31702235
+      ],
+      "S": [
+        -0.28165422,
+        -0.65352719,
+        0.04776049
+      ],
+      "W": [
+        -0.39443832,
+        -0.81037837,
+        -0.00857092
+      ],
+      "W90": [
+        1.34544076,
+        0.65642918,
+        2.07437382
+      ],
+      "changed": [
+        15.07309058,
+        13.37961124,
+        17.06717834
+      ],
+      "gained": [
+        0.57056337,
+        0.42127003,
+        0.73370047
+      ],
+      "gate_loss": [
+        0.60337205,
+        0.25726784,
+        1.0325769
+      ],
+      "given_back": [
+        0.85221759,
+        0.46148031,
+        1.32101766
+      ],
+      "mid_delta": [
+        0.0662477,
+        -0.1152479,
+        0.21552018
+      ],
+      "new_collapse": [
+        1.12270178,
+        0.61266725,
+        1.71583751
+      ],
+      "progress_loss": [
+        -0.43076255,
+        -0.55622361,
+        -0.32093574
+      ],
+      "rescue_delta": [
+        0.20309489,
+        0.10257069,
+        0.3218472
+      ],
+      "rest_delta": [
+        -0.5509968,
+        -0.96338069,
+        -0.20379242
+      ],
+      "ttc_loss": [
+        0.10904473,
+        -0.0027014,
+        0.23402643
+      ]
+    },
+    "other_delta_S": {
+      "blind_minus_direct": [
+        -1.46109455,
+        -2.43106793,
+        -0.61725909
+      ],
+      "both_minus_direct": [
+        -0.01342301,
+        -0.12211003,
+        0.09381117
+      ],
+      "utility_minus_flat": [
+        0.00163773,
+        -0.05204481,
+        0.0536414
+      ]
+    },
+    "screen": {
+      "blind": "Dense4096",
+      "both": "Dense4096",
+      "direct": "Dense4096",
+      "flat": "Dense4096",
+      "utility": "Dense4096"
+    }
+  },
+  "inputs_sha256": {
+    "noisemap23-scorer-results/Dense4096/cache.json": "1df0c13405e44debe69e5b49b8bc06d6a9d8f29b10e20a65f0f8d88e59d6af74",
+    "noisemap23-scorer-results/Dense4096/pool.json": "4693e8a604c1677ef5f0e998f42189e011c173f06bc1f198a2d2448474623965",
+    "noisemap23-scorer-results/FullParts/pool.json": "0c6649c3ee450eff1f2b87e3432a5b1456e49500c13ed7c61dfd9b9692270872",
+    "noisemap24-intent-results/routing.json": "88cd8da06a67be8680ecb1f093eb0b8ed6328ac02a5e58e08889ba3083e67f92",
+    "noisemap25-decision-results/components.json": "74ff2c39987bfaba0e04a261c335aa2a44b8c77d4a3b6988dbe23565177c80e3",
+    "noisemap25-decision-results/ep-split.json": "6f1498e6fb96675df3277e5b553b50abda37dcdf360937ceab721bf9e933472f",
+    "noisemap25-decision-results/inner-full.json": "82fb5a0315ebc6341533cdcec1eefc61c9ac53ce29e0b27749c036067adcf778",
+    "noisemap25-decision-results/inputs.json": "c65275f802e521e00edcc4bc92dc1b1c9ed7ece6ed937c69bdfd6182d2bded63",
+    "noisemap25-decision-results/union.json": "2f933ec97de41ad1dbc36a20de92f61c305b58a6b3b44dbaebf88bfcbdf3ee7f"
+  },
+  "other_cache_fixed_plans_cross_log_token_swap": {
+    "one": {
+      "S": 86.91592296,
+      "loss": [
+        26.96034521,
+        19.11050219,
+        36.80993456
+      ],
+      "swapped_S": 59.95557775
+    },
+    "pool16": {
+      "S": 87.93915041,
+      "loss": [
+        15.13404351,
+        10.62083564,
+        20.33089413
+      ],
+      "swapped_S": 72.8051069
+    }
+  },
+  "scope": "Public aggregates. S in points, rates in %, changes in points, fraction in [0,1]. Triples are archived [mean, 95% log-bootstrap lower, upper]. Derived bounds are point estimates. Severe means true best >=90, winner <60. Never subtract between the three panels."
+}

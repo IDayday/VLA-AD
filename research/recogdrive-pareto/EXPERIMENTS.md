@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-21 | [视觉与多模态评分器](noisemap26-visual-scorer/README.md) · [服务器任务单](noisemap26-visual-scorer/SERVER_CODEX.md) · [公开复算](noisemap26-visual-scorer/evidence26.json) | 608420f 重分析，固定八类共 16 条，测试末层表征、真实前视历史和左右视角 | Dense4096 粗选有效，严重错选约 90% 的赢家预测仍 ≥80。四个 25 校正臂未获准扩评。新独立评分器与视觉对照待服务器实测。 |
 | 2026-12-21 | [冻结 D0 的赢家并集与评分器读出实测](noisemap25-decision-results/README.md) · [分量诊断](noisemap25-decision-results/DIAGNOSTICS.md) · [三种子](noisemap25-decision-results/INNER-FULL.md) · [复核](noisemap25-decision-results/verify.py) | ee33304，旧十份赢家、32 个真值替换子集，12 次拟合，1,646 帧内验证 | 旧赢家事后上限 89.59。三种子主方案内验证 90.60，相对 Dense4096 为 −0.28 [−0.65, 0.05]，W90 提高 1.35 个百分点。四臂未过扩评门槛，未启动新回放。 |
 | 2026-12-21 | [高分候选为何落选](noisemap25-decision-audit/README.md) · [服务器任务单](noisemap25-decision-audit/SERVER_CODEX.md) · [公开复算](noisemap25-decision-audit/evidence.json) | 复核 11967f0，冻结 D0 和候选，拆分旧评分依赖和选轨损失 | 严重漏选占 5.47%，贡献 47.59% 选轨损失。各种子父模型加三个新赢家的事后择优均值至多 90.27。新诊断、训练及现场评测待服务器执行。 |
 | 2026-12-21 | [意图评分和硬路由实测](noisemap24-intent-results/README.md) · [三种子与回放](noisemap24-intent-results/TABLES.md) · [裁剪](noisemap24-intent-results/ROUTING.md) · [复核](noisemap24-intent-results/verify.py) | 026590e，新采 16,384 帧，6 组先导、9 组主实验，256 帧 13 条开发日志 | 16 条最高 96.56，每类一个代表仍有 96.08。全局评分 88.83，配对 88.65，配对加 ID 88.66，均未稳定超过父模型 88.80。未达 93，保留基线。 |
