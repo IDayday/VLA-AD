@@ -1,0 +1,30 @@
+{
+  "scope": "Dense4096 training only. Unweighted archive support, not a policy comparison.",
+  "rule": "W = F and simulated execution class equals request. Max W score >= .90 and max-min W score >= .15 (1e-7 tolerance). First max wins ties. Control uniform over all W draws including max.",
+  "seed": 2707,
+  "frames": 32768,
+  "cells": 262144,
+  "cells_two_W": 122336,
+  "cells_two_W_with_W90": 69643,
+  "pairs": 60,
+  "covered_frames": 58,
+  "frame_fraction": 0.00177001953125,
+  "cell_fraction": 0.0002288818359375,
+  "by_request_0_to_7": [
+    1,
+    0,
+    2,
+    3,
+    12,
+    13,
+    14,
+    15
+  ],
+  "matched": {
+    "control_same_slot_fraction": 0.3333333333333333,
+    "control_equal_score_fraction": 0.36666666666666664,
+    "good_pdms": 98.23325700738931,
+    "control_pdms": 89.33971291089428,
+    "progress_gain": 0.21344505831588087
+  }
+}

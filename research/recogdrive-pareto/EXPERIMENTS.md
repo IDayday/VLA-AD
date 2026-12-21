@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-21 | [课题一单轨路由和执行](noisemap27-intent-results/README.md) · [单轨实测](noisemap27-intent-results/delivery.md) · [课题二反馈预算](noisemap27-intent-results/budget.md) | 3 组路由、2 组适配器、30,720 次单轨生成，课题二新增 524,288 次训练表评分，单种子 | 六新键旧 V 比原生 D0 高 6.59 分，新路由未超越。课题二定向探索 81.99，Top-3 为 81.91，降低梯度方差未带来稳定领先。 |
 | 2026-12-21 | [选轨瓶颈与单次意图策略](noisemap27-intent-policy/README.md) · [服务器执行单](noisemap27-intent-policy/SERVER_CODEX.md) · [复算](noisemap27-intent-policy/evidence27.json) | 复核视觉评分和 48 键单轨参考，新增三组同预算路由及配对执行训练 | 当前前视在旧池净增 0.21，区间跨零。保留 Dense4096，先验证好请求的可重复性和单次生成。新策略待实测 |
 | 2026-12-21 | [D0 视觉单种子主实验与开发复验](noisemap26-visual-results/README.md) · [六组主实验](noisemap26-visual-results/dense.md) | 32,768 场训练、1,646 帧内验证、256 帧旧开发池。固定八类共 16 条，种子 19 | 当前帧组内验证 91.53，开发 89.02（+0.21），历史组开发 88.84。TTC 判对改善，F、W、WS 下降，保留 Dense4096。 |
 | 2026-12-21 | [D0 视觉对照基线与单种子先导](noisemap26-visual-results/README.md) · [输入审计](noisemap26-visual-results/REPRODUCE.md) | 固定 16 条，开发池及两档内验证 | 开发池随机 54.84、Dense4096 选轨 88.80、同池最优 96.56。高估值大分差候选判对 69.36%。[先导](noisemap26-visual-results/pilot.md) 历史比当前帧 +0.16 分，TTC 未改善。 |
