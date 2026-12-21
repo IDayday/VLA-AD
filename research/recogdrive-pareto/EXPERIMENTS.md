@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-21 | [意图评分和硬路由实测](noisemap24-intent-results/README.md) · [三种子与回放](noisemap24-intent-results/TABLES.md) · [裁剪](noisemap24-intent-results/ROUTING.md) · [复核](noisemap24-intent-results/verify.py) | 026590e，新采 16,384 帧，6 组先导、9 组主实验，256 帧 13 条开发日志 | 16 条最高 96.56，每类一个代表仍有 96.08。全局评分 88.83，配对 88.65，配对加 ID 88.66，均未稳定超过父模型 88.80。未达 93，保留基线。 |
 | 2026-12-21 | [从 88.80 到 93 的选轨诊断与意图评分](noisemap24-intent-scorer/README.md) · [服务器任务单](noisemap24-intent-scorer/SERVER_CODEX.md) · [复算](noisemap24-intent-scorer/evidence.json) | 复核 1c8aeb4，冻结 D0，先量化意图裁剪代价，再对比全局、配对、显式请求 | Dense4096 在 91/137 池内最高 96.56。只纠正已选类内排序只能到 89.79。新评分器和硬筛选尚待实测。 |
 | 2026-12-21 | [固定 D0 的场景评分与分布内扩量](noisemap23-scorer-results/README.md) · [真实交付](noisemap23-scorer-results/TABLES.md) · [三个种子](noisemap23-scorer-results/seeds.json) · [复核](noisemap23-scorer-results/verify.py) | 325dc02，14 组评分器，256 帧 13 条开发日志，2 档预算。复原旧池，新增 26,222 帧监督 | 同预算扩量的三个评分器种子平均增益为单轨 +1.08 [0.36, 1.75]、十六选一 +1.37 [0.56, 2.35]。尚未通过相对 D0 的全部保护条件，未证实超过 A。 |
 | 2026-12-21 | [Edge 高分复盘与 D0 评分器新方案](noisemap23-scorer/README.md) · [历史复核](noisemap23-scorer/edge.json) · [优先执行单](noisemap23-scorer/SERVER_CODEX.md) | 取代 22 的首轮训练矩阵。先冻结 D0，比场景读取、评分目标、独立标签与重复更新，再分层干预低分监督 | 归档 Edge GA1 在 NAVTEST 上 V1 为 95.55，D0 用不同数据和预算。新算法尚无实测成绩。 |
