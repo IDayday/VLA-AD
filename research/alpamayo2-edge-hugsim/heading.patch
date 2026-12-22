@@ -1,0 +1,7 @@
+--- a/sim/utils/sim_utils.py
++++ b/sim/utils/sim_utils.py
+@@ -61,3 +61,3 @@
+     for i, (a, b) in enumerate(plan_traj):
+-        rot = np.arctan2(b - prev_b, a - prev_a)
++        rot = np.arctan2(a - prev_a, b - prev_b)
+         rot = np.where(rot > np.pi/2, rot - np.pi, rot)
