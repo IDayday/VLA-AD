@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-26 | [多轨迹监督上限](oracle26/README.md) · [复核](oracle26/REPRODUCE.md) | 八类轨迹库 103,288 帧，按日志片段联合选轨，比较同帧筛选损失 | 完整库 PDMS 98.5050，单阶段 EPDMS 96.8764，两项分别取优。固定逐帧 PDMS 上限后 EPDMS 93.9599。 |
 | 2026-12-22 | [单轨提分与长程强化学习](noisemap28-research/README.md) · [执行单](noisemap28-research/SERVER_CODEX.md) | ddb1a9f 复算、两组监督路由、固定池复评、旧策略诊断及六组在线训练入口 | 三键重复兑现相对均值 S −0.03，WS +7.88，依赖当前场景真值。旧 P4 对 Top-3 新键 +0.08。下一轮以真实单轨、20 轮后段及旧好解保留验证。新训练待执行。 |
 | 2026-12-21 | [课题一单轨路由和执行](noisemap27-intent-results/README.md) · [单轨实测](noisemap27-intent-results/delivery.md) · [课题二反馈预算](noisemap27-intent-results/budget.md) | 3 组路由、2 组适配器、30,720 次单轨生成，课题二新增 524,288 次训练表评分，单种子 | 六新键旧 V 比原生 D0 高 6.59 分，新路由未超越。课题二定向探索 81.99，Top-3 为 81.91，降低梯度方差未带来稳定领先。 |
 | 2026-12-21 | [选轨瓶颈与单次意图策略](noisemap27-intent-policy/README.md) · [服务器执行单](noisemap27-intent-policy/SERVER_CODEX.md) · [复算](noisemap27-intent-policy/evidence27.json) | 复核视觉评分和 48 键单轨参考，新增三组同预算路由及配对执行训练 | 当前前视在旧池净增 0.21，区间跨零。保留 Dense4096，先验证好请求的可重复性和单次生成。新策略待实测 |
