@@ -1,0 +1,183 @@
+{
+  "scope": "Ratios of equal-log means in percent, not classification accuracy against a best decision. Request is fixed across keys. TV is the minimum change share over couplings. Bank label conventions differ, so disagreement is not a label error rate. The V2 gap includes unary scores and temporal compatibility, using future data.",
+  "six_keys": {
+    "native/off": {
+      "request_pct": [
+        20.591682481394262,
+        6.595065966262721,
+        7.31042435480145,
+        20.37467246681125,
+        11.001070240774947,
+        18.5456180806787,
+        5.854524967513789,
+        9.726941441762897
+      ],
+      "PDMS": 79.85576889802343,
+      "progress": 67.7844918043375,
+      "F": 85.651843207005,
+      "W": 85.14907799835744,
+      "pass_wrong": 0.5027652086475598,
+      "W90": 44.16419794636337,
+      "W_below90": 40.98488005199407,
+      "failures": 14.348156792994999,
+      "match_given_pass": 99.41301297225739,
+      "high_given_W": 51.86691269542028,
+      "mean_S_given_W": 88.95977883742512,
+      "S_from_W": 75.74843146944539,
+      "S_from_pass_wrong": 0.45065913116714285,
+      "S_from_fail": 3.656678297410892
+    },
+    "Dense4096/off": {
+      "request_pct": [
+        5.398994792126544,
+        4.777307166158056,
+        17.466471567962206,
+        24.63806146314755,
+        10.485153307102456,
+        19.85811195738551,
+        7.499751540449215,
+        9.876148205668466
+      ],
+      "PDMS": 86.4477183031651,
+      "progress": 80.10728683543107,
+      "F": 86.03288297477883,
+      "W": 85.66240105799756,
+      "pass_wrong": 0.37048191678127296,
+      "W90": 59.1417388156916,
+      "W_below90": 26.520662242305953,
+      "failures": 13.967117025221171,
+      "match_given_pass": 99.56937172861001,
+      "high_given_W": 69.04048694088064,
+      "mean_S_given_W": 93.35126772429125,
+      "S_from_W": 79.9669373507074,
+      "S_from_pass_wrong": 0.28713699018601346,
+      "S_from_fail": 6.193643962271693
+    },
+    "native/neg": {
+      "request_pct": [
+        20.148620641273595,
+        8.55903590437059,
+        5.214478549423594,
+        20.50664833408123,
+        11.330790679934507,
+        18.50812991904553,
+        6.005354530108057,
+        9.726941441762897
+      ],
+      "PDMS": 82.54270324686497,
+      "progress": 73.19282800432542,
+      "F": 85.78525918211753,
+      "W": 53.14259350646681,
+      "pass_wrong": 32.64266567565072,
+      "W90": 32.942653704570546,
+      "W_below90": 20.199939801896264,
+      "failures": 14.214740817882472,
+      "match_given_pass": 61.94839767709732,
+      "high_given_W": 61.989172019920005,
+      "mean_S_given_W": 91.67427775555096,
+      "S_from_W": 48.718088777621766,
+      "S_from_pass_wrong": 29.284227978744532,
+      "S_from_fail": 4.540386490498676
+    }
+  },
+  "V_vs_native": {
+    "changed_pct": 49.517661895840114,
+    "request_marginal_TV_pct": 17.526363423044867,
+    "changed_minus_TV_pp": 31.991298472795247,
+    "delta_PDMS": [
+      6.591949405141667,
+      3.790072881316267,
+      9.765963253351275
+    ],
+    "delta_progress": [
+      12.32279503109356,
+      7.804026359771045,
+      17.96093430684988
+    ],
+    "delta_W": [
+      0.5133230596401029,
+      -5.234962733251273,
+      6.760039813249135
+    ],
+    "delta_W90": [
+      14.977540869328221,
+      7.014996877372462,
+      24.587893775629635
+    ]
+  },
+  "bank": {
+    "train": {
+      "frames": 85109,
+      "multi": 69889,
+      "multi_pct": 82.11704990071556,
+      "all_plans": 5231465,
+      "diagonal": 4064593,
+      "diagonal_pct": 77.69511981825359,
+      "motion_change_plans": 696593,
+      "same_direction_main": 74069,
+      "same_direction_main_pct": 10.63303823035833
+    },
+    "val": {
+      "frames": 18179,
+      "multi": 14597,
+      "multi_pct": 80.2959458716101,
+      "all_plans": 1129830,
+      "diagonal": 737962,
+      "diagonal_pct": 65.31619801209031,
+      "motion_change_plans": 252870,
+      "same_direction_main": 9569,
+      "same_direction_main_pct": 3.7841578676790446
+    }
+  },
+  "matched_100_not_200": {
+    "D0-19-100": {
+      "pairs": 184,
+      "near_logs": 12,
+      "far_logs": 13,
+      "mean_gap_m": 11.762991424806886,
+      "mean_abs_speed_delta_m_s": 0.22716203447814937,
+      "both_F_match": 0.15789487376126926,
+      "correct_signed_and_matched": 0.13366817288887387,
+      "correct_margin_and_matched": 0.11114039524933456,
+      "signed_m_all": 3.0794296920977358,
+      "signed_m_zero_failed": 0.3012044356258581,
+      "counts": [
+        13,
+        76,
+        44,
+        51,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "B-19-100": {
+      "pairs": 184,
+      "near_logs": 12,
+      "far_logs": 13,
+      "mean_gap_m": 11.762991424806886,
+      "mean_abs_speed_delta_m_s": 0.22716203447814937,
+      "both_F_match": 0.0721626199623628,
+      "correct_signed_and_matched": 0.06250062133258258,
+      "correct_margin_and_matched": 0.06250062133258258,
+      "signed_m_all": 3.6377349951873823,
+      "signed_m_zero_failed": 0.2754485140794691,
+      "counts": [
+        13,
+        76,
+        44,
+        51,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "V2_gap_at_same_V1_max": {
+    "navtrain": 5.014129003879418,
+    "train": 5.098506544088039,
+    "val": 4.619096930078925
+  }
+}
