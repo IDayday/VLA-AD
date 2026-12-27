@@ -3,10 +3,14 @@ import json
 import os
 from pathlib import Path
 import time
+from itertools import count
 
 import numpy as np
 from io33 import retry_io
 from panels import output
+
+_started=time.time_ns()
+_sequence=count()
 
 
 def event(context, **counts):
@@ -14,9 +18,9 @@ def event(context, **counts):
         return
     folder=output()/'private'/'calls'/context['job']
     folder.mkdir(parents=True,exist_ok=True)
-    row=dict(position=int(context['position']),time=time.time(),**counts)
+    row=dict(position=int(context['position']),time=time.time(),sequence=next(_sequence),**counts)
     def append():
-        with (folder/(str(os.getpid())+'.jsonl')).open('a') as f:
+        with (folder/(str(os.getpid())+'-'+str(_started)+'.jsonl')).open('a') as f:
             f.write(json.dumps(row,separators=(',',':'))+'\n')
     retry_io(append)
 
@@ -31,11 +35,16 @@ def totals():
     for folder in (output()/'private'/'calls').glob('*'):
         for path in folder.glob('*.jsonl'):
             text=retry_io(path.read_text)
+            seen=set()
             for line in text.splitlines():
                 try:
                     row=json.loads(line)
                 except ValueError:
                     continue
+                if 'sequence' in row:
+                    if row['sequence'] in seen:
+                        continue
+                    seen.add(row['sequence'])
                 obj=item(folder.name,row['position'])
                 for key in ('generated','scored','generation_attempts','simulation_attempts','batch_returns'):
                     obj[key]+=row.get(key,0)
