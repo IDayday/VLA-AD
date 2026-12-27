@@ -77,7 +77,8 @@ def publish(args, stage):
                GIT_COMMITTER_NAME="Codex",GIT_COMMITTER_EMAIL="codex@openai.com")
     def git(*cmd):
         return subprocess.run(["git",*cmd],cwd=repo,env=env,check=True)
-    git("add","research/recogdrive-pareto/noisemap32-results", "research/recogdrive-pareto/noisemap32-dial")
+    git("add","research/recogdrive-pareto/noisemap32-dial")
+    git("add","-f","research/recogdrive-pareto/noisemap32-results")
     label = stage or ", ".join(sorted(new))
     changes = subprocess.run(["git","diff","--cached","--quiet"],cwd=repo)
     if changes.returncode:
