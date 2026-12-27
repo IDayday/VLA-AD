@@ -7,6 +7,7 @@ import numpy as np
 
 import cross
 import loss_events
+from io33 import retry_io
 
 NODE = {a: ('a' if a in ('D0', 'B', 'D', 'F') else 'b') for a in ['D0', *'ABCDEF']}
 SEED = 'seed901931'
@@ -25,12 +26,14 @@ def output():
 
 def scores(panel, arm, epoch, rows=None):
     stem = root(NODE[arm]) / 'evaluation' / panel / arm / f'epoch{epoch:02}'
-    with np.load(stem / 'scores.npz', allow_pickle=False) as z:
-        if rows is None:
-            return {k:z[k] for k in z.files}
-        by_row = {int(r): i for i,r in enumerate(z['row'])}
-        order = [by_row[int(r)] for r in rows]
-        return {k:z[k][order] for k in z.files}
+    def read():
+        with np.load(stem / 'scores.npz', allow_pickle=False) as z:
+            if rows is None:
+                return {k:z[k] for k in z.files}
+            by_row = {int(r): i for i,r in enumerate(z['row'])}
+            order = [by_row[int(r)] for r in rows]
+            return {k:z[k][order] for k in z.files}
+    return retry_io(read)
 
 
 def checkpoint(arm, epoch):
@@ -41,9 +44,11 @@ def save_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + f'.{os.getpid()}.part')
     blob = (json.dumps(data, allow_nan=False, separators=(',', ':'))+'\n').encode()
-    with temp.open('wb') as f:
-        f.write(gzip.compress(blob, mtime=0) if path.suffix=='.gz' else blob)
-    temp.replace(path)
+    def write():
+        with temp.open('wb') as f:
+            f.write(gzip.compress(blob, mtime=0) if path.suffix=='.gz' else blob)
+        temp.replace(path)
+    retry_io(write)
 
 
 class Panel:
