@@ -38,8 +38,10 @@ The logical reference budget is separate from completed simulation feedback.
 
 `allocation34.sh` starts `node34.py` inside the new allocation. The dispatcher
 retries failed R34 tasks with bounded backoff while other tasks continue.
-Checkpoint-dependent tasks remain in the fixed original agenda. No R32 or R33
-process is stopped or restarted.
+Checkpoint-dependent tasks remain in the fixed original agenda. B--F learners
+and evaluations finish natively before their allocation is reassigned. R33 may
+yield at saved-row boundaries under the authorized resource policy; its fixed
+remaining agenda is retained.
 
 `service34.py` is a persistent CPU-only publisher. It uses a separate checkout,
 the existing Git authentication, ordinary fetch/rebase/push and the supplied
