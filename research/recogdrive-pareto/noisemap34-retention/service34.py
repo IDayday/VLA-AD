@@ -20,7 +20,7 @@ from engine34 import root,put
 HERE=Path(__file__).resolve().parent
 SCOPE='research/recogdrive-pareto/noisemap34-retention'
 SOURCES=('allocation34.sh','cloud34.py','node34.py','queue34.py','service34.py',
-         'reference34.py','run.sh','EXECUTION.md')
+         'reference34.py','run.sh','scheduling34.py','EXECUTION.md')
 
 
 def read(path,default=None):
@@ -46,13 +46,14 @@ def snapshot():
                completed=done,reference_completed_chunks=reference,
                reference_shards=8,training_epochs=20,training_steps_per_arm=26600,
                feedback_per_arm=27238400,
-               isolation='independent run, publication, private outputs and cloud allocation; R32/R33 unchanged')
+               scheduling=read(root()/'public/status/scheduling.json',{}),
+               isolation='separate run, publication and private outputs; resource handoff follows the latest user authorization')
     put(root()/'public/status/controller.json',state)
     return state
 
 
 def signature(state):
-    return (tuple(state['completed']),
+    return (tuple(state['completed']),state['scheduling'].get('handoff'),state['scheduling'].get('local',{}).get('kind'),
             tuple((k,v['status']) for k,v in state['resources'].items()),
             tuple((arm,min(int(v.get('step',0)),200)//200 if v.get('step',0)<200 else
                    1+int(v['step'])//1330) for arm,v in state['training'].items()),

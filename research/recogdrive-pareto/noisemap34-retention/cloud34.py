@@ -6,6 +6,7 @@ never copied to public results. No artifact validation or checksums are used.
 import argparse
 import copy
 import datetime
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -41,6 +42,16 @@ def records():
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def remember(entries):
+    with (root()/'private/allocations.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        state=records()
+        for key,value in entries.items():
+            state.setdefault(key,{}).update(value)
+        put(root()/'private/allocations.json',state)
+    return state
+
+
 def submit(slot):
     state=records()
     if slot in state:
@@ -71,7 +82,7 @@ def submit(slot):
     state=records()
     state[slot]=dict(job_id=result['JobId'],name=job['DisplayName'],status=result.get('Status','submitted'),
                      devices=16,cpus=176,train_slots=[4,4],inference_devices=8)
-    put(root()/'private'/'allocations.json',state)
+    remember({slot:state[slot]})
     return state[slot]
 
 
@@ -80,8 +91,7 @@ def poll():
     for slot,entry in state.items():
         actual=api('GetJob',path='/api/v1/jobs/'+entry['job_id'])
         entry['status']=actual['Status']
-    put(root()/'private'/'allocations.json',state)
-    return state
+    return remember(state)
 
 
 if __name__=='__main__':
