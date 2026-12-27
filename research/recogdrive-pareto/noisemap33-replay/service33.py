@@ -92,7 +92,7 @@ def publish(view):
          accounting='per-row plan and simulator-state caches avoid repeated successful work on retry'))
     lines=['# R33 execution record','',f"Recorded UTC: {counts['observed_utc']}",'',
        'Seed 901931. X/Y/Z use the fixed R33 formulas, panels, epochs and keys. No training, parameter fitting, result analysis, checkpoint selection or subjective annotation is performed.','',
-       'This is an independent checkout and private output root. R32 code, configuration, schedulers, processes, resource allocations, caches and publication remain unchanged. Existing queue states, completed scores, checkpoints, features and maps are read only.','',
+       'This is an independent checkout and private output root. R33 reads existing R32 queue states, completed scores, checkpoints, features and maps only. The separate resource controller follows the latest user scheduling decision; R33 has no dedicated device reservation.','',
        '| Task class | Completed | Running | Ready | Waiting |',
        '|---|---:|---:|---:|---:|']
     for mode in MODES:
