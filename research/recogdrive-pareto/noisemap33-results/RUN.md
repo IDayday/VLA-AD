@@ -1,6 +1,6 @@
 # R33 execution record
 
-Recorded UTC: 2026-12-27T18:59:46.943092+00:00
+Recorded UTC: 2026-12-27T19:00:46.023476+00:00
 
 Seed 901931. X/Y/Z use the fixed R33 formulas, panels, epochs and keys. No training, parameter fitting, result analysis, checkpoint selection or subjective annotation is performed.
 
@@ -10,9 +10,9 @@ This is an independent checkout and private output root. R32 code, configuration
 |---|---:|---:|---:|---:|
 | cache | 39 | 0 | 0 | 2 |
 | packet | 3 | 0 | 0 | 1 |
-| device | 56 | 1 | 1 | 2 |
+| device | 57 | 1 | 0 | 2 |
 
-Returned or persisted trajectory generations: 53910. Returned or persisted simulated trajectory scores: 53910. Logical supplementary calls for completed jobs: 53910. Calls for unfinished work and recorded retry returns are reported separately in calls.json.
+Returned or persisted trajectory generations: 54168. Returned or persisted simulated trajectory scores: 54168. Logical supplementary calls for completed jobs: 54168. Calls for unfinished work and recorded retry returns are reported separately in calls.json.
 
 Runtime adaptations are confined to R33: bounded transient-I/O retries, independent orchestration, per-job retry scheduling, returned-call accounting and per-row reuse of generated plans and simulator states. Mathematical event definitions and semantic thresholds are unchanged.
 
