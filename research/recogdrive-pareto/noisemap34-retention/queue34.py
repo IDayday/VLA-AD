@@ -154,6 +154,8 @@ def dispatch(a):
     state.mkdir(parents=True,exist_ok=True)
     active={}
     failed={}
+    attempts={}
+    retry_at={}
     # One lock per logical job on a shared filesystem. Handles are inherited
     # by the child so a lost coordinator cannot immediately duplicate jobs.
     def mark(name):
@@ -186,12 +188,18 @@ def dispatch(a):
                 pass
             else:
                 failed[name]=rc
+                attempts[name]=attempts.get(name,0)+1
+                retry_at[name]=time.monotonic()+min(300,60*attempts[name])
             lock.close()
             del active[name]
         todo=[j for j in jobspec if not mark(j.name).exists()]
         for job in todo:
             n=job.name
-            if n in active or n in failed or not all(path.exists() for path in job.needs):
+            if n in failed:
+                if time.monotonic()<retry_at[n]:
+                    continue
+                del failed[n]
+            if n in active or not all(path.exists() for path in job.needs):
                 continue
             kind,args=job.kind,job.cmd
             if kind=="probe" and mark(n).with_suffix(".decode").exists():
@@ -227,10 +235,10 @@ def dispatch(a):
         status=dict(seed=a.seed,worker=a.worker,shards=a.shards,
                     waiting_inputs=sorted(waiting),
                     completed=[j.name for j in jobspec if mark(j.name).exists()],
-                    running_here=sorted(active),failed_here=failed,
+                    running_here=sorted(active),failed_here=failed,retry_attempts=attempts,
                     pending=[j.name for j in todo if j.name not in active and j.name not in failed])
         put(root()/f"public/status/{a.worker}.json",status)
-        if not active and (not todo or not a.follow or (failed and all(j.name in failed for j in todo))):
+        if not active and (not todo or not a.follow):
             return int(bool(failed))
         time.sleep(20 if a.follow else 3)
 
