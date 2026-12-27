@@ -13,6 +13,25 @@ def read(f):
         return json.load(h)
 
 
+def reuse_e(seed):
+    """Point at the already published G0 records. Never copy or regenerate them."""
+    rel=Path("noisemap32-results/data/node-b")/f"seed{seed}"
+    src=Path(os.environ.get("R34_PUBLIC_PARENT",Path(__file__).resolve().parents[1]))/rel
+    result=dict(alias="R32 E",seed=seed,extra_training_feedback=0,
+                records=str(rel/"training/E"),evaluation=str(rel/"evaluation/{panel}/E"))
+    try:
+        status=read(src/"status.json")
+    except FileNotFoundError:
+        return result
+    progress=status.get("jobs",{}).get("E",{}).get("progress",{})
+    result["published_progress"]={k:progress[k] for k in
+        ("epoch","step","training_scores","optimizer_steps") if k in progress}
+    tasks=[f"dev/E/{i:02}" for i in range(1,21)]+["extra/E/20"]
+    result["published_evaluations"]=[k for k in tasks if status["finished"].get(k)==0]
+    result["pending_evaluations"]=[k for k in tasks if status["finished"].get(k)!=0]
+    return result
+
+
 def stage(dest,seed):
     d=root()
     # Explicit allowlist. The public writer never receives media or per-row data.
@@ -29,7 +48,7 @@ def stage(dest,seed):
     stage=d/f"private/seed{seed}"
     rec={}
     if seed==901931:
-        rec["G0"]=dict(alias="R32 E",seed=seed,extra_training_feedback=0)
+        rec["G0"]=reuse_e(seed)
     for arm in (("G1","G2") if seed==901931 else ("G0","G1","G2")):
         h=stage/"training"/arm
         if not (h/"config.json").exists():
@@ -70,4 +89,3 @@ if __name__=="__main__":
     p.add_argument("--dest",type=Path,required=True)
     a=p.parse_args()
     stage(a.dest,a.seed)
-
