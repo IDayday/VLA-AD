@@ -166,6 +166,14 @@ def main():
                   last_update_utc=int(time.time())))
     try:
         while True:
+            if args.mode=='device' and (output()/'state'/'device-yield').exists():
+                # R34 has priority. Each child preserves its per-row products.
+                for proc in active.values():
+                    if proc.poll() is None:
+                        proc.terminate()
+                for proc in active.values():
+                    proc.wait()
+                return 75
             for j,proc in list(active.items()):
                 rc=proc.poll()
                 if rc is None:

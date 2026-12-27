@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from engine34 import root
+from engine34 import root,put
 
 
 def main():
@@ -17,8 +17,15 @@ def main():
     here=Path(__file__).resolve().parent
     folder=root()/'private'/'nodes'/a.worker
     folder.mkdir(parents=True,exist_ok=True)
-    with (folder/'node.lock').open('a') as lock:
+    with (folder/'node.lock').open('a') as lock, (root()/'private/primary-allocation.lock').open('a') as primary:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        try:
+            fcntl.flock(primary,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            print('R34 primary allocation already owned; no duplicate dispatcher',flush=True)
+            return
+        put(root()/'private/primary-owner.json',dict(worker=a.worker,pid=os.getpid(),
+            host=os.environ.get('HOSTNAME',''),state='running'))
         visible=os.environ.get('CUDA_VISIBLE_DEVICES','')
         if visible and visible not in ('all','void'):
             devices=visible.split(',')
@@ -40,6 +47,7 @@ def main():
             try:
                 state=json.loads(status.read_text())
                 if rc==0 and not any(state[k] for k in ('pending','running_here','failed_here')):
+                    put(root()/'private/primary-owner.json',dict(worker=a.worker,state='completed'))
                     return
             except (OSError,ValueError,KeyError):
                 pass

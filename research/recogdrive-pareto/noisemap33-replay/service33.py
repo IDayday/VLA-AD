@@ -88,7 +88,7 @@ def publish(view):
                            resolved=error['job'] in done))
     save_json(results/'technical.json',dict(jobs=view,errors=errors,incidents=notes,
          isolation='independent checkout and private outputs; R32 inputs read only',
-         scheduling='two CPU cache slots; one packet slot; one dedicated device worker; no device follow loop',
+         scheduling='two CPU cache slots; one packet slot; device tasks are opportunistic under the R34-first controller; no device follow loop',
          accounting='per-row plan and simulator-state caches avoid repeated successful work on retry'))
     lines=['# R33 execution record','',f"Recorded UTC: {counts['observed_utc']}",'',
        'Seed 901931. X/Y/Z use the fixed R33 formulas, panels, epochs and keys. No training, parameter fitting, result analysis, checkpoint selection or subjective annotation is performed.','',
@@ -100,7 +100,7 @@ def publish(view):
         lines.append('| '+mode+' | '+' | '.join(str(len(group[k])) for k in ('finished','running','ready','waiting'))+' |')
     lines+=['',f"Returned or persisted trajectory generations: {counts['totals']['generated']}. Returned or persisted simulated trajectory scores: {counts['totals']['scored']}. Logical supplementary calls for completed jobs: {logical}. Calls for unfinished work and recorded retry returns are reported separately in calls.json.",'',
         'Runtime adaptations are confined to R33: bounded transient-I/O retries, independent orchestration, per-job retry scheduling, returned-call accounting and per-row reuse of generated plans and simulator states. Mathematical event definitions and semantic thresholds are unchanged.','',
-        'New checkpoints are consumed independently per completed arm. Epochs 5/10/15/20 and final extra jobs remain in the original agenda. The device worker exits when no ready work remains; the CPU service resubmits only after another ready event.','',
+        'New checkpoints are consumed independently per completed arm. Epochs 5/10/15/20 and final extra jobs remain in the original agenda. Under the latest user resource decision, R33 has no dedicated device reservation. The R34-first controller submits opportunistic work and requests saved-row yielding when higher-priority work is ready. CPU caches and publication continue.','',
         'Public output contains fixed additive counts and sanitized task state only. Models, identifiers, per-frame outputs, tracks, maps, private locations, review packets and blind mappings remain private. Packet counts describe unlabelled material, with zero reviewers assigned.']
     if notes:
         lines+=['','The original R33 device coordinator encountered transient OSError errno 116 and ended an in-progress semantic job. The persisted prefix was reused. Before per-request call logging was enabled, the last interrupted row could contain up to 16 unrecorded generation calls; that historical interruption overhead is not filled with an inferred value. This accounting limitation is retained in calls.json. R32 was not changed.']
@@ -136,6 +136,8 @@ def main():
                         print(mode,'exit',rc,flush=True)
                 view=snapshot()
                 for mode,(name,_) in MODES.items():
+                    if mode=='device' and os.environ.get('R33_DEVICE_ENABLED','1')!='1':
+                        continue
                     if len(view[mode]['finished'])==len(JOBS[mode]):
                         continue
                     if busy(output()/'locks'/(mode+'-'+name+'.lock')):

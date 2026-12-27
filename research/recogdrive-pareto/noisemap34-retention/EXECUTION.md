@@ -1,8 +1,20 @@
 # R34 execution adaptations
 
 The run and publication checkouts are separate. All private products use a new
-persistent output root. R32 and R33 inputs, processes, resources, queues and
-publication services remain unchanged.
+persistent output root. Existing datasets, weights and saved caches are retained.
+
+The latest user scheduling decision gives R34 priority. B/C/D/E/F complete their
+full 20 epochs and all required final and extra evaluations. After node a has
+completed B/D/F and every prescribed evaluation, its existing allocation can be
+handed directly to R34. The separate queued R34 allocation is stopped before
+this handoff to avoid duplicate allocation. If that separate job starts first,
+completed node a is released instead. This creates no additional cloud job.
+
+The formerly idle R33 local device now serves R34 ready tasks first. R33 retains
+all outputs and tasks, uses this device only opportunistically, and yields with
+saved per-row products when R34 needs it. Its CPU caches and publication remain
+active. A retains the original 20-epoch plan and currently continues; R34 does
+not wait for its completion.
 
 The platform rejected six devices per worker. Its quota also rejected the
 fractional eight-device resource configuration. A new independent allocation
@@ -26,8 +38,10 @@ The logical reference budget is separate from completed simulation feedback.
 
 `allocation34.sh` starts `node34.py` inside the new allocation. The dispatcher
 retries failed R34 tasks with bounded backoff while other tasks continue.
-Checkpoint-dependent tasks remain in the fixed original agenda. No R32 or R33
-process is stopped or restarted.
+Checkpoint-dependent tasks remain in the fixed original agenda. B--F learners
+and evaluations finish natively before their allocation is reassigned. R33 may
+yield at saved-row boundaries under the authorized resource policy; its fixed
+remaining agenda is retained.
 
 `service34.py` is a persistent CPU-only publisher. It uses a separate checkout,
 the existing Git authentication, ordinary fetch/rebase/push and the supplied
