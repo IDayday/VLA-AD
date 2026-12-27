@@ -20,6 +20,18 @@ def features():
 
 def batch_input(rows):
     import torch
+    if os.environ.get("FEATURE_FORMAT") == "token":
+        tokens = np.load(Path(os.environ["NAV8"])/"tokens.npy", mmap_mode="r")
+        source = Path(os.environ["TRAIN_FEATURES"])
+        records = []
+        for row in rows:
+            token = str(tokens[int(row)])
+            records.append(torch.load(source/token[:2]/(token+".pt"),
+                                      map_location="cpu", weights_only=True)["features"])
+        names = ("last_hidden_state", "history_trajectory", "high_command_one_hot", "status_feature")
+        result = {name: torch.stack([r[name] for r in records]) for name in names}
+        result["valid_len"] = torch.full((len(records),), result["last_hidden_state"].shape[1], dtype=torch.long)
+        return result
     vision, small = features()
     rows = np.asarray(rows, dtype=np.int64)
     hidden = torch.from_numpy(vision[rows].view(np.int16)).view(torch.bfloat16)

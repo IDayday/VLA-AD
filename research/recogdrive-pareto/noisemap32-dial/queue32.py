@@ -44,7 +44,7 @@ def ready_evals(root, arms, done, active):
                 continue
             for arm in arms:
                 path = root/"training"/arm
-                if read_progress(path/"progress.json").get("step",0)>0:
+                if (path/"epoch00.ckpt").exists():
                     yield base, ["eval","--panel",panel,"--out",ref,"--ckpt",
                            path/"epoch00.ckpt","--forced","--blocked-by","self"]
                     break
@@ -79,10 +79,14 @@ def main(a):
     (root/"logs").mkdir(parents=True,exist_ok=True)
     state = root/"queue.json"
     done = {k:v for k,v in read_progress(state).get("finished",{}).items() if v==0}
+    failures = read_progress(state).get("failures",{})
     active = {}
     def record():
         save(state,dict(seed=a.seed,arms=arms,finished=done,
-                        running={k:s for k,(p,s) in active.items()}))
+                        running={k:s for k,(p,s) in active.items()}, failures=failures))
+
+    def retry_ready(key):
+        return time.time() >= failures.get(key,{}).get("retry_after",0)
 
     def start(key,dev,cmd):
         env = dict(os.environ,CUDA_VISIBLE_DEVICES=",".join(dev),GPUS=str(len(dev)))
@@ -104,7 +108,12 @@ def main(a):
             for job,(proc,dev) in list(active.items()):
                 rc = proc.poll()
                 if rc is not None:
-                    done[job] = rc
+                    if rc == 0:
+                        done[job] = rc
+                    else:
+                        attempts = failures.get(job,{}).get("attempts",0)+1
+                        failures[job] = dict(attempts=attempts,returncode=rc,
+                                             retry_after=time.time()+min(600,60*attempts))
                     del active[job]
                     print("exit",job,rc,flush=True)
                     record()
@@ -112,7 +121,7 @@ def main(a):
             for dev in slots:
                 if used.intersection(dev):
                     continue
-                pending = next((x for x in arms if x not in done and x not in active),None)
+                pending = next((x for x in arms if x not in done and x not in active and retry_ready(x)),None)
                 if pending is None:
                     break
                 start(pending,dev,["train","--out",root/"training"/pending,"--arm",pending,
@@ -124,12 +133,13 @@ def main(a):
                 if all(x in done or x in active for x in arms):
                     available += [x for slot in slots for x in slot if x not in used]
                 for device in available:
-                    item = next(ready_evals(root,arms,done,active),None)
+                    item = next((item for item in ready_evals(root,arms,done,active)
+                                 if retry_ready(item[0])),None)
                     if not item:
                         break
                     key,cmd = item
                     start(key,[device],cmd+["--workers",a.eval_workers])
-            if not active:
+            if not active and all(x in done for x in arms) and not any(k not in done for k in failures):
                 break
             time.sleep(a.poll)
     finally:

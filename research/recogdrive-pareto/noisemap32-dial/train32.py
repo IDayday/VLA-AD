@@ -206,9 +206,9 @@ def run(args):
                         atomic(out/f"epoch{now//plan.per_epoch:02}.ckpt",snap)
                     atomic(resume,dict(**snap,opt=opt.state_dict()))
                     del snap
-                    atomic(out/"progress.json",{k:log[k] for k in
-                           ("step","epoch","arm","seed","training_scores","optimizer_steps")})
                     print(json.dumps(log),flush=True)
+                atomic(out/"progress.json",{k:log[k] for k in
+                       ("step","epoch","arm","seed","training_scores","optimizer_steps")})
             if save and world>1:
                 dist.barrier()
             if now>=limit:
