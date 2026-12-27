@@ -117,6 +117,8 @@ def main(a):
                     del active[job]
                     print("exit",job,rc,flush=True)
                     record()
+            if not a.no_cache and "cache" not in done and "cache" not in active and retry_ready("cache"):
+                start("cache",[],["cache","--out",root/"cache"])
             used = {d for _,dev in active.values() for d in dev}
             for dev in slots:
                 if used.intersection(dev):
