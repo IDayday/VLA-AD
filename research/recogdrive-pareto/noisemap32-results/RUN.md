@@ -1,15 +1,26 @@
 # R32 execution record
 
-Seed 901931. Arms A–F: 20 epochs, 26,600 sampled batches and 27,238,400 training feedback calls per arm. A has two optimizer updates per sampled batch; B–F have one. All arms retain the fixed submitted algorithm and schedule.
+Coordinator UTC: 2026-12-27T08:24:53.316033+00:00
 
-Two allocated nodes, each with 16 PPU devices. Node a runs B/F/D; node b runs A/E/C. Each learner receives four devices (0–3, 4–7, 8–11); devices 12–15 evaluate independently. Four simulator processes per training rank and evaluation worker. Cache counters run on node a alongside training. Each node has a separate private output root.
+Seed 901931. Six arms, each 20 epochs / 26,600 sampled batches / 27,238,400 training feedback calls. A uses two optimizer updates per sampled batch; B–F use one.
 
-The detached node entry processes have been launched. Runtime environment preparation is in progress; no completed training steps or feedback calls are claimed at this stage. Raw per-device utilization is sampled every 30 seconds; the requested utilization target is 70% per device and has not yet been established for training.
+Two allocated 16-PPU nodes. Node a runs B/F/D; node b runs A/E/C. Each arm uses four devices. Four devices per node evaluate independently. Four CPU simulator processes per rank. Separate output roots and queue writers; cache counts run on node a.
 
-The node entry temporarily pauses its allocation's reservation load and restores that load on exit. No other research job is stopped. Inputs are read from the existing D0 epoch200 checkpoint, original per-token VLM cache and existing scene/simulator caches. No SFT, feature extraction, dataset rebuilding, file integrity procedure or result analysis is run.
+| Arm | Node | State | Completed sampled batches | Training feedback calls | Optimizer steps |
+|---|---|---|---:|---:|---:|
+| A | b | running | 66 | 67584 | 132 |
+| B | a | running | 98 | 100352 | 98 |
+| C | b | running | 100 | 102400 | 100 |
+| D | a | running | 98 | 100352 | 98 |
+| E | b | running | 100 | 102400 | 100 |
+| F | a | running | 99 | 101376 | 99 |
 
-Technical adaptations: direct per-token feature reads when a node has no original memmap; a private environment file; dependency extraction into node-local runtime storage; detached execution with a node lock and load restoration; raw utilization telemetry; live per-step progress; automatic per-task technical retries from rolling state. Failed tasks do not stop other learners.
+Training progress comes directly from completed batch records. Feedback totals count sampled trajectories once, including A's two sweeps. Evaluation logical/actual/reused calls and fixed sums are exported separately for each panel.
 
-Started UTC: 2026-12-27T08:21:36.919868+00:00
+Original D0 epoch200, per-token VLM features, intent design and NAVSIM caches are reused directly. No SFT, dataset generation, historical file verification, result analysis, ranking or score-based scheduling is performed. Model weights, per-frame outputs and private paths are excluded.
 
-Public numerical records are emitted separately under `data/node-a` and `data/node-b`. Private inputs, weights, per-frame scores and trajectories remain outside this repository. Subsequent entries record only execution facts and fixed counters.
+Raw per-device utilization/memory/power observations are in each node's devices.jsonl.gz. The requested utilization target is 70% per card; observations are retained without claiming every card meets it. Node clock timestamps are retained as observed; batch durations use monotonic clocks.
+
+Runtime adaptations: direct token-cache reads; detached node entry with a lock and reservation-load restoration; per-task retries from rolling state; live batch progress; configurable per-device microbatch with fixed global batch 64; coalesced gradient communication. Algorithms, seeds, noise keys, reward rules, learning rates, global batch and 20-epoch budget remain fixed.
+
+Technical records are in technical.json. Initial environment setup succeeded on both nodes; subsequent process failures are recorded with exit codes and retry state. No other research job is stopped.

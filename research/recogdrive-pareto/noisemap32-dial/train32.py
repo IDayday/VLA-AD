@@ -70,27 +70,32 @@ def sync(params, world):
     dist.all_reduce(active)
     if ((active>0)&(active<world)).any().item():
         raise RuntimeError("inconsistent gradient graph across ranks")
-    for p in params:
-        if p.grad is not None:
-            dist.all_reduce(p.grad)
-            p.grad.div_(world)
+    grads = [p.grad for p in params if p.grad is not None]
+    if grads:
+        packed = torch.cat([g.reshape(-1) for g in grads])
+        dist.all_reduce(packed)
+        packed.div_(world)
+        offset = 0
+        for grad in grads:
+            grad.copy_(packed[offset:offset+grad.numel()].view_as(grad))
+            offset += grad.numel()
 
 
 @torch.no_grad()
-def collect(agent, pool, io, rows, keys):
+def collect(agent, pool, io, rows, keys, microbatch=2):
     import intent_model
     # Retain CPU inputs for A's second pass, never stale responses from earlier steps.
-    data = [io.submit(batch_input, rows[i:i+2]) for i in range(0,len(rows),2)]
+    data = [(i,io.submit(batch_input, rows[i:i+microbatch])) for i in range(0,len(rows),microbatch)]
     parts = []
-    for i, job in enumerate(data):
+    for offset, job in data:
         host = job.result()
         x = gpu(host)
         logits = intent_model.route(agent,x)
-        z, eps = joint28.draws(logits,keys[2*i:2*i+2],"global")
+        z, eps = joint28.draws(logits,keys[offset:offset+microbatch],"global")
         chain, plans = chain28.sample(agent.action_head,x,z,eps[:,:16])
         sims = [pool.submit(score,(int(row),p)) for row,p in
-                zip(rows[2*i:2*i+2],plans.cpu().numpy())]
-        parts.append(SimpleNamespace(host=host,z=z,chain=chain,sims=sims,old=None))
+                zip(rows[offset:offset+microbatch],plans.cpu().numpy())]
+        parts.append(SimpleNamespace(host=host,z=z,chain=chain,sims=sims,old=None,offset=offset))
     return parts
 
 
@@ -116,7 +121,7 @@ def train_batch(a, opt, parts, arm, gate, rest, router, world):
                 if arm=="A":
                     part.old = law["logp"].detach()
             loss, counts = update_loss(arm,logits,prior,part.z,law,part.s,
-                                       gate[2*i:2*i+2],part.old)
+                                       gate[part.offset:part.offset+len(part.z)],part.old)
             (loss/len(parts)).backward()
             logs.append(counts.detach())
         sync(rest+router,world)
@@ -139,6 +144,9 @@ def run(args):
                         (("RANK",0),("WORLD_SIZE",1),("LOCAL_RANK",0)))
     arm = args.arm
     plan = Plan(args.seed)
+    microbatch = min(int(os.environ.get("R32_MICROBATCH",2)),64//world)
+    if microbatch <= 0 or (64//world)%microbatch:
+        raise ValueError("microbatch must divide the per-rank scene count")
     gatebank = design("support") if arm in "CDEF" else None
     out = args.out
     out.mkdir(parents=True,exist_ok=True)
@@ -171,7 +179,8 @@ def run(args):
         if rank==0:
             atomic(out/"config.json",dict(seed=args.seed,arm=arm,world=world,
                    steps=plan.steps,per_epoch=plan.per_epoch,epochs=20,
-                   scenes_per_step=64,group_size=16,sweeps=2 if arm=="A" else 1))
+                   scenes_per_step=64,group_size=16,microbatch=microbatch,
+                   sweeps=2 if arm=="A" else 1))
             atomic(out/"epoch00.ckpt",snapshot(a,arm,0,plan))
     if world>1:
         dist.barrier()
@@ -187,7 +196,7 @@ def run(args):
                 group["lr"] = lr
             gate = (torch.as_tensor(gatebank[rows].astype(bool).sum(1)>=2,device="cuda")
                     if gatebank is not None else torch.zeros(len(rows),device="cuda",dtype=torch.bool))
-            parts = collect(a,pool,io,rows,keys)
+            parts = collect(a,pool,io,rows,keys,microbatch)
             counters = train_batch(a,opt,parts,arm,gate,rest,router,world)
             del parts
             now = step+1
@@ -197,6 +206,7 @@ def run(args):
                 log = dict(step=now,epoch=step//plan.per_epoch+1,arm=arm,seed=args.seed,
                            training_scores=now*1024,optimizer_steps=now*len(counters),
                            lr=lr,seconds=time.monotonic()-tic,sweeps=counters)
+                log["microbatch"] = microbatch
                 subdir = out/"records"/("epoch%02d"%log["epoch"])
                 subdir.mkdir(parents=True,exist_ok=True)
                 atomic(subdir/f"step{now:06}.json",log)

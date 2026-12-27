@@ -6,6 +6,17 @@ import shutil
 from queue32 import read_progress, save
 
 
+def live_progress(folder):
+    saved = read_progress(folder/"progress.json")
+    epochs = sorted((folder/"records").glob("epoch*"))
+    if epochs:
+        records = sorted(epochs[-1].glob("step*.json"))
+        if records:
+            last = read_progress(records[-1])
+            return {k:last[k] for k in ("step","epoch","arm","seed","training_scores","optimizer_steps")}
+    return saved
+
+
 def compressed(source, target):
     target.parent.mkdir(parents=True,exist_ok=True)
     tmp = target.with_suffix(".writing")
@@ -21,7 +32,7 @@ def export(root, dest):
     for arm in state.get("arms",[]):
         folder = root/"training"/arm
         cfg = read_progress(folder/"config.json")
-        now = read_progress(folder/"progress.json")
+        now = live_progress(folder)
         progress[arm] = {"settings":cfg,"progress":now}
         end = now.get("step",0)
         per = cfg.get("per_epoch",1330)
