@@ -76,6 +76,9 @@ def publish(view):
             logical+=retry_io(read)['data'].get('supplementary_calls',0)
     counts['logical_supplementary_calls_completed_jobs']=logical
     counts['observed_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    incidents=output()/'private'/'incidents.json'
+    notes=retry_io(lambda:json.loads(incidents.read_text())) if incidents.exists() else []
+    counts['accounting_notes']=notes
     save_json(results/'calls.json',counts)
     errors=[]
     done={name for group in view.values() for name in group['finished']}
@@ -83,7 +86,7 @@ def publish(view):
         error=retry_io(lambda:json.loads(path.read_text()))
         errors.append(dict(job=error['job'],error_type=error['error_type'],
                            resolved=error['job'] in done))
-    save_json(results/'technical.json',dict(jobs=view,errors=errors,
+    save_json(results/'technical.json',dict(jobs=view,errors=errors,incidents=notes,
          isolation='independent checkout and private outputs; R32 inputs read only',
          scheduling='two CPU cache slots; one packet slot; one dedicated device worker; no device follow loop',
          accounting='per-row plan and simulator-state caches avoid repeated successful work on retry'))
@@ -99,6 +102,8 @@ def publish(view):
         'Runtime adaptations are confined to R33: bounded transient-I/O retries, independent orchestration, per-job retry scheduling, returned-call accounting and per-row reuse of generated plans and simulator states. Mathematical event definitions and semantic thresholds are unchanged.','',
         'New checkpoints are consumed independently per completed arm. Epochs 5/10/15/20 and final extra jobs remain in the original agenda. The device worker exits when no ready work remains; the CPU service resubmits only after another ready event.','',
         'Public output contains fixed additive counts and sanitized task state only. Models, identifiers, per-frame outputs, tracks, maps, private locations, review packets and blind mappings remain private. Packet counts describe unlabelled material, with zero reviewers assigned.']
+    if notes:
+        lines+=['','The original R33 device coordinator encountered transient OSError errno 116 and ended an in-progress semantic job. The persisted prefix was reused. Before per-request call logging was enabled, the last interrupted row could contain up to 16 unrecorded generation calls; that historical interruption overhead is not filled with an inferred value. This accounting limitation is retained in calls.json. R32 was not changed.']
     (results/'RUN.md').write_text('\n'.join(lines)+'\n')
     subprocess.run(['git','add','--','research/recogdrive-pareto/noisemap33-replay'],cwd=REPO,check=True)
     changed=subprocess.run(['git','diff','--cached','--quiet','--','research/recogdrive-pareto/noisemap33-replay'],cwd=REPO)

@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import signal
 
 from panels import Panel, output, root, NODE, save_json, swaps, transitions
 from io33 import retry_io
@@ -105,6 +106,9 @@ def worker(args):
             return 75
         if job.dest.exists():
             return 0
+        def interrupted(*_):
+            raise InterruptedError('R33 worker interrupted')
+        signal.signal(signal.SIGTERM,interrupted)
         try:
             execute(job)
         except Exception as exc:
