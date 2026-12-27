@@ -11,6 +11,7 @@ source "$P/noisemap27-intent-results/code/live-env.sh"
 export PYTHONPATH="$PWD:$P/noisemap28-research:$PYTHONPATH"
 stage="$1"
 shift
+export R32_TASK="$stage"
 case "$stage" in
   all) exec python -Bu queue32.py "$@" ;;
   cache) exec python -Bu cache32.py "$@" ;;

@@ -17,6 +17,7 @@ import numpy as np
 
 from dial_pair_credit import terms
 from sim32 import init_cpu, score
+from runtime32 import settings
 
 
 LIVE = tuple(range(320101, 320107))
@@ -137,6 +138,24 @@ def run(args, rows, ref):
     return arr, meta
 
 
+def parallel_run(args, rows, ref):
+    # Each process retains the original one-scene, one-trajectory call and keys.
+    # Partitioning is only over existing panel rows; no extra requests are made.
+    chunks = np.array_split(np.arange(len(rows)),min(args.processes,len(rows)))
+    with ProcessPoolExecutor(max_workers=len(chunks),mp_context=mp.get_context("spawn")) as pool:
+        jobs = [pool.submit(run,args,rows[idx],
+                            None if ref is None else {k:v[idx] for k,v in ref.items()})
+                for idx in chunks]
+        results = [job.result() for job in jobs]
+    arr = {key:np.concatenate([part[0][key] for part in results],axis=0)
+           for key in results[0][0]}
+    meta = dict(results[0][1])
+    for key in ("logical_calls","decoded","simulated","reused"):
+        meta[key] = sum(part[1][key] for part in results)
+    meta["evaluation_processes_per_device"] = len(chunks)
+    return arr,meta
+
+
 def fields(y, request_id):
     s, f = y[..., 0], y[..., 7] == 1
     w = f & (y[..., 8] == request_id)
@@ -221,6 +240,7 @@ def main():
     p.add_argument("--panel", required=True, choices=("dev", "extra"))
     p.add_argument("--forced", action="store_true")
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--processes",type=int,default=int(settings().get("evaluation_processes_per_device",1)))
     p.add_argument("--blocked-by", help="epoch00 directory for this panel, or self at epoch 0")
     args = p.parse_args()
     os.umask(0o077)
@@ -228,7 +248,7 @@ def main():
     rows = panel_rows(args.panel)
     ref = (reference_rows(args.blocked_by, rows)
            if args.blocked_by and args.blocked_by != "self" else None)
-    arr, meta = run(args, rows, ref)
+    arr, meta = (parallel_run(args,rows,ref) if args.processes>1 else run(args,rows,ref))
     with (args.out / "scores.tmp").open("wb") as f:
         np.savez(f, **arr)
     (args.out / "scores.tmp").replace(args.out / "scores.npz")

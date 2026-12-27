@@ -1,19 +1,19 @@
 # R32 execution record
 
-Coordinator UTC: 2026-12-27T09:44:34.817018+00:00
+Coordinator UTC: 2026-12-27T10:25:15.689106+00:00
 
 Seed 901931. Six arms, each 20 epochs / 26,600 sampled batches / 27,238,400 training feedback calls. A uses two optimizer updates per sampled batch; B–F use one.
 
-Two allocated nodes, each with 16 PPU devices, 176 usable CPU cores and 1,843,396,608 kB MemTotal. Node a runs B/F/D; node b runs A/E/C. Each arm uses four devices. Four devices per node are reserved for independent evaluation. Four CPU simulator processes per rank. Separate output roots and queue writers; cache counts run on node a.
+Two allocated nodes, each with 16 PPU devices, 176 usable CPU cores and 1,843,396,608 kB MemTotal. Node a runs B/F/D; node b runs A/E/C. Each arm uses four devices. Four devices per node are reserved for independent evaluation. Simulator and reader concurrency are recorded in each arm's exported runtime metadata. Separate output roots and queue writers; cache counts run on node a.
 
 | Arm | Node | State | Completed sampled batches | Training feedback calls | Optimizer steps |
 |---|---|---|---:|---:|---:|
-| A | b | running | 1884 | 1929216 | 3768 |
-| B | a | running | 2830 | 2897920 | 2830 |
-| C | b | running | 2888 | 2957312 | 2888 |
-| D | a | running | 2857 | 2925568 | 2857 |
-| E | b | running | 2863 | 2931712 | 2863 |
-| F | a | running | 2823 | 2890752 | 2823 |
+| A | b | running | 2822 | 2889728 | 5644 |
+| B | a | running | 4216 | 4317184 | 4216 |
+| C | b | running | 4103 | 4201472 | 4103 |
+| D | a | running | 4219 | 4320256 | 4219 |
+| E | b | running | 4099 | 4197376 | 4099 |
+| F | a | running | 4215 | 4316160 | 4215 |
 
 Training progress comes directly from completed batch records. Feedback totals count sampled trajectories once, including A's two sweeps. Evaluation logical/actual/reused calls and fixed sums are exported separately for each panel.
 
@@ -21,6 +21,12 @@ Original D0 epoch200, per-token VLM features, intent design and NAVSIM caches ar
 
 Raw per-device utilization/memory/power observations are in each node's devices.jsonl.gz. The requested utilization target is 70% per card; observations are retained without claiming every card meets it. Node clock timestamps are retained as observed; batch durations use monotonic clocks.
 
-Active launch: original per-device microbatch 2 and four devices per learner, with direct token-cache reads, detached node ownership, reservation-load restoration and an independent publication daemon. Eight read-only CPU threads per node warm the OS page cache for the next 16 existing training batches; this creates no dataset or model and does not interrupt learners. A waiting supervisor resumes the same output root if the original queue exits before all assigned work finishes. Implemented for subsequent process starts: per-task retries, live batch progress, configurable microbatch with fixed global batch 64, and coalesced gradient communication. Algorithms, seeds, noise keys, reward rules, learning rates, global batch and 20-epoch budget remain fixed.
+All six arms use one shared execution-profile.json. The original effective batch is 4 ranks × microbatch 2 × accumulation 8 = 64 scenes. Throughput v2 uses 4 × 8 × 2 = 64; v3/v4 use 4 × 16 × 1 = 64. The original cosine learning-rate schedule, AdamW settings, seeds, noise keys, algorithms and 20-epoch budget remain fixed. Per-arm runtime metadata records actual activation steps, workers and retained previous settings.
+
+Runtime optimizations include packed gradient communication, retaining GPU inputs between rollout and backward, parallel per-token feature reads and additional independent CPU simulator workers. Training workers may use the existing equivalent array state conversion and disjoint-envelope map pruning; evaluation retains the original simulator path. Evaluation may partition existing panel rows across two processes on the same device, retaining one-scene/one-trajectory calls, fixed keys and the original full-panel sums and denominators.
+
+V4 additionally stages only the next batch's inputs on CPU and uses the existing sharing.transform prediction operations for the actor and frozen reference. R32 does not consume the original forward's per-layer CoT diagnostic scalars; omitting those diagnostic updates avoids repeated device-to-host synchronization. CUDA graph replay remains disabled. New execution-profile versions request a saved-batch reload; the 75 worker exit code is an intentional reload, although torchrun reports it as launcher exit code 1.
+
+Read-only CPU prefetch warms existing feature pages. Saved-boundary handoffs preserve weights and optimizer state; their counters are recorded in technical.json. No completed batch is deliberately discarded. A supervisor resumes the same private output root, and the publication daemon continues fixed milestone commits. Raw hardware observations include transition periods and idle evaluation devices; those periods must not be presented as sustained training utilization.
 
 Technical records are in technical.json. Initial environment setup succeeded on both nodes. The coordinator observed transient shared-filesystem OSError errno 116 during publication; publication retries continued and training remained active. Bounded retries for transient I/O are now included in the R32 entry code. Subsequent process failures are recorded with exit codes and retry state. No other research job is stopped.

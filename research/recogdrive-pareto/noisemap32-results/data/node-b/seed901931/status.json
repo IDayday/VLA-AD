@@ -14,12 +14,115 @@
         "sweeps": 2
       },
       "progress": {
-        "step": 1882,
-        "epoch": 2,
+        "step": 2814,
+        "epoch": 3,
         "arm": "A",
         "seed": 901931,
-        "training_scores": 1927168,
-        "optimizer_steps": 3764
+        "training_scores": 2881536,
+        "optimizer_steps": 5628
+      },
+      "runtime": {
+        "profile": {
+          "version": "r32-throughput-v4",
+          "global_scenes_per_update": 64,
+          "world_size_per_arm": 4,
+          "microbatch": 16,
+          "scoring_workers_per_rank": 16,
+          "io_threads_per_rank": 4,
+          "feature_read_threads": 4,
+          "evaluation_processes_per_device": 2,
+          "reuse_gpu_inputs": true,
+          "packed_gradients": true,
+          "graph_replay": false,
+          "exact_array_conversion": true,
+          "prune_disjoint_polygon_envelopes": true,
+          "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+          "training_budget": "unchanged: 26600 sampled batches per arm",
+          "fast_dit_forward": true,
+          "prefetch_next_batch": true
+        },
+        "start_step": 2753,
+        "world": 4,
+        "scoring_workers": 16,
+        "io_threads": 4,
+        "microbatch": 16,
+        "accumulation": 1
+      },
+      "runtime_history": {
+        "runtime-throughput-v3": {
+          "profile": {
+            "version": "r32-throughput-v3",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 16,
+            "scoring_workers_per_rank": 16,
+            "io_threads_per_rank": 4,
+            "feature_read_threads": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "exact_array_conversion": true,
+            "prune_disjoint_polygon_envelopes": true,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm"
+          },
+          "start_step": 2560,
+          "world": 4,
+          "scoring_workers": 16,
+          "io_threads": 4,
+          "microbatch": 16,
+          "accumulation": 1
+        },
+        "runtime-throughput-v4": {
+          "profile": {
+            "version": "r32-throughput-v4",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 16,
+            "scoring_workers_per_rank": 16,
+            "io_threads_per_rank": 4,
+            "feature_read_threads": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "exact_array_conversion": true,
+            "prune_disjoint_polygon_envelopes": true,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm",
+            "fast_dit_forward": true,
+            "prefetch_next_batch": true
+          },
+          "start_step": 2753,
+          "world": 4,
+          "scoring_workers": 16,
+          "io_threads": 4,
+          "microbatch": 16,
+          "accumulation": 1
+        },
+        "runtime-throughput-v2": {
+          "profile": {
+            "version": "r32-throughput-v2",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 8,
+            "scoring_workers_per_rank": 8,
+            "io_threads_per_rank": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm"
+          },
+          "start_step": 2304,
+          "world": 4,
+          "scoring_workers": 8,
+          "io_threads": 4,
+          "microbatch": 8,
+          "accumulation": 2
+        }
       }
     },
     "E": {
@@ -35,12 +138,115 @@
         "sweeps": 1
       },
       "progress": {
-        "step": 2860,
-        "epoch": 3,
+        "step": 4091,
+        "epoch": 4,
         "arm": "E",
         "seed": 901931,
-        "training_scores": 2928640,
-        "optimizer_steps": 2860
+        "training_scores": 4189184,
+        "optimizer_steps": 4091
+      },
+      "runtime": {
+        "profile": {
+          "version": "r32-throughput-v4",
+          "global_scenes_per_update": 64,
+          "world_size_per_arm": 4,
+          "microbatch": 16,
+          "scoring_workers_per_rank": 16,
+          "io_threads_per_rank": 4,
+          "feature_read_threads": 4,
+          "evaluation_processes_per_device": 2,
+          "reuse_gpu_inputs": true,
+          "packed_gradients": true,
+          "graph_replay": false,
+          "exact_array_conversion": true,
+          "prune_disjoint_polygon_envelopes": true,
+          "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+          "training_budget": "unchanged: 26600 sampled batches per arm",
+          "fast_dit_forward": true,
+          "prefetch_next_batch": true
+        },
+        "start_step": 4001,
+        "world": 4,
+        "scoring_workers": 16,
+        "io_threads": 4,
+        "microbatch": 16,
+        "accumulation": 1
+      },
+      "runtime_history": {
+        "runtime-throughput-v3": {
+          "profile": {
+            "version": "r32-throughput-v3",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 16,
+            "scoring_workers_per_rank": 16,
+            "io_threads_per_rank": 4,
+            "feature_read_threads": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "exact_array_conversion": true,
+            "prune_disjoint_polygon_envelopes": true,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm"
+          },
+          "start_step": 3712,
+          "world": 4,
+          "scoring_workers": 16,
+          "io_threads": 4,
+          "microbatch": 16,
+          "accumulation": 1
+        },
+        "runtime-throughput-v4": {
+          "profile": {
+            "version": "r32-throughput-v4",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 16,
+            "scoring_workers_per_rank": 16,
+            "io_threads_per_rank": 4,
+            "feature_read_threads": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "exact_array_conversion": true,
+            "prune_disjoint_polygon_envelopes": true,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm",
+            "fast_dit_forward": true,
+            "prefetch_next_batch": true
+          },
+          "start_step": 4001,
+          "world": 4,
+          "scoring_workers": 16,
+          "io_threads": 4,
+          "microbatch": 16,
+          "accumulation": 1
+        },
+        "runtime-throughput-v2": {
+          "profile": {
+            "version": "r32-throughput-v2",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 8,
+            "scoring_workers_per_rank": 8,
+            "io_threads_per_rank": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm"
+          },
+          "start_step": 3456,
+          "world": 4,
+          "scoring_workers": 8,
+          "io_threads": 4,
+          "microbatch": 8,
+          "accumulation": 2
+        }
       }
     },
     "C": {
@@ -56,12 +262,115 @@
         "sweeps": 1
       },
       "progress": {
-        "step": 2887,
-        "epoch": 3,
+        "step": 4099,
+        "epoch": 4,
         "arm": "C",
         "seed": 901931,
-        "training_scores": 2956288,
-        "optimizer_steps": 2887
+        "training_scores": 4197376,
+        "optimizer_steps": 4099
+      },
+      "runtime": {
+        "profile": {
+          "version": "r32-throughput-v4",
+          "global_scenes_per_update": 64,
+          "world_size_per_arm": 4,
+          "microbatch": 16,
+          "scoring_workers_per_rank": 16,
+          "io_threads_per_rank": 4,
+          "feature_read_threads": 4,
+          "evaluation_processes_per_device": 2,
+          "reuse_gpu_inputs": true,
+          "packed_gradients": true,
+          "graph_replay": false,
+          "exact_array_conversion": true,
+          "prune_disjoint_polygon_envelopes": true,
+          "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+          "training_budget": "unchanged: 26600 sampled batches per arm",
+          "fast_dit_forward": true,
+          "prefetch_next_batch": true
+        },
+        "start_step": 4001,
+        "world": 4,
+        "scoring_workers": 16,
+        "io_threads": 4,
+        "microbatch": 16,
+        "accumulation": 1
+      },
+      "runtime_history": {
+        "runtime-throughput-v3": {
+          "profile": {
+            "version": "r32-throughput-v3",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 16,
+            "scoring_workers_per_rank": 16,
+            "io_threads_per_rank": 4,
+            "feature_read_threads": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "exact_array_conversion": true,
+            "prune_disjoint_polygon_envelopes": true,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm"
+          },
+          "start_step": 3712,
+          "world": 4,
+          "scoring_workers": 16,
+          "io_threads": 4,
+          "microbatch": 16,
+          "accumulation": 1
+        },
+        "runtime-throughput-v4": {
+          "profile": {
+            "version": "r32-throughput-v4",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 16,
+            "scoring_workers_per_rank": 16,
+            "io_threads_per_rank": 4,
+            "feature_read_threads": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "exact_array_conversion": true,
+            "prune_disjoint_polygon_envelopes": true,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm",
+            "fast_dit_forward": true,
+            "prefetch_next_batch": true
+          },
+          "start_step": 4001,
+          "world": 4,
+          "scoring_workers": 16,
+          "io_threads": 4,
+          "microbatch": 16,
+          "accumulation": 1
+        },
+        "runtime-throughput-v2": {
+          "profile": {
+            "version": "r32-throughput-v2",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 8,
+            "scoring_workers_per_rank": 8,
+            "io_threads_per_rank": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm"
+          },
+          "start_step": 3456,
+          "world": 4,
+          "scoring_workers": 8,
+          "io_threads": 4,
+          "microbatch": 8,
+          "accumulation": 2
+        }
       }
     }
   },
@@ -72,7 +381,10 @@
     "dev/E/01": 0,
     "dev/A/01": 0,
     "dev/C/02": 0,
-    "dev/E/02": 0
+    "dev/E/02": 0,
+    "dev/A/02": 0,
+    "dev/E/03": 0,
+    "dev/C/03": 0
   },
   "running": [
     "A",

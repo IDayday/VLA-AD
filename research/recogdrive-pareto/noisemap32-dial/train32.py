@@ -4,8 +4,10 @@ import copy
 import json
 import multiprocessing as mp
 import os
+import signal
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import contextmanager, ExitStack
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -20,6 +22,38 @@ import joint28
 from feed32 import Plan, batch_input, design, gpu
 from loss32 import FIELDS, update_loss
 from io32 import retry_io
+from runtime32 import settings
+
+
+@contextmanager
+def execution_context(head,profile):
+    from sharing import optimize,transform
+    with optimize(head,profile.get("graph_replay",False)), ExitStack() as stack:
+        if profile.get("fast_dit_forward",False):
+            if profile.get("graph_replay",False):
+                raise ValueError("fast forward and graph replay are separate execution modes")
+            for policy in (head,head.old_policy):
+                stack.enter_context(patch.object(policy.model,"forward",
+                                                 transform.__get__(policy.model)))
+        yield
+
+
+def prepared_batches(plan,rank,world,start,limit,io,enabled):
+    if not enabled:
+        for step,rows,keys in plan.batches(rank,world,start):
+            if step>=limit:
+                return
+            yield step,rows,keys,None
+        return
+    batches = iter(plan.batches(rank,world,start))
+    current = next(batches,None)
+    future = io.submit(batch_input,current[1]) if current is not None else None
+    while current is not None and current[0]<limit:
+        following = next(batches,None)
+        upcoming = (io.submit(batch_input,following[1])
+                    if following is not None and following[0]<limit else None)
+        yield current[0],current[1],current[2],future
+        current,future = following,upcoming
 
 
 def atomic(path, obj):
@@ -65,7 +99,7 @@ def snapshot(a, arm, step, plan):
     return dict(arm=arm, epoch=step//plan.per_epoch, step=step, state_dict=state)
 
 
-def sync(params, world):
+def sync(params, world, packed=True):
     if world == 1:
         return
     active = torch.tensor([p.grad is not None for p in params],
@@ -73,6 +107,12 @@ def sync(params, world):
     dist.all_reduce(active)
     if ((active>0)&(active<world)).any().item():
         raise RuntimeError("inconsistent gradient graph across ranks")
+    if not packed:
+        for param in params:
+            if param.grad is not None:
+                dist.all_reduce(param.grad)
+                param.grad.div_(world)
+        return
     grads = [p.grad for p in params if p.grad is not None]
     if grads:
         packed = torch.cat([g.reshape(-1) for g in grads])
@@ -85,24 +125,36 @@ def sync(params, world):
 
 
 @torch.no_grad()
-def collect(agent, pool, io, rows, keys, microbatch=2):
+def collect(agent, pool, io, rows, keys, microbatch=2, reuse_gpu=False, timings=None, prepared=None):
     import intent_model
     # Retain CPU inputs for A's second pass, never stale responses from earlier steps.
-    data = [(i,io.submit(batch_input, rows[i:i+microbatch])) for i in range(0,len(rows),microbatch)]
+    if prepared is not None:
+        tic = time.monotonic()
+        full = prepared.result()
+        timings["input_wait"] += time.monotonic()-tic
+        data = [(i,{k:v[i:i+microbatch] for k,v in full.items()})
+                for i in range(0,len(rows),microbatch)]
+    else:
+        data = [(i,io.submit(batch_input, rows[i:i+microbatch])) for i in range(0,len(rows),microbatch)]
     parts = []
     for offset, job in data:
-        host = job.result()
+        tic = time.monotonic()
+        host = job if isinstance(job,dict) else job.result()
+        timings["input_wait"] += time.monotonic()-tic
+        tic = time.monotonic()
         x = gpu(host)
         logits = intent_model.route(agent,x)
         z, eps = joint28.draws(logits,keys[offset:offset+microbatch],"global")
         chain, plans = chain28.sample(agent.action_head,x,z,eps[:,:16])
         sims = [pool.submit(score,(int(row),p)) for row,p in
                 zip(rows[offset:offset+microbatch],plans.cpu().numpy())]
-        parts.append(SimpleNamespace(host=host,z=z,chain=chain,sims=sims,old=None,offset=offset))
+        parts.append(SimpleNamespace(host=host,z=z,chain=chain,sims=sims,old=None,offset=offset,
+                                     x=x if reuse_gpu else None))
+        timings["rollout_and_submit"] += time.monotonic()-tic
     return parts
 
 
-def train_batch(a, opt, parts, arm, gate, rest, router, world):
+def train_batch(a, opt, parts, arm, gate, rest, router, world, packed=True, timings=None):
     from intent_model import route
     h = a.action_head
     counters = []
@@ -110,7 +162,8 @@ def train_batch(a, opt, parts, arm, gate, rest, router, world):
         opt.zero_grad(set_to_none=True)
         logs = []
         for i, part in enumerate(parts):
-            x = gpu(part.host)
+            tic = time.monotonic()
+            x = part.x if part.x is not None else gpu(part.host)
             logits = route(a,x)
             with torch.no_grad():
                 prior = h.old_policy.route(torch.cat([
@@ -118,36 +171,47 @@ def train_batch(a, opt, parts, arm, gate, rest, router, world):
                     x["history_trajectory"].flatten(1),x["status_feature"],x["high_command_one_hot"]
                 ],1)).float()
             law = chain28.terms(h,x,part.z,part.chain)
+            timings["law_forward"] += time.monotonic()-tic
             if sweep == 0:
+                tic = time.monotonic()
                 part.s = torch.as_tensor(np.stack([j.result() for j in part.sims]),
                                          dtype=torch.float32,device="cuda")
+                timings["score_wait"] += time.monotonic()-tic
                 if arm=="A":
                     part.old = law["logp"].detach()
+            tic = time.monotonic()
             loss, counts = update_loss(arm,logits,prior,part.z,law,part.s,
                                        gate[part.offset:part.offset+len(part.z)],part.old)
             (loss/len(parts)).backward()
             logs.append(counts.detach())
-        sync(rest+router,world)
+            timings["loss_and_backward"] += time.monotonic()-tic
+        tic = time.monotonic()
+        sync(rest+router,world,packed)
+        timings["gradient_communication"] += time.monotonic()-tic
         def clip(params):
             if not params:
                 return 0.
             return float(torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=True,foreach=False))
+        tic = time.monotonic()
         norms = [clip(rest),clip(router)]
         opt.step()
         total = torch.stack(logs).sum(0)
         if world > 1:
             dist.all_reduce(total)
         counters.append(dict(sums=dict(zip(FIELDS,total.tolist())), grad_norm=norms))
+        timings["clip_optimizer_and_counters"] += time.monotonic()-tic
     return counters
 
 
 def run(args):
-    from sharing import optimize
     rank, world, local = (int(os.environ.get(k,v)) for k,v in
                         (("RANK",0),("WORLD_SIZE",1),("LOCAL_RANK",0)))
     arm = args.arm
     plan = Plan(args.seed)
-    microbatch = min(int(os.environ.get("R32_MICROBATCH",2)),64//world)
+    profile = settings()
+    if os.environ.get("R32_PROFILE"):
+        args.workers = int(profile["scoring_workers_per_rank"])
+    microbatch = min(int(profile["microbatch"]),64//world)
     if microbatch <= 0 or (64//world)%microbatch:
         raise ValueError("microbatch must divide the per-rank scene count")
     gatebank = design("support") if arm in "CDEF" else None
@@ -160,6 +224,8 @@ def run(args):
     torch.backends.cudnn.allow_tf32 = False
     if world>1:
         dist.init_process_group("nccl")
+    stop_requested = [False]
+    signal.signal(signal.SIGUSR1,lambda *_: stop_requested.__setitem__(0,True))
     a = restore_model(arm)
     h = a.action_head
     rest = [p for k,p in a.named_parameters() if p.requires_grad and
@@ -190,26 +256,53 @@ def run(args):
     limit = min(args.until or plan.steps,plan.steps)
     if start >= limit:
         return
+    if rank==0:
+        atomic(out/"runtime.json",dict(profile=profile,start_step=start,world=world,
+               scoring_workers=args.workers,io_threads=profile["io_threads_per_rank"],
+               microbatch=microbatch,accumulation=(64//world)//microbatch))
+    process_profile_version = profile["version"]
     with ProcessPoolExecutor(max_workers=args.workers,mp_context=mp.get_context("spawn"),
-                             initializer=init_cpu) as pool, ThreadPoolExecutor(2) as io, optimize(h,False):
-        for step,rows,keys in plan.batches(rank,world,start):
+                             initializer=init_cpu) as pool, ThreadPoolExecutor(profile["io_threads_per_rank"]) as io, execution_context(h,profile):
+        for step,rows,keys,prepared in prepared_batches(plan,rank,world,start,limit,io,
+                                                       profile.get("prefetch_next_batch",False)):
             tic = time.monotonic()
+            if step%32==0:
+                incoming = [settings() if rank==0 else None]
+                if world>1:
+                    dist.broadcast_object_list(incoming,src=0)
+                if incoming[0]["version"] != process_profile_version:
+                    stop_requested[0] = True
+                else:
+                    profile = incoming[0]
+                microbatch = min(int(profile["microbatch"]),64//world)
+                if microbatch<=0 or (64//world)%microbatch:
+                    raise ValueError("microbatch must divide the per-rank scene count")
+            timings = dict.fromkeys(("input_wait","rollout_and_submit","law_forward",
+                       "score_wait","loss_and_backward","gradient_communication",
+                       "clip_optimizer_and_counters"),0.)
             lr = joint28.rate(step,plan.steps)
             for group in opt.param_groups:
                 group["lr"] = lr
             gate = (torch.as_tensor(gatebank[rows].astype(bool).sum(1)>=2,device="cuda")
                     if gatebank is not None else torch.zeros(len(rows),device="cuda",dtype=torch.bool))
-            parts = collect(a,pool,io,rows,keys,microbatch)
-            counters = train_batch(a,opt,parts,arm,gate,rest,router,world)
+            parts = collect(a,pool,io,rows,keys,microbatch,profile["reuse_gpu_inputs"],timings,prepared)
+            counters = train_batch(a,opt,parts,arm,gate,rest,router,world,
+                                   profile["packed_gradients"],timings)
             del parts
             now = step+1
+            stopping = torch.tensor(int(stop_requested[0]),device="cuda",dtype=torch.int32)
+            if world>1:
+                dist.all_reduce(stopping)
+            stopping = bool(stopping.item())
             last = now % plan.per_epoch == 0
-            save = last or now%128==0 or now==200 or now==limit
+            save = last or now%128==0 or now==200 or now==limit or stopping
             if rank==0:
                 log = dict(step=now,epoch=step//plan.per_epoch+1,arm=arm,seed=args.seed,
                            training_scores=now*1024,optimizer_steps=now*len(counters),
                            lr=lr,seconds=time.monotonic()-tic,sweeps=counters)
                 log["microbatch"] = microbatch
+                log["execution_profile"] = profile["version"]
+                log["host_wall_seconds"] = timings
                 subdir = out/"records"/("epoch%02d"%log["epoch"])
                 subdir.mkdir(parents=True,exist_ok=True)
                 atomic(subdir/f"step{now:06}.json",log)
@@ -224,8 +317,9 @@ def run(args):
                        ("step","epoch","arm","seed","training_scores","optimizer_steps")})
             if save and world>1:
                 dist.barrier()
-            if now>=limit:
+            if now>=limit or stopping:
                 break
+    return 75 if stopping else 0
 
 
 if __name__ == "__main__":
@@ -236,7 +330,7 @@ if __name__ == "__main__":
     p.add_argument("--workers",type=int,default=4)
     p.add_argument("--until",type=int,help="absolute last step, for queue time limits")
     try:
-        run(p.parse_args())
+        raise SystemExit(run(p.parse_args()))
     finally:
         if dist.is_initialized():
             dist.destroy_process_group()

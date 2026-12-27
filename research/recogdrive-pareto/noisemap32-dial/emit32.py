@@ -33,7 +33,8 @@ def export(root, dest):
         folder = root/"training"/arm
         cfg = read_progress(folder/"config.json")
         now = live_progress(folder)
-        progress[arm] = {"settings":cfg,"progress":now}
+        progress[arm] = {"settings":cfg,"progress":now,"runtime":read_progress(folder/"runtime.json"),
+                         "runtime_history":{p.stem:read_progress(p) for p in folder.glob("runtime-*.json")}}
         end = now.get("step",0)
         per = cfg.get("per_epoch",1330)
         for start in range(0,end,per):

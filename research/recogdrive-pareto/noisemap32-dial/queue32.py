@@ -7,6 +7,7 @@ import signal
 import subprocess
 import time
 from io32 import retry_io
+from runtime32 import settings
 
 ORDER = "BFDAEC"
 
@@ -76,6 +77,8 @@ def ready_evals(root, arms, done, active):
 
 
 def main(a):
+    if os.environ.get("R32_PROFILE"):
+        a.workers = int(settings()["scoring_workers_per_rank"])
     slots, dedicated = layout(a.train_slots,a.eval_devices)
     arms = list(dict.fromkeys(a.arms))
     if not arms or not set(arms).issubset(ORDER):

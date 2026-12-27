@@ -1,0 +1,109 @@
+{
+  "scope": "runtime engineering only; no policy-result analysis",
+  "global_batch": 64,
+  "learning_rate": "original cosine schedule",
+  "arms": {
+    "B": {
+      "node": "a",
+      "windows": {
+        "original": {
+          "first_step": 3425,
+          "last_step": 3456,
+          "batches": 32,
+          "mean_training_seconds": 1.6331291881269863
+        },
+        "v2": {
+          "first_step": 3585,
+          "last_step": 3616,
+          "batches": 32,
+          "mean_training_seconds": 1.3903905229685734
+        }
+      }
+    },
+    "F": {
+      "node": "a",
+      "windows": {
+        "original": {
+          "first_step": 3425,
+          "last_step": 3456,
+          "batches": 32,
+          "mean_training_seconds": 1.6508731575622733
+        },
+        "v2": {
+          "first_step": 3585,
+          "last_step": 3616,
+          "batches": 32,
+          "mean_training_seconds": 1.3689825125934476
+        }
+      }
+    },
+    "D": {
+      "node": "a",
+      "windows": {
+        "original": {
+          "first_step": 3425,
+          "last_step": 3456,
+          "batches": 32,
+          "mean_training_seconds": 1.679197904310513
+        },
+        "v2": {
+          "first_step": 3585,
+          "last_step": 3616,
+          "batches": 32,
+          "mean_training_seconds": 1.4043429100634057
+        }
+      }
+    },
+    "A": {
+      "node": "b",
+      "windows": {
+        "original": {
+          "first_step": 2273,
+          "last_step": 2304,
+          "batches": 32,
+          "mean_training_seconds": 2.4649166630625245
+        },
+        "v2": {
+          "first_step": 2401,
+          "last_step": 2432,
+          "batches": 32,
+          "mean_training_seconds": 2.0102240839061665
+        }
+      }
+    },
+    "E": {
+      "node": "b",
+      "windows": {
+        "original": {
+          "first_step": 3425,
+          "last_step": 3456,
+          "batches": 32,
+          "mean_training_seconds": 1.6736099513436784
+        },
+        "v2": {
+          "first_step": 3585,
+          "last_step": 3616,
+          "batches": 32,
+          "mean_training_seconds": 1.3765621171876319
+        }
+      }
+    },
+    "C": {
+      "node": "b",
+      "windows": {
+        "original": {
+          "first_step": 3425,
+          "last_step": 3456,
+          "batches": 32,
+          "mean_training_seconds": 1.6619078525935151
+        },
+        "v2": {
+          "first_step": 3585,
+          "last_step": 3616,
+          "batches": 32,
+          "mean_training_seconds": 1.3781143148748356
+        }
+      }
+    }
+  }
+}

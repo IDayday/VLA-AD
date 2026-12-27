@@ -2,9 +2,36 @@
 import os
 from functools import lru_cache
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import threading
 
 import numpy as np
 from io32 import retry_io
+from runtime32 import settings
+
+_readers = None
+_reader_lock = threading.Lock()
+
+
+@lru_cache(None)
+def feature_tokens():
+    return np.load(Path(os.environ["NAV8"])/"tokens.npy",mmap_mode="r")
+
+
+def read_feature(row):
+    import torch
+    token = str(feature_tokens()[int(row)])
+    source = Path(os.environ["TRAIN_FEATURES"])
+    return retry_io(lambda: torch.load(source/token[:2]/(token+".pt"),
+                                      map_location="cpu",weights_only=True))["features"]
+
+
+def feature_readers():
+    global _readers
+    with _reader_lock:
+        if _readers is None:
+            _readers = ThreadPoolExecutor(int(settings().get("feature_read_threads",1)))
+    return _readers
 
 
 @lru_cache(None)
@@ -22,13 +49,7 @@ def features():
 def batch_input(rows):
     import torch
     if os.environ.get("FEATURE_FORMAT") == "token":
-        tokens = np.load(Path(os.environ["NAV8"])/"tokens.npy", mmap_mode="r")
-        source = Path(os.environ["TRAIN_FEATURES"])
-        records = []
-        for row in rows:
-            token = str(tokens[int(row)])
-            records.append(retry_io(lambda: torch.load(source/token[:2]/(token+".pt"),
-                                      map_location="cpu", weights_only=True))["features"])
+        records = list(feature_readers().map(read_feature,rows))
         names = ("last_hidden_state", "history_trajectory", "high_command_one_hot", "status_feature")
         result = {name: torch.stack([r[name] for r in records]) for name in names}
         result["valid_len"] = torch.full((len(records),), result["last_hidden_state"].shape[1], dtype=torch.long)

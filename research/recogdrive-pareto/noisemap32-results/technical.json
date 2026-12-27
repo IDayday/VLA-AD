@@ -1,8 +1,6 @@
 {
-  "time": "2026-12-27T09:44:34.817018+00:00",
-  "stage": [
-    "eval/a/dev/F/02"
-  ],
+  "time": "2026-12-27T10:25:15.689106+00:00",
+  "stage": "uniform-throughput-v4-global-batch64-learning-rate-unchanged",
   "notes": {
     "events": [
       {
@@ -11,6 +9,13 @@
         "errno": 116,
         "handling": "bounded transient I/O retries and publication retry loop",
         "training_interrupted": false
+      },
+      {
+        "stage": "runtime optimization",
+        "handling": "one shared execution profile for all arms; full saved-boundary handoffs; no completed batches replayed in initial handoff",
+        "global_scenes_per_update": 64,
+        "learning_rate": "original schedule",
+        "signal_reload": "USR1 request did not end the running processes; saved-log handoff used instead"
       }
     ]
   },
@@ -35,22 +40,83 @@
         "dev/B/01": 0,
         "dev/D/02": 0,
         "dev/B/02": 0,
-        "dev/F/02": 0
+        "dev/F/02": 0,
+        "dev/B/03": 0,
+        "dev/F/03": 0,
+        "dev/D/03": 0
       },
-      "failures": {},
+      "failures": {
+        "B": {
+          "attempts": 1,
+          "returncode": 1,
+          "retry_after": 1798366906.6617973
+        },
+        "F": {
+          "attempts": 1,
+          "returncode": 1,
+          "retry_after": 1798366906.6745698
+        },
+        "D": {
+          "attempts": 1,
+          "returncode": 1,
+          "retry_after": 1798366906.685552
+        }
+      },
       "prefetch": {
         "files_read": 85109,
         "bytes_read": 732256984280,
         "errors": {},
         "pending": 0,
         "learner_steps": [
-          2834,
-          2826,
-          2860
+          4227,
+          4226,
+          4229
         ],
         "ahead": 16,
         "workers": 8,
-        "time": 1798364673.648704
+        "time": 1798367113.6655414
+      },
+      "initial_handoff": {
+        "state": "old_queue_released",
+        "arms": {
+          "D": {
+            "saved_step": 3456,
+            "last_completed_batch": 3456,
+            "completed_batches_replayed": 0
+          },
+          "B": {
+            "saved_step": 3456,
+            "last_completed_batch": 3456,
+            "completed_batches_replayed": 0
+          },
+          "F": {
+            "saved_step": 3456,
+            "last_completed_batch": 3456,
+            "completed_batches_replayed": 0
+          }
+        },
+        "time": 1798365762.1439762
+      },
+      "v3_handoff": {
+        "state": "old_queue_released",
+        "arms": {
+          "D": {
+            "saved_step": 3712,
+            "last_completed_batch": 3712,
+            "completed_batches_replayed": 0
+          },
+          "B": {
+            "saved_step": 3712,
+            "last_completed_batch": 3712,
+            "completed_batches_replayed": 0
+          },
+          "F": {
+            "saved_step": 3712,
+            "last_completed_batch": 3712,
+            "completed_batches_replayed": 0
+          }
+        },
+        "time": 1798366252.3017087
       }
     },
     "b": {
@@ -71,22 +137,83 @@
         "dev/E/01": 0,
         "dev/A/01": 0,
         "dev/C/02": 0,
-        "dev/E/02": 0
+        "dev/E/02": 0,
+        "dev/A/02": 0,
+        "dev/E/03": 0,
+        "dev/C/03": 0
       },
-      "failures": {},
+      "failures": {
+        "A": {
+          "attempts": 1,
+          "returncode": 1,
+          "retry_after": 1798366938.7368493
+        },
+        "E": {
+          "attempts": 1,
+          "returncode": 1,
+          "retry_after": 1798366938.7483563
+        },
+        "C": {
+          "attempts": 1,
+          "returncode": 1,
+          "retry_after": 1798366938.7592373
+        }
+      },
       "prefetch": {
         "files_read": 85109,
         "bytes_read": 732256984280,
         "errors": {},
         "pending": 0,
         "learner_steps": [
-          1884,
-          2862,
-          2888
+          2821,
+          4098,
+          4103
         ],
         "ahead": 16,
         "workers": 8,
-        "time": 1798364674.62095
+        "time": 1798367114.6620438
+      },
+      "initial_handoff": {
+        "state": "old_queue_released",
+        "arms": {
+          "C": {
+            "saved_step": 3456,
+            "last_completed_batch": 3456,
+            "completed_batches_replayed": 0
+          },
+          "E": {
+            "saved_step": 3456,
+            "last_completed_batch": 3456,
+            "completed_batches_replayed": 0
+          },
+          "A": {
+            "saved_step": 2304,
+            "last_completed_batch": 2304,
+            "completed_batches_replayed": 0
+          }
+        },
+        "time": 1798365752.277553
+      },
+      "v3_handoff": {
+        "state": "old_queue_released",
+        "arms": {
+          "E": {
+            "saved_step": 3712,
+            "last_completed_batch": 3712,
+            "completed_batches_replayed": 0
+          },
+          "C": {
+            "saved_step": 3712,
+            "last_completed_batch": 3712,
+            "completed_batches_replayed": 0
+          },
+          "A": {
+            "saved_step": 2560,
+            "last_completed_batch": 2560,
+            "completed_batches_replayed": 0
+          }
+        },
+        "time": 1798366393.3348885
       }
     }
   }
