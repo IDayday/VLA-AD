@@ -1,20 +1,25 @@
 """Explicitly scheduled inference on a dedicated device. No training entry points."""
 import os
 import lzma
+import pickle
 from pathlib import Path
 import numpy as np
 
 import cross
 from panels import AUDIT, FRESH, output, checkpoint, gaps, old_eligible, fresh_counts, swaps
 from semantic import observe
+from calls33 import event
+from io33 import retry_io
 
 
 def atomic_np(path, **fields):
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp = path.with_name(f'{path.name}.{os.getpid()}.part')
-    with tmp.open('wb') as f:
-        np.savez_compressed(f, **fields)
-    tmp.replace(path)
+    def write():
+        with tmp.open('wb') as f:
+            np.savez_compressed(f, **fields)
+        tmp.replace(path)
+    retry_io(write)
 
 
 def paths(panel, kind, arm, epoch):
@@ -22,22 +27,33 @@ def paths(panel, kind, arm, epoch):
 
 
 def read_np(path):
-    with np.load(path, allow_pickle=False) as z:
-        return {k:z[k] for k in z.files}
+    def read():
+        with np.load(path, allow_pickle=False) as z:
+            return {k:z[k] for k in z.files}
+    return retry_io(read)
 
 
 def run_cpu(job):
     """R32 simulator, without replay.run's historical diagnostics."""
     import sim32
-    row, plans, requests, need_states = job
-    if not need_states:
-        return dict(y=sim32.score((row,plans)))
+    row, plans, requests, need_states, context = job
     raw = lzma.decompress(sim32.replay.retry(lambda: sim32.replay.metric(sim32.rows[row]).read_bytes()))
-    m,w,cache = sim32.replay.sim(raw, plans, False)
-    full = np.array(sim32.replay.tr.sim.latest[1:], copy=True)
+    stored=Path(context['simulated_path'])
+    if stored.exists():
+        pack=read_np(stored)
+        m,w,full=pack['score'],pack['poses'],pack['world']
+        cache=pickle.loads(raw)
+    else:
+        event(context,scheduled=len(plans),simulation_attempts=len(plans))
+        m,w,cache = sim32.replay.sim(raw, plans, False)
+        full = np.array(sim32.replay.tr.sim.latest[1:], copy=True) if need_states else np.zeros((0,))
+        event(context,scored=len(plans),batch_returns=1)
+        atomic_np(stored,score=m,poses=w,world=full)
     ego = cache.ego_state.rear_axle
     actual = sim32.classify(sim32._relative(w,[ego.x,ego.y,ego.heading]))
     y = np.column_stack((m,sim32._passed(m),actual))
+    if not need_states:
+        return dict(y=y)
     obs = [observe(cache,world,score,cmd) for world,score,cmd in zip(full,m,requests)]
     result = {'obs_'+name:np.array([d[name] for d in obs]) for name in obs[0]}
     # Local, unlabelled human-review material only, never part of publication.
@@ -77,12 +93,26 @@ def decode(panel, kind, arm, epoch, todo):
                               initializer=sim32.init_cpu) as pool, torch.inference_mode():
         for pos,pairs in todo:
             row=int(panel.rows[pos])
-            x=sample_input(row)
-            plans=np.stack([eval32.solve(agent,x,row,key,z) for z,key in pairs])
+            context=dict(job=f'{kind}-{panel.name}-{arm}-{epoch:02}',position=int(pos),
+                         simulated_path=str(folder/f'{pos}.simulated.npz'))
+            generated=folder/f'{pos}.plans.npz'
+            if generated.exists():
+                plans=read_np(generated)['plans']
+            else:
+                x=sample_input(row)
+                attempted,returned=0,[]
+                try:
+                    for z,key in pairs:
+                        attempted+=1
+                        returned.append(eval32.solve(agent,x,row,key,z))
+                finally:
+                    event(context,scheduled=len(pairs),generation_attempts=attempted,generated=len(returned))
+                plans=np.stack(returned)
+                atomic_np(generated,plans=plans)
             if last:
                 path,job=last
                 atomic_np(path,**job.result())
-            last=(folder/f'{pos}.npz',pool.submit(run_cpu,(row,plans,[p[0] for p in pairs],kind=='semantic')))
+            last=(folder/f'{pos}.npz',pool.submit(run_cpu,(row,plans,[p[0] for p in pairs],kind=='semantic',context)))
         if last:
             path,job=last
             atomic_np(path,**job.result())

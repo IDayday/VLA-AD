@@ -10,6 +10,7 @@ import sys
 import time
 
 from panels import Panel, output, root, NODE, save_json, swaps, transitions
+from io33 import retry_io
 
 
 @dataclass(frozen=True)
@@ -88,7 +89,7 @@ def read_states():
     result={}
     for name in 'ab':
         try:
-            result[name]=json.loads((root(name)/'queue.json').read_text())
+            result[name]=retry_io(lambda:json.loads((root(name)/'queue.json').read_text()))
         except FileNotFoundError:
             result[name]={}
     return result
@@ -104,7 +105,12 @@ def worker(args):
             return 75
         if job.dest.exists():
             return 0
-        execute(job)
+        try:
+            execute(job)
+        except Exception as exc:
+            save_json(output()/'private'/'errors'/(job.name+'.json'),
+                      dict(job=job.name,error_type=type(exc).__name__,time=int(time.time())))
+            raise
         return 0
 
 
@@ -146,6 +152,8 @@ def main():
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     active={}
     failures={}
+    attempts={}
+    retry_at={}
     other=set()
     def write(pending):
         save_json(status,dict(worker=label,mode=args.mode,finished=[j.name for j in todo if j.dest.exists()],
@@ -163,12 +171,21 @@ def main():
                     other.add(j)
                 elif rc:
                     failures[j]=rc
+                    attempts[j]=attempts.get(j,0)+1
+                    retry_at[j]=time.monotonic()+min(300,30*attempts[j])
                 print(j.name,'exit',rc,flush=True)
             states=read_states()
             pending=[]
             for j in todo:
-                if j in active or j.dest.exists() or j in failures:
+                if j in active or j.dest.exists():
                     continue
+                if j in failures:
+                    if args.mode=='device':
+                        continue
+                    if time.monotonic()<retry_at[j]:
+                        pending.append(j)
+                        continue
+                    del failures[j]
                 if len(active)==slots or j in other or not j.ready(states):
                     pending.append(j)
                     continue
