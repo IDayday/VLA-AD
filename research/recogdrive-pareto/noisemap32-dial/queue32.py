@@ -6,22 +6,27 @@ from pathlib import Path
 import signal
 import subprocess
 import time
+from io32 import retry_io
 
 ORDER = "BFDAEC"
 
 
 def read_progress(path):
-    try:
-        with path.open() as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
+    def read():
+        try:
+            with path.open() as f:
+                return json.load(f)
+        except FileNotFoundError:
+            return {}
+    return retry_io(read)
 
 
 def save(path, data):
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=2)+"\n")
-    tmp.replace(path)
+    def write():
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=2)+"\n")
+        tmp.replace(path)
+    retry_io(write)
 
 
 def layout(train, evaluate):

@@ -19,15 +19,18 @@ import chain28
 import joint28
 from feed32 import Plan, batch_input, design, gpu
 from loss32 import FIELDS, update_loss
+from io32 import retry_io
 
 
 def atomic(path, obj):
-    tmp = path.with_suffix(path.suffix+".partial")
-    if path.suffix == ".json":
-        tmp.write_text(json.dumps(obj, allow_nan=False)+"\n")
-    else:
-        torch.save(obj, tmp)
-    tmp.replace(path)
+    def write():
+        tmp = path.with_suffix(path.suffix+".partial")
+        if path.suffix == ".json":
+            tmp.write_text(json.dumps(obj, allow_nan=False)+"\n")
+        else:
+            torch.save(obj, tmp)
+        tmp.replace(path)
+    retry_io(write)
 
 
 def restore_model(arm):

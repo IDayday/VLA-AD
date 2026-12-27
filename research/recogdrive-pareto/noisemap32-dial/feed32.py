@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from io32 import retry_io
 
 
 @lru_cache(None)
@@ -26,8 +27,8 @@ def batch_input(rows):
         records = []
         for row in rows:
             token = str(tokens[int(row)])
-            records.append(torch.load(source/token[:2]/(token+".pt"),
-                                      map_location="cpu", weights_only=True)["features"])
+            records.append(retry_io(lambda: torch.load(source/token[:2]/(token+".pt"),
+                                      map_location="cpu", weights_only=True))["features"])
         names = ("last_hidden_state", "history_trajectory", "high_command_one_hot", "status_feature")
         result = {name: torch.stack([r[name] for r in records]) for name in names}
         result["valid_len"] = torch.full((len(records),), result["last_hidden_state"].shape[1], dtype=torch.long)

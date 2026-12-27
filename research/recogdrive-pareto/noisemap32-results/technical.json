@@ -1,6 +1,17 @@
 {
-  "time": "2026-12-27T08:34:26.904880+00:00",
-  "stage": "read-only-feature-prefetch-and-six-arm-200-step-progress",
+  "time": "2026-12-27T08:35:54.081481+00:00",
+  "stage": "six-arm-live-progress-and-transient-io-retries",
+  "notes": {
+    "events": [
+      {
+        "stage": "coordinator publication",
+        "error_type": "OSError",
+        "errno": 116,
+        "handling": "bounded transient I/O retries and publication retry loop",
+        "training_interrupted": false
+      }
+    ]
+  },
   "nodes": {
     "a": {
       "arms": [
@@ -12,26 +23,26 @@
         "B",
         "F",
         "D",
-        "dev/D0/00",
         "extra/D0/00"
       ],
       "finished": {
-        "cache": 0
+        "cache": 0,
+        "dev/D0/00": 0
       },
       "failures": {},
       "prefetch": {
-        "files_read": 4299,
-        "bytes_read": 36987542800,
+        "files_read": 7616,
+        "bytes_read": 65526198240,
         "errors": {},
-        "pending": 53,
+        "pending": 64,
         "learner_steps": [
-          422,
-          422,
-          422
+          472,
+          473,
+          474
         ],
         "ahead": 16,
         "workers": 8,
-        "time": 1798360465.5615454
+        "time": 1798360553.6485987
       }
     },
     "b": {
@@ -44,24 +55,25 @@
         "A",
         "E",
         "C",
-        "dev/D0/00",
         "extra/D0/00"
       ],
-      "finished": {},
+      "finished": {
+        "dev/D0/00": 0
+      },
       "failures": {},
       "prefetch": {
-        "files_read": 7643,
-        "bytes_read": 65758499176,
+        "files_read": 13120,
+        "bytes_read": 112881265440,
         "errors": {},
-        "pending": 165,
+        "pending": 64,
         "learner_steps": [
-          285,
-          424,
-          425
+          318,
+          474,
+          476
         ],
         "ahead": 16,
         "workers": 8,
-        "time": 1798360465.8278663
+        "time": 1798360553.8860698
       }
     }
   }
