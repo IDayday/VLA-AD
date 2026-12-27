@@ -100,13 +100,11 @@ def decode(panel, kind, arm, epoch, todo):
                 plans=read_np(generated)['plans']
             else:
                 x=sample_input(row)
-                attempted,returned=0,[]
-                try:
-                    for z,key in pairs:
-                        attempted+=1
-                        returned.append(eval32.solve(agent,x,row,key,z))
-                finally:
-                    event(context,scheduled=len(pairs),generation_attempts=attempted,generated=len(returned))
+                returned=[]
+                for z,key in pairs:
+                    event(context,scheduled=len(pairs),generation_attempts=1)
+                    returned.append(eval32.solve(agent,x,row,key,z))
+                    event(context,generated=1)
                 plans=np.stack(returned)
                 atomic_np(generated,plans=plans)
             if last:

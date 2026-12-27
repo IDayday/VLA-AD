@@ -76,6 +76,9 @@ def publish(view):
             logical+=retry_io(read)['data'].get('supplementary_calls',0)
     counts['logical_supplementary_calls_completed_jobs']=logical
     counts['observed_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    incidents=output()/'private'/'incidents.json'
+    notes=retry_io(lambda:json.loads(incidents.read_text())) if incidents.exists() else []
+    counts['accounting_notes']=notes
     save_json(results/'calls.json',counts)
     errors=[]
     done={name for group in view.values() for name in group['finished']}
@@ -83,7 +86,7 @@ def publish(view):
         error=retry_io(lambda:json.loads(path.read_text()))
         errors.append(dict(job=error['job'],error_type=error['error_type'],
                            resolved=error['job'] in done))
-    save_json(results/'technical.json',dict(jobs=view,errors=errors,
+    save_json(results/'technical.json',dict(jobs=view,errors=errors,incidents=notes,
          isolation='independent checkout and private outputs; R32 inputs read only',
          scheduling='two CPU cache slots; one packet slot; one dedicated device worker; no device follow loop',
          accounting='per-row plan and simulator-state caches avoid repeated successful work on retry'))
