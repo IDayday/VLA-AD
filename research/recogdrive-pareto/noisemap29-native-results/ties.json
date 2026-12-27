@@ -1,0 +1,232 @@
+{
+  "scope": "Offline frame-weighted V2 over V1-max ties. Different labels are not necessarily different driving decisions. Label changes refer to one optimizer; unlock measures necessity.",
+  "random_repeats": 5,
+  "panels": {
+    "train": {
+      "counts": {
+        "frames": 85109,
+        "edges": 70088,
+        "ties": 66198,
+        "free_position_changes": 27703,
+        "execution_multi": 31930,
+        "execution_free_label_changes": 5479,
+        "main_multi": 29980,
+        "main_free_label_changes": 5421
+      },
+      "levels": {
+        "first": {
+          "epdms": 89.29506362347817,
+          "unary": 86.7399578179813,
+          "weighted_EC": 2.555105805496481,
+          "raw_EC_pct": 24.840200890309326
+        },
+        "unary": {
+          "epdms": 90.54024747905298,
+          "unary": 87.86015489189987,
+          "weighted_EC": 2.680092587152945,
+          "raw_EC_pct": 26.054388768405435
+        },
+        "free": {
+          "epdms": 94.39357016756517,
+          "unary": 87.8255221350421,
+          "weighted_EC": 6.5680480325229995,
+          "raw_EC_pct": 63.82690332153864
+        },
+        "execution_locked": {
+          "epdms": 93.96195614941401,
+          "unary": 87.8390725530845,
+          "weighted_EC": 6.122883596329413,
+          "raw_EC_pct": 59.50091313776966
+        },
+        "execution_random_size_matched": {
+          "epdms": 94.04544901236893,
+          "unary": 87.83629369389496,
+          "weighted_EC": 6.209155318473965,
+          "raw_EC_pct": 60.33814633032768
+        },
+        "main_locked": {
+          "epdms": 93.94609769677616,
+          "unary": 87.83922298317354,
+          "weighted_EC": 6.106874713602557,
+          "raw_EC_pct": 59.34396758360918
+        },
+        "main_random_size_matched": {
+          "epdms": 94.02011026135459,
+          "unary": 87.83668665163046,
+          "weighted_EC": 6.183423609724012,
+          "raw_EC_pct": 60.08760415477696
+        }
+      },
+      "gaps": {
+        "unary_choice_minus_first": 1.2451838555748083,
+        "free_minus_unary": 3.8533226885121934,
+        "free_minus_first": 5.098506544087002,
+        "execution": {
+          "within": 3.4217086703610278,
+          "unlock": 0.4316140181511656,
+          "lock_minus_random": -0.08349286295492675
+        },
+        "main": {
+          "within": 3.4058502177231844,
+          "unlock": 0.447472470789009,
+          "lock_minus_random": -0.07401256457842464
+        }
+      },
+      "pairwise_reference": {
+        "execution": {
+          "fixed": 90.23744968387363,
+          "fixed_class": 91.01620177168023,
+          "free": 91.12821988877013,
+          "class_needed": 0.11201811708990306,
+          "within_fixed_class": 0.7787520878065948,
+          "reference_gain": 0.8907702048964978,
+          "route_only_gain": 0.16817721739318708,
+          "no_shared_best_class_pct": 8.63485903435681
+        },
+        "execution_shuffled": {
+          "fixed": 90.23744968387363,
+          "fixed_class": 91.06403323569197,
+          "free": 91.12821988877013,
+          "class_needed": 0.06418665307816696,
+          "within_fixed_class": 0.8265835518183309,
+          "reference_gain": 0.8907702048964978,
+          "route_only_gain": 0.15462343906771045,
+          "no_shared_best_class_pct": 6.755222006620239
+        },
+        "main": {
+          "fixed": 90.23744968387363,
+          "fixed_class": 91.01641857128348,
+          "free": 91.12821988877013,
+          "class_needed": 0.1118013174866519,
+          "within_fixed_class": 0.7789688874098459,
+          "reference_gain": 0.8907702048964978,
+          "route_only_gain": 0.1544213620082348,
+          "no_shared_best_class_pct": 8.520716813149184
+        },
+        "main_shuffled": {
+          "fixed": 90.23744968387363,
+          "fixed_class": 91.06739093940034,
+          "free": 91.12821988877013,
+          "class_needed": 0.06082894936979244,
+          "within_fixed_class": 0.8299412555267054,
+          "reference_gain": 0.8907702048964978,
+          "route_only_gain": 0.1391259737040157,
+          "no_shared_best_class_pct": 6.3237644104554045
+        }
+      }
+    },
+    "val": {
+      "counts": {
+        "frames": 18179,
+        "edges": 15128,
+        "ties": 11693,
+        "free_position_changes": 4940,
+        "execution_multi": 5327,
+        "execution_free_label_changes": 955,
+        "main_multi": 4449,
+        "main_free_label_changes": 781
+      },
+      "levels": {
+        "first": {
+          "epdms": 87.3106595518494,
+          "unary": 85.3334468338781,
+          "weighted_EC": 1.9772127179712855,
+          "raw_EC_pct": 19.037546271813856
+        },
+        "unary": {
+          "epdms": 88.82527601930727,
+          "unary": 86.6995402802677,
+          "weighted_EC": 2.125735739039551,
+          "raw_EC_pct": 20.465362242199895
+        },
+        "free": {
+          "epdms": 91.92975648192815,
+          "unary": 86.66853474255849,
+          "weighted_EC": 5.261221739369602,
+          "raw_EC_pct": 50.614754098360656
+        },
+        "execution_locked": {
+          "epdms": 91.60287611098846,
+          "unary": 86.6785815953385,
+          "weighted_EC": 4.924294515649926,
+          "raw_EC_pct": 47.36911686938128
+        },
+        "execution_random_size_matched": {
+          "epdms": 91.63025420041966,
+          "unary": 86.67460482476636,
+          "weighted_EC": 4.955649375653232,
+          "raw_EC_pct": 47.67054468535172
+        },
+        "main_locked": {
+          "epdms": 91.63379159463668,
+          "unary": 86.67924238950985,
+          "weighted_EC": 4.954549205126795,
+          "raw_EC_pct": 47.66657852987837
+        },
+        "main_random_size_matched": {
+          "epdms": 91.65811024325079,
+          "unary": 86.67674438154219,
+          "weighted_EC": 4.9813658617085625,
+          "raw_EC_pct": 47.92305658381805
+        }
+      },
+      "gaps": {
+        "unary_choice_minus_first": 1.51461646745787,
+        "free_minus_unary": 3.1044804626208844,
+        "free_minus_first": 4.619096930078754,
+        "execution": {
+          "within": 2.777600091681194,
+          "unlock": 0.3268803709396906,
+          "lock_minus_random": -0.027378089431195463
+        },
+        "main": {
+          "within": 2.808515575329409,
+          "unlock": 0.2959648872914755,
+          "lock_minus_random": -0.024318648614112703
+        }
+      },
+      "pairwise_reference": {
+        "execution": {
+          "fixed": 88.21607310046659,
+          "fixed_class": 88.77301425574323,
+          "free": 88.85617676774075,
+          "class_needed": 0.08316251199751434,
+          "within_fixed_class": 0.5569411552766468,
+          "reference_gain": 0.6401036672741611,
+          "route_only_gain": 0.13051246515194828,
+          "no_shared_best_class_pct": 6.623479640401904
+        },
+        "execution_shuffled": {
+          "fixed": 88.21607310046659,
+          "fixed_class": 88.80901820897165,
+          "free": 88.85617676774075,
+          "class_needed": 0.047158558769098136,
+          "within_fixed_class": 0.592945108505063,
+          "reference_gain": 0.6401036672741611,
+          "route_only_gain": 0.12144288065696322,
+          "no_shared_best_class_pct": 5.629296668429416
+        },
+        "main": {
+          "fixed": 88.21607310046659,
+          "fixed_class": 88.776060700235,
+          "free": 88.85617676774075,
+          "class_needed": 0.08011606750574174,
+          "within_fixed_class": 0.5599875997684194,
+          "reference_gain": 0.6401036672741611,
+          "route_only_gain": 0.11411828928154555,
+          "no_shared_best_class_pct": 6.630089899524061
+        },
+        "main_shuffled": {
+          "fixed": 88.21607310046659,
+          "fixed_class": 88.81460496333746,
+          "free": 88.85617676774075,
+          "class_needed": 0.04157180440329,
+          "within_fixed_class": 0.5985318628708711,
+          "reference_gain": 0.6401036672741611,
+          "route_only_gain": 0.10159652187014402,
+          "no_shared_best_class_pct": 4.857218402961396
+        }
+      }
+    }
+  }
+}
