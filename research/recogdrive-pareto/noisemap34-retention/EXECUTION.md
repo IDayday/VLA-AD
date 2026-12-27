@@ -1,8 +1,20 @@
 # R34 execution adaptations
 
 The run and publication checkouts are separate. All private products use a new
-persistent output root. R32 and R33 inputs, processes, resources, queues and
-publication services remain unchanged.
+persistent output root. Existing datasets, weights and saved caches are retained.
+
+The latest user scheduling decision gives R34 priority. B/C/D/E/F complete their
+full 20 epochs and all required final and extra evaluations. After node a has
+completed B/D/F and every prescribed evaluation, its existing allocation can be
+handed directly to R34. The separate queued R34 allocation is stopped before
+this handoff to avoid duplicate allocation. If that separate job starts first,
+completed node a is released instead. This creates no additional cloud job.
+
+The formerly idle R33 local device now serves R34 ready tasks first. R33 retains
+all outputs and tasks, uses this device only opportunistically, and yields with
+saved per-row products when R34 needs it. Its CPU caches and publication remain
+active. A retains the original 20-epoch plan and currently continues; R34 does
+not wait for its completion.
 
 The platform rejected six devices per worker. Its quota also rejected the
 fractional eight-device resource configuration. A new independent allocation
