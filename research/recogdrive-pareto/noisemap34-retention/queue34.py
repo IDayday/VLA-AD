@@ -62,7 +62,7 @@ def jobs(a):
         if kind=="prepare" and not os.environ.get("CF34_PAIRS"):
             return ()
         keys=["P1"]
-        if kind not in ("join","merge"):
+        if kind not in ("inputs","join","merge"):
             keys.extend(["BANK_ROOT","METRIC_ROOT","NUPLAN_MAPS_ROOT"])
             if os.environ.get("FEATURE_FORMAT")=="token":
                 keys.extend(["NAV8","TRAIN_FEATURES"])
@@ -83,9 +83,10 @@ def jobs(a):
     inputs=["--pairs",pairs] if pairs else []
     cf_ready=top/"public/counterfactual/witness.json"
     add("cf-input" if pairs and Path(pairs).is_file() else "cf-missing","prepare",inputs,lane="cpu")
+    add("reference-input","inputs",["--shards",a.shards],lane="cpu")
     for i in range(a.shards):
         add(f"reference-{a.shards}-{i}","reference",
-            ["--shard",i,"--shards",a.shards,"--workers",a.workers])
+            ["--shard",i,"--shards",a.shards,"--workers",a.workers],state/"reference-input.done")
     add(f"merge-{a.shards}","merge",["--shards",a.shards],
         *[state/f"reference-{a.shards}-{i}.done" for i in range(a.shards)],lane="cpu")
     arms=["G1","G2"] if seed==901931 else ["G0","G1","G2"]
@@ -141,7 +142,7 @@ def jobs(a):
     for arm in ["E","F"]+arms:
         model(arm,20,"extra")
     # Start high-priority probes immediately alongside reference shards.
-    early=["cf-input","cf-missing","probe-dev-s901931-D0-e00",
+    early=["cf-input","cf-missing","reference-input","probe-dev-s901931-D0-e00",
            "reference-"+str(a.shards)+"-0","probe-dev-s901931-E-e15",
            "probe-dev-s901931-F-e15","grad-s901931-D0-e00"]
     return sorted(j,key=lambda item:early.index(item.name) if item.name in early else len(early))

@@ -19,7 +19,8 @@ from engine34 import root,put
 
 HERE=Path(__file__).resolve().parent
 SCOPE='research/recogdrive-pareto/noisemap34-retention'
-SOURCES=('allocation34.sh','cloud34.py','node34.py','queue34.py','service34.py','EXECUTION.md')
+SOURCES=('allocation34.sh','cloud34.py','node34.py','queue34.py','service34.py',
+         'reference34.py','run.sh','EXECUTION.md')
 
 
 def read(path,default=None):

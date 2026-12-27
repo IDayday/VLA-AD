@@ -19,6 +19,11 @@ is copied once into private R34 storage and remains frozen. Algorithm, seeds,
 sampling, loss definitions, rewards, learning rate, global batch and dual update
 rules are unchanged. G0 seed 901931 only references existing R32 E records.
 
+CPU input preparation freezes the original training-fold candidate order once
+in private storage and publishes only its row counts and eight shard sizes.
+The device shards consume this same order; no existing dataset is rebuilt.
+The logical reference budget is separate from completed simulation feedback.
+
 `allocation34.sh` starts `node34.py` inside the new allocation. The dispatcher
 retries failed R34 tasks with bounded backoff while other tasks continue.
 Checkpoint-dependent tasks remain in the fixed original agenda. No R32 or R33
