@@ -4,6 +4,7 @@
 
 | 日期 | 实验和开发代码 | 数据与范围 | 结论 |
 |---|---|---|---|
+| 2026-12-27 | [第 31 轮研究方案](noisemap31-conditional-choice/README.md) · [训练与蒸馏](noisemap31-conditional-choice/TRAINING.md) · [约束变化任务](noisemap31-conditional-choice/PAIRS.md) · [执行单](noisemap31-conditional-choice/SERVER_CODEX.md) | 复用 oracle26、P1、VLM 特征与第 200 轮参照。直接择优单轨与分层多解对照，真实日志及同源条件变化评测，蒸馏到单轨学生 | 预先固定 O2 强基线、I2 对 M1 的受阻事件成功率与稳定性保护。三组新实验待执行。 |
 | 2026-12-27 | [第 30 轮研究判断](noisemap30-native-choice/README.md) · [执行单](noisemap30-native-choice/SERVER_CODEX.md) · [固定参数](noisemap30-native-choice/protocol.json) | f3def11 的原生请求与跨帧结果，计划复用第 200 轮执行器和缓存 | 选择 GT 类的特权参照比 D0 原生高 8.06 分。保留逐帧执行类仍获得 89.47% 的额外联合收益。先做 C/D0 交叉替换，再以 GT 头为基线检验多解纠偏和后备选择。新实验待执行。 |
 | 2026-12-27 | [两项缓存诊断运行记录](noisemap29-native-results/README.md) · [native](noisemap29-native-results/native.json) · [ties](noisemap29-native-results/ties.json) | D0-200 的 48 键归档及 oracle26 跨帧缓存 | 仅归档原始汇总，未作分析。 |
 | 2026-12-26 | [课题一从可控生成到自主决策](noisemap29-native-intent/README.md) · [两项只读诊断](noisemap29-native-intent/SERVER_CODEX.md) | ddb1a9f 模型结果与 ef8f8cc 候选库分列，复算原生头和标签，新增缓存诊断 | 82.12% 训练帧有多个等权见证类。先区分可调用性与默认选择，再检验跨帧调整是否需要切换意图。尚无新模型成绩。 |

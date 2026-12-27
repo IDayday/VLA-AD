@@ -1,0 +1,334 @@
+{
+  "id": "noisemap31",
+  "branch": "research/recogdrive-experiments",
+  "out": "research/recogdrive-pareto/noisemap31-results",
+  "actions": [
+    "implement",
+    "run",
+    "emit_fixed_counters",
+    "commit_and_push"
+  ],
+  "forbid": [
+    "file_checks",
+    "integrity_or_hash_jobs",
+    "analysis",
+    "tuning",
+    "selection_by_score",
+    "rl",
+    "upload_private_material"
+  ],
+  "jobs": {
+    "D1": [],
+    "D2": [
+      "D1:edges_and_balanced"
+    ],
+    "G1_O1": [
+      "D1:pdms_first"
+    ],
+    "G1_O2": [
+      "D1:balanced"
+    ],
+    "G1_I1": [
+      "D1:balanced"
+    ],
+    "G1_M1": [
+      "D2"
+    ],
+    "G1_I2": [
+      "D2"
+    ],
+    "pair_manifest_N0": [],
+    "pair_manifest_N": [],
+    "pair_manifest_R": [],
+    "pair_manifest_P": [],
+    "S0": [
+      "G1_O2"
+    ],
+    "SM": [
+      "G1_O2",
+      "G1_M1"
+    ],
+    "SI": [
+      "G1_O2",
+      "G1_I2"
+    ],
+    "paired_application": "each arm as soon as its own weights and the corresponding independent pair list are available",
+    "X": [
+      "G1_I1",
+      "G1_I2"
+    ]
+  },
+  "training": {
+    "seed": 19,
+    "arm_order_if_serial": [
+      "O2",
+      "O1",
+      "I1",
+      "M1",
+      "I2",
+      "S0",
+      "SM",
+      "SI"
+    ],
+    "old_eval_only": [
+      "A",
+      "B",
+      "C",
+      "D0"
+    ],
+    "new": [
+      "O1",
+      "O2",
+      "I1",
+      "M1",
+      "I2"
+    ],
+    "init": "shared Stage2",
+    "train_rows": 85109,
+    "val_rows": 18179,
+    "epochs": 200,
+    "steps_per_epoch": 665,
+    "main_steps": 133000,
+    "save": [
+      50,
+      100,
+      200
+    ],
+    "eval_epoch": 200,
+    "global_batch": 128,
+    "devices_reference": 8,
+    "precision": "16-mixed",
+    "tf32": false,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 0.0001,
+    "clip_norm": 1,
+    "lr": 0.0001,
+    "warmup_epochs": 3,
+    "min_lr": 0.000001,
+    "lr_schedule": "WarmupCosLR",
+    "intent_scale": 0.2,
+    "lambda_route": 0.01,
+    "lambda_gap": 0.1,
+    "old_route_features": 1560,
+    "hidden": 192
+  },
+  "targets": {
+    "O1": "pdms_first",
+    "O2": "balanced",
+    "I1": "balanced",
+    "I2_default": "balanced",
+    "identical_schedule": [
+      "M1",
+      "I2"
+    ],
+    "edge_block": 24,
+    "utility_weights": [
+      0.5,
+      0.5
+    ],
+    "F_min": 0.999999,
+    "alt_max_gap": 0.05,
+    "alt_cap": 16,
+    "duplicate_ADE_m": 0.5,
+    "duplicate_FDE_m": 1,
+    "main_probability": 0.75,
+    "alt_temperature": 0.02,
+    "aux_slots": 4,
+    "aux_clip": 0.1,
+    "schedule_seed": 31001
+  },
+  "students": {
+    "common_init": "O2-200",
+    "teachers": {
+      "S0": null,
+      "SM": "M1-200",
+      "SI": "I2-200"
+    },
+    "labels": "balanced",
+    "teacher_request": "observation_argmax_if_I2",
+    "kd": "same_xt_t_noise_MSE",
+    "kd_weight": 0.5,
+    "epochs": 20,
+    "steps": 13300,
+    "warmup_epochs": 1,
+    "lr": 0.00001,
+    "min_lr": 0.000001,
+    "seed": 19
+  },
+  "eval": {
+    "val_key": 310101,
+    "extra_keys": [
+      310101,
+      310102
+    ],
+    "extra_rows": 992,
+    "steps": [
+      80,
+      60,
+      40,
+      20,
+      0
+    ],
+    "decode_calls_per_key": 1,
+    "single_batch": 1,
+    "request_arms": [
+      "C",
+      "D0",
+      "I1",
+      "I2"
+    ],
+    "cross_grid": {
+      "arms": [
+        "I1",
+        "I2"
+      ],
+      "requests": 8,
+      "keys": [
+        310111,
+        310112,
+        310113,
+        310114
+      ],
+      "panel": "dev256",
+      "calibration_keys": [
+        310111,
+        310112
+      ],
+      "measurement_keys": [
+        310113,
+        310114
+      ]
+    },
+    "primary_pair_contrast": [
+      "I2",
+      "M1"
+    ],
+    "primary_event": "N/first_Bplus_nearest_C_within_2s/both_success",
+    "log_unit": true
+  },
+  "pairs": {
+    "N": {
+      "gaps_s": [
+        0.5,
+        1,
+        1.5,
+        2
+      ],
+      "speed_mps": [
+        3,
+        15
+      ],
+      "lane_heading_deg": 15,
+      "front_range_m": [
+        3,
+        55
+      ],
+      "min_box_px": [
+        12,
+        12
+      ],
+      "occlusion_max_exclusive": 0.5,
+      "headway_s": 2,
+      "alternative_min_reduction_m": 3,
+      "alternative_ratio": 0.15,
+      "reference_retention": 0.8,
+      "stable_steps_10Hz": 4,
+      "stop_distance_m": 1,
+      "stop_speed_mps": 0.5,
+      "primary_window_s": 2,
+      "stable_gap_s": 0.5
+    },
+    "N0": "independent straight-line diagnostic",
+    "R": {
+      "seed": 310121,
+      "max_pairs": 256,
+      "max_per_log": 8,
+      "straight_deg": 20,
+      "turn_deg": [
+        35,
+        135
+      ],
+      "command_order": [
+        "left",
+        "straight",
+        "right"
+      ]
+    },
+    "P": {
+      "seed": 310131,
+      "tasks": [
+        "lead",
+        "passage",
+        "signal"
+      ],
+      "max_each": 128,
+      "max_per_log_each": 4
+    }
+  },
+  "paired_counts": [
+    [
+      "O1",
+      "A"
+    ],
+    [
+      "O2",
+      "A"
+    ],
+    [
+      "O2",
+      "O1"
+    ],
+    [
+      "I1",
+      "O2"
+    ],
+    [
+      "M1",
+      "O2"
+    ],
+    [
+      "I2",
+      "I1"
+    ],
+    [
+      "I2",
+      "M1"
+    ],
+    [
+      "I2",
+      "O2"
+    ],
+    [
+      "I2",
+      "D0"
+    ],
+    [
+      "S0",
+      "O2"
+    ],
+    [
+      "SM",
+      "S0"
+    ],
+    [
+      "SI",
+      "S0"
+    ],
+    [
+      "SI",
+      "SM"
+    ],
+    [
+      "SI",
+      "I2"
+    ],
+    [
+      "SI",
+      "O2"
+    ]
+  ]
+}
