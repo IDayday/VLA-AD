@@ -8,10 +8,28 @@ from retention34 import anchors, GROUPS
 
 
 def candidates():
+    stored=eng.root()/"private/reference/candidates.npz"
+    if stored.exists():
+        with np.load(stored,allow_pickle=False) as data:
+            return data["rows"]
     from feed32 import design
     idx = eng.d0rows()
     s = design("support")[idx].astype(bool)
     return idx[(s.sum(1)>=2)&s[:,1:4].any(1)]
+
+
+def prepare(n):
+    """Formal CPU input preparation for the shared D0 reference shards."""
+    from feed32 import design
+    rows=candidates()
+    stored=eng.root()/"private/reference/candidates.npz"
+    if not stored.exists():
+        eng.save_array(stored,rows=rows)
+    eng.put(eng.root()/"public/reference/inputs.json",
+            dict(status="prepared",shards=n,candidate_rows=len(rows),
+                 train_rows=int((design("split")==0).sum()),
+                 rows_per_shard=[len(rows[i::n]) for i in range(n)],
+                 logical_reference_feedback=32*len(rows),completed_reference_feedback=0))
 
 
 def chunks(index,n):
@@ -86,9 +104,11 @@ if __name__=="__main__":
     p.add_argument("--workers",type=int,default=4)
     p.add_argument("--batch",type=int,default=8)
     p.add_argument("--merge",action="store_true")
+    p.add_argument("--prepare",action="store_true")
     a=p.parse_args()
     if not 0<=a.shard<a.shards or min(a.batch,a.workers)<1:
         p.error("invalid shard or worker layout")
-    if a.merge:merge(a.shards)
+    if a.prepare:prepare(a.shards)
+    elif a.merge:merge(a.shards)
     else:run(a)
 

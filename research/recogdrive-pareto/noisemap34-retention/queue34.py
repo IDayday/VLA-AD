@@ -62,7 +62,7 @@ def jobs(a):
         if kind=="prepare" and not os.environ.get("CF34_PAIRS"):
             return ()
         keys=["P1"]
-        if kind not in ("join","merge"):
+        if kind not in ("inputs","join","merge"):
             keys.extend(["BANK_ROOT","METRIC_ROOT","NUPLAN_MAPS_ROOT"])
             if os.environ.get("FEATURE_FORMAT")=="token":
                 keys.extend(["NAV8","TRAIN_FEATURES"])
@@ -83,9 +83,10 @@ def jobs(a):
     inputs=["--pairs",pairs] if pairs else []
     cf_ready=top/"public/counterfactual/witness.json"
     add("cf-input" if pairs and Path(pairs).is_file() else "cf-missing","prepare",inputs,lane="cpu")
+    add("reference-input","inputs",["--shards",a.shards],lane="cpu")
     for i in range(a.shards):
         add(f"reference-{a.shards}-{i}","reference",
-            ["--shard",i,"--shards",a.shards,"--workers",a.workers])
+            ["--shard",i,"--shards",a.shards,"--workers",a.workers],state/"reference-input.done")
     add(f"merge-{a.shards}","merge",["--shards",a.shards],
         *[state/f"reference-{a.shards}-{i}.done" for i in range(a.shards)],lane="cpu")
     arms=["G1","G2"] if seed==901931 else ["G0","G1","G2"]
@@ -141,7 +142,7 @@ def jobs(a):
     for arm in ["E","F"]+arms:
         model(arm,20,"extra")
     # Start high-priority probes immediately alongside reference shards.
-    early=["cf-input","cf-missing","probe-dev-s901931-D0-e00",
+    early=["cf-input","cf-missing","reference-input","probe-dev-s901931-D0-e00",
            "reference-"+str(a.shards)+"-0","probe-dev-s901931-E-e15",
            "probe-dev-s901931-F-e15","grad-s901931-D0-e00"]
     return sorted(j,key=lambda item:early.index(item.name) if item.name in early else len(early))
@@ -154,6 +155,8 @@ def dispatch(a):
     state.mkdir(parents=True,exist_ok=True)
     active={}
     failed={}
+    attempts={}
+    retry_at={}
     # One lock per logical job on a shared filesystem. Handles are inherited
     # by the child so a lost coordinator cannot immediately duplicate jobs.
     def mark(name):
@@ -186,12 +189,18 @@ def dispatch(a):
                 pass
             else:
                 failed[name]=rc
+                attempts[name]=attempts.get(name,0)+1
+                retry_at[name]=time.monotonic()+min(300,60*attempts[name])
             lock.close()
             del active[name]
         todo=[j for j in jobspec if not mark(j.name).exists()]
         for job in todo:
             n=job.name
-            if n in active or n in failed or not all(path.exists() for path in job.needs):
+            if n in failed:
+                if time.monotonic()<retry_at[n]:
+                    continue
+                del failed[n]
+            if n in active or not all(path.exists() for path in job.needs):
                 continue
             kind,args=job.kind,job.cmd
             if kind=="probe" and mark(n).with_suffix(".decode").exists():
@@ -227,10 +236,10 @@ def dispatch(a):
         status=dict(seed=a.seed,worker=a.worker,shards=a.shards,
                     waiting_inputs=sorted(waiting),
                     completed=[j.name for j in jobspec if mark(j.name).exists()],
-                    running_here=sorted(active),failed_here=failed,
+                    running_here=sorted(active),failed_here=failed,retry_attempts=attempts,
                     pending=[j.name for j in todo if j.name not in active and j.name not in failed])
         put(root()/f"public/status/{a.worker}.json",status)
-        if not active and (not todo or not a.follow or (failed and all(j.name in failed for j in todo))):
+        if not active and (not todo or not a.follow):
             return int(bool(failed))
         time.sleep(20 if a.follow else 3)
 

@@ -42,7 +42,7 @@ export TRITON_CACHE_DIR="$NAVSIM_EXP_ROOT/triton" TORCHINDUCTOR_CACHE_DIR="$NAVS
 unset PYTHONOPTIMIZE R32_PROFILE
 export R32_TASK=eval
 case "$action" in
-  export|join|prepare|merge) export CUDA_VISIBLE_DEVICES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" ;;
+  export|join|prepare|merge|inputs) export CUDA_VISIBLE_DEVICES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" ;;
 esac
 case "$action" in
   train|reference|grad)
@@ -56,6 +56,7 @@ case "$action" in
   queue) exec python -Bu queue34.py "$@" ;;
   export) exec python -Bu export34.py "$@" ;;
   reference) exec python -Bu reference34.py "$@" ;;
+  inputs) exec python -Bu reference34.py --prepare "$@" ;;
   merge) exec python -Bu reference34.py --merge "$@" ;;
   grad) exec python -Bu grad34.py "$@" ;;
   probe|join) exec python -Bu probe34.py "$@" ;;
