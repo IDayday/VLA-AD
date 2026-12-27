@@ -14,12 +14,12 @@
         "sweeps": 1
       },
       "progress": {
-        "step": 4199,
+        "step": 4554,
         "epoch": 4,
         "arm": "B",
         "seed": 901931,
-        "training_scores": 4299776,
-        "optimizer_steps": 4199
+        "training_scores": 4663296,
+        "optimizer_steps": 4554
       },
       "runtime": {
         "profile": {
@@ -74,6 +74,33 @@
           "microbatch": 16,
           "accumulation": 1
         },
+        "runtime-throughput-v4": {
+          "profile": {
+            "version": "r32-throughput-v4",
+            "global_scenes_per_update": 64,
+            "world_size_per_arm": 4,
+            "microbatch": 16,
+            "scoring_workers_per_rank": 16,
+            "io_threads_per_rank": 4,
+            "feature_read_threads": 4,
+            "evaluation_processes_per_device": 2,
+            "reuse_gpu_inputs": true,
+            "packed_gradients": true,
+            "graph_replay": false,
+            "exact_array_conversion": true,
+            "prune_disjoint_polygon_envelopes": true,
+            "learning_rate": "unchanged: original cosine 1e-4 to 1e-5",
+            "training_budget": "unchanged: 26600 sampled batches per arm",
+            "fast_dit_forward": true,
+            "prefetch_next_batch": true
+          },
+          "start_step": 4097,
+          "world": 4,
+          "scoring_workers": 16,
+          "io_threads": 4,
+          "microbatch": 16,
+          "accumulation": 1
+        },
         "runtime-throughput-v2": {
           "profile": {
             "version": "r32-throughput-v2",
@@ -111,12 +138,12 @@
         "sweeps": 1
       },
       "progress": {
-        "step": 4203,
+        "step": 4552,
         "epoch": 4,
         "arm": "F",
         "seed": 901931,
-        "training_scores": 4303872,
-        "optimizer_steps": 4203
+        "training_scores": 4661248,
+        "optimizer_steps": 4552
       },
       "runtime": {
         "profile": {
@@ -235,12 +262,12 @@
         "sweeps": 1
       },
       "progress": {
-        "step": 4212,
+        "step": 4557,
         "epoch": 4,
         "arm": "D",
         "seed": 901931,
-        "training_scores": 4313088,
-        "optimizer_steps": 4212
+        "training_scores": 4666368,
+        "optimizer_steps": 4557
       },
       "runtime": {
         "profile": {

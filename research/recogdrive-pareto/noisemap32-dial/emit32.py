@@ -28,6 +28,7 @@ def compressed(source, target):
 def export(root, dest):
     dest.mkdir(parents=True,exist_ok=True)
     state = read_progress(root/"queue.json")
+    prior = read_progress(dest/"status.json").get("jobs",{})
     progress = {}
     for arm in state.get("arms",[]):
         folder = root/"training"/arm
@@ -42,6 +43,8 @@ def export(root, dest):
             last = min(end,start+per)
             path = dest/"training"/arm/(e+".jsonl.gz")
             path.parent.mkdir(parents=True,exist_ok=True)
+            if last==start+per and prior.get(arm,{}).get("progress",{}).get("step",0)>=last and path.exists():
+                continue
             tmp = path.with_suffix(".writing")
             with tmp.open("wb") as sink, gzip.GzipFile(fileobj=sink,mode="wb",mtime=0) as out:
                 for t in range(start+1,last+1):
@@ -52,12 +55,15 @@ def export(root, dest):
         if rc:
             continue
         if task == "cache":
-            compressed(root/"cache"/"counts.json",dest/"cache.json.gz")
+            target = dest/"cache.json.gz"
+            if not target.exists():
+                compressed(root/"cache"/"counts.json",target)
         elif "/" in task:
             panel,arm,num = task.split("/")
             tag = "epoch"+num
-            compressed(root/"evaluation"/panel/arm/tag/"counts.json",
-                       dest/"evaluation"/panel/arm/(tag+".json.gz"))
+            target = dest/"evaluation"/panel/arm/(tag+".json.gz")
+            if not target.exists():
+                compressed(root/"evaluation"/panel/arm/tag/"counts.json",target)
     save(dest/"status.json",dict(
         seed=state.get("seed"), jobs=progress, finished=state.get("finished",{}),
         running=list(state.get("running",{}))))

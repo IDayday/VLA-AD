@@ -31,10 +31,6 @@ def publish(args, stage):
         root = args.runtime/node/"seed901931"
         state = read_progress(root/"queue.json")
         states[node] = state
-        export(root,results/"data"/("node-"+node)/"seed901931")
-        telemetry = args.runtime/node/"device-telemetry.jsonl"
-        if telemetry.exists():
-            compressed(telemetry,results/"data"/("node-"+node)/"devices.jsonl.gz")
         for arm in state.get("arms",[]):
             now = live_progress(root/"training"/arm)
             step = now.get("step",0)
@@ -57,6 +53,17 @@ def publish(args, stage):
     new = seen-set(prior.get("milestones",[]))
     if not stage and not new:
         return False
+    for node in ("a","b"):
+        root = args.runtime/node/"seed901931"
+        dest = results/"data"/("node-"+node)
+        export(root,dest/"seed901931")
+        telemetry = args.runtime/node/"device-telemetry.jsonl"
+        if telemetry.exists():
+            compressed(telemetry,dest/"devices.jsonl.gz")
+        sample = args.runtime/node/"util-v4-90s.json"
+        if sample.exists():
+            save(dest/"util-v4-90s.json",read_progress(sample))
+            compressed(sample.with_suffix(".jsonl"),dest/"util-v4-90s.jsonl.gz")
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
     lines = ["# R32 execution record", "",f"Coordinator UTC: {stamp}", "",
              "Seed 901931. Six arms, each 20 epochs / 26,600 sampled batches / 27,238,400 training feedback calls. A uses two optimizer updates per sampled batch; B–F use one.", "",
