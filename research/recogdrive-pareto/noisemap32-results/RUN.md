@@ -1,6 +1,6 @@
 # R32 execution record
 
-Coordinator UTC: 2026-12-27T14:33:24.368642+00:00
+Coordinator UTC: 2026-12-27T14:35:19.961115+00:00
 
 Seed 901931. Six arms, each 20 epochs / 26,600 sampled batches / 27,238,400 training feedback calls. A uses two optimizer updates per sampled batch; B–F use one.
 
@@ -8,12 +8,12 @@ Two allocated nodes, each with 16 PPU devices, 176 usable CPU cores and 1,843,39
 
 | Arm | Node | State | Completed sampled batches | Training feedback calls | Optimizer steps |
 |---|---|---|---:|---:|---:|
-| A | b | running | 11585 | 11863040 | 23170 |
-| B | a | running | 17384 | 17801216 | 17384 |
-| C | b | running | 17413 | 17830912 | 17413 |
-| D | a | running | 17384 | 17801216 | 17384 |
-| E | b | running | 17348 | 17764352 | 17348 |
-| F | a | running | 17346 | 17762304 | 17346 |
+| A | b | running | 11660 | 11939840 | 23320 |
+| B | a | running | 17498 | 17917952 | 17498 |
+| C | b | running | 17528 | 17948672 | 17528 |
+| D | a | running | 17499 | 17918976 | 17499 |
+| E | b | running | 17463 | 17882112 | 17463 |
+| F | a | running | 17459 | 17878016 | 17459 |
 
 Training progress comes directly from completed batch records. Feedback totals count sampled trajectories once, including A's two sweeps. Evaluation logical/actual/reused calls and fixed sums are exported separately for each panel.
 
