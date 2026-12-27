@@ -31,8 +31,46 @@ def slots(a):
     return g,singles
 
 
+@dataclass(frozen=True)
+class Missing:
+    """An unbound input is a scheduling dependency, never a filesystem path."""
+    key: str
+
+    def __truediv__(self, part):
+        return self
+
+    def exists(self):
+        return False
+
+
 def jobs(a):
-    from panels import root as origin
+    from panels import root as old_root
+
+    def origin(node):
+        key="OUT32_"+node.upper()
+        if not (os.environ.get(key) or os.environ.get("RUNTIME32")):
+            return Missing(key)
+        return old_root(node)
+
+    def weight(arm,e,seed):
+        if arm in ("G1","G2"):
+            return ckpt(arm,e,seed)
+        side=origin("b" if arm in ("E","G0") else "a")
+        return side if isinstance(side,Missing) else ckpt(arm,e,seed)
+
+    def required(kind):
+        if kind=="prepare" and not os.environ.get("CF34_PAIRS"):
+            return ()
+        keys=["P1"]
+        if kind not in ("join","merge"):
+            keys.extend(["BANK_ROOT","METRIC_ROOT","NUPLAN_MAPS_ROOT"])
+            if os.environ.get("FEATURE_FORMAT")=="token":
+                keys.extend(["NAV8","TRAIN_FEATURES"])
+            else:
+                keys.append("FEATURE_LOCAL")
+        if kind in ("train","reference","grad"):
+            keys.append("D0_CKPT")
+        return tuple(Missing(k) for k in keys if not os.environ.get(k))
     seed=a.seed
     top=root()
     base=top/f"private/seed{seed}"
@@ -40,7 +78,7 @@ def jobs(a):
     state=top/"private/tasks"
     j=[]
     def add(name,kind,cmd,*needs,lane="device"):
-        j.append(Job(name,kind,[str(x) for x in cmd],tuple(needs),lane))
+        j.append(Job(name,kind,[str(x) for x in cmd],tuple(needs)+required(kind),lane))
     pairs=os.environ.get("CF34_PAIRS","")
     inputs=["--pairs",pairs] if pairs else []
     cf_ready=top/"public/counterfactual/witness.json"
@@ -58,11 +96,13 @@ def jobs(a):
         return origin("a")/"evaluation"/panel/"D0"/"epoch00"
     def model(arm,e,panel="dev",grad=False,cf=False):
         s=901931 if not arm.startswith("G") else seed
-        w=ckpt(arm,e,s)
+        w=weight(arm,e,s)
         common=["--seed",s,"--epoch",e]
         tag=f"s{s}-{arm}-e{e:02}"
         if grad:
-            add("grad-"+tag,"grad",["--arm",arm,*common,"--workers",a.workers],w)
+            # D0 gradients use D0-200 directly, not the inference snapshot.
+            add("grad-"+tag,"grad",["--arm",arm,*common,"--workers",a.workers],
+                *([] if arm=="D0" else [w]))
         if cf and pairs and Path(pairs).is_file():
             add("cf-"+tag,"cf",[*inputs,"--model",arm,*common,"--checkpoint",w],
                 w,state/"cf-input.done",cf_ready)
@@ -81,7 +121,7 @@ def jobs(a):
             model(arm,e,grad=True,cf=True)
     for arm in ("E","F"):
         for e in (5,10):
-            w=ckpt(arm,e)
+            w=weight(arm,e,seed)
             add(f"grad-s901931-{arm}-e{e:02}","grad",
                 ["--arm",arm,"--epoch",e,"--workers",a.workers],w)
     for e in range(1,21):
@@ -179,7 +219,13 @@ def dispatch(a):
                 proc=subprocess.Popen(["bash","run.sh",kind]+args,stdout=log,stderr=subprocess.STDOUT,
                                       pass_fds=(lock.fileno(),),env=env)
             active[n]=(proc,lock,slot)
+        waiting={}
+        for job in todo:
+            for need in job.needs:
+                if isinstance(need,Missing):
+                    waiting.setdefault(need.key,[]).append(job.name)
         status=dict(seed=a.seed,worker=a.worker,shards=a.shards,
+                    waiting_inputs=sorted(waiting),
                     completed=[j.name for j in jobspec if mark(j.name).exists()],
                     running_here=sorted(active),failed_here=failed,
                     pending=[j.name for j in todo if j.name not in active and j.name not in failed])
@@ -201,6 +247,8 @@ def main():
     p.add_argument("--shards",type=int,default=8)
     p.add_argument("--follow",action="store_true")
     a=p.parse_args()
+    if a.seed!=901931 or a.shards!=8:
+        p.error("R34 uses seed 901931 and eight reference shards")
     if min(a.workers,a.cpu,a.shards)<1 or not re.fullmatch("[a-zA-Z0-9_-]+",a.worker):
         p.error("invalid worker or allocation")
     return dispatch(a)
@@ -208,4 +256,3 @@ def main():
 
 if __name__=="__main__":
     raise SystemExit(main())
-

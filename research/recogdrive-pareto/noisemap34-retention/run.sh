@@ -4,10 +4,13 @@ umask 077
 cd "$(dirname "${BASH_SOURCE[0]}")"
 export G="$(cd ../../.. && pwd)" P="$(cd .. && pwd)"
 export J="$P/noisemap27-intent-policy"
-: "${OUT34:?set an isolated absolute private output root}" "${P1:?existing D0 design path}"
-if [[ -z "${RUNTIME32:-}" ]]; then
-  : "${OUT32_A:?R32 node a output}" "${OUT32_B:?R32 node b output}"
-fi
+: "${OUT34:?set an isolated absolute private output root}"
+# CPU registration, source availability and export do not require a model mount.
+# The dispatcher binds each arm independently, as soon as its inputs are supplied.
+case "$1" in
+  queue|export|prepare|cf) ;;
+  *) : "${P1:?existing D0 design path}" ;;
+esac
 export OUT34 P1 RUNTIME32 OUT32_A OUT32_B
 # Job-local runtime. Never set the old OUTPUT variables as destinations.
 if [[ "$OUT34" != /* || "$OUT34" = / ]]; then
@@ -31,7 +34,9 @@ source "$P/noisemap27-intent-results/code/live-env.sh"
 export PYTHONPATH="$PWD:$P/noisemap33-replay:$P/noisemap32-dial:$P/noisemap28-research:$PYTHONPATH"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_COMPILE_DISABLE=1 TORCHDYNAMO_DISABLE=1
 export NAVSIM_DEVKIT_ROOT="$G" NUPLAN_MAP_VERSION=nuplan-maps-v1.0
-export D0_CKPT="${D0_CKPT:-$P1/sota/D0-19/epoch200-step133000-full.ckpt}"
+if [[ -n "${P1:-}" ]]; then
+  export D0_CKPT="${D0_CKPT:-$P1/sota/D0-19/epoch200-step133000-full.ckpt}"
+fi
 export NAVSIM_EXP_ROOT="$OUT34/private/runtime/$HOSTNAME/$$"
 export TRITON_CACHE_DIR="$NAVSIM_EXP_ROOT/triton" TORCHINDUCTOR_CACHE_DIR="$NAVSIM_EXP_ROOT/inductor"
 unset PYTHONOPTIMIZE R32_PROFILE
@@ -60,4 +65,3 @@ case "$action" in
   train) exec torchrun --standalone --nnodes=1 --nproc_per_node="${GPUS:-1}" train34.py "$@" ;;
   *) echo 'usage: bash run.sh queue|reference|merge|grad|probe|join|prepare|cf|train|eval|export ...' >&2; exit 2 ;;
 esac
-
