@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-27T08:31:26.155051+00:00",
-  "stage": "persistent-supervision-and-actual-runtime-settings",
+  "time": "2026-12-27T08:34:26.904880+00:00",
+  "stage": "read-only-feature-prefetch-and-six-arm-200-step-progress",
   "nodes": {
     "a": {
       "arms": [
@@ -18,7 +18,21 @@
       "finished": {
         "cache": 0
       },
-      "failures": {}
+      "failures": {},
+      "prefetch": {
+        "files_read": 4299,
+        "bytes_read": 36987542800,
+        "errors": {},
+        "pending": 53,
+        "learner_steps": [
+          422,
+          422,
+          422
+        ],
+        "ahead": 16,
+        "workers": 8,
+        "time": 1798360465.5615454
+      }
     },
     "b": {
       "arms": [
@@ -34,7 +48,21 @@
         "extra/D0/00"
       ],
       "finished": {},
-      "failures": {}
+      "failures": {},
+      "prefetch": {
+        "files_read": 7643,
+        "bytes_read": 65758499176,
+        "errors": {},
+        "pending": 165,
+        "learner_steps": [
+          285,
+          424,
+          425
+        ],
+        "ahead": 16,
+        "workers": 8,
+        "time": 1798360465.8278663
+      }
     }
   }
 }

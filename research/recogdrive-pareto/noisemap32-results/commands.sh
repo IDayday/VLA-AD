@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
-# Private environment files provide paths to existing inputs and unique outputs.
-# Run once on each allocated node using detached process/session execution.
+# Equivalent executed commands; private files supply existing input/output paths.
+# Each node entry is launched as a detached subprocess with redirected private logs.
 bash ../noisemap32-dial/node32.sh "$PRIVATE_ENV32"
-# Publish already-written counters from each private output root.
+# Node a: --arms BFD; node b: --arms AEC.
+# Both entries execute this fixed queue layout:
+bash ../noisemap32-dial/run.sh all --out "$OUT32" --seed 901931 --arms "$ARMS32" \
+  --train-slots '0,1,2,3;4,5,6,7;8,9,10,11' --eval-devices '12,13,14,15' \
+  --workers 4 --eval-workers 4 "${CACHE_ARGS32[@]}"
+# Separate detached processes; the supervisor waits for the current node lock.
+python -Bu ../noisemap32-dial/supervise32.py --env "$PRIVATE_ENV32" --out "$OUT32"
+python -Bu ../noisemap32-dial/prefetch32.py --out "$OUT32" --arms "$ARMS32" --workers 8 --ahead 16
+# Coordinator publication daemon, using the existing authenticated Git transport.
+python -Bu ../noisemap32-dial/publish32.py --runtime "$RUNTIME32" --remote "$GIT_REMOTE32"
+# Emit only already-written fixed counters from either node root.
 bash ../noisemap32-dial/run.sh emit --out "$OUT32" --seed 901931 --dest "$RESULTS32/data/$NODE32"
