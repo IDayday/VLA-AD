@@ -1,0 +1,61 @@
+"""Export only fixed numerical records. No analysis or per-scene records."""
+import argparse
+import gzip
+from pathlib import Path
+import shutil
+from queue32 import read_progress, save
+
+
+def compressed(source, target):
+    target.parent.mkdir(parents=True,exist_ok=True)
+    tmp = target.with_suffix(".writing")
+    with source.open("rb") as f, tmp.open("wb") as sink, gzip.GzipFile(fileobj=sink,mode="wb",mtime=0) as out:
+        shutil.copyfileobj(f,out)
+    tmp.replace(target)
+
+
+def export(root, dest):
+    dest.mkdir(parents=True,exist_ok=True)
+    state = read_progress(root/"queue.json")
+    progress = {}
+    for arm in state.get("arms",[]):
+        folder = root/"training"/arm
+        cfg = read_progress(folder/"config.json")
+        now = read_progress(folder/"progress.json")
+        progress[arm] = {"settings":cfg,"progress":now}
+        end = now.get("step",0)
+        per = cfg.get("per_epoch",1330)
+        for start in range(0,end,per):
+            e = f"epoch{start//per+1:02}"
+            last = min(end,start+per)
+            path = dest/"training"/arm/(e+".jsonl.gz")
+            path.parent.mkdir(parents=True,exist_ok=True)
+            tmp = path.with_suffix(".writing")
+            with tmp.open("wb") as sink, gzip.GzipFile(fileobj=sink,mode="wb",mtime=0) as out:
+                for t in range(start+1,last+1):
+                    with (folder/"records"/e/f"step{t:06}.json").open("rb") as record:
+                        shutil.copyfileobj(record,out)
+            tmp.replace(path)
+    for task,rc in state.get("finished",{}).items():
+        if rc:
+            continue
+        if task == "cache":
+            compressed(root/"cache"/"counts.json",dest/"cache.json.gz")
+        elif "/" in task:
+            panel,arm,num = task.split("/")
+            tag = "epoch"+num
+            compressed(root/"evaluation"/panel/arm/tag/"counts.json",
+                       dest/"evaluation"/panel/arm/(tag+".json.gz"))
+    save(dest/"status.json",dict(
+        seed=state.get("seed"), jobs=progress, finished=state.get("finished",{}),
+        running=list(state.get("running",{}))))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--dest",type=Path,required=True)
+    p.add_argument("--seed",type=int,default=901931)
+    a = p.parse_args()
+    export(a.out/f"seed{a.seed}",a.dest/f"seed{a.seed}")
+
