@@ -1,0 +1,236 @@
+{
+  "edition": "noisemap30",
+  "branch": "research/recogdrive-experiments",
+  "results": "research/recogdrive-pareto/noisemap30-native-results",
+  "server_scope": [
+    "implement",
+    "run",
+    "emit_predefined_counters",
+    "commit_and_push"
+  ],
+  "run_order": {
+    "parallel_1": [
+      "X",
+      "H",
+      "T",
+      "E"
+    ],
+    "after_H": [
+      "Q",
+      "L"
+    ],
+    "X_is_not_a_gate": true,
+    "select_by_result": false
+  },
+  "base": {
+    "epoch": 200,
+    "seed": 19,
+    "actors": [
+      "A",
+      "B",
+      "C",
+      "D0",
+      "neg"
+    ],
+    "route": [
+      1560,
+      192,
+      8
+    ],
+    "keys_sft": [
+      91,
+      137
+    ]
+  },
+  "input": {
+    "old_rows": 8192,
+    "holdout_log_rng": 416020,
+    "holdout_fraction": 0.2,
+    "extra_count": 26222,
+    "fit_count": 32768,
+    "inner_count": 1646,
+    "fit_keys": [
+      631107,
+      631117,
+      631127
+    ],
+    "labels": "tracked",
+    "prediction_features": "native_1560_only",
+    "training_only": [
+      "support",
+      "gt_label",
+      "three_key_outcomes"
+    ]
+  },
+  "heads": {
+    "names": [
+      "U",
+      "G",
+      "Sset",
+      "R",
+      "P",
+      "RB"
+    ],
+    "seeds": [
+      19,
+      37,
+      71
+    ],
+    "weight_init": "torch_default_same_start_within_seed",
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "batch": 256,
+    "steps": 2048,
+    "epoch_shuffle_seed_offset": 30000,
+    "grad_norm_clip": 1,
+    "schedule": "constant",
+    "emit_at": [
+      0,
+      512,
+      1024,
+      1536,
+      2048
+    ],
+    "use_step": 2048,
+    "permutation_seed": 30301,
+    "aux_weight": 0.5,
+    "repeat_w_min": 2,
+    "paired_score_mean_delta": 0.05,
+    "paired_score_win_delta": 0.03,
+    "paired_win_min": 2,
+    "paired_F_nonloss": "each_key",
+    "fallback_min_W90": 2,
+    "screen_W90_min": 16,
+    "screen_keys": 32,
+    "F_min": 0.999999,
+    "W90_min_S": 0.9
+  },
+  "evaluation": {
+    "archive": {
+      "frames": 256,
+      "key_split": [
+        32,
+        16
+      ]
+    },
+    "dev": {
+      "frames": 256,
+      "logs": 13
+    },
+    "extra": {
+      "frames": 992,
+      "logs": 31
+    },
+    "grid_keys": [
+      270101,
+      270102,
+      270103,
+      270104,
+      270105,
+      270106
+    ],
+    "live_keys": [
+      300101,
+      300102
+    ],
+    "live_panel": "extra",
+    "live_decodes_per_request": 1,
+    "live_heads": [
+      "U",
+      "G",
+      "Sset",
+      "R",
+      "P",
+      "RB"
+    ],
+    "live_references": [
+      "D0>D0",
+      "C>D0",
+      "D0>C",
+      "C>C",
+      "A",
+      "B",
+      "IL"
+    ],
+    "live_prune_identical_calls": true,
+    "protected_threshold": 0.9,
+    "low_threshold": 0.6,
+    "units": "0_to_1",
+    "primary": [
+      "R",
+      "G"
+    ],
+    "secondary": [
+      "R",
+      "P"
+    ],
+    "fallback": [
+      "RB",
+      "R"
+    ]
+  },
+  "temporal": {
+    "chunk": 24,
+    "shuffle_count": 5,
+    "shuffle_seed": 30031,
+    "labels": [
+      "execution",
+      "main"
+    ]
+  },
+  "budget": {
+    "actors": [
+      "D0",
+      "neg"
+    ],
+    "order": "D0_pi_descending",
+    "fields": [
+      "S",
+      "F*S"
+    ],
+    "budget": 16,
+    "widths": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "read_keys": [
+      272000,
+      272001,
+      272002,
+      272003,
+      272004,
+      272005,
+      272006,
+      272007
+    ],
+    "reference_only": [
+      272008,
+      272009,
+      272010,
+      272011
+    ],
+    "score_only": [
+      272012,
+      272013,
+      272014,
+      272015
+    ]
+  },
+  "prohibit": [
+    "file_validation",
+    "hash_or_digest_checks",
+    "rerun_old_pipelines",
+    "analysis_or_selection_by_server",
+    "refit_generator",
+    "launch_or_modify_RL",
+    "upload_private_data"
+  ]
+}
