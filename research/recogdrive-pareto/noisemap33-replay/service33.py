@@ -136,6 +136,8 @@ def main():
                         print(mode,'exit',rc,flush=True)
                 view=snapshot()
                 for mode,(name,_) in MODES.items():
+                    if mode=='device' and os.environ.get('R33_DEVICE_ENABLED','1')!='1':
+                        continue
                     if len(view[mode]['finished'])==len(JOBS[mode]):
                         continue
                     if busy(output()/'locks'/(mode+'-'+name+'.lock')):
