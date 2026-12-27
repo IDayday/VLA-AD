@@ -1,7 +1,9 @@
 {
-  "time": "2026-12-27T17:25:49.027349+00:00",
+  "time": "2026-12-27T17:27:21.745404+00:00",
   "stage": [
-    "C:26600"
+    "B:26600",
+    "D:26600",
+    "E:26600"
   ],
   "notes": {
     "events": [
@@ -29,9 +31,11 @@
         "D"
       ],
       "running": [
-        "B",
         "F",
-        "D"
+        "dev/B/20",
+        "dev/D/20",
+        "extra/B/20",
+        "extra/D/20"
       ],
       "finished": {
         "cache": 0,
@@ -93,7 +97,9 @@
         "dev/F/18": 0,
         "dev/B/19": 0,
         "dev/D/19": 0,
-        "dev/F/19": 0
+        "dev/F/19": 0,
+        "B": 0,
+        "D": 0
       },
       "failures": {
         "B": {
@@ -118,13 +124,13 @@
         "errors": {},
         "pending": 0,
         "learner_steps": [
-          26553,
-          26462,
-          26548
+          26600,
+          26542,
+          26600
         ],
         "ahead": 16,
         "workers": 8,
-        "time": 1798392348.745619
+        "time": 1798392440.2041862
       },
       "initial_handoff": {
         "state": "old_queue_released",
@@ -177,9 +183,10 @@
       ],
       "running": [
         "A",
-        "E",
         "dev/C/20",
-        "extra/C/20"
+        "extra/C/20",
+        "dev/E/20",
+        "extra/E/20"
       ],
       "finished": {
         "dev/D0/00": 0,
@@ -235,7 +242,8 @@
         "dev/C/19": 0,
         "dev/E/19": 0,
         "dev/A/13": 0,
-        "C": 0
+        "C": 0,
+        "E": 0
       },
       "failures": {
         "A": {
@@ -260,13 +268,13 @@
         "errors": {},
         "pending": 0,
         "learner_steps": [
-          17693,
-          26539,
+          17750,
+          26600,
           26600
         ],
         "ahead": 16,
         "workers": 8,
-        "time": 1798392346.9956405
+        "time": 1798392441.6308568
       },
       "initial_handoff": {
         "state": "old_queue_released",
