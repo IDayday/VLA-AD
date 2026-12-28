@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -eo pipefail
+umask 077
+cd "$(dirname "${BASH_SOURCE[0]}")"
+export G="$(cd ../../.. && pwd)" P="$(cd .. && pwd)"
+export J="$P/noisemap27-intent-policy"
+: "${OUT36:?new persistent private root}" "${P1:?existing R32 design root}"
+export OUT36 P1 RUNTIME32 OUT32_A OUT32_B PROFILE34
+if [[ "$OUT36" != /* || "$OUT36" == / ]]; then exit 2; fi
+for parent in "$G" "${RUNTIME32:-}" "${OUT32_A:-}" "${OUT32_B:-}" "${OUT33:-}" "${OUT34:-}" "${OUT35:-}" "$P1"; do
+  if [[ -n "$parent" && ( "$OUT36/" == "${parent%/}/"* || "$parent/" == "${OUT36%/}/"* ) ]]; then
+    echo 'Use isolated R36 storage' >&2
+    exit 2
+  fi
+done
+unset OUT33 PYTHONOPTIMIZE R32_PROFILE
+export PYTHONPATH="${PYTHONPATH:-}"
+source "$P/noisemap27-intent-results/code/live-env.sh"
+export PYTHONPATH="$PWD:$P/noisemap34-retention:$P/noisemap33-replay:$P/noisemap32-dial:$P/noisemap28-research:$PYTHONPATH"
+export R32_TASK=train HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_COMPILE_DISABLE=1 TORCHDYNAMO_DISABLE=1
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export NAVSIM_DEVKIT_ROOT="$G" NUPLAN_MAP_VERSION=nuplan-maps-v1.0
+export NAVSIM_EXP_ROOT="$OUT36/private/runtime/${HOSTNAME:-node}/$$"
+export D0_CKPT="${D0_CKPT:-$P1/sota/D0-19/epoch200-step133000-full.ckpt}"
+export TRITON_CACHE_DIR="$NAVSIM_EXP_ROOT/triton" TORCHINDUCTOR_CACHE_DIR="$NAVSIM_EXP_ROOT/inductor"
+mkdir -p "$OUT36/private" "$OUT36/public"
+case "$1" in
+  cpu) export CUDA_VISIBLE_DEVICES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" ;;
+  device) ;; # One device per process, use the scheduler's original mask.
+  *) echo 'bash run.sh cpu|device [--workers 2]' >&2; exit 2 ;;
+esac
+gc="$P/noisemap20-stage2/grpo/code"
+export PYTHONPATH="$gc/pilot:$gc:$P/noisemap20-stage2/p2-learning/code:$P/noisemap20-mf-online/code:$P/noisemap19-intent-v2:$PYTHONPATH"
+exec python -Bu queue36.py "$@"
