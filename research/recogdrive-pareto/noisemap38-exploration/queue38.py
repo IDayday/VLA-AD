@@ -106,7 +106,10 @@ def worker(a):
                     continue
                 print("RUN",name,flush=True)
                 start = time.monotonic()
-                rc = subprocess.run([sys.executable,"-Bu",*job.cmd],pass_fds=(lock.fileno(),)).returncode
+                owned = [lock.fileno()]
+                if os.environ.get("R38_SLOT_LOCK_FD"):
+                    owned.append(int(os.environ["R38_SLOT_LOCK_FD"]))
+                rc = subprocess.run([sys.executable,"-Bu",*job.cmd],pass_fds=tuple(owned)).returncode
                 if rc==75:
                     return 75
                 if rc:

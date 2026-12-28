@@ -8,9 +8,9 @@ branch=research/recogdrive-experiments
 [[ "$OUT38" == /* && "$PUBLISH38" == /* && "$PUBLISH38" != "$OUT38" ]]
 [[ "$(git -C "$PUBLISH38" branch --show-current)" == "$branch" ]]
 mkdir -p "$OUT38/private"
-exec 9>"$OUT38/private/publish.lock"
-flock -n 9
-publish() {
+publish() (
+  exec 9>"$OUT38/private/publish.lock"
+  flock 9
   python -B - <<'PY'
 from queue38 import root,allowed
 from pathlib import Path
@@ -41,8 +41,10 @@ PY
     sleep 10
   done
   return 1
-}
+)
 if [[ "${1:-}" != "--watch" ]]; then publish; exit; fi
+exec 8>"$OUT38/private/publisher.lock"
+flock -n 8
 last=0
 while true; do
   read -r n total < <(python -B -c 'from queue38 import jobs,done; a=list(jobs()); print(sum(done(j.name) for j in a),len(a))')
