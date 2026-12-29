@@ -23,6 +23,7 @@ from eval39 import move, validate_native
 from gaussian39 import ControlCovariance
 from intent39 import MultiIntentEdge
 from joint39 import set_four_second_horizon
+from learning39 import gradient_norms, parameter_counts
 from online39 import Calls, PersistentCompute, init_simulator, mean_gradients, restore, save, simulate
 from review39 import atomic
 from rl_loss39 import collect, reference, replay
@@ -130,11 +131,7 @@ def main():
                                   bounds=BOUNDS, bank=args.bank, metrics=args.metrics, stage="rl")
     if rank == 0:
         atomic(args.out / "public/rl/configuration.json", settings)
-        atomic(args.out / "public/rl/trainable-parameters.json", dict(
-            trainable_parameters=sum(parameter.numel() for parameter in parameters),
-            visual_parameters=sum(p.numel() for n, p in model.named_parameters() if n.startswith("vlm.model.visual") and p.requires_grad),
-            language_body_parameters=sum(p.numel() for n, p in model.named_parameters() if n.startswith("vlm.model.language_model") and p.requires_grad),
-            learned_scorer=False))
+        atomic(args.out / "public/rl/trainable-parameters.json", parameter_counts(model))
     def prepare(position):
         sample = dataset[int(position)]
         return int(sample["clip_id"]), collator([sample])
@@ -203,6 +200,11 @@ def main():
                     norm = torch.nn.utils.clip_grad_norm_(parameters, settings["gradient_clip_norm"])
                     if not torch.isfinite(norm):
                         raise RuntimeError("Non-finite real-training gradient; optimizer step was not applied")
+                    if rank == 0 and (logical in (0, 199) or (logical + 1) % per_epoch == 0):
+                        atomic(args.out / "public/rl/gradients" / f"step-{state['optimizer_steps'] + 1:07d}.json",
+                               dict(batch_step=logical + 1, optimizer_step=state["optimizer_steps"] + 1,
+                                    observed_after_gradient_clipping=True, component_norms=gradient_norms(model),
+                                    extra_forward_calls=0, extra_backward_calls=0))
                     optimizer.step()
                     scheduler.step()
                     state["optimizer_steps"] += 1

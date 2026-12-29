@@ -18,6 +18,7 @@ from eval39 import validate_native
 from capability39 import evaluate_capabilities
 from intent39 import MultiIntentEdge
 from joint39 import set_four_second_horizon
+from learning39 import gradient_norms, parameter_counts
 from review39 import atomic
 
 BOUNDS = {0: (81920, 98304), 1: (163840, 196608), 2: (81920, 98304),
@@ -33,6 +34,17 @@ class Progress(TrainerCallback):
 
     def request_stop(self, *_):
         self.stop = True
+
+    def on_train_begin(self, args, state, control, model=None, **kwargs):
+        if state.is_world_process_zero:
+            atomic(self.out / "public/sft/trainable-parameters.json", parameter_counts(model))
+
+    def on_pre_optimizer_step(self, args, state, control, model=None, **kwargs):
+        step = state.global_step + 1
+        if state.is_world_process_zero and (step in (1, 200) or step % 1000 == 0):
+            atomic(self.out / "public/sft/gradients" / f"step-{step:07d}.json",
+                   dict(step=step, observed_after_gradient_clipping=True, component_norms=gradient_norms(model),
+                        extra_forward_calls=0, extra_backward_calls=0))
 
     def on_step_end(self, args, state, control, **kwargs):
         if self.stop:

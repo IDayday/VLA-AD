@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import datetime
+import errno
 import fcntl
 import json
 import os
@@ -10,6 +11,7 @@ import subprocess
 import time
 
 from review39 import atomic
+from status39 import read_json
 
 BRANCH = "research/recogdrive-experiments"
 RESULTS = Path("research/recogdrive-pareto/noisemap39-results")
@@ -21,7 +23,7 @@ def summary(root, kind):
     files = list((root / "public" / (kind + "-parts")).glob("part-*.json"))
     counts = Counter()
     for path in files:
-        result = json.loads(path.read_text())
+        result = read_json(path)
         for field in COUNT_FIELDS:
             if field in result:
                 counts[field] += result[field]
@@ -49,16 +51,24 @@ def publish(out, repo, values):
     for stage in ("sft", "rl"):
         allowed.extend(out / "public" / stage / name for name in (
             "progress.json", "completion.json", "selection.json", "configuration.json", "trainable-parameters.json"))
-        for directory in ("checkpoints", "native-val", "capability"):
+        for directory in ("checkpoints", "native-val", "capability", "gradients"):
             pattern = "batch-*.json" if stage == "rl" and directory == "checkpoints" else "step-*.json"
             allowed.extend((out / "public" / stage / directory).glob(pattern))
     allowed.extend((out / "public/rl/compute").glob("rank-*.json"))
     allowed.extend((out / "public/final/native-test").glob("step-*.json"))
     for source in allowed:
-        if source.exists():
-            relative = RESULTS / source.relative_to(out / "public")
-            atomic(repo / relative, json.loads(source.read_text()))
-            paths.append(str(relative))
+        relative = RESULTS / source.relative_to(out / "public")
+        try:
+            value = read_json(source)
+        except FileNotFoundError:
+            continue
+        except OSError as error:
+            if error.errno != errno.ESTALE:
+                raise
+            print("R39_PUBLIC_STATUS_DEFERRED", source.relative_to(out / "public"), flush=True)
+            continue
+        atomic(repo / relative, value)
+        paths.append(str(relative))
     git(repo, "add", "--", *paths)
     changed = git(repo, "diff", "--cached", "--quiet", "--", *paths, allow_failure=True)
     if not changed.returncode:
