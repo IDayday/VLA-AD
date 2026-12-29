@@ -32,11 +32,23 @@ def online(kind,seed,arm,e,workers,micro):
     cmd = ("--arm",arm,"--seed",str(seed),"--epoch",str(e),"--workers",str(workers))
     if kind=="train":
         needs = (f"train-{key}-{e-1}",) if e>1 else ()
+        if seed==SECOND and e==1:
+            needs += first_seed_events()
         cmd = ("train38.py",*cmd,"--microbatch",str(micro))
     else:
         needs = (f"train-{key}-{e}",f"{kind}-s{FIRST}-A10-0") if e else ()
         cmd = ("eval38.py",*cmd,"--panel",kind)
     return Job("online",name,cmd,needs,f"online/s{seed}/{arm}/{kind}{e:02}.json.gz")
+
+def first_seed_events():
+    """User scheduling priority: finish seed one, including its evaluations."""
+    return (f"dev-s{FIRST}-A10-0",f"extra-s{FIRST}-A10-0") + tuple(
+        f"{kind}-s{FIRST}-{arm}-{epoch}"
+        for arm in CORE+MORE for epoch in range(1,6) for kind in ("train","dev")
+    ) + tuple(f"extra-s{FIRST}-{arm}-5" for arm in CORE+MORE)
+
+def seed_ready(seed):
+    return seed!=SECOND or all(map(done,first_seed_events()))
 
 def jobs(workers=4,micro=4):
     frozen = []

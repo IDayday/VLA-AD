@@ -243,6 +243,12 @@ def serial(stats):
 
 def run(args):
     arm, epoch, seed = args.arm, args.epoch, args.seed
+    # This entry guard also covers queue workers loaded before the scheduling
+    # update. It runs before CUDA setup, model loading or optimizer creation.
+    from queue38 import seed_ready
+    if not seed_ready(seed):
+        print("WAIT_FIRST_SEED",seed,arm,epoch,flush=True)
+        return 75
     base = trial(seed, arm)
     dest = trial(seed, arm, "public")
     base.mkdir(parents=True, exist_ok=True)
