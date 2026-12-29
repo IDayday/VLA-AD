@@ -25,8 +25,9 @@ def controls(path):
 
 
 def relocate(path):
-    if path.startswith("/mnt/data/navsim/") and os.environ.get("R39_DATA_ROOT"):
-        return os.environ["R39_DATA_ROOT"].rstrip("/") + path[len("/mnt/data/navsim"):]
+    legacy = os.environ.get("R39_LEGACY_DATA_ROOT", "").rstrip("/")
+    if legacy and path.startswith(legacy + "/") and os.environ.get("R39_DATA_ROOT"):
+        return os.environ["R39_DATA_ROOT"].rstrip("/") + path[len(legacy):]
     return path
 
 
@@ -82,8 +83,8 @@ class RebuiltDataset(torch.utils.data.Dataset):
             root = row["sensor_root"]
         sensor = os.environ.get("R39_SENSOR_ROOT")
         if sensor:
-            prefix = "/mnt/data/navsim/trainval_sensor_blobs"
-            root = sensor.rstrip("/") + root[len(prefix):] if root.startswith(prefix) else relocate(root)
+            prefix = os.environ.get("R39_LEGACY_SENSOR_ROOT", "").rstrip("/")
+            root = sensor.rstrip("/") + root[len(prefix):] if prefix and root.startswith(prefix) else relocate(root)
         else:
             root = relocate(root)
         yaw = np.arctan2(history_rot[:, 1, 0], history_rot[:, 0, 0])

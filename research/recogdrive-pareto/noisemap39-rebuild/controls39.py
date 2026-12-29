@@ -25,8 +25,9 @@ _context = None
 
 @lru_cache(maxsize=32)
 def inputs(path):
-    if path.startswith("/mnt/data/navsim/") and os.environ.get("R39_DATA_ROOT"):
-        path = os.environ["R39_DATA_ROOT"].rstrip("/") + path[len("/mnt/data/navsim"):]
+    legacy = os.environ.get("R39_LEGACY_DATA_ROOT", "").rstrip("/")
+    if legacy and path.startswith(legacy + "/") and os.environ.get("R39_DATA_ROOT"):
+        path = os.environ["R39_DATA_ROOT"].rstrip("/") + path[len(legacy):]
     with Path(path).open("rb") as stream:
         return pickle.load(stream)
 
