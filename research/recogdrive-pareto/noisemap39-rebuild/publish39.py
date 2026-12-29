@@ -44,7 +44,8 @@ def publish(out, repo, values):
         relative = RESULTS / (kind + "-progress.json")
         atomic(repo / relative, result)
         paths.append(str(relative))
-    allowed = [out / "public/stage.json", out / "public/sft/progress.json", out / "public/sft/completion.json"]
+    allowed = [out / "public/stage.json", out / "public/sft/progress.json", out / "public/sft/completion.json",
+               out / "public/sft/selection.json"]
     for directory in ["sft/checkpoints", "sft/native-val"]:
         allowed.extend((out / "public" / directory).glob("step-*.json"))
     for source in allowed:

@@ -95,22 +95,27 @@ def validate_native(model, *, out, step, observation_packs, bounds, bank, metric
             atomic(own, saved)
     finally:
         model.train(was_training)
-    total = torch.zeros(38, device=device, dtype=torch.float32)
-    for value in saved.values():
-        total[0] += 1
-        total[1:8] += torch.tensor(value["score"], device=device)
-        total[8 + value["request"]] += 1
     if distributed:
-        torch.distributed.all_reduce(total)
+        torch.distributed.barrier()
     if rank == 0:
-        values = total.cpu().tolist()
+        # Aggregate the native double-precision CPU measurements, rather than
+        # accumulating many scene scores in GPU FP32 before reporting PDMS.
+        total = np.zeros(38, np.float64)
+        for other in range(world):
+            records = json.loads((folder / f"rank-{other:02d}.json").read_text())
+            for value in records.values():
+                total[0] += 1
+                total[1:8] += value["score"]
+                total[8 + value["request"]] += 1
+        values = total.tolist()
         result = dict(protocol="NAVSIM_V1_official_validation_native_K1", step=step,
                       scenes=int(values[0]), metric_names=["pdms", "nc", "dac", "progress", "ttc", "comfort", "direction"],
                       metric_sums=values[1:8], request_counts=[int(v) for v in values[8:]],
                       neural_trajectories=int(values[0]), vlm_prefills=int(values[0]),
                       native_flow_transitions=10 * int(values[0]), simulator_batches=int(values[0]),
                       simulator_proposals=2 * int(values[0]), learned_scorer=False,
-                      candidate_reranking=False, sampling_seed=seed + 390001)
+                      candidate_reranking=False, sampling_seed=seed + 390001,
+                      counter_scope="completed_unique_scene_evaluations")
         atomic(out / "public/sft/native-val" / f"step-{step:07d}.json", result)
     if distributed:
         torch.distributed.barrier()

@@ -101,6 +101,15 @@ def main():
     trainer.train(resume_from_checkpoint=str(args.resume) if args.resume else None)
     trainer.save_state()
     if trainer.is_world_process_zero():
+        evaluations = [entry for entry in trainer.state.log_history if "eval_loss" in entry]
+        if evaluations:
+            best = min(evaluations, key=lambda item: item["eval_loss"])
+            atomic(args.out / "private/sft-selected-checkpoint.json",
+                   dict(checkpoint=str(args.out / "private/sft" / f"checkpoint-{best['step']}"),
+                        criterion="minimum_native_validation_loss", step=best["step"]))
+            atomic(args.out / "public/sft/selection.json",
+                   dict(criterion="minimum_native_validation_loss", step=best["step"],
+                        native_validation_loss=best["eval_loss"], checkpoints_retained=True))
         atomic(args.out / "public/sft/completion.json",
                dict(status="interrupted" if progress.stop else "completed", step=trainer.state.global_step,
                     epoch=trainer.state.epoch, seed=seed, native_val_protocol="NAVSIM_V1_K1"))
