@@ -1,6 +1,8 @@
 # R39：从多解监督重建可训练 VLA
 
-2026-12-29，按用户最新研究指示开启。目标为 NAVSIM V1 NavTest 原生 K=1 自主驾驶 PDMS 约 94；这是一项待实验检验的目标，不是已取得的成绩。V2 ePDMS 不与 V1 PDMS 混用。最终口径已向用户询问，当前沿用此前 V1。
+2026-12-29，按用户最新研究指示开启。用户已确认目标为 NAVSIM V1 NavTest 原生 K=1 自主驾驶 PDMS 约 94；这是一项待实验检验的目标，不是已取得的成绩。V2 ePDMS 不与 V1 PDMS 混用。
+
+**最新约束与方法见 [METHOD.md](METHOD.md)**：多意图多可行解贯穿整个 SFT/RL；主要对比基线是 DIAL；本方法配置以自身单轨性能为目标，不要求与 DIAL 预算对齐。不训练学习型打分器，不用候选重排提高部署指标。与最初 DESIGN.md 不同的请求提议与预算以 METHOD.md 为准。
 
 采用两个学习阶段：**端到端多解 SFT → 分层在线 RL**。优先使用已有 Alpamayo 2 Edge 及其原生 flow-matching 控制专家，而不是继续在冻结旧 VLM 的 D0 上叠加噪声规则。新模型不加载 R32/R38 的 RL 参数。
 
@@ -10,7 +12,10 @@
 - [review39.py](review39.py) 直接读取既有全量候选索引与跟踪轨迹，8 CPU 进程并行重新计算语义证据汇总；不调用历史校验程序。
 - [joint39.py](joint39.py) 为独立端到端 SFT 适配：动作损失通过 prompt KV 回传视觉/语言主干，保留 VLM 的因果前缀；支持将原生动作与离散监督同时改为真实 4 秒。
 - [flow39.py](flow39.py) 实现提议的时间相关、满秩 Gaussian flow 转移、完整联合密度、分层独立留一基线与 clipped 目标。
-- [DESIGN.md](DESIGN.md) 给出完整方法、失败条件及最少消融；[DATA.md](DATA.md) 规定数据语义及未知项；[SERVER_CODEX.md](SERVER_CODEX.md) 明确执行边界。
+- [states39.py](states39.py) 已启动完整 10 Hz 跟踪状态与独立地图证据重放，8 个 CPU worker，807 个可恢复分片；[manifest39.py](manifest39.py) 已直接复用官方日志名单生成 85,109/18,179 场的训练/验证元数据，不重提视觉特征。
+- [controls39.py](controls39.py) 已启动原生 Edge 控制拟合、积分后的新轨迹真实 V1 重评分及语义重测，独立 8 CPU，与状态重放流水运行；成功记录不会因同分片缺失历史路径而重算。
+- [intent39.py](intent39.py) 实现因果观测意图策略和动作专家条件通道；[multiset39.py](multiset39.py) 实现多解曝光与提议分布校正。它们尚未接入真实模型训练，不是学习型轨迹打分器。
+- [METHOD.md](METHOD.md) 是用户后续决定对应的最新方法；[DATA.md](DATA.md) 规定数据语义及未知项；[SERVER_CODEX.md](SERVER_CODEX.md) 明确执行边界。
 
 这些适配尚未完成真实模型前反向与正式训练接入。CPU 任务完成不等于标签已通过独立地图/交通复核；当前没有 R39 SFT、RL 或 PDMS 成绩。R38 持久化任务继续，不修改其代码、权重、配置、输出或设备锁。
 

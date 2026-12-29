@@ -15,13 +15,57 @@
   },
   "end_to_end_sft_adapter": "implemented_not_run_with_real_model",
   "structured_flow_operators": "implemented_not_run_with_real_model",
-  "full_state_map_and_traffic_review": "pending",
+  "full_state_map_and_traffic_review": "map_and_state_replay_running_traffic_permission_pending",
   "raw_image_training_dataset_integration": "pending",
-  "intent_distribution_head": "pending",
+  "intent_distribution_head": "implemented_not_run_with_real_model",
   "distributed_sft": "not_started",
   "online_rl": "not_started",
   "formal_pdms": null,
   "target_pdms": 94,
-  "target_protocol": "NAVSIM_V1_NavTest_native_K1_assumed_from_prior_work",
-  "existing_R38": "left_running_unchanged"
+  "target_protocol": "NAVSIM_V1_NavTest_native_K1_user_confirmed",
+  "existing_R38": "left_running_unchanged",
+  "learned_scorer": false,
+  "candidate_reranking": false,
+  "main_baseline": "DIAL",
+  "align_training_configuration_to_DIAL": false,
+  "multi_intent_multisolution_scope": [
+    "SFT",
+    "RL",
+    "native_K1_policy"
+  ],
+  "full_state_map_review": {
+    "status": "running",
+    "completed_parts": 221,
+    "total_parts": 807,
+    "cpu_workers": 8,
+    "counts": {
+      "scenes": 28288,
+      "trajectories": 440553,
+      "simulator_batches": 28288,
+      "simulator_proposals": 468841,
+      "gt_trajectories": 28288,
+      "candidate_trajectories": 412265,
+      "topology_known": 143437,
+      "lane_permission_unknown": 29182
+    },
+    "traffic_permission_review": "unresolved_for_observed_lane_crossings"
+  },
+  "raw_observation_rosters": {
+    "status": "completed",
+    "train_scenes": 85109,
+    "validation_scenes": 18179,
+    "new_features_extracted": 0
+  },
+  "structured_multi_intent_proposal": "implemented_not_run_with_real_model",
+  "native_control_reparameterization": "running_with_independent_real_V1_feedback",
+  "data_cpu_workers": {
+    "state_replay": 8,
+    "native_control_replay": 8
+  },
+  "current_dependencies": [
+    "complete_data_replay",
+    "lane_crossing_permission_evidence",
+    "raw_image_training_dataset_and_loss_integration",
+    "formal_SFT_RL_training_entrypoints"
+  ]
 }

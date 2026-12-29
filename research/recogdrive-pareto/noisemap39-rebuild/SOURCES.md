@@ -2,6 +2,8 @@
 
 阅读日期：2026-12-29。下面区分来源的既有方法与 R39 提议，来源任务上的结果不代表本项目成绩。
 
+- [DIAL 原论文 v2](https://arxiv.org/html/2605.12625v2)：用户指定的主要算法基线；采用意图条件 CFG SFT 与跨意图 GRPO，原评测是 WOD-E2E/RFS。NAVSIM V1 迁移需明确标签、奖励和实现差异。本轮以自身 K=1 PDMS 优化为目标，不要求训练配置对齐 DIAL。
+
 - [PACE-GRPO 原论文](https://arxiv.org/html/2612.17766v1)：机器人任务中，直接输出扰动、跨动作/决策保持扰动、短窗口探索；最后一次网络调用上的 Gaussian score 是 surrogate，并不是完整生成链密度。本方案借用结构化探索，未照搬输出坐标偏移或成功混合组筛选。
 - [PlannerRFT 原论文](https://arxiv.org/html/2601.12901v1)：场景条件探索策略与扩散规划器分别优化，使用 nuMax/nuPlan 闭环；其 lateral/longitudinal guidance、PPO 和 trajectory 优化不能直接当成本项目 NAVSIM 结果。
 - [Flow-GRPO 原论文](https://arxiv.org/abs/2505.05470)、[官方实现](https://github.com/yifan123/flow_grpo)：为 flow 策略构造可计概率的随机转移。R39 的控制时间相关协方差是新提议，有限步分布与原生 ODE 的差异需要实际评测。
