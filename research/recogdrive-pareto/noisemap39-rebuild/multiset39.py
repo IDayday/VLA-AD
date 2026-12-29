@@ -36,8 +36,8 @@ Changing the exploration distribution without this factor would optimize its
 frequency rather than the actor's expected deployment reward. No advantage
 standard deviation depends on the current request's outcomes.
 """
-    logp = current_logits.log_softmax(-1).gather(-1, requests)
-    old_logp = old_logits.detach().log_softmax(-1).gather(-1, requests)
+    logp = current_logits.float().log_softmax(-1).gather(-1, requests)
+    old_logp = old_logits.detach().float().log_softmax(-1).gather(-1, requests)
     correction = (old_logp.exp() / proposal_probability).detach()
     ratio = (logp - old_logp).exp()
     fixed = advantage.detach()

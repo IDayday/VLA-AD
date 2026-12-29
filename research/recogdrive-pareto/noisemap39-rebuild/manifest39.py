@@ -32,12 +32,13 @@ def main():
     parser.add_argument("--observations", type=Path, required=True)
     parser.add_argument("--split", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--test-only", action="store_true")
     args = parser.parse_args()
-    rows = json.loads((args.bank / "meta/train103.json").read_text())
+    rows = json.loads((args.bank / ("meta/test_s0.json" if args.test_only else "meta/train103.json")).read_text())
     observations = json.loads(args.observations.read_text())["rows"]
     by_token = {r["token"]: r for r in observations}
     splits = log_lists(args.split)
-    rosters = {"train": [], "val": []}
+    rosters = {"test": []} if args.test_only else {"train": [], "val": []}
     excluded = Counter()
     for index, row in enumerate(rows):
         observation = by_token.get(row["token"])
@@ -45,7 +46,8 @@ def main():
             excluded["missing_observation_metadata"] += 1
             continue
         log = row["log"]
-        split = "train" if log in splits.get("train_logs", ()) else "val" if log in splits.get("val_logs", ()) else None
+        split = ("test" if log in splits.get("test_logs", ()) else None) if args.test_only else (
+            "train" if log in splits.get("train_logs", ()) else "val" if log in splits.get("val_logs", ()) else None)
         if split is None:
             excluded["outside_official_train_val_logs"] += 1
             continue
@@ -57,7 +59,7 @@ def main():
                    official_log_counts={k: len(v) for k, v in splits.items()},
                    scene_counts={k: len(v) for k, v in rosters.items()}, exclusions=dict(excluded),
                    images_read=0, feature_extractions=0, model_calls=0)
-    atomic(args.out / "public" / "observation-rosters.json", summary)
+    atomic(args.out / "public" / ("test-observation-roster.json" if args.test_only else "observation-rosters.json"), summary)
     print(json.dumps(summary), flush=True)
 
 

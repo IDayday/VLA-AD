@@ -15,6 +15,7 @@ from alpamayo2edge_sft.trainer import Alpamayo2EdgeTrainer, TrainingArguments
 
 from data39 import RebuiltCollator, RebuiltDataset
 from eval39 import validate_native
+from capability39 import evaluate_capabilities
 from intent39 import MultiIntentEdge
 from joint39 import set_four_second_horizon
 from review39 import atomic
@@ -56,6 +57,8 @@ class Progress(TrainerCallback):
         if not self.stop:
             validate_native(model, out=self.out, step=state.global_step, observation_packs=self.packs,
                             bounds=BOUNDS, bank=self.bank, metrics=self.metrics, seed=self.seed)
+            evaluate_capabilities(model, out=self.out, step=state.global_step, observation_packs=self.packs,
+                                  bounds=BOUNDS, bank=self.bank, metrics=self.metrics, stage="sft")
 
 
 def main():
@@ -98,6 +101,19 @@ def main():
     trainer = Alpamayo2EdgeTrainer(model=model, args=training_args, train_dataset=datasets["train"],
                                    eval_dataset=datasets["val"], data_collator=collator,
                                    processing_class=collator.data_processor.processor, callbacks=[progress])
+    if args.resume:
+        resumed = json.loads((args.resume / "trainer_state.json").read_text())
+        epoch = resumed.get("epoch", 0.) or 0.
+        step = resumed["global_step"]
+        if epoch > 0 and abs(epoch - round(epoch)) < 1e-6:
+            # This is required epoch evaluation after a real interrupted save,
+            # not an extra preflight or repeat of a completed evaluation.
+            if not (args.out / "public/sft/native-val" / f"step-{step:07d}.json").exists():
+                validate_native(model, out=args.out, step=step, observation_packs=args.observation_packs,
+                                bounds=BOUNDS, bank=args.bank, metrics=args.metrics, seed=seed)
+            if not (args.out / "public/sft/capability" / f"step-{step:07d}.json").exists():
+                evaluate_capabilities(model, out=args.out, step=step, observation_packs=args.observation_packs,
+                                      bounds=BOUNDS, bank=args.bank, metrics=args.metrics, stage="sft")
     trainer.train(resume_from_checkpoint=str(args.resume) if args.resume else None)
     trainer.save_state()
     if trainer.is_world_process_zero():

@@ -43,9 +43,38 @@ def requests(topology, longitudinal):
     return [top * 5 + int(value) for value in speed] if speed else [top * 5 + 4]
 
 
+def rl_supervision(out, number, seed, epoch):
+    """Private training-only witnesses/teachers; no images or policy inputs."""
+    data = controls(str(Path(out) / "private/controls" / f"part-{number // 128:04d}.npz"))
+    positions = np.flatnonzero(data["row"] == number)
+    valid = (data["score"][positions][:, [1, 2, 4, 5, 6]] >= 1 - 1e-7).all(1)
+    by_request, choices = {}, {}
+    for position, good in zip(positions, valid):
+        if not good:
+            continue
+        choices[int(position)] = requests(data["topology"][position], data["longitudinal"][position])
+        for intent in choices[int(position)]:
+            by_request.setdefault(intent, []).append(int(position))
+    witnesses = np.zeros(REQUESTS, bool)
+    witnesses[list(by_request)] = True
+    if not by_request:
+        return witnesses, []
+    rng = np.random.default_rng([seed, epoch, number, 390501])
+    gt = [position for position in choices if data["group"][position] == -1]
+    intent = int(rng.choice(choices[gt[0]])) if gt else int(rng.choice(list(by_request)))
+    first = gt[0] if gt else int(rng.choice(by_request[intent]))
+    alternative = [value for value in by_request if value != intent] or list(by_request)
+    other_intent = int(rng.choice(alternative))
+    candidates = [position for position in by_request[other_intent] if data["group"][position] >= 0]
+    second = int(rng.choice(candidates or by_request[other_intent]))
+    return witnesses, [(torch.from_numpy(data["action"][position].copy()), torch.tensor(request), 1.)
+                        for position, request in [(first, intent), (second, other_intent)]]
+
+
 class RebuiltDataset(torch.utils.data.Dataset):
     def __init__(self, out, split, observation_packs, model_config, camera_pixel_bounds, seed=901931, global_batch=128):
         self.out = Path(out)
+        self.split = split
         self.rows = json.loads((self.out / "private/rosters" / (split + ".json")).read_text())
         self.packs = Path(observation_packs)
         self.bounds = {int(key): tuple(value) for key, value in camera_pixel_bounds.items()}
@@ -67,7 +96,10 @@ class RebuiltDataset(torch.utils.data.Dataset):
     def observation(self, row, history_xyz, history_rot):
         current = row["frame_index"]
         log = Path(row["raw_path"]).stem
-        root, frames, histories = load(str(self.packs / (log + ".inputs.pkl")))
+        try:
+            root, frames, histories = load(str(self.packs / (log + ".inputs.pkl")))
+        except FileNotFoundError:
+            root, frames, histories = row["sensor_root"], {}, {}
         if current in histories:
             views = [frames[k] for k in range(current - 3, current + 1)]
             command = int(histories[current][1])
@@ -81,9 +113,10 @@ class RebuiltDataset(torch.utils.data.Dataset):
                      for frame in raw[current - 3:current + 1]]
             command = int(np.argmax(raw[current]["driving_command"]))
             root = row["sensor_root"]
-        sensor = os.environ.get("R39_SENSOR_ROOT")
+        sensor = os.environ.get("R39_TEST_SENSOR_ROOT") if self.split == "test" else os.environ.get("R39_SENSOR_ROOT")
         if sensor:
-            prefix = os.environ.get("R39_LEGACY_SENSOR_ROOT", "").rstrip("/")
+            prefix = os.environ.get("R39_LEGACY_TEST_SENSOR_ROOT" if self.split == "test" else
+                                    "R39_LEGACY_SENSOR_ROOT", "").rstrip("/")
             root = sensor.rstrip("/") + root[len(prefix):] if prefix and root.startswith(prefix) else relocate(root)
         else:
             root = relocate(root)
@@ -173,5 +206,33 @@ class ObservationDataset(RebuiltDataset):
         position = int(np.flatnonzero((data["row"] == number) & (data["group"] == -1))[0])
         sample = self.observation(row, data["history_xyz"][position], data["history_rot"][position])
         return dict(clip_id=str(number), t0_us=0, requested_t0_us=0,
+                    tokenized_data=self.preprocess(data=sample),
+                    ego_history_xyz=sample["ego_history_xyz"], ego_history_rot=sample["ego_history_rot"])
+
+
+class TestObservationDataset(ObservationDataset):
+    """Final NavTest inputs from the observed past only, without target caches."""
+    def __getitem__(self, index):
+        from controls39 import rotations
+        row = self.rows[index]
+        current = row["frame_index"]
+        raw = load(row["raw_path"])
+        poses = []
+        for frame in raw[current - 3:current + 1]:
+            q = np.asarray(frame["ego2global_rotation"], dtype=float)
+            w, x, y, z = q / np.linalg.norm(q)
+            yaw = np.arctan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+            poses.append([*frame["ego2global_translation"][:2], yaw])
+        poses = np.asarray(poses)
+        origin = poses[-1].copy()
+        c, s = np.cos(origin[2]), np.sin(origin[2])
+        poses[:, :2] = (poses[:, :2] - origin[:2]) @ np.array([[c, -s], [s, c]])
+        poses[:, 2] = np.unwrap(poses[:, 2] - origin[2])
+        times, sample_times = np.arange(-3, 1) * .5, np.arange(-19, 1) * .1
+        xyz = np.zeros((20, 3), np.float32)
+        xyz[:, :2] = np.column_stack([np.interp(sample_times, times, poses[:, j]) for j in range(2)])
+        rot = rotations(np.interp(sample_times, times, poses[:, 2]))
+        sample = self.observation(row, xyz, rot)
+        return dict(clip_id=str(row["row"]), t0_us=0, requested_t0_us=0,
                     tokenized_data=self.preprocess(data=sample),
                     ego_history_xyz=sample["ego_history_xyz"], ego_history_rot=sample["ego_history_rot"])

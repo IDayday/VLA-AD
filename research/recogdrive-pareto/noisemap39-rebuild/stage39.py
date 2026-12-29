@@ -61,7 +61,7 @@ def main():
         while True:
             completion = out / "public/sft/completion.json"
             if completion.exists() and json.loads(completion.read_text()).get("status") == "completed":
-                atomic(out / "public/stage.json", dict(stage="SFT_COMPLETED_RL_IMPLEMENTATION_PENDING"))
+                atomic(out / "public/stage.json", dict(stage="SFT_COMPLETED_RL_QUEUED"))
                 return
             data_parts = len(list((out / "public/control-parts").glob("part-*.json")))
             if data_parts < 807:

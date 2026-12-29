@@ -44,10 +44,16 @@ def publish(out, repo, values):
         relative = RESULTS / (kind + "-progress.json")
         atomic(repo / relative, result)
         paths.append(str(relative))
-    allowed = [out / "public/stage.json", out / "public/sft/progress.json", out / "public/sft/completion.json",
-               out / "public/sft/selection.json"]
-    for directory in ["sft/checkpoints", "sft/native-val"]:
-        allowed.extend((out / "public" / directory).glob("step-*.json"))
+    allowed = [out / "public/stage.json", out / "public/rl-stage.json", out / "public/test-observation-roster.json",
+               out / "public/final/completion.json"]
+    for stage in ("sft", "rl"):
+        allowed.extend(out / "public" / stage / name for name in (
+            "progress.json", "completion.json", "selection.json", "configuration.json", "trainable-parameters.json"))
+        for directory in ("checkpoints", "native-val", "capability"):
+            pattern = "batch-*.json" if stage == "rl" and directory == "checkpoints" else "step-*.json"
+            allowed.extend((out / "public" / stage / directory).glob(pattern))
+    allowed.extend((out / "public/rl/compute").glob("rank-*.json"))
+    allowed.extend((out / "public/final/native-test").glob("step-*.json"))
     for source in allowed:
         if source.exists():
             relative = RESULTS / source.relative_to(out / "public")
@@ -57,7 +63,7 @@ def publish(out, repo, values):
     changed = git(repo, "diff", "--cached", "--quiet", "--", *paths, allow_failure=True)
     if not changed.returncode:
         return
-    git(repo, "commit", "-m", "R39: record full-state replay and native-control feedback counters")
+    git(repo, "commit", "-m", "R39: record data, joint SFT and multi-intent RL execution counters")
     for attempt in range(6):
         if git(repo, "push", "origin", "HEAD:" + BRANCH, allow_failure=True).returncode == 0:
             atomic(out / "private/published-data-progress.json", values)

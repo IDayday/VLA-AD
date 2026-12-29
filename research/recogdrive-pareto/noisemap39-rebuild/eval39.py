@@ -14,17 +14,17 @@ import numpy as np
 import torch
 
 from alpamayo2edge_sft.processor import Alpamayo2EdgeCollator
-from data39 import ObservationDataset
+from data39 import ObservationDataset, TestObservationDataset
 from review39 import atomic
 
 _cpu = None
 
 
-def cpu_init(bank, metrics):
+def cpu_init(bank, metrics, split="val"):
     global _cpu
     import tracking19
     tracking19.init()
-    rows = json.loads((Path(bank) / "meta/train103.json").read_text())
+    rows = json.loads((Path(bank) / ("meta/test_s0.json" if split == "test" else "meta/train103.json")).read_text())
     _cpu = tracking19, rows, Path(metrics)
 
 
@@ -50,25 +50,27 @@ def move(value, device):
     return value
 
 
-def validate_native(model, *, out, step, observation_packs, bounds, bank, metrics, seed=901931):
+def validate_native(model, *, out, step, observation_packs, bounds, bank, metrics, seed=901931, stage="sft", split="val"):
     model = getattr(model, "module", model)
     distributed = torch.distributed.is_initialized()
     rank = torch.distributed.get_rank() if distributed else 0
     world = torch.distributed.get_world_size() if distributed else 1
     device = next(model.parameters()).device
     out = Path(out)
-    folder = out / "private/native-val" / f"step-{step:07d}"
+    folder = out / ("private/native-test" if split == "test" else
+                    "private/native-val" if stage == "sft" else "private/rl-native-val") / f"step-{step:07d}"
     own = folder / f"rank-{rank:02d}.json"
     saved = json.loads(own.read_text()) if own.exists() else {}
-    dataset = ObservationDataset(out=out, split="val", observation_packs=observation_packs,
-                                 model_config=model.config, camera_pixel_bounds=bounds, seed=seed)
+    dataset_class = TestObservationDataset if split == "test" else ObservationDataset
+    dataset = dataset_class(out=out, split=split, observation_packs=observation_packs,
+                            model_config=model.config, camera_pixel_bounds=bounds, seed=seed)
     collator = Alpamayo2EdgeCollator(model.config, max_length=8192, pad_to_fixed_length=False)
     was_training = model.training
     model.eval()
     pending = []
     try:
         with ProcessPoolExecutor(2, mp_context=multiprocessing.get_context("spawn"),
-                                 initializer=cpu_init, initargs=(bank, metrics)) as pool:
+                                 initializer=cpu_init, initargs=(bank, metrics, split)) as pool:
             for position in range(rank, len(dataset), world):
                 number = int(dataset.rows[position]["row"])
                 if str(number) in saved:
@@ -108,7 +110,7 @@ def validate_native(model, *, out, step, observation_packs, bounds, bank, metric
                 total[1:8] += value["score"]
                 total[8 + value["request"]] += 1
         values = total.tolist()
-        result = dict(protocol="NAVSIM_V1_official_validation_native_K1", step=step,
+        result = dict(protocol="NAVSIM_V1_NavTest_native_K1" if split == "test" else "NAVSIM_V1_official_validation_native_K1", step=step,
                       scenes=int(values[0]), metric_names=["pdms", "nc", "dac", "progress", "ttc", "comfort", "direction"],
                       metric_sums=values[1:8], request_counts=[int(v) for v in values[8:]],
                       neural_trajectories=int(values[0]), vlm_prefills=int(values[0]),
@@ -116,6 +118,6 @@ def validate_native(model, *, out, step, observation_packs, bounds, bank, metric
                       simulator_proposals=2 * int(values[0]), learned_scorer=False,
                       candidate_reranking=False, sampling_seed=seed + 390001,
                       counter_scope="completed_unique_scene_evaluations")
-        atomic(out / "public/sft/native-val" / f"step-{step:07d}.json", result)
+        atomic(out / "public" / stage / ("native-test" if split == "test" else "native-val") / f"step-{step:07d}.json", result)
     if distributed:
         torch.distributed.barrier()
