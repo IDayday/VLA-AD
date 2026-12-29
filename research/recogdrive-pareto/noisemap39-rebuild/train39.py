@@ -1,0 +1,113 @@
+"""Formal multi-solution, trainable-VLM SFT using the native Edge trainer.
+
+Requires finished data preparation. This is the actual training entrypoint,
+not a probe, verifier or small-sample run. RL is a separate subsequent stage.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import signal
+
+import torch
+from transformers import TrainerCallback, set_seed
+from alpamayo2edge_sft.trainer import Alpamayo2EdgeTrainer, TrainingArguments
+
+from data39 import RebuiltCollator, RebuiltDataset
+from eval39 import validate_native
+from intent39 import MultiIntentEdge
+from joint39 import set_four_second_horizon
+from review39 import atomic
+
+BOUNDS = {0: (81920, 98304), 1: (163840, 196608), 2: (81920, 98304),
+          3: (81920, 98304), 5: (81920, 98304), 6: (163840, 196608)}
+
+
+class Progress(TrainerCallback):
+    def __init__(self, out, bank, metrics, packs, seed):
+        self.out, self.bank, self.metrics, self.packs, self.seed = Path(out), bank, metrics, packs, seed
+        self.stop = False
+        signal.signal(signal.SIGTERM, self.request_stop)
+        signal.signal(signal.SIGINT, self.request_stop)
+
+    def request_stop(self, *_):
+        self.stop = True
+
+    def on_step_end(self, args, state, control, **kwargs):
+        if self.stop:
+            control.should_save = True
+            control.should_training_stop = True
+        return control
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        if not state.is_world_process_zero or logs is None:
+            return
+        values = {key: value for key, value in logs.items() if isinstance(value, (int, float))}
+        values.update(step=state.global_step, epoch=state.epoch, status="training")
+        atomic(self.out / "public/sft/progress.json", values)
+
+    def on_save(self, args, state, control, model=None, **kwargs):
+        if state.is_world_process_zero:
+            atomic(self.out / "private/sft-last-checkpoint.json",
+                   dict(checkpoint=str(Path(args.output_dir) / f"checkpoint-{state.global_step}"),
+                        step=state.global_step, epoch=state.epoch))
+            atomic(self.out / "public/sft/checkpoints" / f"step-{state.global_step:07d}.json",
+                   dict(step=state.global_step, epoch=state.epoch, optimizer_and_rng_saved=True))
+        if not self.stop:
+            validate_native(model, out=self.out, step=state.global_step, observation_packs=self.packs,
+                            bounds=BOUNDS, bank=self.bank, metrics=self.metrics, seed=self.seed)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for name in ["out", "model", "observation-packs", "bank", "metrics"]:
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--resume", type=Path)
+    args = parser.parse_args()
+    seed = 901931
+    set_seed(seed)
+    # Existing release weights are read directly. No integrity/hash/load-audit
+    # gate and no source SFT/RL experiment checkpoint is imported.
+    source = args.resume if args.resume else args.model
+    model = MultiIntentEdge.from_pretrained(str(source), dtype=torch.float32, attn_implementation="sdpa",
+                                           training_stage="joint", qk_gradient_layout=False,
+                                           require_complete_weights=False)
+    model.install_intents()
+    set_four_second_horizon(model)
+    datasets = {split: RebuiltDataset(args.out, split, args.observation_packs, model.config,
+                                      BOUNDS, seed=seed, global_batch=128) for split in ["train", "val"]}
+    world = int(os.environ.get("WORLD_SIZE", "1"))
+    if 128 % world:
+        raise ValueError("Global row batch 128 must divide over the selected training ranks.")
+    training_args = TrainingArguments(
+        output_dir=str(args.out / "private/sft"), seed=seed, data_seed=seed,
+        num_train_epochs=20, per_device_train_batch_size=1, per_device_eval_batch_size=1,
+        gradient_accumulation_steps=128 // world, learning_rate=3.5e-6,
+        lr_multiplier={"vlm.model.visual": .1, "vlm.model.projector": .1,
+                       "expert": 4., "intent_embedding": 28.5714285714, "intent_policy": 28.5714285714},
+        weight_decay=.1, adam_beta1=.9, adam_beta2=.95, adam_epsilon=1e-8,
+        max_grad_norm=1., gradient_norm_algorithm="engine", independent_dp_rng=True,
+        warmup_steps=.04, lr_scheduler_type="cosine_with_min_lr", lr_scheduler_kwargs={"min_lr_rate": .01},
+        optim="adamw_torch_fused", bf16=True, gradient_checkpointing=False,
+        dataloader_num_workers=2, dataloader_pin_memory=False, remove_unused_columns=False,
+        logging_steps=1, save_strategy="epoch", eval_strategy="epoch", save_total_limit=None,
+        report_to="none", ddp_find_unused_parameters=True, logging_nan_inf_filter=False,
+        save_safetensors=True, save_only_model=False)
+    collator = RebuiltCollator(model.config, max_length=8192, pad_to_fixed_length=False)
+    progress = Progress(args.out, args.bank, args.metrics, args.observation_packs, seed)
+    trainer = Alpamayo2EdgeTrainer(model=model, args=training_args, train_dataset=datasets["train"],
+                                   eval_dataset=datasets["val"], data_collator=collator,
+                                   processing_class=collator.data_processor.processor, callbacks=[progress])
+    trainer.train(resume_from_checkpoint=str(args.resume) if args.resume else None)
+    trainer.save_state()
+    if trainer.is_world_process_zero():
+        atomic(args.out / "public/sft/completion.json",
+               dict(status="interrupted" if progress.stop else "completed", step=trainer.state.global_step,
+                    epoch=trainer.state.epoch, seed=seed, native_val_protocol="NAVSIM_V1_K1"))
+    if torch.distributed.is_initialized():
+        torch.distributed.destroy_process_group()
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    main()

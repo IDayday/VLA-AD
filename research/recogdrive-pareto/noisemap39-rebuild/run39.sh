@@ -19,5 +19,24 @@ case "${1:-}" in
     exec python -Bu "$here/controls39.py" --out "$OUT39" --bank "$BANK_ROOT" \
       --model "$R39_EDGE_MODEL" --metrics "$R39_METRICS" --observation-packs "$R39_OBSERVATION_PACKS" --workers 8
     ;;
-  *) echo 'usage: R39_ENV=private-environment bash run39.sh states|controls' >&2; exit 2 ;;
+  stage)
+    exec python -Bu "$here/stage39.py"
+    ;;
+  sft)
+    export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+    export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled TOKENIZERS_PARALLELISM=false
+    export TORCH_COMPILE_DISABLE=1 TORCHDYNAMO_DISABLE=1
+    export HF_HOME="$OUT39/private/hf" XDG_CACHE_HOME="$OUT39/private/cache"
+    export TRITON_CACHE_DIR="$OUT39/private/triton/${HOSTNAME}" TORCHINDUCTOR_CACHE_DIR="$OUT39/private/inductor/${HOSTNAME}"
+    export PYTHONPATH="$here:$R39_MODEL_DEPS:$R39_EDGE_SOURCE/src:$R39_SFT_SOURCE/recipes:$R39_SFT_SOURCE/src:$R39_OBSERVATION_CODE:$R39_CAMERA_CODE:$R39_EXTRA_SITE:$PYTHONPATH"
+    resume=()
+    if [[ -e "$OUT39/private/sft-last-checkpoint.json" ]]; then
+      checkpoint=$(python -c 'import json,os,pathlib; print(json.loads((pathlib.Path(os.environ["OUT39"])/"private/sft-last-checkpoint.json").read_text())["checkpoint"])')
+      resume=(--resume "$checkpoint")
+    fi
+    exec python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=16 \
+      "$here/train39.py" --out "$OUT39" --model "$R39_EDGE_MODEL" --observation-packs "$R39_OBSERVATION_PACKS" \
+      --bank "$BANK_ROOT" --metrics "$R39_METRICS" "${resume[@]}"
+    ;;
+  *) echo 'usage: R39_ENV=private-environment bash run39.sh states|controls|stage|sft' >&2; exit 2 ;;
 esac

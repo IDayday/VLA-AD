@@ -16,9 +16,9 @@
   "end_to_end_sft_adapter": "implemented_not_run_with_real_model",
   "structured_flow_operators": "implemented_not_run_with_real_model",
   "full_state_map_and_traffic_review": "map_and_state_replay_running_traffic_permission_pending",
-  "raw_image_training_dataset_integration": "pending",
+  "raw_image_training_dataset_integration": "implemented_not_yet_run_with_real_model",
   "intent_distribution_head": "implemented_not_run_with_real_model",
-  "distributed_sft": "not_started",
+  "distributed_sft": "persistently_queued_waiting_for_data_and_independent_devices",
   "online_rl": "not_started",
   "formal_pdms": null,
   "target_pdms": 94,
@@ -35,20 +35,19 @@
   ],
   "full_state_map_review": {
     "status": "running",
-    "completed_parts": 221,
+    "completed_parts": 429,
     "total_parts": 807,
-    "cpu_workers": 8,
     "counts": {
-      "scenes": 28288,
-      "trajectories": 440553,
-      "simulator_batches": 28288,
-      "simulator_proposals": 468841,
-      "gt_trajectories": 28288,
-      "candidate_trajectories": 412265,
-      "topology_known": 143437,
-      "lane_permission_unknown": 29182
+      "scenes": 54912,
+      "trajectories": 874652,
+      "simulator_batches": 54912,
+      "simulator_proposals": 929564,
+      "gt_trajectories": 54912,
+      "candidate_trajectories": 819740,
+      "topology_known": 294571,
+      "lane_permission_unknown": 63989
     },
-    "traffic_permission_review": "unresolved_for_observed_lane_crossings"
+    "traffic_permission_review": "unknown_for_observed_lane_crossings"
   },
   "raw_observation_rosters": {
     "status": "completed",
@@ -63,9 +62,38 @@
     "native_control_replay": 8
   },
   "current_dependencies": [
-    "complete_data_replay",
-    "lane_crossing_permission_evidence",
-    "raw_image_training_dataset_and_loss_integration",
-    "formal_SFT_RL_training_entrypoints"
-  ]
+    "finish_807_control_replay_parts",
+    "existing_device_owner_completion_and_release",
+    "handle_actual_formal_model_runtime_errors_if_any",
+    "complete_RL_training_integration"
+  ],
+  "updated_at": "2026-12-29T15:10:46.032894+00:00",
+  "native_K1_validation": "implemented_not_yet_run_with_real_model",
+  "sft_config": {
+    "seed": 901931,
+    "epochs": 20,
+    "global_row_batch": 128,
+    "planned_optimizer_steps": 26600,
+    "actual_optimizer_steps": 0,
+    "trainable_VLM": true
+  },
+  "native_control_review": {
+    "schema": "r39-control-progress-v1",
+    "completed_parts": 238,
+    "total_parts": 807,
+    "status": "running",
+    "counts": {
+      "scenes": 30464,
+      "trajectories": 472540,
+      "simulator_batches": 30464,
+      "simulator_proposals": 503004,
+      "gt_trajectories": 30464,
+      "candidate_trajectories": 442076,
+      "lane_permission_unknown": 30647,
+      "native_physical_pass": 417707
+    },
+    "unresolved_partial_parts": 0,
+    "learned_scorer": false,
+    "new_model_calls": 0
+  }
 }

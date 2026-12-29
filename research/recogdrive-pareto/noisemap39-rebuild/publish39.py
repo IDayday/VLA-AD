@@ -44,6 +44,14 @@ def publish(out, repo, values):
         relative = RESULTS / (kind + "-progress.json")
         atomic(repo / relative, result)
         paths.append(str(relative))
+    allowed = [out / "public/stage.json", out / "public/sft/progress.json", out / "public/sft/completion.json"]
+    for directory in ["sft/checkpoints", "sft/native-val"]:
+        allowed.extend((out / "public" / directory).glob("step-*.json"))
+    for source in allowed:
+        if source.exists():
+            relative = RESULTS / source.relative_to(out / "public")
+            atomic(repo / relative, json.loads(source.read_text()))
+            paths.append(str(relative))
     git(repo, "add", "--", *paths)
     changed = git(repo, "diff", "--cached", "--quiet", "--", *paths, allow_failure=True)
     if not changed.returncode:
@@ -71,7 +79,7 @@ def main():
                 values = {kind: summary(args.out, kind) for kind in ("state", "control")}
                 publish(args.out, args.repo, values)
                 print("R39_PUBLISHED_DATA", {k: v["completed_parts"] for k, v in values.items()}, flush=True)
-                if all(value["status"] == "completed" for value in values.values()):
+                if (args.out / "private/PUBLICATION_FINISHED").exists():
                     return
             except Exception as error:
                 print("R39_PUBLISH_ERROR", type(error).__name__, str(error), flush=True)
